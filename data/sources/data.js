@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.65;
 const RATE_INR_CNY = 6.6544 / 93;
 
 const META = {
-  updated: "2026-11-17",
+  updated: "2026-11-30",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-11-27",
   rateSource: "https://api.frankfurter.dev/v1/2026-11-27?base=USD&symbols=CNY,INR",
@@ -571,11 +571,11 @@ const PLANS = [
     url: "https://opencode.ai/v2/docs/console/models/" },
   { id: "plan-0040", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go", cat: "tool", region: "intl", priceM: 10, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
-    quota: "逐模型月度美元上限：$15 档（Kimi K3、GLM-5.3、Haiku 5.5 等）、$30/$60 档、DeepSeek V4.1 Flash $80；Gemini 4 Argon Contributor 限时 2× 为 $60；5h=月度20%、周=50%、月=100%",
-    models: "GLM-5.3/Flash、Kimi K3/K2.7 Code、DeepSeek V4.1、Qwen3.8、MiniMax M3、Grok 4.7、GPT 6 Luna、Claude Haiku 5.5、Gemini 4 Argon Contributor 等；Step 5 Preview Free 等为限时免费",
+    quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
+    models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5 等；部分模型受地区或工作区隐私设置限制。",
     tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、ZCode、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
-    note: "独立订阅，$10/月；每工作区仅1名成员。Argon Contributor 的提示和补全可能用于 Google 模型训练，非 ZDR；2× 用量促销结束日未公布；各模型适用上限不可相加",
-    url: "https://opencode.ai/v2/docs/console/go/" },
+    note: "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。",
+    url: "https://opencode.ai/docs/console/go/" },
   { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "私有化/自有 LLM 网关场景不按 token 收费",
     models: "任意（可强制仅用内部 AI 网关）",
@@ -896,11 +896,11 @@ const PLANS = [
     url: "https://canopywave.com/codingplan" },
   { id: "plan-0089", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Plus", cat: "tool", region: "intl", priceM: 40, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
-    quota: "逐模型5h/周/月窗口：Kimi K3月$60、GLM-5.3月$120、GLM-5.3-Flash/K2.7 Code月$180、DeepSeek V4.1 Flash月$160；Argon Contributor 限时2×月$240。5h=20%、周=50%、月=100%",
+    quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "$40/月，逐模型限额不同，不能笼统视为Go的3–4×；每工作区仅1名成员，Contributor模型的数据训练政策同Go；各模型适用上限不可相加",
-    url: "https://opencode.ai/v2/docs/console/go/" },
+    note: "订阅覆盖购买者与工作区 API key。各模型上限不同，Go Plus 相对于 Go 的用量倍数因模型而异。",
+    url: "https://opencode.ai/docs/console/go/" },
 
   /* ---------- 第三方工具订阅 · 国际 ---------- */
   { id: "plan-0090", vendor: "GitHub Copilot", plan: "Free", cat: "tool", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
@@ -3037,7 +3037,7 @@ const SOURCES = [
 const UNCERTAIN = [
   "Freebuff 的模型池与 Freebucks 因地区和客户端而异；旧发布文章、生成式 FAQ 与当前官方 README 的额度不同，不承诺全地区无限量，也未确认中国大陆属于 full access。数据使用说明据当前 README；隐私页 10-13 更新版本将于 11-12 生效，不能作为当前已生效政策。",
   "Kimchi Teams 的 $45 月 credits 是否按席位累计未说明，不能乘席位折算；企业档模型费按合同。HumanLayer 软件 sessions 不等于模型推理额度，三档均需自备账户/API。新收录三家的年付价及中国大陆购买资格未核实。",
-  "Amp Megawatt 正文的 agent 用量与定价卡片的自备模型文案存在差异，未推算固定 tokens；连接外部 ChatGPT/Claude 不会新增原订阅额度，Claude 仅覆盖 Claude Code 模式。OpenCode Argon Contributor 非 ZDR，提示和补全可能用于模型训练，其 2× 用量促销结束日未公布。",
+  "Amp Megawatt 正文的 agent 用量与定价卡片的自备模型文案存在差异，未推算固定 tokens；连接外部 ChatGPT/Claude 不会新增原订阅额度，Claude 仅覆盖 Claude Code 模式。OpenCode 的可用模型取决于工作区地区与隐私设置，具体训练及保留条款见各模型的官方说明。",
   "价格逐条核查状态、核查日期与官网链接见来源栏；待核实历史价不参与推荐和排行，未列年付价不等于厂商不存在年付方案。",
   "图中黄色估算柱与额度表的≈估行采用已说明的假设，不能作为厂商承诺的 token 数；官方周 tokens 与请求数、积分和月池分开标注。",
   "汇率日期与官网原价核查日期分别记录；USD 按页面标注的参考汇率折算，INR 按同日 USD/CNY 与 USD/INR 交叉汇率换算，仅作人民币对比。",
@@ -3075,7 +3075,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-11-17",
+  "checkedAt": "2026-11-30",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -3818,6 +3818,26 @@ const PRICE_CHECKS = {
       "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december",
       "evidence": "GitHub 更新日志 2026-11-13：将于 2026-12-14 弃用 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3。Haiku 4.5 对个人年付订阅继续保留。建议替代依次为 Fable 5.2、Haiku 5.5、Gemini 4 Hydrogen、Gemini 4 Carbon、Grok 4.7；Kimi K3 的替代尚未公布。本次不把这些仍在售的模型从清单删除。",
       "checkedAt": "2026-11-17"
+    },
+    "opencode-go-membership-20261130": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "Go 和 Go Plus 覆盖订阅者与工作区 API keys，其他成员使用免费模型或工作区余额。付费模型共享一个额度。官网列出区域和隐私设置条件，当前模型可从公开 models 接口查看。",
+      "checkedAt": "2026-11-30"
+    },
+    "opencode-go-model-list-20261130": {
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "官方 Go 模型清单列有 gpt-6-luna、gpt-5.6-luna、claude-haiku-5-5、glm-5.3、glm-5.3-flash、kimi-k3、kimi-k3.1-pro、deepseek-v4.1-flash、gemini-4-argon 等。",
+      "checkedAt": "2026-11-30"
+    },
+    "opencode-official-0c74f7ba5f452f6b": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "Go $10/month；Go Plus $40/month。付费模型共享每个付费周期的额度，5 小时 20%，每周 50%。",
+      "checkedAt": "2026-11-30"
+    },
+    "opencode-official-c3f82fe05c1ace93": {
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "go monthly_usage：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15；go-plus monthly_usage：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60",
+      "checkedAt": "2026-11-30"
     }
   },
   "rows": {
@@ -4301,11 +4321,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0040": {
       "status": "changed",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-11-30",
       "sourceIds": [
-        "opencode-go-news-20261015"
+        "opencode-official-0c74f7ba5f452f6b",
+        "opencode-official-c3f82fe05c1ace93"
       ],
-      "reason": "更新官方当前模型权益和端点；$10 常规月费及未公布年付价保持不变。"
+      "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
     },
     "plan:plan-0041": {
       "status": "custom",
@@ -4662,11 +4683,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0089": {
       "status": "changed",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-11-30",
       "sourceIds": [
-        "opencode-go-news-20261015"
+        "opencode-official-0c74f7ba5f452f6b",
+        "opencode-official-c3f82fe05c1ace93"
       ],
-      "reason": "移除笼统3–4×描述，采用官方逐模型月限额；$40常规月费及未公布年付价保持不变。"
+      "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
     },
     "plan:plan-0090": {
       "status": "verified",
