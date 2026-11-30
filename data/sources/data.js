@@ -571,7 +571,7 @@ const PLANS = [
     url: "https://opencode.ai/v2/docs/console/models/" },
   { id: "plan-0040", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go", cat: "tool", region: "intl", priceM: 10, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
-    quota: "逐模型月度美元上限：$15 档（Kimi K3、GLM-5.3、Haiku 5.5 等）、$30/$60 档、DeepSeek V4.1 Flash $80；Gemini 4 Argon Contributor 限时 2× 为 $60；5h=月度20%、周=50%、月=100%",
+    quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
     models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5 等；部分模型受地区或工作区隐私设置限制。",
     tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、ZCode、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
     note: "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。",
@@ -896,7 +896,7 @@ const PLANS = [
     url: "https://canopywave.com/codingplan" },
   { id: "plan-0089", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Plus", cat: "tool", region: "intl", priceM: 40, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
-    quota: "逐模型5h/周/月窗口：Kimi K3月$60、GLM-5.3月$120、GLM-5.3-Flash/K2.7 Code月$180、DeepSeek V4.1 Flash月$160；Argon Contributor 限时2×月$240。5h=20%、周=50%、月=100%",
+    quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
     note: "订阅覆盖购买者与工作区 API key。各模型上限不同，Go Plus 相对于 Go 的用量倍数因模型而异。",
@@ -3743,6 +3743,16 @@ const PRICE_CHECKS = {
       "url": "https://opencode.ai/inference/go/v1/models",
       "evidence": "官方 Go 模型清单列有 gpt-6-luna、gpt-5.6-luna、claude-haiku-5-5、glm-5.3、glm-5.3-flash、kimi-k3、kimi-k3.1-pro、deepseek-v4.1-flash、gemini-4-argon 等。",
       "checkedAt": "2026-11-30"
+    },
+    "opencode-official-0c74f7ba5f452f6b": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "Go $10/month；Go Plus $40/month。付费模型共享每个付费周期的额度，5 小时 20%，每周 50%。",
+      "checkedAt": "2026-11-30"
+    },
+    "opencode-official-c3f82fe05c1ace93": {
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "go monthly_usage：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15；go-plus monthly_usage：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60",
+      "checkedAt": "2026-11-30"
     }
   },
   "rows": {
@@ -4228,10 +4238,10 @@ const PRICE_CHECKS = {
       "status": "changed",
       "checkedAt": "2026-11-30",
       "sourceIds": [
-        "opencode-go-membership-20261130",
-        "opencode-go-model-list-20261130"
+        "opencode-official-0c74f7ba5f452f6b",
+        "opencode-official-c3f82fe05c1ace93"
       ],
-      "reason": "核对订阅覆盖范围和官方模型清单，移除会与当前价格、额度冲突的重复金额及过期促销说明。"
+      "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
     },
     "plan:plan-0041": {
       "status": "custom",
@@ -4590,10 +4600,10 @@ const PRICE_CHECKS = {
       "status": "changed",
       "checkedAt": "2026-11-30",
       "sourceIds": [
-        "opencode-go-membership-20261130",
-        "opencode-go-model-list-20261130"
+        "opencode-official-0c74f7ba5f452f6b",
+        "opencode-official-c3f82fe05c1ace93"
       ],
-      "reason": "核对订阅覆盖范围和官方模型清单，移除会与当前价格、额度冲突的重复金额及过期促销说明。"
+      "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
     },
     "plan:plan-0090": {
       "status": "verified",
