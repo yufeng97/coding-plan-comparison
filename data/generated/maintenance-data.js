@@ -7,7 +7,7 @@ var MAINTENANCE = {
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "1227a6fc1a2ad1301df6fdd4f714df862f50880d25811fcc2802f73233093a66",
+    "data": "0d68712da8602a969e78f26f53d700c45f1aabd0cdface44d5c34e0cf4c44b10",
     "history": "2b93ad7aadd4a0648efb93ede0b757b0293e79f632af76031bad3e379a27ba65",
     "calendar": "a7184cae7537b7e9bf2cca89a76ed291a2959d654c861f00f9b7b629073b529c"
   },
