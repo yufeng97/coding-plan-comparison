@@ -357,7 +357,7 @@ const PLANS = [
   { id: "plan-0017", vendor: "Google", plan: "Google AI Pro", cat: "official", region: "intl", priceM: 19.99, priceY: 16.67, annualTotal: 199.99, cur: "USD", seat: false,
     quota: "4× Gemini 访问；AI Studio / Antigravity / Jules 扩展限额；超额可购 credits",
     models: "Gemini 应用、Google Antigravity 和 Google AI Studio 可用 Gemini 4 Neon。",
-    tools: "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules、Gemini CLI",
+    tools: "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules",
     note: "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；Gemini 4 Argon 只在 Gemini 应用与搜索 AI 模式中提供，Antigravity 与 API 不含",
     url: "https://one.google.com/about/google-ai-plans/" },
   { id: "plan-0018", fieldRefs: {"tools":"plan-0017"}, vendor: "Google", plan: "Google AI Ultra（5x）", cat: "official", region: "intl", priceM: 99.99, priceY: null, cur: "USD", seat: false,
@@ -372,24 +372,24 @@ const PLANS = [
     tools: "同 Ultra 5x",
     note: "30TB 存储、$100/月 GCP credits",
     url: "https://one.google.com/about/google-ai-plans/" },
-  { id: "plan-0020", vendor: "Google", plan: "Gemini CLI / Code Assist 个人免费版", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
-    quota: "Gemini CLI：1,000 次模型请求/日（60 次/分）；Code Assist：6,000 次代码补全 + 240 次 chat/日",
+  { id: "plan-0020", vendor: "Google", plan: "Gemini CLI / Code Assist 个人免费版（已下架）", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
+    quota: "历史个人免费额度已停止用于 Code Assist IDE 扩展和 Gemini CLI 的个人订阅登录。",
     models: "Gemini 3 系列（1M token 上下文）",
     tools: "Gemini CLI、VS Code 等 IDE 插件、Agent Mode",
-    note: "更高限额需 AI Pro/Ultra 订阅或 API 按量",
-    url: "https://codeassist.google/" },
-  { id: "plan-0021", vendor: "Google", plan: "Gemini Code Assist Standard", cat: "cloud", region: "intl", priceM: 22.8, priceY: 19, cur: "USD", seat: true,
+    note: "该个人订阅入口已于 2026-06-18 停止服务。Google 提供 Antigravity 迁移文档。",
+    url: "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals", availability: "retired" },
+  { id: "plan-0021", vendor: "Google", plan: "Gemini Code Assist Standard（老用户续费）", cat: "cloud", region: "intl", priceM: 22.8, priceY: 19, cur: "USD", seat: true,
     quota: "Gemini CLI / Agent Mode：1,500 次模型请求/日",
-    models: "Gemini 2.5 → Gemini 3",
+    models: "支持限于 Gemini 3.x 系列。",
     tools: "IDE 插件、Gemini CLI、Agent Mode",
-    note: "年付 $19/user/月，月付 $22.80/user/月；Google Developer Program Premium（$299/年）内含",
-    url: "https://codeassist.google/" },
-  { id: "plan-0022", vendor: "Google", plan: "Gemini Code Assist Enterprise", cat: "cloud", region: "intl", priceM: 54, priceY: 45, cur: "USD", seat: true,
+    note: "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。",
+    url: "https://docs.cloud.google.com/gemini/docs/codeassist/sunset", renewalOnly: true },
+  { id: "plan-0022", vendor: "Google", plan: "Gemini Code Assist Enterprise（老用户续费）", cat: "cloud", region: "intl", priceM: 54, priceY: 45, cur: "USD", seat: true,
     quota: "Gemini CLI / Agent Mode：2,000 次模型请求/日",
-    models: "Gemini 2.5 → Gemini 3（Preview 通道陆续开放）",
+    models: "支持限于 Gemini 3.x 系列。",
     tools: "IDE 插件、Gemini CLI、Agent Mode、企业管理",
-    note: "年付 $45/user/月，月付 $54/user/月",
-    url: "https://codeassist.google/" },
+    note: "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。",
+    url: "https://docs.cloud.google.com/gemini/docs/codeassist/sunset", renewalOnly: true },
 
   { id: "plan-0023", vendor: "xAI", plan: "Grok Free", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false, freeCodingEntry: false,
     quota: "约 10 prompts / 2 小时（第三方观察口径）",
@@ -4353,6 +4353,16 @@ const PRICE_CHECKS = {
       "url": "https://aws.amazon.com/q/developer/pricing/",
       "evidence": "Amazon Q Developer offers two pricing tiers. Free Tier: Advanced capabilities at zero cost Pro Tier: Expanded limits $19/mo. per user; Included agentic requests (Q&A chat, agentic coding) 50 agentic requests per month Included (with limits) Amazon Q Developer transformation capability for Java upgrades * 1,000 lines of code per month 4,000 lines of code per month per user pooled at account level",
       "checkedAt": "2026-11-30"
+    },
+    "google-consumer-code-assist-retirement-20261130": {
+      "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+      "evidence": "2026-06-18 起，个人免费档与 Google AI Pro/Ultra 的订阅登录不再为 Code Assist IDE 和 Gemini CLI 提供额度。官方迁移入口为 Antigravity。",
+      "checkedAt": "2026-11-30"
+    },
+    "google-code-assist-subscription-sunset-20261130": {
+      "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+      "evidence": "Standard/Enterprise 自 2026-10-09 停售。既有合同可继续使用，年付及月付自动续订截止日分别为 2027-01-31、2027-12-31。现有支持限 Gemini 3.x。",
+      "checkedAt": "2026-11-30"
     }
   },
   "rows": {
@@ -4500,10 +4510,9 @@ const PRICE_CHECKS = {
       "status": "changed",
       "checkedAt": "2026-11-30",
       "sourceIds": [
-        "review-260383d8e14894c312",
-        "review-d99aae8cf67403a81d"
+        "google-consumer-code-assist-retirement-20261130"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "根据 Google 官方终止服务时间表复核订阅资格、工具和适用范围。"
     },
     "plan:plan-0018": {
       "status": "changed",
@@ -4526,27 +4535,27 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0020": {
       "status": "retired",
-      "checkedAt": "2026-10-09",
+      "checkedAt": "2026-11-30",
       "sourceIds": [
-        "google-cli-transition-20261009"
+        "google-consumer-code-assist-retirement-20261130"
       ],
-      "reason": "官方博客确认 2026-06-18 起 Gemini CLI 与 Code Assist IDE 扩展停止为免费个人用户服务，原 1,000 次/日的个人免费档已停止；Standard/Enterprise 与付费 API Key 不受影响。"
+      "reason": "根据 Google 官方终止服务时间表复核订阅资格、工具和适用范围。"
     },
     "plan:plan-0021": {
-      "status": "verified",
-      "checkedAt": "2026-10-04",
+      "status": "changed",
+      "checkedAt": "2026-11-30",
       "sourceIds": [
-        "google-codeassist"
+        "google-code-assist-subscription-sunset-20261130"
       ],
-      "reason": "与官方原币种标价核对；税费及地区实付以结账页为准。"
+      "reason": "根据 Google 官方终止服务时间表复核订阅资格、工具和适用范围。"
     },
     "plan:plan-0022": {
-      "status": "verified",
-      "checkedAt": "2026-10-04",
+      "status": "changed",
+      "checkedAt": "2026-11-30",
       "sourceIds": [
-        "google-codeassist"
+        "google-code-assist-subscription-sunset-20261130"
       ],
-      "reason": "与官方原币种标价核对；税费及地区实付以结账页为准。"
+      "reason": "根据 Google 官方终止服务时间表复核订阅资格、工具和适用范围。"
     },
     "plan:plan-0023": {
       "status": "changed",

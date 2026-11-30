@@ -5,15 +5,15 @@
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "793930fb41822305a81537c64a2bdc7b6289e3a1a2ccb28c5e95e1b0dfe9e2ef",
-    "history": "9dd0eebe96611f022d409e8f22c7e5718047e8373d520f24c14be7ded8b36297",
+    "data": "f9a5e7eaacf8a200b8a09ef94d68a7ceeb14b88066a41ad12a27a850aad45534",
+    "history": "d4a6fd91d0d140242f801d30a01128dd8c6daaa928862808109a70494475c703",
     "calendar": "bced3d4b5384091b1ff3b939935f223a0dff867864cd0ea4e37b8a13dfbadcd6"
   },
   "summary": {
     "total": 295,
     "verified": 255,
     "unverified": 24,
-    "stale": 214
+    "stale": 211
   },
   "records": [
     {
@@ -239,7 +239,7 @@
       "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://one.google.com/about/google-ai-plans/?hl=en_US"
+        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
       ],
       "ageDays": 0,
       "stale": false
@@ -274,40 +274,40 @@
       "id": "plan-0020",
       "kind": "plan",
       "vendor": "Google",
-      "name": "Gemini CLI / Code Assist 个人免费版",
-      "checkedAt": "2026-10-09",
+      "name": "Gemini CLI / Code Assist 个人免费版（已下架）",
+      "checkedAt": "2026-11-30",
       "status": "retired",
       "sourceUrls": [
-        "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
+        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
       ],
-      "ageDays": 52,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0021",
       "kind": "plan",
       "vendor": "Google",
-      "name": "Gemini Code Assist Standard",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "name": "Gemini Code Assist Standard（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://codeassist.google/"
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 57,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0022",
       "kind": "plan",
       "vendor": "Google",
-      "name": "Gemini Code Assist Enterprise",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "name": "Gemini Code Assist Enterprise（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://codeassist.google/"
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 57,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0023",
@@ -4657,6 +4657,39 @@
       "plan": "Pro+"
     },
     {
+      "changeId": "change-50296b1834d92f8e3bc89abe",
+      "id": "plan-0022",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Enterprise（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "plan",
+        "renewalOnly",
+        "url"
+      ],
+      "before": {
+        "models": "Gemini 2.5 → Gemini 3（Preview 通道陆续开放）",
+        "note": "年付 $45/user/月，月付 $54/user/月",
+        "plan": "Gemini Code Assist Enterprise",
+        "renewalOnly": null,
+        "url": "https://codeassist.google/"
+      },
+      "after": {
+        "models": "支持限于 Gemini 3.x 系列。",
+        "note": "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。",
+        "plan": "Gemini Code Assist Enterprise（老用户续费）",
+        "renewalOnly": true,
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      },
+      "plan": "Gemini Code Assist Enterprise（老用户续费）"
+    },
+    {
       "changeId": "change-532355a10b8f41bee4babed5",
       "id": "plan-0046",
       "kind": "plan",
@@ -4703,6 +4736,39 @@
         "quota": "28,000 credits/5 小时，140,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 10.14～20.28 亿 tokens。"
       },
       "plan": "GLM Coding V3 Max"
+    },
+    {
+      "changeId": "change-54a6999457a336dc6417a30a",
+      "id": "plan-0021",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Standard（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "plan",
+        "renewalOnly",
+        "url"
+      ],
+      "before": {
+        "models": "Gemini 2.5 → Gemini 3",
+        "note": "年付 $19/user/月，月付 $22.80/user/月；Google Developer Program Premium（$299/年）内含",
+        "plan": "Gemini Code Assist Standard",
+        "renewalOnly": null,
+        "url": "https://codeassist.google/"
+      },
+      "after": {
+        "models": "支持限于 Gemini 3.x 系列。",
+        "note": "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。",
+        "plan": "Gemini Code Assist Standard（老用户续费）",
+        "renewalOnly": true,
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      },
+      "plan": "Gemini Code Assist Standard（老用户续费）"
     },
     {
       "changeId": "change-5a22238f51d67789aa19e5df",
@@ -5178,6 +5244,27 @@
         "quota": "每月含 $5 托管模型用量；超出按量计费，编辑预测不限次数。"
       },
       "plan": "Pro"
+    },
+    {
+      "changeId": "change-897b5beec7be13fa49397b1a",
+      "id": "plan-0017",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules、Gemini CLI"
+      },
+      "after": {
+        "tools": "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules"
+      },
+      "plan": "Google AI Pro"
     },
     {
       "changeId": "change-8986155e2d8b2516237c4164",
@@ -5987,6 +6074,39 @@
         "quota": "每席每月 380 亿 Credits。"
       },
       "plan": "Token Plan 团队 Pro"
+    },
+    {
+      "changeId": "change-ec772b8c30d7a3a312981ac9",
+      "id": "plan-0020",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini CLI / Code Assist 个人免费版（已下架）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+      ],
+      "fields": [
+        "availability",
+        "note",
+        "plan",
+        "quota",
+        "url"
+      ],
+      "before": {
+        "availability": null,
+        "note": "更高限额需 AI Pro/Ultra 订阅或 API 按量",
+        "plan": "Gemini CLI / Code Assist 个人免费版",
+        "quota": "Gemini CLI：1,000 次模型请求/日（60 次/分）；Code Assist：6,000 次代码补全 + 240 次 chat/日",
+        "url": "https://codeassist.google/"
+      },
+      "after": {
+        "availability": "retired",
+        "note": "该个人订阅入口已于 2026-06-18 停止服务。Google 提供 Antigravity 迁移文档。",
+        "plan": "Gemini CLI / Code Assist 个人免费版（已下架）",
+        "quota": "历史个人免费额度已停止用于 Code Assist IDE 扩展和 Gemini CLI 的个人订阅登录。",
+        "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+      },
+      "plan": "Gemini CLI / Code Assist 个人免费版（已下架）"
     },
     {
       "changeId": "change-ec908c63c0ac8e6b27499f4c",
@@ -9379,7 +9499,7 @@
     {
       "vendor": "Google",
       "path": "feeds/google-ce770667.xml",
-      "changes": 9
+      "changes": 13
     },
     {
       "vendor": "HumanLayer",
