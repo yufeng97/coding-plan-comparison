@@ -17,7 +17,8 @@ try {
   const { createSSRApp } = await import('vue');
   const { renderToString } = await import('@vue/server-renderer');
   const context = {};
-  const rendered = await renderToString(createSSRApp(App), context);
+  /* The issue-template form is in a hidden view and becomes usable after the client mounts. */
+  const rendered = await renderToString(createSSRApp(App, { prerender: true }), context);
   fs.writeFileSync(process.argv[2], JSON.stringify({ rendered, teleports: context.teleports?.body || '' }));
 } finally {
   await server.close();
