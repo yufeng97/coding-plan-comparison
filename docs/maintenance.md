@@ -8,20 +8,22 @@ GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 A
 
 | 时间 | 工作流 | 内容 | 上线方式 |
 |---|---|---|---|
-| 08:17 | [每日资讯采集](../.github/workflows/news-collect.yml) | 无需 Claude 凭据，采集最近 14 天的资讯并保存待审队列、页面基线与报告 | 下载 artifact 后人工核实、提交与审核；采集本身不改正式数据、不发布 |
-| 08:30 | [每日数据更新](../.github/workflows/daily-data.yml) | 欧洲央行参考汇率、公开评测采集 | 汇率：完整 CI 通过后自动快进 `main` 并发布。评测：有变化时开 PR，维护者复核后合并 |
+| 08:17 | [每日资讯采集](../.github/workflows/news-collect.yml) | 无需 Claude 凭据，采集最近 14 天的资讯并保存待审队列、页面基线与报告 | 完整报告供复核，采集结束后触发每日数据更新 |
+| 资讯采集完成后 | [每日数据更新](../.github/workflows/daily-data.yml) | 官方编程新闻、欧洲央行参考汇率、公开评测采集 | 新闻索引与汇率：完整 CI 通过后自动快进 `main` 并发布。评测：有变化时开 PR，维护者复核后合并 |
 | 09:00 | [每日价格与资讯巡检](../.github/workflows/daily-inspection.yml)（可选） | 资讯采集；Claude Code 逐条核实官网并修改正式数据 | 开 PR，维护者复核后合并 |
 | `main` 的 CI 每次通过后 | [部署 GitHub Pages 与 Vercel](../.github/workflows/pages.yml) | 调用 [发布网站](../.github/workflows/deploy.yml)，检查、构建并发布同一提交 | 发布 GitHub Pages；配置 Vercel 凭据后同时发布主站 |
 
 工作流用 `GITHUB_TOKEN` 推送的提交，不会再触发 push 事件的 CI 与发布。所以每日工作流先推候选分支（`automation/*`），自己调用同一份 [CI](../.github/workflows/ci.yml) 检查这个提交，需要时再自己调用发布。
 
-### 新闻候选采集
+#官方新闻索引保留最近 100 条，只记录官方 RSS 或博客明确发布的编程标题、同源链接、来源及时间。数据更新读取触发它的 main 采集报告；手动运行使用最近 48 小时内的报告。单个来源失败时保留已有记录，第三方线索、页面变化和套餐权益进入人工复核队列。可在网站“重要动态”查看最近 8 条。重跑相同报告不会创建重复提交。
+
+## 新闻候选采集
 
 [每日资讯采集](../.github/workflows/news-collect.yml) 的 cron 为 `17 0 * * *`（UTC），即北京时间每天 08:17。将配置合入默认分支并启用 Actions 后即可定时运行，不依赖本机或 Claude/API 密钥。保留 `workflow_dispatch` 手动入口，`days` 可设为 1–365；定时触发使用 14 天滚动窗口，已有队列按 URL 去重，降低短暂延迟或失败造成漏采的风险。
 
 在 Actions 页选择「每日与手动采集 Coding Plan 资讯」并点 **Run workflow** 试运行。完成后从运行详情的 **Artifacts** 下载 `coding-plan-news-<run_id>-<run_attempt>`，里面包含 `latest.json`、`inbox.json`、`state.json`、`health.json`；如果隔离过损坏队列，还会保留 `news-corrupt/` 的原始文件。来源部分失败仍保留成功候选和报告，并把运行标为失败。
 
-采集结果只作为线索。维护者按下文的核实规则处理候选、修改正式数据，完成校验与 PR 审核后再合并发布。需要自动核实并起草 PR 时，再按下面的可选 Claude 巡检配置凭据。
+官网编程新闻与模型发布的标题和链接由每日数据更新同步。涉及价格、额度和套餐可用性的结论，维护者按下文规则核实、提交并审核。需要自动核实并起草 PR 时，再按下面的可选 Claude 巡检配置凭据。
 
 ### 汇率
 
