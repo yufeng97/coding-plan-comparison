@@ -242,7 +242,7 @@ const SOURCES: SourceGroup[] = [
 const UNCERTAIN: string[] = [
     "Freebuff 首页写 unlimited usage，当前 README 写有限访问每天 5 小时（VPN 或代理 4 小时）。付费档价格 README 未列。未确认中国大陆是否属于完整访问。隐私页 10-13 版本是否已在 11-12 生效，本次未重读。",
     "Kimchi Teams 的 $45 月 credits 是否按席位累计未说明，不能乘席位折算；企业档模型费按合同。HumanLayer 软件 sessions 不等于模型推理额度，三档均需自备账户/API。新收录三家的年付价及中国大陆购买资格未核实。",
-    "Amp Megawatt 正文的 agent 用量与定价卡片的自备模型文案存在差异，未推算固定 tokens；连接外部 ChatGPT/Claude 不会新增原订阅额度，Claude 仅覆盖 Claude Code 模式。OpenCode Muse Spark Contributor 与 Iceman Contributor Free 可能用于训练，非 ZDR。Gemini 4 Argon 的 50% 折扣至 2026-11-30，GLM-5.3 的更高额度至 2026-11-22，其后金额未公布。",
+    "Amp Megawatt 正文的 agent 用量与定价卡片的自备模型文案存在差异，未推算固定 tokens；连接外部 ChatGPT/Claude 不会新增原订阅额度，Claude 仅覆盖 Claude Code 模式。OpenCode 的可用模型取决于工作区地区与隐私设置，具体训练及保留条款见各模型的官方说明。",
     "价格逐条核查状态、核查日期与官网链接见来源栏；待核实历史价不参与推荐和排行，未列年付价不等于厂商不存在年付方案。",
     "图中黄色估算柱与额度表的≈估行采用已说明的假设，不能作为厂商承诺的 token 数；官方周 tokens 与请求数、积分和月池分开标注。",
     "汇率日期与官网原价核查日期分别记录；USD 按页面标注的参考汇率折算，INR 按同日 USD/CNY 与 USD/INR 交叉汇率换算，仅作人民币对比。",

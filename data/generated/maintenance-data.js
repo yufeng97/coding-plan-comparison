@@ -3,12 +3,12 @@
 var MAINTENANCE = {
   "schemaVersion": 1,
   "generatedAt": "2026-11-30",
-  "checkedThrough": "2026-11-20",
+  "checkedThrough": "2026-11-30",
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "55889c960582050b75af9c475c17e05755a6c8bea7cb2cc909b850e67569d72f",
-    "history": "bef0c832fd381f78add00ee00cbf4bdbc8e51e52ae0033e9bdfc1df7aaa2c08f",
+    "data": "230b98e9171ebdaedf44e5cad5b16a115f9cbbbd63700c6644a8fcb907bcdb7c",
+    "history": "02ea335befb7502f2603a26274cdfe26e0049f37b1d1d4ae91da9d56baf99542",
     "calendar": "6165b9fc21d59baba20934acad0d97be9c66b9b56a0cfcad400270841a3dfe68"
   },
   "summary": {
@@ -674,12 +674,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go",
-      "checkedAt": "2026-11-20",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://opencode.ai/docs/console/go/"
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 10,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -1337,13 +1338,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go Plus",
-      "checkedAt": "2026-11-20",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
         "https://opencode.ai/docs/console/go/",
         "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 10,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -4029,6 +4030,103 @@ var MAINTENANCE = {
     }
   ],
   "changes": [
+    {
+      "changeId": "change-24996081599c791b9342547c",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "逐模型月度美元上限：$15 档（Kimi K3、GLM-5.3、Haiku 5.5 等）、$30/$60 档、DeepSeek V4.1 Flash $80；Gemini 4 Argon Contributor 限时 2× 为 $60；5h=月度20%、周=50%、月=100%"
+      },
+      "after": {
+        "quota": "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。"
+      },
+      "plan": "OpenCode Go"
+    },
+    {
+      "changeId": "change-466d54eef60906d18c1c0529",
+      "id": "plan-0089",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "逐模型5h/周/月窗口：Kimi K3月$60、GLM-5.3月$120、GLM-5.3-Flash/K2.7 Code月$180、DeepSeek V4.1 Flash月$160；Argon Contributor 限时2×月$240。5h=20%、周=50%、月=100%"
+      },
+      "after": {
+        "quota": "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。"
+      },
+      "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-7241b5e90e51084d6f713a66",
+      "id": "plan-0089",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note",
+        "url"
+      ],
+      "before": {
+        "note": "$40/月，逐模型限额不同，不能笼统视为Go的3–4×；每工作区仅1名成员，Contributor模型的数据训练政策同Go；各模型适用上限不可相加",
+        "url": "https://opencode.ai/v2/docs/console/go/"
+      },
+      "after": {
+        "note": "订阅覆盖购买者与工作区 API key。各模型上限不同，Go Plus 相对于 Go 的用量倍数因模型而异。",
+        "url": "https://opencode.ai/docs/console/go/"
+      },
+      "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-93bb846d23c694f77db66f34",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "url"
+      ],
+      "before": {
+        "models": "GLM-5.3/Flash、Kimi K3/K2.7 Code、DeepSeek V4.1、Qwen3.8、MiniMax M3、Grok 4.7、GPT 6 Luna、Claude Haiku 5.5、Gemini 4 Argon Contributor 等；Step 5 Preview Free 等为限时免费",
+        "note": "独立订阅，$10/月；每工作区仅1名成员。Argon Contributor 的提示和补全可能用于 Google 模型训练，非 ZDR；2× 用量促销结束日未公布；各模型适用上限不可相加",
+        "url": "https://opencode.ai/v2/docs/console/go/"
+      },
+      "after": {
+        "models": "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5 等；部分模型受地区或工作区隐私设置限制。",
+        "note": "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。",
+        "url": "https://opencode.ai/docs/console/go/"
+      },
+      "plan": "OpenCode Go"
+    },
     {
       "changeId": "change-0a5cbc4f1fb5383d6ae2fa77",
       "id": "plan-0040",
@@ -8025,7 +8123,7 @@ var MAINTENANCE = {
     {
       "vendor": "OpenCode (Anomaly/SST)",
       "path": "feeds/opencode-anomaly-sst-b37c3c66.xml",
-      "changes": 7
+      "changes": 11
     },
     {
       "vendor": "OpenRouter",

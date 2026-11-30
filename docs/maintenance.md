@@ -9,13 +9,13 @@ GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 A
 | 时间 | 工作流 | 内容 | 上线方式 |
 |---|---|---|---|
 | 08:17 | [每日资讯采集](../.github/workflows/news-collect.yml) | 无需 Claude 凭据，采集最近 14 天的资讯并保存待审队列、页面基线与报告 | 完整报告供复核，采集结束后触发每日数据更新 |
-| 资讯采集完成后 | [每日数据更新](../.github/workflows/daily-data.yml) | 官方编程新闻、欧洲央行参考汇率、公开评测采集 | 新闻索引与汇率：完整 CI 通过后自动快进 `main` 并发布。评测：有变化时开 PR，维护者复核后合并 |
+| 资讯采集完成后 | [每日数据更新](../.github/workflows/daily-data.yml) | 官方编程新闻、OpenCode 核价、欧洲央行参考汇率、公开评测采集 | 新闻、已适配的核价与汇率：完整 CI 通过后自动快进 `main` 并发布。评测：有变化时开 PR，维护者复核后合并 |
 | 09:00 | [每日价格与资讯巡检](../.github/workflows/daily-inspection.yml)（可选） | 资讯采集；Claude Code 逐条核实官网并修改正式数据 | 开 PR，维护者复核后合并 |
 | `main` 的 CI 每次通过后 | [部署 GitHub Pages 与 Vercel](../.github/workflows/pages.yml) | 调用 [发布网站](../.github/workflows/deploy.yml)，检查、构建并发布同一提交 | 发布 GitHub Pages；配置 Vercel 凭据后同时发布主站 |
 
 工作流用 `GITHUB_TOKEN` 推送的提交，不会再触发 push 事件的 CI 与发布。所以每日工作流先推候选分支（`automation/*`），自己调用同一份 [CI](../.github/workflows/ci.yml) 检查这个提交，需要时再自己调用发布。
 
-#官方新闻索引保留最近 100 条，只记录官方 RSS 或博客明确发布的编程标题、同源链接、来源及时间。数据更新读取触发它的 main 采集报告；手动运行使用最近 48 小时内的报告。单个来源失败时保留已有记录，第三方线索、页面变化和套餐权益进入人工复核队列。可在网站“重要动态”查看最近 8 条。重跑相同报告不会创建重复提交。
+官方新闻索引保留最近 100 条，只记录官方 RSS 或博客明确发布的编程标题、同源链接、来源及时间。数据更新读取触发它的 main 采集报告；手动运行使用最近 48 小时内的报告。单个来源失败时保留已有记录，第三方线索、页面变化和未接入自动核价的套餐权益进入人工复核队列。可在网站“重要动态”查看最近 8 条。重跑相同报告不会创建重复提交。
 
 ## 新闻候选采集
 
@@ -23,7 +23,13 @@ GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 A
 
 在 Actions 页选择「每日与手动采集 Coding Plan 资讯」并点 **Run workflow** 试运行。完成后从运行详情的 **Artifacts** 下载 `coding-plan-news-<run_id>-<run_attempt>`，里面包含 `latest.json`、`inbox.json`、`state.json`、`health.json`；如果隔离过损坏队列，还会保留 `news-corrupt/` 的原始文件。来源部分失败仍保留成功候选和报告，并把运行标为失败。
 
-官网编程新闻与模型发布的标题和链接由每日数据更新同步。涉及价格、额度和套餐可用性的结论，维护者按下文规则核实、提交并审核。需要自动核实并起草 PR 时，再按下面的可选 Claude 巡检配置凭据。
+官网编程新闻与模型发布的标题和链接由每日数据更新同步。OpenCode 的自动核价范围见下节。其余价格、额度和套餐可用性由维护者按下文规则核实。需要自动核实并起草 PR 时，再按下面的可选 Claude 巡检配置凭据。
+
+### OpenCode Go 与 Go Plus 自动核价
+
+每日数据更新运行 `npm run pricing:official`，从[官方订阅文档](https://opencode.ai/docs/console/go/)读取 Go 和 Go Plus 的常规美元月费、5 小时及每周窗口，从[官方模型接口](https://opencode.ai/inference/go/v1/models)读取 GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的当期月度美元上限。各模型共享一个额度。Go Teams、年付价、优惠、其他模型与厂商仍走人工核查。
+
+出现差异时，脚本按永久 ID 核对厂商、档位和计费单位，用增量核价同步器记录新旧值、官方 URL 和采集时间。完整 CI 通过后自动合入并发布。事后在当天的 Actions 候选提交中查看 `data/audit/pricing-incremental-*.json` 和 `data/audit/change-history.json` 即可复核。两处来源无法核实或条款格式变化时，本轮 OpenCode 数据保留原值，来源健康作业报错。重复核查同样的事实不会创建提交。Cursor 可继续为其他变更提供候选 PR。
 
 ### 汇率
 

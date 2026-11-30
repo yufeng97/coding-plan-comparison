@@ -19,6 +19,7 @@
     "test:tools": "node tests/scripts/test-tools.js",
     "news:collect": "node scripts/news/collect-news.js",
     "news:review": "node scripts/news/review-news.js",
+    "pricing:official": "node scripts/build/update-official-go.js",
     "pricing:sync": "node scripts/build/sync-pricing-audit.js",
     "maintenance:build": "node scripts/maintenance/build-maintenance.js",
     "rates:update": "node scripts/build/update-rates.js",
