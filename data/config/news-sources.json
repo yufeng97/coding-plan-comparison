@@ -109,10 +109,10 @@
       "id": "zai-model-news",
       "name": "Z.ai 官方模型博客",
       "kind": "blog",
-      "url": "https://autoclaw.z.ai/blog/model/",
+      "url": "https://autoclaw.z.ai/en/blog/model/",
       "authority": "official",
       "articlePaths": [
-        "^/blog/model/[^/]+/?$"
+        "^/(?:en/)?blog/model/[^/]+/?$"
       ],
       "keywords": [
         "GLM"
@@ -253,9 +253,9 @@
     },
     {
       "id": "kimi-code",
-      "name": "Kimi Code 官方产品页",
+      "name": "Kimi Code 官方更新日志",
       "kind": "page",
-      "url": "https://www.kimi.com/code",
+      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
       "authority": "official"
     },
     {
