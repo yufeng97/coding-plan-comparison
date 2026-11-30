@@ -57,7 +57,7 @@ test("选 Cursor 时自家订阅卡来自 X Subscription：复杂任务优先能
   assert.match(card()!.textContent!, /Cursor 自家订阅，模型与额度由 xAI 提供/);
   assert.match(card()!.textContent!, /复杂任务模型在按量池/);
   assert.match(card()!.textContent!, /X Subscription 承载/);
-  Object.assign(app.pickerState, { budget: "200" });
+  Object.assign(app.pickerState, { budget: String(Math.floor(app.pickerMonthlyCNY(own.plan) / 2)) });
   await page.settle();
   const tight = app.ownVendorPlan("xAI")!;
   assert.equal(tight.plan.id, "plan-0215", "预算放不下时仍给能按量用旗舰的档作参考");
