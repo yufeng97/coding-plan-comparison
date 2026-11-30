@@ -23,7 +23,7 @@ GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 A
 
 在 Actions 页选择「每日与手动采集 Coding Plan 资讯」并点 **Run workflow** 试运行。完成后从运行详情的 **Artifacts** 下载 `coding-plan-news-<run_id>-<run_attempt>`，里面包含 `latest.json`、`inbox.json`、`state.json`、`health.json`；如果隔离过损坏队列，还会保留 `news-corrupt/` 的原始文件。来源部分失败仍保留成功候选和报告，并把运行标为失败。
 
-采集结果只作为线索。维护者按下文的核实规则处理候选、修改正式数据，完成校验与 PR 审核后再合并发布。需要自动核实并起草 PR 时，再按下面的可选 Claude 巡检配置凭据。
+官网编程新闻与模型发布的标题和链接由每日数据更新同步。涉及价格、额度和套餐可用性的结论，维护者按下文规则核实、提交并审核。需要自动核实并起草 PR 时，再按下面的可选 Claude 巡检配置凭据。
 
 ### 汇率
 

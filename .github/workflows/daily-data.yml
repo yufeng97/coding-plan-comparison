@@ -147,6 +147,7 @@ jobs:
       - name: 写入运行摘要
         if: always()
         env:
+          NEWS: ${{ steps.news.outcome }}
           RATES: ${{ steps.rates.outcome }}
           RATES_SHA: ${{ steps.rates-commit.outputs.sha }}
           BENCH: ${{ steps.bench.outcome }}
@@ -155,6 +156,7 @@ jobs:
         run: |
           {
             echo "## 每日数据更新"
+            echo "- 官方编程新闻：${NEWS}"
             echo "- 汇率：${RATES}${RATES_SHA:+，候选 \`$RATES_SHA\`}"
             echo "- 公开评测采集：${BENCH}${BENCH_SHA:+，候选 \`$BENCH_SHA\`}"
             if [ -f "$SUMMARY" ]; then echo; cat "$SUMMARY"; fi
@@ -267,7 +269,7 @@ jobs:
             fi
             if [ -n "$RATES_SHA" ] && [ "$RATES_LANDED" != true ]; then
               echo
-              echo "注意：本 PR 还包含同一次运行中未能合入 main 的汇率更新提交。"
+              echo "注意：本 PR 还包含同一次运行中未能合入 main 的新闻或汇率更新提交。"
             fi
             echo
             git log -1 --format=%b HEAD
@@ -300,7 +302,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: 汇率接口失败或评测来源连续失败时标记本次运行失败
+      - name: 检查新闻导入、汇率与评测来源健康
         env:
           UPDATE: ${{ needs.update.result }}
           NEWS: ${{ needs.update.outputs.news_outcome }}

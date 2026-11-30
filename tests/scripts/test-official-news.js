@@ -21,6 +21,8 @@ for (const patch of [{ dateMeaning: "feed-update" }, { dateStatus: "missing" }, 
   { sourceId: "unknown" }, { publishedAt: "2027-01-01" }, { title: "A new office" }]) {
   assert.deepEqual(apply({ ...report, candidates: [{ ...candidate, variants: [{ ...copy, ...patch }] }] }), empty);
 }
+assert.equal(apply({ ...report, candidates: [{ ...candidate, variants: [{ ...copy, title: "Introducing GPT-6.2 Astra and Sol" }] }] }).items.length, 1);
+assert.deepEqual(apply({ ...report, candidates: [{ ...candidate, variants: [{ ...copy, title: "Other research with GPT-6" }] }] }), empty);
 for (const bad of ["https://example.org.invalid/one", "http://example.org/a", "https://user@example.org/a"]) {
   assert.deepEqual(apply({ ...report, candidates: [{ ...candidate, url: bad }] }), empty);
 }
