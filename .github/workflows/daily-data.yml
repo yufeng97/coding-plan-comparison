@@ -1,14 +1,16 @@
 name: 每日数据更新
 
-# 北京时间每天 08:30 运行（GitHub 定时任务在高峰期可能延迟），也可在 Actions 页手动运行。
+# 每日资讯采集完成后，读取同一次运行的报告。手动运行可使用最近一次完成的 main 采集。
 # 1. 欧洲央行参考汇率：页面显示的 USD/CNY 变化，或现有汇率满 7 天时更新。候选提交推到 automation/rates，
 #    跑与 PR 相同的完整 CI（Linux / Windows、三种浏览器），通过后快进合入 main，再发布到 GitHub Pages 与 Vercel。
 # 2. 公开评测：从固定官方榜单采集；成绩有新增、变化或撤回时生成候选推到 automation/benchmarks 并开 PR。
 #    按维护手册，评测变化须由维护者核对官方榜单后合并；合并后照常走 CI 与发布。
 # 价格、套餐与资讯要逐条核对官网原文，见 daily-inspection.yml。
 on:
-  schedule:
-    - cron: "30 0 * * *"
+  workflow_run:
+    workflows: ["每日与手动采集 Coding Plan 资讯"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,20 +28,27 @@ defaults:
 jobs:
   update:
     name: 准备汇率与评测候选
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.head_repository.full_name == github.repository &&
+      contains(fromJSON('["schedule","workflow_dispatch"]'), github.event.workflow_run.event)))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       # 只推送 automation/* 候选分支；main 由 land 作业在完整 CI 通过后快进。
       contents: write
+      actions: read
     outputs:
       rates_sha: ${{ steps.rates-commit.outputs.sha }}
       bench_sha: ${{ steps.bench-commit.outputs.sha }}
+      news_outcome: ${{ steps.news.outcome }}
       rates_outcome: ${{ steps.rates.outcome }}
       bench_outcome: ${{ steps.bench.outcome }}
       bench_failures: ${{ steps.bench-health.outputs.max }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
@@ -51,23 +60,44 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      - name: 导入本次报告中的官方编程新闻
+        id: news
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEWS_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          run="$NEWS_RUN_ID"
+          if [ -z "$run" ]; then
+            run=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/news-collect.yml/runs" \
+              -f branch=main -f status=completed -f per_page=20 \
+              --jq '[.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch")][0].id // empty')
+          fi
+          test -n "$run"
+          read -r attempt started < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.run_attempt,.run_started_at] | @tsv')
+          if (( $(date +%s) - $(date -d "$started" +%s) > 172800 )); then echo "::error::最近的资讯采集超过 48 小时"; exit 1; fi
+          gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "coding-plan-news-$run-$attempt" --dir "$RUNNER_TEMP/news-report"
+          node scripts/news/official-index.js "$RUNNER_TEMP/news-report/news/latest.json" "$started"
+
       - name: 更新欧洲央行参考汇率（失败时一分钟后重试一次）
         id: rates
         continue-on-error: true
         run: npm run rates:update -- --stale-days 7 || { sleep 60; npm run rates:update -- --stale-days 7; }
-      - name: 汇率有变化时重建派生数据并推送候选
+      - name: 提交官方新闻与汇率的变化
         id: rates-commit
-        if: steps.rates.outcome == 'success'
+        env:
+          RATES: ${{ steps.rates.outcome }}
+          NEWS: ${{ steps.news.outcome }}
         run: |
-          if git diff --quiet -- data/sources/data.js; then echo "汇率无需更新"; exit 0; fi
-          npm run maintenance:build -- --as-of "$(TZ=Asia/Shanghai date +%F)"
-          npm run catalog:build
-          npm run readme:build
-          asof=$(sed -n 's/^  rateAsOf: "\([0-9-]*\)",$/\1/p' data/sources/data.js)
-          usd=$(sed -n 's/^const RATE_USD_CNY = \([0-9.]*\);$/\1/p' data/sources/data.js)
-          git add data/sources/data.js data/generated data/audit/change-history.json src/generated README.md README.en.md
-          git commit -q -m "chore(data): 参考汇率更新至 $asof（1 USD ≈ $usd CNY）" \
-            -m "欧洲央行参考汇率经 Frankfurter 获取，由每日数据更新工作流在完整 CI 通过后合入 main。"
+          if [ "$RATES" = success ] && ! git diff --quiet -- data/sources/data.js; then
+            npm run maintenance:build -- --as-of "$(TZ=Asia/Shanghai date +%F)"
+            npm run catalog:build
+            npm run readme:build
+            git add data/sources/data.js data/generated data/audit/change-history.json src/generated README.md README.en.md
+          fi
+          if [ "$NEWS" = success ]; then git add data/news/official.json; fi
+          if git diff --cached --quiet; then echo "官方新闻与汇率无需更新"; exit 0; fi
+          git commit -q -m "chore(data): 更新官方编程新闻与参考汇率 $(TZ=Asia/Shanghai date +%F)"
           git push --force origin HEAD:refs/heads/automation/rates
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
@@ -131,7 +161,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   verify-rates:
-    name: 汇率候选完整 CI
+    name: 新闻与汇率候选完整 CI
     needs: update
     if: ${{ !cancelled() && needs.update.outputs.rates_sha != '' }}
     permissions:
@@ -141,7 +171,7 @@ jobs:
       ref: ${{ needs.update.outputs.rates_sha }}
 
   land:
-    name: 汇率合入 main
+    name: 新闻与汇率合入 main
     needs: [update, verify-rates]
     if: ${{ !cancelled() && needs.verify-rates.result == 'success' }}
     runs-on: ubuntu-latest
@@ -165,16 +195,16 @@ jobs:
           if result=$(gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/main" -f sha="$SHA" -F force=false 2>&1); then
             echo "landed=true" >> "$GITHUB_OUTPUT"
             gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/automation/rates" > /dev/null || true
-            echo "汇率更新已合入 main：\`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "每日数据已合入 main：\`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
           elif printf '%s' "$result" | grep -qi "fast forward"; then
-            echo "::warning title=汇率未合入::main 在本次运行期间已前进，候选不能快进；明天会基于新的 main 重新生成"
+            echo "::warning title=每日数据未合入::main 在本次运行期间已前进，候选不能快进；明天会基于新的 main 重新生成"
           else
-            echo "::error title=汇率未合入::$result"
+            echo "::error title=每日数据未合入::$result"
             exit 1
           fi
 
   deploy:
-    name: 发布汇率更新
+    name: 发布新闻与汇率更新
     needs: [update, land]
     if: ${{ !cancelled() && needs.land.outputs.landed == 'true' }}
     # 与 pages.yml 共用发布队列。
@@ -273,6 +303,7 @@ jobs:
       - name: 汇率接口失败或评测来源连续失败时标记本次运行失败
         env:
           UPDATE: ${{ needs.update.result }}
+          NEWS: ${{ needs.update.outputs.news_outcome }}
           RATES: ${{ needs.update.outputs.rates_outcome }}
           BENCH: ${{ needs.update.outputs.bench_outcome }}
           FAILURES: ${{ needs.update.outputs.bench_failures }}
@@ -280,6 +311,7 @@ jobs:
           if [ "$UPDATE" = skipped ]; then echo "只在 main 上运行"; exit 0; fi
           status=0
           if [ "$UPDATE" != success ]; then echo "::error::准备候选作业未成功（$UPDATE）"; status=1; fi
+          if [ "$NEWS" != success ]; then echo "::error::官方新闻导入失败，请检查本次采集报告"; status=1; fi
           if [ "$RATES" = failure ]; then echo "::error::汇率接口两次请求均失败"; status=1; fi
           if [ "$BENCH" = failure ]; then
             if [ "${FAILURES:-0}" -ge 2 ]; then echo "::error::公开评测来源已连续失败 ${FAILURES} 次"; status=1
