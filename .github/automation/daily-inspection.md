@@ -69,6 +69,8 @@
 - `data/audit/change-history.json`
 - `data/generated/`
 - `src/generated/catalog.ts`
+- `src/generated/dynamics.ts`
+- `src/generated/sources.ts`
 - `data/config/news-sources.json`
 - `data/config/review-calendar.json`
 - `CHANGES.md`、`README.md`、`README.en.md`
