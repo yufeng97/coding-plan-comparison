@@ -56,9 +56,9 @@ GitHub Actions updates and publishes the data on a schedule (times are Beijing t
 
 - **08:17, news candidates** ([news-collect.yml](.github/workflows/news-collect.yml)):
   - No Claude credentials are required. It collects the past 14 days of news and preserves the queue, page baselines and source health; the window can also be set for a manual run.
-  - Reports are available as run artifacts. Collection does not edit published data or deploy the site; a maintainer verifies, submits, reviews and merges changes.
-- **08:30, exchange rates and benchmarks** ([daily-data.yml](.github/workflows/daily-data.yml)):
-  - When the European Central Bank reference rate changes, the full CI (Linux and Windows, three browsers) runs on a candidate branch first. Once it passes, the update is merged into `main` and published automatically.
+  - Download the full report from the run artifacts. Dated programming headlines from configured official feeds and blogs enter the [news index](data/news/official.json).
+- **After collection, news, exchange rates and benchmarks** ([daily-data.yml](.github/workflows/daily-data.yml)):
+  - When the news index or European Central Bank reference rate changes, the full CI (Linux and Windows, three browsers) runs on a candidate branch first. Once it passes, the update is merged into `main` and published automatically.
   - Public benchmarks are collected from fixed official leaderboards. When scores are added, changed or withdrawn, a PR is opened for the maintainer to check and merge.
 - **09:00, prices and news** ([daily-inspection.yml](.github/workflows/daily-inspection.yml); optional, needs Claude credentials):
   - Claude Code collects news and opens the official pages to verify prices, plans and model releases one by one. It edits only data files, then opens a PR.
@@ -250,5 +250,5 @@ The root `tsconfig.json` lets editors pick the right type configuration for appl
 ## Disclaimer
 
 <!-- readme-stats:rates -->
-Quota units differ between vendors (prompts per 5 hours, tokens per week, requests per day, credits), so they cannot be compared directly; the tables keep the official wording. US dollar prices are converted at 1 USD ≈ 6.67 CNY and Indian rupee prices at 1 INR ≈ 0.070580 CNY (both from the 2026-11-05 European Central Bank reference rates), for chart comparison only. Exports keep both rates with their values, dates and source. Prices follow the vendors' changes; check the official site before buying.
+Quota units differ between vendors (prompts per 5 hours, tokens per week, requests per day, credits), so they cannot be compared directly; the tables keep the official wording. US dollar prices are converted at 1 USD ≈ 6.65 CNY and Indian rupee prices at 1 INR ≈ 0.071553 CNY (both from the 2026-11-27 European Central Bank reference rates), for chart comparison only. Exports keep both rates with their values, dates and source. Prices follow the vendors' changes; check the official site before buying.
 <!-- /readme-stats:rates -->

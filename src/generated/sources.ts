@@ -145,8 +145,8 @@ const SOURCES: SourceGroup[] = [
             "https://www.tencentcloud.com/products/acc",
             "https://www.huaweicloud.com/product/codearts.html",
         ] },
-    { group: "汇率参考（2026-11-05）", urls: [
-            "https://api.frankfurter.dev/v1/2026-11-05?base=USD&symbols=CNY,INR",
+    { group: "汇率参考（2026-11-27）", urls: [
+            "https://api.frankfurter.dev/v1/2026-11-27?base=USD&symbols=CNY,INR",
         ] },
     { group: "智谱 BigModel GLM Coding Plan", urls: [
             "https://docs.bigmodel.cn/cn/coding-plan/overview.md",
