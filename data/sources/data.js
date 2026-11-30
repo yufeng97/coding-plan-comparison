@@ -1292,7 +1292,7 @@ const PLANS = [
 
   /* ---------- 云厂商企业级服务（国际） ---------- */
   { id: "plan-0144", vendor: "AWS", plan: "Amazon Q Developer Free", cat: "cloud", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
-    quota: "50 次 agentic 请求/月；Java 代码转换 1,000 行/月",
+    quota: "50 次 agentic 请求/月；Java 代码转换 1,000 行/月。",
     models: "Amazon Q（AWS 自研）",
     tools: "IDE 插件、CLI、控制台",
     note: "永久免费层；无管理面板与 IP 赔偿",
@@ -1711,14 +1711,14 @@ const PLANS = [
   /* ---- 腾讯云 LKEAP Coding Plan（API 套餐） ---- */
   { id: "plan-0202", vendor: "腾讯云（LKEAP 知识引擎）", plan: "腾讯云 Coding Plan Lite", cat: "cloud", region: "cn", priceM: 40, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h",
-    quota: "每 5 小时最多约 1,200 次请求 + 每周约 9,000 次 + 每订阅月约 18,000 次",
+    quota: "每 5 小时：最多约 1,200 次请求；每周：最多约 9,000 次请求；每订阅月：最多约 18,000 次请求",
     models: "官方文档仍列 HY 2.0 Instruct、tc-code-latest（Auto）、GLM-5、kimi-k2.5、MiniMax-M2.5；额度对照已改用 Hy3 / Hy4-preview（HY2 不再作为对照模型）",
     tools: "CodeBuddy Code、OpenClaw、Claude Code、Cursor（api.lkeap.cloud.tencent.com/coding 接入）",
     note: "腾讯官方 Coding Plan 文档公开目录价；仅供个人在支持编程工具中使用，严禁非交互式自建 API 调用；实际库存及活动以下单页为准。",
     url: "https://cloud.tencent.com/document/product/1823/130092" },
   { id: "plan-0203", fieldRefs: {"models":"plan-0202","tools":"plan-0202"}, vendor: "腾讯云（LKEAP 知识引擎）", plan: "腾讯云 Coding Plan Pro", cat: "cloud", region: "cn", priceM: 200, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h",
-    quota: "每 5 小时最多约 6,000 次请求 + 每周约 45,000 次 + 每订阅月约 90,000 次",
+    quota: "每 5 小时：最多约 6,000 次请求；每周：最多约 45,000 次请求；每订阅月：最多约 90,000 次请求",
     models: "同 Lite 档",
     tools: "同 Lite 档",
     note: "腾讯官方 Coding Plan 文档公开目录价；仅供个人在支持编程工具中使用，严禁非交互式自建 API 调用；实际库存及活动以下单页为准。",
@@ -4338,6 +4338,21 @@ const PRICE_CHECKS = {
       "url": "https://docs.bigmodel.cn/cn/coding-plan/overview.md",
       "evidence": "各自地区的套餐概览中列明 Flash 限时抵扣的起止日和减半规则。",
       "checkedAt": "2026-11-30"
+    },
+    "official-a7ee867e07e3995c53e6": {
+      "url": "https://cloud.tencent.com/document/product/1823/130092",
+      "evidence": "Lite | 40元/月 | 每 5 小时：最多约 1,200 次请求 每周：最多约 9,000 次请求 每订阅月：最多约 18,000 次请求",
+      "checkedAt": "2026-11-30"
+    },
+    "official-c274e2bcc1b8855bdaea": {
+      "url": "https://cloud.tencent.com/document/product/1823/130092",
+      "evidence": "Pro | 200元/月 | 每 5 小时：最多约 6,000 次请求 每周：最多约 45,000 次请求 每订阅月：最多约 90,000 次请求",
+      "checkedAt": "2026-11-30"
+    },
+    "official-5f5406a4369bb1e94571": {
+      "url": "https://aws.amazon.com/q/developer/pricing/",
+      "evidence": "Amazon Q Developer offers two pricing tiers. Free Tier: Advanced capabilities at zero cost Pro Tier: Expanded limits $19/mo. per user; Included agentic requests (Q&A chat, agentic coding) 50 agentic requests per month Included (with limits) Amazon Q Developer transformation capability for Java upgrades * 1,000 lines of code per month 4,000 lines of code per month per user pooled at account level",
+      "checkedAt": "2026-11-30"
     }
   },
   "rows": {
@@ -5680,12 +5695,12 @@ const PRICE_CHECKS = {
       "reason": "Enterprise 展示 Custom，seat 上限由合同约定。"
     },
     "plan:plan-0144": {
-      "status": "verified",
-      "checkedAt": "2026-10-04",
+      "status": "changed",
+      "checkedAt": "2026-11-30",
       "sourceIds": [
-        "tools-aws-q-pricing"
+        "official-5f5406a4369bb1e94571"
       ],
-      "reason": "永久免费层与旧 0 价一致；免费层有额度边界。"
+      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
     },
     "plan:plan-0145": {
       "status": "verified",
@@ -6206,20 +6221,20 @@ const PRICE_CHECKS = {
       "reason": "官网明确个人标准版Free免费，首次注册5000积分；免费权益有限，不混同Pro/Max付费额度。"
     },
     "plan:plan-0202": {
-      "status": "verified",
-      "checkedAt": "2026-10-04",
+      "status": "changed",
+      "checkedAt": "2026-11-30",
       "sourceIds": [
-        "cn-lkeap-plan"
+        "official-a7ee867e07e3995c53e6"
       ],
-      "reason": "已找到原api.lkeap产品对应最新官方TokenHub文档，40/200元为目录原价；历史促销不作当前价格。"
+      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
     },
     "plan:plan-0203": {
-      "status": "verified",
-      "checkedAt": "2026-10-04",
+      "status": "changed",
+      "checkedAt": "2026-11-30",
       "sourceIds": [
-        "cn-lkeap-plan"
+        "official-c274e2bcc1b8855bdaea"
       ],
-      "reason": "已找到原api.lkeap产品对应最新官方TokenHub文档，40/200元为目录原价；历史促销不作当前价格。"
+      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
     },
     "plan:plan-0204": {
       "status": "verified",

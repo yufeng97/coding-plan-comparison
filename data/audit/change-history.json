@@ -879,6 +879,27 @@
       "plan": "OpenCode Go Plus"
     },
     {
+      "changeId": "change-752b40da6a6c10304df1224c",
+      "id": "plan-0203",
+      "kind": "plan",
+      "vendor": "腾讯云（LKEAP 知识引擎）",
+      "name": "腾讯云 Coding Plan Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1823/130092"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "每 5 小时最多约 6,000 次请求 + 每周约 45,000 次 + 每订阅月约 90,000 次"
+      },
+      "after": {
+        "quota": "每 5 小时：最多约 6,000 次请求；每周：最多约 45,000 次请求；每订阅月：最多约 90,000 次请求"
+      },
+      "plan": "腾讯云 Coding Plan Pro"
+    },
+    {
       "changeId": "change-79b74f8022a661b1c591bf91",
       "id": "plan-0233",
       "kind": "plan",
@@ -1276,6 +1297,27 @@
       "plan": "Max"
     },
     {
+      "changeId": "change-9721ef2c8b3f8a3dba57a205",
+      "id": "plan-0144",
+      "kind": "plan",
+      "vendor": "AWS",
+      "name": "Amazon Q Developer Free",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://aws.amazon.com/q/developer/pricing/"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "50 次 agentic 请求/月；Java 代码转换 1,000 行/月"
+      },
+      "after": {
+        "quota": "50 次 agentic 请求/月；Java 代码转换 1,000 行/月。"
+      },
+      "plan": "Amazon Q Developer Free"
+    },
+    {
       "changeId": "change-98b9ffbd67a5e1ddf869dc15",
       "id": "plan-0126",
       "kind": "plan",
@@ -1657,6 +1699,27 @@
         "quota": "每 5 小时 800 Flows；每月另有 2 次窗口重置。"
       },
       "plan": "Ultra"
+    },
+    {
+      "changeId": "change-d1ac32e60a948e1ef3b6f2bc",
+      "id": "plan-0202",
+      "kind": "plan",
+      "vendor": "腾讯云（LKEAP 知识引擎）",
+      "name": "腾讯云 Coding Plan Lite",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1823/130092"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "每 5 小时最多约 1,200 次请求 + 每周约 9,000 次 + 每订阅月约 18,000 次"
+      },
+      "after": {
+        "quota": "每 5 小时：最多约 1,200 次请求；每周：最多约 9,000 次请求；每订阅月：最多约 18,000 次请求"
+      },
+      "plan": "腾讯云 Coding Plan Lite"
     },
     {
       "changeId": "change-d4f553221c280f16902d8d68",
