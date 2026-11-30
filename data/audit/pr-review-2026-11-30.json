@@ -564,7 +564,8 @@
       "news": [
         {
           "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
-          "status": "待复核发布日期"
+          "status": "合入官方动态",
+          "dateEvidence": "OpenAI 英文发布页，Article 的 publicationDateText 为 November 17, 2026。"
         },
         {
           "url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
@@ -2105,7 +2106,8 @@
       "news": [
         {
           "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
-          "status": "待复核发布日期"
+          "status": "合入官方动态",
+          "dateEvidence": "OpenAI 英文发布页，Article 的 publicationDateText 为 November 17, 2026。"
         }
       ]
     },

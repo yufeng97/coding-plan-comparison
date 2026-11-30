@@ -2721,6 +2721,7 @@ const DYNAMICS = [
   {"date":"2026-11-23","text":"Z.ai 公布 GLM-5.4 接入 AutoClaw。","source":"AutoClaw 官方模型博客","url":"https://autoclaw.z.ai/blog/model/GLM-5.4/"},
   {"date":"2026-11-18","text":"Google 发布 Gemini 4 Neon。","source":"Google 官方博客 / Gemini API 定价 / GitHub 更新日志","url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"},
   {"date":"2026-11-18","text":"GitHub 公布 Gemini 4 Neon 接入 Copilot 的适用范围。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-18-gemini-4-neon-in-github-copilot"},
+  {"date":"2026-11-17","text":"OpenAI 发布 GPT-6.2 Astra 和 GPT-6.2 Sol。","source":"OpenAI 官方发布","url":"https://openai.com/index/introducing-gpt-6-2-astra-sol"},
   {"date":"2026-11-17","text":"GitHub 公布 GPT-6.2 Astra 和 GPT-6.2 Sol 接入 Copilot。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available"},
   {"date":"2026-11-17","text":"GitHub 公布 MAI Code 2 与 MAI Code 2 Flash 的 Copilot 使用资格。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot"},
   {"date":"2026-11-17","text":"GitHub 更新 Copilot Fusion 的可用范围和模型信息。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models"},
