@@ -25,7 +25,7 @@ defaults:
 
 env:
   # 每段不以点开头：排除 .. 与隐藏文件。tests/scripts/test-workflows.js 校验放行与拒绝的样例。
-  DATA_PATHS: '^(data/sources/data\.js|data/audit/incremental-[A-Za-z0-9._-]+\.json|data/audit/pricing-incremental-[A-Za-z0-9._-]+\.(json|csv)|data/audit/change-history\.json|data/generated/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*|src/generated/catalog\.ts|data/config/news-sources\.json|data/config/review-calendar\.json|CHANGES\.md|README\.md|README\.en\.md)$'
+  DATA_PATHS: '^(data/sources/data\.js|data/audit/incremental-[A-Za-z0-9._-]+\.json|data/audit/pricing-incremental-[A-Za-z0-9._-]+\.(json|csv)|data/audit/change-history\.json|data/generated/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*|src/generated/(catalog|dynamics|sources)\.ts|data/config/news-sources\.json|data/config/review-calendar\.json|CHANGES\.md|README\.md|README\.en\.md)$'
   CLAUDE_CODE_VERSION: 2.1.287
 
 jobs:
