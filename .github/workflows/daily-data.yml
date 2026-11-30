@@ -5,7 +5,7 @@ name: 每日数据更新
 #    跑与 PR 相同的完整 CI（Linux / Windows、三种浏览器），通过后快进合入 main，再发布到 GitHub Pages 与 Vercel。
 # 2. 公开评测：从固定官方榜单采集；成绩有新增、变化或撤回时生成候选推到 automation/benchmarks 并开 PR。
 #    按维护手册，评测变化须由维护者核对官方榜单后合并；合并后照常走 CI 与发布。
-# 3. OpenCode Go / Go Plus：核对固定官网套餐表和模型用量接口，价格与额度变化进入同一份候选 CI。
+# 3. 各厂商核价：读取登记的官方套餐表、API 定价及用量文档，价格与额度变化进入同一份候选 CI。
 on:
   workflow_run:
     workflows: ["每日与手动采集 Coding Plan 资讯"]
@@ -42,6 +42,7 @@ jobs:
       rates_sha: ${{ steps.rates-commit.outputs.sha }}
       bench_sha: ${{ steps.bench-commit.outputs.sha }}
       pricing_outcome: ${{ steps.pricing.outcome }}
+      pricing_failures: ${{ steps.pricing.outputs.failed_sources }}
       news_outcome: ${{ steps.news.outcome }}
       rates_outcome: ${{ steps.rates.outcome }}
       bench_outcome: ${{ steps.bench.outcome }}
@@ -86,7 +87,7 @@ jobs:
         id: rates
         continue-on-error: true
         run: npm run rates:update -- --stale-days 7 || { sleep 60; npm run rates:update -- --stale-days 7; }
-      - name: 核对 OpenCode Go 官方月费和额度
+      - name: 按厂商核对官方价格与额度
         id: pricing
         continue-on-error: true
         run: npm run pricing:official --silent || { sleep 15; npm run pricing:official --silent; }
@@ -320,6 +321,7 @@ jobs:
           UPDATE: ${{ needs.update.result }}
           NEWS: ${{ needs.update.outputs.news_outcome }}
           PRICING: ${{ needs.update.outputs.pricing_outcome }}
+          PRICING_FAILURES: ${{ needs.update.outputs.pricing_failures }}
           RATES: ${{ needs.update.outputs.rates_outcome }}
           BENCH: ${{ needs.update.outputs.bench_outcome }}
           FAILURES: ${{ needs.update.outputs.bench_failures }}
@@ -328,7 +330,7 @@ jobs:
           status=0
           if [ "$UPDATE" != success ]; then echo "::error::准备候选作业未成功（$UPDATE）"; status=1; fi
           if [ "$NEWS" != success ]; then echo "::error::官方新闻导入失败，请检查本次采集报告"; status=1; fi
-          if [ "$PRICING" != success ]; then echo "::error::OpenCode 官方核价失败，请查看核价步骤中的来源或字段"; status=1; fi
+          if [ "$PRICING" != success ] || [ "${PRICING_FAILURES:-0}" -gt 0 ]; then echo "::error::官方核价存在未核实来源（${PRICING_FAILURES:-未知}），详见核价日志；已核实来源独立进入候选"; status=1; fi
           if [ "$RATES" = failure ]; then echo "::error::汇率接口两次请求均失败"; status=1; fi
           if [ "$BENCH" = failure ]; then
             if [ "${FAILURES:-0}" -ge 2 ]; then echo "::error::公开评测来源已连续失败 ${FAILURES} 次"; status=1
