@@ -73,6 +73,7 @@ async function main() {
   await test("每日数据更新只在完整 CI 通过后快进 main，汇率参数可被脚本接受", () => {
     const daily = workflows["daily-data.yml"];
     assert.match(daily, /workflow_run:\n\s+workflows: \["每日与手动采集 Coding Plan 资讯"\]/);
+    assert.match(stepBlock(daily, "news"), /NEWS_RUN_ATTEMPT: \$\{\{ github\.event\.workflow_run\.run_attempt \}\}/);
     assert.match(daily, /git add data\/news\/official\.json/);
     assert.match(daily, /needs\.verify-rates\.result == 'success'/);
     assert.match(daily, /git\/refs\/heads\/main" -f sha="\$SHA" -F force=false/, "只做快进，不强推 main");

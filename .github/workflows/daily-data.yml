@@ -66,15 +66,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NEWS_RUN_ID: ${{ github.event.workflow_run.id }}
+          NEWS_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          NEWS_STARTED: ${{ github.event.workflow_run.run_started_at }}
         run: |
-          run="$NEWS_RUN_ID"
+          run="$NEWS_RUN_ID"; attempt="$NEWS_RUN_ATTEMPT"; started="$NEWS_STARTED"
           if [ -z "$run" ]; then
             run=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/news-collect.yml/runs" \
               -f branch=main -f status=completed -f per_page=20 \
               --jq '[.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch")][0].id // empty')
+            test -n "$run"
+            read -r attempt started < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.run_attempt,.run_started_at] | @tsv')
           fi
-          test -n "$run"
-          read -r attempt started < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.run_attempt,.run_started_at] | @tsv')
           if (( $(date +%s) - $(date -d "$started" +%s) > 172800 )); then echo "::error::最近的资讯采集超过 48 小时"; exit 1; fi
           gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "coding-plan-news-$run-$attempt" --dir "$RUNNER_TEMP/news-report"
           node scripts/news/official-index.js "$RUNNER_TEMP/news-report/news/latest.json" "$started"
