@@ -12,7 +12,51 @@ const m = require("./official-pricing/model-prices");
 
 const c = require("./official-pricing/catalog-plans");
 
+const extra = require("./official-pricing/more-subscriptions");
 const feeds = [
+  {
+    vendor: "腾讯云 TokenHub",
+    url: "https://cloud.tencent.com/document/product/1823/130060",
+    cur: "CNY",
+    parse: extra.tencent,
+  },
+  {
+    vendor: "腾讯云（LKEAP 知识引擎）",
+    url: "https://cloud.tencent.com/document/product/1823/130092",
+    cur: "CNY",
+    parse: extra.lkeap,
+  },
+  {
+    vendor: "讯飞星辰 MaaS",
+    url: "https://www.xfyun.cn/doc/spark/CodingPlan.html",
+    cur: "CNY",
+    parse: extra.xfyun,
+  },
+  {
+    vendor: "Lovable",
+    url: "https://docs.lovable.dev/introduction/subscription-plans.md",
+    parse: extra.lovable,
+  },
+  {
+    vendor: "AWS",
+    url: "https://aws.amazon.com/q/developer/pricing/",
+    parse: extra.aws,
+  },
+  {
+    vendor: "Factory (Droid)",
+    url: "https://factory.com/pricing",
+    parse: extra.factory,
+  },
+  {
+    vendor: "Canopy Wave",
+    url: "https://canopywave.com/codingplan",
+    parse: extra.canopy,
+  },
+  {
+    vendor: "Mistral",
+    url: "https://mistral.ai/pricing/",
+    parse: extra.mistral,
+  },
   {
     vendor: "火山引擎方舟（字节）",
     url: "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
@@ -144,6 +188,20 @@ async function download(url) {
     }
   }
 }
+async function downloadCatalog(url) {
+  const result = await fetchSource(url, {
+    timeoutMs: 15000,
+    maxBytes: 4 * 1024 * 1024,
+    headers: {
+      Accept: "text/html, application/ld+json;q=0.9",
+      "User-Agent":
+        "CodingPlanComparison/1.0 (+https://github.com/yufeng97/coding-plan-comparison)",
+    },
+  });
+  if (result.response.status !== 200 || result.finalURL !== url)
+    throw Error("官方页面重定向或访问受限");
+  return result.text;
+}
 function auditFeed(feed, raw, data, now) {
   const checkedAt = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Shanghai",
@@ -203,6 +261,12 @@ function auditFeed(feed, raw, data, now) {
       item.priceM !== fact.patch.priceM
     )
       throw new Error("关联价格或特殊续费需要另行核对：" + key);
+    if (fact.quotaPrefix) {
+      const prefix = fact.quotaPrefix.exec(item.quota || "");
+      if (!prefix || prefix.index !== 0)
+        throw Error("现有额度不能独立替换，须复核：" + key);
+      fact.patch.quota += item.quota.slice(prefix[0].length);
+    }
     const changes = Object.entries(fact.patch).filter(
       ([k, v]) => item[k] !== v,
     );
@@ -236,13 +300,20 @@ function auditFeed(feed, raw, data, now) {
   if (!seen.size) throw new Error("未读取到已登记的套餐或模型");
   return { records, sources, count: seen.size };
 }
-async function collect(data, now, read = download) {
+async function collect(
+  data,
+  now,
+  read = download,
+  readCatalog = read === download ? downloadCatalog : read,
+) {
   const jobs = feeds.map((feed) => ({
     name: feed.vendor + " " + feed.url,
+    optional: false,
     run: async () => auditFeed(feed, await read(feed.url), data, now),
   }));
   jobs.push({
     name: "OpenCode Go",
+    optional: false,
     run: async () => {
       const [html, models] = await Promise.all(
         [
@@ -256,6 +327,14 @@ async function collect(data, now, read = download) {
       };
     },
   });
+  jobs.push(
+    ...require("./official-pricing/structured-offers").catalogJobs(
+      data,
+      now,
+      readCatalog,
+      auditFeed,
+    ),
+  );
   const results = new Array(jobs.length);
   let index = 0;
   async function worker() {
@@ -269,7 +348,7 @@ async function collect(data, now, read = download) {
       }
     }
   }
-  await Promise.all(Array.from({ length: 4 }, worker));
+  await Promise.all(Array.from({ length: 6 }, worker));
   const successful = results.filter((r) => !r.error);
   return {
     coverage: jobs.map((job, i) => ({
@@ -277,8 +356,13 @@ async function collect(data, now, read = download) {
       count: results[i].count || 0,
       changed: results[i].records?.length || 0,
       ok: !results[i].error,
+      optional: !!job.optional,
+      pending: results[i].pending || 0,
+      error: results[i].error,
     })),
-    failures: results.filter((r) => r.error).map((r) => r.error),
+    failures: results
+      .filter((r, i) => r.error && !jobs[i].optional)
+      .map((r) => r.error),
     count: successful.reduce((a, v) => a + v.count, 0),
     sources: successful
       .filter((r) => r.records.length)
@@ -328,6 +412,8 @@ async function main() {
         " 项",
     );
   for (const error of result.failures) console.error(error);
+  for (const entry of result.coverage.filter((s) => s.optional && !s.ok))
+    console.warn(entry.error);
   if (process.env.GITHUB_STEP_SUMMARY)
     fs.appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
@@ -338,8 +424,15 @@ async function main() {
             s.name +
             " · " +
             (s.ok
-              ? "核实 " + s.count + " 项，变更 " + s.changed + " 项"
-              : "未核实，保留原值"),
+              ? "核实 " +
+                s.count +
+                " 项，变更 " +
+                s.changed +
+                " 项" +
+                (s.pending
+                  ? "；缺少可唯一核实的结构化字段 " + s.pending + " 项"
+                  : "")
+              : "未核实，保留原值" + (s.optional ? "（官网目录巡检）" : "")),
         )
         .join("\n") + "\n",
     );
