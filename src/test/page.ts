@@ -331,7 +331,8 @@ export async function openPage(options: PageOptions = {}) {
   runtime.applyUrlState();
   runtime.loadFollowState();
   runtime.refreshPalette();
-  const app: VueApp = createApp(App);
+  const { initialSections } = await import("../sections/deferred-sections");
+  const app: VueApp = createApp(App, { initialSections: await initialSections(document.getElementById("app")) });
   app.mount("#app");
   await nextTick();
   startApplication();
