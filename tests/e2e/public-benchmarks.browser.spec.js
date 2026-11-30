@@ -154,7 +154,9 @@ test("CursorBench 默认最新版本，历史节选不冒充完整排名或已�
   await waitForApp(page);
   await waitForData(page, "benchmark");
   await page.locator("#publicBenchmarkFamily").selectOption("cursorbench");
-  await expect(page.locator("#publicBenchmarkSelect")).toHaveValue("cursorbench-4-0");
+  const versions = BENCHMARKS.public.benchmarks.filter(row => row.family === "cursorbench")
+    .sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
+  await expect(page.locator("#publicBenchmarkSelect")).toHaveValue(versions[0].id);
   await page.locator("#publicBenchmarkSelect").selectOption("cursorbench-3-0-release");
   await expect(page.locator("#publicBenchmarkMeta")).toContainText("节选");
   await expect(page.locator("#publicBenchmarkMeta")).toContainText("非完整");
