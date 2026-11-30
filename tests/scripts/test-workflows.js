@@ -72,7 +72,8 @@ async function main() {
 
   await test("每日数据更新只在完整 CI 通过后快进 main，汇率参数可被脚本接受", () => {
     const daily = workflows["daily-data.yml"];
-    assert.match(daily, /schedule:\n\s+- cron: "30 0 \* \* \*"/);
+    assert.match(daily, /workflow_run:\n\s+workflows: \["每日与手动采集 Coding Plan 资讯"\]/);
+    assert.match(daily, /git add data\/news\/official\.json/);
     assert.match(daily, /needs\.verify-rates\.result == 'success'/);
     assert.match(daily, /git\/refs\/heads\/main" -f sha="\$SHA" -F force=false/, "只做快进，不强推 main");
     assert.doesNotMatch(daily, /push --force origin HEAD:refs\/heads\/main|push[^\n]*\bmain\b/, "候选只推 automation/* 分支");
@@ -196,7 +197,7 @@ async function main() {
     const allowed = new RegExp(value[1]);
     for (const file of ["data/sources/data.js", "data/audit/incremental-2026-10-15.json", "data/audit/pricing-incremental-2026-10-15-a1bfb1cca7fe.json",
       "data/audit/pricing-incremental-2026-10-15-a1bfb1cca7fe.csv", "data/audit/change-history.json", "data/generated/maintenance.json",
-      "data/generated/feeds/openai-1a2b3c4d.xml", "src/generated/catalog.ts", "data/config/news-sources.json", "data/config/review-calendar.json",
+      "data/generated/feeds/openai-1a2b3c4d.xml", "src/generated/catalog.ts", "src/generated/dynamics.ts", "src/generated/sources.ts", "data/config/news-sources.json", "data/config/review-calendar.json",
       "CHANGES.md", "README.md", "README.en.md"]) assert.match(file, allowed, file + " 应放行");
     for (const file of [".github/workflows/ci.yml", ".github/automation/daily-inspection.md", "package.json", "package-lock.json", "scripts/build/validate-data.js",
       "src/App.vue", "src/generated/other.ts", "tests/scripts/run.js", "data/sources/project-data.js", "data/benchmarks/public-results.json",
@@ -214,7 +215,7 @@ async function main() {
     assert.doesNotMatch(inspect, /Bash\((?:node|npx|curl|git push|git commit|bash|sh)\b/, "Claude 不能直接运行任意脚本或推送");
     const prompt = fs.readFileSync(path.join(root, ".github/automation/daily-inspection.md"), "utf8");
     assert.match(inspection, /cat \.github\/automation\/daily-inspection\.md/);
-    for (const listed of ["data/sources/data.js", "data/audit/change-history.json", "src/generated/catalog.ts", "data/config/news-sources.json", "data/config/review-calendar.json"]) {
+    for (const listed of ["data/sources/data.js", "data/audit/change-history.json", "src/generated/catalog.ts", "src/generated/dynamics.ts", "src/generated/sources.ts", "data/config/news-sources.json", "data/config/review-calendar.json"]) {
       assert.ok(prompt.includes("`" + listed + "`"), "提示里的允许路径与白名单一致：" + listed);
     }
   });

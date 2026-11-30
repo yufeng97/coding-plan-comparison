@@ -6,7 +6,7 @@
 
 - 类型：Scheduled
 - 时区：America/Los_Angeles
-- 建议：每天 18:00（太平洋时间）。此时 GitHub Actions 的资讯采集（北京时间 08:17）和汇率/评测（08:30）通常已经跑完。
+- 建议：每天 18:00（太平洋时间）。此时 GitHub Actions 的资讯采集（北京时间 08:17）和采集后触发的数据更新通常已经跑完。
 - 仓库：`https://github.com/yufeng97/coding-plan-comparison`，分支 `main`
 - 工具：打开 Pull Request（默认开着即可）；需要看官网时使用 Computer use。不要开启自动合并。
 

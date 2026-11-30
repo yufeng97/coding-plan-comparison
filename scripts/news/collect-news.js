@@ -35,10 +35,11 @@ const MAX_STATE_ITEMS = 5000;
 const folded = (text) => String(text || "").toLowerCase().replace(/[\s_\-\u2010-\u2015\u2212]+/g, " ");
 // Preserve word boundaries in headlines such as “Introducing GPT‑6 Cyber”.
 const modelText = (text) => text.replace(/[_\-\u2010-\u2015\u2212]+/g, " ");
+function mentionsVersionedModel(text) { return MODEL_NAMES.test(modelText(text)); }
 function keywordMatch(item, extra = []) {
   const text = item.title + " " + item.summary;
   const compact = folded(text);
-  return MODEL_NAMES.test(modelText(text)) || [...DEFAULT_KEYWORDS, ...extra].some((word) => compact.includes(folded(word)));
+  return mentionsVersionedModel(text) || [...DEFAULT_KEYWORDS, ...extra].some((word) => compact.includes(folded(word)));
 }
 
 function calendarDate(year, month, day) {
@@ -526,4 +527,4 @@ async function main(args = process.argv.slice(2), overrides = {}) {
   return report.errors.length ? 1 : 0;
 }
 if (require.main === module) main().then((code) => { process.exitCode = code; }).catch((error) => { console.error("资讯采集失败：" + error.message); process.exitCode = 1; });
-module.exports = { DEFAULT_KEYWORDS, normalizeURL, readKnownVendors, readPlanReferences, matchVendors, validateState, collectNews, runCollection, parseArguments, main, commitOutputs, resolveNewsPaths, withNewsLock, quarantineCorruptInbox, hnRequestURL };
+module.exports = { DEFAULT_KEYWORDS, mentionsVersionedModel, normalizeURL, readKnownVendors, readPlanReferences, matchVendors, validateState, collectNews, runCollection, parseArguments, main, commitOutputs, resolveNewsPaths, withNewsLock, quarantineCorruptInbox, hnRequestURL };

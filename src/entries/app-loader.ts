@@ -15,6 +15,6 @@
     }
   }, true);
   window.addEventListener('DOMContentLoaded', () => {
-    if (!window.codingPlanReady) report('页面初始化未完成。请重新加载；如果问题持续，可以稍后重试。');
+    if (!window.codingPlanReady && !window.codingPlanStarting) report('页面初始化未完成。请重新加载；如果问题持续，可以稍后重试。');
   });
 })();
