@@ -21,11 +21,12 @@ import ComparePlans from './sections/compare/ComparePlans.vue';
 import PublicBenchmarks from './sections/benchmarks/PublicBenchmarks.vue';
 import ContributorBenchmarks from './sections/benchmarks/ContributorBenchmarks.vue';
 import FollowUpdates from './sections/follow/FollowUpdates.vue';
-import SiteDynamics from './sections/follow/SiteDynamics.vue';
 import Contribution from './sections/contribution/Contribution.vue';
-import SiteSources from './sections/site/SiteSources.vue';
+import DeferredSection from './sections/DeferredSection.vue';
+import type { DeferredSectionName, InitialSection } from './sections/deferred-sections';
 import OptionalDataStatus from './components/OptionalDataStatus.vue';
 import SectionLinks from './components/SectionLinks.vue';
+defineProps<{ initialSections?: Partial<Record<DeferredSectionName, InitialSection | undefined>> }>();
 </script>
 <template>
 <app-header></app-header>
@@ -112,7 +113,7 @@ import SectionLinks from './components/SectionLinks.vue';
       <h2><span class="sec-no">10</span>重要动态</h2>
       <p>这里只放来源写明了发生日、而且会影响购买的变化。只有核对日、没有公告日的记录收在下面，不当成厂商公告。</p>
     </div>
-    <site-dynamics></site-dynamics>
+    <DeferredSection name="dynamics" :initial="initialSections?.dynamics" />
 
   </section>
 
@@ -148,7 +149,7 @@ import SectionLinks from './components/SectionLinks.vue';
 
   <!-- ======== 14 数据来源与说明 ======== -->
   <section class="section" id="sources" hidden>
-    <div class="section-head"><h1><span class="sec-no">14</span>数据来源与说明</h1></div><site-sources></site-sources></section>
+    <div class="section-head"><h1><span class="sec-no">14</span>数据来源与说明</h1></div><DeferredSection name="sources" :initial="initialSections?.sources" /></section>
 
 </main>
 
