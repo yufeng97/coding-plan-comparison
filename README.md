@@ -54,9 +54,9 @@
 
 - **08:17 新闻候选采集**（[news-collect.yml](.github/workflows/news-collect.yml)）：
   - 无需 Claude 凭据，采集最近 14 天的新闻并保留队列、页面基线与来源健康；也可手动调整时间窗口。
-  - 报告在运行的 artifact 中下载。采集不会修改正式数据或发布网站，核实后由维护者提交、审核并合并。
-- **08:30 汇率与评测**（[daily-data.yml](.github/workflows/daily-data.yml)）：
-  - 欧洲央行参考汇率有变化时，先在候选分支跑完整 CI（Linux／Windows、三种浏览器），通过后自动合入 `main` 并发布。
+  - 每次运行保留完整报告供下载。官方编程新闻的标题、原文链接和发布日期进入[新闻索引](data/news/official.json)。
+- **采集完成后更新新闻、汇率与评测**（[daily-data.yml](.github/workflows/daily-data.yml)）：
+  - 新闻索引或欧洲央行参考汇率有变化时，先在候选分支跑完整 CI（Linux／Windows、三种浏览器），通过后自动合入 `main` 并发布。
   - 公开评测从固定的官方榜单采集，成绩有新增、变化或撤回时开 PR，由维护者核对后合并。
 - **09:00 价格与资讯**（[daily-inspection.yml](.github/workflows/daily-inspection.yml)，可选，需配置 Claude 凭据）：
   - Claude Code 采集资讯，逐条打开官网核实价格、套餐和模型发布，只改数据文件，然后开 PR。
@@ -248,5 +248,5 @@ npm run size:check   # 检查发布产物的 brotli 体积预算（首屏 HTML�
 ## 免责声明
 
 <!-- readme-stats:rates -->
-各家「额度」口径不同（每 5 小时 prompts / 每周 tokens / 每日请求 / credits），不能直接互比，表内保留官方原文；美元价格按 1 USD ≈ 6.67 CNY，印度卢比按 1 INR ≈ 0.070580 CNY（同为 2026-11-05 欧洲央行参考汇率）折算，仅用于图表对比。导出保留两种汇率的数值、日期和来源；价格随官方调整，购买前以官网为准。
+各家「额度」口径不同（每 5 小时 prompts / 每周 tokens / 每日请求 / credits），不能直接互比，表内保留官方原文；美元价格按 1 USD ≈ 6.65 CNY，印度卢比按 1 INR ≈ 0.071553 CNY（同为 2026-11-27 欧洲央行参考汇率）折算，仅用于图表对比。导出保留两种汇率的数值、日期和来源；价格随官方调整，购买前以官网为准。
 <!-- /readme-stats:rates -->
