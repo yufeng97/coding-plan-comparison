@@ -10,7 +10,7 @@ const RATE_USD_CNY = 6.65;
 /* 同一汇率日期：Frankfurter USD/INR=93、USD/CNY=6.6544；保留印度原价。 */
 const RATE_INR_CNY = 6.6544 / 93;
 const META = {
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     rate: RATE_USD_CNY,
     rateAsOf: "2026-11-27",
     rateSource: "https://api.frankfurter.dev/v1/2026-11-27?base=USD&symbols=CNY,INR",
@@ -588,11 +588,11 @@ const PLANS: Plan[] = [
         url: "https://opencode.ai/v2/docs/console/models/" },
     { id: "plan-0040", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go", cat: "tool", region: "intl", priceM: 10, priceY: null, cur: "USD", seat: false,
         windowPeriod: "5h",
-        quota: "各模型共用一个月度额度，不可相加。单模型月度上限示例：GLM-5.3 $200、GLM-5.3-Flash $60、Kimi K3.1 Pro $60、Kimi K3 $15、DeepSeek V4.1 Flash $100、Gemini 4 Argon $30。5 小时=月度 20%，每周=50%，月=100%",
-        models: "GLM-5.3/Flash、Kimi K3/K3.1 Pro/K2.7 Code、DeepSeek V4.1 Flash/V4 Pro、Qwen3.8/Qwen4 Max、MiniMax M3/M3.1 Flash、MiMo-V2.6、Grok 4.7、GPT 6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、Gemini 4 Argon、Hy4/Hy3、LongCat 2.5、Muse Spark 1.3/1.2 Contributor；另有 Beam、HungerG、Hy4 flash、Iceman 等限时免费模型",
+        quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
+        models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5 等；部分模型受地区或工作区隐私设置限制。",
         tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、ZCode、Pi、jcode v0.81.6+、Kilo Code CLI、Hermes v0.21.6+，须保留稳定会话标识）；端点 opencode.ai/inference/go/v1",
-        note: "独立订阅，$10/月。Go 与 Go Plus 只覆盖订阅者本人和工作区 API key，每工作区 1 名成员。Gemini 4 Argon 50% 折扣至 2026-11-30，其后上限未单列，不要把现行数字乘 2。Muse Spark Contributor 可能用于训练，非 ZDR。",
-        url: "https://opencode.ai/v2/docs/console/go/" },
+        note: "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。",
+        url: "https://opencode.ai/docs/console/go/" },
     { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
         quota: "私有化/自有 LLM 网关场景不按 token 收费",
         models: "任意（可强制仅用内部 AI 网关）",
@@ -908,11 +908,11 @@ const PLANS: Plan[] = [
         url: "https://canopywave.com/codingplan" },
     { id: "plan-0089", fieldRefs: { "models": "plan-0040", "tools": "plan-0040" }, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Plus", cat: "tool", region: "intl", priceM: 40, priceY: null, cur: "USD", seat: false,
         windowPeriod: "5h",
-        quota: "与 Go 共用同一套窗口：5 小时=20%，每周=50%，月=100%，各模型不可相加。单模型月度上限示例：GLM-5.3 $400、GLM-5.3-Flash $180、Kimi K3.1 Pro $120、DeepSeek V4.1 Flash $200、Gemini 4 Argon $120",
+        quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
         models: "同 Go",
         tools: "同 Go",
-        note: "$40/月。不能笼统视为 Go 的固定倍数。每工作区仅 1 名成员。Gemini 4 Argon 50% 折扣至 2026-11-30，其后上限未单列。Muse Spark Contributor 的训练政策同 Go。",
-        url: "https://opencode.ai/v2/docs/console/go/" },
+        note: "订阅覆盖购买者与工作区 API key。各模型上限不同，Go Plus 相对于 Go 的用量倍数因模型而异。",
+        url: "https://opencode.ai/docs/console/go/" },
     { id: "plan-0240", fieldRefs: { "models": "plan-0040", "tools": "plan-0040" }, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Teams", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
         windowPeriod: "5h", quotaSharing: "separate",
         quota: "每名成员独立限额，每个模型比 Go 高 $5。示例：GLM-5.3 $205、DeepSeek V4.1 Flash $105、Gemini 4 Argon $35。5 小时=月度 20%，每周=50%，月=100%",
@@ -2643,7 +2643,7 @@ const ESTIMATES: QuotaRow[] = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS: PriceChecks = {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-11-30",
     "sources": {
         "claude-plans": {
             "url": "https://claude.com/pricing",
@@ -3361,6 +3361,26 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
             "evidence": "GitHub 更新日志 2026-11-25：若组织或企业尚未选择 Copilot 代码审查的计费方式，自 2026-12-30 起，持有付费 Copilot 许可证的成员所做审查改向仓库所属组织计费。在此之前未保存的设置仍显示 Default (Member)。已选择 Member 或 Organization 的保持不变。没有 AI Credits 付费用量、账单锁定或无可计费客户的账户会设为 Member。适用于 Copilot Business 与 Enterprise。组织计费需要 AI Credits 付费用量，可能增加组织支出。",
             "checkedAt": "2026-11-26"
+        },
+        "opencode-go-membership-20261130": {
+            "url": "https://opencode.ai/docs/console/go/",
+            "evidence": "Go 和 Go Plus 覆盖订阅者与工作区 API keys，其他成员使用免费模型或工作区余额。付费模型共享一个额度。官网列出区域和隐私设置条件，当前模型可从公开 models 接口查看。",
+            "checkedAt": "2026-11-30"
+        },
+        "opencode-go-model-list-20261130": {
+            "url": "https://opencode.ai/inference/go/v1/models",
+            "evidence": "官方 Go 模型清单列有 gpt-6-luna、gpt-5.6-luna、claude-haiku-5-5、glm-5.3、glm-5.3-flash、kimi-k3、kimi-k3.1-pro、deepseek-v4.1-flash、gemini-4-argon 等。",
+            "checkedAt": "2026-11-30"
+        },
+        "opencode-official-0c74f7ba5f452f6b": {
+            "url": "https://opencode.ai/docs/console/go/",
+            "evidence": "Go $10/month；Go Plus $40/month。付费模型共享每个付费周期的额度，5 小时 20%，每周 50%。",
+            "checkedAt": "2026-11-30"
+        },
+        "opencode-official-c3f82fe05c1ace93": {
+            "url": "https://opencode.ai/inference/go/v1/models",
+            "evidence": "go monthly_usage：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15；go-plus monthly_usage：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60",
+            "checkedAt": "2026-11-30"
         }
     },
     "rows": {
@@ -3844,11 +3864,12 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0040": {
             "status": "changed",
-            "checkedAt": "2026-11-26",
+            "checkedAt": "2026-11-30",
             "sourceIds": [
-                "opencode-go-docs-20261126"
+                "opencode-official-0c74f7ba5f452f6b",
+                "opencode-official-c3f82fe05c1ace93"
             ],
-            "reason": "模型名改回可识别的 GPT 6 Luna 写法，并保留已验证客户端与稳定会话标识的说明。"
+            "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
         },
         "plan:plan-0041": {
             "status": "custom",
@@ -4205,12 +4226,12 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0089": {
             "status": "changed",
-            "checkedAt": "2026-11-26",
+            "checkedAt": "2026-11-30",
             "sourceIds": [
-                "opencode-go-docs-20261126",
-                "opencode-go-models-20261126"
+                "opencode-official-0c74f7ba5f452f6b",
+                "opencode-official-c3f82fe05c1ace93"
             ],
-            "reason": "月费仍为 $40。按模型接口更新 Plus 的单模型月度上限。"
+            "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
         },
         "plan:plan-0090": {
             "status": "verified",
@@ -5891,7 +5912,7 @@ const BENCHMARK_SUMMARY: BenchmarkSummary = { "schemaVersion": 1, "checkedAt": "
 
 /* 自动生成：npm run maintenance:build。导航「我的关注」未读提醒用的套餐变更 ID 与复查间隔；完整变更见 maintenance-data.js（按需加载）。 */
 /** @type {MaintenanceSummary} */
-const MAINTENANCE_SUMMARY: MaintenanceSummary = { "schemaVersion": 1, "staleAfterDays": 14, "changes": [{ "id": "plan-0157", "changeId": "change-1a5ece9d9b042d1f7fd0b46c" }, { "id": "plan-0159", "changeId": "change-1b944a8bdeaf8edba51ebe39" }, { "id": "plan-0240", "changeId": "change-1f1af4f919a99bb605f1c43f" }, { "id": "plan-0157", "changeId": "change-1fad8dc4e2e03d2ea54e4e44" }, { "id": "plan-0091", "changeId": "change-2bea524e1b53b2426229cdbd" }, { "id": "plan-0032", "changeId": "change-4569b0069476879e2aadf093" }, { "id": "plan-0031", "changeId": "change-50f0f45afac03473691ac2cc" }, { "id": "plan-0158", "changeId": "change-57a0c27306e7ef2ecf014661" }, { "id": "plan-0160", "changeId": "change-590b6ab0998349815362102a" }, { "id": "plan-0089", "changeId": "change-61d37441317b128efb4554c0" }, { "id": "plan-0033", "changeId": "change-6617f963440e87d8547fed59" }, { "id": "plan-0094", "changeId": "change-6cce3e62694bdc0d48fa613d" }, { "id": "plan-0160", "changeId": "change-6d7f58ce5d5aefb57d7bd73c" }, { "id": "plan-0032", "changeId": "change-97f6fbdc3fc63f436f680598" }, { "id": "plan-0033", "changeId": "change-9fdefeb6f647b4354611b004" }, { "id": "plan-0159", "changeId": "change-a17d6f68db589475f31c6892" }, { "id": "plan-0095", "changeId": "change-a36b0c11a1a0b16d4b100d13" }, { "id": "plan-0040", "changeId": "change-b661ced14b45512301533dec" }, { "id": "plan-0092", "changeId": "change-bef7ec15fdf09ae85503c5b3" }, { "id": "plan-0031", "changeId": "change-d4d2d7759924f97e98e4491f" }, { "id": "plan-0040", "changeId": "change-e230744d450fa8db3bc9ca60" }, { "id": "plan-0158", "changeId": "change-ed17989bd4b48787dad10577" }, { "id": "plan-0224", "changeId": "change-4f218b72dacbc36c28cff472" }, { "id": "plan-0222", "changeId": "change-7bb3de5626c0a953174c9649" }, { "id": "plan-0221", "changeId": "change-db81a7a10d44a611b7950a07" }, { "id": "plan-0223", "changeId": "change-f6e1d5f7128a01d4787fbf6b" }, { "id": "plan-0040", "changeId": "change-15f5d31c6e8b463993648b38" }, { "id": "plan-0127", "changeId": "change-2ae693cc1d1f2b71f282c21b" }, { "id": "plan-0039", "changeId": "change-53233e0b148a39f9bf7112dd" }, { "id": "plan-0228", "changeId": "change-5515d59692180521d962c029" }, { "id": "plan-0227", "changeId": "change-6a3893ad79362c9cfa9b8e48" }, { "id": "plan-0092", "changeId": "change-6bc6df8e107656825f53ac72" }, { "id": "plan-0230", "changeId": "change-7033bbf6398cc976a79d799e" }, { "id": "plan-0089", "changeId": "change-8241744f587f88bb9081dd81" }, { "id": "plan-0225", "changeId": "change-9d7173303251f49317337d22" }, { "id": "plan-0091", "changeId": "change-9fc53e3ab3d78dbafd89b1a0" }, { "id": "plan-0094", "changeId": "change-a018c88c11698cfecf999863" }, { "id": "plan-0095", "changeId": "change-ae02d5d674403a35dbe5cb9a" }, { "id": "plan-0093", "changeId": "change-bdc8f2924acdf684623367fa" }, { "id": "plan-0229", "changeId": "change-bfb8db87ab8b9a77f63aa696" }, { "id": "plan-0126", "changeId": "change-c1af7accef97bac98822d9eb" }, { "id": "plan-0231", "changeId": "change-c515c861ae4ab9cd119e8a20" }, { "id": "plan-0232", "changeId": "change-dd4b9bdeef95be64fcec1ad6" }, { "id": "plan-0226", "changeId": "change-fc5560986f2e74a0d756cfa6" }, { "id": "plan-0092", "changeId": "change-1a9c094306a4b8d518ea71bd" }, { "id": "plan-0224", "changeId": "change-1e92d0efd88a842e6dbcf5f2" }, { "id": "plan-0094", "changeId": "change-451f08c4ebe113de4e4de9bc" }, { "id": "plan-0018", "changeId": "change-82f1725e0bd394f2390d9e76" }, { "id": "plan-0222", "changeId": "change-8fcb085c06b794b2f599e7d2" }, { "id": "plan-0223", "changeId": "change-b5452ecfdff2f9867de07ca1" }, { "id": "plan-0221", "changeId": "change-bf99e20cc2de31e8b4614432" }, { "id": "plan-0017", "changeId": "change-d7a069852d2ffc239d61c0e5" }, { "id": "plan-0016", "changeId": "change-d94cb07f37527fd06c9cc1b0" }, { "id": "plan-0095", "changeId": "change-e25a4e2dcaa833a4ffc9b3c7" }, { "id": "plan-0096", "changeId": "change-0b06380cd89f6485db9eda14" }, { "id": "plan-0216", "changeId": "change-1b6ba8b6cfa68a93e86979b0" }, { "id": "plan-0006", "changeId": "change-1e37795fc06e1ba51fe8ac00" }, { "id": "plan-0098", "changeId": "change-22d7f8da4a3682977dd91c82" }, { "id": "plan-0025", "changeId": "change-275df2271ad0b1589415cd2d" }, { "id": "plan-0026", "changeId": "change-32527572330ca65b201dd10b" }, { "id": "plan-0099", "changeId": "change-335f01f430472e8277fb98d7" }, { "id": "plan-0220", "changeId": "change-38ed48266f362048a7553326" }, { "id": "plan-0095", "changeId": "change-3c704d5feda6494ce3ef6e8f" }, { "id": "plan-0091", "changeId": "change-3fbfc58974b733142929d1da" }, { "id": "plan-0213", "changeId": "change-448b6054b5f776b2b1558d29" }, { "id": "plan-0218", "changeId": "change-4b4ed277e67ae1f78b0ae4dc" }, { "id": "plan-0217", "changeId": "change-4e04840c90de0c6e4b0b3917" }, { "id": "plan-0013", "changeId": "change-674064063fb6d0f2a0100da3" }, { "id": "plan-0003", "changeId": "change-72fedbdce78e01a5ded89b43" }, { "id": "plan-0214", "changeId": "change-7cca6ceb8b757d39d6ae2f9a" }, { "id": "plan-0023", "changeId": "change-7f5d3df973101d4ce4b83957" }, { "id": "plan-0219", "changeId": "change-8206cc5c3512000df26cfd9d" }, { "id": "plan-0102", "changeId": "change-870a9310ba08288505e6fdde" }, { "id": "plan-0005", "changeId": "change-8a3995cf02d1607a8c978b42" }, { "id": "plan-0103", "changeId": "change-8b40222f8a5c880f9f7a676a" }, { "id": "plan-0215", "changeId": "change-928d3b86d2be689a22528633" }, { "id": "plan-0004", "changeId": "change-a19395449fa2b39372a73e95" }, { "id": "plan-0092", "changeId": "change-a22185256844ee8caf81a9ca" }, { "id": "plan-0094", "changeId": "change-be419e92b67bc5e585819631" }, { "id": "plan-0100", "changeId": "change-f5a81c0184ee5e43c3181499" }, { "id": "plan-0101", "changeId": "change-f978ae82afb2cf9f2c3a3d1f" }, { "id": "plan-0135", "changeId": "change-1ddd2f26b385ca4cce5c0889" }, { "id": "plan-0101", "changeId": "change-255d9ace38e030ac418c588e" }, { "id": "plan-0033", "changeId": "change-3182b6de09f4ddd7c58e06f0" }, { "id": "plan-0134", "changeId": "change-3f6953b4667c1dd71f3a9ec6" }, { "id": "plan-0026", "changeId": "change-480f09d4107d62f910374368" }, { "id": "plan-0197", "changeId": "change-503b4179a50e7cf33d46eab1" }, { "id": "plan-0102", "changeId": "change-5dd6fd47e0331163af1b6c6e" }, { "id": "plan-0017", "changeId": "change-5e5a0320dc4615f448119a35" }, { "id": "plan-0139", "changeId": "change-67a89830e048c3cc060aa4b8" }, { "id": "plan-0154", "changeId": "change-717c2777ffebf7b15a65edc9" }, { "id": "plan-0025", "changeId": "change-72dda49670b16f04542dc0e8" }, { "id": "plan-0156", "changeId": "change-7f021aeddba731b72a8bc19a" }, { "id": "plan-0097", "changeId": "change-91702b0165a550bf34053640" }, { "id": "plan-0138", "changeId": "change-925841d5dc56d189fb387575" }, { "id": "plan-0032", "changeId": "change-a34ee27e1bc9661f445d3d90" }, { "id": "plan-0160", "changeId": "change-c54acaae59581333114da30f" }, { "id": "plan-0016", "changeId": "change-d0e2173924d84dc157d0522d" }, { "id": "plan-0149", "changeId": "change-d4c060d1224d283a18e43f10" }, { "id": "plan-0155", "changeId": "change-feeb742795ef7f3f0970bf39" }, { "id": "plan-0031", "changeId": "change-ff4c63f9bac95e9d5c32726f" }] };
+const MAINTENANCE_SUMMARY: MaintenanceSummary = { "schemaVersion": 1, "staleAfterDays": 14, "changes": [{ "id": "plan-0040", "changeId": "change-24996081599c791b9342547c" }, { "id": "plan-0089", "changeId": "change-466d54eef60906d18c1c0529" }, { "id": "plan-0089", "changeId": "change-7241b5e90e51084d6f713a66" }, { "id": "plan-0040", "changeId": "change-93bb846d23c694f77db66f34" }, { "id": "plan-0157", "changeId": "change-1a5ece9d9b042d1f7fd0b46c" }, { "id": "plan-0159", "changeId": "change-1b944a8bdeaf8edba51ebe39" }, { "id": "plan-0240", "changeId": "change-1f1af4f919a99bb605f1c43f" }, { "id": "plan-0157", "changeId": "change-1fad8dc4e2e03d2ea54e4e44" }, { "id": "plan-0091", "changeId": "change-2bea524e1b53b2426229cdbd" }, { "id": "plan-0032", "changeId": "change-4569b0069476879e2aadf093" }, { "id": "plan-0031", "changeId": "change-50f0f45afac03473691ac2cc" }, { "id": "plan-0158", "changeId": "change-57a0c27306e7ef2ecf014661" }, { "id": "plan-0160", "changeId": "change-590b6ab0998349815362102a" }, { "id": "plan-0089", "changeId": "change-61d37441317b128efb4554c0" }, { "id": "plan-0033", "changeId": "change-6617f963440e87d8547fed59" }, { "id": "plan-0094", "changeId": "change-6cce3e62694bdc0d48fa613d" }, { "id": "plan-0160", "changeId": "change-6d7f58ce5d5aefb57d7bd73c" }, { "id": "plan-0032", "changeId": "change-97f6fbdc3fc63f436f680598" }, { "id": "plan-0033", "changeId": "change-9fdefeb6f647b4354611b004" }, { "id": "plan-0159", "changeId": "change-a17d6f68db589475f31c6892" }, { "id": "plan-0095", "changeId": "change-a36b0c11a1a0b16d4b100d13" }, { "id": "plan-0040", "changeId": "change-b661ced14b45512301533dec" }, { "id": "plan-0092", "changeId": "change-bef7ec15fdf09ae85503c5b3" }, { "id": "plan-0031", "changeId": "change-d4d2d7759924f97e98e4491f" }, { "id": "plan-0040", "changeId": "change-e230744d450fa8db3bc9ca60" }, { "id": "plan-0158", "changeId": "change-ed17989bd4b48787dad10577" }, { "id": "plan-0224", "changeId": "change-4f218b72dacbc36c28cff472" }, { "id": "plan-0222", "changeId": "change-7bb3de5626c0a953174c9649" }, { "id": "plan-0221", "changeId": "change-db81a7a10d44a611b7950a07" }, { "id": "plan-0223", "changeId": "change-f6e1d5f7128a01d4787fbf6b" }, { "id": "plan-0040", "changeId": "change-15f5d31c6e8b463993648b38" }, { "id": "plan-0127", "changeId": "change-2ae693cc1d1f2b71f282c21b" }, { "id": "plan-0039", "changeId": "change-53233e0b148a39f9bf7112dd" }, { "id": "plan-0228", "changeId": "change-5515d59692180521d962c029" }, { "id": "plan-0227", "changeId": "change-6a3893ad79362c9cfa9b8e48" }, { "id": "plan-0092", "changeId": "change-6bc6df8e107656825f53ac72" }, { "id": "plan-0230", "changeId": "change-7033bbf6398cc976a79d799e" }, { "id": "plan-0089", "changeId": "change-8241744f587f88bb9081dd81" }, { "id": "plan-0225", "changeId": "change-9d7173303251f49317337d22" }, { "id": "plan-0091", "changeId": "change-9fc53e3ab3d78dbafd89b1a0" }, { "id": "plan-0094", "changeId": "change-a018c88c11698cfecf999863" }, { "id": "plan-0095", "changeId": "change-ae02d5d674403a35dbe5cb9a" }, { "id": "plan-0093", "changeId": "change-bdc8f2924acdf684623367fa" }, { "id": "plan-0229", "changeId": "change-bfb8db87ab8b9a77f63aa696" }, { "id": "plan-0126", "changeId": "change-c1af7accef97bac98822d9eb" }, { "id": "plan-0231", "changeId": "change-c515c861ae4ab9cd119e8a20" }, { "id": "plan-0232", "changeId": "change-dd4b9bdeef95be64fcec1ad6" }, { "id": "plan-0226", "changeId": "change-fc5560986f2e74a0d756cfa6" }, { "id": "plan-0092", "changeId": "change-1a9c094306a4b8d518ea71bd" }, { "id": "plan-0224", "changeId": "change-1e92d0efd88a842e6dbcf5f2" }, { "id": "plan-0094", "changeId": "change-451f08c4ebe113de4e4de9bc" }, { "id": "plan-0018", "changeId": "change-82f1725e0bd394f2390d9e76" }, { "id": "plan-0222", "changeId": "change-8fcb085c06b794b2f599e7d2" }, { "id": "plan-0223", "changeId": "change-b5452ecfdff2f9867de07ca1" }, { "id": "plan-0221", "changeId": "change-bf99e20cc2de31e8b4614432" }, { "id": "plan-0017", "changeId": "change-d7a069852d2ffc239d61c0e5" }, { "id": "plan-0016", "changeId": "change-d94cb07f37527fd06c9cc1b0" }, { "id": "plan-0095", "changeId": "change-e25a4e2dcaa833a4ffc9b3c7" }, { "id": "plan-0096", "changeId": "change-0b06380cd89f6485db9eda14" }, { "id": "plan-0216", "changeId": "change-1b6ba8b6cfa68a93e86979b0" }, { "id": "plan-0006", "changeId": "change-1e37795fc06e1ba51fe8ac00" }, { "id": "plan-0098", "changeId": "change-22d7f8da4a3682977dd91c82" }, { "id": "plan-0025", "changeId": "change-275df2271ad0b1589415cd2d" }, { "id": "plan-0026", "changeId": "change-32527572330ca65b201dd10b" }, { "id": "plan-0099", "changeId": "change-335f01f430472e8277fb98d7" }, { "id": "plan-0220", "changeId": "change-38ed48266f362048a7553326" }, { "id": "plan-0095", "changeId": "change-3c704d5feda6494ce3ef6e8f" }, { "id": "plan-0091", "changeId": "change-3fbfc58974b733142929d1da" }, { "id": "plan-0213", "changeId": "change-448b6054b5f776b2b1558d29" }, { "id": "plan-0218", "changeId": "change-4b4ed277e67ae1f78b0ae4dc" }, { "id": "plan-0217", "changeId": "change-4e04840c90de0c6e4b0b3917" }, { "id": "plan-0013", "changeId": "change-674064063fb6d0f2a0100da3" }, { "id": "plan-0003", "changeId": "change-72fedbdce78e01a5ded89b43" }, { "id": "plan-0214", "changeId": "change-7cca6ceb8b757d39d6ae2f9a" }, { "id": "plan-0023", "changeId": "change-7f5d3df973101d4ce4b83957" }, { "id": "plan-0219", "changeId": "change-8206cc5c3512000df26cfd9d" }, { "id": "plan-0102", "changeId": "change-870a9310ba08288505e6fdde" }, { "id": "plan-0005", "changeId": "change-8a3995cf02d1607a8c978b42" }, { "id": "plan-0103", "changeId": "change-8b40222f8a5c880f9f7a676a" }, { "id": "plan-0215", "changeId": "change-928d3b86d2be689a22528633" }, { "id": "plan-0004", "changeId": "change-a19395449fa2b39372a73e95" }, { "id": "plan-0092", "changeId": "change-a22185256844ee8caf81a9ca" }, { "id": "plan-0094", "changeId": "change-be419e92b67bc5e585819631" }, { "id": "plan-0100", "changeId": "change-f5a81c0184ee5e43c3181499" }, { "id": "plan-0101", "changeId": "change-f978ae82afb2cf9f2c3a3d1f" }, { "id": "plan-0135", "changeId": "change-1ddd2f26b385ca4cce5c0889" }, { "id": "plan-0101", "changeId": "change-255d9ace38e030ac418c588e" }, { "id": "plan-0033", "changeId": "change-3182b6de09f4ddd7c58e06f0" }, { "id": "plan-0134", "changeId": "change-3f6953b4667c1dd71f3a9ec6" }, { "id": "plan-0026", "changeId": "change-480f09d4107d62f910374368" }, { "id": "plan-0197", "changeId": "change-503b4179a50e7cf33d46eab1" }, { "id": "plan-0102", "changeId": "change-5dd6fd47e0331163af1b6c6e" }, { "id": "plan-0017", "changeId": "change-5e5a0320dc4615f448119a35" }, { "id": "plan-0139", "changeId": "change-67a89830e048c3cc060aa4b8" }, { "id": "plan-0154", "changeId": "change-717c2777ffebf7b15a65edc9" }, { "id": "plan-0025", "changeId": "change-72dda49670b16f04542dc0e8" }, { "id": "plan-0156", "changeId": "change-7f021aeddba731b72a8bc19a" }, { "id": "plan-0097", "changeId": "change-91702b0165a550bf34053640" }, { "id": "plan-0138", "changeId": "change-925841d5dc56d189fb387575" }, { "id": "plan-0032", "changeId": "change-a34ee27e1bc9661f445d3d90" }, { "id": "plan-0160", "changeId": "change-c54acaae59581333114da30f" }, { "id": "plan-0016", "changeId": "change-d0e2173924d84dc157d0522d" }, { "id": "plan-0149", "changeId": "change-d4c060d1224d283a18e43f10" }, { "id": "plan-0155", "changeId": "change-feeb742795ef7f3f0970bf39" }, { "id": "plan-0031", "changeId": "change-ff4c63f9bac95e9d5c32726f" }] };
 
 /* 项目公开入口与纠错提交渠道。 */
 const PUBLIC_PROJECT = Object.freeze({

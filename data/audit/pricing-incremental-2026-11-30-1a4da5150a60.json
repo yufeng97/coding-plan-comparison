@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-11-30",
+  "incremental": true,
+  "totals": {
+    "plans": 232,
+    "api": 40,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "opencode-official-0c74f7ba5f452f6b",
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "Go $10/month；Go Plus $40/month。付费模型共享每个付费周期的额度，5 小时 20%，每周 50%。",
+      "checkedAt": "2026-11-30",
+      "retrievedAt": "2026-11-30T11:00:10.540Z"
+    },
+    {
+      "id": "opencode-official-c3f82fe05c1ace93",
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "go monthly_usage：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15；go-plus monthly_usage：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60",
+      "checkedAt": "2026-11-30",
+      "retrievedAt": "2026-11-30T11:00:10.540Z"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0040",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "status": "changed",
+      "checkedAt": "2026-11-30",
+      "sourceIds": [
+        "opencode-official-0c74f7ba5f452f6b",
+        "opencode-official-c3f82fe05c1ace93"
+      ],
+      "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。",
+      "old": {
+        "quota": "逐模型月度美元上限：$15 档（Kimi K3、GLM-5.3、Haiku 5.5 等）、$30/$60 档、DeepSeek V4.1 Flash $80；Gemini 4 Argon Contributor 限时 2× 为 $60；5h=月度20%、周=50%、月=100%"
+      },
+      "patch": {
+        "quota": "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。"
+      },
+      "current": {
+        "vendor": "OpenCode (Anomaly/SST)",
+        "plan": "OpenCode Go",
+        "priceM": 10,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0089",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "status": "changed",
+      "checkedAt": "2026-11-30",
+      "sourceIds": [
+        "opencode-official-0c74f7ba5f452f6b",
+        "opencode-official-c3f82fe05c1ace93"
+      ],
+      "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。",
+      "old": {
+        "quota": "逐模型5h/周/月窗口：Kimi K3月$60、GLM-5.3月$120、GLM-5.3-Flash/K2.7 Code月$180、DeepSeek V4.1 Flash月$160；Argon Contributor 限时2×月$240。5h=20%、周=50%、月=100%"
+      },
+      "patch": {
+        "quota": "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。"
+      },
+      "current": {
+        "vendor": "OpenCode (Anomaly/SST)",
+        "plan": "OpenCode Go Plus",
+        "priceM": 40,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    }
+  ]
+}
