@@ -4,7 +4,7 @@ import { API_PRICES, displayPriceReason, PAYG_REFERENCES, priceCheckOf } from "@
 import { type PriceCheckKind, priceCheckLabel, priceCheckSources, safeLink } from "@domain/core";
 import { checkAgeText, checkIsStale } from "@domain/table-format";
 type PriceItem = Plan | (typeof API_PRICES)[number] | (typeof PAYG_REFERENCES)[number];
-const props = withDefaults(defineProps<{ plan: PriceItem; kind?: PriceCheckKind }>(), { kind: "plan" });
+const props = withDefaults(defineProps<{ plan: PriceItem; kind?: PriceCheckKind; today?: string; reasonShown?: boolean }>(), { kind: "plan" });
 const check = computed(() => priceCheckOf(props.plan, props.kind));
 const urls = computed(() => priceCheckSources(props.plan, props.kind));
 </script>
@@ -18,8 +18,8 @@ const urls = computed(() => priceCheckSources(props.plan, props.kind));
   </template>
   <template v-else>—</template>
   <!-- 状态、日期与天数各自不断行，窄列里只在三段之间换行。 -->
-  <span class="sub price-check-status" :class="{ 'check-stale': check && checkIsStale(check.checkedAt) }"><span class="nowrap">{{ priceCheckLabel(plan, kind) }}</span><template v-if="check"> · <span class="nowrap">{{ check.checkedAt }}</span><span class="nowrap">{{ checkAgeText(check.checkedAt) }}</span></template></span>
-  <details v-if="check?.status === 'unverified'" class="price-check-details">
+  <span class="sub price-check-status" :class="{ 'check-stale': check && checkIsStale(check.checkedAt, today) }"><span class="nowrap">{{ priceCheckLabel(plan, kind) }}</span><template v-if="check"> · <span class="nowrap">{{ check.checkedAt }}</span><span class="nowrap">{{ checkAgeText(check.checkedAt, today) }}</span></template></span>
+  <details v-if="check?.status === 'unverified' && !reasonShown" class="price-check-details">
     <summary>核查说明</summary><p>{{ displayPriceReason(check.reason) }}</p>
   </details>
 </template>
