@@ -196,7 +196,7 @@ async function main() {
     const allowed = new RegExp(value[1]);
     for (const file of ["data/sources/data.js", "data/audit/incremental-2026-10-15.json", "data/audit/pricing-incremental-2026-10-15-a1bfb1cca7fe.json",
       "data/audit/pricing-incremental-2026-10-15-a1bfb1cca7fe.csv", "data/audit/change-history.json", "data/generated/maintenance.json",
-      "data/generated/feeds/openai-1a2b3c4d.xml", "src/generated/catalog.ts", "data/config/news-sources.json", "data/config/review-calendar.json",
+      "data/generated/feeds/openai-1a2b3c4d.xml", "src/generated/catalog.ts", "src/generated/dynamics.ts", "src/generated/sources.ts", "data/config/news-sources.json", "data/config/review-calendar.json",
       "CHANGES.md", "README.md", "README.en.md"]) assert.match(file, allowed, file + " 应放行");
     for (const file of [".github/workflows/ci.yml", ".github/automation/daily-inspection.md", "package.json", "package-lock.json", "scripts/build/validate-data.js",
       "src/App.vue", "src/generated/other.ts", "tests/scripts/run.js", "data/sources/project-data.js", "data/benchmarks/public-results.json",
@@ -214,7 +214,7 @@ async function main() {
     assert.doesNotMatch(inspect, /Bash\((?:node|npx|curl|git push|git commit|bash|sh)\b/, "Claude 不能直接运行任意脚本或推送");
     const prompt = fs.readFileSync(path.join(root, ".github/automation/daily-inspection.md"), "utf8");
     assert.match(inspection, /cat \.github\/automation\/daily-inspection\.md/);
-    for (const listed of ["data/sources/data.js", "data/audit/change-history.json", "src/generated/catalog.ts", "data/config/news-sources.json", "data/config/review-calendar.json"]) {
+    for (const listed of ["data/sources/data.js", "data/audit/change-history.json", "src/generated/catalog.ts", "src/generated/dynamics.ts", "src/generated/sources.ts", "data/config/news-sources.json", "data/config/review-calendar.json"]) {
       assert.ok(prompt.includes("`" + listed + "`"), "提示里的允许路径与白名单一致：" + listed);
     }
   });

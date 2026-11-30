@@ -10,4 +10,5 @@ declare const echarts: typeof import("echarts/core") | undefined;
 interface Window {
   reportLoadFailure?: (message: string) => void;
   codingPlanReady?: boolean;
+  codingPlanStarting?: boolean;
 }

@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { API_PRICES, displayPriceReason, PAYG_REFERENCES, PLANS, priceCheckOf, RATE_USD_CNY, SOURCES, UNCERTAIN } from '@generated/catalog';
+import { API_PRICES, displayPriceReason, PAYG_REFERENCES, PLANS, priceCheckOf, RATE_USD_CNY } from '@generated/catalog';
+import { SOURCES, UNCERTAIN } from '@generated/sources';
 import { safeLink } from '@domain/core';
 import { currentPriceSources } from '@domain/table-format';
 import PriceCheck from '../../components/PriceCheck.vue';
+defineProps<{ day: string }>();
 const priceSources = currentPriceSources();
 const pendingPrices = [...PLANS.map(p => ({ p, kind: 'plan' as const })), ...API_PRICES.map(p => ({ p, kind: 'api' as const })), ...PAYG_REFERENCES.map(p => ({ p, kind: 'payg' as const }))].filter(({ p, kind }) => priceCheckOf(p, kind)?.status === 'unverified');
 /* 只列 http(s) 来源（与全站 safeLink 同一规则）。来源链接带 tabindex="0"：Safari 默认 Tab 不经过链接，展开后要能逐条用键盘核对。 */
@@ -30,7 +32,7 @@ const groupLinks = (urls: readonly string[]) => urls.map((url) => safeLink(url))
       <details class="method-box" id="uncertainWrap">
         <summary>展开全部不确定性说明（{{ pendingPrices.length }} 条价格待核实，另 {{ UNCERTAIN.length }} 条口径说明）</summary>
         <ul class="uncertain-list" id="uncertainList">
-          <li v-for="{ p, kind } in pendingPrices" :key="kind + ':' + p.vendor + ('plan' in p ? p.plan : p.model)"><b>{{ p.vendor }} · {{ 'plan' in p ? p.plan : p.model }}</b>：{{ displayPriceReason(priceCheckOf(p, kind)?.reason) }} <PriceCheck :plan="p" :kind="kind" /></li>
+          <li v-for="{ p, kind } in pendingPrices" :key="kind + ':' + p.vendor + ('plan' in p ? p.plan : p.model)"><b>{{ p.vendor }} · {{ 'plan' in p ? p.plan : p.model }}</b>：{{ displayPriceReason(priceCheckOf(p, kind)?.reason) }} <PriceCheck :plan="p" :kind="kind" :today="day" reason-shown /></li>
           <li v-for="text in UNCERTAIN" :key="text">{{ text }}</li>
         </ul>
       </details>
