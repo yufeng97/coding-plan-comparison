@@ -230,6 +230,7 @@ function auditFeed(feed, raw, data, now) {
         (item.plan !== fact.name ||
           item.seat !== fact.seat ||
           item.availability ||
+          data.isRetiredPlan?.(item) ||
           !!item.renewalOnly !== !!feed.renewalOnly ||
           item.billingUnit))
     )
@@ -322,7 +323,13 @@ async function collect(
         ].map(read),
       );
       return {
-        ...openCode(data.PLANS, html, JSON.parse(models), now, true),
+        ...openCode(
+          data.PLANS.filter((p) => !data.isRetiredPlan?.(p)),
+          html,
+          JSON.parse(models),
+          now,
+          true,
+        ),
         count: 3,
       };
     },
@@ -374,7 +381,7 @@ async function main() {
   const root = path.resolve(__dirname, "../.."),
     now = new Date();
   const result = await collect(
-    loadRepoData(root, ["PLANS", "API_PRICES"]),
+    loadRepoData(root, ["PLANS", "API_PRICES", "isRetiredPlan"]),
     now,
   );
   if (result.records.length) {

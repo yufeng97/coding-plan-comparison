@@ -198,7 +198,7 @@ function catalogJobs(data, now, read, audit) {
           run: async () => {
             const facts = structuredFacts(
               await readOnce(target),
-              items,
+              items.filter((p) => !data.isRetiredPlan?.(p)),
               vendor,
               target,
             );

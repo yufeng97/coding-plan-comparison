@@ -31,6 +31,15 @@ const item = {
   quota: "旧值",
 };
 const data = { PLANS: [item], API_PRICES: [] };
+// Older catalog rows may be retired only by their audit status.
+assert.throws(() =>
+  auditFeed(
+    feed,
+    source,
+    { ...data, isRetiredPlan: (p) => p.id === item.id },
+    now,
+  ),
+);
 const audited = auditFeed(feed, source, data, now);
 assert.equal(audited.records.length, 1);
 assert.deepEqual(audited.records[0].old, { quota: "旧值" });

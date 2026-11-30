@@ -39,9 +39,14 @@
         ]
       },
       {
-        "url": "https://codeassist.google/",
+        "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
         "ids": [
-          "plan-0020",
+          "plan-0020"
+        ]
+      },
+      {
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+        "ids": [
           "plan-0021",
           "plan-0022"
         ]
