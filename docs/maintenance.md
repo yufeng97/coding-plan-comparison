@@ -25,11 +25,13 @@ GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 A
 
 官网编程新闻与模型发布的标题和链接由每日数据更新同步。OpenCode 的自动核价范围见下节。其余价格、额度和套餐可用性由维护者按下文规则核实。需要自动核实并起草 PR 时，再按下面的可选 Claude 巡检配置凭据。
 
-### OpenCode Go 与 Go Plus 自动核价
+### 厂商官网自动核价
 
-每日数据更新运行 `npm run pricing:official`，从[官方订阅文档](https://opencode.ai/docs/console/go/)读取 Go 和 Go Plus 的常规美元月费、5 小时及每周窗口，从[官方模型接口](https://opencode.ai/inference/go/v1/models)读取 GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的当期月度美元上限。各模型共享一个额度。Go Teams、年付价、优惠、其他模型与厂商仍走人工核查。
+每日新闻采集结束后，GitHub Actions 运行 `npm run pricing:official`。当前登记 21 个厂商或地区产品的 80 个套餐及 API 型号。OpenCode Go、Go Plus、Go Teams 同时核对订阅表和模型额度接口。其他来源按各自的官方口径读取月费、明确列出的年付总额、积分、窗口、API 标准价或续费资格。每项具体覆盖的字段见 [核价来源及解析器](../scripts/build/update-official-pricing.js)。
 
-出现差异时，脚本按永久 ID 核对厂商、档位和计费单位，用增量核价同步器记录新旧值、官方 URL 和采集时间。完整 CI 通过后自动合入并发布。事后在当天的 Actions 候选提交中查看 `data/audit/pricing-incremental-*.json` 和 `data/audit/change-history.json` 即可复核。两处来源无法核实或条款格式变化时，本轮 OpenCode 数据保留原值，来源健康作业报错。重复核查同样的事实不会创建提交。Cursor 可继续为其他变更提供候选 PR。
+只有固定官方来源能唯一匹配套餐、币种、计费单位及字段时才更新。原币、席位、订阅存量用户、分地区权益和促销生效日分别核对。某个来源访问失败或表格含义发生变化，工作流在来源健康作业列出原因，其他已核实的数据仍可进入候选。没有差异时保留原提交。新套餐、定制报价或需要登录后才可见的金额可通过 PR 补充官方证据。
+
+候选提交通过 Linux、Windows 和三种浏览器的完整 CI 后，工作流快进合入 main 并发布。Cursor 可提供线索，自动核价和合并直接在 GitHub Actions 完成。事后可打开当次运行的来源摘要、[增量核价台账](../data/audit/)和[变更历史](../data/audit/change-history.json)，按永久 ID 查看字段前后值、来源和核查日期。11 月 17 日至 29 日的历史提案见 [13 个 PR 的逐条核对记录](../data/audit/pr-review-2026-11-30.json)。
 
 ### 汇率
 

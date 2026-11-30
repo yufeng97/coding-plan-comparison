@@ -280,7 +280,7 @@ test("历史恢复重新聚焦同一方案的表格按钮，筛选隐藏时回�
 });
 
 test("搜索延迟重绘时保留快速进入的对比按钮，筛掉方案则返回搜索", async ({ page }) => {
-  const expected = { Claude: await freshTablePlanIds(page, "Claude"), Cursor: await freshTablePlanIds(page, "Cursor") };
+  const expected = { Claude: await freshTablePlanIds(page, "Claude", "plan-0002"), Cursor: await freshTablePlanIds(page, "Cursor") };
   await page.goto("/?q=Anthropic#table");
   const add = page.locator('#tableBody .cmp-add[data-plan-id="plan-0002"]');
   for (const query of /** @type {const} */ (["Claude", "Cursor"])) {

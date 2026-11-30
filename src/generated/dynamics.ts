@@ -2,6 +2,22 @@
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS: DynamicItem[] = [
+    { "date": "2026-11-25", "text": "GitHub 预告 12 月 30 日起调整部分组织的 Copilot 代码审查默认计费对象。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization" },
+    { "date": "2026-11-24", "text": "Cognition 发布 SWE-2.1。", "source": "Cognition 发布公告", "url": "https://cognition.com/blog/swe-2-1" },
+    { "date": "2026-11-23", "text": "Z.ai 公布 GLM-5.4 接入 AutoClaw。", "source": "AutoClaw 官方模型博客", "url": "https://autoclaw.z.ai/blog/model/GLM-5.4/" },
+    { "date": "2026-11-18", "text": "Google 发布 Gemini 4 Neon。", "source": "Google 官方博客 / Gemini API 定价 / GitHub 更新日志", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" },
+    { "date": "2026-11-18", "text": "GitHub 公布 Gemini 4 Neon 接入 Copilot 的适用范围。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-18-gemini-4-neon-in-github-copilot" },
+    { "date": "2026-11-17", "text": "GitHub 公布 GPT-6.2 Astra 和 GPT-6.2 Sol 接入 Copilot。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available" },
+    { "date": "2026-11-17", "text": "GitHub 公布 MAI Code 2 与 MAI Code 2 Flash 的 Copilot 使用资格。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot" },
+    { "date": "2026-11-17", "text": "GitHub 更新 Copilot Fusion 的可用范围和模型信息。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models" },
+    { "date": "2026-11-16", "text": "GitHub Copilot 公布 11 月 16 日模型下线名单；部分个人年付订阅保留 Claude Opus 4.8。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-16-github-copilot-models-deprecated-on-november-16-2026" },
+    { "date": "2026-11-13", "text": "GitHub 公布 Copilot 部分模型的 12 月退役安排。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december" },
+    { "date": "2026-11-13", "text": "GitHub 公布 Gemini 4 Hydrogen 接入 Copilot 的适用范围。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-13-gemini-4-hydrogen-in-github-copilot" },
+    { "date": "2026-11-12", "text": "Google 发布 Gemini 4 Hydrogen。", "source": "Google 官方博客 / Gemini API 定价", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" },
+    { "date": "2026-11-10", "text": "Google 发布 Gemini 4 Carbon。", "source": "Google 官方博客 / Gemini API 定价", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" },
+    { "date": "2026-11-10", "text": "GitHub 公布 Gemini 4 Carbon 接入 Copilot 的适用范围。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-10-gemini-4-carbon-in-github-copilot" },
+    { "date": "2026-11-09", "text": "Anthropic 发布 Claude Fable 5.2 和 Mythos 5.2。", "source": "Anthropic 官方发布公告 / API 定价", "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2" },
+    { "date": "2026-11-09", "text": "GitHub 公布 Claude Fable 5.2 接入 Copilot。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-09-claude-fable-5-2-in-github-copilot" },
     { date: "2026-11-05", text: "OpenAI 发布 GPT-6 Cyber，用于在研究者指定的范围内查找和验证软件漏洞。首批获批的 Daybreak Red 客户可通过 API 和 Codex 使用。", source: "OpenAI 发布公告", url: "https://openai.com/index/introducing-gpt-6-cyber" },
     { date: "2026-11-05", text: "Google 发布 Gemini Omni 1.2 Flash，支持生成最长 15 秒的视频，并可用后续指令逐轮编辑。Gemini API、Google Vids 和 Gemini 企业产品开始提供该模型。", source: "Google 开发者公告", url: "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/" },
     { date: "2026-11-05", checked: true, text: "核对 Kimi K3.1 Pro 权重：Moonshot AI 已在官方模型仓库提供下载、自部署说明和专用许可。托管 API 的模型标识为 kimi-k3.1-pro。", source: "Moonshot AI 官方模型卡", url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro" },

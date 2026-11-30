@@ -126,7 +126,7 @@ test("附加模型权益可检索，窗口缺省展示不编造5h额度", async 
   app.tableState.search = "GPT-6.1 Sol Ultrafast";
   await page.settle();
   assert.equal(app.computeTableRows().some((p: Plan) => p.vendor === "OpenAI" && p.priceM === 500), true);
-  assert.match(page.byId("tableBody").textContent!, /Ultrafast（GPT-6 Astra \/ GPT-6\.1 Sol）/);
+  assert.match(page.byId("tableBody").textContent!, /Ultrafast（GPT-6\.2 Astra \/ GPT-6\.2 Sol）/);
   const placeholder = (period: string) => fiveHourCell({ windowPeriod: period }, { fLow: null });
   assert.match(await placeholder("none"), /无5h上限/);
   assert.match(await placeholder("week"), /周度池；无5h额度/);
@@ -152,7 +152,8 @@ test("付费主计划可配免费推理入口，合计预算和地区工具资�
   const { dailyCard } = await pickerView();
   await setPicker(page, { budget: "100", region: "all", tool: "codex", task: "both" });
   const pool = app.eligibleProfiles(), main = app.chooseMain(pool)!, supplement = app.pickSupplement(main, pool).chosen!;
-  assert.equal(main.p.id, "plan-0164");
+  assert.equal(main.p.id, "plan-0161");
+  assert.ok(!pool.some((entry: Profile) => entry.p.id === "plan-0164"), "停售的旧 Token Plan 不推荐给新用户");
   assert.equal(supplement.p.id, "plan-0008");
   assert.equal(app.cnyOf(supplement.p, "M"), 0);
   assert.equal(app.cnyOf(main.p, "M")! + app.cnyOf(supplement.p, "M")!, app.cnyOf(main.p, "M"));
@@ -415,7 +416,7 @@ test("国内 Claude Code 不限预算使用 Max 20x 作国际参考，与主计�
   assert.equal(picked.withinBudget, true);
   assert.equal(app.knownTokens(own.p, own.headline), 0, "未公开 token 量时不按月费制造额度");
   const mainText = (await renderCard(mainCard(main, app.eligibleProfiles()))).text;
-  assert.match(mainText, /Claude Code 兼容接入 · GLM-5\.3/);
+  assert.match(mainText, /Claude Code 兼容接入 · GLM-5\.4/);
   assert.match(mainText, /支持 Claude Code 不代表附赠 Claude 模型/);
   const ownModel = ownCard(main);
   const card = await renderCard(ownModel);
@@ -497,14 +498,14 @@ test("推荐显示套餐明确支持的 GLM 与 GPT Sol 版本，不用用途角
   const app = page.runtime;
   const { mainCard } = await pickerView();
   const name = (id: string) => { const p = plan(app, id); return app.roleDisplayName(p, app.planProfile(p).headline); };
-  assert.equal(name("plan-0157"), "GLM-5.3");
+  assert.equal(name("plan-0157"), "GLM-5.4");
   assert.equal(name("plan-0088"), "GLM-5.2");
   assert.equal(name("plan-0202"), "GLM-5");
   assert.equal(name("plan-0082"), "GLM-5");
   assert.equal(name("plan-0069"), "GPT-5.6 Sol");
   assert.equal(name("plan-0070"), "GPT-5.6 Sol");
-  assert.equal(name("plan-0010"), "GPT-6.1 Sol");
-  assert.equal(name("plan-0011"), "GPT-6.1 Sol", "GPT 全系括号内的明确 Sol 版本可显示");
+  assert.equal(name("plan-0010"), "GPT-6.2 Sol");
+  assert.equal(name("plan-0011"), "GPT-6.2 Sol", "GPT 全系括号内的明确 Sol 版本可显示");
   const card = await renderCard(mainCard(app.planProfile(plan(app, "plan-0088")) as PickerProfile, app.eligibleProfiles()));
   assert.match(card.text, /GLM-5\.2 适合复杂编码任务/);
   assert.doesNotMatch(card.text, /GLM-5\.3/);
@@ -522,9 +523,9 @@ test("Luna 与 Astra 显示本档版本，支持官方简称并保留未公开�
   assert.equal(name("plan-0040", "luna"), "GPT-6 Luna", "OpenCode Go 显示当前官方模型权益");
   assert.equal(name("plan-0008", "luna"), "GPT-6 Luna");
   assert.equal(name("plan-0010", "luna"), "GPT-6 Luna", "Luna 简称继承前一个明确 GPT 模型版本");
-  assert.equal(name("plan-0010", "gpt-astra"), "GPT-6 Astra");
+  assert.equal(name("plan-0010", "gpt-astra"), "GPT-6.2 Astra");
   assert.equal(name("plan-0011", "luna"), "GPT-6 Luna", "GPT 全系括号内的 Luna 版本可显示");
-  assert.equal(name("plan-0011", "gpt-astra"), "GPT-6 Astra");
+  assert.equal(name("plan-0011", "gpt-astra"), "GPT-6.2 Astra");
   const denied = { ...plan(app, "plan-0010"), models: "GPT-5.6 Astra / GPT-5.6 Luna；不含 GPT-6 Astra / GPT-6 Luna", modelExcludes: ["GPT-6 Astra", "GPT-6 Luna"] };
   assert.deepEqual(["gpt-astra", "luna"].map((id) => app.roleDisplayName(denied, role(id))), ["GPT-5.6 Astra", "GPT-5.6 Luna"]);
   const unknown = { ...plan(app, "plan-0010"), models: "GPT 系列" };
