@@ -39,14 +39,25 @@ async function goToSection(page, hash) {
 }
 
 /** 在新标签打开同一条件的数据表，读取首批显示的套餐 ID：防抖或历史恢复后的结果应与直接打开该链接一致。
- * @param {import("@playwright/test").Page} page @param {string} query */
-async function freshTablePlanIds(page, query) {
+ * @param {import("@playwright/test").Page} page @param {string} query @param {string} [keepVisibleId] */
+async function freshTablePlanIds(page, query, keepVisibleId) {
   const reference = await page.context().newPage();
   try {
     await reference.setViewportSize(page.viewportSize() || { width: 1280, height: 900 });
     await reference.goto("/?q=" + encodeURIComponent(query) + "#table");
     await waitForApp(reference);
-    return await reference.locator("#tableBody .cmp-add").evaluateAll((buttons) => buttons.map((button) => button.getAttribute("data-plan-id")));
+    const buttons = reference.locator("#tableBody .cmp-add");
+    const ids = () => buttons.evaluateAll(items => items.map(item => item.getAttribute("data-plan-id")));
+    const firstPage = await ids();
+    let visible = firstPage;
+    const more = reference.locator("#tableMoreBtn");
+    while (keepVisibleId && !visible.includes(keepVisibleId) && await more.isVisible()) {
+      const previous = visible.length;
+      await more.click();
+      visible = await ids();
+      if (visible.length <= previous) throw new Error("展开后没有增加可见套餐");
+    }
+    return keepVisibleId && !visible.includes(keepVisibleId) ? firstPage : visible;
   } finally { await reference.close(); }
 }
 
