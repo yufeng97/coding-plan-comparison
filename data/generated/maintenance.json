@@ -5,8 +5,8 @@
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "77e3b15e8f9b72269c041f689b5f8aeb5bec1254893ff4bb210536d6176d5b1e",
-    "history": "3b9a853155b00523c0c3564871e67c305f0c3d0ea64f9528d1f697231997a026",
+    "data": "8bd53ab3d1ec4d933f0f0bf350fcc96b619c41802143951914cd00693d787792",
+    "history": "0dcfc57c2b3699f55a4e4e6866dcb8db87ed479b4fac9a48fb8c34104e9a5b3e",
     "calendar": "a7184cae7537b7e9bf2cca89a76ed291a2959d654c861f00f9b7b629073b529c"
   },
   "summary": {
@@ -3934,34 +3934,6 @@
   ],
   "changes": [
     {
-      "changeId": "change-4669253b97cf8c99cde55cce",
-      "id": "plan-0040",
-      "kind": "plan",
-      "vendor": "OpenCode (Anomaly/SST)",
-      "name": "OpenCode Go",
-      "checkedAt": "2026-11-30",
-      "sourceUrls": [
-        "https://opencode.ai/docs/console/go/",
-        "https://opencode.ai/inference/go/v1/models"
-      ],
-      "fields": [
-        "models",
-        "note",
-        "url"
-      ],
-      "before": {
-        "models": "GLM-5.3/Flash、Kimi K3/K2.7 Code、DeepSeek V4.1、Qwen3.8、MiniMax M3、Grok 4.7、GPT 6 Luna、Claude Haiku 5.5、Gemini 4 Argon Contributor 等；Step 5 Preview Free 等为限时免费",
-        "note": "独立订阅，$10/月；每工作区仅1名成员。Argon Contributor 的提示和补全可能用于 Google 模型训练，非 ZDR；2× 用量促销结束日未公布；各模型适用上限不可相加",
-        "url": "https://opencode.ai/v2/docs/console/go/"
-      },
-      "after": {
-        "models": "GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 等；完整清单见官网，部分模型受地区或工作区隐私设置限制。",
-        "note": "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。",
-        "url": "https://opencode.ai/docs/console/go/"
-      },
-      "plan": "OpenCode Go"
-    },
-    {
       "changeId": "change-7241b5e90e51084d6f713a66",
       "id": "plan-0089",
       "kind": "plan",
@@ -3985,6 +3957,34 @@
         "url": "https://opencode.ai/docs/console/go/"
       },
       "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-93bb846d23c694f77db66f34",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "url"
+      ],
+      "before": {
+        "models": "GLM-5.3/Flash、Kimi K3/K2.7 Code、DeepSeek V4.1、Qwen3.8、MiniMax M3、Grok 4.7、GPT 6 Luna、Claude Haiku 5.5、Gemini 4 Argon Contributor 等；Step 5 Preview Free 等为限时免费",
+        "note": "独立订阅，$10/月；每工作区仅1名成员。Argon Contributor 的提示和补全可能用于 Google 模型训练，非 ZDR；2× 用量促销结束日未公布；各模型适用上限不可相加",
+        "url": "https://opencode.ai/v2/docs/console/go/"
+      },
+      "after": {
+        "models": "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5 等；部分模型受地区或工作区隐私设置限制。",
+        "note": "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。",
+        "url": "https://opencode.ai/docs/console/go/"
+      },
+      "plan": "OpenCode Go"
     },
     {
       "changeId": "change-4f218b72dacbc36c28cff472",
