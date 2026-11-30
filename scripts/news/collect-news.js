@@ -185,6 +185,17 @@ function visiblePageText(text) {
   return visible;
 }
 
+/** Retry one timed-out GET with a fresh deadline before updating source health.
+ * @param {string} url @param {Parameters<typeof fetchSource>[1]} options */
+async function fetchNewsSource(url, options) {
+  try {
+    return await fetchSource(url, options);
+  } catch (error) {
+    if (error?.code !== "ETIMEDOUT" && error?.cause?.code !== "ETIMEDOUT") throw error;
+    return fetchSource(url, options);
+  }
+}
+
 /** Collect source data without changing the repository, and return only review candidates.
  * @param {{config:any,state?:NewsState,inbox?:import('./inbox').Inbox,days?:number,knownVendors?:KnownVendor[],now?:Date,importItems?:any[],initialErrors?:Array<{sourceId:string,message:string}>} & NetworkOptions} options
  * @returns {Promise<{report:NewsReport,state:NewsState,inbox:import('./inbox').Inbox,health:{schemaVersion:number,checkedAt:string,status:string,sources:SourceHealth[],errors:Array<{sourceId:string,message:string}>}}>} */
@@ -221,7 +232,7 @@ async function collectNews(options) {
         if (!["hn-search", "blog"].includes(source.kind) && compatibleCache?.etag) headers["if-none-match"] = compatibleCache.etag;
         if (!["hn-search", "blog"].includes(source.kind) && compatibleCache?.lastModified) headers["if-modified-since"] = compatibleCache.lastModified;
         result.requestURL = source.kind === "hn-search" ? hnRequestURL(source.url, start, end) : source.url;
-        const fetched = await fetchSource(result.requestURL, { ...options, headers });
+        const fetched = await fetchNewsSource(result.requestURL, { ...options, headers });
         const page = source.kind === "page";
         if (fetched.response.status === 304) {
           if (source.kind === "blog") throw new Error("博客目录返回 304，无法核对文章内容变化");
@@ -241,7 +252,7 @@ async function collectNews(options) {
             // Read articles on every pass: an unchanged index does not prove an article is unchanged.
             for (const url of links.urls) {
               try {
-                const article = await fetchSource(url, { ...options, headers: { "user-agent": headers["user-agent"], accept: "text/html" } });
+                const article = await fetchNewsSource(url, { ...options, headers: { "user-agent": headers["user-agent"], accept: "text/html" } });
                 if (new URL(article.finalURL).origin !== new URL(fetched.finalURL).origin) throw new Error("文章跳转到博客来源以外的域名");
                 const parsedArticle = parseBlogArticle(article.text, article.finalURL);
                 items.push(parsedArticle);
@@ -262,7 +273,7 @@ async function collectNews(options) {
             if (first.nbPages !== undefined && (!Number.isInteger(first.nbPages) || first.nbPages < 0)) throw new Error("HN nbPages 无效");
             let totalPages = first.nbPages ?? 1;
             for (let page = 1; page < Math.min(3, totalPages); page++) {
-              const more = await fetchSource(hnRequestURL(source.url, start, end, page), { ...options, headers });
+              const more = await fetchNewsSource(hnRequestURL(source.url, start, end, page), { ...options, headers });
               if (more.response.status === 304) throw new Error("HN 分页返回 304，无法确认完整查询结果");
               const data = JSON.parse(more.text), batch = parseHN(data);
               if (data.nbPages !== undefined && (!Number.isInteger(data.nbPages) || data.nbPages < 0)) throw new Error("HN nbPages 无效");

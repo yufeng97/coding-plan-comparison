@@ -226,7 +226,7 @@ async function fetchSource(raw, options = {}) {
   const sizeLabel = maxBytes === MAX_BYTES ? "2 MiB" : maxBytes + " bytes";
   const controller = new AbortController(), signal = controller.signal;
   const resolver = options.resolver || ((hostname) => resolveHost(hostname, { signal }));
-  const timer = setTimeout(() => controller.abort(new Error("来源请求超时")), options.timeoutMs || 15000);
+  const timer = setTimeout(() => controller.abort(Object.assign(new Error("来源请求超时"), { code: "ETIMEDOUT" })), options.timeoutMs || 15000);
   /** Include DNS and streaming bodies in the same deadline, including injected fetch implementations. */
   function bounded(promise) {
     if (signal.aborted) return Promise.reject(signal.reason);
