@@ -81,7 +81,9 @@ function buildAudit(plans, html, catalog, now) {
     const matches = plans.filter((p) => p.id === tier.id);
     const p = matches[0];
     if (matches.length !== 1 || p.vendor !== VENDOR || p.plan !== "OpenCode " + tier.name ||
-        p.cat !== "tool" || p.cur !== "USD" || p.seat !== false || p.windowPeriod !== "5h") throw new Error("正式套餐的身份、单位或窗口发生变化：" + tier.id);
+        p.cat !== "tool" || p.region !== "intl" || p.url !== DOCS || p.cur !== "USD" || p.seat !== false ||
+        p.windowPeriod !== "5h" || p.billingUnit || p.renewalOnly || p.availability || p.sameAs ||
+        p.autoRenewMonthly != null || p.singleMonthPrice != null) throw new Error("正式套餐的身份、单位或窗口发生变化：" + tier.id);
     const candidate = { priceM: prices[i], quota: "付费模型共享月度额度。5 小时为月额度的 " + rolling + "%，每周为 " + weekly +
       "%。整月只用一种模型时的美元上限示例：" + amounts[i] + "。各模型不可相加。" };
     const changes = Object.entries(candidate).filter(([field, value]) => p[field] !== value);

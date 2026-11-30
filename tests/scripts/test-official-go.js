@@ -12,7 +12,7 @@ const catalog = { object: "list", data: ["kimi-k3", "glm-5.3-flash", "glm-5.3", 
   id, object: "model", owned_by: "opencode", cost: { input: 0.01 }, go: { monthly_usage: { go: 10 + i, "go-plus": 30 + i, "go-teams": 100 } },
 })) };
 const plans = ["OpenCode Go", "OpenCode Go Plus"].map((plan, i) => ({
-  plan, vendor: "OpenCode (Anomaly/SST)", id: i ? "plan-0089" : "plan-0040", cat: "tool", cur: "USD", seat: false,
+  plan, vendor: "OpenCode (Anomaly/SST)", id: i ? "plan-0089" : "plan-0040", cat: "tool", region: "intl", url: "https://opencode.ai/docs/console/go/", cur: "USD", seat: false,
   priceM: i ? 42 : 10, windowPeriod: "5h", quota: "旧额度", note: "人工维护的备注",
 }));
 const now = new Date("2026-11-29T18:00:00Z");
@@ -33,4 +33,5 @@ for (const data of [catalog.data.slice(1), [...catalog.data, catalog.data[0]],
   catalog.data.map((m) => ({ ...m, go: { monthly_usage: { go: 12 } } })),
   catalog.data.map((m) => ({ ...m, go: { monthly_usage: null } }))]) assert.throws(() => buildAudit(plans, docs, { ...catalog, data }, now));
 assert.throws(() => buildAudit(plans.map((p) => ({ ...p, seat: true })), docs, catalog, now));
+assert.throws(() => buildAudit(plans.map((p) => ({ ...p, billingUnit: "four-weeks" })), docs, catalog, now));
 console.log("OpenCode 官方核价：字段范围、窗口、失败保护与跨日幂等通过");
