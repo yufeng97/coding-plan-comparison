@@ -51,6 +51,25 @@ let passed = 0;
 async function test(name, fn) { await fn(); passed++; console.log("  ✓ " + name); }
 
 async function main() {
+  await test("首屏预算累计静态依赖与预加载，去重并排除动态导入", () => fixture(async (root, write) => {
+    const { checkBundleSize } = require("../../scripts/build/check-bundle-size");
+    const { brotliCompressSync } = require("node:zlib");
+    const scripts = {
+      "index-fixture.js": 'import "./one.js"; import("./lazy.js");',
+      "one.js": 'export { two } from "./two.js";',
+      "two.js": 'export const two = 2;',
+      "preload.js": 'import "./two.js";',
+    };
+    for (const [file, code] of Object.entries(scripts)) write("js/" + file, code);
+    write("js/lazy.js", "export const lazy = 1;");
+    write("index.html", '<link rel="modulepreload" href="./js/one.js"><link rel="modulepreload" href="./js/preload.js">');
+    write("css/index-fixture.css", "body{}");
+    write("libs/echarts-fixture.js", "");
+    const budget = checkBundleSize(root).find(row => row.budget === 172);
+    assert.ok(budget);
+    const bytes = Object.values(scripts).reduce((sum, code) => sum + brotliCompressSync(code).length, 0);
+    assert.equal(budget.kib, bytes / 1024);
+  }));
   await test("RSS、分享图与分厂商订阅随站发布，隐藏文件与白名单外的构建产物被拒绝", () => fixture(async (root, write) => {
     write("data/generated/changes.xml", '<rss version="2.0"><channel><title>Changes</title></channel></rss>');
     write("public/img/og-card.png", "png"); write("public/img/.DS_Store", "x"); write("data/generated/feeds/vendor.xml", "<rss/>");
@@ -289,6 +308,26 @@ async function main() {
     assert.throws(() => catalogSource(root), /data\/sources\/data\.js:1 函数 untyped 的参数 p 缺少 JSDoc 类型/);
     const real = path.resolve(__dirname, "..", "..");
     assert.equal(fs.readFileSync(path.join(real, CATALOG_FILE), "utf8"), catalogSource(real));
+  }));
+  await test("更新动态只改变对应生成模块，移除数据后旧内容也被清除", () => fixture(async (root, write) => {
+    const { writeCatalog } = await import("../../scripts/build/catalog-types.mjs");
+    const read = name => fs.readFileSync(path.join(root, "src/generated", name + ".ts"), "utf8");
+    for (const input of ["data/generated/benchmark-summary.js", "data/generated/maintenance-summary.js", "data/sources/project-data.js"]) write(input, "");
+    const source = 'const SOURCES = ["source"]; const UNCERTAIN = [];';
+    write("data/sources/data.js", source + 'const DYNAMICS = ["old"];');
+    writeCatalog(root);
+    const core = read("catalog"), sources = read("sources");
+    assert.doesNotMatch(core, /"old"|"source"/);
+    write("data/sources/data.js", source + 'const DYNAMICS = ["new"];');
+    assert.throws(() => writeCatalog(root, { check: true }), /dynamics\.ts 已过期/);
+    writeCatalog(root);
+    assert.match(read("dynamics"), /"new"/);
+    assert.equal(read("catalog"), core);
+    assert.equal(read("sources"), sources);
+    write("data/sources/data.js", source);
+    writeCatalog(root);
+    assert.doesNotMatch(read("dynamics"), /DYNAMICS|"new"/);
+    assert.doesNotMatch(read("catalog"), /from "\.\/dynamics"/);
   }));
   await test("Vue SSR 首屏包含可读推荐、价格表与免费入口，并保留模块入口供浏览器接管", async () => {
     const root = path.resolve(__dirname, "..", "..");

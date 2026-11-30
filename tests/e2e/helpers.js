@@ -17,7 +17,7 @@ function readScript(file, names) {
 }
 
 /** data/sources/data.js 的顶层数据与共享资格函数。 */
-const catalog = readScript("data/sources/data.js", ["PLANS", "META", "API_PRICES", "PRICE_CHECKS", "isFreeCodingEntry", "hasIncludedModelQuota", "isOnSalePlan", "findPlanReference"]);
+const catalog = readScript("data/sources/data.js", ["PLANS", "META", "API_PRICES", "PRICE_CHECKS", "isFreeCodingEntry", "hasIncludedModelQuota", "isOnSalePlan", "findPlanReference", "changeDisplay"]);
 /** 按需加载的维护与评测数据。 */
 const { MAINTENANCE } = readScript("data/generated/maintenance-data.js", ["MAINTENANCE"]);
 const { BENCHMARKS } = readScript("data/generated/benchmark-data.js", ["BENCHMARKS"]);
