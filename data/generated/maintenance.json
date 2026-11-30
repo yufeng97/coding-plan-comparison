@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-11-30",
-  "checkedThrough": "2026-10-26",
+  "checkedThrough": "2026-11-30",
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "583e31079d8a5344600ee35d09edadc63db581f43a58dc2d42a152f0a4bc57b8",
-    "history": "61db167c12121a959a157d91445a902803a478bdeda539be4b22a52ed9b67ecd",
+    "data": "77e3b15e8f9b72269c041f689b5f8aeb5bec1254893ff4bb210536d6176d5b1e",
+    "history": "3b9a853155b00523c0c3564871e67c305f0c3d0ea64f9528d1f697231997a026",
     "calendar": "a7184cae7537b7e9bf2cca89a76ed291a2959d654c861f00f9b7b629073b529c"
   },
   "summary": {
     "total": 282,
     "verified": 240,
     "unverified": 24,
-    "stale": 282
+    "stale": 280
   },
   "records": [
     {
@@ -672,13 +672,14 @@
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://opencode.ai/v2/docs/console/go/"
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 46,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0041",
@@ -1326,13 +1327,14 @@
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go Plus",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://opencode.ai/v2/docs/console/go/"
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 46,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0090",
@@ -3931,6 +3933,59 @@
     }
   ],
   "changes": [
+    {
+      "changeId": "change-4669253b97cf8c99cde55cce",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "url"
+      ],
+      "before": {
+        "models": "GLM-5.3/Flash、Kimi K3/K2.7 Code、DeepSeek V4.1、Qwen3.8、MiniMax M3、Grok 4.7、GPT 6 Luna、Claude Haiku 5.5、Gemini 4 Argon Contributor 等；Step 5 Preview Free 等为限时免费",
+        "note": "独立订阅，$10/月；每工作区仅1名成员。Argon Contributor 的提示和补全可能用于 Google 模型训练，非 ZDR；2× 用量促销结束日未公布；各模型适用上限不可相加",
+        "url": "https://opencode.ai/v2/docs/console/go/"
+      },
+      "after": {
+        "models": "GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 等；完整清单见官网，部分模型受地区或工作区隐私设置限制。",
+        "note": "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。",
+        "url": "https://opencode.ai/docs/console/go/"
+      },
+      "plan": "OpenCode Go"
+    },
+    {
+      "changeId": "change-7241b5e90e51084d6f713a66",
+      "id": "plan-0089",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note",
+        "url"
+      ],
+      "before": {
+        "note": "$40/月，逐模型限额不同，不能笼统视为Go的3–4×；每工作区仅1名成员，Contributor模型的数据训练政策同Go；各模型适用上限不可相加",
+        "url": "https://opencode.ai/v2/docs/console/go/"
+      },
+      "after": {
+        "note": "订阅覆盖购买者与工作区 API key。各模型上限不同，Go Plus 相对于 Go 的用量倍数因模型而异。",
+        "url": "https://opencode.ai/docs/console/go/"
+      },
+      "plan": "OpenCode Go Plus"
+    },
     {
       "changeId": "change-4f218b72dacbc36c28cff472",
       "id": "plan-0224",
@@ -7119,7 +7174,7 @@
     {
       "vendor": "OpenCode (Anomaly/SST)",
       "path": "feeds/opencode-anomaly-sst-b37c3c66.xml",
-      "changes": 3
+      "changes": 5
     },
     {
       "vendor": "OpenRouter",

@@ -1,0 +1,62 @@
+{
+  "sources": [
+    {
+      "id": "opencode-go-membership-20261130",
+      "checkedAt": "2026-11-30",
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "Go 和 Go Plus 覆盖订阅者与工作区 API keys，其他成员使用免费模型或工作区余额。付费模型共享一个额度。官网列出区域和隐私设置条件，当前模型可从公开 models 接口查看。"
+    },
+    {
+      "id": "opencode-go-model-list-20261130",
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "checkedAt": "2026-11-30",
+      "evidence": "模型清单包含 glm-5.3、glm-5.3-flash、deepseek-v4.1-flash、kimi-k3。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0040",
+      "name": "OpenCode Go",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
+      "sourceIds": [
+        "opencode-go-membership-20261130",
+        "opencode-go-model-list-20261130"
+      ],
+      "reason": "核对订阅覆盖范围和官方模型清单，移除会与当前价格、额度冲突的重复金额及过期促销说明。",
+      "old": {
+        "url": "https://opencode.ai/v2/docs/console/go/",
+        "models": "GLM-5.3/Flash、Kimi K3/K2.7 Code、DeepSeek V4.1、Qwen3.8、MiniMax M3、Grok 4.7、GPT 6 Luna、Claude Haiku 5.5、Gemini 4 Argon Contributor 等；Step 5 Preview Free 等为限时免费",
+        "note": "独立订阅，$10/月；每工作区仅1名成员。Argon Contributor 的提示和补全可能用于 Google 模型训练，非 ZDR；2× 用量促销结束日未公布；各模型适用上限不可相加"
+      },
+      "patch": {
+        "url": "https://opencode.ai/docs/console/go/",
+        "models": "GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 等；完整清单见官网，部分模型受地区或工作区隐私设置限制。",
+        "note": "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0089",
+      "name": "OpenCode Go Plus",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
+      "sourceIds": [
+        "opencode-go-membership-20261130",
+        "opencode-go-model-list-20261130"
+      ],
+      "reason": "核对订阅覆盖范围和官方模型清单，移除会与当前价格、额度冲突的重复金额及过期促销说明。",
+      "old": {
+        "url": "https://opencode.ai/v2/docs/console/go/",
+        "note": "$40/月，逐模型限额不同，不能笼统视为Go的3–4×；每工作区仅1名成员，Contributor模型的数据训练政策同Go；各模型适用上限不可相加"
+      },
+      "patch": {
+        "url": "https://opencode.ai/docs/console/go/",
+        "note": "订阅覆盖购买者与工作区 API key。各模型上限不同，Go Plus 相对于 Go 的用量倍数因模型而异。"
+      }
+    }
+  ]
+}

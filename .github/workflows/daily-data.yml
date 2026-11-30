@@ -5,7 +5,7 @@ name: 每日数据更新
 #    跑与 PR 相同的完整 CI（Linux / Windows、三种浏览器），通过后快进合入 main，再发布到 GitHub Pages 与 Vercel。
 # 2. 公开评测：从固定官方榜单采集；成绩有新增、变化或撤回时生成候选推到 automation/benchmarks 并开 PR。
 #    按维护手册，评测变化须由维护者核对官方榜单后合并；合并后照常走 CI 与发布。
-# 价格、套餐与资讯要逐条核对官网原文，见 daily-inspection.yml。
+# 3. OpenCode Go / Go Plus：核对固定官网套餐表和模型用量接口，价格与额度变化进入同一份候选 CI。
 on:
   workflow_run:
     workflows: ["每日与手动采集 Coding Plan 资讯"]
@@ -27,7 +27,7 @@ defaults:
 
 jobs:
   update:
-    name: 准备汇率与评测候选
+    name: 准备每日数据候选
     if: >-
       github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.head_repository.full_name == github.repository &&
@@ -41,6 +41,7 @@ jobs:
     outputs:
       rates_sha: ${{ steps.rates-commit.outputs.sha }}
       bench_sha: ${{ steps.bench-commit.outputs.sha }}
+      pricing_outcome: ${{ steps.pricing.outcome }}
       news_outcome: ${{ steps.news.outcome }}
       rates_outcome: ${{ steps.rates.outcome }}
       bench_outcome: ${{ steps.bench.outcome }}
@@ -85,21 +86,29 @@ jobs:
         id: rates
         continue-on-error: true
         run: npm run rates:update -- --stale-days 7 || { sleep 60; npm run rates:update -- --stale-days 7; }
-      - name: 提交官方新闻与汇率的变化
+      - name: 核对 OpenCode Go 官方月费和额度
+        id: pricing
+        continue-on-error: true
+        run: npm run pricing:official --silent || { sleep 15; npm run pricing:official --silent; }
+      - name: 提交官方新闻、核价与汇率变化
         id: rates-commit
         env:
+          PRICING: ${{ steps.pricing.outcome }}
           RATES: ${{ steps.rates.outcome }}
           NEWS: ${{ steps.news.outcome }}
         run: |
-          if [ "$RATES" = success ] && ! git diff --quiet -- data/sources/data.js; then
+          if [ "$PRICING" = success ]; then
+            git add -- ':(glob)data/audit/pricing-incremental-*.json' ':(glob)data/audit/pricing-incremental-*.csv'
+          fi
+          if { [ "$RATES" = success ] || [ "$PRICING" = success ]; } && ! git diff --quiet -- data/sources/data.js; then
             npm run maintenance:build -- --as-of "$(TZ=Asia/Shanghai date +%F)"
             npm run catalog:build
             npm run readme:build
             git add data/sources/data.js data/generated data/audit/change-history.json src/generated README.md README.en.md
           fi
           if [ "$NEWS" = success ]; then git add data/news/official.json; fi
-          if git diff --cached --quiet; then echo "官方新闻与汇率无需更新"; exit 0; fi
-          git commit -q -m "chore(data): 更新官方编程新闻与参考汇率 $(TZ=Asia/Shanghai date +%F)"
+          if git diff --cached --quiet; then echo "官方新闻、核价与汇率无需更新"; exit 0; fi
+          git commit -q -m "chore(data): 更新官方编程新闻、套餐与参考汇率 $(TZ=Asia/Shanghai date +%F)"
           git push --force origin HEAD:refs/heads/automation/rates
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
@@ -150,6 +159,7 @@ jobs:
         if: always()
         env:
           NEWS: ${{ steps.news.outcome }}
+          PRICING: ${{ steps.pricing.outcome }}
           RATES: ${{ steps.rates.outcome }}
           RATES_SHA: ${{ steps.rates-commit.outputs.sha }}
           BENCH: ${{ steps.bench.outcome }}
@@ -159,13 +169,14 @@ jobs:
           {
             echo "## 每日数据更新"
             echo "- 官方编程新闻：${NEWS}"
+            echo "- OpenCode Go 与 Go Plus 官方核价：${PRICING}"
             echo "- 汇率：${RATES}${RATES_SHA:+，候选 \`$RATES_SHA\`}"
             echo "- 公开评测采集：${BENCH}${BENCH_SHA:+，候选 \`$BENCH_SHA\`}"
             if [ -f "$SUMMARY" ]; then echo; cat "$SUMMARY"; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
   verify-rates:
-    name: 新闻与汇率候选完整 CI
+    name: 每日数据候选完整 CI
     needs: update
     if: ${{ !cancelled() && needs.update.outputs.rates_sha != '' }}
     permissions:
@@ -175,7 +186,7 @@ jobs:
       ref: ${{ needs.update.outputs.rates_sha }}
 
   land:
-    name: 新闻与汇率合入 main
+    name: 每日数据合入 main
     needs: [update, verify-rates]
     if: ${{ !cancelled() && needs.verify-rates.result == 'success' }}
     runs-on: ubuntu-latest
@@ -208,7 +219,7 @@ jobs:
           fi
 
   deploy:
-    name: 发布新闻与汇率更新
+    name: 发布每日数据
     needs: [update, land]
     if: ${{ !cancelled() && needs.land.outputs.landed == 'true' }}
     # 与 pages.yml 共用发布队列。
@@ -271,7 +282,7 @@ jobs:
             fi
             if [ -n "$RATES_SHA" ] && [ "$RATES_LANDED" != true ]; then
               echo
-              echo "注意：本 PR 还包含同一次运行中未能合入 main 的新闻或汇率更新提交。"
+              echo "注意：本 PR 还包含同一次运行中未能合入 main 的新闻、核价或汇率更新提交。"
             fi
             echo
             git log -1 --format=%b HEAD
@@ -304,10 +315,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: 检查新闻导入、汇率与评测来源健康
+      - name: 检查新闻、核价、汇率与评测来源健康
         env:
           UPDATE: ${{ needs.update.result }}
           NEWS: ${{ needs.update.outputs.news_outcome }}
+          PRICING: ${{ needs.update.outputs.pricing_outcome }}
           RATES: ${{ needs.update.outputs.rates_outcome }}
           BENCH: ${{ needs.update.outputs.bench_outcome }}
           FAILURES: ${{ needs.update.outputs.bench_failures }}
@@ -316,6 +328,7 @@ jobs:
           status=0
           if [ "$UPDATE" != success ]; then echo "::error::准备候选作业未成功（$UPDATE）"; status=1; fi
           if [ "$NEWS" != success ]; then echo "::error::官方新闻导入失败，请检查本次采集报告"; status=1; fi
+          if [ "$PRICING" != success ]; then echo "::error::OpenCode 官方核价失败，请查看核价步骤中的来源或字段"; status=1; fi
           if [ "$RATES" = failure ]; then echo "::error::汇率接口两次请求均失败"; status=1; fi
           if [ "$BENCH" = failure ]; then
             if [ "${FAILURES:-0}" -ge 2 ]; then echo "::error::公开评测来源已连续失败 ${FAILURES} 次"; status=1
