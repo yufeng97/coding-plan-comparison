@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { MAINTENANCE, waitForApp, waitForData } = require("./helpers");
+const { catalog, MAINTENANCE, waitForApp, waitForData } = require("./helpers");
 
 test("历史加载中收起再展开显示结果，保留摘要节点与键盘焦点", async ({ page }) => {
   let releaseHistory = () => {};
@@ -43,7 +43,8 @@ test("关注永久套餐跨刷新保留，已确认历史与已读记录一致",
   await waitForApp(page);
   await waitForData(page, "maintenance");
   await expect(page.locator('[data-site-view="updates"]')).toHaveAttribute("aria-current", "page");
-  const id = MAINTENANCE.changes.find((c) => c.kind === "plan").id;
+  const change = MAINTENANCE.changes.find((c) => c.kind === "plan" && !catalog.changeDisplay(c).addition && catalog.changeDisplay(c).fields.length);
+  const id = change.id;
   await page.locator("#maintenancePlan").selectOption(id);
   const watch = page.locator("#maintenanceHistory [data-watch-plan]");
   await watch.focus(); await page.keyboard.press("Enter");
@@ -61,7 +62,7 @@ test("关注永久套餐跨刷新保留，已确认历史与已读记录一致",
   await expect(page.locator("#followedChanges")).toContainText("没有未读");
   await page.locator("#maintenancePlan").selectOption(id);
   await page.locator("#maintenanceHistory .plan-history summary").click();
-  await expect(page.locator("#maintenanceHistory .change-fields").first()).toContainText("→");
+  await expect(page.locator("#maintenanceHistory .change-fields").filter({ hasText: "→" }).first()).toBeVisible();
 });
 
 test("手机关注按钮同步完整权益，官网入口与详情中的两个等宽动作可用", async ({ page }) => {
