@@ -26,7 +26,7 @@ import DeferredSection from './sections/DeferredSection.vue';
 import type { DeferredSectionName, InitialSection } from './sections/deferred-sections';
 import OptionalDataStatus from './components/OptionalDataStatus.vue';
 import SectionLinks from './components/SectionLinks.vue';
-defineProps<{ initialSections?: Partial<Record<DeferredSectionName, InitialSection | undefined>> }>();
+defineProps<{ prerender?: boolean; initialSections?: Partial<Record<DeferredSectionName, InitialSection | undefined>> }>();
 </script>
 <template>
 <app-header></app-header>
@@ -144,7 +144,7 @@ defineProps<{ initialSections?: Partial<Record<DeferredSectionName, InitialSecti
   <section class="section" id="contribute" hidden>
     <div class="section-head"><h1><span class="sec-no">13</span>帮助补全与纠错</h1><p>提交新厂商、官方变更证据或可复现测评，帮助其他人做选择。</p></div>
     <!-- 由 src/sections/contribution/Contribution.vue 渲染：贡献类型、证据模板、复制下载与 Issues 链接。 -->
-    <div class="maintenance-panel" id="contributionApp"><contribution></contribution></div>
+    <div class="maintenance-panel" id="contributionApp"><contribution v-if="!prerender"></contribution></div>
   </section>
 
   <!-- ======== 14 数据来源与说明 ======== -->

@@ -291,6 +291,18 @@ async function tests() {
     const fetched = await fetchSource(source().url, { resolver, fetcher: async (url) => String(url).endsWith("one") ? new Response(null, { status: 301, headers: { location: "/feeds/latest" } }) : new Response(rss()) });
     assert.equal(fetched.finalURL, "https://news.example.com/feeds/latest");
   });
+  await test("单次 GET 超时后重新抓取；持续超时只记录一次来源失败", async () => {
+    let attempts = 0;
+    const never = () => new Promise(() => {});
+    const recovered = await collect([source()], () => ++attempts === 1 ? never() : Promise.resolve(new Response(rss())), { timeoutMs: 30 });
+    assert.equal(attempts, 2);
+    assert.equal(recovered.report.sources[0].status, "ok");
+    attempts = 0;
+    const failed = await collect([source()], () => { attempts++; return never(); }, { timeoutMs: 30 });
+    assert.equal(attempts, 2);
+    assert.equal(failed.report.sources[0].consecutiveFailures, 1);
+    assert.match(failed.report.sources[0].error, /超时/);
+  });
   await test("15s总超时边界覆盖DNS/fetch/body（离线注入短期限）", async () => {
     const never = () => new Promise(() => {});
     await assert.rejects(fetchSource(source().url, { resolver: never, fetcher: async () => new Response("x"), timeoutMs: 10 }), /超时/);
