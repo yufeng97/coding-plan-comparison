@@ -5,7 +5,9 @@
       "id": "freebuff-privacy-20261112",
       "title": "复核 Freebuff 预告隐私政策生效状态",
       "vendor": "Freebuff",
-      "planIds": ["plan-0225"],
+      "planIds": [
+        "plan-0225"
+      ],
       "reviewOn": "2026-11-12",
       "source": "https://freebuff.com/privacy-policy",
       "note": "10-13 更新页注明 11-12 生效，目前仅作未来政策预告；届时核对有效版本、广告与训练条件。"
@@ -19,7 +21,7 @@
       ],
       "reviewOn": "2026-11-09",
       "source": "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
-      "note": "原活动截至 11-08；常规续费价与个人资格需重新检查。"
+      "note": "2026-11-30 核对活动页：6 月 8 日至 11 月 8 日的首两月优惠已结束。公告常规价为 Lite 40 元、Pro 200 元。"
     },
     {
       "id": "sol-promotion-20261121",
@@ -66,6 +68,45 @@
       "reviewOn": "2026-10-19",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "note": "Kimchi 模型文档预告 Kimi K2.7 本日退役，仅指 Kimchi 托管入口，不推断 Moonshot API 或其他服务同步下线。"
+    },
+    {
+      "id": "opencode-argon-discount-20261130",
+      "title": "复核 OpenCode Gemini 4 Argon 折扣结束后的标价",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2026-12-01",
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "note": "官方订阅文档将 Gemini 4 Argon 五折列至 11 月 30 日。次日按官网重新检查适用费用和模型额度。"
+    },
+    {
+      "id": "kimchi-deepseek-v41-flash-20261202",
+      "title": "复核 Kimchi deepseek-v4.1-flash 是否已停服",
+      "vendor": "Kimchi",
+      "planIds": [
+        "plan-0227",
+        "plan-0228",
+        "plan-0229"
+      ],
+      "reviewOn": "2026-12-02",
+      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "note": "官网预告该日停服并推荐 deepseek-v4.1-flash-1017，届时复核模型目录。"
+    },
+    {
+      "id": "kimchi-kimi-k3-minimax-m3-20261217",
+      "title": "复核 Kimchi kimi-k3 与 minimax-m3 是否已停服",
+      "vendor": "Kimchi",
+      "planIds": [
+        "plan-0227",
+        "plan-0228",
+        "plan-0229"
+      ],
+      "reviewOn": "2026-12-17",
+      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。"
     }
   ]
 }

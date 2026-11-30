@@ -9,7 +9,7 @@ var MAINTENANCE = {
   "inputHashes": {
     "data": "0d68712da8602a969e78f26f53d700c45f1aabd0cdface44d5c34e0cf4c44b10",
     "history": "2b93ad7aadd4a0648efb93ede0b757b0293e79f632af76031bad3e379a27ba65",
-    "calendar": "a7184cae7537b7e9bf2cca89a76ed291a2959d654c861f00f9b7b629073b529c"
+    "calendar": "bced3d4b5384091b1ff3b939935f223a0dff867864cd0ea4e37b8a13dfbadcd6"
   },
   "summary": {
     "total": 295,
@@ -3979,7 +3979,7 @@ var MAINTENANCE = {
       ],
       "reviewOn": "2026-11-09",
       "source": "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
-      "note": "原活动截至 11-08；常规续费价与个人资格需重新检查。",
+      "note": "2026-11-30 核对活动页：6 月 8 日至 11 月 8 日的首两月优惠已结束。公告常规价为 Lite 40 元、Pro 200 元。",
       "daysUntil": -21,
       "overdue": true,
       "due": true
@@ -4028,6 +4028,54 @@ var MAINTENANCE = {
       "source": "https://ai.google.dev/gemini-api/docs/pricing",
       "note": "官方写明介绍价 $2 / $10（缓存 $0.10）至 2026-11-30，12-01 起 $4 / $20 / $0.20；核对官网后再改 API 行，不按日期自动改价。",
       "daysUntil": 1,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "opencode-argon-discount-20261130",
+      "title": "复核 OpenCode Gemini 4 Argon 折扣结束后的标价",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2026-12-01",
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "note": "官方订阅文档将 Gemini 4 Argon 五折列至 11 月 30 日。次日按官网重新检查适用费用和模型额度。",
+      "daysUntil": 1,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "kimchi-deepseek-v41-flash-20261202",
+      "title": "复核 Kimchi deepseek-v4.1-flash 是否已停服",
+      "vendor": "Kimchi",
+      "planIds": [
+        "plan-0227",
+        "plan-0228",
+        "plan-0229"
+      ],
+      "reviewOn": "2026-12-02",
+      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "note": "官网预告该日停服并推荐 deepseek-v4.1-flash-1017，届时复核模型目录。",
+      "daysUntil": 2,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "kimchi-kimi-k3-minimax-m3-20261217",
+      "title": "复核 Kimchi kimi-k3 与 minimax-m3 是否已停服",
+      "vendor": "Kimchi",
+      "planIds": [
+        "plan-0227",
+        "plan-0228",
+        "plan-0229"
+      ],
+      "reviewOn": "2026-12-17",
+      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。",
+      "daysUntil": 17,
       "overdue": false,
       "due": false
     },
