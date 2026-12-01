@@ -2,6 +2,8 @@
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS: DynamicItem[] = [
+    { "date": "2026-12-01", "checked": true, "text": "核对 Gemini API 定价：Gemini 4 Argon 与 Gemini 4 Carbon 的 Standard 付费档自该日起为每百万 tokens 输入 $4、输出 $20、缓存 $0.20（此前介绍价 $2 / $10 / $0.10）。Batch 与 Flex 为 $2 / $10 / $0.10，Priority 为 $7.20 / $36 / $0.36。免费层仍不可用。页面仍并列写出 11 月 30 日前的介绍价。", "source": "Gemini API 定价", "url": "https://aistudio.google.com/docs/pricing.md" },
+    { "date": "2026-11-30", "text": "GitHub Copilot 下线 Claude Opus 4.8 (fast)。全部 Copilot 体验的模型选择器不再提供该模型，建议改用最新 Claude Opus。各档月费未改。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026" },
     { "date": "2026-11-25", "text": "GitHub 预告 12 月 30 日起调整部分组织的 Copilot 代码审查默认计费对象。", "source": "GitHub 官方更新日志", "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization" },
     { "date": "2026-11-24", "text": "Cognition 发布 SWE-2.1。", "source": "Cognition 发布公告", "url": "https://cognition.com/blog/swe-2-1" },
     { "date": "2026-11-23", "text": "Z.ai 公布 GLM-5.4 接入 AutoClaw。", "source": "AutoClaw 官方模型博客", "url": "https://autoclaw.z.ai/blog/model/GLM-5.4/" },

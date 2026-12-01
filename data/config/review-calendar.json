@@ -46,7 +46,7 @@
       "planIds": [],
       "reviewOn": "2026-12-01",
       "source": "https://ai.google.dev/gemini-api/docs/pricing",
-      "note": "官方写明介绍价 $2 / $10（缓存 $0.10）至 2026-11-30，12-01 起 $4 / $20 / $0.20；核对官网后再改 API 行，不按日期自动改价。"
+      "note": "2026-12-01 已核对官网：Standard 现价按该日起的 $4 / $20 / $0.20 写入，缓存 $0.20。页面仍并列写出 11 月 30 日前介绍价。Carbon 同一表格同样更新。"
     },
     {
       "id": "openai-gpt53codex-api-20270401",
@@ -80,7 +80,7 @@
       ],
       "reviewOn": "2026-12-01",
       "source": "https://opencode.ai/inference/go/v1/models",
-      "note": "官方订阅文档将 Gemini 4 Argon 五折列至 11 月 30 日。次日按官网重新检查适用费用和模型额度。"
+      "note": "2026-12-01 复核：文档仍写五折至 11 月 30 日，模型接口月度上限仍为 Go $30 / Plus $120 / Teams $35。未单列折扣结束后的上限，未改额度或月费。"
     },
     {
       "id": "kimchi-deepseek-v41-flash-20261202",
