@@ -75,13 +75,13 @@ test("国家限定套餐始终不入通用推荐，过期country链接清理后�
     assert.equal(new URLSearchParams(location.search).has("country"), false, country + " 退役参数应清除");
     assert.equal(Object.hasOwn(app.pickerState, "country"), false);
     assert.equal(app.eligibleProfiles().some((x: Profile) => x.p.purchaseCountries?.length), false, country + " 限定档不能入候选");
-    assert.doesNotMatch(grid().textContent!, /Start（印度专属）/);
+    assert.doesNotMatch(grid().textContent!, /Start（印度专属/);
     await setPicker(page, { budget: "any", region: "all", tool: "cursor", task: "daily" });
     assert.equal(app.eligibleProfiles().some((x: Profile) => x.p.purchaseCountries?.length), false, "提高预算也不应恢复限定档");
-    assert.doesNotMatch(grid().textContent!, /Start（印度专属）/);
+    assert.doesNotMatch(grid().textContent!, /Start（印度专属/);
     app.tableState.search = "Cursor Start";
     await page.settle();
-    assert.equal(app.computeTableRows().some((p: Plan) => p.vendor === "Cursor" && p.plan === "Start（印度专属）"), true);
+    assert.equal(app.computeTableRows().some((p: Plan) => p.id === "plan-0097" && p.renewalOnly), true);
     assert.match(page.byId("tableBody").textContent!, /仅限印度/);
     page.healthy();
   }
@@ -109,7 +109,8 @@ test("Pro无5h上限不触发Go Plus加购，平台免费及非编程订阅不�
     assert.equal(app.eligibleProfiles().some((x: Profile) => x.p.vendor === vendor && x.p.plan === name), true, vendor + " 编程入口不应被通用工具正则误排除");
   }
   assert.equal(app.recommendablePlan(app.PLANS.find((p) => p.vendor === "Kilo Code" && p.priceM === 0)!), false);
-  assert.equal(app.recommendablePlan(app.PLANS.find((p) => p.vendor === "Google" && p.plan === "Google AI Plus")!), false);
+  for (const id of ["plan-0016", "plan-0236"]) assert.equal(app.recommendablePlan(plan(app, id)), false);
+  assert.equal(app.recommendablePlan(plan(app, "plan-0233")), true, "免费 Antigravity 是可直接使用的编程入口");
   await setPicker(page, { budget: "0", region: "all", tool: "any", task: "daily" });
   for (const vendor of ["Kilo Code", "Zed", "Cline", "Roo Code"]) {
     const free = app.PLANS.filter((p) => p.priceM === 0 && p.vendor.startsWith(vendor));
@@ -401,7 +402,7 @@ test("同档候选的额度都无法折算时，主卡写明按月费较低选�
   page.healthy();
 });
 
-test("国内 Claude Code 不限预算使用 Max 20x 作国际参考，与主计划共用额度选档规则", async () => {
+test("国内 Claude Code 不限预算使用 Ultra（原 Max 20x）作国际参考，保留地区与验证条件", async () => {
   const page = await openPage({ url: "/?budget=any&region=cn&tool=claude&task=hard" });
   const app = page.runtime;
   const { mainCard, ownCard } = await pickerView();
@@ -414,19 +415,23 @@ test("国内 Claude Code 不限预算使用 Max 20x 作国际参考，与主计�
   assert.equal(picked.regionMiss, true);
   assert.equal(picked.withinBudget, true);
   assert.equal(app.knownTokens(own.p, own.headline), 0, "未公开 token 量时不按月费制造额度");
+  assert.equal(app.multiplier(own.p), 10, "排序使用现行周额度倍率，忽略旧名中的 20x");
   const mainText = (await renderCard(mainCard(main, app.eligibleProfiles()))).text;
   assert.match(mainText, /Claude Code 兼容接入 · GLM-5\.3/);
   assert.match(mainText, /支持 Claude Code 不代表附赠 Claude 模型/);
   const ownModel = ownCard(main);
   const card = await renderCard(ownModel);
   assert.match(card.text, /Anthropic 国际参考/);
-  assert.match(card.text, /Claude Max 20x/);
+  assert.match(card.element.querySelector(".qc-plan")!.textContent!, /Claude Ultra.*[（(].*Max 20x.*[）)]/i);
   assert.equal(card.element.querySelector(".qc-value em")!.textContent, "$200");
   assert.match(card.element.querySelector(".qc-value")!.textContent!, /^\$200\/月/);
   assert.match(card.text, /与主计划采用相同规则/);
-  assert.match(card.text, /当前地区不符合；此卡仅供参考/);
-  assert.match(card.text, /Claude Pro|Claude Max 5x|Claude Max 20x/);
-  assert.match(card.text, /20× Pro/);
+  const reasons = card.element.querySelector(".qc-reasons")!.textContent!;
+  assert.match(reasons, /地区.*(?:不符|仅供参考)|地区外/);
+  assert.match(reasons, /验证/);
+  assert.match(reasons, /5\s*小时/);
+  assert.match(reasons, /10\s*[×x倍]/i);
+  assert.match(reasons, /周/);
   assert.match(card.text, /当前参考|地区外参考/);
   card.unmount();
   const tiers = cardOf("plan-0004")!.querySelector(".qc-tiers")!;
@@ -445,7 +450,7 @@ test("自家订阅有限预算按可负担额度选档，预算过低和缺少�
     const card = model ? await renderCard(model) : null;
     const text = card?.text ?? "";
     card?.unmount();
-    return { id: own.plan.id, fit: own.withinBudget, regionMiss: own.regionMiss, quote: app.pickerPaymentQuote(own.plan), text };
+    return { id: own.plan.id, fit: own.withinBudget, regionMiss: own.regionMiss, quote: app.pickerPaymentQuote(own.plan), text, reasons: model?.reasons.join(" ") ?? "" };
   };
   for (const budget of ["200", "500"]) {
     const p = await picked(budget);
@@ -457,7 +462,8 @@ test("自家订阅有限预算按可负担额度选档，预算过低和缺少�
     const p = await picked(budget);
     assert.equal(p.id, "plan-0002");
     assert.equal(p.fit, false);
-    assert.match(p.text, /高于当前预算/);
+    assert.match(p.reasons, /(?:高于|超).*预算/);
+    assert.match(p.reasons, /地区.*(?:不符|仅供参考)|地区外/);
     assert.match(p.text, /月费最低的一档作参考/);
   }
   const max5 = await picked("1000");
@@ -467,7 +473,7 @@ test("自家订阅有限预算按可负担额度选档，预算过低和缺少�
   assert.equal(annual.id, "plan-0002", "Max 未公开年价，不进入年付预算选档");
   assert.equal(annual.quote.firstNative, 200);
   assert.equal(annual.quote.periodMonths, 12);
-  assert.doesNotMatch(annual.text, /Claude Max 20x/);
+  for (const id of ["plan-0003", "plan-0004"]) assert.equal(app.pickerPaymentQuote(plan(app, id)).available, false);
   for (const task of ["hard", "both", "daily"]) {
     const domestic = await picked("any", "M", "cn", task);
     const international = await picked("any", "M", "intl", task);
@@ -500,7 +506,8 @@ test("推荐显示套餐明确支持的 GLM 与 GPT Sol 版本，不用用途角
   assert.equal(name("plan-0157"), "GLM-5.3");
   assert.equal(name("plan-0088"), "GLM-5.2");
   assert.equal(name("plan-0202"), "GLM-5");
-  assert.equal(name("plan-0082"), "GLM-5");
+  /* plan-0082 明确列出 GLM-5/5.1/5.2，不以 GLM-5.3 冒充。 */
+  assert.equal(name("plan-0082"), "GLM-5.2");
   assert.equal(name("plan-0069"), "GPT-5.6 Sol");
   assert.equal(name("plan-0070"), "GPT-5.6 Sol");
   assert.equal(name("plan-0010"), "GPT-6.1 Sol");

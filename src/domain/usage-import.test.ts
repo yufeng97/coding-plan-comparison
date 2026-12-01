@@ -22,6 +22,15 @@ test.each([
 });
 
 const partial = claudeRecord(10), complete = claudeRecord(1000);
+test("带 BOM 的 JSON 和 JSONL 保留首条记录，空日志不影响同批其他文件", () => {
+  const daily = JSON.stringify({ daily: [{ date: "2026-10-01", inputTokens: 123 }] }, null, 2);
+  expect(parseUsageExport(["\uFEFF" + daily, " \r\n"])).toEqual(parseUsageExport(daily));
+  const log = complete + "\n" + claudeRecord(200, "msg-2");
+  expect(parseUsageExport(["", "\uFEFF" + log])).toEqual(parseUsageExport(log));
+  expect(() => parseUsageExport(["", "\uFEFF"])).toThrow(/没有读到 token 用量/);
+  expect(() => parseUsageExport([daily, "broken"])).toThrow(/不是有效的 JSON/);
+});
+
 test.each([
   ["较短文件在前", [partial, complete]],
   ["完整文件在前", [complete, partial]],

@@ -1,5 +1,6 @@
 import { PLANS } from '../generated/catalog';
 import { personalState, tableState, metricsState, rankState, pickerState } from '../state/app';
+import { chartCache, queuedChartRenders } from '../browser/charts/host';
 import { renderPersonalChart } from '../browser/charts/personal';
 import { renderRankChart } from '../browser/charts/rank';
 import { renderTable, renderMetricsTable } from './tables';
@@ -19,7 +20,8 @@ const SCOPE_BILLING_LABELS: Record<string, string> = { M: "月付标价", A: "�
 export function pickerScopeText() {
     const budget = pickerState.budget === "any" ? "不限预算" : pickerState.budget === "0" ? "免费" : "月均预算 ≤" + fmtCNY(Number(pickerState.budget));
     const billing = SCOPE_BILLING_LABELS[pickerState.billing] || "月付标价";
-    return `${budget} · ${REGION_LABEL[pickerState.region as keyof typeof REGION_LABEL] || "不限地区"} · ${PICKER_TOOL_LABELS[pickerState.tool] || "不限工具"} · ${billing}`;
+    const mainland = pickerState.mainland === "usable" && pickerState.region !== "cn" ? " · 排除不支持中国大陆" : "";
+    return `${budget} · ${REGION_LABEL[pickerState.region as keyof typeof REGION_LABEL] || "不限地区"}${mainland} · ${PICKER_TOOL_LABELS[pickerState.tool] || "不限工具"} · ${billing}`;
 }
 
 /** 在价格图、额度表、数据表与排行上应用或取消「帮我选」的付款与预算条件。 */
@@ -43,20 +45,28 @@ export function applyPickerScope(name: string) {
 }
 
 export function refreshPickerScopes() {
-    if (personalState.fromPicker)
+    if (personalState.fromPicker && (chartCache.chartPersonal || queuedChartRenders.has("chartPersonal")))
         renderPersonalChart();
     if (tableState.fromPicker)
         renderTable();
     if (metricsState.fromPicker)
         renderMetricsTable();
-    if (rankState.fromPicker)
+    if (rankState.fromPicker && (chartCache.chartRank || queuedChartRenders.has("chartRank")))
         renderRankChart();
 }
 
 /* 供卡片里的按钮一键放宽筛选（data-set-picker="region=all"） */
 export function setPicker(rowKey: keyof PickerState, value: string) {
-    pickerState[rowKey] = value;
-    updateAppState(() => {}, renderPicker);
+    updateAppState(() => {
+        pickerState[rowKey] = value;
+        if (rowKey === "region" && value === "cn")
+            pickerState.mainland = "all";
+    }, refreshPickerScopes);
+}
+
+/** 一键应用常见选购场景组合。 */
+export function applyPickerPreset(values: Partial<PickerState>) {
+    updateAppState(() => { Object.assign(pickerState, values); }, refreshPickerScopes);
 }
 
 export function renderPicker() {

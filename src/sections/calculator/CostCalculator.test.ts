@@ -39,11 +39,10 @@ test("真实用量只解析本地 JSON，导入假设更新结果且错误可以
   await calculator.render();
   await calculator.wrapper.get("#usageImportText").setValue("invalid json");
   await calculator.wrapper.get("#usageImportBtn").trigger("click");
-  expect(calculator.wrapper.get("#usageImportFeedback").text()).not.toBe("");
+  await vi.waitFor(() => expect(calculator.wrapper.get("#usageImportFeedback").text()).toContain("不是有效的 JSON 或 JSONL"));
   await calculator.wrapper.get("#usageImportText").setValue(JSON.stringify({ daily: [{ date: "2026-10-01", inputTokens: 800000, outputTokens: 200000, cacheReadTokens: 0 }] }));
   await calculator.wrapper.get("#usageImportBtn").trigger("click");
-  await flushPromises();
-  expect(calculator.wrapper.get("#usageImportFeedback").text()).toContain("已导入 1 个有用量的日子");
+  await vi.waitFor(() => expect(calculator.wrapper.get("#usageImportFeedback").text()).toContain("已导入 1 个有用量的日子"));
   expect(app.calcState.tokens).toBe("10000");
   expect(app.calcState.input).toBe("80");
   expect(app.calcState.cache).toBe("0");
@@ -177,6 +176,27 @@ function deferred<T>() {
   return { promise, resolve, reject };
 }
 const usageJson = (input: number, output: number) => JSON.stringify({ daily: [{ date: "2026-10-01", inputTokens: input, outputTokens: output }] });
+
+test("切换选购预算时保留计算器的未完成输入和在途用量导入", async () => {
+  await calculator.render();
+  const pending = deferred<UsageSummary>();
+  const content = usageJson(800000, 200000);
+  vi.spyOn(usageParser, "parseUsageInBackground").mockReturnValueOnce(pending.promise);
+  const days = calculator.wrapper.get<HTMLInputElement>("#costDays");
+  await days.setValue("99");
+  await calculator.wrapper.get("#usageImportText").setValue(content);
+  await calculator.wrapper.get("#usageImportBtn").trigger("click");
+
+  app.setPicker("budget", "100");
+  await flushPromises();
+  expect(days.element.value).toBe("99");
+  expect(days.attributes("aria-invalid")).toBe("true");
+  expect(app.calcState.budget).toBe(app.APP_DEFAULTS.calc.budget);
+  expect(calculator.wrapper.get("#usageImportFeedback").text()).toContain("正在解析");
+  pending.resolve(parseUsageExport(content));
+  await flushPromises();
+  expect(calculator.wrapper.get("#usageImportFeedback").text()).toContain("已导入 1 个有用量的日子");
+});
 type ImportFile = { name?: string; size: number; text: () => Promise<string> };
 async function selectUsageFiles(files: ImportFile[]) {
   const input = calculator.wrapper.get<HTMLInputElement>("#usageImportFile");

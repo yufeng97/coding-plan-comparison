@@ -1,0 +1,146 @@
+{
+  "checkedAt": "2026-11-06",
+  "incremental": true,
+  "totals": {
+    "plans": 232,
+    "api": 40,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "xai-legacy-build-web-20261106",
+      "url": "https://x.ai/news/grok-build-for-everyone",
+      "evidence": "xAI 宣布 Grok Build 的网页和移动版已从 SuperGrok Heavy 的早期测试扩至全部套餐，可制作、运行和分享应用。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "xai-grok-bot-legacy-20261106",
+      "url": "https://docs.x.ai/grok-bot/faq",
+      "evidence": "旧 Grok Bot 可关联个人 SuperGrok、SuperGrok Plus、SuperGrok Heavy 和 X Premium+，不能关联 Lite。旧自助 Grok Business 成员可用持有席位的 Grok 账户登录。关联多个符合条件的订阅时，取现有较高的 Bot 周额度。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "cursor-legacy-plans-20261106",
+      "url": "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+      "evidence": "Cursor 列出印度限定 Start 为仍可续用的历史档，每月 649 卢比含税，附带 Cloud Agents 和每月重置的 Cursor Models 额度。Grok 固定中等推理与标准速度，Composer 使用标准速度。该档无法开启 Fast、调用第三方模型或在额度用尽后加购用量。新客户使用 X Subscription。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "xai-plan-api-pricing-20261106",
+      "url": "https://x.ai/pricing",
+      "evidence": "xAI 将个人 Plus 标为每月 8 美元。付费订阅具备 Grok API 访问资格，API 调用按模型标准费率另计，不能使用 Grok 和 Cursor 共用的每周订阅额度。",
+      "checkedAt": "2026-11-06"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0024",
+      "vendor": "xAI",
+      "name": "SuperGrok Lite",
+      "status": "unverified",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "xai-plan-api-pricing-20261106",
+        "xai-legacy-build-web-20261106",
+        "xai-grok-bot-legacy-20261106"
+      ],
+      "reason": "现行新购入口为 X Subscription。原 Lite 账户可用面向全档的网页 Build，无法关联 Grok Bot。本次没有可确认其网页续费金额的官方价目，历史价保留待核。",
+      "patch": {},
+      "current": {
+        "vendor": "xAI",
+        "plan": "SuperGrok Lite",
+        "priceM": 10,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0027",
+      "vendor": "xAI",
+      "name": "SuperGrok Heavy",
+      "status": "unverified",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "xai-plan-api-pricing-20261106",
+        "xai-legacy-build-web-20261106",
+        "xai-grok-bot-legacy-20261106"
+      ],
+      "reason": "原 Heavy 账户可保留 Grok Build，仍可关联 Grok Bot。新用户使用统一订阅，本次没有可确认 Heavy 网页续费金额的官方价目，历史价保留待核。",
+      "patch": {},
+      "current": {
+        "vendor": "xAI",
+        "plan": "SuperGrok Heavy",
+        "priceM": 300,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0097",
+      "vendor": "Cursor",
+      "name": "Start（印度专属）",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "cursor-legacy-plans-20261106"
+      ],
+      "reason": "Cursor 将印度 Start 明列为旧用户保留档，确认续费价、云端 Agent 权益和标准速度限制。新用户只能从统一订阅选择。",
+      "old": {
+        "plan": "Start（印度专属）",
+        "renewalOnly": null,
+        "models": "Grok 4.5–4.7（含 Fast/500K 变体）、Composer 2.5（含 Fast）",
+        "tools": "Cursor IDE",
+        "note": "印度专属；₹649/月含税，按 INR 原币记录，不能把近似美元换算当官方报价",
+        "url": "https://cursor.com/docs/models-and-pricing"
+      },
+      "patch": {
+        "plan": "Start（印度专属，老用户续费）",
+        "renewalOnly": true,
+        "models": "Grok 4.5–4.7（固定中等推理、标准速度）、Composer 2.5（标准速度）",
+        "tools": "Cursor IDE、Cloud Agents、Cursor for iOS",
+        "note": "仅印度原订阅者可续用，₹649/月含税，以 INR 结算。新用户从 X Subscription 选择。",
+        "url": "https://cursor.com/docs/account/pricing/legacy-cursor-plans"
+      },
+      "current": {
+        "vendor": "Cursor",
+        "plan": "Start（印度专属，老用户续费）",
+        "priceM": 649,
+        "priceY": null,
+        "cur": "INR",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0214",
+      "vendor": "xAI",
+      "name": "X Subscription Plus",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "xai-plan-api-pricing-20261106"
+      ],
+      "reason": "补明 Grok API 按标准模型费率另付，防止读者把 API 访问资格理解为可以抵扣调用费的订阅额度。",
+      "old": {
+        "tools": "Cursor IDE / CLI、Grok Build、Grok Chat/Voice/Imagine、Grok API、grok.com、X app"
+      },
+      "patch": {
+        "tools": "Cursor IDE / CLI、Grok Build、Grok Chat/Voice/Imagine、Grok API（按模型费率另计，独立于订阅周额度）、grok.com、X app"
+      },
+      "current": {
+        "vendor": "xAI",
+        "plan": "X Subscription Plus",
+        "priceM": 8,
+        "priceY": 6.67,
+        "annualTotal": 80,
+        "cur": "USD",
+        "seat": false
+      }
+    }
+  ]
+}

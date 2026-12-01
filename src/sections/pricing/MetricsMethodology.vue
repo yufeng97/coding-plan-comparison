@@ -5,8 +5,8 @@
   <details class="method-box">
     <summary>方法论：官方没公布用量时，这些「≈估」行是怎么推算出来的？（6 种方法 + 3 个坑）</summary>
     <ol>
-      <li><b>本地日志实测</b>（置信中高）—— Claude Code / Codex 的本地 JSONL 日志记录了每次请求的 input / output / cache tokens；用 <code>ccusage</code> 等工具持续跑任务直到触发限额，累计即为实际配额。社区实测结果：Claude Pro ≈ 10–45 prompts/5h、Max 20x ≈ 200–900 prompts/5h。</li>
-      <li><b>官方倍率 + 锚点</b>（置信中）—— 厂商不公布绝对值但公布相对倍率（Max = 5× Pro、Pro 20x = 20× Plus）。只需实测一档作锚点，全系列按倍率换算。</li>
+      <li><b>本地日志实测</b>（置信中高）。用 <code>ccusage</code> 等工具统计本次开发中触及限额前的输入、输出和缓存 tokens，同时记录使用的模型和触及的限额。Claude 聊天和 Claude Code 共用额度，单看编程日志可能漏掉聊天用量。</li>
+      <li><b>按官方倍率估算</b>。从同一模型、同一额度周期的实测值按比例估算，并注明基准值的置信度。例如 Claude Ultra 的每周额度为 Pro 的 10 倍，可以用 Pro 的周用量估算 Ultra 的周用量。</li>
       <li><b>Credits 公式逆向</b>（置信高）—— 智谱公开积分公式 (输入×6.9 + 缓存×1.7 + 输出×24)/10000，已知 credits、输入输出比与缓存率即可精确解出 tokens（官方自己的"每周 48–104M 估算"就是这么来的）；美元制额度（OpenCode Go、Command Code）用 模型单价 直接换算。</li>
       <li><b>仪表差值</b>（置信中）—— Cursor 显示用量百分比、Copilot 显示 credits 计数、Devin 显示配额条。发送几个已知大小的请求，记录仪表增量，拟合出 100% 对应的总量。</li>
       <li><b>社区众包</b>（置信中）—— coding-plan.org、ccusage 聚合统计、Reddit 实测帖；多人取中位数可削掉个体任务差异。</li>

@@ -40,6 +40,7 @@ test("维护快照、真实变更与贡献者任务规范完整启动，贡献�
   assert.match(app.contributionTemplate("benchmark"), /cost=null/);
   assert.match(app.contributionTemplate("benchmark"), /durationSeconds 不能作为模型生成时间/);
   app.maintenanceView.planId = "plan-0002";
+  app.navigateToSection("#contribute", false);
   await page.settle();
   assert.match(page.byId<HTMLTextAreaElement>("contributionTemplate").value, /永久套餐 ID：plan-0002/);
   page.healthy();

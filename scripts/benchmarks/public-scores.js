@@ -70,7 +70,7 @@ function validatePublic(data, now = Date.now()) {
 }
 function atomicWrite(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = file + ".tmp-" + process.pid;
+  const tmp = `${file}.tmp-${process.pid}-${crypto.randomBytes(6).toString("hex")}`;
   try { fs.writeFileSync(tmp, content); fs.renameSync(tmp, file); }
   finally { if (fs.existsSync(tmp)) fs.unlinkSync(tmp); }
 }

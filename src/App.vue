@@ -1,6 +1,9 @@
 <script setup lang="ts">
 /* 整页骨架：页头、首屏、选购与比较章节、辅助资料（评测、关注、贡献、来源）、对比与完整权益窗口和页脚。
  * 章节内容由 src/sections/ 的组件渲染；保留原 ID、class 与 ARIA，分享链接的锚点不变。 */
+import { defineAsyncComponent, provide } from 'vue';
+import { siteViewState } from './state/app';
+import { dataRevision } from './state/maintenance';
 import { rankPaymentLabel } from './state/rank';
 import AppHeader from './layouts/AppHeader.vue';
 import AppFooter from './layouts/AppFooter.vue';
@@ -18,15 +21,19 @@ import MetricsTable from './sections/pricing/MetricsTable.vue';
 import MetricsMethodology from './sections/pricing/MetricsMethodology.vue';
 import PlanDetails from './sections/pricing/PlanDetails.vue';
 import ComparePlans from './sections/compare/ComparePlans.vue';
-import PublicBenchmarks from './sections/benchmarks/PublicBenchmarks.vue';
-import ContributorBenchmarks from './sections/benchmarks/ContributorBenchmarks.vue';
-import FollowUpdates from './sections/follow/FollowUpdates.vue';
-import Contribution from './sections/contribution/Contribution.vue';
 import DeferredSection from './sections/DeferredSection.vue';
 import type { DeferredSectionName, InitialSection } from './sections/deferred-sections';
 import OptionalDataStatus from './components/OptionalDataStatus.vue';
 import SectionLinks from './components/SectionLinks.vue';
-defineProps<{ prerender?: boolean; initialSections?: Partial<Record<DeferredSectionName, InitialSection | undefined>> }>();
+
+/* 默认隐藏的辅助标签按需分包：首屏不下载、不预渲染隐藏视图的重型组件与逻辑。 */
+const PublicBenchmarks = defineAsyncComponent(() => import('./sections/benchmarks/PublicBenchmarks.vue'));
+const ContributorBenchmarks = defineAsyncComponent(() => import('./sections/benchmarks/ContributorBenchmarks.vue'));
+const FollowUpdates = defineAsyncComponent(() => import('./sections/follow/FollowUpdates.vue'));
+const Contribution = defineAsyncComponent(() => import('./sections/contribution/Contribution.vue'));
+
+const props = defineProps<{ prerender?: boolean; initialSections?: Partial<Record<DeferredSectionName, InitialSection | undefined>> }>();
+provide('prerender', !!props.prerender);
 </script>
 <template>
 <app-header></app-header>
@@ -122,14 +129,14 @@ defineProps<{ prerender?: boolean; initialSections?: Partial<Record<DeferredSect
     <OptionalDataStatus id="benchmarkDataStatus" kind="benchmark" />
     <div class="maintenance-panel public-benchmark-panel">
       <!-- 由 src/sections/benchmarks/PublicBenchmarks.vue 渲染：筛选、协议说明、图表、成绩表与导出。 -->
-      <div id="publicBenchmarkApp"><public-benchmarks></public-benchmarks></div>
+      <div id="publicBenchmarkApp"><public-benchmarks v-if="!prerender && siteViewState.visited.benchmarks"></public-benchmarks></div>
       <p class="maintenance-meta">分数显示到 1 位小数，成本显示到 2 位；导出保留原始精度。区间沿用来源，接近的分数不代表可靠领先；未公布的区间不补算。套餐链接只匹配模型列表明确列出该版本的在售档位，不保证订阅能使用评测的推理与 Agent 配置。原始模型 ID 与完整区间在「配置与评测说明」中。</p>
     </div>
     <details class="method-box public-benchmark-guide"><summary>这些榜单适合回答什么问题？</summary><p>DeepSWE 与 CursorBench 聚焦代码任务，但各自的任务集、Agent、评分与版本不同，应在同一协议内比较。OSWorld 是图形界面操作任务，关注桌面与应用交互；HLE 是综合学术题目，关注知识与推理。GUI 或学术分数不能直接当成编程任务表现。</p><p>请同时查看版本、样本范围、是否使用工具及推理配置。分数说明来源中的评测条件，不保证你的具体任务、工具或套餐能获得同样结果。</p></details>
     <details class="method-box" id="contributorBenchmarkTools"><summary>贡献者工具：任务验收与记录提交（可选）</summary>
     <p class="maintenance-meta">下面的本地任务框架用于检查提交解答；公开模型榜单来自上方所列来源，二者分别记录。</p>
     <!-- 由 src/sections/benchmarks/ContributorBenchmarks.vue 渲染：筛选、贡献者记录、任务与测评方法。 -->
-    <div id="contributorBenchmarksApp"><contributor-benchmarks></contributor-benchmarks></div>
+    <div id="contributorBenchmarksApp"><contributor-benchmarks v-if="!prerender && siteViewState.visited.benchmarks"></contributor-benchmarks></div>
     </details>
   </section>
 
@@ -137,14 +144,14 @@ defineProps<{ prerender?: boolean; initialSections?: Partial<Record<DeferredSect
     <div class="section-head"><h1><span class="sec-no">12</span>我的关注与套餐变更</h1><p>查看关注套餐的已确认变更，核对价格来源与复查安排。<a href="changes.xml">订阅全部变更 RSS ↗</a>；关注套餐后可单独订阅对应厂商。</p></div>
     <OptionalDataStatus id="maintenanceDataStatus" kind="maintenance" />
     <!-- 由 src/sections/follow/FollowUpdates.vue 渲染：关注与已读、套餐历史、到期复查、核查概况与下载、逐条维护状态。 -->
-    <div id="updatesApp"><follow-updates></follow-updates></div>
+    <div id="updatesApp"><follow-updates v-if="!prerender && (siteViewState.visited.updates || dataRevision.maintenance > 0)"></follow-updates></div>
     <p class="maintenance-meta">核查快照与已确认变更由维护脚本整理。变价候选、资讯与到期提示需复核；没有证据时不自动更新官方价格。</p>
   </section>
 
   <section class="section" id="contribute" hidden>
     <div class="section-head"><h1><span class="sec-no">13</span>帮助补全与纠错</h1><p>提交新厂商、官方变更证据或可复现测评，帮助其他人做选择。</p></div>
     <!-- 由 src/sections/contribution/Contribution.vue 渲染：贡献类型、证据模板、复制下载与 Issues 链接。 -->
-    <div class="maintenance-panel" id="contributionApp"><contribution v-if="!prerender"></contribution></div>
+    <div class="maintenance-panel" id="contributionApp"><contribution v-if="!prerender && siteViewState.visited.contribute"></contribution></div>
   </section>
 
   <!-- ======== 14 数据来源与说明 ======== -->

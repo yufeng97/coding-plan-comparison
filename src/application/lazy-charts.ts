@@ -1,5 +1,5 @@
 import { byId } from '../browser/dom';
-import { chartCache, showChartError } from '../browser/charts/host';
+import { releaseChart, showChartError } from '../browser/charts/host';
 import { renderPersonalChart } from '../browser/charts/personal';
 import { renderTeamChart } from '../browser/charts/team';
 import { renderTokensChart } from '../browser/charts/tokens';
@@ -39,19 +39,18 @@ export function bootLazy(item: LazyChart) {
     }
 }
 
-/* 图表错误卡的重试：释放旧画布后重新绘制；不是懒加载图表时返回 false。 */
+/* 图表错误卡的重试：释放旧画布（API 区包含两张画布）后重新绘制；不是懒加载图表时返回 false。 */
 export function retryLazyChart(id: string | undefined) {
     const item = LAZY_CHARTS.find((x) => x.el === id);
     if (!item)
         return false;
-    const chart = chartCache[item.el];
-    if (chart) {
-        chart.dispose();
-        delete chartCache[item.el];
+    const ids = item.el === "chartApi" ? ["chartApi", "chartPower"] : [item.el];
+    for (const chartId of ids) {
+        releaseChart(chartId);
+        const host = byId(chartId);
+        if (host)
+            host.innerHTML = "";
     }
-    const host = byId(item.el);
-    if (host)
-        host.innerHTML = "";
     LAZY_DONE.delete(item.el);
     bootLazy(item);
     return true;
@@ -69,6 +68,8 @@ export function observeLazyCharts() {
             if (item)
                 bootLazy(item);
         });
+        if (LAZY_DONE.size >= LAZY_CHARTS.length)
+            lazyIo.disconnect();
     }, { rootMargin: "200px 0px" });
     LAZY_CHARTS.forEach((x) => {
         const el = byId(x.el);

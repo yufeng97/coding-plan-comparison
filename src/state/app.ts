@@ -6,7 +6,7 @@ import { CALC_DEFAULT_MODEL, type CalcState } from '../domain/workload';
 /* 各区块的可分享筛选状态。取值都是经 URL_VALID 白名单校验的字符串，与表单控件直接绑定。 */
 export interface PersonalState { cat: string; region: string; billing: string; q: string; limit: number | null; fromPicker: boolean; }
 export interface RankState { tier: string; scope: string; vendor: string; fromPicker: boolean; }
-export type PickerState = PickerCriteria;
+export type PickerState = Required<PickerCriteria>;
 export interface TableState { search: string; cat: string; region: string; vendor: string; sortKey: string; sortDir: number; fromPicker: boolean; extra: boolean; }
 export interface MetricsState { model: string; ver: string; tier: string; offer: string; sortKey: string; sortDir: number; fromPicker: boolean; }
 export interface CompareState { items: Plan[]; }
@@ -24,12 +24,19 @@ export const personalState = reactive<PersonalState>({ cat: "all", region: "all"
 
 export const rankState = reactive<RankState>({ tier: "flagship", scope: "all", vendor: "all", fromPicker: false });
 
-export const pickerState = reactive<PickerState>({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota" });
+export const pickerState = reactive<PickerState>({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all" });
 
 export const tableState = reactive<TableState>({ search: "", cat: "all", region: "all", vendor: "all", sortKey: "priceM", sortDir: 1, fromPicker: false, extra: false });
 
 /* 对比保存的是目录里的套餐对象，只追踪数组替换，不把套餐对象本身变成响应式代理。 */
 export const cmpState = shallowReactive<CompareState>({ items: [] });
+export const cmpUiState = reactive({ feedback: "", seq: 0 });
+
+export type AuxiliaryViewName = "benchmarks" | "updates" | "contribute" | "sources";
+export const siteViewState = reactive<{ current: "compare" | AuxiliaryViewName; visited: Record<"benchmarks" | "updates" | "contribute", boolean> }>({
+    current: "compare",
+    visited: { benchmarks: false, updates: false, contribute: false },
+});
 
 export const metricsState = reactive<MetricsState>({ model: "all", ver: "all", tier: "flagship", offer: "current", sortKey: "cpm", sortDir: 1, fromPicker: false });
 

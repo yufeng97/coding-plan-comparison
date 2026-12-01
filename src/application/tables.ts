@@ -1,5 +1,5 @@
 import { RATE_INR_CNY, META, isOnSalePlan, isRelay, findPlanReference, resolvedField, PLANS, PAYG_REFERENCES, priceCheckOf, isPriceConfirmed, displayPriceReason } from '../generated/catalog';
-import { CAT_LABEL, REGION_LABEL, esc, planPriceLabel, planTitle, priceUnit, priceCheckLabel, priceCheckSources, mainlandAccessText, RATE, queryHit, planSearchBlob, METRICS_ALL, metricOfferOk, safeLink } from '../domain/core';
+import { CAT_LABEL, REGION_LABEL, esc, planPriceLabel, planTitle, priceUnit, priceCheckLabel, priceCheckSources, mainlandAccessText, RATE, searchMatcher, planSearchBlob, METRICS_ALL, metricOfferOk, safeLink } from '../domain/core';
 import { annualPaymentText } from '../domain/picker/payment';
 import { priceLine, pickerFirstPaymentText, matchesPickerPurchase, pickerMonthlyCNY, pickerMetricInput } from '../state/picker';
 import { tableState, cmpState, CMP_MAX, metricsState } from '../state/app';
@@ -116,18 +116,16 @@ export const PLAN_TABLE_COLUMNS = PLAN_COLUMNS.filter((c) => c.table !== false);
 /* 中转站和价格待核实的历史价默认不显示，打开「含中转站与待核价格」后与其他筛选叠加；导出与当前显示一致。 */
 export function tableExtraHidden(p: Plan) { return isRelay(p) || !isPriceConfirmed(p); }
 
-export function tableFilteredPlans(state: TableState = tableState) {
-    const q = state.search.trim().toLowerCase();
-    return PLANS.filter(isOnSalePlan).filter((p) => (state.cat === "all" || p.cat === state.cat) &&
+/* 总数、隐藏条数与排序结果来自同一次筛选。组件可传入已结束防抖的关键词。 */
+export function tableResults(state: TableState = tableState) {
+    const matches = searchMatcher(state.search);
+    const catalog = PLANS.filter(isOnSalePlan);
+    const filtered = catalog.filter((p) => (state.cat === "all" || p.cat === state.cat) &&
         (state.region === "all" || p.region === state.region) &&
         (state.vendor === "all" || p.vendor === state.vendor) &&
         (!state.fromPicker || matchesPickerPurchase(p)) &&
-        (!q || queryHit(planSearchBlob(p), q)));
-}
-
-/* 筛选 + 排序集中在这里：渲染与 CSV/Markdown 导出共用同一份结果 */
-export function computeTableRows(state: TableState = tableState) {
-    const rows = tableFilteredPlans(state).filter((p) => state.extra || !tableExtraHidden(p));
+        (!matches || matches(planSearchBlob(p))));
+    const rows = state.extra ? filtered : filtered.filter((p) => !tableExtraHidden(p));
     const k = state.sortKey;
     const sortVal = (p: Plan) => {
         if (k === "selectedMonthly" && state.fromPicker)
@@ -135,7 +133,7 @@ export function computeTableRows(state: TableState = tableState) {
         const value = k === "priceM" ? p.priceM : k === "priceY" ? p.priceY : null;
         return value == null ? NaN : toCNY(value, p.cur);
     };
-    return rows.slice().sort((a, b) => {
+    rows.sort((a, b) => {
         const va = sortVal(a), vb = sortVal(b);
         const aN = Number.isNaN(va), bN = Number.isNaN(vb);
         if (aN || bN) {
@@ -145,6 +143,11 @@ export function computeTableRows(state: TableState = tableState) {
         } /* 「定制」（无公开价）恒排末尾 */
         return (va - vb) * state.sortDir;
     });
+    return { rows, total: catalog.length, hiddenExtra: filtered.length - rows.length };
+}
+
+export function computeTableRows(state: TableState = tableState) {
+    return tableResults(state).rows;
 }
 
 export function renderTable() { tableViews.plan?.render(); }
@@ -174,8 +177,7 @@ export function tableRowsCsv(rows: Plan[]) {
     return lines.join("\r\n");
 }
 
-export function exportTableCsv() {
-    const rows = computeTableRows();
+export function exportTableCsv(rows = computeTableRows()) {
     if (!rows.length) {
         tableFeedback("没有可导出的方案，请先调整筛选。");
         return;
@@ -195,8 +197,7 @@ export function tableRowsMarkdown(rows: Plan[]) {
     return [meta, "", head, sep].concat(body).join("\n");
 }
 
-export async function copyTableMarkdown() {
-    const rows = computeTableRows();
+export async function copyTableMarkdown(rows = computeTableRows()) {
     if (!rows.length) {
         tableFeedback("没有可复制的方案，请先调整筛选。");
         return;

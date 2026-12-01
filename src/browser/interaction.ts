@@ -91,8 +91,6 @@ export async function copyTextToClipboard(text: string) {
 }
 
 /* ---------- 并排对比：数据表内勾选 2–4 档，URL（cmp=）可分享 ---------- */
-let cmpBackgroundState: { el: Element; inert: string | null; ariaHidden: string | null }[] = [];
-
 export function isCmpModalOpen() {
     const dlg = byId<HTMLDialogElement>("cmpModal");
     return !!dlg && (dlg.open === true || dlg.getAttribute("open") != null);
@@ -119,29 +117,4 @@ export function modalFocusableElements(dlg: Element | null) {
         const style = getComputedStyle(el);
         return style.display !== "none" && style.visibility !== "hidden" && style.visibility !== "collapse" && el.getClientRects().length > 0;
     });
-}
-
-/* 没有原生 dialog 的浏览器：打开对比时把 body 下其余元素设为 inert，关闭时精确还原原来的属性。 */
-export function setCmpBackgroundInert(on: boolean) {
-    if (on) {
-        if (cmpBackgroundState.length)
-            return;
-        const dlg = byId("cmpModal"), backdrop = byId("cmpBackdrop");
-        cmpBackgroundState = Array.from(document.body.children).filter((el) => el !== dlg && el !== backdrop && !/^(SCRIPT|STYLE)$/.test(el.tagName))
-            .map((el) => ({ el, inert: el.getAttribute("inert"), ariaHidden: el.getAttribute("aria-hidden") }));
-        cmpBackgroundState.forEach(({ el }) => { el.setAttribute("inert", ""); el.setAttribute("aria-hidden", "true"); });
-    }
-    else {
-        cmpBackgroundState.forEach(({ el, inert, ariaHidden }) => {
-            if (inert == null)
-                el.removeAttribute("inert");
-            else
-                el.setAttribute("inert", inert);
-            if (ariaHidden == null)
-                el.removeAttribute("aria-hidden");
-            else
-                el.setAttribute("aria-hidden", ariaHidden);
-        });
-        cmpBackgroundState = [];
-    }
 }

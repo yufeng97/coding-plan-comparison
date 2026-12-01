@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onBeforeUnmount, reactive, ref, watch } from "vue";
+import { computed, inject, onMounted, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { API_PRICES, isPriceConfirmed, priceCheckOf } from "@generated/catalog";
 import { currencySymbol, displayModelName, REGION_LABEL, safeLink } from "@domain/core";
 import { fmtTok } from "@domain/metrics";
@@ -15,6 +15,7 @@ import { COST_CONTROLS, costQuotaParagraphs } from "./cost-models";
 import UsageCoverage from "./UsageCoverage.vue";
 type CostKey = keyof typeof COST_CONTROLS;
 type NumberKey = Exclude<CostKey, "model">;
+const prerender = inject("prerender", false);
 const state = calcState, draft = reactive({ ...state });
 const usageText = ref(""), usageFeedback = ref("");
 let importRun = 0;
@@ -120,7 +121,7 @@ function applyUsage(usage: UsageSummary) {
 async function importUsage(texts: string | string[], run = ++importRun) {
   if (run !== importRun) return;
   const list = typeof texts === "string" ? [texts] : texts;
-  if (list.reduce((sum, text) => sum + text.length, 0) > 256 * 1024) usageFeedback.value = `正在解析 ${list.length} 份记录…`;
+  usageFeedback.value = `正在解析 ${list.length} 份记录…`;
   let usage: UsageSummary;
   try { usage = await parseUsageInBackground(list); }
   catch (error) {
@@ -177,7 +178,7 @@ async function importFile(event: Event) {
     </form>
     <p id="costSummaryLive" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ liveSummary }}</p>
     <div id="costResult" class="cost-result">
-      <template v-if="result && selected">
+      <template v-if="!prerender && result && selected">
         <p><strong>预计月费 {{ currencySymbol(selected.cur) + fmtCalcNative(result.costNative) }} ≈ {{ fmtCalcCNY(result.costCNY) }}</strong> · {{ fmtTok(result.monthlyM) }} 总 tokens/月</p>
         <p>{{ result.monthlyBudgetM == null ? "当前单价为零，预算不构成token上限" : `预算可覆盖约 ${fmtTok(result.monthlyBudgetM)} 总 tokens/月` }}。{{ result.costCNY > Number(draft.budget) ? "当前工作量超出月预算。" : "当前工作量在月预算内。" }}</p>
         <p>{{ cacheText }}</p>
@@ -197,11 +198,11 @@ async function importFile(event: Event) {
             </tbody>
           </table>
         </div>
-        <p>轻度、日常、重度及三种情景都是可编辑的示例假设，不代表真实用户用量，也不是费用预测或套餐额度承诺。典型沿用页面的 80% 输入 / 95% 缓存基准；三个情景使用同一缓存单价，未填写且未录入官方缓存价时按普通输入价计费。范围只模拟总工作量 ±20%，不包含价格变动、动态限流、工具费和税费。牌价核查 {{ priceCheckOf(selected, 'api')?.checkedAt || "未核实" }} · <a :href="safeLink(selected.url)" target="_blank" rel="noopener">官网计费规则</a></p>
+        <p>轻度、日常、重度及三种情景都是可编辑的示例假设，不代表真实用户用量，也不是费用预测或套餐额度承诺。典型沿用页面的 80% 输入 / 95% 缓存基准；三个情景使用同一缓存单价，未填写且未录入官方缓存价时按普通输入价计费。范围只模拟总工作量 ±20%，不包含价格变动、动态限流、工具费和税费。牌价核查 {{ priceCheckOf(selected, 'api')?.checkedAt || "未核实" }}<template v-if="safeLink(selected.url)"> · <a :href="safeLink(selected.url)" target="_blank" rel="noopener">官网计费规则</a></template></p>
         <p v-for="paragraph in quota" :key="paragraph">{{ paragraph }}</p>
         <UsageCoverage :monthly-m="result.monthlyM" />
       </template>
-      <p v-else class="cost-error">{{ errorText }}</p>
+      <p v-else-if="!prerender" class="cost-error">{{ errorText }}</p>
     </div>
   </details>
 </template>

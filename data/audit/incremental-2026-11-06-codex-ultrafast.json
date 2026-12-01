@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "id": "openai-codex-pro-prices-20261106",
+      "url": "https://learn.chatgpt.com/docs/pricing",
+      "evidence": "Codex 个人订阅列出 ChatGPT Plus $20/月，以及 $100、$200 和 $500 三个 Pro 月付价格。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "openai-codex-ultrafast-20261106",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/speed",
+      "evidence": "个人订阅中，Pro $500 可在 Codex 为 GPT-6 Astra 与 GPT-6.1 Sol 开启 Ultrafast。仅 Astra 公布 token 生成最高为 Standard 的 8 倍。先扣订阅用量，按标准速率的 8 倍计量，再使用已购 credits，按 6 倍计费。其他自助档即使加购 credits 也不会获得此模式。",
+      "checkedAt": "2026-11-06"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan", "id": "plan-0013", "vendor": "OpenAI", "name": "ChatGPT Pro（$500）",
+      "status": "changed", "checkedAt": "2026-11-06",
+      "sourceIds": ["openai-codex-pro-prices-20261106", "openai-codex-ultrafast-20261106"],
+      "reason": "核实 $500 月费及 Ultrafast 的可用模型、生成速度和两种用量倍率，区分订阅与额外购买的 credits。",
+      "old": {
+        "quota": "同 Pro $200：目前无 5 小时上限；独享 Ultrafast（GPT-6 Astra 与 GPT-6.1 Sol，订阅内按 8x 计量、credits 按 6x）",
+        "note": "2026-09 底新增档位；Ultrafast 另有符合条件的 Enterprise/Edu 可用"
+      },
+      "patch": {
+        "quota": "同 Pro $200 + Ultrafast 先按 Standard 的 8 倍消耗订阅额度，用尽后按 6 倍使用已购 credits",
+        "note": "个人档仅 $500 Pro 可开 Ultrafast。GPT-6 Astra 的 token 生成最高为标准速度的 8 倍，GPT-6.1 Sol 也支持 Ultrafast。符合条件的 Enterprise/Edu 工作区另有资格。"
+      }
+    }
+  ]
+}

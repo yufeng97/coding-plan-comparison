@@ -56,13 +56,25 @@ export default defineConfig({
     emptyOutDir: true,
     /* CSP 的 font-src 'self' 不允许 data: 字体；小文件也按独立文件输出。 */
     assetsInlineLimit: 0,
-    /* 入口模块含全部价格数据（data.js 约 320KB），迁移期不拆分；Vite 默认的 500KB 提醒只会是噪音。 */
+    /* 核心价格数据供首屏筛选与表格共用；首屏 JS 总量由 size:check 按 Brotli 校验。 */
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
       output: {
         entryFileNames: "js/[name]-[hash].js",
         chunkFileNames: "js/[name]-[hash].js",
         assetFileNames: assetFileName,
+        /* 合并首屏公共模块，减少碎片分包导致的 Brotli 词典损失；异步视图、动态/来源数据与维护模块保持独立按需加载。 */
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [
+            {
+              name: "shared",
+              minShareCount: 2,
+              test: /[\\/](?:node_modules[\\/]@?vue|src[\\/](?:generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/]guide-only-tier-advice)|state|browser|application[\\/](?!maintenance)))/,
+              priority: 10,
+            },
+          ],
+        },
       },
     },
   },

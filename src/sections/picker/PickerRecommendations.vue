@@ -6,7 +6,9 @@ import { abilityText, candidateRole, priceLine, quotaEvidenceText } from "@state
 import { dataRevision } from "@state/maintenance";
 import { focusTableControl } from "@browser/interaction";
 import { openWorkloadCalculator } from "@app/calculator";
+import { copyPickerSummary } from "@app/service-actions";
 import PickerCard from "./PickerCard.vue";
+import PickerTierGuide from "./PickerTierGuide.vue";
 import ServiceActions from "./ServiceActions.vue";
 import CompareButton from "../../components/CompareButton.vue";
 import { pickerView, pickerPolicy, priorityLabel } from "./picker-view";
@@ -38,7 +40,8 @@ watch(view, async () => {
 <template>
   <div id="quickGrid" ref="grid" class="quick-grid" :data-card-count="view.cards.length" @focusin="rememberFocus">
     <div v-if="view.empty" class="picker-empty">{{ view.empty }}</div>
-    <PickerCard v-for="card in view.cards" :key="`${card.title}:${card.plan.id}`" :model="card" />
+    <!-- 调高预算时，升级档可以成为主计划，沿用同一套餐的节点与折叠状态。自家参考可能与日常补充同档。 -->
+    <PickerCard v-for="card in view.cards" :key="card.reference ? `reference:${card.plan.id}` : card.plan.id" :model="card" />
     <div v-if="view.ranked.length > 1" class="picker-compare table-wrap" tabindex="0" role="region" aria-label="候选对比，可横向滚动">
       <table class="qc-compare">
         <caption>前 {{ view.ranked.length }} 档对比 · {{ priorityLabel() }}</caption>
@@ -57,7 +60,8 @@ watch(view, async () => {
     </div>
     <details v-if="view.alternatives.length" class="picker-alternatives method-box"><summary>其他候选（{{ view.alternatives.length }} 档，均在预算内）</summary><div class="picker-alternatives-grid"><PickerCard v-for="card in view.alternatives" :key="card.plan.id" :model="card" /></div></details>
   </div>
+  <PickerTierGuide />
   <div class="picker-after"><button id="checkWorkloadBtn" type="button" class="chip workload-check" @click.stop="openWorkloadCalculator()">按我的用量核对</button><p id="pickerNote" class="chart-note" role="status" aria-live="polite" aria-atomic="true">{{ view.note }}</p></div>
-  <ServiceActions />
+  <ServiceActions @copy-summary="copyPickerSummary(view.alternatives.map(card => card.plan))" />
   <details id="pickerRules" class="method-box picker-rules"><summary>推荐规则与口径</summary><p id="pickerPolicy" class="maintenance-meta">{{ policy }}</p><p id="pickerRulesNote" class="maintenance-meta">{{ rules }}</p></details>
 </template>

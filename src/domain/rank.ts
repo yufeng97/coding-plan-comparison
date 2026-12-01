@@ -1,5 +1,5 @@
 import { findPlanReference, isRelay } from '../generated/catalog';
-import { type MetricRow, shortVendor, METRICS_ALL, metricOfferOk, resolvePlan } from './core';
+import { type MetricRow, shortVendor, METRICS_ALL, planOfferOk } from './core';
 import { computeMetrics, type MetricsResult } from './metrics';
 import { provenance } from './provenance';
 
@@ -9,7 +9,10 @@ import { provenance } from './provenance';
 export interface RankRow { m: MetricRow; c: MetricsResult & { costPerM: number }; }
 
 /* 实心柱：依据官方额度规则（中置信及以上）；斜纹柱与 ≈：第三方、请求次数估算或模拟对照。 */
-export function rankIsEstimate(m: QuotaRow) { return provenance(m).conf === "低"; }
+export function rankIsEstimate(m: QuotaRow) {
+    const conf = provenance(m).conf;
+    return conf !== "高" && conf !== "中";
+}
 
 const RANK_VENDOR_LABELS: Record<string, string> = { Anthropic: "Claude（Anthropic）", OpenAI: "ChatGPT（OpenAI）", "月之暗面 Kimi": "Kimi（月之暗面）" };
 
@@ -33,12 +36,12 @@ export function rankChartRows(all: RankRow[]) {
 
 export const RANK_ESTIMATE_DIVIDER = "以下为第三方、请求次数估算或模拟对照（置信低）";
 
-/** 有可排行档位的厂商（不含中转站与仅历史档厂商）：分享链接里的厂商筛选按它校验。 */
+/** 有可排行档位的厂商（不含中转站、无牌价 credits 与仅历史档厂商）：分享链接里的厂商筛选按它校验。 */
 export function rankVendorValues(): Set<string> {
-    return new Set(['all', ...METRICS_ALL.flatMap((raw) => {
-        const plan = findPlanReference(raw.ref);
-        const row = resolvePlan(raw);
-        if ((plan && isRelay(plan)) || !row || !metricOfferOk(row)) return [];
+    return new Set(['all', ...METRICS_ALL.flatMap((row) => {
+        if ((row.creditCNY != null || row.creditUSD != null) && typeof row.apiIn !== "number") return [];
+        const plan = findPlanReference(row.ref);
+        if ((plan && isRelay(plan)) || !planOfferOk(plan)) return [];
         const result = computeMetrics(row);
         return result?.costPerM != null ? [row.vendor] : [];
     })]);

@@ -1,3 +1,4 @@
+import { siteViewState, type AuxiliaryViewName } from '../state/app';
 import { byId, evtTarget, qs, qsa } from '../browser/dom';
 import { chartLibraryReady, ensureChartLibrary, markChartsForResize } from '../browser/charts/host';
 import { focusTableControl } from '../browser/interaction';
@@ -6,10 +7,10 @@ import { updateActiveNav } from '../browser/page-navigation';
 import { boot } from './boot';
 import { resizeVisibleCharts } from './chart-lifecycle';
 import { LAZY_CHARTS, bootLazy, chartPrecedes, retryLazyChart } from './lazy-charts';
-import { loadViewData, renderPublicBenchmarkChart } from './maintenance';
+import { loadViewData, renderPublicBenchmarkChart } from './optional-views';
 
 /* 主选购页和辅助资料按标签显示；锚点仍是可分享、可前进后退的入口。 */
-const AUXILIARY_VIEWS = new Set(["updates", "benchmarks", "sources", "contribute"]);
+const AUXILIARY_VIEWS = new Set<string>(["updates", "benchmarks", "sources", "contribute"]);
 let currentSiteView = "compare";
 
 /** 当前显示的视图：主选购页为 compare，辅助资料为对应章节 id。 */
@@ -17,8 +18,11 @@ export function siteView() { return currentSiteView; }
 
 export function activatePageForTarget(target: Element | null) {
     const section = target && (target.classList.contains("section") ? target : target.closest(".section"));
-    const view = section && AUXILIARY_VIEWS.has(section.id) ? section.id : "compare";
+    const view = (section && AUXILIARY_VIEWS.has(section.id) ? section.id : "compare") as "compare" | AuxiliaryViewName;
     currentSiteView = view;
+    siteViewState.current = view;
+    if (view === "benchmarks" || view === "updates" || view === "contribute")
+        siteViewState.visited[view] = true;
     qsa("main .section").forEach((item) => { item.hidden = AUXILIARY_VIEWS.has(item.id) ? item.id !== view : view !== "compare"; });
     const hero = qs(".hero");
     if (hero)
@@ -72,10 +76,17 @@ function prepareSection(hash: string) {
 }
 
 let sectionNavigationVersion = 0;
-/* 新的导航、历史恢复或回到顶部让尚在等待图表的旧导航失效。 */
-export function cancelPendingSectionNavigation() { ++sectionNavigationVersion; }
+let stopActiveNavigationTracking: (() => void) | null = null;
+/* 新的导航、历史恢复或回到顶部让尚在等待图表的旧导航失效并立即清理监听。 */
+export function cancelPendingSectionNavigation() {
+    ++sectionNavigationVersion;
+    stopActiveNavigationTracking?.();
+    stopActiveNavigationTracking = null;
+}
 
 export function navigateToSection(hash: string, updateHistory: boolean = true, moveFocus: boolean = true, allowInitialLayout: boolean = false) {
+    stopActiveNavigationTracking?.();
+    stopActiveNavigationTracking = null;
     const version = ++sectionNavigationVersion;
     let id = String(hash || "").slice(1) || "top";
     try {
@@ -132,7 +143,10 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
             window.removeEventListener("scroll", trackReading);
             inputEvents.forEach((type) => window.removeEventListener(type, abandonOnInput));
             window.removeEventListener("keydown", abandonOnKey);
+            if (stopActiveNavigationTracking === stopTracking)
+                stopActiveNavigationTracking = null;
         };
+        stopActiveNavigationTracking = stopTracking;
         /* 先排空已排队的图表渲染，再测量锚点；否则上方图表增高会顶偏目标。 */
         ensureChartLibrary().then(() => {
             trackReading();

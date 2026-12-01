@@ -1,4 +1,5 @@
-import { parseUsageExport, type UsageSummary } from "../domain/usage-import";
+import type { UsageSummary } from "../domain/usage-import";
+import { USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE } from "../domain/usage-limits";
 
 /* 会话日志可达数十 MB，在主线程逐行 JSON.parse 会卡住页面：超过 1MB 的内容交给 Worker 解析。
  * 不支持 Worker、Worker 启动或运行失败时退回主线程解析，结果与错误说明相同。 */
@@ -8,7 +9,14 @@ type WorkerReply = { ok: true; usage: UsageSummary } | { ok: false; message: str
 
 export function parseUsageInBackground(texts: readonly string[]): Promise<UsageSummary> {
     const size = texts.reduce((sum, text) => sum + text.length, 0);
-    const inline = () => Promise.resolve().then(() => parseUsageExport(texts));
+    if (size > USAGE_IMPORT_MAX)
+        return Promise.reject(new Error(USAGE_IMPORT_TOO_LARGE));
+    const inline = async () => {
+        const parser = await import("../domain/usage-import").catch(() => {
+            throw new Error("用量解析器未能加载，请检查连接并刷新页面后重新导入。");
+        });
+        return parser.parseUsageExport(texts);
+    };
     if (size < WORKER_THRESHOLD || typeof Worker !== "function")
         return inline();
     let worker: Worker;
@@ -19,6 +27,10 @@ export function parseUsageInBackground(texts: readonly string[]): Promise<UsageS
         return inline();
     }
     return new Promise<UsageSummary>((resolve, reject) => {
+        const fallback = () => {
+            worker.terminate();
+            inline().then(resolve, reject);
+        };
         worker.onmessage = (event: MessageEvent<WorkerReply>) => {
             worker.terminate();
             if (event.data.ok)
@@ -28,9 +40,14 @@ export function parseUsageInBackground(texts: readonly string[]): Promise<UsageS
         };
         worker.onerror = (event) => {
             event.preventDefault();
-            worker.terminate();
-            inline().then(resolve, reject);
+            fallback();
         };
-        worker.postMessage([...texts]);
+        worker.onmessageerror = fallback;
+        try {
+            worker.postMessage([...texts]);
+        }
+        catch {
+            fallback();
+        }
     });
 }

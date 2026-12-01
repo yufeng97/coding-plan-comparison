@@ -16,10 +16,10 @@ export function syncPresetButtons() {
 }
 
 /* 推荐摘要是纯文本，方便贴到聊天或文档；链接带上当前条件并回到「帮我选」。 */
-export async function copyPickerSummary() {
+export async function copyPickerSummary(alternatives: readonly Plan[] = []) {
     const query = appQueryString();
     const url = currentResultsUrl(query, "#quick");
-    const ok = await copyTextToClipboard(pickerSummaryText(url));
+    const ok = await copyTextToClipboard(pickerSummaryText(url, alternatives));
     serviceFeedback(ok ? "已复制推荐摘要，可直接粘贴到聊天或文档；价格以官网为准。" : "复制失败，请改用「复制当前方案链接」。");
 }
 

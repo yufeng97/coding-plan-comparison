@@ -3,7 +3,7 @@
 import { computed } from "vue";
 import { planTitle } from "@domain/core";
 import { followState } from "@state/maintenance";
-import { toggleFollowPlan } from "@app/maintenance";
+import { toggleFollowPlan } from "@app/optional-views";
 
 const props = defineProps<{ plan: Plan }>();
 const on = computed(() => followState.planIds.includes(props.plan.id));

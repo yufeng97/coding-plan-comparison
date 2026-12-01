@@ -14,9 +14,13 @@ export let DEBUG_MODE = false;
 let debugModeInitialized = false;
 
 export let URL_RESTORING = false;
+let urlRestoringDepth = 0;
 
-/* Pause URL writes while the startup module restores shared history state. */
-export function setUrlRestoring(on: boolean) { URL_RESTORING = on; }
+/* Pause URL writes while the startup module restores shared history state (ref-counted for concurrent popstate). */
+export function setUrlRestoring(on: boolean) {
+    urlRestoringDepth = on ? urlRestoringDepth + 1 : Math.max(0, urlRestoringDepth - 1);
+    URL_RESTORING = urlRestoringDepth > 0;
+}
 
 export let stateUpdateDepth = 0;
 
@@ -47,6 +51,7 @@ export const URL_KEYS: Record<string, () => string> = {
     task: () => pickerState.task,
     billing: () => pickerState.billing,
     priority: () => pickerState.priority,
+    mainland: () => pickerState.mainland || "all",
     papply: () => personalState.fromPicker ? "1" : "0",
     tapply: () => tableState.fromPicker ? "1" : "0",
     mapply: () => metricsState.fromPicker ? "1" : "0",
@@ -90,12 +95,13 @@ export const URL_KEYS: Record<string, () => string> = {
 export const URL_DEFAULTS: Record<string, string> = Object.fromEntries(Object.entries(URL_KEYS).map(([k, get]) => [k, get()]));
 
 export const URL_VALID = {
-    budget: new Set(["0", "100", "200", "500", "any"]),
+    budget: new Set(["0", "100", "200", "500", "1000", "any"]),
     region: new Set(["all", "cn", "intl"]),
     tool: new Set(["any", "claude", "codex", "cursor", "own"]),
     task: new Set(["hard", "both", "daily"]),
     billing: new Set(["M", "A", "Y"]),
     priority: new Set(["quota", "ability", "price"]),
+    mainland: new Set(["all", "usable"]),
     pcat: new Set(["all", "official", "tool", "cloud"]),
     pregion: new Set(["all", "cn", "intl"]),
     pbilling: new Set(["M", "Y"]),
@@ -140,6 +146,9 @@ export function applyUrlState(search: string = location.search) {
     pick("task", URL_VALID.task, pickerState, "task");
     pick("billing", URL_VALID.billing, pickerState, "billing");
     pick("priority", URL_VALID.priority, pickerState, "priority");
+    const mainland = p.get("mainland");
+    if (mainland != null && URL_VALID.mainland.has(mainland))
+        pickerState.mainland = mainland;
     personalState.fromPicker = p.get("papply") === "1";
     tableState.fromPicker = p.get("tapply") === "1";
     metricsState.fromPicker = p.get("mapply") === "1";

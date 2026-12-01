@@ -3,7 +3,7 @@
 import { computed, ref } from "vue";
 import { dataRevision } from "@state/maintenance";
 import { ensureOptionalData, optionalDataLoaded } from "@browser/optional-data";
-import { PLAN_HISTORY_EMPTY, planChanges, planHistorySummary, refreshOptionalViews } from "@app/maintenance";
+import { PLAN_HISTORY_EMPTY, planChanges, planHistorySummary, refreshOptionalViews } from "@app/optional-views";
 import ChangeCard from "./ChangeCard.vue";
 
 const props = defineProps<{ planId: string }>();

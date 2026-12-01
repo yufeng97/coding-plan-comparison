@@ -20,6 +20,7 @@ const columns = METRICS_COLUMNS;
 const results = computed(() => { revision.value; return metricsTableRows(); });
 const rows = computed(() => results.value.shownRows);
 const visibleRows = computed(() => rows.value.slice(0, visibleLimit.value));
+const freePickerBudget = computed(() => pickerState.budget === "0");
 /* 按额度折算排序时，第一条低置信估算行的位置（画分组线）。 */
 const estimateStart = computed(() => metricsSortGroupsConfidence() ? rows.value.findIndex((row, index) => index > 0 && metricsRowLowConfidence(row) && !metricsRowLowConfidence(rows.value[index - 1]!)) : -1);
 const models = [...new Set<string>([...METRICS_ALL.map((model: { model: string }) => model.model), ...paygReferenceRows().map((row: { m: { model: string } }) => row.m.model)])].sort((a, b) => displayModelName(a).localeCompare(displayModelName(b), "zh"));
@@ -57,7 +58,7 @@ onBeforeUnmount(release);
       <select id="metricsVer" class="select" aria-label="按版本筛选额度表" :value="state.ver" @change.stop="change(() => { state.ver = targetValue($event); })"><option value="all">全部版本</option><option value="V3">V3（新版积分制）</option><option value="V2">V2（老用户续费）</option></select>
       <select id="metricsTier" class="select" aria-label="额度表模型档" :value="state.tier" @change.stop="change(() => { state.tier = targetValue($event); })"><option value="flagship">只看旗舰</option><option value="all">含轻量模型</option></select>
       <select id="metricsOffer" class="select" aria-label="额度表购买资格" :value="state.offer" @change.stop="change(() => { state.offer = targetValue($event); })"><option value="current">新用户可购买</option><option value="all">含历史与续费档</option></select>
-      <button type="button" class="chip" data-apply-picker="metrics" :class="{ active: state.fromPicker }" :aria-pressed="state.fromPicker" :disabled="pickerState.budget === '0' && !state.fromPicker" :title="pickerState.budget === '0' && !state.fromPicker ? '选购预算为「免费」：这里只列付费档，免费档见「免费 Coding 入口」' : ''" @click.stop="applyPickerScope('metrics')">{{ state.fromPicker ? "取消选购条件" : "应用当前选购条件" }}</button>
+      <button type="button" class="chip" data-apply-picker="metrics" :class="{ active: state.fromPicker }" :aria-pressed="state.fromPicker" :disabled="freePickerBudget && !state.fromPicker" :title="freePickerBudget && !state.fromPicker ? '选购预算为「免费」：这里只列付费档，免费档见「免费 Coding 入口」' : ''" @click.stop="applyPickerScope('metrics')">{{ state.fromPicker ? "取消选购条件" : "应用当前选购条件" }}</button>
       <button id="metricsResetBtn" type="button" class="chip" :disabled="isDefault" @click.stop="change(reset)">清除筛选</button>
     </div>
     <div class="control-group" role="group" aria-label="显示">
@@ -68,12 +69,13 @@ onBeforeUnmount(release);
   <p id="metricsScope" class="maintenance-meta">{{ scopeText }}</p>
   <div class="table-wrap metrics-wrap" tabindex="0" role="region" aria-label="额度对比表，可横向滚动">
     <table id="metricsTable" role="table" :class="{ 'is-compact': compact, 'is-empty': !rows.length }">
+      <caption class="sr-only">套餐与官方 API 按量额度深度对比</caption>
       <thead><tr><template v-for="column in columns" :key="column.id"><SortHeader v-if="column.sortKey" :class="column.cls" :label="column.label" :sort-key="column.sortKey" :current-key="state.sortKey" :direction="state.sortDir" :first-direction="column.asc ? 1 : -1" @sort="sort" /><th v-else scope="col" :class="column.cls">{{ column.label }}</th></template></tr></thead>
       <tbody id="metricsBody">
         <tr v-for="(row, index) in visibleRows" :key="`${row.m.vendor}|${row.m.plan}|${row.m.model}|${row.m.ver}|${row.payg}|${index}`" :class="{ 'est-row': row.m.isEst, 'payg-row': row.payg, 'confidence-break': estimateStart === index }"><td v-for="column in columns" :key="column.id" :data-column="column.id" :data-label="column.label" :class="`${column.cls || ''}${column.tdClass ? column.tdClass(context(row)) : ''}`" :title="column.title ? column.title(context(row)) : undefined"><MetricsCell :column="column.id" :row="row" /></td></tr>
         <tr v-if="!rows.length">
           <td :colspan="columns.length" class="table-empty">
-            <template v-if="state.fromPicker && pickerState.budget === '0'">
+            <template v-if="state.fromPicker && freePickerBudget">
               <b>选购预算为「免费」，额度表只列付费套餐</b>
               <p>免费档的额度见<a href="#free">免费 Coding 入口</a>；取消选购条件可查看全部额度。</p>
               <button type="button" class="chip" data-apply-picker="metrics" @click.stop="applyPickerScope('metrics')">取消选购条件</button>

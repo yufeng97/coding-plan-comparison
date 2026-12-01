@@ -41,6 +41,8 @@ export const TOOL_OWN_VENDOR: Record<string, string> = { claude: "Anthropic", co
 export const TOOL_NAMES: Record<string, string> = { claude: "Claude Code", codex: "Codex", cursor: "Cursor" };
 
 export function metricMatchesPlan(m: Pick<QuotaRow, "ref" | "vendor" | "plan">, p: Plan) {
+    if (typeof m.ref === "string" && m.ref !== p.id)
+        return false;
     if (m.ref != null)
         return findPlanReference(m.ref) === p;
     return m.vendor === p.vendor && m.plan === p.plan;
@@ -91,9 +93,12 @@ const MULTIPLIER_CACHE = new WeakMap<Plan, number>();
 const PROFILE_CACHE = new WeakMap<Plan, PlanProfile>();
 const ROLE_METRIC_CACHE = new WeakMap<Plan, Map<string, RoleMetric | null>>();
 
-/* 计划名里的 5x / 20x 优先（× 和 x 都算）。额度原文里的「5× Pro」也算加窗；「5× Free」只是入门档基线。
-   额度文案统一走 resolvedField，继承行（「同某档」）也能命中倍率写法。 */
-export function multiplier(p: Plan) {
+/* 只读取现行套餐名里的倍率，跳过括号中的旧称；未标倍率时取额度原文，如 Ultra 的每周 10× Pro。
+   额度文案统一走 resolvedField，继承行也能命中倍率写法。「5× Free」只是入门档基线。
+   若额度说明写明倍率仅限特定模型系列（如非 Gemini 模型单独限流），则不将该倍率套用于其他模型角色。 */
+export function multiplier(p: Plan, role?: ModelRole | null) {
+    if (role && !/^gemini/i.test(role.id) && /非\s*Gemini\s*模型单独限流/i.test(resolvedField(p, "quota") || ""))
+        return 0;
     let value = MULTIPLIER_CACHE.get(p);
     if (value === undefined) {
         value = multiplierUncached(p);
@@ -103,14 +108,17 @@ export function multiplier(p: Plan) {
 }
 
 function multiplierUncached(p: Plan) {
-    const fromPlan = String(p.plan || "").match(/(\d+)\s*[x×]/i);
+    const currentName = p.plan.replace(/[（(]原(?:名|称)?\s+[^）)]*[）)]/g, "");
+    const fromPlan = currentName.match(/(\d+)\s*[x×]/i);
     if (fromPlan)
         return Number(fromPlan[1]);
     const q = resolvedField(p, "quota") || "";
-    const named = q.match(/(\d+(?:\.\d+)?)\s*×\s*(Pro|Plus|Lite|Standard)/i);
+    const named = q.match(/(\d+(?:\.\d+)?)\s*(?:[x×]|倍(?!\s*(?:消耗|扣|计费|速率|速度)))\s*(Pro|Plus|Lite|Standard|Everyday)/i)
+        || q.match(/(?:Pro|Plus|Lite|Standard|Everyday)\s*的\s*(\d+(?:\.\d+)?)\s*倍(?!\s*(?:消耗|扣|计费|速率|速度))/i);
     if (named)
         return Number(named[1]);
-    if (/(\d+)\s*×\s*Free/i.test(q))
+    /* Claude 的个人档以 Pro 为 1× 基准，官网只定性比较 Pro 与 Free。 */
+    if (p.id === "plan-0002" || /(\d+)\s*(?:[x×]|倍)\s*Free/i.test(q) || /Free\s*的\s*\d+(?:\.\d+)?\s*倍/i.test(q))
         return 1;
     return 0;
 }
@@ -232,15 +240,26 @@ export function dailyRoleBit(role: ModelRole) {
     return /^[A-Za-z][A-Za-z0-9.-]{2,}$/.test(last) ? last : role.name;
 }
 
+const DAILY_SIGNAL_REGEX_CACHE = new Map<string, [RegExp, RegExp]>();
+
 export function dailyQuotaSignal(p: Plan, role: ModelRole | null | undefined) {
     if (!role)
         return 0;
     const q = String(resolvedField(p, "quota") || "").replace(/\s+/g, " ");
-    const bit = escRe(dailyRoleBit(role));
-    const range = q.match(new RegExp(bit + "\\s*[^。；]{0,24}?(\\d[\\d,]*)\\s*[–—-]\\s*(\\d[\\d,]*)\\s*条", "i"));
+    const bit = dailyRoleBit(role);
+    let pair = DAILY_SIGNAL_REGEX_CACHE.get(bit);
+    if (!pair) {
+        const escaped = escRe(bit);
+        pair = [
+            new RegExp(escaped + "\\s*[^。；]{0,24}?(\\d[\\d,]*)\\s*[–—-]\\s*(\\d[\\d,]*)\\s*条", "i"),
+            new RegExp(escaped + "\\s*[^。；]{0,24}?(\\d[\\d,]*)\\s*条", "i"),
+        ];
+        DAILY_SIGNAL_REGEX_CACHE.set(bit, pair);
+    }
+    const range = q.match(pair[0]);
     if (range)
         return (Number(range[2]!.replace(/,/g, "")) * TOKENS_PER_REQ) / 1e6;
-    const single = q.match(new RegExp(bit + "\\s*[^。；]{0,24}?(\\d[\\d,]*)\\s*条", "i"));
+    const single = q.match(pair[1]);
     if (single)
         return (Number(single[1]!.replace(/,/g, "")) * TOKENS_PER_REQ) / 1e6;
     return 0;

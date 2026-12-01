@@ -8,6 +8,7 @@ import { boot } from './boot';
 import { renderCostCalculator, syncControlsFromState } from './calculator';
 import { rerenderCharts } from './chart-lifecycle';
 import { renderPicker } from './picker';
+import { closePlanDetails, isPlanDetailsOpen } from './plan-details';
 import { activatePageForTarget, cancelPendingSectionNavigation, navigateToSection } from './section-navigation';
 import { cancelTableSearch, closeCmpModal, hasPendingSearch, populateModelFilter, renderCmpBar, renderMetricsTable, renderTable, revealTablePlan } from './tables';
 
@@ -84,6 +85,8 @@ export async function restoreHistoryState(search: string | Event, restoreAnchor:
             boot("restoreCharts", rerenderCharts);
             boot("restoreCalculator", renderCostCalculator);
         }
+        if (isPlanDetailsOpen())
+            closePlanDetails();
         if (isCmpModalOpen()) {
             if (cmpState.items.length < 2)
                 closeCmpModal();
@@ -96,48 +99,49 @@ export async function restoreHistoryState(search: string | Event, restoreAnchor:
         }
         else if (restoreAnchor)
             activatePageForTarget(byId("quick"));
-        /* 关闭窗口已找回可用入口时保留；仅修复被重绘或隐藏后丢失的方案按钮焦点。 */
-        await nextTick();
-        if (restoreVersion !== historyRestoreVersion)
-            return;
-        const currentFocus = document.activeElement;
-        const modalClosed = focusedClass === "cmp-remove" && !isCmpModalOpen();
-        const focusLostToPage = !currentFocus || currentFocus === document.body || currentFocus.isConnected === false || isCurrentFragmentTarget(currentFocus);
-        /* 只修复落到页面或失效窗口的焦点；等待 Vue 更新时用户可能已转到其他控件。 */
-        const focusLost = focusLostToPage || modalClosed && currentFocus === focused;
-        if (focusedClass && focusLost) {
-            const selector = focusedClass === "cmp-add" ? ".cmp-add" : isCmpModalOpen() ? "#cmpTable .cmp-remove" : "";
-            if (focusedClass === "cmp-add" && focusedPlanId && focusedScope === "tableBody") {
-                revealTablePlan(focusedPlanId);
-                await nextTick();
-                if (restoreVersion !== historyRestoreVersion)
-                    return;
-                const afterReveal = document.activeElement;
-                if (afterReveal && afterReveal !== focused && afterReveal !== document.body && afterReveal.isConnected !== false && !isCurrentFragmentTarget(afterReveal))
-                    return;
-            }
-            const replacement = selector && focusedPlanId ? [...qsa(selector)].find((btn) => btn.dataset.planId === focusedPlanId && (!focusedScope || btn.dataset.cmpScope === focusedScope)) : null;
-            if (!focusTableControl(replacement))
-                focusTableControl(byId(isCmpModalOpen() ? "cmpCloseBtn" : "searchInput"));
-        }
-        /* 原生历史锚点处理可能在 popstate 返回后再次清空焦点；只补回这一轮已恢复的位置。 */
-        const restoredFocus = document.activeElement as HTMLElement | null;
-        /* keyed 节点保留焦点时不会再次触发 focusin，缓存仍须跟随当前历史位置。 */
-        if (isPlanButton(restoredFocus))
-            historicalPlanFocus = { element: restoredFocus, url: location.href };
-        if (focusedClass && restoredFocus && restoredFocus !== document.body && typeof requestAnimationFrame === "function") {
-            const restoredUrl = location.href;
-            requestAnimationFrame(() => {
-                const active = document.activeElement;
-                if (restoreVersion !== historyRestoreVersion || location.href !== restoredUrl || (active && active !== document.body && active.isConnected !== false && !isCurrentFragmentTarget(active)))
-                    return;
-                if (!focusTableControl(restoredFocus))
-                    focusTableControl(byId(isCmpModalOpen() ? "cmpCloseBtn" : "searchInput"));
-            });
-        }
     }
     finally {
+        /* 同步状态恢复已完成：在让出微任务前释放 URL_RESTORING，避免阻塞 restorePreset().syncUrl() 或并发 popstate。 */
         setUrlRestoring(false);
+    }
+    /* 关闭窗口已找回可用入口时保留；仅修复被重绘或隐藏后丢失的方案按钮焦点。 */
+    await nextTick();
+    if (restoreVersion !== historyRestoreVersion)
+        return;
+    const currentFocus = document.activeElement;
+    const modalClosed = focusedClass === "cmp-remove" && !isCmpModalOpen();
+    const focusLostToPage = !currentFocus || currentFocus === document.body || currentFocus.isConnected === false || isCurrentFragmentTarget(currentFocus);
+    /* 只修复落到页面或失效窗口的焦点；等待 Vue 更新时用户可能已转到其他控件。 */
+    const focusLost = focusLostToPage || modalClosed && currentFocus === focused;
+    if (focusedClass && focusLost) {
+        const selector = focusedClass === "cmp-add" ? ".cmp-add" : isCmpModalOpen() ? "#cmpTable .cmp-remove" : "";
+        if (focusedClass === "cmp-add" && focusedPlanId && focusedScope === "tableBody") {
+            revealTablePlan(focusedPlanId);
+            await nextTick();
+            if (restoreVersion !== historyRestoreVersion)
+                return;
+            const afterReveal = document.activeElement;
+            if (afterReveal && afterReveal !== focused && afterReveal !== document.body && afterReveal.isConnected !== false && !isCurrentFragmentTarget(afterReveal))
+                return;
+        }
+        const replacement = selector && focusedPlanId ? [...qsa(selector)].find((btn) => btn.dataset.planId === focusedPlanId && (!focusedScope || btn.dataset.cmpScope === focusedScope)) : null;
+        if (!focusTableControl(replacement))
+            focusTableControl(byId(isCmpModalOpen() ? "cmpCloseBtn" : "searchInput"));
+    }
+    /* 原生历史锚点处理可能在 popstate 返回后再次清空焦点；只补回这一轮已恢复的位置。 */
+    const restoredFocus = document.activeElement as HTMLElement | null;
+    /* keyed 节点保留焦点时不会再次触发 focusin，缓存仍须跟随当前历史位置。 */
+    if (isPlanButton(restoredFocus))
+        historicalPlanFocus = { element: restoredFocus, url: location.href };
+    if (focusedClass && restoredFocus && restoredFocus !== document.body && typeof requestAnimationFrame === "function") {
+        const restoredUrl = location.href;
+        requestAnimationFrame(() => {
+            const active = document.activeElement;
+            if (restoreVersion !== historyRestoreVersion || location.href !== restoredUrl || (active && active !== document.body && active.isConnected !== false && !isCurrentFragmentTarget(active)))
+                return;
+            if (!focusTableControl(restoredFocus))
+                focusTableControl(byId(isCmpModalOpen() ? "cmpCloseBtn" : "searchInput"));
+        });
     }
 }
 

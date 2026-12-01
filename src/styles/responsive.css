@@ -12,7 +12,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .chip, .quick-card, .free-card, .scroll-progress span { transition: none; }
+  .chip, .quick-card, .free-card, .scroll-progress span, .to-top, .theme-btn, .qc-action { transition: none; }
+  html.js-pending [data-prerendered] :is(button, input, select, textarea) { animation: none; }
 }
 @media (max-width: 700px) {
   .hero-inner, .section { padding-left: 16px; padding-right: 16px; }
@@ -32,14 +33,17 @@
   :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
   .table-count { flex: 1 1 100%; margin-left: 0; }
   .chip { min-height: 40px; }
-  .picker { padding: 12px; gap: 10px; }
+  .picker { padding: 10px 12px; gap: 7px; margin-bottom: 10px; }
+  .picker-advanced-grid { gap: 7px; }
+  .picker-preset-chip { min-height: 32px; padding: 4px 8px; }
   /* 窄屏每行统一「标签在左、选项在右」：两字标签的列按内容收窄，选项左右内边距收紧，
-     375px 起预算五档排成一行；不改成上下排列，免得把主推荐挤出手机首屏。 */
+     不改成上下排列，免得把主推荐挤出手机首屏。 */
   .picker-row { grid-template-columns: max-content minmax(0, 1fr); gap: 6px; }
   .picker-row .picker-label { padding-top: 10px; }
-  .picker-options { gap: 6px; }
+  .picker-options { gap: 5px; }
+  .picker-region-field { gap: 5px; }
   .picker-label { color: var(--ink); }
-  .picker-row .chip { padding: 6px; }
+  .picker-row .chip { padding: 6px 5px; }
   .legend-inline { margin-left: 0; gap: 8px 12px; }
   .chart-card { padding-left: 6px; padding-right: 6px; }
   .card-text { padding: 16px; }

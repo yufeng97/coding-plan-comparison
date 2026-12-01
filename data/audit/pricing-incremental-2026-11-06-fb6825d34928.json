@@ -1,0 +1,139 @@
+{
+  "checkedAt": "2026-11-06",
+  "incremental": true,
+  "totals": {
+    "plans": 232,
+    "api": 40,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "claude-personal-pricing-20261106",
+      "url": "https://claude.com/pricing",
+      "evidence": "美国网页个人档 Pro 月付 $20 或年付 $200，Max 月付 $100，Ultra 月付 $200。Max 每 5 小时和每周均为 Pro 的 5 倍，Ultra 每周为 Pro 的 10 倍。Max、Ultra 每月另有 $100、$200 平台 API 赠额。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "claude-code-limits-20261106",
+      "url": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan",
+      "evidence": "Claude 对话与 Claude Code 的活动计入同一订阅用量。Pro、Max 有 5 小时与每周上限，Ultra 未验证账户仍有临时限制。用量达到上限后可等待恢复，或启用另外计费的 usage credits。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "claude-max-plan-20261106",
+      "url": "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
+      "evidence": "Max（原 Max 5x）每月 $100，5 小时及每周用量均为 Pro 的 5 倍，还有单独的 Fable 周上限。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "claude-ultra-plan-20261106",
+      "url": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+      "evidence": "Max 20x 自动迁移至 Ultra，仍为每月 $200。Ultra 每周用量为 Pro 的 10 倍，已验证账户免 5 小时上限，待验证账户仍有临时限额，可在 Settings > Usage 查看状态。",
+      "checkedAt": "2026-11-06"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0002",
+      "vendor": "Anthropic",
+      "name": "Claude Pro",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "claude-personal-pricing-20261106",
+        "claude-code-limits-20261106"
+      ],
+      "reason": "官网列出月付 $20 或年付 $200；核实聊天与 Claude Code 共用 5 小时和周额度，补充超额付费选项。",
+      "old": {
+        "quota": "≥5× Free 用量/5h + 每周上限；Claude Code 与聊天共享用量池",
+        "quotaSharing": null,
+        "note": "年付 $200/年（官方标 $17/月）；超额可购 Fable usage credits"
+      },
+      "patch": {
+        "quota": "Claude Code 与聊天共享 5 小时和每周额度，实际用量随所用模型、对话长度和文件大小变化",
+        "quotaSharing": "shared",
+        "note": "年付 $200/年（官方标 $17/月）。用完订阅额度后可等待恢复，也可启用 usage credits 按实际用量另付"
+      },
+      "current": {
+        "vendor": "Anthropic",
+        "plan": "Claude Pro",
+        "priceM": 20,
+        "priceY": 16.67,
+        "annualTotal": 200,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0003",
+      "vendor": "Anthropic",
+      "name": "Claude Max（原 Max 5x）",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "claude-personal-pricing-20261106",
+        "claude-code-limits-20261106",
+        "claude-max-plan-20261106"
+      ],
+      "reason": "官方现名 Max，每月 $100。5 小时与每周额度均为 Pro 的 5 倍。",
+      "old": {
+        "plan": "Claude Max 5x",
+        "quota": "5× Pro 用量/5h + 每周上限；另含每月 $100 Claude Platform API 赠额（不用于交互式 Claude Code，不结转）",
+        "quotaSharing": null,
+        "models": "Claude Opus 5.5 / Sonnet 5.5 / Haiku 4.5（Fable 5.1 占每周限额 50%）"
+      },
+      "patch": {
+        "plan": "Claude Max（原 Max 5x）",
+        "quota": "5 小时和每周额度均为 5× Pro，Claude Code 与聊天共享额度；另含每月 $100 Claude Platform API 赠额，仅用于平台 API，当月有效",
+        "quotaSharing": "shared",
+        "models": "Claude Opus 5.5 / Sonnet 5.5 / Haiku 4.5（Fable 5.1 最多可用每周额度的 50%）"
+      },
+      "current": {
+        "vendor": "Anthropic",
+        "plan": "Claude Max（原 Max 5x）",
+        "priceM": 100,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0004",
+      "vendor": "Anthropic",
+      "name": "Claude Ultra（原 Max 20x）",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "claude-personal-pricing-20261106",
+        "claude-code-limits-20261106",
+        "claude-ultra-plan-20261106"
+      ],
+      "reason": "原 Max 20x 自动迁移到 Ultra，网页月价 $200。每周为 Pro 的 10 倍，已验证账户免 5 小时限制。",
+      "old": {
+        "plan": "Claude Max 20x",
+        "windowPeriod": "5h",
+        "quota": "20× Pro 用量/5h + 每周上限；另含每月 $200 Claude Platform API 赠额（不用于交互式 Claude Code，不结转）",
+        "quotaSharing": null,
+        "models": "同 Max 5x"
+      },
+      "patch": {
+        "plan": "Claude Ultra（原 Max 20x）",
+        "windowPeriod": "week",
+        "quota": "每周额度为 10× Pro，Claude Code 与聊天共享额度。已验证账户免 5 小时上限，待验证账户仍有临时限额；另含每月 $200 Claude Platform API 赠额，仅用于平台 API，当月有效",
+        "quotaSharing": "shared",
+        "models": "同 Max 档"
+      },
+      "current": {
+        "vendor": "Anthropic",
+        "plan": "Claude Ultra（原 Max 20x）",
+        "priceM": 200,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    }
+  ]
+}

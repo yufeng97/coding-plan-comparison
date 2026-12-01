@@ -42,7 +42,9 @@
 .cmp-diff-label, .cmp-price-label { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; }
 .cmp-diff-label { color: var(--muted); }
 .cmp-price-label { color: var(--green); }
-.cmp-remove { display: block; margin-top: 8px; }
+.cmp-col-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cmp-remove, .cmp-col-link { display: inline-flex; align-items: center; text-decoration: none; }
+.cmp-no-diff { text-align: center !important; color: var(--muted) !important; padding: 20px 12px !important; }
 #cmpTable thead th:first-child { left: 0; z-index: 6; }
 #cmpTable thead th b { color: var(--ink); }
 

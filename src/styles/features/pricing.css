@@ -14,9 +14,13 @@
 .free-card .fc-quota { margin-top: 9px; font-size: 13px; color: var(--text); line-height: 1.6; }
 .free-card .fc-quota b { color: var(--green); }
 .free-card .fc-tools { margin-top: 5px; font-size: 12px; color: var(--faint); }
+.free-card .fc-badges { margin-top: 2px; }
+.free-card .fc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.free-card .fc-actions .chip { font-size: 11.5px; padding: 4px 8px; }
 .free-card .fc-link { display: inline-block; margin-top: 9px; font: 600 11.5px var(--mono); color: var(--muted); }
 .free-card .fc-link:hover { color: var(--accent); }
 .fc-footer { margin-top: auto; padding-top: 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.free-search { min-width: min(100%, 190px); }
 .fc-footer .fc-link { margin-top: 0; }
 .fc-footer .checked-date { margin-left: 0; }
 
@@ -144,6 +148,7 @@ table.is-empty thead { display: none; }
 #planTable td[data-column="priceY"] { min-width: 8.5em; }
 #planTable td.td-trust { white-space: normal; min-width: 7.5em; }
 #planTable .plan-name, #planTable .tag { white-space: normal; }
+#planTable button.plan-name { min-height: 24px; text-align: start; overflow-wrap: anywhere; }
 
 /* 小桌面（768–1180px）收窄额度列下限，默认 8 列在容器内放下，不出现横向滚动。 */
 @media (max-width: 1180px) { #planTable .td-quota { min-width: 160px; } }
@@ -186,6 +191,12 @@ table.is-empty thead { display: none; }
   #planTable.show-all-cols tbody td.col-opt { display: block; grid-column: 1 / -1; }
   #metricsTable.is-compact tbody td.col-more { display: none; }
   #metricsTable .model-price, #metricsTable td.model-cell { max-width: none; }
+}
+
+/* 手机按卡片占位，行数随分页和筛选变化。首次使用近似内容高度，读过的行复用实测高度。 */
+@media screen and (max-width: 767px) {
+  #planTable:not(.is-empty) tbody tr { content-visibility: auto; contain-intrinsic-block-size: auto 28rem; }
+  #metricsTable:not(.is-empty) tbody tr { content-visibility: auto; contain-intrinsic-block-size: auto 18rem; }
 }
 
 /* ---------- 排行分组、额度表说明与免费入口筛选 ---------- */

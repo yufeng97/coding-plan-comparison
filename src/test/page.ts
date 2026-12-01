@@ -335,8 +335,13 @@ export async function openPage(options: PageOptions = {}) {
   const app: VueApp = createApp(App, { initialSections: await initialSections(document.getElementById("app")) });
   app.mount("#app");
   await nextTick();
+  const settle = async () => {
+    await flushPromises();
+    await vi.dynamicImportSettled();
+    await flushPromises();
+  };
   startApplication();
-  await flushPromises();
+  await settle();
 
   let closed = false;
   const page = {
@@ -391,8 +396,8 @@ export async function openPage(options: PageOptions = {}) {
       }
       await flushPromises();
     },
-    /** 等 Vue 与 Promise 链完成当前更新。 */
-    settle: flushPromises,
+    /** 等 Vue、按需异步视图与 Promise 链完成当前更新。 */
+    settle,
     /** 页面启动与渲染没有报错。 */
     healthy() {
       if (errors.length) throw new Error("页面报错：" + errors.join("\n"));

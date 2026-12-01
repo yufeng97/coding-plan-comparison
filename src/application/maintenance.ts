@@ -1,24 +1,27 @@
-import { META, PLANS, API_PRICES, PAYG_REFERENCES, PRICE_CHECKS, PUBLIC_PROJECT, MAINTENANCE_SUMMARY } from '../generated/catalog';
-import { publicBenchmarkData, maintenanceData, benchmarkData, readFollowImport, readStoredFollowState, writeStoredFollowState } from '../browser/maintenance-data';
-import { publicBenchmarkState, publicBenchmarkChartState, followState, followView, maintenanceView, benchmarkFilter, dataRevision, optionalViewState } from '../state/maintenance';
+import { META, PLANS, API_PRICES, PAYG_REFERENCES, PRICE_CHECKS, PUBLIC_PROJECT, findPlanReference } from '../generated/catalog';
+import { publicBenchmarkData, maintenanceData, benchmarkData, buildFollowSyncUrl } from '../browser/maintenance-data';
+import { publicBenchmarkState, publicBenchmarkChartState, followState, followView, maintenanceView, benchmarkFilter } from '../state/maintenance';
 import { publicBenchmarkDate, PUBLIC_CHART_FAMILIES } from '../domain/benchmarks';
 import { queryHit, foldSearch, shortVendor } from '../domain/core';
 import { PAL } from '../browser/charts/host';
 import { csvCell } from '../domain/table-format';
-import type { FollowState } from '../state/maintenance';
 import { optionalDataLoaded, ensureOptionalData } from '../browser/optional-data';
-import { planTitle } from '../domain/core';
 import { copyTextToClipboard, downloadTextFile } from '../browser/interaction';
-import type { OptionalDataKind } from '../domain/core';
-import { buildFollowSyncUrl } from '../browser/maintenance-data';
+import {
+    publicBenchmarkHooks, renderPublicBenchmarkChart, cleanFollowState, isPlanFollowed,
+    followedChanges, unreadFollowedChanges, followUnreadCount, followFeedback, toggleFollowPlan,
+    loadFollowState, persistFollowState, maintenanceSourceUrls, changeKindLabel, planChanges,
+    PLAN_HISTORY_EMPTY, planHistorySummary, benchmarkFilterOptions, normalizeBenchmarkFilter,
+    refreshOptionalViews, loadViewData,
+} from './optional-views';
 
-/** 公开评测组件挂载后登记图表重绘，供懒加载、主题与尺寸变化时调用。 */
-export const publicBenchmarkHooks: { renderChart: (() => void) | null } = { renderChart: null };
-
-export function renderPublicBenchmarkChart() {
-    if (publicBenchmarkHooks.renderChart)
-        publicBenchmarkHooks.renderChart();
-}
+export {
+    publicBenchmarkHooks, renderPublicBenchmarkChart, cleanFollowState, isPlanFollowed,
+    followedChanges, unreadFollowedChanges, followUnreadCount, followFeedback, toggleFollowPlan,
+    loadFollowState, persistFollowState, maintenanceSourceUrls, changeKindLabel, planChanges,
+    PLAN_HISTORY_EMPTY, planHistorySummary, benchmarkFilterOptions, normalizeBenchmarkFilter,
+    refreshOptionalViews, loadViewData,
+};
 
 /* 按需数据未就绪（加载中或下载失败）时只说明待加载，不显示「没有记录」一类结论；进度与重试见标签顶部状态行。 */
 export function optionalPendingText(what: string) { return `${what}将在数据加载后显示。`; }
@@ -45,8 +48,12 @@ export function publicBenchmarkFamilyLabel(family: string) {
 export const PUBLIC_BENCHMARK_FAMILY_ORDER = ["deepswe", "cursorbench", "swe-bench", "osworld", "hle"];
 
 export function publicBenchmarkFamilies() {
+    const orderOf = (family: string) => {
+        const index = PUBLIC_BENCHMARK_FAMILY_ORDER.indexOf(family.toLowerCase());
+        return index < 0 ? 99 : index;
+    };
     return [...new Set(publicBenchmarkData().benchmarks.map((b) => b.family))]
-        .sort((a, b) => PUBLIC_BENCHMARK_FAMILY_ORDER.indexOf(a.toLowerCase()) - PUBLIC_BENCHMARK_FAMILY_ORDER.indexOf(b.toLowerCase()));
+        .sort((a, b) => orderOf(a) - orderOf(b) || a.localeCompare(b));
 }
 
 /* 名称与版本相同的协议补上各自不同的配置项（如 a11y、coding action），仍相同时加官方更新日期或序号。 */
@@ -121,77 +128,18 @@ export function publicBenchmarkCsv() {
     return [columns.map(csvCell).join(","), ...publicBenchmarkRows().map((r) => [benchmark.id, benchmark.name, benchmark.version, benchmark.scope, benchmark.configuration, publicBenchmarkState.mode === "all" ? "全部已公布配置" : "每模型最佳已公布配置", r.rank, r.model, r.reasoning, r.agent, r.score, benchmark.unit, r.costUSD, r.costNote, r.uncertainty, r.tokens, r.steps, r.sourceUrl, r.checkedAt, benchmark.sourceUrl, benchmark.sourceUpdatedAt].map(csvCell).join(","))].join("\r\n");
 }
 
-/** 本机存储里读到的关注记录可能来自旧版本或被改坏：只保留已知套餐与变更 ID。 */
-export function cleanFollowState(value: unknown): FollowState {
-    const planIds = new Set(PLANS.map((p) => p.id));
-    /* 未下载历史时保留已读ID，避免首屏把上次访问的标记清空。 */
-    const changeIds = optionalDataLoaded("maintenance") ? new Set(maintenanceData().changes.map((c) => c.changeId)) : null;
-    const clean = (values: unknown, allowed: Set<string> | null, max: number) => Array.isArray(values)
-        ? [...new Set(values.filter((v): v is string => typeof v === "string" && (allowed ? allowed.has(v) : /^change-[\w-]{1,100}$/.test(v))))].slice(0, max) : [];
-    const stored = value && typeof value === "object" ? value as { planIds?: unknown; readChangeIds?: unknown } : null;
-    return { version: 1, planIds: clean(stored && stored.planIds, planIds, 500), readChangeIds: clean(stored && stored.readChangeIds, changeIds, 10000) };
-}
-
-export function isPlanFollowed(id: string) { return followState.planIds.includes(id); }
-
 function plansByIds(ids: string[]) {
-    return ids.map((id) => PLANS.find((p) => p.id === id)).filter((p): p is Plan => p !== undefined);
+    return ids.map((id) => findPlanReference(id)).filter((p): p is Plan => p !== null);
 }
 
 export function followedPlans() {
     return plansByIds(followState.planIds);
 }
 
-export function followedChanges() {
-    return maintenanceData().changes.filter((c) => followState.planIds.includes(c.id));
-}
-
-export function unreadFollowedChanges() {
-    return followedChanges().filter((c) => !followState.readChangeIds.includes(c.changeId));
-}
-
-/* 导航上的未读数：完整维护数据未下载时用首屏摘要里的变更 ID，口径与关注页一致。 */
-export function followUnreadCount() {
-    if (optionalDataLoaded("maintenance"))
-        return unreadFollowedChanges().length;
-    const changes = MAINTENANCE_SUMMARY.schemaVersion === 1 ? MAINTENANCE_SUMMARY.changes : [];
-    return changes.filter((c) => followState.planIds.includes(c.id) && !followState.readChangeIds.includes(c.changeId)).length;
-}
-
-export function followFeedback(text: string) {
-    followView.feedback = text + (followView.storageMessage ? " " + followView.storageMessage : "");
-}
-
-export function toggleFollowPlan(id: string) {
-    const p = PLANS.find((plan) => plan.id === id);
-    if (!p)
-        return false;
-    const on = isPlanFollowed(id);
-    followState.planIds = on ? followState.planIds.filter((v) => v !== id) : [...followState.planIds, id];
-    persistFollowState();
-    followFeedback(`${on ? "已取消关注" : "已关注"} ${planTitle(p)}。关注与已读记录仅保存在本机，不上传，也不包含在分享链接中。`);
-    return true;
-}
-
 export function markFollowedChangesRead() {
     followState.readChangeIds = [...new Set([...followState.readChangeIds, ...followedChanges().map((c) => c.changeId)])];
     persistFollowState();
     followFeedback("已将当前关注套餐的已确认变更标为已读；之后新收录的变更仍会提示。");
-}
-
-/** 只保留 https 证据链接。 */
-export function maintenanceSourceUrls(urls: readonly unknown[] | null | undefined): string[] {
-    return (urls || []).flatMap((url) => typeof url === "string" && /^https:\/\//i.test(url.trim()) ? [url.trim()] : []);
-}
-
-export function changeKindLabel(kind: string) { return kind === "plan" ? "套餐" : kind === "api" ? "API" : "按量参考"; }
-
-export function planChanges(id: string) { return maintenanceData().changes.filter((c) => c.id === id); }
-
-export const PLAN_HISTORY_EMPTY = "尚未收录本档的已确认变更；当前值与核查日期见完整权益。首次收录是基线，不代表曾经涨价或降价。";
-
-export function planHistorySummary(id: string) {
-    return optionalDataLoaded("maintenance") ? `已确认价格与权益历史（${planChanges(id).length} 条）` : "已确认价格与权益历史";
 }
 
 export async function copyFollowLink() {
@@ -259,10 +207,6 @@ export function dueReviews() {
         .map((r) => ({ ...r, overdue: r.reviewOn < today }));
 }
 
-export function benchmarkFilterOptions(key: "taskId" | "tool" | "model") {
-    return [...new Set(benchmarkData().runs.map((r) => r[key]).filter((v) => typeof v === "string" && v))].sort();
-}
-
 export function benchmarkText(value: string | string[] | null | undefined) { return Array.isArray(value) ? value.join("；") : String(value || ""); }
 
 /** 贡献者实测记录的展示值：真实账单、生成时间与验收运行时间分开，未知不补零。 */
@@ -287,15 +231,6 @@ export function benchmarkRuns() {
         && (benchmarkFilter.tool === "all" || r.tool === benchmarkFilter.tool) && (benchmarkFilter.model === "all" || r.model === benchmarkFilter.model));
 }
 
-/* 数据更新后，筛选值不在新数据里时回到「全部」。 */
-export function normalizeBenchmarkFilter() {
-    if (!benchmarkData().tasks.some((t) => t.id === benchmarkFilter.task))
-        benchmarkFilter.task = "all";
-    for (const key of ["tool", "model"] as const)
-        if (!benchmarkFilterOptions(key).includes(benchmarkFilter[key]))
-            benchmarkFilter[key] = "all";
-}
-
 export const CONTRIBUTION_TITLES = { correction: "套餐纠错与更新", vendor: "收录新厂商 / 套餐", benchmark: "真实任务测评" };
 
 export type ContributionType = keyof typeof CONTRIBUTION_TITLES;
@@ -317,10 +252,20 @@ export function contributionIssueUrl(type: ContributionType, body: string) {
         ? base.replace(/\/$/, "") + "/new?title=" + encodeURIComponent(CONTRIBUTION_TITLES[type] || "套餐反馈") + "&body=" + encodeURIComponent(body) : "";
 }
 
+let publicDataPending = false;
 export function downloadPublicData() {
     if (!optionalDataLoaded("maintenance") || !optionalDataLoaded("benchmark")) {
         maintenanceView.publicDataFeedback = "正在加载完整公开数据…";
-        Promise.all([ensureOptionalData("maintenance"), ensureOptionalData("benchmark")]).then(downloadPublicData, () => {
+        if (publicDataPending)
+            return;
+        publicDataPending = true;
+        Promise.all([ensureOptionalData("maintenance"), ensureOptionalData("benchmark")]).then(() => {
+            publicDataPending = false;
+            refreshOptionalViews("maintenance");
+            refreshOptionalViews("benchmark");
+            downloadPublicData();
+        }, () => {
+            publicDataPending = false;
             maintenanceView.publicDataFeedback = "公开数据加载失败，请重试下载。";
         });
         return;
@@ -330,36 +275,5 @@ export function downloadPublicData() {
     maintenanceView.publicDataFeedback = "已生成公开数据 JSON；不含本机关注、已读记录或待审队列。";
 }
 
-/* 按需数据到达后清理关注状态、规范筛选，并通知 Vue 组件重新读取。 */
-export function refreshOptionalViews(kind: OptionalDataKind) {
-    if (kind === "maintenance") {
-        Object.assign(followState, cleanFollowState(followState));
-        dataRevision.maintenance++;
-    }
-    else {
-        normalizeBenchmarkFilter();
-        dataRevision.benchmark++;
-    }
-}
-
-export function loadViewData(kind: OptionalDataKind) {
-    const status = optionalViewState[kind];
-    Object.assign(status, { message: optionalDataLoaded(kind) ? "" : "正在加载本标签的数据…", failed: false, loading: !optionalDataLoaded(kind) });
-    return ensureOptionalData(kind).then(() => {
-        Object.assign(status, { message: "", failed: false, loading: false });
-        refreshOptionalViews(kind);
-    }, (err: unknown) => {
-        Object.assign(status, { message: `${err instanceof Error ? err.message : String(err)}。`, failed: true, loading: false });
-    });
-}
-export function loadFollowState() {
-    followView.importIds = readFollowImport();
-    try { Object.assign(followState, cleanFollowState(readStoredFollowState())); }
-    catch (error) { followView.storageMessage = error instanceof Error ? error.message : String(error); }
-}
-export function persistFollowState() {
-    try { writeStoredFollowState(followState); followView.storageMessage = ''; }
-    catch (error) { followView.storageMessage = error instanceof Error ? error.message : String(error); }
-}
 export function followSyncUrl() { return buildFollowSyncUrl(followState.planIds); }
 

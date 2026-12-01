@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import type { OptionalDataKind } from "@domain/core";
 import { optionalViewState } from "@state/maintenance";
-import { loadViewData } from "@app/maintenance";
+import { loadViewData } from "@app/optional-views";
 
 const props = defineProps<{ id: string; kind: OptionalDataKind; hidden?: boolean }>();
 const status = computed(() => optionalViewState[props.kind]);

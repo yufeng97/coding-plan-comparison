@@ -3,7 +3,7 @@
    关注的套餐有未读变更时，「我的关注」显示数量；完整维护数据到达后按同一口径重算。
    「章节」下拉只在选套餐视图显示（section-navigation 切换视图时控制 hidden），滚到任何位置都能跳到其他章节。 */
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { followUnreadCount } from '@app/maintenance';
+import { followUnreadCount } from '@app/optional-views';
 import { fromData } from '../composables/optional-data';
 import SectionLinks from '../components/SectionLinks.vue';
 import ThemeButton from '../components/ThemeButton.vue';

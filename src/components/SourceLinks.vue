@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* 官方证据链接，只认 https。 */
 import { computed } from "vue";
-import { maintenanceSourceUrls } from "@app/maintenance";
+import { maintenanceSourceUrls } from "@app/optional-views";
 
 const props = defineProps<{ urls?: unknown[] | null }>();
 const links = computed(() => maintenanceSourceUrls(props.urls ?? []));
