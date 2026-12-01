@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.65;
 const RATE_INR_CNY = 6.6544 / 93;
 
 const META = {
-  updated: "2026-11-30",
+  updated: "2026-12-01",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-11-27",
   rateSource: "https://api.frankfurter.dev/v1/2026-11-27?base=USD&symbols=CNY,INR",
@@ -574,7 +574,7 @@ const PLANS = [
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
     models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5 等；部分模型受地区或工作区隐私设置限制。",
     tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。Gemini 4 Argon 五折至 2026-11-30，数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-01 模型接口月度上限仍为 30 美元，未单列折扣结束后的上限。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
   { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "私有化/自有 LLM 网关场景不按 token 收费",
@@ -906,7 +906,7 @@ const PLANS = [
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。Gemini 4 Argon 五折至 2026-11-30，数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-01 模型接口月度上限仍为 120 美元，未单列折扣结束后的上限。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
   { id: "plan-0240", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Teams", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
     windowPeriod: "5h", quotaSharing: "separate", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
@@ -933,34 +933,34 @@ const PLANS = [
     url: "https://docs.github.com/en/copilot/get-started/plans" },
   { id: "plan-0092", fieldRefs: {"tools":"plan-0091"}, vendor: "GitHub Copilot", plan: "Pro+", cat: "tool", region: "intl", priceM: 39, priceY: null, cur: "USD", seat: false,
     modelBaseRef: null,
-    modelIncludes: ["Claude Haiku 4.5","Claude Haiku 5.5","Claude Opus 4.8（保留资格的个人年付订阅）","Claude Opus 4.8 (fast mode) (preview)","Claude Opus 5.5","Claude Fable 5","Claude Fable 5.1","Claude Fable 5.2","Claude Sonnet 4.6","Claude Sonnet 5","Claude Sonnet 5.5","Gemini 3.8 Flash","Gemini 4 Argon","Gemini 4 Carbon","Gemini 4 Hydrogen","Gemini 4 Neon","GPT-5.3-Codex","GPT-5.4 nano","GPT-5.6 Luna","GPT-5.6 Sol","GPT-6 Astra","GPT-6 Luna","GPT-6 Sol","GPT-6.1 Sol","GPT-6.1 Terra","GPT-6.2 Astra","GPT-6.2 Sol","Grok 4.5","Grok 4.6","Grok 4.7","Kimi K3","MAI-Code-1.1-Flash","MAI Code 2","MAI Code 2 Flash"],
+    modelIncludes: ["Claude Haiku 4.5","Claude Haiku 5.5","Claude Opus 4.8（保留资格的个人年付订阅）","Claude Opus 5.5","Claude Fable 5","Claude Fable 5.1","Claude Fable 5.2","Claude Sonnet 4.6","Claude Sonnet 5","Claude Sonnet 5.5","Gemini 3.8 Flash","Gemini 4 Argon","Gemini 4 Carbon","Gemini 4 Hydrogen","Gemini 4 Neon","GPT-5.3-Codex","GPT-5.4 nano","GPT-5.6 Luna","GPT-5.6 Sol","GPT-6 Astra","GPT-6 Luna","GPT-6 Sol","GPT-6.1 Sol","GPT-6.1 Terra","GPT-6.2 Astra","GPT-6.2 Sol","Grok 4.5","Grok 4.6","Grok 4.7","Kimi K3","MAI-Code-1.1-Flash","MAI Code 2","MAI Code 2 Flash"],
     windowPeriod: "month",
     quota: "7,000 AI credits/月（基础 3,900 + 弹性 3,100）。",
-    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
     tools: "同 Pro",
-    note: "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费",
+    note: "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。",
     url: "https://docs.github.com/en/copilot/get-started/plans" },
   { id: "plan-0093", fieldRefs: {"tools":"plan-0091"}, vendor: "GitHub Copilot", plan: "Max", cat: "tool", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
-    modelBaseRef: null, modelIncludes: ["Claude Haiku 4.5","Claude Haiku 5.5","Claude Opus 4.8 (fast mode) (preview)","Claude Opus 5.5","Claude Fable 5","Claude Fable 5.1","Claude Fable 5.2","Claude Sonnet 5","Claude Sonnet 5.5","Gemini 3.8 Flash","Gemini 4 Argon","Gemini 4 Carbon","Gemini 4 Hydrogen","Gemini 4 Neon","GPT-5.3-Codex","GPT-5.4 nano","GPT-5.6 Luna","GPT-5.6 Sol","GPT-6 Astra","GPT-6 Luna","GPT-6 Sol","GPT-6.1 Sol","GPT-6.1 Terra","GPT-6.2 Astra","GPT-6.2 Sol","Grok 4.5","Grok 4.6","Grok 4.7","Kimi K3","MAI-Code-1.1-Flash","MAI Code 2","MAI Code 2 Flash"],
+    modelBaseRef: null, modelIncludes: ["Claude Haiku 4.5","Claude Haiku 5.5","Claude Opus 4.8（fast 已于 2026-11-30 下线）","Claude Opus 5.5","Claude Fable 5","Claude Fable 5.1","Claude Fable 5.2","Claude Sonnet 5","Claude Sonnet 5.5","Gemini 3.8 Flash","Gemini 4 Argon","Gemini 4 Carbon","Gemini 4 Hydrogen","Gemini 4 Neon","GPT-5.3-Codex","GPT-5.4 nano","GPT-5.6 Luna","GPT-5.6 Sol","GPT-6 Astra","GPT-6 Luna","GPT-6 Sol","GPT-6.1 Sol","GPT-6.1 Terra","GPT-6.2 Astra","GPT-6.2 Sol","Grok 4.5","Grok 4.6","Grok 4.7","Kimi K3","MAI-Code-1.1-Flash","MAI Code 2","MAI Code 2 Flash"],
     windowPeriod: "month",
     quota: "20,000 AI credits/月（基础 10,000 + 弹性 10,000）。",
-    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
     tools: "同 Pro",
-    note: "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费",
+    note: "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。",
     url: "https://github.com/features/copilot/plans" },
   { id: "plan-0094", vendor: "GitHub Copilot", plan: "Business", cat: "team", region: "intl", priceM: 19, priceY: null, cur: "USD", seat: true,
     windowPeriod: "month",
     quota: "1,900 AI credits/席/月，汇入共享额度池。",
-    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
     tools: "IDE 插件、组织管理；HydraFusion / Max（VS Code、CLI、App 预览）",
-    note: "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。",
+    note: "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。",
     url: "https://docs.github.com/en/copilot/get-started/plans" },
   { id: "plan-0095", vendor: "GitHub Copilot", plan: "Enterprise", cat: "team", region: "intl", priceM: 39, priceY: null, cur: "USD", seat: true,
     windowPeriod: "month",
     quota: "3,900 AI credits/席/月，汇入共享额度池。",
-    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
     tools: "codebase 索引、GitHub.com 集成、IP 赔偿、SSO；HydraFusion / Max（VS Code、CLI、App 预览）",
-    note: "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。",
+    note: "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。",
     url: "https://docs.github.com/en/copilot/get-started/plans" },
   { id: "plan-0233", fieldRefs: {"models":"plan-0095","tools":"plan-0095"}, vendor: "GitHub Copilot", plan: "Copilot access（Cloud 许可席位）", cat: "team", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: true,
     codingSurface: true, includedModelQuota: false, modelAccess: "metered",
@@ -1950,8 +1950,8 @@ const API_PRICES = [
   { vendor: "Google", model: "Gemini 3.1 Pro Preview", label: "Gemini 3.1 Pro", region: "intl", cur: "USD", inUSD: 2, outUSD: 12, apiCache: 0.2,
     note: "prompt ≤200K 档；缓存 $0.20 + 存储 $4.50/1M/小时；Batch/Flex $1/$6；参考 Gemini 3.8 Flash $0.75/$3.75 介绍价至 2026-12-31，2027-01-01 起 $1.50/$7.50",
     url: "https://ai.google.dev/gemini-api/docs/pricing" },
-  { vendor: "Google", model: "Gemini 4 Argon", label: "Gemini 4 Argon", region: "intl", cur: "USD", inUSD: 2, outUSD: 10, apiCache: 0.1,
-    note: "介绍价至 2026-11-30，12-01 起 $4 / $20、缓存 $0.20；输出含 thinking；Batch/Flex 半价，Priority $3.60/$18；只支持隐式缓存；1M 统一输入输出上下文；免费层不可用",
+  { vendor: "Google", model: "Gemini 4 Argon", label: "Gemini 4 Argon", region: "intl", cur: "USD", inUSD: 4, outUSD: 20, apiCache: 0.2,
+    note: "Standard 每百万 tokens：输入 $4、输出（含 thinking）$20、缓存 $0.20（2026-11-30 及以前介绍价 $2 / $10 / $0.10）。Batch 与 Flex $2 / $10 / $0.10，Priority $7.20 / $36 / $0.36。只支持隐式缓存；1M 统一输入输出上下文；免费层不可用。",
     url: "https://ai.google.dev/gemini-api/docs/pricing" },
   { vendor: "Z.ai", model: "GLM-5.3", label: "GLM-5.3 (Z.ai)", region: "intl", cur: "USD", inUSD: 1.4, outUSD: 4.4, apiCache: 0.26,
     note: "缓存输入 $0.26；GLM-5.3-Flash $0.15/$0.50、缓存 $0.03；FlashX $0.37/$1.25",
@@ -2035,7 +2035,7 @@ const API_PRICES = [
     url: "https://dev.meta.ai/docs/pricing-rate-limits" },
   {"vendor":"Anthropic","model":"Claude Fable 5.2","label":"Claude Fable 5.2","region":"intl","cur":"USD","inUSD":8,"outUSD":40,"apiCache":0.2,"note":"标准 API 价，缓存列为命中读取。","url":"https://platform.claude.com/docs/en/about-claude/pricing.md"},
   {"vendor":"Anthropic","model":"Claude Mythos 5.2","label":"Claude Mythos 5.2","region":"intl","cur":"USD","inUSD":8,"outUSD":40,"apiCache":0.2,"note":"官网标注 limited availability。标准 API 价，缓存列为命中读取。","url":"https://platform.claude.com/docs/en/about-claude/pricing.md"},
-  {"vendor":"Google","model":"Gemini 4 Carbon","label":"Gemini 4 Carbon","region":"intl","cur":"USD","inUSD":2,"outUSD":10,"apiCache":0.1,"note":"Standard 付费档，每百万 tokens；缓存价格为输入缓存命中。","url":"https://aistudio.google.com/docs/pricing.md"},
+  {"vendor":"Google","model":"Gemini 4 Carbon","label":"Gemini 4 Carbon","region":"intl","cur":"USD","inUSD":4,"outUSD":20,"apiCache":0.2,"note":"Standard 每百万 tokens：输入 $4、输出（含 thinking）$20、缓存 $0.20（2026-11-30 及以前介绍价 $2 / $10 / $0.10）。Batch 与 Flex $2 / $10 / $0.10，Priority $7.20 / $36 / $0.36。只支持隐式缓存；免费层不可用。","url":"https://aistudio.google.com/docs/pricing.md"},
   {"vendor":"Google","model":"Gemini 4 Hydrogen","label":"Gemini 4 Hydrogen","region":"intl","cur":"USD","inUSD":1.5,"outUSD":7.5,"apiCache":0.075,"note":"Standard 付费档，每百万 tokens；缓存价格为输入缓存命中。","url":"https://aistudio.google.com/docs/pricing.md"},
   {"vendor":"OpenAI","model":"gpt-6.2-astra","label":"gpt-6.2-astra","region":"intl","cur":"USD","inUSD":8,"outUSD":40,"apiCache":0.4,"note":"标准档短上下文，长上下文和其他服务档另计。","url":"https://developers.openai.com/api/docs/pricing.md"},
   {"vendor":"OpenAI","model":"gpt-6.2-sol","label":"gpt-6.2-sol","region":"intl","cur":"USD","inUSD":2,"outUSD":10,"apiCache":0.1,"note":"标准档短上下文，长上下文和其他服务档另计。","url":"https://developers.openai.com/api/docs/pricing.md"},
@@ -2716,6 +2716,8 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-01","checked":true,"text":"核对 Gemini API 定价：Gemini 4 Argon 与 Gemini 4 Carbon 的 Standard 付费档自该日起为每百万 tokens 输入 $4、输出 $20、缓存 $0.20（此前介绍价 $2 / $10 / $0.10）。Batch 与 Flex 为 $2 / $10 / $0.10，Priority 为 $7.20 / $36 / $0.36。免费层仍不可用。页面仍并列写出 11 月 30 日前的介绍价。","source":"Gemini API 定价","url":"https://aistudio.google.com/docs/pricing.md"},
+  {"date":"2026-11-30","text":"GitHub Copilot 下线 Claude Opus 4.8 (fast)。全部 Copilot 体验的模型选择器不再提供该模型，建议改用最新 Claude Opus。各档月费未改。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"},
   {"date":"2026-11-25","text":"GitHub 预告 12 月 30 日起调整部分组织的 Copilot 代码审查默认计费对象。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization"},
   {"date":"2026-11-24","text":"Cognition 发布 SWE-2.1。","source":"Cognition 发布公告","url":"https://cognition.com/blog/swe-2-1"},
   {"date":"2026-11-23","text":"Z.ai 公布 GLM-5.4 接入 AutoClaw。","source":"AutoClaw 官方模型博客","url":"https://autoclaw.z.ai/blog/model/GLM-5.4/"},
@@ -3079,7 +3081,7 @@ const UNCERTAIN = [
   "JetBrains AI Pro/Ultimate 的具体用量额度为 JS 渲染未能核实。Kilo 个人平台免费，推理按供应商原价或 BYOK，见 kilo.ai/pricing。",
   "Tabnine 独立订阅疑似停售（官网 301 重定向至 Tricentis），无 2026-09 在售价格。",
   "Gemini 3 Pro 文本版未在 API 价格页单列（当前最新为 Gemini 3.1 Pro Preview $2/$12；页面仅单列 3 Pro Image 图像模型 $120/1M）。",
-  "Gemini 4 Argon 在 Gemini 应用与搜索中按「部分国家」逐步开放；订阅内用量只写「Expanded / Higher」，没有可折算的 tokens 或请求数，额度表不做折算。API 介绍价 12-01 起翻倍，届时按复核日历更新。",
+  "Gemini 4 Argon 在 Gemini 应用与搜索中按「部分国家」逐步开放；订阅内用量只写「Expanded / Higher」，没有可折算的 tokens 或请求数，额度表不做折算。2026-12-01 起 Argon 与 Carbon 的 Standard API 为输入 $4 / 输出 $20 / 缓存 $0.20；定价页仍并列写出 11 月 30 日前介绍价。",
   "华为云 CodeArts 套餐价（基础 ¥60 / 专业 ¥200 / 企业 ¥600/人/月）为 DevOps 全套研发平台价，非编程助手单独售价。",
   "Kimi Code Plan 各档（¥99/199/699）为连续包月价，单月原价是否更高未确认；各档具体编程积分数值未公开（官方仅说明'5 小时滚动窗口 + 月总额度'机制）。",
   "MiniMax Token Plan 各档每月 token 总量（约 6 亿/18 亿/71 亿）为第三方估算；年付价未经官方确认。",
@@ -3105,7 +3107,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-11-30",
+  "checkedAt": "2026-12-01",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4363,6 +4365,26 @@ const PRICE_CHECKS = {
       "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
       "evidence": "Standard/Enterprise 自 2026-10-09 停售。既有合同可继续使用，年付及月付自动续订截止日分别为 2027-01-31、2027-12-31。现有支持限 Gemini 3.x。",
       "checkedAt": "2026-11-30"
+    },
+    "gemini-api-pricing-20261201": {
+      "url": "https://aistudio.google.com/docs/pricing.md",
+      "evidence": "2026-12-01 读取官方定价 Markdown。Gemini 4 Argon 与 Gemini 4 Carbon 的 Standard 付费档均为：输入 $2.00 through November 30, 2026 / $4.00 starting December 1, 2026；输出 $10.00 through November 30, 2026 / $20.00 starting December 1, 2026；缓存 $0.10 through November 30, 2026 / $0.20 starting December 1, 2026。Batch 与 Flex 自 12 月 1 日起 $2 / $10 / $0.10，Priority 为 $7.20 / $36 / $0.36。免费层 Not available。页面仍并列写出两段日期，未改写成单一现价。",
+      "checkedAt": "2026-12-01"
+    },
+    "github-copilot-opus48-fast-20261130": {
+      "url": "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026",
+      "evidence": "GitHub 更新日志 2026-11-30：As of today, November 30, 2026, we have deprecated Claude Opus 4.8 (fast) across all GitHub Copilot experiences。Claude Opus 4.8 (fast) is no longer available in the Copilot model picker。建议替代为 Latest Claude Opus model。未写月费变化。",
+      "checkedAt": "2026-12-01"
+    },
+    "opencode-go-argon-20261201": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "2026-12-01 读取官方 Go 文档：Gemini 4 Argon: The 50% discount applies through November 30, 2026。模型接口 https://opencode.ai/inference/go/v1/models 的 gemini-4-argon monthly_usage 仍为 go 30、go-plus 120、go-teams 35。月费仍为 Go 10、Go Plus 40、Go Teams 20 美元。未公布折扣结束后的单独上限。",
+      "checkedAt": "2026-12-01"
+    },
+    "opencode-go-models-20261201": {
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "gemini-4-argon monthly_usage：go 30、go-plus 120、go-teams 35。glm-5.3 为 200/400/205，glm-5.3-flash 为 60/180/65，deepseek-v4.1-flash 为 100/200/105，kimi-k3 为 15/60/20。",
+      "checkedAt": "2026-12-01"
     }
   },
   "rows": {
@@ -4860,13 +4882,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0040": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-01",
       "sourceIds": [
-        "review-7619accd15b8a597fd",
-        "review-9108d4f997fec33ff4",
-        "review-5b7b4e8a60ae04de62"
+        "opencode-go-argon-20261201",
+        "opencode-go-models-20261201"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "折扣截止日期已过，但官网仍只写五折适用于 2026 年 11 月 30 日之前，模型接口未改月度上限。备注去掉已过期的“至 2026-11-30”表述，不把现行上限乘 2。"
     },
     "plan:plan-0041": {
       "status": "custom",
@@ -5225,12 +5246,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0089": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-01",
       "sourceIds": [
-        "review-7619accd15b8a597fd",
-        "review-5b7b4e8a60ae04de62"
+        "opencode-go-argon-20261201",
+        "opencode-go-models-20261201"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "与 Go 相同。Plus 的 Argon 月度上限仍为 120 美元，未单列折扣结束后的上限。"
     },
     "plan:plan-0090": {
       "status": "verified",
@@ -5251,41 +5272,35 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0092": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-01",
       "sourceIds": [
-        "official-db317a85d257368b1b5a",
-        "review-c5de7025d486fd4f70"
+        "github-copilot-opus48-fast-20261130"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "GitHub 更新日志写明 2026-11-30 起 Claude Opus 4.8 (fast) 在全部 Copilot 体验下线，模型选择器不再提供。月费未改。"
     },
     "plan:plan-0093": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-01",
       "sourceIds": [
-        "official-3c2fb903240cd6bcafe4",
-        "review-dc327c175009c5192e"
+        "github-copilot-opus48-fast-20261130"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "GitHub 更新日志写明 2026-11-30 起 Claude Opus 4.8 (fast) 在全部 Copilot 体验下线，模型选择器不再提供。月费未改。"
     },
     "plan:plan-0094": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-01",
       "sourceIds": [
-        "official-3f30104186f9e2089b9e",
-        "review-0b4bde3921c54d4b1e",
-        "review-8b79518575f5e12de8"
+        "github-copilot-opus48-fast-20261130"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "GitHub 更新日志写明 2026-11-30 起 Claude Opus 4.8 (fast) 在全部 Copilot 体验下线，模型选择器不再提供。月费未改。"
     },
     "plan:plan-0095": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-01",
       "sourceIds": [
-        "official-e3442354b10493d8f63f",
-        "review-4167b63349f5ed78ce",
-        "review-8b79518575f5e12de8"
+        "github-copilot-opus48-fast-20261130"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "GitHub 更新日志写明 2026-11-30 起 Claude Opus 4.8 (fast) 在全部 Copilot 体验下线，模型选择器不再提供。月费未改。"
     },
     "plan:plan-0096": {
       "status": "changed",
@@ -6637,12 +6652,12 @@ const PRICE_CHECKS = {
       "reason": "新收录：提示不超过 100K tokens 时输入 $0.10、缓存命中 $0.01、输出 $0.50；超过 100K 的请求整次按更高一档计价，写在备注。"
     },
     "api:Google|Gemini 4 Argon": {
-      "status": "verified",
-      "checkedAt": "2026-11-30",
+      "status": "changed",
+      "checkedAt": "2026-12-01",
       "sourceIds": [
-        "review-4e2769ce582a7e788b"
+        "gemini-api-pricing-20261201"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "Gemini API 定价页 Standard 档写明介绍价至 2026-11-30，2026-12-01 起输入 $4、输出 $20、缓存 $0.20。北京时间与 UTC 均已进入 12 月 1 日，按该日起的 Standard 价更新。"
     },
     "plan:plan-0225": {
       "status": "changed",
@@ -6852,12 +6867,12 @@ const PRICE_CHECKS = {
       "reason": "官网逐项核对。"
     },
     "api:Google|Gemini 4 Carbon": {
-      "status": "verified",
-      "checkedAt": "2026-11-30",
+      "status": "changed",
+      "checkedAt": "2026-12-01",
       "sourceIds": [
-        "review-b02b4c0320e552a8dd"
+        "gemini-api-pricing-20261201"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "同一官方定价页，Gemini 4 Carbon Standard 档同样写明 2026-11-30 前 $2 / $10 / $0.10，2026-12-01 起 $4 / $20 / $0.20。"
     },
     "api:Google|Gemini 4 Hydrogen": {
       "status": "verified",

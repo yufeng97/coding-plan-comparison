@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-01 每日巡检
+
+- Gemini 4 Argon 与 Gemini 4 Carbon 的 Standard API 价按官网日程改为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。2026-11-30 及以前的介绍价是 $2 / $10 / $0.10。Batch、Flex 与 Priority 的 12 月 1 日价格写在备注。
+- GitHub 更新日志确认 Claude Opus 4.8 (fast) 于 2026-11-30 从全部 Copilot 体验下线。Pro+、Max、Business、Enterprise 的模型栏已去掉“当前可用”表述；Pro+ 仍保留个人年付订阅的 Opus 4.8 资格。各档月费未改。
+- OpenCode Go / Go Plus / Go Teams 的月费、额度窗口和四个示例模型上限与官网一致，未改金额。Argon 文档仍写五折适用于 2026 年 11 月 30 日之前，模型接口上限仍是 $30 / $120 / $35。Go 与 Go Plus 备注去掉已过期的“至 2026-11-30”字样，没有把现行上限乘 2。
+
 ## 2026-11-05 模型发布动态与每日采集
 
 - 11 月 5 日收录 GPT-6 Cyber 的首批访问资格和 Gemini Omni 1.2 Flash 的开发者入口。11 月 4 日收录 SWE-2 Flash、混元 Hy4、Ripple-65B Preview 和 Images 2.6。
