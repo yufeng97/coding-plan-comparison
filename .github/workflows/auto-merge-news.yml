@@ -3,7 +3,8 @@ name: 自动校验并合并精选新闻 PR
 # 轨道 A（纯新闻动态自动上线闭环）：
 # 1. 仅放行同仓库非草稿 PR，且 diff 严格限定在 data/news/curated.json 与 data/news/decisions.json（绝不碰 data.js 或代码）；
 # 2. 对新增/变更的精选条目执行 JSON Schema、纯文本安全检查与公网 URL 可达性验证；
-# 3. 复用完整 CI（Linux / Windows，三种浏览器）通过后自动 squash 合并到 main，并调用共享部署队列发布上线。
+# 3. 复用完整 CI（Linux / Windows，三种浏览器）通过后自动 squash 合并到 main，
+#    再通过 workflow_dispatch 触发 main 分支的 pages.yml 发布上线（避免 pull_request 上下文被 github-pages 环境保护规则拦截）。
 on:
   pull_request:
     branches: [main]
@@ -94,13 +95,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      actions: write
       contents: write
       pull-requests: write
       statuses: write
     outputs:
       merge_sha: ${{ steps.merge.outputs.merge_sha }}
     steps:
-      - name: 再次核对文件白名单并自动 Squash 合并
+      - name: 再次核对文件白名单、自动 Squash 合并并触发 main 发布
         id: merge
         env:
           GH_TOKEN: ${{ github.token }}
@@ -132,22 +134,8 @@ jobs:
           fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$merge_sha" -f state=success -f context=daily-data/full-ci \
             -f description="精选新闻自动合入：已通过路径门禁、URL 核验与完整 CI" -f target_url="$RUN_URL" > /dev/null
+          # 不在 pull_request 上下文中直接调用 deploy.yml（会被 github-pages 的 main 分支保护规则拒绝），
+          # 而是通过 workflow_dispatch 触发 main 分支的 pages.yml（其已校验 daily-data/full-ci 状态并复用 site-deploy 队列）。
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
           echo "merge_sha=$merge_sha" >> "$GITHUB_OUTPUT"
-          echo "精选新闻 PR #${PR_NUMBER} 已自动合并到 main：\`$merge_sha\`" >> "$GITHUB_STEP_SUMMARY"
-
-  deploy:
-    name: 发布精选新闻更新
-    needs: [gate, merge]
-    if: ${{ !cancelled() && needs.merge.outputs.merge_sha != '' }}
-    # 与 pages.yml、daily-data.yml 共用发布队列。
-    concurrency:
-      group: site-deploy
-      cancel-in-progress: false
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/deploy.yml
-    with:
-      sha: ${{ needs.merge.outputs.merge_sha }}
-    secrets: inherit
+          echo "精选新闻 PR #${PR_NUMBER} 已自动合并到 main：\`$merge_sha\`，并已触发 \`pages.yml\` 发布。" >> "$GITHUB_STEP_SUMMARY"

@@ -63,7 +63,7 @@ async function main() {
     assert.match(ci, /group: ci-\$\{\{ inputs\.ref \|\| github\.ref \}\}/);
     for (const name of ["ci.yml", "deploy.yml"]) assert.match(workflows[name], /npm run readme:check/, `${name} 核对 README 统计`);
     assert.doesNotMatch(workflows["deploy.yml"], /^\s*concurrency:/m, "调用方持有 site-deploy；被调用方同名并发组会互相等待");
-    for (const name of ["pages.yml", "daily-data.yml", "auto-merge-news.yml"]) {
+    for (const name of ["pages.yml", "daily-data.yml"]) {
       assert.match(workflows[name], /concurrency:\n\s+group: site-deploy\n\s+cancel-in-progress: false\n(?:.*\n){0,6}?\s+uses: \.\/\.github\/workflows\/deploy\.yml/, `${name} 调用发布时排队`);
     }
     assert.match(workflows["pages.yml"], /context == "daily-data\/full-ci"/, "手动发布认可每日更新的完整 CI 状态");
@@ -166,8 +166,12 @@ async function main() {
     assert.equal(autoNews.match(/grep -Ev "\$NEWS_ONLY_PATHS"/g)?.length, 2, "门禁与合并前各核对一次白名单");
     const merge = jobBlock(autoNews, "merge");
     assert.match(merge, /needs\.verify\.result == 'success'/);
+    assert.match(merge, /actions: write/);
     assert.match(merge, /--match-head-commit "\$HEAD_SHA"/);
     assert.match(merge, /context=daily-data\/full-ci/);
+    assert.match(merge, /gh workflow run pages\.yml --repo "\$GITHUB_REPOSITORY" --ref main/);
+    assert.ok(merge.indexOf("context=daily-data/full-ci") < merge.indexOf("gh workflow run pages.yml"), "先写入完整 CI 状态再触发 pages.yml");
+    assert.doesNotMatch(autoNews, /uses:\s*\.\/\.github\/workflows\/deploy\.yml/, "pull_request 上下文不得直接调用 deploy.yml，避免被 github-pages 环境保护规则拦截");
     assert.match(jobBlock(autoNews, "verify"), /uses: \.\/\.github\/workflows\/ci\.yml/);
     assert.match(workflows["ci.yml"], /npm run news:validate-curated/);
     assert.match(workflows["deploy.yml"], /npm run news:validate-curated/);
