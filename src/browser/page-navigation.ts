@@ -54,14 +54,21 @@ function updateActiveNavInternal(): ReadingPosition | null {
             activeTarget = target;
         }
     });
+    let activeLabel = "";
     links.forEach((link) => {
         const on = !!activeHash && link.getAttribute("href") === activeHash;
         link.classList.toggle("active", on);
-        if (on)
+        if (on) {
             link.setAttribute("aria-current", "location");
+            if (!activeLabel && link.closest(".section-jump-list"))
+                activeLabel = (link.textContent || "").trim();
+        }
         else
             link.removeAttribute("aria-current");
     });
+    const currentLabel = byId("sectionJumpCurrent");
+    if (currentLabel)
+        currentLabel.textContent = activeLabel ? " · " + activeLabel : "";
     return activeTarget ? { target: activeTarget, offset: closestTop - readingTop } : null;
 }
 

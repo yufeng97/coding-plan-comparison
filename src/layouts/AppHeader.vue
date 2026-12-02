@@ -35,7 +35,7 @@ onBeforeUnmount(() => document.removeEventListener("click", onDocumentClick));
       <a href="#updates" data-site-view="updates">我的关注<span id="followNavBadge" class="nav-badge" :hidden="!unread"><template v-if="unread"><span aria-hidden="true">{{ unread > 99 ? "99+" : unread }}</span><span class="sr-only">，{{ unread }} 条未读变更</span></template></span></a>
     </nav>
     <details id="sectionJump" ref="jump" class="section-jump" @keydown.esc.prevent="closeJump(true)">
-      <summary>章节<span class="sr-only">：跳到本页其他章节</span></summary>
+      <summary>章节<span id="sectionJumpCurrent" class="section-jump-current" aria-hidden="true"></span><span class="sr-only">：跳到本页其他章节</span></summary>
       <SectionLinks nav-class="section-jump-list" label="本页章节" />
     </details>
     <ThemeButton />

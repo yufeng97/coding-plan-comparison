@@ -179,12 +179,30 @@ async function importFile(event: Event) {
     <p id="costSummaryLive" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ liveSummary }}</p>
     <div id="costResult" class="cost-result">
       <template v-if="!prerender && result && selected">
-        <p><strong>预计月费 {{ currencySymbol(selected.cur) + fmtCalcNative(result.costNative) }} ≈ {{ fmtCalcCNY(result.costCNY) }}</strong> · {{ fmtTok(result.monthlyM) }} 总 tokens/月</p>
-        <p>{{ result.monthlyBudgetM == null ? "当前单价为零，预算不构成token上限" : `预算可覆盖约 ${fmtTok(result.monthlyBudgetM)} 总 tokens/月` }}。{{ result.costCNY > Number(draft.budget) ? "当前工作量超出月预算。" : "当前工作量在月预算内。" }}</p>
-        <p>{{ cacheText }}</p>
-        <p>按每月 {{ draft.days }} 个使用日、每天 {{ draft.requests }} 次请求，每个使用日约 {{ fmtCalcCNY(result.costCNY / Number(draft.days)) }}<template v-if="Number(draft.requests) > 0">，每次约 {{ fmtCalcCNY(result.costCNY / Number(draft.days) / Number(draft.requests)) }}</template>。{{ result.costCNY <= Number(draft.budget) ? `月预算剩余约 ${fmtCalcCNY(Number(draft.budget) - result.costCNY)}` : `月预算需补约 ${fmtCalcCNY(result.costCNY - Number(draft.budget))}` }}。</p>
-        <p>工具与地区沿用「帮我选」：{{ PICKER_TOOL_LABELS[pickerState.tool] || "不限工具" }} · {{ regionLabel }}。这里估算所选模型的 API 推理账单，工具订阅、税费和支付手续费需另行核对；套餐内额度不能直接抵扣 API 账单。</p>
-        <p>上方费用按当前输入 {{ draft.input }}% / 输出 {{ outputSharePct(draft.input) }}%、输入缓存命中 {{ draft.cache }}% 计算。工作量上下浮动 20% 时约 {{ fmtCalcCNY(result.costCNY * 0.8) }}–{{ fmtCalcCNY(result.costCNY * 1.2) }}/月。</p>
+        <div class="cost-kpis">
+          <div class="cost-kpi">
+            <span class="cost-kpi-label">预计月费</span>
+            <strong class="cost-kpi-val">{{ currencySymbol(selected.cur) + fmtCalcNative(result.costNative) }}</strong>
+            <span class="cost-kpi-sub">≈ {{ fmtCalcCNY(result.costCNY) }}</span>
+          </div>
+          <div class="cost-kpi">
+            <span class="cost-kpi-label">月总用量与均摊</span>
+            <strong class="cost-kpi-val">{{ fmtTok(result.monthlyM) }} <small>总 tokens/月</small></strong>
+            <span class="cost-kpi-sub">按每月 {{ draft.days }} 个使用日、每天 {{ draft.requests }} 次请求，每个使用日约 {{ fmtCalcCNY(result.costCNY / Number(draft.days)) }}<template v-if="Number(draft.requests) > 0">，每次约 {{ fmtCalcCNY(result.costCNY / Number(draft.days) / Number(draft.requests)) }}</template>。</span>
+          </div>
+          <div class="cost-kpi" :class="result.costCNY > Number(draft.budget) ? 'is-over' : 'is-ok'">
+            <span class="cost-kpi-label">月预算核对</span>
+            <strong class="cost-kpi-val">{{ result.costCNY > Number(draft.budget) ? "当前工作量超出月预算。" : "当前工作量在月预算内。" }}</strong>
+            <span class="cost-kpi-sub">{{ result.monthlyBudgetM == null ? "当前单价为零，预算不构成token上限" : `预算可覆盖约 ${fmtTok(result.monthlyBudgetM)} 总 tokens/月` }}。{{ result.costCNY <= Number(draft.budget) ? `月预算剩余约 ${fmtCalcCNY(Number(draft.budget) - result.costCNY)}` : `月预算需补约 ${fmtCalcCNY(result.costCNY - Number(draft.budget))}` }}。</span>
+          </div>
+          <div class="cost-kpi">
+            <span class="cost-kpi-label">工作量上下浮动 20% 时约</span>
+            <strong class="cost-kpi-val">{{ fmtCalcCNY(result.costCNY * 0.8) }}–{{ fmtCalcCNY(result.costCNY * 1.2) }}/月</strong>
+            <span class="cost-kpi-sub">上方费用按当前输入 {{ draft.input }}% / 输出 {{ outputSharePct(draft.input) }}%、输入缓存命中 {{ draft.cache }}% 计算。</span>
+          </div>
+        </div>
+        <p class="cost-note-line">{{ cacheText }}</p>
+        <p class="cost-note-line">工具与地区沿用「帮我选」：{{ PICKER_TOOL_LABELS[pickerState.tool] || "不限工具" }} · {{ regionLabel }}。这里估算所选模型的 API 推理账单，工具订阅、税费和支付手续费需另行核对；套餐内额度不能直接抵扣 API 账单。</p>
         <div class="cost-scenario-results">
           <table class="mini-table">
             <caption>三种示例计费情景（总工作量上下浮动 20%）</caption>

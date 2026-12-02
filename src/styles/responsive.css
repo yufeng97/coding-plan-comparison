@@ -26,8 +26,12 @@
   .prompt-mark { margin-bottom: 8px; }
   .hero-meta { font-family: var(--sans); line-height: 1.8; }
   .controls { gap: 8px; }
-  .controls .search-input { width: 100%; }
+  .controls-table { padding: 10px 12px; gap: 8px; }
+  .controls-table > .control-filters { padding-bottom: 8px; }
+  .controls .search-input { width: 100%; flex: 1 1 100%; }
   .controls .select { flex: 1 1 140px; }
+  .control-filters .select { flex: 1 1 calc(33.333% - 6px); min-width: 88px; padding: 6px 8px; }
+  .controls-table > .control-group[aria-label^="导出"] { margin-left: 0; }
   .control-group { flex: 1 1 100%; }
   /* iOS Safari 聚焦字号小于 16px 的输入框会自动放大页面；窄屏统一用 16px。 */
   :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }

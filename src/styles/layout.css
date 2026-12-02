@@ -45,12 +45,12 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
 }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; text-decoration: none; }
 .brand:hover { text-decoration: none; }
+.brand em { font-style: normal; font-weight: 600; color: var(--ink); }
 .brand-mark {
   display: inline-grid; place-items: center; width: 26px; height: 26px;
   background: var(--brand); color: var(--brand-ink);
   border-radius: var(--radius-s); font-family: var(--mono); font-size: 11px; font-weight: 600;
 }
-html[data-theme="light"] .brand-mark { color: #315f59; background: var(--brand); }
 .topnav, .primary-nav { display: flex; gap: 2px; flex-wrap: wrap; margin-right: auto; }
 .topnav a, .primary-nav a {
   color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: var(--radius-s);
@@ -71,6 +71,8 @@ html[data-theme="light"] .brand-mark { color: #315f59; background: var(--brand);
 .section-jump > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .section-jump[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
 .section-jump > summary:hover { color: var(--ink); border-color: var(--chip-hover-border); }
+.section-jump-current { color: var(--ink); font-weight: 700; }
+@media (max-width: 520px) { .section-jump-current { display: none; } }
 .section-jump-list {
   position: absolute; top: calc(100% + 6px); right: 0; z-index: 120;
   display: grid; min-width: 168px; max-height: min(70vh, 460px); overflow: auto; padding: 6px;
