@@ -1,4 +1,29 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "id": "2026-12-01-copilot-org-model-rules",
+      "date": "2026-12-01",
+      "title": "GitHub 将关闭 Copilot 组织定向模型规则预览",
+      "summary": "自 2026-12-01 起，尚未使用组织定向模型规则的 Copilot Business 与 Enterprise 不能新开该预览。2027-01-12 GitHub 会迁移仍在使用的规则并删除该功能，尽量保持原有模型访问。各档月费未改。",
+      "category": "deprecation",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+      "checkedAt": "2026-12-02",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "2026-11-23-glm-5-4-autoclaw-quota",
+      "date": "2026-11-23",
+      "title": "GLM-5.4 在 AutoClaw 对部分 Coding Plan 提供 1.5 倍额度",
+      "summary": "AutoClaw 官方博客写明 GLM-5.4 已接入 AutoClaw，并可经 GLM Coding Plan 使用。V2、V3 与 Team 用户在 AutoClaw 中调用 GLM-5.4 时获得 1.5 倍用量。月费是否变化需另核套餐数据。",
+      "category": "pricing-change",
+      "vendor": "Z.ai",
+      "source": "AutoClaw 官方模型博客",
+      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
+      "checkedAt": "2026-12-02",
+      "needsPricingFollowUp": true
+    }
+  ]
 }
