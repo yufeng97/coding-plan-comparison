@@ -4,6 +4,12 @@ import { qs, qsa, byId } from './dom';
 let headerHeight = 0;
 
 let navigationInitialized = false;
+let readingPosition: ReadingPosition | null = null;
+
+/** 回到顶部等主动跳出当前章节的操作清除旧的阅读锚点，避免晚到的字体或顶栏重排把视口拉回原章节。 */
+export function clearReadingPosition() {
+    readingPosition = null;
+}
 
 export function syncHeaderHeight() {
     const header = qs(".topbar");
@@ -67,7 +73,7 @@ export function initPageNavigation() {
     if (navigationInitialized)
         return;
     navigationInitialized = true;
-    let readingPosition: ReadingPosition | null = null;
+    readingPosition = null;
     const refreshHeader = () => { syncHeaderHeight(); readingPosition = updateActiveNavInternal(); };
     const refreshLayout = () => {
         const previous = readingPosition;
