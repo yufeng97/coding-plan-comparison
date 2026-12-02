@@ -105,9 +105,16 @@ jobs:
         if: steps.credentials.outputs.ready == 'true'
         continue-on-error: true
         run: npm run news:review -- triage --output data/audit/news/triage.json
+      # 在调用受网页内容影响的 Claude 之前保存共享缓存，避免提示注入污染 news-collect / daily-data 读取的 state.json。
+      - name: 保留本次队列与缓存
+        if: ${{ always() && steps.collect.outputs.cache-ready == 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/audit/news/*.json
+          key: ${{ steps.cache-key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
       - name: 安装 Claude Code（固定版本）
         if: steps.credentials.outputs.ready == 'true'
-        run: npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+        run: npm install --global --ignore-scripts "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
       # Claude 子进程（npm 脚本等）的环境里去掉凭据；检出不带推送凭据，提交与推送在后面的作业完成。
       - name: Claude 核实并更新正式数据
         id: claude
@@ -140,12 +147,6 @@ jobs:
           tools+=",Bash(npm run readme:check),Bash(git status *),Bash(git diff *),Bash(jq *),Bash(head *),Bash(tail *),Bash(wc *)"
           claude -p "$prompt" "${model[@]}" --permission-mode dontAsk --allowedTools "$tools" --add-dir "$OUT" \
             --max-turns 300 --output-format json > "$OUT/claude-result.json"
-      - name: 保留本次队列与缓存
-        if: ${{ always() && steps.collect.outputs.cache-ready == 'true' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: data/audit/news/*.json
-          key: ${{ steps.cache-key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
       - name: 只接受数据路径白名单内的改动并生成补丁
         id: patch
         if: steps.claude.outcome == 'success'

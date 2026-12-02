@@ -364,8 +364,11 @@ function validateData(options = {}) {
     check(typeof d.url === "string" && d.url.startsWith("http"), `动态缺 url`);
     if (d.date) dates.push(d.date);
   }
-  const ym = new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0");
-  warn(dates.length === 0 || dates.some((x) => x.startsWith(ym)), `动态中缺少本月(${ym})条目`);
+  /* ---- 日期不得晚于今天（北京时间，容差 1 天）：2062 之类的误输入会让之后所有正确核查被判为「日期倒退」 ---- */
+  const nowMs = options.now === undefined ? Date.now() : new Date(options.now).getTime();
+  check(Number.isFinite(nowMs), "校验时间无效");
+  const ym = Number.isFinite(nowMs) ? new Date(nowMs + 8 * 3600000).toISOString().slice(0, 7) : "";
+  warn(!ym || dates.length === 0 || dates.some((x) => x.startsWith(ym)), `动态中缺少本月(${ym})条目`);
 
   /* ---- 用户可见文字：不出现内部字段名与开发用语；核查说明与来源证据按页面同一改写规则检查 ---- */
   const leaks = [];
@@ -377,9 +380,6 @@ function validateData(options = {}) {
   for (const item of UNCERTAIN) lint("不确定性说明", typeof item === "string" ? item : item && item.text);
   check(!leaks.length, `用户可见文字含内部字段名或开发用语（${leaks.length} 处），请改写数据或 displayPriceReason：${leaks.slice(0, 4).join("；")}`);
 
-  /* ---- 日期不得晚于今天（北京时间，容差 1 天）：2062 之类的误输入会让之后所有正确核查被判为「日期倒退」 ---- */
-  const nowMs = options.now === undefined ? Date.now() : new Date(options.now).getTime();
-  check(Number.isFinite(nowMs), "校验时间无效");
   const latestAllowed = Number.isFinite(nowMs) ? new Date(nowMs + (8 + 24) * 3600000).toISOString().slice(0, 10) : "";
   check(!META.updated || META.updated <= latestAllowed, `META.updated ${META.updated} 晚于今天，疑似误输入`);
   check(!PRICE_CHECKS.checkedAt || PRICE_CHECKS.checkedAt <= latestAllowed, `PRICE_CHECKS.checkedAt ${PRICE_CHECKS.checkedAt} 晚于今天，疑似误输入`);
@@ -396,7 +396,11 @@ function validateData(options = {}) {
   for (const p of PLANS) {
     const text = [p.quota, p.note].filter(Boolean).join("；");
     for (const m of text.matchAll(/(?:(\d{4})-)?(\d{1,2})-(\d{1,2})\s*[~～]\s*(?:(\d{4})-)?(\d{1,2})-(\d{1,2})/g)) {
-      const end = `${m[4] || m[1] || versionYear}-${m[5].padStart(2, "0")}-${m[6].padStart(2, "0")}`;
+      const startYear = Number(m[1] || versionYear);
+      const startMd = m[2].padStart(2, "0") + m[3].padStart(2, "0");
+      const endMd = m[5].padStart(2, "0") + m[6].padStart(2, "0");
+      const endYear = m[4] ? Number(m[4]) : startYear + (endMd < startMd ? 1 : 0);
+      const end = `${endYear}-${m[5].padStart(2, "0")}-${m[6].padStart(2, "0")}`;
       if (isISODate(end) && end < META.updated) expiredPromos.push(`${p.id}（${m[0]}）`);
     }
     /* 「截至」是时点说明，不是活动截止。 */
@@ -468,10 +472,6 @@ function validateData(options = {}) {
   /* 标题里的年月同样是静态文字，搜索结果与分享卡片会直接显示。 */
   const titleMonth = html.match(/<title>[^<]*?(\d{4})年(\d{1,2})月[^<]*<\/title>/);
   warn(!titleMonth || `${titleMonth[1]}-${titleMonth[2].padStart(2, "0")}` === String(META.updated).slice(0, 7), `index.html <title> 的年月 ${titleMonth && titleMonth[1] + "年" + titleMonth[2] + "月"} 与 META.updated ${META.updated} 不一致`);
-  for (const id of ["heroDate", "footDate"]) {
-    const literal = html.match(new RegExp(`id="${id}">([^<]*)<`));
-    warn(!literal || literal[1] === META.updated, `index.html #${id} 的静态日期 ${literal && literal[1]} 与 META.updated ${META.updated} 不一致`);
-  }
 
   return { errors, warns, notes,
     summary: `规模：PLANS ${PLANS.length} · 指标 ${allMetrics.length} · API ${API_PRICES.length} · 按量对照 ${PAYG_REFERENCES.length} · 免费档 ${PLANS.filter((p) => p.priceM === 0).length} · 可用 Coding 入口 ${freeCoding.length} · 动态 ${DYNAMICS.length} · 来源组 ${SOURCES.length}` };

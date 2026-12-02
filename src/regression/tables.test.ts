@@ -53,7 +53,7 @@ test("比较和导出保留一次性/席位/4周单位、数据日期/汇率和�
   app.tableState.extra = true;
   assert.equal(app.computeTableRows().includes(fourWeek), true, "4周档仍应保留在完整数据表");
   app.tableState.extra = false;
-  app.cmpState.items = app.PLANS.filter((p) => p.vendor === "Anthropic" && ["Claude Pro", "Claude Max 5x"].includes(p.plan));
+  app.cmpState.items = app.PLANS.filter((p) => ["plan-0002", "plan-0003"].includes(p.id));
   await page.settle();
   assert.ok(page.byId("cmpTable").querySelector(".cmp-best-price"));
   const csv = app.tableRowsCsv([once, seat, fourWeek, mirror]);

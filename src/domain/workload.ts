@@ -5,8 +5,9 @@ import { toCNY } from './metrics';
 import { fmtCNY } from './core';
 import type { UsageSummary } from './usage-import';
 
-/* 用量解析在独立模块里（不依赖价格目录，可在 Worker 中运行）；这里保留原有导出名。 */
-export { parseUsageExport, USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE, type UsageSummary } from './usage-import';
+/* 计算器只需要导入限制与结果类型，解析实现在导入时加载。 */
+export { USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE } from './usage-limits';
+export type { UsageSummary } from './usage-import';
 
 /** 费用计算器的输入：保留字符串，未改完的输入先校验再进入共享状态。 */
 export interface WorkloadState {

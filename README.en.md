@@ -43,7 +43,7 @@ The recommendation rules are under 「推荐规则与口径」 (rules and defini
 - **Pay-as-you-go API**: input and output prices of mainstream coding models, in the original USD or CNY and converted for comparison
 
 <!-- readme-stats:coverage -->
-Data version: **2026-12-01**. The catalog covers 61 vendors and 237 subscription plans, including 32 free tiers (after removing discontinued tiers and duplicate listings of the same subscription, 22 are usable free coding tools or free model entry points), 84 rows of in-depth plan quota comparison (official figures plus estimates labeled with a confidence level), 48 API price rows (47 models) and 10 pay-as-you-go API reference rows. Free entry points can be filtered by domestic or international availability and by whether free inference is included; BYOK and metered inference costs are called out separately. The update date on the page and in exports is the version date of the whole dataset; every price also records its own official-site check date and result.
+Data version: **2026-12-01**. The catalog covers 61 vendors and 241 subscription plans, including 33 free tiers (after removing discontinued tiers and duplicate listings of the same subscription, 23 are usable free coding tools or free model entry points), 84 rows of in-depth plan quota comparison (official figures plus estimates labeled with a confidence level), 48 API price rows (47 models) and 10 pay-as-you-go API reference rows. Free entry points can be filtered by domestic or international availability and by whether free inference is included; BYOK and metered inference costs are called out separately. The update date on the page and in exports is the version date of the whole dataset; every price also records its own official-site check date and result.
 <!-- /readme-stats:coverage -->
 
 <!-- readme-stats:benchmarks -->
@@ -176,7 +176,7 @@ Requires Node.js 22.12+. Run `npm ci` the first time, then:
 npm run dev          # Vite dev server (listens on 127.0.0.1 only; changes apply immediately)
 npm run serve        # build the release output and preview it with the bundled static server (127.0.0.1 only; serves only .site-build/)
 npm run check        # syntax of the audit inputs and generated data scripts
-npm run catalog:build # regenerate src/generated/catalog.ts after editing audit data
+npm run catalog:build # regenerate the typed catalog in src/generated/ after editing audit data
 npm run catalog:check # only check that the generated catalog matches the audit inputs; writes nothing
 npm run readme:build # regenerate the statistics in the Chinese and English READMEs after data changes (readme:check only checks)
 npm run typecheck    # catalog consistency; strict checks of all TS modules, Vue templates and tests, and of the data and tool scripts

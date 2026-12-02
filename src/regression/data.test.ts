@@ -238,7 +238,7 @@ test("无效价、额度、缓存价格与不完整区间直接拒绝", async ()
 
 test("国家限定档默认不满足，印度明确满足；BYOK不计免费推理", async () => {
   const d = await load();
-  const start = plan(d, "Cursor", "Start（印度专属）");
+  const start = plan(d, "Cursor", "Start（印度专属，老用户续费）");
   assert.equal(start.windowPeriod, "month");
   assert.equal(d.isPurchaseCountryAllowed(start, undefined), false);
   assert.equal(d.isPurchaseCountryAllowed(start, "US"), false);
@@ -249,7 +249,9 @@ test("国家限定档默认不满足，印度明确满足；BYOK不计免费推�
     assert.equal(d.hasIncludedModelQuota(plan(d, vendor, name)), false, vendor);
   }
   assert.equal(d.hasIncludedModelQuota(plan(d, "OpenAI", "ChatGPT Plus")), true);
-  assert.equal(plan(d, "Google", "Google AI Plus").codingSurface, false);
+  for (const id of ["plan-0016", "plan-0246"]) {
+    assert.equal(d.findPlanReference(id)!.codingSurface, false);
+  }
 });
 
 test("明确附赠编码工具的计划保持编程入口资格", async () => {

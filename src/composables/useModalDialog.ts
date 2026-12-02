@@ -99,12 +99,23 @@ export function useModalDialog({ dialog, backdrop, bodyClass, initialFocus, fall
     else if (event.shiftKey && active === first || !event.shiftKey && active === last || !active || !focusable.includes(active)) { event.preventDefault(); focusTableControl(event.shiftKey ? last : first); }
   }
 
-  /* 点在窗口框外（遮罩上）关闭。降级模式的遮罩是单独元素，已绑定 close。 */
+  /* 点在窗口框外（遮罩上）关闭；按在窗口内拖选到框外松手不误关闭，键盘触发（坐标为 0 且 detail === 0）不关闭。 */
+  let pointerDownInside = false;
+  function isOutsideRect(element: Element, clientX: number, clientY: number) {
+    const rect = element.getBoundingClientRect();
+    return clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom;
+  }
+  function onPointerDown(event: MouseEvent) {
+    const element = dialog.value;
+    pointerDownInside = !!element && !isOutsideRect(element, event.clientX, event.clientY);
+  }
   function outsideClick(event: MouseEvent) {
     const element = dialog.value;
-    if (!element || event.target !== element) return;
-    const rect = element.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
+    const draggedFromInside = pointerDownInside;
+    pointerDownInside = false;
+    if (!element || event.target !== element || draggedFromInside) return;
+    if (event.detail === 0 && event.clientX === 0 && event.clientY === 0) return;
+    if (isOutsideRect(element, event.clientX, event.clientY)) close();
   }
 
   /* 降级模式没有原生焦点圈禁：焦点被程序化移出窗口时拉回初始控件。 */
@@ -114,8 +125,15 @@ export function useModalDialog({ dialog, backdrop, bodyClass, initialFocus, fall
     if (element && !element.contains(event.target as Node)) focusTableControl(initialFocus());
   }
 
-  onMounted(() => document.addEventListener("focusin", guardFocus));
-  onBeforeUnmount(() => { close(); document.removeEventListener("focusin", guardFocus); });
+  onMounted(() => {
+    document.addEventListener("focusin", guardFocus);
+    dialog.value?.addEventListener("mousedown", onPointerDown);
+  });
+  onBeforeUnmount(() => {
+    close();
+    document.removeEventListener("focusin", guardFocus);
+    dialog.value?.removeEventListener("mousedown", onPointerDown);
+  });
 
   return { isOpen, isFallback, open, close, finishClose, keydown, outsideClick, guardFocus };
 }

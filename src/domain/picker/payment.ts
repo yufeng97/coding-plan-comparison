@@ -55,12 +55,13 @@ export function pickerAnnualNative(p: Pick<Plan, "annualTotal" | "priceY" | "pri
 }
 
 const CURRENCY_SYMBOLS: Record<string, string> = { USD: "$", CNY: "¥", INR: "₹" };
+const moneyFormatter = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
 
 export function pickerMoney(amount: number | null | undefined, cur: string) {
     if (amount == null || !Number.isFinite(amount))
         return "未列公开金额";
     const symbol = CURRENCY_SYMBOLS[cur] || cur + " ";
-    return symbol + Number(amount.toFixed(2)).toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+    return symbol + moneyFormatter.format(Number(amount.toFixed(2)));
 }
 
 /* 年付折月价可能已四舍五入；优先结构化全年金额，避免 $200 被算成 $200.04。 */

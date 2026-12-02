@@ -43,7 +43,13 @@ html[data-theme="dark"] .quick-card .qc-value em { color: var(--brand); }
 }
 .quick-card .qc-miss { color: var(--gold); }
 .picker { display: flex; flex-direction: column; gap: 10px; margin: 0 0 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--panel-2); }
+.picker-presets { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
+.picker-presets-label { flex: 0 0 4.4em; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.picker-presets-list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.picker-preset-chip { font-size: 11.5px; padding: 4px 10px; min-height: 28px; }
 .picker-row { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); align-items: start; gap: 8px; }
+.picker-region-field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.picker-mainland-toggle:disabled { opacity: .48; cursor: not-allowed; }
 .picker-options { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .picker-label { flex: 0 0 4.4em; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .picker-row .picker-label { padding-top: 8px; }
@@ -104,13 +110,23 @@ html[data-theme="dark"] .quick-card .qc-value em { color: var(--brand); }
 }
 
 @media (max-width: 700px) {
-  #quick { display: flex; flex-direction: column; }
-  #quick { padding-top: 24px; }
-  #quick > .section-head { margin-bottom: 12px; }
+  #quick { display: flex; flex-direction: column; padding-top: 14px; }
+  .picker { padding: 10px 12px; gap: 6px; margin-bottom: 10px; }
+  .picker-advanced-grid { gap: 6px; }
+  .picker-options { gap: 5px; }
+  .picker-presets { gap: 6px; padding-bottom: 4px; }
+  .picker-presets-label { flex-basis: auto; }
+  .picker-presets-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .picker-presets-list::-webkit-scrollbar { display: none; }
+  .picker-preset-chip { flex: 0 0 auto; white-space: nowrap; min-height: 26px; padding: 3px 8px; }
+  .picker-region-field { gap: 5px; }
+  .picker-hint { line-height: 1.45; }
+  #quick > .section-head { margin-bottom: 8px; }
   #quick > .section-head p { display: none; }
   #quick > .section-head { order: 0; }
   #picker { order: 1; }
   #quickGrid { order: 2; }
+  #picker-tier-guide { order: 2; }
   #quick > .picker-after { order: 3; }
   #quick > .service-actions { order: 4; }
   #serviceFeedback { order: 5; }

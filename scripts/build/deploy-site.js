@@ -69,7 +69,7 @@ function resolveDeploymentToken(options = {}, environment = process.env) {
 async function deploySite(workspace, args = [], options = {}) {
   if (args.some((arg) => !["--prod", "--dry-run"].includes(arg))) throw new Error("用法：npm run deploy -- [--prod] [--dry-run]");
   if (args.includes("--dry-run")) return { dryRun: true, files: (await stageSite(path.resolve(workspace), stageOptions(workspace, options))).files };
-  const token = resolveDeploymentToken(options);
+  const token = resolveDeploymentToken(options, options.environment);
   if (!token) throw new Error("部署需要 VERCEL_TOKEN、调用者 token 或已登录的 Windows Vercel CLI；--dry-run 只验证公共文件清单");
   const job = await deployment(workspace, args, options);
   const fetcher = options.fetcher || fetch;

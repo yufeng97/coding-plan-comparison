@@ -101,7 +101,7 @@ test("筛选芯片是单选组：只有选中项可用 Tab 进入，方向键移
   await page.goto("/");
   await waitForApp(page);
   const group = page.getByRole("radiogroup", { name: "预算", exact: true });
-  await expect(group.getByRole("radio")).toHaveCount(5);
+  await expect(group.getByRole("radio")).toHaveCount(6);
   await expect(group.locator('[role="radio"][tabindex="0"]')).toHaveCount(1);
   const checked = group.locator('[role="radio"][aria-checked="true"]');
   await expect(checked).toHaveAttribute("tabindex", "0");

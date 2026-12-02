@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { flushPromises } from "@vue/test-utils";
 import { defineComponent, h } from "vue";
 import * as runtime from "../../test/runtime";
+import * as tableActions from "@app/tables";
 import PlanTable from "./PlanTable.vue";
 import MetricsTable from "./MetricsTable.vue";
 import ComparePlans from "../compare/ComparePlans.vue";
@@ -43,15 +44,22 @@ test("价格表默认隐藏中转站与待核历史价，原生筛选与排序�
 
 test("搜索防抖后进入空表，清除筛选保留已选对比并恢复输入焦点", async () => {
   await tables.render();
+  const filter = vi.spyOn(tableActions, "tableResults");
   await tables.wrapper.get("#tableBody .cmp-add").trigger("click");
   const selected = runtime.cmpState.items[0]!.id;
   vi.useFakeTimers();
+  await tables.wrapper.get("#searchInput").setValue("没有");
   await tables.wrapper.get("#searchInput").setValue("没有这种套餐xyz");
   expect(runtime.tableState.search).toBe("没有这种套餐xyz");
   expect(new URLSearchParams(location.search).get("q")).toBe("没有这种套餐xyz");
   expect(plans().length).toBe(20);
+  expect(filter).not.toHaveBeenCalled();
+  expect(tables.wrapper.get("#tableCount").text()).toContain("正在筛选");
+  for (const selector of ["#copyMdBtn", "#exportCsvBtn"])
+    expect(tables.wrapper.get<HTMLButtonElement>(selector).element.disabled).toBe(true);
   await vi.advanceTimersByTimeAsync(151);
   await flushPromises();
+  expect(filter).toHaveBeenCalledTimes(1);
   expect(tables.wrapper.get("#tableBody").text()).toContain("已选的对比方案仍保留");
   expect(tables.wrapper.get<HTMLButtonElement>("#exportCsvBtn").element.disabled).toBe(true);
   await tables.wrapper.get("#tableEmptyResetBtn").trigger("click");

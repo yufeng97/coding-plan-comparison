@@ -34,7 +34,7 @@ const checks = computed(() => sorted.filter(row => row.checked).map(view));
     <ul>
       <li v-for="item in news.slice(0, 8)" :key="item.url">
         <time :datetime="item.publishedAt">{{ item.publishedAt.slice(0, 10) }}</time> ·
-        <a :href="safeLink(item.url)" target="_blank" rel="noopener">{{ item.title }}</a> · {{ item.source }}
+        <a v-if="safeLink(item.url)" :href="safeLink(item.url)" target="_blank" rel="noopener">{{ item.title }}</a><span v-else>{{ item.title }}</span> · {{ item.source }}
       </li>
     </ul>
   </details>

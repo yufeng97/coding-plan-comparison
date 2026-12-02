@@ -1,6 +1,7 @@
 /* Apply the saved theme before styles load. Built as an independent CSP-safe classic script. */
 try {
-  const mode = localStorage.getItem('cp-theme') || 'system';
+  const stored = localStorage.getItem('cp-theme');
+  const mode = stored === 'dark' || stored === 'light' || stored === 'system' ? stored : 'system';
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.dataset.theme = mode === 'system' ? (dark ? 'dark' : 'light') : mode;
 } catch { /* Storage can be unavailable in private or restricted contexts. */ }
@@ -8,7 +9,7 @@ try {
 /** 会改变首屏内容的地址参数：与 src/browser/url-state.ts 的 URL_KEYS 加关注同步 follow 一致（测试校验两边相同）。
  *  入口单独构建、不依赖应用模块，所以这里保留一份名单。微信等渠道追加的 from、utm_* 之类参数不在其中。 */
 export const PAGE_STATE_PARAMS = [
-  'budget', 'region', 'tool', 'task', 'billing', 'priority', 'papply', 'tapply', 'mapply', 'rapply',
+  'budget', 'region', 'tool', 'task', 'billing', 'priority', 'mainland', 'papply', 'tapply', 'mapply', 'rapply',
   'pcat', 'pregion', 'pbilling', 'pq', 'plimit', 'rank', 'rscope', 'rvendor',
   'q', 'tcat', 'tregion', 'tvendor', 'tsort', 'tall', 'mmodel', 'mver', 'mtier', 'moffer', 'msort',
   'cmp', 'cmodel', 'crequests', 'ctokens', 'cdays', 'cinput', 'ccache', 'ccacheprice', 'cbudget', 'cscenario', 'follow',

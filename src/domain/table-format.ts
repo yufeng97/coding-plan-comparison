@@ -11,14 +11,25 @@ export function csvCell(v: unknown) {
 }
 
 /* ---------- 动态 / 来源 / 说明 ---------- */
-/* 来源证据只增不改：记录改用新来源后，旧证据留在台账里，但不再作为当前依据展示。 */
+/* 来源证据只增不改：记录改用新来源后，旧证据留在台账里，但不再作为当前依据展示。同页多条来源合并展示。 */
 export function currentPriceSources() {
     const used = new Set(Object.values(PRICE_CHECKS.rows).flatMap((row) => row.sourceIds || []));
-    return Object.entries(PRICE_CHECKS.sources).filter(([id]) => used.has(id)).map(([, source]) => source);
+    const pages = new Map<string, Set<string>>();
+    for (const [id, source] of Object.entries(PRICE_CHECKS.sources)) {
+        if (!used.has(id)) continue;
+        const evidence = pages.get(source.url) ?? new Set<string>();
+        evidence.add(source.evidence);
+        pages.set(source.url, evidence);
+    }
+    return Array.from(pages, ([url, notes]) => ({ url, evidence: Array.from(notes).join(" ") }));
 }
 
+const chinaDayFormatter = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
 export function chinaCalendarDay(now: Date = new Date()) {
-    const parts = new Intl.DateTimeFormat("en", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+    const parts = chinaDayFormatter.formatToParts(now);
     const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "";
     return `${value("year")}-${value("month")}-${value("day")}`;
 }
@@ -59,10 +70,12 @@ export function dynamicEndDate(d: DynamicDates) {
     if (d.checked || !/活动|促销|畅用/.test(d.text || ""))
         return "";
     const range = String(d.text || "").match(/(\d{2})-(\d{2})\s*[~～–—]\s*(\d{2})-(\d{2})/);
-    if (!range || !/^\d{4}-/.test(d.date || ""))
+    if (!range || !/^\d{4}-\d{2}-\d{2}/.test(d.date || ""))
         return "";
     const [, startMonth, startDay, endMonth, endDay] = range as unknown as [string, string, string, string, string];
-    const year = Number(d.date.slice(0, 4)) + (endMonth + endDay < startMonth + startDay ? 1 : 0);
+    const announceMd = d.date.slice(5, 7) + d.date.slice(8, 10);
+    const startYear = Number(d.date.slice(0, 4)) + (startMonth + startDay < announceMd && Number(d.date.slice(5, 7)) >= 11 && Number(startMonth) <= 2 ? 1 : 0);
+    const year = startYear + (endMonth + endDay < startMonth + startDay ? 1 : 0);
     return `${year}-${endMonth}-${endDay}`;
 }
 
@@ -96,7 +109,7 @@ export function fmtVal(v: number | null | undefined, cur: string) {
         return "—";
     if (cur === "CNY")
         return "¥" + (v >= 10000 ? (v / 10000).toFixed(1) + "万" : Math.round(v).toLocaleString("zh-CN"));
-    return "$" + (v >= 1000 ? (v / 1000).toFixed(1) + "K" : v.toFixed(1));
+    return currencySymbol(cur) + (v >= 1000 ? (v / 1000).toFixed(1) + "K" : v.toFixed(1));
 }
 
 export function rateClass(r: number | null | undefined) { return r == null || !Number.isFinite(r) ? "" : r >= 5 ? "rate-hi" : r >= 1.5 ? "rate-mid" : "rate-lo"; }

@@ -2,7 +2,7 @@
 /* 一条已确认变更：字段的前后值与官方证据。字段名与取值说法和 RSS 共用 data.js 的 changeDisplay。 */
 import { computed } from "vue";
 import { changeDisplay } from "@generated/catalog";
-import { changeKindLabel } from "@app/maintenance";
+import { changeKindLabel } from "@app/optional-views";
 import SourceLinks from "../../components/SourceLinks.vue";
 
 const props = defineProps<{ change: MaintenanceChange; unread?: boolean }>();

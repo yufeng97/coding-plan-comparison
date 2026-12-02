@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-11-06",
+  "incremental": true,
+  "totals": {
+    "plans": 232,
+    "api": 40,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "cursor-team-model-fee-20261106",
+      "url": "https://cursor.com/docs/account/teams/pricing",
+      "evidence": "团队在 Cursor 使用第三方模型时，从首次调用起按 API 牌价扣共享充值余额。符合计费条件的第三方请求另有每百万 token 0.25 美元的 Cursor 附加费；若某第三方模型在所有定价层的缓存读取价都严格低于每百万 token 0.10 美元，该模型免付 Cursor 附加费。第一方模型亦免附加费。",
+      "checkedAt": "2026-11-06"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0218",
+      "vendor": "xAI",
+      "name": "X Subscription Teams（Premium 席位）",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "cursor-team-model-fee-20261106"
+      ],
+      "reason": "Cursor 团队定价说明区分第三方模型 API 用量费与 Cursor 附加费，符合低缓存价条件的模型只付前一项。",
+      "old": {
+        "note": "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型请求另加 Cursor Token Rate $0.25/百万 tokens（Grok、Composer 等第一方模型免收）；席位档可混搭；标价不含税"
+      },
+      "patch": {
+        "note": "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型从首次调用起按 API 牌价另付。符合条件的第三方请求再加 $0.25/百万 tokens。所有价格层缓存读取价均低于 $0.10/百万 tokens 的第三方模型，以及 Grok、Composer 等第一方模型，免收这笔附加费；席位档可混搭；标价不含税"
+      },
+      "current": {
+        "vendor": "xAI",
+        "plan": "X Subscription Teams（Premium 席位）",
+        "priceM": 30,
+        "priceY": null,
+        "cur": "USD",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0219",
+      "vendor": "xAI",
+      "name": "X Subscription Teams（Super 席位）",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "cursor-team-model-fee-20261106"
+      ],
+      "reason": "Cursor 团队定价说明区分第三方模型 API 用量费与 Cursor 附加费，符合低缓存价条件的模型只付前一项。",
+      "old": {
+        "note": "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型请求另加 Cursor Token Rate $0.25/百万 tokens（Grok、Composer 等第一方模型免收）；席位档可混搭；标价不含税"
+      },
+      "patch": {
+        "note": "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型从首次调用起按 API 牌价另付。符合条件的第三方请求再加 $0.25/百万 tokens。所有价格层缓存读取价均低于 $0.10/百万 tokens 的第三方模型，以及 Grok、Composer 等第一方模型，免收这笔附加费；席位档可混搭；标价不含税"
+      },
+      "current": {
+        "vendor": "xAI",
+        "plan": "X Subscription Teams（Super 席位）",
+        "priceM": 100,
+        "priceY": null,
+        "cur": "USD",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0220",
+      "vendor": "xAI",
+      "name": "X Subscription Teams（Ultra 席位）",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "cursor-team-model-fee-20261106"
+      ],
+      "reason": "Cursor 团队定价说明区分第三方模型 API 用量费与 Cursor 附加费，符合低缓存价条件的模型只付前一项。",
+      "old": {
+        "note": "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型请求另加 Cursor Token Rate $0.25/百万 tokens（Grok、Composer 等第一方模型免收）；席位档可混搭；标价不含税"
+      },
+      "patch": {
+        "note": "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型从首次调用起按 API 牌价另付。符合条件的第三方请求再加 $0.25/百万 tokens。所有价格层缓存读取价均低于 $0.10/百万 tokens 的第三方模型，以及 Grok、Composer 等第一方模型，免收这笔附加费；席位档可混搭；标价不含税"
+      },
+      "current": {
+        "vendor": "xAI",
+        "plan": "X Subscription Teams（Ultra 席位）",
+        "priceM": 200,
+        "priceY": null,
+        "cur": "USD",
+        "seat": true
+      }
+    }
+  ]
+}

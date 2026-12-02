@@ -1,8 +1,8 @@
-import { resolvedField, isRelay, META, PLANS, isPriceConfirmed, isPersonalMonthly, isRetiredPlan, isOnSalePlan } from '../../generated/catalog';
+import { resolvedField, isRelay, META, PLANS, isPriceConfirmed, isPersonalMonthly, isRetiredPlan, isOnSalePlan, isDuplicateListing, isFreeCodingEntry } from '../../generated/catalog';
 import { personalState, pickerState } from '../../state/app';
 import { pickerMonthlyCNY, pickerPaymentQuote, priceLine, pickerFirstPaymentText, matchesPickerPurchase } from '../../state/picker';
-import { cnyOf, priceText, priceOf, currencySymbol, fmtCNY, safeHref, esc, trunc, foldSearch, queryHit, planSearchBlob, shortVendor } from '../../domain/core';
-import { PAL, RELAY_COLOR, deferChartRender, chartRowHeight, makeChart, CAT_COLOR, tipStyle, axisStyle, chartAxisLabel } from './host';
+import { cnyOf, priceText, priceOf, currencySymbol, fmtCNY, safeHref, esc, trunc, searchMatcher, planSearchBlob, shortVendor } from '../../domain/core';
+import { PAL, RELAY_COLOR, chartHooks, deferChartRender, chartRowHeight, makeChart, CAT_COLOR, tipStyle, axisStyle, chartAxisLabel } from './host';
 import { byId, describeChart } from '../dom';
 import { chartHeight } from './common';
 import { PICKER_BILLING_LABELS } from '../../domain/picker/payment';
@@ -12,27 +12,39 @@ import { PICKER_BILLING_LABELS } from '../../domain/picker/payment';
 /** 价格图的人民币月价（已应用选购条件时按所选付款方式）；没有价格时按 0 排在最前。 */
 export function personalChartPrice(p: Plan) { return (personalState.fromPicker ? pickerMonthlyCNY(p) : cnyOf(p, personalState.billing)) ?? 0; }
 
-/** 价格图与旁边的文字说明共用的筛选结果：图上画 shown，说明列出 excluded 中价格表、免费入口与询价档的去向。 */
+/** 价格图与文字说明共用一次搜索，按各目录实际收录的条件说明其余档位的去向。 */
 export function personalView(search: string = personalState.q) {
     const state = personalState;
-    const query = foldSearch(search) ? search.trim() : "";
+    const matches = searchMatcher(search);
     const annual = !state.fromPicker && state.billing === "Y";
-    const rows = PLANS.filter((p) => isPriceConfirmed(p) && isPersonalMonthly(p)
-        && (!annual || (p.priceY != null && p.priceY > 0))
-        && (state.cat === "all" || p.cat === state.cat)
-        && (state.region === "all" || p.region === state.region)
-        && (!state.fromPicker || matchesPickerPurchase(p))
-        && (!query || queryHit(planSearchBlob(p), query)))
-        .sort((a, b) => personalChartPrice(a) - personalChartPrice(b));
+    const rows: Plan[] = [];
+    const inTable: Plan[] = [];
+    const free: Plan[] = [];
+    const otherFree: Plan[] = [];
+    const quote: Plan[] = [];
+    for (const plan of PLANS) {
+        if (isRetiredPlan(plan) || isDuplicateListing(plan)
+            || (state.cat !== "all" && plan.cat !== state.cat)
+            || (state.region !== "all" && plan.region !== state.region)
+            || (matches && !matches(planSearchBlob(plan))))
+            continue;
+        if (isPersonalMonthly(plan) && isPriceConfirmed(plan) && (!annual || (plan.priceY ?? 0) > 0)) {
+            if (!state.fromPicker || matchesPickerPurchase(plan))
+                rows.push(plan);
+        }
+        else if (matches) {
+            if (isOnSalePlan(plan)) inTable.push(plan);
+            else if (isFreeCodingEntry(plan)) free.push(plan);
+            else if (plan.priceM === 0) otherFree.push(plan);
+            else quote.push(plan);
+        }
+    }
+    rows.sort((a, b) => personalChartPrice(a) - personalChartPrice(b));
     /* 无筛选时默认只展示最便宜的前 N 档，避免图表过长；可点「显示全部」展开 */
-    const noFilter = !state.fromPicker && state.cat === "all" && state.region === "all" && !query;
+    const noFilter = !state.fromPicker && state.cat === "all" && state.region === "all" && !matches;
     const shown = noFilter && state.limit ? rows.slice(0, state.limit) : rows;
-    const excluded = query ? PLANS.filter((p) => !isRetiredPlan(p) && queryHit(planSearchBlob(p), query)
-        && (!isPersonalMonthly(p) || !isPriceConfirmed(p) || (annual && !(p.priceY != null && p.priceY > 0)))) : [];
-    const inTable = excluded.filter(isOnSalePlan);
-    const free = excluded.filter((p) => p.priceM === 0);
-    const quote = excluded.filter((p) => !inTable.includes(p) && !free.includes(p));
-    return { rows, shown, annual, noFilter, excluded, inTable, free, quote };
+    const excludedCount = inTable.length + free.length + otherFree.length + quote.length;
+    return { rows, shown, annual, noFilter, excludedCount, inTable, free, otherFree, quote };
 }
 
 /* 个人价格图的搜索防抖由组件登记：历史恢复时取消待执行的搜索并判断是否仍有未生效的输入。 */
@@ -56,18 +68,18 @@ export function personalTooltip(p: Plan) {
     <span style="color:${PAL.info}">模型：</span>${esc(trunc(resolvedField(p, "models"), 120))}<br/>
     ${isRelay(p) ? `<span style="color:${RELAY_COLOR}">中转站，不和官方订阅比单价</span><br/>` : ""}
     ${p.note ? `<span style="color:${PAL.dim}">备注：${esc(trunc(p.note, 60))}</span><br/>` : ""}
-    ${href ? `<span style="color:${PAL.dim};font-size:11.5px">来源：${href} · 数据截至 ${esc(META.updated)}</span>` : ""}`;
+    ${href ? `<span style="color:${PAL.dim};font-size:11.5px">来源：${href} · 数据截至 ${esc(META.updated)}</span><br/>` : ""}<span style="color:${PAL.dim};font-size:11px">点击柱条查看完整权益与历史变更</span>`;
 }
 
 /** 价格柱：图表数据项保留套餐对象，提示框与测试据此读取。 */
 export type PlanBar = { value: number; itemStyle: Record<string, unknown>; _p: Plan };
 
-export function renderPersonalChart() {
+export function renderPersonalChart(displayedPlans?: Plan[]) {
     if (deferChartRender("chartPersonal", renderPersonalChart))
         return;
     /* 图中的档位都有所选口径的价格；缺价时按 0 处理，与原先的数值运算一致。 */
     const price = personalChartPrice;
-    const { shown } = personalView();
+    const shown = displayedPlans ?? personalView().shown;
     const el = byId("chartPersonal")!;
     /* 初始化/缩放时需要真实容器宽度，空态在完成配置后再隐藏 canvas。 */
     el.hidden = false;
@@ -92,11 +104,20 @@ export function renderPersonalChart() {
         },
         series: [
             {
-                type: "bar", data, barWidth: 16,
+                type: "bar", data, barWidth: 16, cursor: "pointer",
                 label: { show: true, position: "right", color: PAL.text, fontSize: 12, formatter: (d: { value: number }) => "¥" + d.value.toLocaleString("zh-CN") },
             },
         ],
     }, true);
+    if (typeof chart.off === "function" && typeof chart.on === "function") {
+        chart.off("click");
+        chart.on("click", (params) => {
+            const item: unknown = params && typeof params === "object" && "data" in params ? params.data : null;
+            const plan = item && typeof item === "object" && "_p" in item ? (item as { _p?: Plan })._p : null;
+            if (plan?.id)
+                chartHooks.onPlanClick?.(plan.id);
+        });
+    }
     chart.resize();
     el.hidden = shown.length === 0;
     const billingLabel = personalState.fromPicker ? PICKER_BILLING_LABELS[pickerState.billing] + "月均" : personalState.billing === "Y" ? "年付折月" : "月付";

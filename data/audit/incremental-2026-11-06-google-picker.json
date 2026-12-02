@@ -1,0 +1,452 @@
+{
+  "sources": [
+    {
+      "id": "google-picker-us-20261106",
+      "url": "https://gemini.google/us/subscriptions/?hl=en",
+      "evidence": "美国官网列个人免费版、400 GB AI Plus $4.99/月、Pro $19.99/月、Ultra 5x $99.99/月和 Ultra 20x $199.99/月。这里列的是常规月价，地区、学生试用等优惠另计。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-storage-20261106",
+      "url": "https://one.google.com/about/plans?gl=US&hl=en",
+      "evidence": "美国 Google One 的可购套餐还列有 Google AI Plus（2 TB），$9.99/月，含 2 TB Gmail、Drive 和 Photos 存储。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-plus-20261106",
+      "url": "https://support.google.com/googleone/answer/16882689?hl=en",
+      "evidence": "Plus 有 400 GB 与 2 TB 两种容量。2 TB 含 400 GB 的全部权益，另有储存和部分 Google 服务福利。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-one-20261106",
+      "url": "https://one.google.com/about/google-ai-plans/?gl=US&hl=en",
+      "evidence": "对照表列出 Plus 两种容量、Pro 5 TB、Ultra 5x 20 TB、Ultra 20x 30 TB，以及相应开发工具访问级别。Pro 年价 $199.99。Pro 及两档 Ultra 每月的 Google Cloud credits 分别为 $10、$40、$100。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-antiprice-20261106",
+      "url": "https://antigravity.google/pricing",
+      "evidence": "Individuals 工作入口 $0/月，提供编辑器补全和基础周限额。Google Cloud 组织可在 Gemini Enterprise Standard/Plus 用 Antigravity；该页只列两个版本整体从 $30/席/月起，未逐版列出单价。另有零固定席位费、用量另计的 PAYG。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-antiplans-20261106",
+      "url": "https://antigravity.google/docs/plans/",
+      "evidence": "Pro 和 Ultra 有 5 小时与每周限制。其他账户按周重置基础额度。复杂任务消耗较多；Pro/Ultra 超额可另购 AI 点数。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-models-20261106",
+      "url": "https://antigravity.google/docs/models/",
+      "evidence": "Antigravity 按 Free & AI Plus、Pro、Ultra 和 Enterprise 区分模型。各档可用 Gemini 3.8 Flash。付费 Pro、Ultra 与 Enterprise 支持 Gemini 4 Argon，普通 Pro 试用受限。Claude 的范围依套餐及试用资格而异。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-multiplier-20261106",
+      "url": "https://antigravity.google/blog/changes-to-antigravity-plans/",
+      "evidence": "两档 Ultra 的 Antigravity Gemini 模型共享可用量分别为 Pro 的 5 倍和 20 倍，实际消耗依模型及 token 类型计；非 Gemini 模型仍有独立限额。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-jules-20261106",
+      "url": "https://jules.google/docs/changelog",
+      "evidence": "2026-10-29 公告：Jules 可处理已有会话至 11 月 11 日，此后转只读，12 月 31 日关闭。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-cli-20261106",
+      "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+      "evidence": "从 2026-06-18 起，个人免费、Google AI Pro/Ultra 旧 Gemini CLI 和 Code Assist IDE 插件停止接受使用个人订阅登录的请求。官方指向 Antigravity 产品。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-business-20261106",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview",
+      "evidence": "有效非试用的 Gemini Enterprise Standard、Plus，以及指定客户的 Standard Emerging Market 与 Pay-as-you-go 支持 Antigravity app、CLI、IDE 扩展和 Android Studio。须启用 Cloud Billing，并向开发者授予用户角色。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-credits-20261106",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+      "evidence": "Standard/Plus 的开发工具额度分别按每席每月 $10/$15 计入滚动七天的项目共享池。Standard Emerging Market 的开发工具无随席额度。组织可开启按量超额并设置项目预算。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-editions-20261106",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
+      "evidence": "企业开发工具在 Standard、Plus 和按量版中提供；Business 和 Frontline 无该功能。合作方 Claude 模型由管理员启用后额外按量计费，包含额度仅适用于第一方 Gemini。Standard/Plus 每席数据索引分别为 30/75 GiB。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-sunset-20261106",
+      "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+      "evidence": "Code Assist Standard/Enterprise 自 2026-10-09 停止接受新订阅。老客年约可续至 2027-01-31，月约可续至 2027-12-31。现有组织可在 2027-01-31 前添加席位。新购 Gemini Enterprise Standard/Plus 的开发工具改为 Antigravity。旧 Code Assist 只支持 Gemini 3.x 系列。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-oldprice-20261106",
+      "url": "https://cloud.google.com/products/gemini/pricing",
+      "evidence": "单独的 Code Assist 旧定价按席计算。Standard 月付 $22.80、年约折合 $19/月，Enterprise 月付 $54、年约折合 $45/月。Enterprise 支持私有代码库定制。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "google-picker-program-20261106",
+      "url": "https://developers.google.com/profile/help/faq",
+      "evidence": "独立 Google Developer Program Premium 已停止新订及续订。原月约至 2026-10-18，年约最多至 2027-09-18。官方对新用户指向个人 Google AI Pro/Ultra 或面向组织的 Gemini Enterprise Standard/Plus。",
+      "checkedAt": "2026-11-06"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0016",
+      "vendor": "Google",
+      "name": "Google AI Plus",
+      "checkedAt": "2026-11-06",
+      "status": "changed",
+      "sourceIds": [
+        "google-picker-us-20261106",
+        "google-picker-storage-20261106",
+        "google-picker-plus-20261106",
+        "google-picker-one-20261106",
+        "google-picker-antiplans-20261106",
+        "google-picker-models-20261106"
+      ],
+      "reason": "确认这是 $4.99 的 400 GB 档。区分 Gemini 网页加量与 Antigravity 基础周额度。",
+      "old": {
+        "plan": "Google AI Plus",
+        "quota": "2× Gemini 访问；计算量计费（5 小时重置 + 每周上限）",
+        "tools": "Gemini 应用、Search AI 功能",
+        "note": "当前美国官网 $4.99/月；400GB 存储；地区实付以结账页为准",
+        "windowPeriod": "5h",
+        "models": "Gemini 3.6 Flash、Deep Research"
+      },
+      "patch": {
+        "plan": "Google AI Plus（400 GB）",
+        "quota": "Gemini 应用用量是免费版的 2 倍。Antigravity 沿用个人免费版的基础周额度",
+        "tools": "Gemini 应用、Search AI 功能。Antigravity 可使用免费档的编程入口",
+        "note": "美国 $4.99/月，含 400 GB 云存储。另有 $9.99/月的 2 TB 档，两档在 Antigravity 的用量和可用模型相同。地区实付以结账页为准",
+        "windowPeriod": "week",
+        "models": "Gemini 应用与 Deep Research。Antigravity 的模型与个人免费版相同"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0017",
+      "vendor": "Google",
+      "name": "Google AI Pro",
+      "checkedAt": "2026-11-06",
+      "status": "changed",
+      "sourceIds": [
+        "google-picker-us-20261106",
+        "google-picker-one-20261106",
+        "google-picker-antiplans-20261106",
+        "google-picker-models-20261106",
+        "google-picker-jules-20261106",
+        "google-picker-cli-20261106"
+      ],
+      "reason": "付费 Pro 已支持在 Antigravity 用 Gemini 4 Argon。标明个人用户的现行入口、超额选择和 Jules 停服时间。",
+      "old": {
+        "windowPeriod": null,
+        "codingSurface": null,
+        "ownClient": null,
+        "quota": "4× Gemini 访问；AI Studio / Antigravity / Jules 扩展限额；超额可购 credits",
+        "models": "Gemini 3.1 Pro、Deep Research、Gemini Spark",
+        "tools": "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules、Gemini CLI",
+        "note": "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；Gemini 4 Argon 只在 Gemini 应用与搜索 AI 模式中提供，Antigravity 与 API 不含"
+      },
+      "patch": {
+        "windowPeriod": "5h",
+        "codingSurface": true,
+        "ownClient": true,
+        "quota": "Gemini 应用用量是免费版的 4 倍。Antigravity 每 5 小时刷新额度，另有周上限，超额可另购 AI 点数",
+        "models": "Antigravity：Gemini 4 Argon、Gemini 3.8 Flash、Claude Sonnet 5.5、Claude Opus 5.5（付费 Pro）。Gemini 应用另有 Deep Research",
+        "tools": "Antigravity 桌面应用、CLI 与 IDE 扩展，另含 Gemini 应用和 Google AI Studio",
+        "note": "美国月付 $19.99，年付 $199.99（折月约 $16.67），含 $10/月 Google Cloud credits。部分模型限付费 Pro 或指定试用资格。Jules 于 2026 年 11 月 11 日后转为只读，12 月 31 日关闭"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0018",
+      "vendor": "Google",
+      "name": "Google AI Ultra（5x）",
+      "checkedAt": "2026-11-06",
+      "status": "changed",
+      "sourceIds": [
+        "google-picker-us-20261106",
+        "google-picker-one-20261106",
+        "google-picker-antiplans-20261106",
+        "google-picker-models-20261106",
+        "google-picker-multiplier-20261106"
+      ],
+      "reason": "5x 表示 Antigravity 的 Gemini 共享用量相对 Pro 的倍数。已修正 $249.99 降价档的归属。",
+      "old": {
+        "windowPeriod": null,
+        "codingSurface": null,
+        "ownClient": null,
+        "quota": "约 5× Pro 限额；更高 AI Studio / Antigravity / Jules 限额",
+        "models": "Gemini 4 Argon、Gemini 3.1 Pro、Deep Think、Gemini Agent",
+        "note": "2026-05-19 I/O 起 $249.99 降至 $99.99；20TB 存储；Gemini 4 Argon 可在 Antigravity app、CLI 与 IDE 扩展使用（独立 Antigravity IDE 不支持）"
+      },
+      "patch": {
+        "windowPeriod": "5h",
+        "codingSurface": true,
+        "ownClient": true,
+        "quota": "Antigravity 中 Gemini 共享的额度为 Pro 的 5 倍。每 5 小时刷新，另有周上限，非 Gemini 模型单独限流",
+        "models": "Antigravity：Gemini 4 Argon、Gemini 3.8 Flash、Claude Sonnet 5.5、Claude Opus 5.5。Gemini 应用另有 Deep Think、Gemini Agent",
+        "note": "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0019",
+      "vendor": "Google",
+      "name": "Google AI Ultra（20x）",
+      "checkedAt": "2026-11-06",
+      "status": "changed",
+      "sourceIds": [
+        "google-picker-us-20261106",
+        "google-picker-one-20261106",
+        "google-picker-antiplans-20261106",
+        "google-picker-models-20261106",
+        "google-picker-multiplier-20261106"
+      ],
+      "reason": "量化 20x 与 Pro 及 Ultra 5x 的关系，并区分第三方模型限额。",
+      "old": {
+        "windowPeriod": null,
+        "codingSurface": null,
+        "ownClient": null,
+        "quota": "最高 20× 限额",
+        "models": "同 Ultra 5x + Project Genie 世界模型（独占）",
+        "note": "30TB 存储、$100/月 GCP credits"
+      },
+      "patch": {
+        "windowPeriod": "5h",
+        "codingSurface": true,
+        "ownClient": true,
+        "quota": "Antigravity 中 Gemini 共享的额度为 Pro 的 20 倍，即 Ultra 5x 的 4 倍。每 5 小时刷新，另有周上限，非 Gemini 模型单独限流",
+        "models": "同 Ultra 5x + Project Genie 世界模型",
+        "note": "美国 $199.99/月，含 30 TB 存储及 $100/月 Google Cloud credits。可以另购 AI 点数应对短期超额"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0020",
+      "vendor": "Google",
+      "name": "Gemini CLI / Code Assist 个人免费版",
+      "checkedAt": "2026-11-06",
+      "status": "retired",
+      "sourceIds": [
+        "google-picker-cli-20261106",
+        "google-picker-antiprice-20261106"
+      ],
+      "reason": "保留原 ID 的退役状态，将原订阅迁移说明指向现行免费 Antigravity，避免混淆。",
+      "old": {
+        "note": "更高限额需 AI Pro/Ultra 订阅或 API 按量",
+        "url": "https://codeassist.google/"
+      },
+      "patch": {
+        "note": "个人免费或 Pro/Ultra 账户通过 Google 登录旧 Gemini CLI、Code Assist IDE 插件的服务已于 2026-06-18 结束。个人用户可迁移到免费的 Antigravity 或使用 Pro/Ultra 的开发额度",
+        "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0021",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Standard",
+      "checkedAt": "2026-11-06",
+      "status": "changed",
+      "sourceIds": [
+        "google-picker-sunset-20261106",
+        "google-picker-oldprice-20261106",
+        "google-picker-program-20261106"
+      ],
+      "reason": "已停止新购，保留有效合同的历史单价及续约期限，新增采购转至 Gemini Enterprise。",
+      "old": {
+        "plan": "Gemini Code Assist Standard",
+        "renewalOnly": null,
+        "models": "Gemini 2.5 → Gemini 3",
+        "note": "年付 $19/user/月，月付 $22.80/user/月；Google Developer Program Premium（$299/年）内含",
+        "url": "https://codeassist.google/"
+      },
+      "patch": {
+        "plan": "Gemini Code Assist Standard（老用户续费）",
+        "renewalOnly": true,
+        "models": "Gemini 3.x 系列",
+        "note": "月付 $22.80/席，年约折月 $19/席。2026-10-09 起停止新售，老客年约可续至 2027-01-31，月约可续至 2027-12-31。新购团队可选有 Antigravity 的 Gemini Enterprise Standard 或 Plus",
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0022",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Enterprise",
+      "checkedAt": "2026-11-06",
+      "status": "changed",
+      "sourceIds": [
+        "google-picker-sunset-20261106",
+        "google-picker-oldprice-20261106",
+        "google-picker-program-20261106"
+      ],
+      "reason": "已停止新购，保留有效合同的历史单价及续约期限，新增采购转至 Gemini Enterprise。",
+      "old": {
+        "plan": "Gemini Code Assist Enterprise",
+        "renewalOnly": null,
+        "models": "Gemini 2.5 → Gemini 3（Preview 通道陆续开放）",
+        "note": "年付 $45/user/月，月付 $54/user/月",
+        "url": "https://codeassist.google/"
+      },
+      "patch": {
+        "plan": "Gemini Code Assist Enterprise（老用户续费）",
+        "renewalOnly": true,
+        "models": "Gemini 3.x 系列",
+        "note": "月付 $54/席，年约折月 $45/席。2026-10-09 起停止新售，老客年约可续至 2027-01-31，月约可续至 2027-12-31。新购团队可选有 Antigravity 的 Gemini Enterprise Standard 或 Plus",
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0243",
+      "vendor": "Google",
+      "name": "Antigravity Free",
+      "status": "verified",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "google-picker-antiprice-20261106",
+        "google-picker-antiplans-20261106",
+        "google-picker-models-20261106"
+      ],
+      "reason": "新收录个人免费的 Antigravity 编程入口，原 Code Assist/Gemini CLI 已另行退役。",
+      "patch": {},
+      "new": {
+        "id": "plan-0243",
+        "vendor": "Google",
+        "plan": "Antigravity Free",
+        "cat": "official",
+        "region": "intl",
+        "priceM": 0,
+        "priceY": 0,
+        "cur": "USD",
+        "seat": false,
+        "windowPeriod": "week",
+        "codingSurface": true,
+        "ownClient": true,
+        "quota": "基础额度按周刷新，消耗量随任务复杂度而变",
+        "models": "Gemini 3.8 Flash。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束",
+        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和编辑器补全",
+        "note": "面向支持地区的个人 Google 账户，$0/月。付费 Pro 可提高编程额度",
+        "url": "https://antigravity.google/pricing"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0244",
+      "vendor": "Google",
+      "name": "Gemini Enterprise Standard",
+      "status": "custom",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "google-picker-business-20261106",
+        "google-picker-credits-20261106",
+        "google-picker-editions-20261106",
+        "google-picker-antiprice-20261106"
+      ],
+      "reason": "新收录当前可采购的企业开发工具订阅。官方只报 Standard/Plus 整体起价，逐版席位价留待询价。",
+      "patch": {},
+      "new": {
+        "id": "plan-0244",
+        "vendor": "Google",
+        "plan": "Gemini Enterprise Standard",
+        "cat": "cloud",
+        "region": "intl",
+        "priceM": null,
+        "priceY": null,
+        "cur": "USD",
+        "seat": true,
+        "windowPeriod": "week",
+        "quotaSharing": "shared",
+        "codingSurface": true,
+        "ownClient": true,
+        "quota": "每席每月计入 $10 的第一方 Gemini 开发工具额度，按滚动七天在团队共享。允许超额时按量付费，合作方模型需另付",
+        "models": "Gemini 4 Argon、Gemini 3.8 Flash 等第一方模型",
+        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和 Android Studio，管理员可配置开发工具权限",
+        "note": "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，免费试用不含开发工具。特定市场还有 Standard Emerging Market，需向 Google 确认资格，其开发工具按量计费，无附赠额度",
+        "url": "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0245",
+      "vendor": "Google",
+      "name": "Gemini Enterprise Plus",
+      "status": "custom",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "google-picker-business-20261106",
+        "google-picker-credits-20261106",
+        "google-picker-editions-20261106",
+        "google-picker-antiprice-20261106"
+      ],
+      "reason": "新收录当前可采购的企业开发工具订阅。官方只报 Standard/Plus 整体起价，逐版席位价留待询价。",
+      "patch": {},
+      "new": {
+        "id": "plan-0245",
+        "vendor": "Google",
+        "plan": "Gemini Enterprise Plus",
+        "cat": "cloud",
+        "region": "intl",
+        "priceM": null,
+        "priceY": null,
+        "cur": "USD",
+        "seat": true,
+        "windowPeriod": "week",
+        "quotaSharing": "shared",
+        "codingSurface": true,
+        "ownClient": true,
+        "quota": "每席每月计入 $15 的第一方 Gemini 开发工具额度，按滚动七天在团队共享。允许超额时按量付费，合作方模型需另付",
+        "models": "Gemini 4 Argon、Gemini 3.8 Flash 等第一方模型",
+        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和 Android Studio，管理员可配置开发工具权限",
+        "note": "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，免费试用不含开发工具。每席含 75 GiB 数据索引空间，Standard 为 30 GiB",
+        "url": "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0246",
+      "vendor": "Google",
+      "name": "Google AI Plus（2 TB）",
+      "status": "verified",
+      "checkedAt": "2026-11-06",
+      "sourceIds": [
+        "google-picker-storage-20261106",
+        "google-picker-plus-20261106",
+        "google-picker-one-20261106",
+        "google-picker-antiplans-20261106",
+        "google-picker-models-20261106"
+      ],
+      "reason": "新收录美国独立销售的 2 TB 档，编程用量与 400 GB Plus 相同。",
+      "patch": {},
+      "new": {
+        "id": "plan-0246",
+        "vendor": "Google",
+        "plan": "Google AI Plus（2 TB）",
+        "cat": "official",
+        "region": "intl",
+        "priceM": 9.99,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false,
+        "windowPeriod": "week",
+        "codingSurface": false,
+        "quota": "Gemini 应用用量是免费版的 2 倍。Antigravity 沿用个人免费版的基础周额度",
+        "models": "Gemini 应用与 Deep Research。Antigravity 的模型与个人免费版相同",
+        "tools": "Gemini 应用、Search AI 功能。Antigravity 可使用免费档的编程入口",
+        "note": "美国 $9.99/月，含 2 TB 云存储。额外空间和其他 Google 服务福利适合需要扩容的用户，提高 Antigravity 限额需选 Pro 或 Ultra",
+        "url": "https://one.google.com/about/plans?gl=US&hl=en"
+      }
+    }
+  ]
+}

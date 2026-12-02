@@ -3,12 +3,23 @@
 import assert from "node:assert";
 import { describe, test, vi } from "vitest";
 import { blendPrice, computeMetrics, fmtTok, isFlagshipModelName, periodRates, windowTokens } from "@domain/metrics";
+import { metricMatchesPlan, multiplier } from "@domain/picker/profile";
 import { PLANS, RATE_USD_CNY, hasOwnClient, isOnSalePlan, isPersonalMonthly, matchModelRoles, offerable, resolvedField } from "../generated/catalog";
 import { auditProfiles } from "../test/runtime";
 
 /** 缺失值必须让数值断言失败，不能被隐式转换为 0。 */
 const near = (a: number | null | undefined, b: number | null | undefined, eps = 1e-6) =>
   typeof a === "number" && typeof b === "number" && Math.abs(a - b) < eps;
+
+test("额度引用按目录套餐身份匹配，兼容永久 ID 和旧厂商档名", () => {
+  const [plan, other] = PLANS;
+  assert.ok(plan && other);
+  const row = { vendor: plan.vendor, plan: plan.plan, ref: plan.id };
+  assert.strictEqual(metricMatchesPlan(row, plan), true);
+  assert.strictEqual(metricMatchesPlan(row, { ...plan }), false);
+  assert.strictEqual(metricMatchesPlan({ ...row, ref: other.id }, plan), false);
+  assert.strictEqual(metricMatchesPlan({ ...row, ref: [plan.vendor, plan.plan] }, plan), true);
+});
 
 describe("blendPrice（80/20 + 95% 缓存）", () => {
   test("GLM-5.3 国内牌价 ¥8/¥28/缓存¥2 → 混合价 7.44", () => {
@@ -156,6 +167,12 @@ describe("matchModelRoles（「不含旗舰」等否定语义回归）", () => {
 });
 
 describe("计划口径（在售 / 同字段 / 自家客户端）", () => {
+  test("额度倍率使用现行口径，区分套餐旧称和现行档位标记", () => {
+    const example = PLANS.find((p) => p.id === "plan-0004")!;
+    assert.equal(multiplier({ ...example, plan: "Ultra（原 Max 20x）", quota: "每周额度为 10× Pro" }), 10);
+    assert.equal(multiplier({ ...example, plan: "Ultra（原 Max 20x）", quota: "每周限额未公布" }), 0);
+    assert.equal(multiplier({ ...example, plan: "Ultra（20x）", quota: "每周限额未公布" }), 20);
+  });
   test("无月费档不算在售有标价", () => {
     assert.ok(PLANS.some((p) => p.priceM == null));
     assert.ok(PLANS.filter((p) => p.priceM == null).every((p) => !isOnSalePlan(p)));

@@ -4,7 +4,7 @@ import { fmtTok } from "@domain/metrics";
 import { PICKER_PRIORITY_LABELS } from "@domain/picker/ability";
 import { BUDGET_EPS, pickerMoney } from "@domain/picker/payment";
 import { matchesTool, planProfile, recommendablePlan, tokenEvidence, TOOL_NAMES, TOOL_OWN_VENDOR } from "@domain/picker/profile";
-import { meteredText, quotaLabel, roleDisplayName, roleUseText, sameWindowText, windowNoteShort, windowSentence } from "@domain/picker/text";
+import { tierAdviceReasons, meteredText, quotaLabel, roleDisplayName, roleUseText, sameWindowText, windowNoteShort, windowSentence } from "@domain/picker/text";
 import { pickerState } from "@state/app";
 import { alternativeProfiles, cheaperTiers, currentPickerSelection, nextTier, ownVendorPlan, peerNote, pickerChoiceReason, pickerEmptyReason, pickerMonthlyCNY, pickerPaymentQuote, pickerPriority, pickerToolRelationship, pickSupplement, priceDecidedMain, priceLine, rankedCandidates, unlockText, upgradeBudgetCeiling } from "@state/picker";
 
@@ -32,8 +32,8 @@ const ownNotes: Record<string, string> = {
 };
 const line = (label: string, text: string): PickerLine => ({ label, text });
 const names = (p: Plan, roles: PickerRole[]) => roles.map((role) => roleDisplayName(p, role)).join("、");
-function card(index: number, title: string, plan: Plan, reasons: string[], lines: PickerLine[]): PickerCardModel {
-  return { accent: accent[index]!, title, plan, reasons, lines, notices: [] };
+function card(index: number, title: string, plan: Plan, reasons: string[], lines: PickerLine[], tierContext?: string): PickerCardModel {
+  return { accent: accent[index]!, title, plan, reasons: tierAdviceReasons(plan, tierContext) ?? reasons, lines, notices: [] };
 }
 export function internationalNotice(p: Plan): PickerNotice {
   const access = mainlandAccessOf(p);
@@ -45,7 +45,8 @@ export function mainCard(main: PickerProfile, pool: PickerProfile[]) {
   const daily = state.task === "daily" && main.loose.length > 0;
   const role = daily || !main.headline ? main.loose[0] : main.headline;
   const compatible = TOOL_OWN_VENDOR[state.tool] && p.vendor !== TOOL_OWN_VENDOR[state.tool];
-  const reasons = [role ? `${compatible ? `${TOOL_NAMES[state.tool]} 兼容接入 · ` : ""}${roleDisplayName(p, role)} 适合${daily || !main.headline ? "日常编码" : "复杂编码任务"}` : "附赠编程推理额度"];
+  const modelLabel = role ? `${compatible ? `${TOOL_NAMES[state.tool]} 兼容接入 · ` : ""}${roleDisplayName(p, role)}` : "";
+  const reasons = [modelLabel ? `${modelLabel} 适合${daily || !main.headline ? "日常编码" : "复杂编码任务"}` : "附赠编程推理额度"];
   const evidence = tokenEvidence(p, role);
   reasons.push(evidence ? `按官方额度规则折算，保守参考下限约 ${fmtTok(evidence.tokens)} tokens/月（统一假设，置信${evidence.conf}）`
     : priceDecidedMain(main, pool) ? "同档候选的额度都无法折算，按月费较低选出；可展开其他候选对照模型与评测" : "可用 token 总量未公开，购买前核对额度规则");
@@ -65,6 +66,7 @@ export function mainCard(main: PickerProfile, pool: PickerProfile[]) {
     let hard = `${roleDisplayName(p, main.headline)}。${roleUseText(main.headline)}。`;
     if (ceiling) hard += `${roleDisplayName(p, ceiling)} 也能开，${roleUseText(ceiling)}。`;
     lines.push(line("复杂任务", hard), line(quotaLabel(p), windowSentence(p, main.headline)));
+    if (state.task === "both" && main.loose.length) lines.push(line("日常已包含", names(p, main.loose)));
   } else lines.push(line("日常", `${names(p, main.loose)}。${roleUseText(main.loose[0])}。`), line(quotaLabel(p), windowSentence(p, main.loose[0])));
   const meter = meteredText(main);
   if (meter) lines.push(line("另一池", meter));
@@ -73,7 +75,7 @@ export function mainCard(main: PickerProfile, pool: PickerProfile[]) {
   if (peer) lines.push(line("同预算", peer));
   const cheaper = cheaperTiers(main);
   if (cheaper.length) lines.push(line("省钱档", `同一模型系列还有更便宜的 ${cheaper.slice(0, 2).map((x) => `${x.p.plan}（${priceLine(x.p)}）`).join("、")}，具体版本与额度差请核对官网。`));
-  const result = card(0, daily || !main.headline ? "主计划 · 日常" : "主计划 · 复杂任务", p, reasons, lines);
+  const result = card(0, daily || !main.headline ? "主计划 · 日常" : "主计划 · 复杂任务", p, reasons, lines, modelLabel);
   result.role = role;
   result.tiers = main;
   if (p.region === "intl" && state.region !== "cn") result.notices.push(internationalNotice(p));
@@ -90,7 +92,8 @@ export function dailyCard(main: PickerProfile, pool: PickerProfile[]) {
   if (main.headline) lines.push(line("主计划额度", sameWindowText(main)));
   if (main.loose.length) lines.push(line("不用另买", "主计划已包含日常模型；仅在需要另一份额度时考虑这个可选入口。"));
   lines.push(line("两档合计月费", `约 ${fmtCNY(total)}（按页面汇率折算）`));
-  return card(1, "可选日常补充", p, [`日常可用 ${names(p, roles)}`, isFreeCodingEntry(p) ? "独立免费入口，无需额外月费" : "可选的另一份订阅，用量不占主计划额度", `两档合计约 ${fmtCNY(total)}/月，在当前预算内`], lines);
+  const combinedPrice = `两档合计约 ${fmtCNY(total)}/月，在当前预算内`;
+  return card(1, "可选日常补充", p, [`日常可用 ${names(p, roles)}`, isFreeCodingEntry(p) ? "独立免费入口，无需额外月费" : "可选的另一份订阅，用量不占主计划额度", combinedPrice], lines, combinedPrice);
 }
 export function upgradeCard(main: PickerProfile) {
   const next = nextTier(main) as PickerProfile | null;
@@ -98,7 +101,8 @@ export function upgradeCard(main: PickerProfile) {
   const cap = upgradeBudgetCeiling();
   const over = state.budget !== "any" && pickerMonthlyCNY(next.p) > Number(state.budget) + BUDGET_EPS;
   const role = state.task === "daily" || !main.headline ? next.loose[0] : next.headline;
-  return card(2, "同厂商升级参考", next.p, [over ? `高于当前预算${Number.isFinite(cap) ? `，在下一档 ≤${fmtCNY(cap)} 内` : ""}` : "月费仍在当前预算内", role ? `可使用 ${roleDisplayName(next.p, role)}，主要比较额度差异` : "同厂商更高档位，可对照额度规则", "这是升级替代方案，无需与主计划同时购买"], [line("多出来的是", unlockText(main, next))]);
+  const budgetNote = over ? `高于当前预算${Number.isFinite(cap) ? `，在下一档 ≤${fmtCNY(cap)} 内` : ""}` : "月费仍在当前预算内";
+  return card(2, "同厂商升级参考", next.p, [budgetNote, role ? `可使用 ${roleDisplayName(next.p, role)}，主要比较额度差异` : "同厂商更高档位，可对照额度规则", "这是升级替代方案，无需与主计划同时购买"], [line("多出来的是", unlockText(main, next))], budgetNote);
 }
 export function ownCard(main: PickerProfile | null) {
   const vendor = TOOL_OWN_VENDOR[state.tool];
@@ -120,15 +124,17 @@ export function ownCard(main: PickerProfile | null) {
   const selection = metered ? "复杂任务模型使用按量池，额度和费用不能与独立主力模型额度直接比较；此卡按公开月费展示参考。" : taskMiss ? "该厂商个人档未明确列出匹配所选任务的模型，仅按公开月费展示参考，任务能力需另行核对。" : picked.withinBudget ? state.budget === "any" ? "预算不限，与主计划采用相同规则，按所选任务和公开额度优先选档；额度打平时选月费较低的档位。" : "与主计划采用相同规则，先满足当前预算，再按所选任务和公开额度选档。" : quote.available ? "当前预算放不下任务适配档，展示月费最低的一档作参考。" : "任务适配档未列所选付款方式价格，仅展示套餐权益作参考。";
   lines.push(line("选档依据", selection));
   if (main && !regionMiss && quote.available && !over) lines.push(line("和主计划", `它没有赢下这组条件的主计划（见第一张卡）。${ownNotes[state.tool] || ""}`));
-  const reasons = [metered ? "复杂任务模型在按量池，需核对额度与费用" : taskMiss ? `${shortVendor(vendor)} 个人档都没有匹配所选任务的模型，仅供对照` : `所选工具的原生订阅${role ? ` · ${roleDisplayName(p, role)}` : ""}`, metered ? "套餐月费不等于所有复杂任务的总费用" : taskMiss ? "任务能力需另行核对；此卡仅供参考" : picked.withinBudget ? state.budget === "any" ? "预算不限，按任务与公开额度优先选档" : "预算内按任务与公开额度优先选档" : quote.available ? "预算内没有任务适配档，展示最低月费参考" : "所选付款方式未列公开价，无法按预算选档", regionMiss ? "当前地区不符合；此卡仅供参考" : !quote.available ? "所选付款方式未列价格；此卡仅供参考" : over ? "高于当前预算；此卡仅供参考" : "价格符合预算，比较模型与额度后再选"];
-  const result = card(3, `${shortVendor(vendor)} ${regionMiss ? "国际参考" : "自家订阅"}`, p, reasons, lines);
+  const mainlandMiss = regionMiss && state.mainland === "usable" && (state.region === "all" || p.region === state.region);
+  const reasons = [metered ? "复杂任务模型在按量池，需核对额度与费用" : taskMiss ? `${shortVendor(vendor)} 个人档都没有匹配所选任务的模型，仅供对照` : `所选工具的原生订阅${role ? ` · ${roleDisplayName(p, role)}` : ""}`, metered ? "套餐月费不等于所有复杂任务的总费用" : taskMiss ? "任务能力需另行核对；此卡仅供参考" : picked.withinBudget ? state.budget === "any" ? "预算不限，按任务与公开额度优先选档" : "预算内按任务与公开额度优先选档" : quote.available ? "预算内没有任务适配档，展示最低月费参考" : "所选付款方式未列公开价，无法按预算选档", mainlandMiss ? "官方支持地区不含中国大陆；此卡仅供参考" : regionMiss ? "当前地区不符合；此卡仅供参考" : !quote.available ? "所选付款方式未列价格；此卡仅供参考" : over ? "高于当前预算；此卡仅供参考" : "价格符合预算，比较模型与额度后再选"];
+  const result = card(3, `${shortVendor(vendor)} ${mainlandMiss ? "限区参考" : regionMiss ? "国际参考" : "自家订阅"}`, p, reasons, lines, picked.referenceContext);
   if (!metered && !taskMiss) result.role = role ?? undefined;
   result.tiers = prof;
   result.reference = true;
   result.ignoreRegion = regionMiss;
   if (!quote.available) result.notices.push({ kind: "miss", text: `所选付款方式（${quote.label}）未列公开价格，无法按预算比较。`, action: { key: "billing", value: "M", text: "改看月付标价" } });
   else if (over) result.notices.push({ kind: "miss", text: `高于当前预算${state.budget === "0" ? "（筛选为免费）" : " " + fmtCNY(Number(state.budget))}。`, action: { key: "budget", value: "any", text: "把预算放开" } });
-  if (regionMiss) result.notices.push({ kind: "avoid", text: `${vendor} 只有国际档，当前地区筛选把它排除了。`, action: { key: "region", value: "all", text: "把地区改成「不限」再看" } });
+  if (mainlandMiss) result.notices.push({ kind: "avoid", text: `${vendor} 官方支持地区不含中国大陆，当前「排除不支持中国大陆」筛选把它排除了。`, action: { key: "mainland", value: "all", text: "取消排除限区再看" } });
+  else if (regionMiss) result.notices.push({ kind: "avoid", text: `${vendor} 只有国际档，当前地区筛选把它排除了。`, action: { key: "region", value: "all", text: "把地区改成「不限」再看" } });
   else if (p.region === "intl") result.notices.push(internationalNotice(p));
   return result;
 }
@@ -141,9 +147,10 @@ export function pickerView() {
   const shown = new Set(cards.map((x) => x.plan.id));
   const alternatives = main ? (alternativeProfiles(pool, main, shown) as PickerProfile[]).map((x) => {
     const difference = pickerMonthlyCNY(main.p) - pickerMonthlyCNY(x.p);
-    const tradeoff = difference > BUDGET_EPS ? `每月比主计划少 ${fmtCNY(difference)}；请同时比较模型与额度。` : x.p.vendor !== main.p.vendor ? "来自另一厂商，可以比较模型、服务权益与额度规则。" : "同厂商另一档位，可比较月费和额度规则。";
+    const saving = difference > BUDGET_EPS ? `每月比主计划少 ${fmtCNY(difference)}` : "";
+    const tradeoff = saving ? `${saving}；请同时比较模型与额度。` : x.p.vendor !== main.p.vendor ? "来自另一厂商，可以比较模型、服务权益与额度规则。" : "同厂商另一档位，可比较月费和额度规则。";
     const role = state.task === "daily" ? x.loose[0] : x.headline || x.loose[0];
-    const result = card(3, "预算内候选", x.p, [tradeoff, `${roleDisplayName(x.p, role)} 适合当前任务`, "满足当前预算、地区与工具条件"], [line("模型与额度", `${roleDisplayName(x.p, role)}。${windowSentence(x.p, role)}`)]);
+    const result = card(3, "预算内候选", x.p, [tradeoff, `${roleDisplayName(x.p, role)} 适合当前任务`, "满足当前预算、地区与工具条件"], [line("模型与额度", `${roleDisplayName(x.p, role)}。${windowSentence(x.p, role)}`)], saving);
     result.role = role;
     return result;
   }) : [];
@@ -180,7 +187,7 @@ export function tierRows(model: PickerCardModel) {
   const role = tierRole(model);
   if (!role) return [];
   const cap = state.budget === "any" ? Infinity : Number(state.budget);
-  const profiles = PLANS.filter((p) => p.vendor === main.p.vendor && isPersonalMonthly(p) && recommendablePlan(p) && (model.ignoreRegion || state.region === "all" || p.region === state.region) && matchesTool(p, state.tool) && pickerPaymentQuote(p).available).map((p) => planProfile(p) as PickerProfile);
+  const profiles = PLANS.filter((p) => p.vendor === main.p.vendor && isPersonalMonthly(p) && recommendablePlan(p) && (model.ignoreRegion || ((state.region === "all" || p.region === state.region) && (state.mainland !== "usable" || mainlandAccessOf(p)?.status !== "unsupported"))) && matchesTool(p, state.tool) && pickerPaymentQuote(p).available).map((p) => planProfile(p) as PickerProfile);
   const tiers = profiles.filter((x) => (x.headline && x.headline.id === role.id) || x.loose.some((r) => r.id === role.id)).filter((x) => x.p === main.p || pickerMonthlyCNY(x.p) <= upgradeBudgetCeiling() + BUDGET_EPS).sort((a, b) => pickerMonthlyCNY(a.p) - pickerMonthlyCNY(b.p));
   return tiers.length < 2 ? [] : tiers.map((x) => {
     const evidence = tokenEvidence(x.p, role);

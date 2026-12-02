@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { isOnSalePlan, PLANS } from "@generated/catalog";
-import { CAT_LABEL, REGION_LABEL, tableVendors } from "@domain/core";
-import { boundedSearch, cmpState, pickerState, tableState } from "@state/app";
+import { computed, nextTick, onBeforeUnmount, reactive, ref, toRefs, watch } from "vue";
+import { CAT_LABEL, REGION_LABEL, planTitle, tableVendors } from "@domain/core";
+import { APP_DEFAULTS, boundedSearch, cmpState, pickerState, tableState } from "@state/app";
 import { focusTableControl, revealAndFocusTableControl } from "@browser/interaction";
 import { updateAppState, URL_VALID } from "@browser/url-state";
 import { applyPickerScope, pickerScopeText } from "@app/picker";
-import { computeTableRows, copyTableMarkdown, exportTableCsv, PLAN_TABLE_COLUMNS, registerTableView, tableExtraHidden, tableFilteredPlans } from "@app/tables";
+import { showPlanDetails } from "@app/plan-details";
+import { copyTableMarkdown, exportTableCsv, PLAN_TABLE_COLUMNS, registerTableView, tableResults } from "@app/tables";
 import { targetValue } from "@browser/dom";
 import CompareButton from "../../components/CompareButton.vue";
 import PlanBadges from "../../components/PlanBadges.vue";
@@ -18,7 +18,6 @@ import { useResponsivePageSize } from "../../composables/page-size";
 
 const state = tableState;
 const searchInput = ref<HTMLInputElement | null>(null);
-const searchText = ref(state.search);
 const displayedSearch = ref(state.search);
 const pageSize = useResponsivePageSize();
 const visibleLimit = ref(pageSize.value);
@@ -31,14 +30,17 @@ let searchTimer: ReturnType<typeof setTimeout> | undefined;
 const columns = PLAN_TABLE_COLUMNS;
 const categoryLabels: Record<string, string> = CAT_LABEL;
 const regionLabels: Record<string, string> = REGION_LABEL;
-const displayState = computed(() => ({ ...state, search: displayedSearch.value }));
-const rows = computed(() => { revision.value; return computeTableRows(displayState.value) as Plan[]; });
+/* 控件和网址立即采用新关键词，表格只订阅已生效的关键词。其他筛选仍与共享状态同步。 */
+const displayState = reactive({ ...toRefs(state), search: displayedSearch });
+const result = computed(() => { revision.value; return tableResults(displayState); });
+const rows = computed(() => result.value.rows);
 const visibleRows = computed(() => rows.value.slice(0, visibleLimit.value));
-const hiddenExtra = computed(() => state.extra ? 0 : tableFilteredPlans(displayState.value).filter(tableExtraHidden).length);
-const countText = computed(() => `已显示 ${visibleRows.value.length} / ${rows.value.length} 条匹配记录 · 共 ${PLANS.filter(isOnSalePlan).length} 档${hiddenExtra.value ? ` · 另有 ${hiddenExtra.value} 档中转站或待核价格未显示` : ""}`);
+const hiddenExtra = computed(() => result.value.hiddenExtra);
+const searchPending = computed(() => displayedSearch.value !== state.search);
+const countText = computed(() => searchPending.value ? "正在筛选…" : `已显示 ${visibleRows.value.length} / ${rows.value.length} 条匹配记录 · 共 ${result.value.total} 档${hiddenExtra.value ? ` · 另有 ${hiddenExtra.value} 档中转站或待核价格未显示` : ""}`);
 const isDefault = computed(() => !state.fromPicker && !state.extra && !state.search && state.cat === "all" && state.region === "all" && state.vendor === "all" && state.sortKey === "priceM" && state.sortDir === 1);
-const freeScope = computed(() => state.fromPicker && pickerState.budget === "0");
-const filterText = computed(() => [state.search.trim() ? `关键词「${state.search.trim()}」` : "", state.cat === "all" ? "" : categoryLabels[state.cat], state.region === "all" ? "" : regionLabels[state.region], state.vendor === "all" ? "" : state.vendor, state.fromPicker ? "选购条件" : ""].filter(Boolean).join(" · ") || "当前筛选");
+const freePickerBudget = computed(() => pickerState.budget === "0");
+const filterText = computed(() => [displayedSearch.value.trim() ? `关键词「${displayedSearch.value.trim()}」` : "", state.cat === "all" ? "" : categoryLabels[state.cat], state.region === "all" ? "" : regionLabels[state.region], state.vendor === "all" ? "" : state.vendor, state.fromPicker ? "选购条件" : ""].filter(Boolean).join(" · ") || "当前筛选");
 const vendors = tableVendors();
 const scopeText = computed(() => state.fromPicker
   ? `已应用选购条件：${pickerScopeText()}。保留目录月付/年付价，并另标选购口径；可按所选支付月均排序。继续叠加本区筛选。`
@@ -47,7 +49,7 @@ const priceSort = computed(() => `${state.sortKey}:${state.sortDir}`);
 const ROW_CONTROLS = "a[href], button, input, select, textarea, summary, [tabindex]";
 
 /* 在组件更新前捕获焦点；此时更新任务已入队，nextTick 才能等到行节点真正更新。 */
-watch(() => JSON.stringify([displayState.value, pageSize.value, state.fromPicker ? pickerState : null]), () => {
+watch(() => JSON.stringify([displayState, pageSize.value, state.fromPicker ? pickerState : null]), () => {
   const active = document.activeElement as HTMLElement | null;
   const focusedRow = active?.closest<HTMLTableRowElement>("#tableBody tr[data-plan-id]");
   const focusedId = focusedRow?.dataset.planId;
@@ -70,27 +72,24 @@ watch(() => JSON.stringify([displayState.value, pageSize.value, state.fromPicker
   }
   feedback.value = "";
 }, { flush: "pre" });
-watch(() => state.search, (value) => { searchText.value = value; if (searchTimer === undefined) displayedSearch.value = value; });
+watch(() => state.search, (value) => { if (searchTimer === undefined) displayedSearch.value = value; });
 watch(() => state.fromPicker, (applied) => {
   if (!applied && state.sortKey === "selectedMonthly") { state.sortKey = "priceM"; state.sortDir = 1; }
 }, { immediate: true });
 
 function change(action: () => void) { updateAppState(action); }
 function onSearch(value: string) {
-  searchText.value = boundedSearch(value);
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => { searchTimer = undefined; displayedSearch.value = state.search; }, 150);
-  change(() => { state.search = searchText.value; });
+  change(() => { state.search = boundedSearch(value); });
 }
 function cancelSearch() {
   clearTimeout(searchTimer); searchTimer = undefined;
-  searchText.value = state.search; displayedSearch.value = state.search;
+  displayedSearch.value = state.search;
 }
 function reset() {
-  clearTimeout(searchTimer); searchTimer = undefined;
-  Object.assign(state, { search: "", cat: "all", region: "all", vendor: "all", sortKey: "priceM", sortDir: 1, fromPicker: false, extra: false });
-  searchText.value = "";
-  displayedSearch.value = "";
+  Object.assign(state, APP_DEFAULTS.table);
+  cancelSearch();
   focusTableControl(searchInput.value);
 }
 function sort(key: string, firstDirection = 1) {
@@ -131,14 +130,14 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
   <!-- 工具栏按「筛选 / 排序与显示 / 导出」成组换行；记录数单独一行。 -->
   <div class="controls controls-table">
     <div class="control-group control-filters" role="group" aria-label="筛选数据表">
-      <input id="searchInput" ref="searchInput" type="search" class="search-input" maxlength="200" placeholder="搜索厂商 / 计划 / 模型…" aria-label="搜索数据表" :value="searchText" @input.stop="onSearch(targetValue($event))">
+      <input id="searchInput" ref="searchInput" type="search" class="search-input" maxlength="200" placeholder="搜索厂商 / 计划 / 模型…" aria-label="搜索数据表" :value="state.search" @input.stop="onSearch(targetValue($event))">
       <select id="selectCat" class="select" aria-label="按类别筛选数据表" :value="state.cat" @change.stop="change(() => { state.cat = targetValue($event); })">
       <option value="all">全部类别</option><option v-for="(label, category) in CAT_LABEL" :key="category" :value="category">{{ label }}</option>
       </select>
       <select id="selectRegion" class="select" aria-label="按地区筛选数据表" :value="state.region" @change.stop="change(() => { state.region = targetValue($event); })"><option value="all">全部地区</option><option value="cn">国内</option><option value="intl">国际</option></select>
       <select id="selectVendor" class="select" aria-label="按厂商筛选数据表" :value="state.vendor" @change.stop="change(() => { state.vendor = targetValue($event); })"><option value="all">全部厂商</option><option v-for="vendor in vendors" :key="vendor" :value="vendor">{{ vendor }}</option></select>
       <button id="tableExtraToggle" type="button" class="chip" :class="{ active: state.extra }" :aria-pressed="state.extra" :title="state.extra ? '隐藏中转站和价格待核实的历史记录' : `显示中转站和价格待核实的历史记录${hiddenExtra ? `（当前筛选下 ${hiddenExtra} 档）` : ''}`" @click.stop="change(() => { state.extra = !state.extra; })">含中转站与待核价格</button>
-      <button type="button" class="chip" data-apply-picker="table" :class="{ active: state.fromPicker }" :aria-pressed="state.fromPicker" :disabled="pickerState.budget === '0' && !state.fromPicker" :title="pickerState.budget === '0' && !state.fromPicker ? '选购预算为「免费」：这里只列付费档，免费档见「免费 Coding 入口」' : ''" @click.stop="applyPickerScope('table')">{{ state.fromPicker ? "取消选购条件" : "应用当前选购条件" }}</button>
+      <button type="button" class="chip" data-apply-picker="table" :class="{ active: state.fromPicker }" :aria-pressed="state.fromPicker" :disabled="freePickerBudget && !state.fromPicker" :title="freePickerBudget && !state.fromPicker ? '选购预算为「免费」：这里只列付费档，免费档见「免费 Coding 入口」' : ''" @click.stop="applyPickerScope('table')">{{ state.fromPicker ? "取消选购条件" : "应用当前选购条件" }}</button>
       <button id="tableResetBtn" type="button" class="chip" :disabled="isDefault" @click.stop="change(reset)">清除筛选</button>
     </div>
     <div class="control-group" role="group" aria-label="排序与显示">
@@ -148,8 +147,8 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
       <button id="tableColsToggle" type="button" class="chip" :class="{ active: showColumns }" :aria-expanded="showColumns" aria-controls="planTable" :title="showColumns ? '隐藏模型、支持工具和备注列' : '显示模型、支持工具和备注列'" @click.stop="showColumns = !showColumns">{{ showColumns ? "收起详细列" : "展开详细列" }}</button>
     </div>
     <div class="control-group" role="group" aria-label="导出当前结果">
-      <button id="copyMdBtn" type="button" class="chip" :disabled="!rows.length" :title="rows.length ? '复制当前筛选结果为 Markdown 表格' : '没有可导出的结果，请先调整筛选'" @click.stop="copyTableMarkdown">{{ labels.copyMdBtn || "复制 Markdown" }}</button>
-      <button id="exportCsvBtn" type="button" class="chip" :disabled="!rows.length" :title="rows.length ? '下载当前筛选结果为 CSV（UTF-8）' : '没有可导出的结果，请先调整筛选'" @click.stop="exportTableCsv">{{ labels.exportCsvBtn || "导出 CSV" }}</button>
+      <button id="copyMdBtn" type="button" class="chip" :disabled="searchPending || !rows.length" :title="rows.length ? '复制当前筛选结果为 Markdown 表格' : '没有可导出的结果，请先调整筛选'" @click.stop="copyTableMarkdown(rows)">{{ labels.copyMdBtn || "复制 Markdown" }}</button>
+      <button id="exportCsvBtn" type="button" class="chip" :disabled="searchPending || !rows.length" :title="rows.length ? '下载当前筛选结果为 CSV（UTF-8）' : '没有可导出的结果，请先调整筛选'" @click.stop="exportTableCsv(rows)">{{ labels.exportCsvBtn || "导出 CSV" }}</button>
     </div>
     <span id="tableCount" class="table-count" role="status" aria-live="polite" aria-atomic="true">{{ countText }}</span>
   </div>
@@ -167,7 +166,11 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
       <tbody id="tableBody">
         <tr v-for="plan in visibleRows" :key="plan.id" :data-plan-id="plan.id">
           <td v-for="column in columns" :key="column.id" :data-column="column.id" :data-label="column.label" :class="column.tdClass ? column.tdClass(plan) : column.cls">
-            <template v-if="column.id === 'plan'"><span class="plan-name">{{ plan.plan }}</span><div class="badge-row"><PlanBadges :plan="plan" /></div><CompareButton :plan="plan" /><WatchButton :plan="plan" /></template>
+            <template v-if="column.id === 'plan'">
+              <button type="button" class="plan-name linkish" aria-haspopup="dialog" :aria-label="`查看 ${planTitle(plan)} 完整权益`" @click.stop="showPlanDetails(plan.id, $event.currentTarget as HTMLElement)">{{ plan.plan }}</button>
+              <div class="badge-row"><PlanBadges :plan="plan" /></div>
+              <CompareButton :plan="plan" /><WatchButton :plan="plan" />
+            </template>
             <span v-else-if="column.id === 'cat'" class="tag" :class="`tag-${plan.cat}`">{{ CAT_LABEL[plan.cat] || plan.cat }}</span>
             <PlanPrice v-else-if="column.id === 'priceM'" :plan="plan" :selected="state.fromPicker" />
             <PlanPrice v-else-if="column.id === 'priceY'" :plan="plan" annual />
@@ -176,7 +179,7 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
           </td>
         </tr>
         <tr v-if="!rows.length"><td :colspan="columns.length" class="table-empty">
-          <template v-if="freeScope"><b>选购预算为「免费」，公开标价表不含免费档</b><p>免费档在<a href="#free">免费 Coding 入口</a>；取消选购条件可查看全部标价记录。</p><button type="button" class="chip" data-apply-picker="table" @click.stop="applyPickerScope('table')">取消选购条件</button></template>
+          <template v-if="state.fromPicker && freePickerBudget"><b>选购预算为「免费」，公开标价表不含免费档</b><p>免费档在<a href="#free">免费 Coding 入口</a>；取消选购条件可查看全部标价记录。</p><button type="button" class="chip" data-apply-picker="table" @click.stop="applyPickerScope('table')">取消选购条件</button></template>
           <template v-else><b>没有匹配的公开标价记录</b><p>{{ filterText }}没有结果{{ hiddenExtra ? `，另有 ${hiddenExtra} 档中转站或待核价格未显示` : "" }}。可以{{ state.fromPicker ? "调整「帮我选」条件、" : "" }}调整关键词或清除筛选。{{ cmpState.items.length ? "已选的对比方案仍保留。" : "" }}</p><button v-if="hiddenExtra" type="button" class="chip" data-table-extra @click.stop="change(() => { state.extra = true; })">显示中转站与待核价格</button> <button id="tableEmptyResetBtn" type="button" class="chip" data-reset-table @click.stop="change(reset)">清除筛选</button></template>
         </td></tr>
       </tbody>

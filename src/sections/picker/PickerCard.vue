@@ -22,9 +22,10 @@ const check = computed(() => priceCheckOf(plan.value));
 const sources = computed(() => check.value?.sourceIds.map((id) => PRICE_CHECKS.sources[id as keyof typeof PRICE_CHECKS.sources]).filter(Boolean) ?? []);
 const verified = computed(() => check.value ? `${check.value.checkedAt}${checkAgeText(check.value.checkedAt)} · ${priceCheckLabel(plan.value)}${check.value.reason ? "。" + displayPriceReason(check.value.reason) : ""}` : "暂无逐条核查记录，请在官网核对价格与权益。");
 /* 评测名次取自首屏评测摘要；摘要更新时 dataRevision.benchmark 递增，这里随之重算。 */
+const role = computed(() => props.model.role);
 const hits = computed(() => {
   void dataRevision.benchmark;
-  return props.model.role ? planCodingBenchmarks(plan.value, props.model.role).filter((hit): hit is NonNullable<typeof hit> => hit !== null) : [];
+  return role.value ? planCodingBenchmarks(plan.value, role.value) : [];
 });
 const tiers = computed(() => tierRows(props.model));
 const tierRole = computed(() => cardTierRole(props.model));

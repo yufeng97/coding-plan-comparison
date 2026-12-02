@@ -219,6 +219,21 @@ async function main() {
     for (const listed of ["data/sources/data.js", "data/audit/change-history.json", "src/generated/catalog.ts", "src/generated/dynamics.ts", "src/generated/sources.ts", "data/config/news-sources.json", "data/config/review-calendar.json"]) {
       assert.ok(prompt.includes("`" + listed + "`"), "提示里的允许路径与白名单一致：" + listed);
     }
+    const saveCacheAt = inspect.indexOf("actions/cache/save@");
+    const claudeStepAt = inspect.indexOf("claude-code");
+    assert.ok(saveCacheAt > 0 && claudeStepAt > 0 && saveCacheAt < claudeStepAt, "news-inbox 缓存在运行 Claude 之前保存，防止跨日缓存投毒");
+    assert.match(inspect, /npm install --global --ignore-scripts "@anthropic-ai\/claude-code@/);
+  });
+
+  await test("依赖安装默认禁用生命周期脚本，只读采集不保留推送凭据，基准提交不混入未合入的汇率提交", () => {
+    for (const name of ["ci.yml", "news-collect.yml", "benchmark-collect.yml"]) {
+      assert.match(workflows[name], /npm ci --ignore-scripts/, name + " 应使用 --ignore-scripts");
+    }
+    for (const name of ["news-collect.yml", "benchmark-collect.yml"]) {
+      assert.match(workflows[name], /persist-credentials: false/, name + " 不应保留 Git 推送凭据");
+    }
+    const benchCommit = stepBlock(workflows["daily-data.yml"], "bench-commit");
+    assert.match(benchCommit, /git checkout -B automation\/benchmarks origin\/main/, "基准分支应基于最新 origin/main 创建");
   });
   console.log("工作流约束：" + passed + " 通过");
 }

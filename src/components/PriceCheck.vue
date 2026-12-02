@@ -6,7 +6,7 @@ import { checkAgeText, checkIsStale } from "@domain/table-format";
 type PriceItem = Plan | (typeof API_PRICES)[number] | (typeof PAYG_REFERENCES)[number];
 const props = withDefaults(defineProps<{ plan: PriceItem; kind?: PriceCheckKind; today?: string; reasonShown?: boolean }>(), { kind: "plan" });
 const check = computed(() => priceCheckOf(props.plan, props.kind));
-const urls = computed(() => priceCheckSources(props.plan, props.kind));
+const urls = computed(() => priceCheckSources(props.plan, props.kind).map(safeLink).filter(Boolean));
 </script>
 
 <template>

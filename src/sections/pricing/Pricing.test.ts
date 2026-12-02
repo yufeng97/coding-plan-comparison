@@ -54,6 +54,15 @@ test("免费入口组合地区与类型，卡片保留推理费用和官网来�
   }
 });
 
+test("价格图的搜索去向区分可用免费入口、其他免费档和重复入口", () => {
+  const claude = app.personalView("Claude Free");
+  expect(claude.otherFree.some((p) => p.id === "plan-0001")).toBe(true);
+  expect(claude.free.every(isFreeCodingEntry)).toBe(true);
+  const devin = app.personalView("Devin");
+  expect(devin.free.length).toBeGreaterThan(0);
+  expect([...devin.free, ...devin.otherFree, ...devin.quote, ...devin.inTable].some((p) => p.sameAs)).toBe(false);
+});
+
 test("个人价格搜索立即写分享条件且防抖显示、排除公开年付价缺失档，清除后恢复焦点", async () => {
   await personal.render();
   app.renderPersonalChart(); await flushPromises();

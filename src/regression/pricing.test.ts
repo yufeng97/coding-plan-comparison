@@ -61,15 +61,16 @@ test("历史套餐保留原价，稳定 ID 不受更名影响", async () => {
   page.healthy();
 });
 
-test("Cursor 印度套餐保留 ₹649 原价、汇率依据与跨币种排序", async () => {
+test("印度旧 Cursor Start 保留 ₹649 续费价与跨币种排序，退出个人新购图", async () => {
   const page = await openPage({ url: "/?pcat=all&pregion=all&plimit=all#s1", prepare(app) {
-    const p = { ...app.findPlanReference("plan-0097"), id: "pricing-test-usd", vendor: "跨币种测试", plan: "USD 8", purchaseCountries: [], priceM: 8, cur: "USD" } as Plan;
+    const p = { ...app.findPlanReference("plan-0214"), id: "pricing-test-usd", vendor: "跨币种测试", plan: "USD 8" } as Plan;
     app.PLANS.push(p);
     app.PRICE_CHECKS.rows["plan:" + p.id] = { status: "verified", checkedAt: "2026-10-04", sourceIds: [], reason: "仅内存测试" };
   } });
   const app = page.runtime, p = plan(page, "plan-0097");
   assert.equal(p.priceM, 649);
   assert.equal(p.cur, "INR");
+  assert.equal(p.renewalOnly, true);
   assert.equal(app.planPriceLabel(p), "₹649/月");
   /* INR 用同一日期的 USD/CNY 与 USD/INR 交叉换算，数值取自数据文件里的汇率说明。 */
   const sameDay = /USD\/INR=([\d.]+)、USD\/CNY=([\d.]+)/.exec(fs.readFileSync(path.resolve("data/sources/data.js"), "utf8"))!;
@@ -86,7 +87,7 @@ test("Cursor 印度套餐保留 ₹649 原价、汇率依据与跨币种排序",
   for (const text of [csv, md]) for (const value of ["₹649/月", String(app.RATE_INR_CNY), app.META.rateAsOf, app.META.rateSource]) assert.ok(text.includes(value), value);
   Object.assign(app.personalState, { cat: "all", region: "all", q: "", limit: null, billing: "M" });
   app.renderPersonalChart();
-  assert.equal(page.charts.get("chartPersonal")!.option.series[0].data.find((d: { _p: Plan }) => d._p.id === p.id).value, shown);
+  assert.equal(page.charts.get("chartPersonal")!.option.series[0].data.some((d: { _p: Plan }) => d._p.id === p.id), false);
   assert.match(app.personalTooltip(p), /₹649/);
   Object.assign(app.tableState, { search: "", cat: "all", region: "all", sortKey: "priceM", sortDir: 1 });
   assert.deepEqual(app.computeTableRows().filter((p: Plan) => ["plan-0097", "pricing-test-usd"].includes(p.id)).map((p: Plan) => p.id), ["plan-0097", "pricing-test-usd"]);

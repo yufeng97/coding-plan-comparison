@@ -82,8 +82,10 @@ export function publicAssets({ root }) {
           } catch { res.statusCode = 403; res.end(); return; }
         }
         if (!/^(?:img\/|feeds\/|changes\.xml$|@(?:vite|id)\/|__vite_ping$)/.test(rel)) {
-          const file = rel.startsWith("@fs/") ? rel.slice(4) : path.join(root, rel || "index.html");
-          if (fs.existsSync(file)) {
+          const isFs = rel.startsWith("@fs/");
+          const rawFs = isFs ? rel.slice(4) : "";
+          const file = isFs ? (/^[a-zA-Z]:/.test(rawFs) ? rawFs : "/" + rawFs) : path.join(root, rel || "index.html");
+          if (isFs || fs.existsSync(file)) {
             try {
               assertDevSource(file);
             } catch { res.statusCode = 403; res.end(); return; }

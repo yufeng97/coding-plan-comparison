@@ -1,0 +1,70 @@
+{
+  "sources": [
+    {
+      "id": "openai-codex-pricing-20261106",
+      "url": "https://learn.chatgpt.com/docs/pricing",
+      "evidence": "个人订阅月费为 Plus $20、Pro $100/$200/$500。Plus 的 GPT-6.1 Sol 每 5 小时约 15–160 条本地消息是估算，本地与云任务共用额度，且可能受每周限额影响。Pro 当前无 5 小时上限，本页未列 $100 与 $200 的固定 Codex 用量倍率。Plus、Pro 达到限额后均可加购 ChatGPT credits；剩余额度和重置时间可查看用量仪表盘或 Codex CLI 的 /status。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "openai-codex-speed-20261106",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/speed",
+      "evidence": "以 ChatGPT 个人订阅登录 Codex 时，GPT-6 Astra 和 GPT-6.1 Sol 的 Ultrafast 资格仅随 Pro $500 提供。其他自助订阅加购 credits 也不会开通此速度模式。",
+      "checkedAt": "2026-11-06"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0010",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Plus",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": ["openai-codex-pricing-20261106"],
+      "reason": "核实每月 $20。明确本地消息与云任务共用额度、各模型本地消息数是参考区间，以及可能另有每周限额。",
+      "old": {
+        "quota": "Codex 本地消息/5h（官方估算区间）：GPT-6.1 Sol 15–160 条、GPT-6 Sol 15–150 条、Luna 350–3,000 条、Astra 5–45 条；另有每周限额"
+      },
+      "patch": {
+        "quota": "本地消息和云任务共用额度，GPT-6.1 Sol 每 5 小时约 15–160 条本地消息（官方估算），也可能有每周限额。其他模型每 5 小时的本地消息估算为 GPT-6 Sol 15–150 条、Luna 350–3,000 条、Astra 5–45 条。实际消耗随上下文和任务复杂度变化"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0011",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$100）",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": ["openai-codex-pricing-20261106", "openai-codex-speed-20261106"],
+      "reason": "核实每月 $100。Pro 当前免 5 小时上限，本地与云任务共用额度。个人订阅中 Ultrafast 由 $500 Pro 提供。",
+      "old": {
+        "quota": "官方 2026-10-01 页面口径：Pro 各档目前无 5 小时上限（用量见仪表盘）；含 Plus 全部模型与权益",
+        "note": "官方页标 From $100/month，实际 $100/$200/$500 三档；此前的 5x/20x 倍率口径官方页已不再标注"
+      },
+      "patch": {
+        "quota": "Codex 目前无 5 小时上限，仍可能有每周限额。本地消息和云任务共用额度，剩余额度和重置时间可在用量仪表盘或 Codex CLI 的 /status 查看",
+        "note": "Codex 定价页未列 $100 与 $200 两档的固定用量倍率。偶尔用尽订阅额度时可加购 ChatGPT credits"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0012",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$200）",
+      "status": "changed",
+      "checkedAt": "2026-11-06",
+      "sourceIds": ["openai-codex-pricing-20261106", "openai-codex-speed-20261106"],
+      "reason": "核实每月 $200，沿用 Pro 当前无 5 小时上限的规则。Codex 定价页未列相对 $100 档的固定额度增幅。",
+      "old": {
+        "quota": "同 Pro $100：目前无 5 小时上限，配额高于 $100 档（官方未公布具体倍率）",
+        "note": "官方定价文档确认 $200/月；具体额度以用量仪表盘为准"
+      },
+      "patch": {
+        "quota": "同 Pro $100",
+        "note": "Codex 定价页未列本档相对 $100 档的固定用量倍率。可结合账户列出的权益与实际加购费用判断是否升级"
+      }
+    }
+  ]
+}

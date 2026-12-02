@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /* 帮助补全与纠错：按贡献类型生成证据模板，复制、下载或预填到项目 Issues。不自动上传任何内容。
  * 模板随「我的关注」里选中的套餐和贡献者工具里选中的任务更新。 */
-import { computed, ref } from "vue";
-import { dataRevision } from "@state/maintenance";
+import { computed, ref, watch } from "vue";
+import { dataRevision, maintenanceView } from "@state/maintenance";
 import { copyTextToClipboard, downloadTextFile } from "@browser/interaction";
 import { contributionIssueUrl, contributionTemplate, loadViewData } from "@app/maintenance";
 import { targetValue } from "@browser/dom";
@@ -11,6 +11,7 @@ import OptionalDataStatus from "../../components/OptionalDataStatus.vue";
 const TYPES = [["correction", "套餐纠错与更新"], ["vendor", "收录新厂商 / 套餐"], ["benchmark", "真实任务测评"]] as const;
 type ContributionType = (typeof TYPES)[number][0];
 const type = ref<ContributionType>("correction");
+watch(() => maintenanceView.planId, (id) => { if (id) type.value = "correction"; });
 const template = computed(() => {
   void dataRevision.benchmark;
   return contributionTemplate(type.value);

@@ -3,7 +3,7 @@ import { renderTeamChart } from '../browser/charts/team';
 import { renderTokensChart } from '../browser/charts/tokens';
 import { renderApiChart } from '../browser/charts/api';
 import { renderRankChart } from '../browser/charts/rank';
-import { renderPublicBenchmarkChart } from './maintenance';
+import { renderPublicBenchmarkChart } from './optional-views';
 import { chartCache, markChartsForResize } from '../browser/charts/host';
 import { applyTheme, readThemeMode, themeMode } from '../browser/theme-control';
 import { initPageNavigation } from '../browser/page-navigation';

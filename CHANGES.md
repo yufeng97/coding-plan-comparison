@@ -8,6 +8,15 @@
 - GitHub 更新日志确认 Claude Opus 4.8 (fast) 于 2026-11-30 从全部 Copilot 体验下线。Pro+、Max、Business、Enterprise 的模型栏已去掉“当前可用”表述；Pro+ 仍保留个人年付订阅的 Opus 4.8 资格。各档月费未改。
 - OpenCode Go / Go Plus / Go Teams 的月费、额度窗口和四个示例模型上限与官网一致，未改金额。Argon 文档仍写五折适用于 2026 年 11 月 30 日之前，模型接口上限仍是 $30 / $120 / $35。Go 与 Go Plus 备注去掉已过期的“至 2026-11-30”字样，没有把现行上限乘 2。
 
+## 2026-11-06 ChatGPT 个人订阅的 Codex 选档建议
+
+- 核实 Plus 每 5 小时的本地消息估算、本地与云任务共用额度及可能的每周限额。Pro 目前免 5 小时限制，公开定价页未列 $100 和 $200 档的固定 Codex 用量倍率。三档推荐按日常开发的中断频率和额外购买的额度说明升级条件。[Codex 官方定价](https://learn.chatgpt.com/docs/pricing)
+
+## 2026-11-06 Claude 个人订阅额度与选档建议
+
+- 三档推荐卡按开发时是否经常碰到 5 小时或每周上限说明升级条件。Pro 和 Max 的 5 小时与每周额度均由聊天和 Claude Code 共用，Max（原 Max 5x）两项额度都是 Pro 的 5 倍。[官方定价](https://claude.com/pricing)
+- Ultra（原 Max 20x）每周额度为 Pro 的 10 倍。已验证账户免 5 小时上限，待验证账户仍有临时限额。更新周用量估算并保留旧套餐分享链接。[Ultra 官方说明](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)
+
 ## 2026-11-05 模型发布动态与每日采集
 
 - 11 月 5 日收录 GPT-6 Cyber 的首批访问资格和 Gemini Omni 1.2 Flash 的开发者入口。11 月 4 日收录 SWE-2 Flash、混元 Hy4、Ripple-65B Preview 和 Images 2.6。

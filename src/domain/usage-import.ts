@@ -1,6 +1,9 @@
 /* 真实用量导入：解析 ccusage 的 --json 输出与 Claude Code / Codex 的 JSONL 会话日志，只读取 token 计数、日期和模型名。
  * 不依赖价格目录，可在 Web Worker 里运行（src/browser/usage-parse-worker.ts）；文件较大时页面在后台解析，避免卡住界面。 */
 
+import { USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE } from "./usage-limits";
+export { USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE } from "./usage-limits";
+
 export interface UsageSummary {
   input: number;
   output: number;
@@ -17,9 +20,6 @@ export interface UsageSummary {
   /** 该模型占全部 tokens 的比例（0–1）。 */
   modelShare: number;
 }
-
-export const USAGE_IMPORT_MAX = 30 * 1024 * 1024;
-export const USAGE_IMPORT_TOO_LARGE = "内容超过 30MB，请改用 ccusage 导出的按日 JSON（npx ccusage daily --json）。";
 
 /** ccusage 记录与会话日志折出的逐条记录中读取的字段（各版本字段不全）。 */
 type UsageRecord = { inputTokens?: unknown; outputTokens?: unknown; cacheReadTokens?: unknown; cacheCreationTokens?: unknown; cachedInputTokens?: unknown; date?: unknown; month?: unknown; model?: unknown; modelsUsed?: unknown };
@@ -114,6 +114,13 @@ function usageRowsFromLog(text: string, seen: Set<string>, claudeRows: Map<strin
     return rows;
 }
 
+const isCalendarDate = (date: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date))
+        return false;
+    const ms = Date.parse(date + "T00:00:00Z");
+    return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === date;
+};
+
 /* 兼容 ccusage 不同版本与子命令的 JSON：{daily:[…]}、{monthly:[…]}、{type, data:[…]}、{projects:{名称:[…]}}、直接数组；
    其余内容按 JSONL 会话日志解析。可传入多份文件的文本，合并统计。
    只读取 token 计数、日期 / 月份和模型名。Claude 记录的缓存读写与输入分开计；Codex 的缓存输入计在输入之内。 */
@@ -123,7 +130,11 @@ export function parseUsageExport(texts: string | readonly string[]): UsageSummar
         throw new Error(USAGE_IMPORT_TOO_LARGE);
     const seen = new Set<string>();
     const claudeRows = new Map<string, UsageRecord>();
-    const rows = sources.flatMap((source): unknown[] => {
+    const rows = sources.flatMap((raw): unknown[] => {
+        /* 终端导出的文本可能带 UTF-8 BOM；空日志不应让同一批的有效文件导入失败。 */
+        const source = raw.trimStart();
+        if (!source)
+            return [];
         let json: unknown;
         try {
             json = JSON.parse(source);
@@ -131,17 +142,27 @@ export function parseUsageExport(texts: string | readonly string[]): UsageSummar
         catch {
             return usageRowsFromLog(source, seen, claudeRows);
         }
-        const record = json && typeof json === "object" && !Array.isArray(json) ? json as Record<string, unknown> : null;
+        if (Array.isArray(json))
+            return normalizeUsagePeriods(json);
+        const record = objectOrNull(json);
+        if (!record)
+            return [];
         /* 只有一行的会话日志本身就是合法 JSON。 */
-        if (record && (record.message || record.payload || record.type === "turn_context"))
+        if (record.message || record.payload || record.type === "turn_context")
             return usageRowsFromLog(source, seen, claudeRows);
-        return Array.isArray(json) ? normalizeUsagePeriods(json)
-            : !record ? []
-                : Array.isArray(record.daily) ? normalizeUsagePeriods(record.daily, "daily")
-                    : Array.isArray(record.monthly) ? normalizeUsagePeriods(record.monthly, "monthly")
-                        : Array.isArray(record.data) ? normalizeUsagePeriods(record.data, record.type === "daily" || record.type === "monthly" ? record.type : record.type === "session" || record.type === "sessions" ? "session" : undefined)
-                            : Array.isArray(record.sessions) ? normalizeUsagePeriods(record.sessions, "session")
-                                : record.projects && typeof record.projects === "object" ? normalizeUsagePeriods(Object.values(record.projects).filter(Array.isArray).flat()) : [];
+        if (Array.isArray(record.daily))
+            return normalizeUsagePeriods(record.daily, "daily");
+        if (Array.isArray(record.monthly))
+            return normalizeUsagePeriods(record.monthly, "monthly");
+        if (Array.isArray(record.data)) {
+            const kind = record.type === "sessions" ? "session" : record.type;
+            return normalizeUsagePeriods(record.data, kind === "daily" || kind === "monthly" || kind === "session" ? kind : undefined);
+        }
+        if (Array.isArray(record.sessions))
+            return normalizeUsagePeriods(record.sessions, "session");
+        if (record.projects && typeof record.projects === "object")
+            return normalizeUsagePeriods(Object.values(record.projects).filter(Array.isArray).flat());
+        return [];
     });
     let input = 0, output = 0, cacheRead = 0, cacheWrite = 0;
     const days = new Set<string>(), months = new Set<string>(), byModel = new Map<string, number>();
@@ -164,10 +185,11 @@ export function parseUsageExport(texts: string | readonly string[]): UsageSummar
         if (model && rowAll > 0)
             byModel.set(model, (byModel.get(model) || 0) + rowAll);
         const date = typeof row.date === "string" ? row.date.slice(0, 10) : "";
-        if (/^\d{4}-\d{2}-\d{2}$/.test(date))
+        const validDate = isCalendarDate(date);
+        if (validDate)
             days.add(date);
         const month = typeof row.month === "string" ? row.month.slice(0, 7) : "";
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) && /^\d{4}-\d{2}$/.test(month))
+        if (!validDate && /^\d{4}-\d{2}$/.test(month))
             months.add(month);
     }
     if (days.size && months.size)

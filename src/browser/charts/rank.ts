@@ -1,5 +1,6 @@
+import { findPlanReference } from '../../generated/catalog';
 import { type RankRow, rankChartRows, rankIsEstimate, RANK_ESTIMATE_DIVIDER } from '../../domain/rank';
-import { deferChartRender, chartRowHeight, makeChart, PAL, tipStyle, axisStyle, chartAxisLabel } from './host';
+import { chartHooks, deferChartRender, chartRowHeight, makeChart, PAL, tipStyle, axisStyle, chartAxisLabel } from './host';
 import { rankRows, rankPaymentLabel, rankRowPaymentLabel } from '../../state/rank';
 import { describeChart, byId } from '../dom';
 import { planLabel, cpmTier, esc, displayModelName, fmtCNY } from '../../domain/core';
@@ -62,7 +63,7 @@ export function renderRankChart() {
             ${esc(rankRowPaymentLabel(r.m))}：${fmtCNY(r.c.priceCNY)} ｜ 月倍率：<b>${rate}</b><br/>
             月 tokens：${mo}<br/>
             <span style="color:${PAL.dim}">依据：${esc(prov.text)} · 置信${esc(prov.conf)}${prov.conf !== "高" ? "（tokens 为折算/估算值）" : ""}</span>
-            ${r.m.vendorWkLowM != null && r.m.vendorWkHighM != null ? `<br/><span style="color:${PAL.dim}">厂商按自身用量假设另给出 ${weeklyTokenRange(r.m.vendorWkLowM, r.m.vendorWkHighM)}/周，未用于排行</span>` : ""}`;
+            ${r.m.vendorWkLowM != null && r.m.vendorWkHighM != null ? `<br/><span style="color:${PAL.dim}">厂商按自身用量假设另给出 ${weeklyTokenRange(r.m.vendorWkLowM, r.m.vendorWkHighM)}/周，未用于排行</span>` : ""}${r.m.ref ? `<br/><span style="color:${PAL.dim};font-size:11px">点击柱条查看完整权益</span>` : ""}`;
             },
         },
         grid: { left: 12, right: 76, top: 20, bottom: 44, containLabel: true },
@@ -73,9 +74,20 @@ export function renderRankChart() {
             axisLine: { lineStyle: { color: PAL.axisLine } },
         },
         series: [{
-                type: "bar", data, barWidth: 18,
+                type: "bar", data, barWidth: 18, cursor: "pointer",
                 label: { show: true, position: "right", color: PAL.text, fontSize: 12, formatter: (d: { value: number | null }) => typeof d.value === "number" ? fmtCpm(d.value) : "" },
             }],
     }, true);
+    if (typeof chart.off === "function" && typeof chart.on === "function") {
+        chart.off("click");
+        chart.on("click", (params) => {
+            const item: unknown = params && typeof params === "object" && "data" in params ? params.data : null;
+            const row = item && typeof item === "object" && "_r" in item ? (item as { _r?: RankRow })._r : null;
+            const ref = row?.m?.ref;
+            const planId = typeof ref === "string" ? ref : ref ? findPlanReference(ref)?.id : undefined;
+            if (planId)
+                chartHooks.onPlanClick?.(planId);
+        });
+    }
     chart.resize();
 }

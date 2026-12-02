@@ -2,10 +2,12 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { findPlanReference } from "@generated/catalog";
 import { planTitle, safeLink } from "@domain/core";
-import { followView } from "@state/maintenance";
+import { cmpUiState } from "@state/app";
+import { followView, maintenanceView } from "@state/maintenance";
 import { focusTableControl, isCmpModalOpen } from "@browser/interaction";
 import { useModalDialog } from "../../composables/useModalDialog";
 import { planDetailsView } from "@app/plan-details";
+import { navigateToSection } from "@app/section-navigation";
 import { closeCmpModal, PLAN_COLUMNS } from "@app/tables";
 import PlanHistory from "../follow/PlanHistory.vue";
 import WatchButton from "../../components/WatchButton.vue";
@@ -17,7 +19,8 @@ const modal = useModalDialog({
   initialFocus: () => document.getElementById("planDetailsCloseBtn"),
   fallbackFocus: () => document.getElementById("shareResultsBtn"),
 });
-watch(() => followView.feedback, message => { if (modal.isOpen()) followFeedback.value = message; });
+watch(() => followView.feedback, (message) => { if (modal.isOpen()) followFeedback.value = message; });
+watch([() => cmpUiState.feedback, () => cmpUiState.seq], ([message]) => { if (modal.isOpen() && message) followFeedback.value = message; });
 const plan = computed(() => findPlanReference(planId.value));
 const fields = computed(() => {
   const current = plan.value;
@@ -25,6 +28,12 @@ const fields = computed(() => {
   return current ? PLAN_COLUMNS.filter((column) => column.markdown !== false && !(column.pickerOnly && !column.value(current)))
     .map((column) => ({ label: column.label, value: column.value(current) || "—", links: column.detailLinks?.(current) ?? null })) : [];
 });
+function reportError() {
+  if (!plan.value) return;
+  maintenanceView.planId = plan.value.id;
+  modal.close();
+  navigateToSection("#contribute");
+}
 async function show(id: string, trigger: HTMLElement | null = null) {
   if (!findPlanReference(id)) return;
   const wasOpen = modal.isOpen();
@@ -36,15 +45,23 @@ async function show(id: string, trigger: HTMLElement | null = null) {
   if (wasOpen || modal.isOpen()) { focusTableControl(document.getElementById("planDetailsCloseBtn")); return; }
   modal.open(active);
 }
-onMounted(() => { planDetailsView.show = show; });
-onBeforeUnmount(() => { planDetailsView.show = undefined; });
+onMounted(() => {
+  planDetailsView.show = show;
+  planDetailsView.close = modal.close;
+  planDetailsView.isOpen = modal.isOpen;
+});
+onBeforeUnmount(() => {
+  planDetailsView.show = undefined;
+  planDetailsView.close = undefined;
+  planDetailsView.isOpen = undefined;
+});
 </script>
 <template>
   <div id="planDetailsBackdrop" ref="backdrop" class="cmp-fallback-backdrop" hidden aria-hidden="true" @click="modal.close"></div>
   <dialog id="planDetailsModal" ref="dialog" class="cmp-modal plan-details-modal" tabindex="-1" aria-labelledby="planDetailsTitle" @close="modal.finishClose" @cancel.prevent="modal.close" @keydown="modal.keydown" @click="modal.outsideClick">
     <div class="cmp-head"><h3 id="planDetailsTitle">{{ plan ? planTitle(plan) : "完整套餐权益" }}</h3><button type="button" class="chip" id="planDetailsCloseBtn" @click="modal.close">关闭 <span aria-hidden="true">✕</span></button></div>
     <div id="planDetailsBody" v-if="plan"><dl class="plan-detail-fields"><div v-for="field in fields" :key="field.label"><dt>{{ field.label }}</dt><dd v-if="field.links && field.links.length"><template v-for="(link, index) in field.links" :key="link.href + index"><template v-if="index"> · </template><a :href="link.href" target="_blank" rel="noopener">{{ link.text }}</a></template></dd><dd v-else-if="field.links">—</dd><dd v-else>{{ field.value }}</dd></div></dl>
-      <div class="maintenance-plan-actions"><CompareButton :plan="plan" scope="planDetails" /><WatchButton :plan="plan" /><a v-if="safeLink(plan.url)" :href="safeLink(plan.url)" target="_blank" rel="noopener">官网购买与权益规则 ↗</a></div>
+      <div class="maintenance-plan-actions"><CompareButton :plan="plan" scope="planDetails" /><WatchButton :plan="plan" /><button id="planDetailsReportBtn" type="button" class="chip" @click="reportError">价格有误？去纠错</button><a v-if="safeLink(plan.url)" :href="safeLink(plan.url)" target="_blank" rel="noopener">官网购买与权益规则 ↗</a></div>
       <p id="planFollowFeedback" class="table-feedback" role="status" aria-live="polite">{{ followFeedback }}</p><PlanHistory :key="plan.id" :plan-id="plan.id" />
     </div>
   </dialog>

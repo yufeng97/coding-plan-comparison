@@ -803,6 +803,29 @@ async function main() {
       if (previousToken === undefined) delete process.env.VERCEL_TOKEN; else process.env.VERCEL_TOKEN = previousToken;
     }
   }));
+  await test("deploySite 传递自定义 environment，/@fs/ 路径规范化同时阻断 POSIX 与 Windows 私有越权", () => fixture(async (root, write) => {
+    const previousToken = process.env.VERCEL_TOKEN;
+    try {
+      process.env.VERCEL_TOKEN = "host-token-should-not-leak";
+      await assert.rejects(
+        deploySite(root, [], { build: fakeBuild, environment: {}, fetcher: async () => { throw new Error("不得使用宿主 token"); } }),
+        /部署需要 VERCEL_TOKEN/
+      );
+    } finally {
+      if (previousToken === undefined) delete process.env.VERCEL_TOKEN; else process.env.VERCEL_TOKEN = previousToken;
+    }
+    const { publicAssets } = await import("../../scripts/build/vite-assets.mjs");
+    write("data/audit/secret.js", "export const secret = 1;");
+    const handlers = [];
+    publicAssets({ root }).configureServer({ middlewares: { use(fn) { handlers.push(fn); } } });
+    const auditAbs = path.join(root, "data/audit/secret.js").replace(/\\/g, "/");
+    for (const url of [`/@fs/${auditAbs}`, "/@fs/etc/passwd", "/@fs/nonexistent/private.js"]) {
+      let status = 0, passedThrough = false;
+      await handlers[0]({ url }, { set statusCode(code) { status = code; }, end() {} }, () => { passedThrough = true; });
+      assert.equal(status, 403, url + " 应返回 403");
+      assert.equal(passedThrough, false, url + " 不得放行到 Vite");
+    }
+  }));
   console.log("工具回归：" + passed + " 通过");
 }
 if (require.main === module) main().catch((error) => { console.error(error); process.exitCode = 1; });

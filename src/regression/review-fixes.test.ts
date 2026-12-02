@@ -75,9 +75,10 @@ test("API 明细单一渲染来源，图表加载前后名称一致", async () =
 
 test("来源列表只展示当前记录引用的核价来源，历史证据保留在台账", async () => {
   const page = await openPage(), app = page.runtime;
-  const referenced = new Set(Object.values(app.PRICE_CHECKS.rows).flatMap((row) => row.sourceIds)).size;
+  const referenced = new Set(Object.values(app.PRICE_CHECKS.rows).flatMap((row) => row.sourceIds.map(id => app.PRICE_CHECKS.sources[id]!.url))).size;
   const list = page.byId("sourceList").textContent!;
   assert.match(list, new RegExp("本次逐条核价来源（" + referenced + " 页）"));
+  assert.equal(page.byId("sourceList").querySelectorAll(".audit-sources > ul > li > a").length, referenced);
   assert.doesNotMatch(page.byId("sourceList").innerHTML, /google-ai-plus-availability/);
   assert.equal("google-plus-us" in app.PRICE_CHECKS.sources, true);
   page.healthy();
@@ -442,13 +443,16 @@ test("大陆可用性只按官方登记展示，不从厂商名推测，校验�
   assert.match(app.mainlandAccessText(app.findPlanReference("plan-0010")), /官方支持地区不含中国大陆（\d{4}-\d{2}-\d{2} 核查）/);
   assert.equal(app.mainlandAccessText(app.findPlanReference("plan-0157")), "国内服务");
   assert.equal(app.mainlandAccessText(app.findPlanReference("plan-0021")), "未核实官方支持地区");
+  for (const id of ["plan-0243", "plan-0246"]) {
+    assert.match(app.mainlandAccessText(app.findPlanReference(id)), /官方支持地区不含中国大陆/);
+  }
   const csv = app.tableRowsCsv([app.findPlanReference("plan-0002")!]);
   assert.match(csv, /"中国大陆可用性"/);
   assert.match(csv, /官方支持地区不含中国大陆/);
   assert.match(page.byId("quickGrid").textContent!, /官方支持地区不含中国大陆；需要外币或国际账号支付/);
   const invalidEntries: [string, string, RegExp][] = [
     ['status: "restricted", checkedAt: "2026-10-10", url: "https://cursor.com/docs/account/regions"', 'status: "blocked", checkedAt: "2026-10-10", url: "https://cursor.com/docs/account/regions"', /status 只能是/],
-    ['planIds: ["plan-0016", "plan-0017", "plan-0018", "plan-0019"]', 'planIds: ["plan-0016", "plan-0098"]', /planIds 须为该厂商/],
+    ['planIds: ["plan-0016", "plan-0246"]', 'planIds: ["plan-0016", "plan-0098"]', /planIds 须为该厂商/],
     ['url: "https://www.anthropic.com/supported-countries"', 'url: "http://www.anthropic.com/supported-countries"', /HTTPS/],
   ];
   for (const [from, to, pattern] of invalidEntries) {

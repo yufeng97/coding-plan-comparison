@@ -8,6 +8,61 @@ const readIds = MAINTENANCE.changes.filter((change) => change.id === followed.id
 const storedFollow = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) || "null"), STORAGE_KEYS.follow);
 const tab = (page, name) => page.getByRole("link", { name, exact:true });
 
+test("首屏保留预渲染资料，来源、动态与用量解析只在对应操作后下载", async ({ page }) => {
+  /** @type {string[]} */
+  const requests = [];
+  page.on("request", request => {
+    const match = new URL(request.url()).pathname.match(/\/(SiteSources|SiteDynamics|usage-import)-[\w-]+\.js$/);
+    if (match) requests.push(match[1]);
+  });
+  await page.clock.setFixedTime(new Date("2099-01-01T04:00:00Z"));
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(await page.locator("#sourceList .source-group").count()).toBeGreaterThan(0);
+  expect(await page.locator("#dynamicsList li").count()).toBeGreaterThan(0);
+  expect(requests).toEqual([]);
+  await page.locator("#dynamicsList li").first().scrollIntoViewIfNeeded();
+  await expect.poll(() => [...requests]).toEqual(["SiteDynamics"]);
+
+  /* 下载期间原生折叠已经可用，接管后保留打开状态与焦点。 */
+  let resume = () => {};
+  const hold = new Promise(resolve => { resume = () => resolve(undefined); });
+  await page.route("**/SiteSources-*.js", async route => { await hold; await route.continue(); });
+  await tab(page, "来源说明").click();
+  await expect.poll(() => [...requests]).toEqual(["SiteDynamics", "SiteSources"]);
+  const group = page.locator("#sourceList .source-group").first();
+  const summary = group.locator("summary");
+  await summary.focus();
+  await summary.press("Enter");
+  resume();
+  await expect(page.locator('[data-deferred-section="sources"]')).toHaveAttribute("data-section-day", "2099-01-01");
+  await expect(group).toHaveAttribute("open", "");
+  await expect(summary).toBeFocused();
+
+  await tab(page, "选套餐").click();
+  await page.locator("#costCalculator > summary").click();
+  await page.locator("#usageImport > summary").click();
+  await page.locator("#usageImportText").fill('{"daily":[{"date":"2026-10-01","inputTokens":1000}]}');
+  await page.locator("#usageImportBtn").click();
+  await expect(page.locator("#usageImportFeedback")).toContainText("已导入");
+  await page.locator("#usageImportBtn").click();
+  expect(requests).toEqual(["SiteDynamics", "SiteSources", "usage-import"]);
+});
+
+test("生成当天直达来源说明可展开正文，全程复用预渲染内容", async ({ page, request }) => {
+  const html = await (await request.get("/")).text();
+  const day = /data-section-day="([\d-]+)"/.exec(html)?.[1];
+  expect(day).toBeTruthy();
+  await page.clock.setFixedTime(new Date(day + "T04:00:00Z"));
+  const requests = [];
+  page.on("request", req => { if (/\/Site(?:Sources|Dynamics)-/.test(req.url())) requests.push(req.url()); });
+  await page.goto("/#uncertainWrap", { waitUntil: "networkidle" });
+  await expect(page.locator("#sources")).toBeVisible();
+  const details = page.locator("#uncertainWrap");
+  if (await details.getAttribute("open") === null) await details.locator(":scope > summary").click();
+  await expect(details.locator("li").first()).toBeVisible();
+  expect(requests).toEqual([]);
+});
+
 test("首页按标签延迟加载资料，历史返回和回首页保留视图且不重复下载", async ({ page }) => {
   const requests = [];
   page.on("request", (request) => {

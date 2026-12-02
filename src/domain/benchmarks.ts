@@ -1,5 +1,5 @@
-import { isFreeCodingEntry, isRelay, resolvedField, PLANS, BENCHMARK_SUMMARY } from '../generated/catalog';
-import { displayModelName, escRe, metricOfferOk, cnyOf } from './core';
+import { isFreeCodingEntry, isRelay, resolvedField, PLANS, META, BENCHMARK_SUMMARY } from '../generated/catalog';
+import { displayModelName, escRe, planOfferOk, cnyOf } from './core';
 import { splitModelAccess } from './core';
 
 /** 只接受 https 来源链接；其他协议（含 javascript:）一律视为未公布。 */
@@ -13,11 +13,17 @@ export function publicCostText(cost: number | null | undefined) {
     return cost == null ? "未公布" : cost > 0 && cost < 0.01 ? "小于 $0.01" : "$" + Number(cost.toFixed(2));
 }
 
+/* 同一个评测型号会与多个套餐及协议逐一匹配，展示名只取决于型号原文。 */
+const publicModelNames = new Map<string, string>();
 export function publicModelDisplayName(model: string) {
+    const cached = publicModelNames.get(model);
+    if (cached !== undefined) return cached;
     const name = displayModelName(String(model).replace(/(\d)-(\d)(?=-|$)/g, "$1.$2"));
-    return name.replace(/^Claude-(Opus|Sonnet|Haiku|Fable)-/i, "Claude $1 ")
+    const display = name.replace(/^Claude-(Opus|Sonnet|Haiku|Fable)-/i, "Claude $1 ")
         .replace(/^(GPT|GLM|Gemini|Qwen|DeepSeek|MiniMax|MiMo|Grok)-([\d.]+)-/i, "$1-$2 ")
         .replace(/^(Opus|Sonnet|Haiku|Fable)[\s-]+(\d)/i, "Claude $1 $2");
+    publicModelNames.set(model, display);
+    return display;
 }
 
 /* 模式只取决于名称本身（无 g 标志、无 lastIndex 状态），可安全复用；搜索重绘不再逐行逐套餐重新编译正则。 */
@@ -40,8 +46,30 @@ export function publicModelClauseIncludes(part: string, label: string) {
     /* 冒号不截断否定语境：「本档不支持：Kimi-K3」整句仍是否定。 */
     const prefix = part.slice(0, match.index + match[1].length).split(/[）)，,；;]/).pop() ?? "";
     const suffix = part.slice(match.index + match[0].length);
+    const suffixNoModeNote = suffix.replace(/[（(]\s*(?:fast|standard|ultrafast|turbo|preview)\b[^）)]*[）)]/gi, "");
+    const endedMatch = suffixNoModeNote.split(/[。；;]/)[0]?.match(/(?:的免费访问计划|访问计划|免费访问|免费额度|支持)?(?:已)?于\s*(\d{4}-\d{2}-\d{2})\s*(?:结束|停止|下线|终止|到期)/);
+    if (endedMatch && endedMatch[1] < META.updated)
+        return false;
     return !/不含|不支持|不可用/.test(prefix) &&
         !/^[\s（(]*(?:需\s*(?:usage\s*credits|按量|额外付费)|(?:不支持|不可用|未包含)(?=[）),，;；]|$))/i.test(suffix);
+}
+
+const SLASH_VARIANT_RE = /\b([A-Za-z][\w.-]*?[\s-]*)(\d+(?:\.\d+)?)(?:[\s-]*(pro|max|plus|ultra|mini|nano|lite|flash|fast|turbo|thinking))?\s*\/\s*(v?\d+(?:\.\d+)?[\s-]*)?(pro|max|plus|ultra|mini|nano|lite|flash|fast|turbo|thinking)\b/gi;
+
+function publicSlashVariantIncludes(part: string, label: string) {
+    if (!part.includes("/"))
+        return false;
+    for (const m of part.matchAll(SLASH_VARIANT_RE)) {
+        const [, rawPrefix, ver, firstSuffix, secondVer, secondSuffix] = m;
+        const start = m.index ?? 0;
+        const before = part.slice(0, start), after = part.slice(start + m[0].length);
+        const first = rawPrefix + ver + (firstSuffix ? " " + firstSuffix : "");
+        const basePrefix = secondVer && /v$/i.test(rawPrefix!) && /^v/i.test(secondVer) ? rawPrefix!.slice(0, -1) : rawPrefix!;
+        const second = secondVer ? `${basePrefix}${secondVer}${secondSuffix}` : `${rawPrefix}${ver} ${secondSuffix}`;
+        if (publicModelClauseIncludes(before + first + after, label) || publicModelClauseIncludes(before + second + after, label))
+            return true;
+    }
+    return false;
 }
 
 /* 只展开文本已声明的同系列版本：Sonnet 4.6/5/5.5、Grok 4.5–4.7 等。
@@ -92,6 +120,8 @@ function publicListedVersionIncludes(part: string, label: string) {
                 return true;
         }
     }
+    if (publicSlashVariantIncludes(part, label))
+        return true;
     return publicModelClauseIncludes(plain, label);
 }
 
@@ -111,11 +141,11 @@ export function publicModelIncluded(p: Plan, name: string) {
     /* Claude 的共享品牌前缀及官方 GPT 全系括号内的精确版本，均来自套餐明确列出的文本。 */
     if (names.some((label) => parts.some((part) => publicClauseIncludesVersion(part, label))))
         return true;
-    const gpt = name.match(/^GPT-(\d+(?:\.\d+)?)\s+(.+)$/i);
-    if (p.vendor === "OpenAI" && gpt) {
+    const gpt = name.match(/^GPT[\s-]+(\d+(?:\.\d+)?)[\s-]+(.+)$/i);
+    if (gpt) {
         const group = included.match(new RegExp("\\bGPT[\\s-]*" + escRe(gpt[1].split(".")[0]) + "(?![\\d.])\\s*全系[（(]([^）)]+)[）)]", "i"));
         const short = (gpt[1].includes(".") ? gpt[1] + " " : "") + gpt[2];
-        if (group && !/不含|不支持|不可用/.test(included.split(/[、；]/).find((part) => part.includes(group[0])) || "") &&
+        if (group && !/不含|不支持|不可用/.test(included.split(/[、；;]/).find((part) => part.includes(group[0])) || "") &&
             group[1].split("/").some((part) => part.trim().toLowerCase() === short.toLowerCase()))
             return true;
         /* 如 GPT-6 Sol / Luna / Astra，简称仅继承前一个明确模型的版本，遇到新系列即重置。 */
@@ -142,15 +172,16 @@ export function publicModelIncluded(p: Plan, name: string) {
 
 /* 模型出品方的官方订阅排在前面，再按月费；第三方工具与云厂商随后。 */
 export const PUBLIC_MODEL_MAKERS: [RegExp, string[]][] = [
-    [/^claude/i, ["Anthropic"]], [/^gpt/i, ["OpenAI"]], [/^gemini/i, ["Google"]], [/^glm/i, ["智谱 BigModel", "Z.ai"]],
+    [/^claude/i, ["Anthropic"]], [/^(?:gpt|o[134](?:\b|-))/i, ["OpenAI"]], [/^gemini/i, ["Google"]], [/^glm/i, ["智谱 BigModel", "Z.ai"]],
     [/^kimi/i, ["月之暗面 Kimi"]], [/^minimax/i, ["MiniMax"]], [/^mimo/i, ["小米 MiMo"]], [/^qwen/i, ["阿里云百炼"]],
-    [/^deepseek/i, ["DeepSeek"]], [/^grok/i, ["xAI"]], [/^step/i, ["阶跃星辰 StepFun"]],
+    [/^deepseek/i, ["DeepSeek"]], [/^(?:grok|composer)/i, ["xAI"]], [/^step/i, ["阶跃星辰 StepFun"]],
+    [/^(?:muse|llama)/i, ["Meta"]], [/^devstral/i, ["Mistral"]],
 ];
 
 export function publicModelMakers(name: string) { return PUBLIC_MODEL_MAKERS.find(([re]) => re.test(name))?.[1] ?? []; }
 
 export function publicPlanEligible(p: Plan) {
-    return metricOfferOk({ ref: p.id }) && !isRelay(p) && ((p.priceM ?? 0) > 0 || isFreeCodingEntry(p)) && p.includedModelQuota !== false && p.modelAccess !== "byok" && p.modelAccess !== "metered";
+    return planOfferOk(p) && !isRelay(p) && ((p.priceM ?? 0) > 0 || isFreeCodingEntry(p)) && p.includedModelQuota !== false && p.modelAccess !== "byok" && p.modelAccess !== "metered";
 }
 
 export function publicModelPlans(model: string) {
@@ -164,21 +195,22 @@ export function publicNewerVersion(model: string, plans: Plan[]): { family: stri
     const name = publicModelDisplayName(model), makers = publicModelMakers(name);
     if (!makers.length || plans.some((p) => makers.includes(p.vendor)))
         return null;
-    const m = name.match(/^(.*?)[\s-]*(\d+(?:\.\d+)?)$/);
+    const m = name.match(/^(.*?)[\s-]*(\d+(?:\.\d+)?)((?:[\s-]+(?:pro|flash|lite|mini|nano|preview|exp|plus|ultra|max|fast|turbo|thinking|sol|luna|astra))*)$/i);
     if (!m)
         return null;
-    const family = m[1].replace(/^Claude\s+/i, ""), current = Number(m[2]);
-    const re = new RegExp("(?:^|[^a-z0-9])" + family.split(/[\s-]+/).map(escRe).join("[\\s-]*") + "[\\s-]*(\\d+(?:\\.\\d+)?)(?![\\d.])", "gi");
+    const family = m[1].replace(/^Claude\s+/i, "").trim(), current = Number(m[2]), suffix = m[3].trim();
+    const suffixRe = suffix ? "[\\s-]+" + suffix.split(/[\s-]+/).map(escRe).join("[\\s-]+") + "(?![a-z0-9.-])" : "(?![\\d.])";
+    const re = new RegExp("(?:^|[^a-z0-9])" + family.split(/[\s-]+/).map(escRe).join("[\\s-]*") + "[\\s-]*(\\d+(?:\\.\\d+)?)" + suffixRe, "gi");
     const newer = PLANS.filter((p) => makers.includes(p.vendor) && publicPlanEligible(p)).map((p) => {
         /* 与精确匹配同一条款判断：被否定或「需 usage credits / 按量」的版本不算包含。 */
         const versions = splitModelAccess(resolvedField(p, "models")).included.split(/[/、；;]/).flatMap((part) => [...part.matchAll(re)].map((x) => Number(x[1]))
-            .filter((v) => v > current && Math.floor(v) === Math.floor(current) && publicModelClauseIncludes(part, `${family} ${v}`)));
+            .filter((v) => v > current && Math.floor(v) === Math.floor(current) && publicModelClauseIncludes(part, suffix ? `${family} ${v} ${suffix}` : `${family} ${v}`)));
         return versions.length ? { p, version: Math.max(...versions) } : null;
     }).filter((x): x is { p: Plan; version: number } => x !== null);
     if (!newer.length)
         return null;
     const version = Math.max(...newer.map((x) => x.version));
-    return { family, version, plans: newer.filter((x) => x.version === version).slice(0, 3).map((x) => x.p) };
+    return { family: suffix ? `${family} ${suffix}` : family, version, plans: newer.filter((x) => x.version === version).slice(0, 3).map((x) => x.p) };
 }
 
 /** 评测行里的套餐链接：免费入口默认跳到免费区，其余跳到数据表。 */

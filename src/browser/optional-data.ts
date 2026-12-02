@@ -22,13 +22,16 @@ export function ensureOptionalData(kind: OptionalDataKind): Promise<void> {
     const pending = new Promise<void>((resolve, reject) => {
         const script = document.createElement("script");
         script.dataset.optionalData = kind;
+        let done = false;
         let timer: ReturnType<typeof setTimeout> | undefined;
         const finish = (error: Error | null) => {
+            if (done)
+                return;
+            done = true;
             clearTimeout(timer);
             script.onload = script.onerror = null;
             if (error) {
                 script.remove();
-                delete optionalDataLoads[kind];
                 reject(error);
             }
             else
@@ -39,6 +42,9 @@ export function ensureOptionalData(kind: OptionalDataKind): Promise<void> {
         script.src = descriptor.getAttribute("src") ?? "";
         timer = setTimeout(() => finish(new Error("数据下载超时，请重试")), 15000);
         document.head.appendChild(script);
+    }).catch((error: unknown) => {
+        delete optionalDataLoads[kind];
+        throw error;
     });
     optionalDataLoads[kind] = pending;
     return pending;

@@ -144,6 +144,8 @@ jobs:
         run: |
           changes=$(node scripts/benchmarks/public-scores.js summary --output "$SUMMARY" | sed -n 's/^changes=//p')
           if [ "${changes:-0}" -eq 0 ]; then echo "公开评测无变化"; exit 0; fi
+          # 基于 origin/main 独立切分支，避免同轮 rates/news 候选未合入时与评测 PR 耦合。
+          git checkout -B automation/benchmarks origin/main
           npm run benchmark:publish -- --input data/audit/benchmark-sources/latest.json \
             --reviewer "GitHub Actions 每日采集（待维护者复核）" \
             --reason "固定官方榜单自动采集，原始下载哈希已校验；新增、变化与撤回由维护者在 PR 中逐榜核对后合并"

@@ -1,5 +1,30 @@
 const { test, expect } = require("@playwright/test");
 
+test("mobile picker can look up Ultrafast, Google and xAI without changing the active filters", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto("/?budget=200&region=cn&tool=codex&task=hard#quick");
+  const original = page.url();
+  const guide = page.locator("#quick details").filter({ has: page.getByText("按厂商查看选档建议", { exact: true }) });
+  await guide.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  const vendor = guide.getByLabel("厂商", { exact: true });
+  const plan = guide.getByLabel("套餐", { exact: true });
+  await plan.selectOption("plan-0013");
+  const decision = guide.locator('[aria-live="polite"]');
+  await expect(decision).toContainText("$300");
+  await expect(decision).toContainText("订阅额度按标准模式的 8 倍消耗");
+  await expect(decision).toContainText("高于当前月预算");
+  await vendor.selectOption("Google");
+  await plan.selectOption("plan-0246");
+  await expect(decision).toContainText("2 TB");
+  await vendor.selectOption("xAI");
+  await plan.selectOption("plan-0215");
+  await expect(decision).toContainText("第三方模型");
+  await expect(decision.locator("li")).toHaveCount(3);
+  expect(page.url()).toBe(original);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 for (const width of [375, 1280]) {
   test(`${width}px Claude Code native reference follows budget while compatible main stays domestic`, async ({ page }) => {
     await page.setViewportSize({ width, height:900 });
@@ -10,12 +35,15 @@ for (const width of [375, 1280]) {
     const own = page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0004"])');
     await expect(own.locator(".qc-title-label")).toHaveText("Anthropic 国际参考");
     await expect(own.locator(".qc-value")).toContainText("$200");
-    await expect(own.locator(".qc-reasons")).toContainText("当前地区不符合");
+    await expect(own.locator(".qc-plan")).toContainText(/Ultra.*Max 20x/i);
+    await expect(own.locator(".qc-reasons")).toContainText(/地区.*(?:不符|仅供参考)|地区外/);
+    await expect(own.locator(".qc-reasons")).toContainText(/验证/);
     await expect(own.locator(".qc-tiers")).toBeHidden();
     await own.locator(".qc-details > summary").click();
     await expect(own.locator(".qc-tiers")).toBeVisible();
     await expect(own.locator(".qc-tiers tbody tr")).toHaveCount(3);
-    await expect(own.locator(".qc-tiers tr.is-current")).toContainText("20× Pro");
+    await expect(own.locator(".qc-tiers tr.is-current")).toContainText(/10\s*[×x倍]/i);
+    await expect(own.locator(".qc-tiers tr.is-current")).toContainText("周");
     await expect(own.locator(".qc-tiers tr.is-current")).toContainText("当前参考");
     for (const element of [main.locator(".qc-reasons"), own.locator(".qc-reasons"), own.locator(".qc-tiers")]) {
       const bounds = await element.boundingBox();
@@ -28,7 +56,8 @@ for (const width of [375, 1280]) {
     await budget.getByRole("radio", { name:"≤ ¥500", exact:true }).click();
     const affordable = page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0002"])');
     await expect(affordable.locator(".qc-value")).toContainText("$20");
-    await expect(affordable.locator(".qc-reasons")).toContainText("预算内按任务与公开额度");
+    await expect(affordable.locator(".qc-reasons")).toContainText(/预算内|符合预算/);
+    await expect(affordable.locator(".qc-reasons")).toContainText(/地区.*(?:不符|仅供参考)|地区外/);
     await expect(affordable.locator(".qc-title-label")).toHaveText("Anthropic 国际参考");
     await expect(page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0004"])')).toHaveCount(0);
     await expect(page).toHaveURL((url) => url.searchParams.get("budget") === "500"

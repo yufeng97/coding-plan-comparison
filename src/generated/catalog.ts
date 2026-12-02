@@ -37,7 +37,7 @@ const MODEL_ROLES: ModelRole[] = [
         reason: "复杂任务可用，官方没有单列可折算的 5 小时 tokens", asOf: "2026-09-30" },
     { id: "kimi-k3", name: "Kimi K3", re: /kimi\s*[- ]?k3|(?:^|[^a-z0-9])k3(?:[^a-z0-9]|$)/i, task: "hard", burn: "fast", band: "B",
         reason: "国内复杂任务的主力之一，和同套餐里的小模型共用窗口", asOf: "2026-09-30" },
-    { id: "glm-5", name: "GLM-5.3", re: /glm-?\s*5(?:\.\d+)?(?![\w.-]*flash)/i, task: "hard", burn: "fast", band: "B",
+    { id: "glm-5", name: "GLM-5.3", re: /glm-?\s*5(?:\.\d+)?(?![\w.\s-]*flash)/i, task: "hard", burn: "fast", band: "B",
         reason: "复杂任务用这一档，Flash 只是同一窗口里更省额度", asOf: "2026-09-30" },
     { id: "deepseek-pro", name: "DeepSeek Pro", re: /deepseek[\w.\s/-]*pro/i, task: "hard", burn: "fast", band: "B",
         reason: "复杂任务可用，Flash 是同套餐里的慢烧档", asOf: "2026-09-30" },
@@ -75,18 +75,28 @@ const MODEL_ROLES: ModelRole[] = [
 /** @param {string | null | undefined} text @returns {ModelRole[]} */
 function matchModelRoles(text: string | null | undefined): ModelRole[] {
     const raw = String(text || "");
-    const blockedA = /不含旗舰/.test(raw);
-    const denied = [...raw.matchAll(/不(?:含|支持|包含|提供)\s*([^。；;，,（）]+)/g)].map((m) => m[1]);
+    /* 仅某速度/预览模式（如 fast）下线的括号说明，不否定基础模型本身；先剥离已过期下线条款再匹配角色，避免旧版下线误伤同系列新版模型。 */
+    const noModeNotes = raw.replace(/[（(]\s*(?:fast|standard|ultrafast|turbo|preview)\b[^）)]*[）)]/gi, "");
+    const withoutItemSunsets = noModeNotes.replace(/[^。；;、，,]+?[（(][^）)]*(?:已)?于\s*(\d{4}-\d{2}-\d{2})\s*(?:结束|停止|下线|终止|到期)[^）)]*[）)]/g, (m, date) => (date < META.updated ? "" : m));
+    const active = withoutItemSunsets
+        .split(/(?<=[。；;])/)
+        .filter((clause) => {
+        const m = clause.match(/(?:的免费访问计划|访问计划|免费访问|免费额度|支持)?(?:已)?于\s*(\d{4}-\d{2}-\d{2})\s*(?:结束|停止|下线|终止|到期)/);
+        return !(m && m[1] < META.updated);
+    })
+        .join("");
+    const blockedA = /不含旗舰/.test(active);
+    const denied = [...active.matchAll(/不(?:含|支持|包含|提供)\s*([^。；;，,（）]+)/g)].map((m) => m[1]);
     return MODEL_ROLES.filter((role) => {
-        if (!role.re.test(raw))
+        if (!role.re.test(active))
             return false;
         if (blockedA && role.band === "A")
             return false;
         if (denied.some((part) => role.re.test(part)))
             return false;
-        if (role.id === "claude-opus" && /不含[^。；;]{0,16}opus/i.test(raw))
+        if (role.id === "claude-opus" && /不含[^。；;]{0,16}opus/i.test(active))
             return false;
-        if (role.id === "claude-fable" && /fable[^。；;]{0,48}需\s*usage\s*credits/i.test(raw))
+        if (role.id === "claude-fable" && /fable[^。；;]{0,48}需\s*usage\s*credits/i.test(active))
             return false;
         return true;
     });
@@ -168,14 +178,38 @@ function isRelay(p: Plan | null | undefined) { return !!p && RELAY_VENDORS.has(p
 /* 自带编程入口。英文 Desktop / CLI 与「桌面 / 客户端」同样算；兼容端点、协议、框架不算。 */
 const OWN_CLIENT_RE = /IDE|客户端|桌面|\bDesktop\b|网页|VS Code|插件|编辑器|\bCLI\b|终端/i;
 const OWN_CLIENT_EXCLUDE_RE = /协议|框架|端点|兼容/;
+/* 旧分享链接按「厂商|当时的档名」定位。改名后仍指向同一订阅。 */
+/** @type {Map<string, string>} */
+const LEGACY_PLAN_IDS: Map<string, string> = new Map([
+    ["Anthropic|Claude Max 5x", "plan-0003"],
+    ["Anthropic|Claude Max 20x", "plan-0004"],
+]);
+/** @type {Map<string, Plan>} */
+const PLAN_ID_INDEX: Map<string, Plan> = new Map();
 /* 只有「同上」按位置继承；点名的档位先按名称/fieldRefs 找，追加权益原样保留。
    循环引用返回空串，让校验器报错，而非把未解析的「同」文案当成可用字段。 */
 /** @param {PlanRef | null | undefined} ref @returns {Plan | null} */
 function findPlanReference(ref: PlanRef | null | undefined): Plan | null {
-    if (typeof ref === "string")
+    if (PLAN_ID_INDEX.size !== PLANS.length) {
+        PLAN_ID_INDEX.clear();
+        for (const p of PLANS)
+            PLAN_ID_INDEX.set(p.id, p);
+    }
+    if (typeof ref === "string") {
+        const hit = PLAN_ID_INDEX.get(ref);
+        if (hit && hit.id === ref)
+            return hit;
         return PLANS.find((p) => p.id === ref) || null;
-    if (Array.isArray(ref) && ref.length === 2)
-        return PLANS.find((p) => p.vendor === ref[0] && p.plan === ref[1]) || null;
+    }
+    if (Array.isArray(ref) && ref.length === 2) {
+        const legacyId = LEGACY_PLAN_IDS.get(ref.join("|"));
+        if (legacyId) {
+            const hit = PLAN_ID_INDEX.get(legacyId);
+            if (hit && hit.id === legacyId)
+                return hit;
+        }
+        return PLANS.find((p) => p.id === legacyId || (p.vendor === ref[0] && p.plan === ref[1])) || null;
+    }
     return null;
 }
 /** @param {Plan | null | undefined} p @param {PlanTextField} key @param {Set<Plan>} [seen] @returns {string} */
@@ -279,23 +313,23 @@ const PLANS: Plan[] = [
         note: "免费档不可用 Claude Code，不列入免费 Coding 入口",
         url: "https://claude.com/pricing" },
     { id: "plan-0002", vendor: "Anthropic", plan: "Claude Pro", cat: "official", region: "intl", priceM: 20, priceY: 16.67, annualTotal: 200, cur: "USD", seat: false,
-        windowPeriod: "5h",
-        quota: "≥5× Free 用量/5h + 每周上限；Claude Code 与聊天共享用量池",
+        windowPeriod: "5h", quotaSharing: "shared",
+        quota: "Claude Code 与聊天共享 5 小时和每周额度，实际用量随所用模型、对话长度和文件大小变化",
         models: "Claude Opus 5.5 / Sonnet 5.5 / Haiku 4.5（Fable 5.1 需 usage credits）",
         tools: "Claude Code（CLI/IDE）、Claude 全平台应用",
-        note: "年付 $200/年（官方标 $17/月）；超额可购 Fable usage credits",
+        note: "年付 $200/年（官方标 $17/月）。用完订阅额度后可等待恢复，也可启用 usage credits 按实际用量另付",
         url: "https://claude.com/pricing" },
-    { id: "plan-0003", vendor: "Anthropic", plan: "Claude Max 5x", cat: "official", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
-        windowPeriod: "5h",
-        quota: "5× Pro 用量/5h + 每周上限；另含每月 $100 Claude Platform API 赠额（不用于交互式 Claude Code，不结转）",
-        models: "Claude Opus 5.5 / Sonnet 5.5 / Haiku 4.5（Fable 5.1 占每周限额 50%）",
+    { id: "plan-0003", vendor: "Anthropic", plan: "Claude Max（原 Max 5x）", cat: "official", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
+        windowPeriod: "5h", quotaSharing: "shared",
+        quota: "5 小时和每周额度均为 5× Pro，Claude Code 与聊天共享额度；另含每月 $100 Claude Platform API 赠额，仅用于平台 API，当月有效",
+        models: "Claude Opus 5.5 / Sonnet 5.5 / Haiku 4.5（Fable 5.1 最多可用每周额度的 50%）",
         tools: "Claude Code、Claude 全平台应用",
         note: "仅月付；高峰期优先访问",
         url: "https://claude.com/pricing" },
-    { id: "plan-0004", fieldRefs: { "models": "plan-0003" }, vendor: "Anthropic", plan: "Claude Max 20x", cat: "official", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: false,
-        windowPeriod: "5h",
-        quota: "20× Pro 用量/5h + 每周上限；另含每月 $200 Claude Platform API 赠额（不用于交互式 Claude Code，不结转）",
-        models: "同 Max 5x",
+    { id: "plan-0004", fieldRefs: { "models": "plan-0003" }, vendor: "Anthropic", plan: "Claude Ultra（原 Max 20x）", cat: "official", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: false,
+        windowPeriod: "week", quotaSharing: "shared",
+        quota: "每周额度为 10× Pro，Claude Code 与聊天共享额度。已验证账户免 5 小时上限，待验证账户仍有临时限额；另含每月 $200 Claude Platform API 赠额，仅用于平台 API，当月有效",
+        models: "同 Max 档",
         tools: "Claude Code、Claude 全平台应用",
         note: "官方帮助文档确认 $200/月（网页订阅），仅月付；移动端及税费可能不同",
         url: "https://claude.com/pricing" },
@@ -341,14 +375,14 @@ const PLANS: Plan[] = [
         quota: "目前没有五小时上限；具体用量与重置时间见账户用量页。",
         models: "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
         tools: "Codex 全端 + 云 VM 任务",
-        note: "官方页标 From $100/month，实际 $100/$200/$500 三档；此前的 5x/20x 倍率口径官方页已不再标注",
+        note: "Codex 定价页未列 $100 与 $200 两档的固定用量倍率。偶尔用尽订阅额度时可加购 ChatGPT credits",
         url: "https://learn.chatgpt.com/docs/pricing" },
     { id: "plan-0012", fieldRefs: { "models": "plan-0011", "quota": "plan-0011" }, vendor: "OpenAI", plan: "ChatGPT Pro（$200）", cat: "official", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: false,
         windowPeriod: "none",
         quota: "目前没有五小时上限；具体用量与重置时间见账户用量页。",
         models: "同 Pro $100；Ultrafast（GPT-6.2 Sol）。",
         tools: "Codex 全端 + 云 VM 任务",
-        note: "官方定价文档确认 $200/月；具体额度以用量仪表盘为准",
+        note: "Codex 定价页未列本档相对 $100 档的固定用量倍率。可结合账户列出的权益与实际加购费用判断是否升级",
         url: "https://learn.chatgpt.com/docs/pricing" },
     { id: "plan-0013", fieldRefs: { "models": "plan-0011", "quota": "plan-0012" }, vendor: "OpenAI", plan: "ChatGPT Pro（$500）", cat: "official", region: "intl", priceM: 500, priceY: null, cur: "USD", seat: false,
         windowPeriod: "none",
@@ -381,19 +415,19 @@ const PLANS: Plan[] = [
         models: "Gemini 应用、Google Antigravity 和 Google AI Studio 可用 Gemini 4 Neon。",
         tools: "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules",
         note: "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；Gemini 4 Argon 只在 Gemini 应用与搜索 AI 模式中提供，Antigravity 与 API 不含",
-        url: "https://one.google.com/about/google-ai-plans/" },
+        url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
     { id: "plan-0018", fieldRefs: { "tools": "plan-0017" }, vendor: "Google", plan: "Google AI Ultra（5x）", cat: "official", region: "intl", priceM: 99.99, priceY: null, cur: "USD", seat: false,
         quota: "约 5× Pro 限额；更高 AI Studio / Antigravity / Jules 限额",
         models: "Gemini 4 Carbon（Gemini 应用与 Search AI Mode）；Google AI Studio 与 Antigravity 可用 Gemini 4 Neon。",
         tools: "同 Pro 档且限额更高",
-        note: "2026-05-19 I/O 起 $249.99 降至 $99.99；20TB 存储；Gemini 4 Argon 可在 Antigravity app、CLI 与 IDE 扩展使用（独立 Antigravity IDE 不支持）",
-        url: "https://one.google.com/about/google-ai-plans/" },
+        note: "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数",
+        url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
     { id: "plan-0019", fieldRefs: { "models": "plan-0018", "tools": "plan-0018" }, vendor: "Google", plan: "Google AI Ultra（20x）", cat: "official", region: "intl", priceM: 199.99, priceY: null, cur: "USD", seat: false,
         quota: "最高 20× 限额",
         models: "同 Google AI Ultra（5x）；Project Genie（受支持地区与账户条件限制）。",
         tools: "同 Ultra 5x",
         note: "30TB 存储、$100/月 GCP credits",
-        url: "https://one.google.com/about/google-ai-plans/" },
+        url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
     { id: "plan-0020", vendor: "Google", plan: "Gemini CLI / Code Assist 个人免费版（已下架）", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
         quota: "历史个人免费额度已停止用于 Code Assist IDE 扩展和 Gemini CLI 的个人订阅登录。",
         models: "Gemini 3 系列（1M token 上下文）",
@@ -412,6 +446,35 @@ const PLANS: Plan[] = [
         tools: "IDE 插件、Gemini CLI、Agent Mode、企业管理",
         note: "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。",
         url: "https://docs.cloud.google.com/gemini/docs/codeassist/sunset", renewalOnly: true },
+    { id: "plan-0243", vendor: "Google", plan: "Antigravity Free", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
+        windowPeriod: "week", codingSurface: true, ownClient: true,
+        modelExcludes: ["Claude Sonnet 4.6", "Claude Opus 4.6", "GPT-OSS-120b"],
+        quota: "基础额度按周刷新，消耗量随任务复杂度而变",
+        models: "Gemini 3.8 Flash。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束",
+        tools: "Antigravity 桌面应用、CLI、IDE 扩展和编辑器补全",
+        note: "面向支持地区的个人 Google 账户，$0/月。付费 Pro 可提高编程额度",
+        url: "https://antigravity.google/pricing" },
+    { id: "plan-0244", vendor: "Google", plan: "Gemini Enterprise Standard", cat: "cloud", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
+        windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
+        quota: "每席每月计入 $10 的第一方 Gemini 开发工具额度，按滚动七天在团队共享。允许超额时按量付费，合作方模型需另付",
+        models: "Gemini 4 Argon、Gemini 3.8 Flash 等第一方模型",
+        tools: "Antigravity 桌面应用、CLI、IDE 扩展和 Android Studio，管理员可配置开发工具权限",
+        note: "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，免费试用不含开发工具。特定市场还有 Standard Emerging Market，需向 Google 确认资格，其开发工具按量计费，无附赠额度",
+        url: "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview" },
+    { id: "plan-0245", vendor: "Google", plan: "Gemini Enterprise Plus", cat: "cloud", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
+        windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
+        quota: "每席每月计入 $15 的第一方 Gemini 开发工具额度，按滚动七天在团队共享。允许超额时按量付费，合作方模型需另付",
+        models: "Gemini 4 Argon、Gemini 3.8 Flash 等第一方模型",
+        tools: "Antigravity 桌面应用、CLI、IDE 扩展和 Android Studio，管理员可配置开发工具权限",
+        note: "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，免费试用不含开发工具。每席含 75 GiB 数据索引空间，Standard 为 30 GiB",
+        url: "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview" },
+    { id: "plan-0246", vendor: "Google", plan: "Google AI Plus（2 TB）", cat: "official", region: "intl", priceM: 9.99, priceY: null, cur: "USD", seat: false,
+        windowPeriod: "week", codingSurface: false,
+        quota: "Gemini 应用用量是免费版的 2 倍。Antigravity 沿用个人免费版的基础周额度",
+        models: "Gemini 应用与 Deep Research。Antigravity 的模型与个人免费版相同",
+        tools: "Gemini 应用、Search AI 功能。Antigravity 可使用免费档的编程入口",
+        note: "美国 $9.99/月，含 2 TB 云存储。额外空间和其他 Google 服务福利适合需要扩容的用户，提高 Antigravity 限额需选 Pro 或 Ultra",
+        url: "https://one.google.com/about/plans?gl=US&hl=en" },
     { id: "plan-0023", vendor: "xAI", plan: "Grok Free", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false, freeCodingEntry: false,
         quota: "约 10 prompts / 2 小时（第三方观察口径）",
         models: "Grok 4.3（受限）",
@@ -459,7 +522,7 @@ const PLANS: Plan[] = [
         windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
         quota: "基准额度（Base）：Grok 与 Cursor 共享每周第一方用量池；用尽后可预充值续用或等每周刷新",
         models: "仅 Grok 模型（Grok 4.5–4.7）；不提供第三方模型",
-        tools: "Cursor IDE / CLI、Grok Build、Grok Chat/Voice/Imagine、Grok API、grok.com、X app",
+        tools: "Cursor IDE / CLI、Grok Build、Grok Chat/Voice/Imagine、Grok API（按模型费率另计，独立于订阅周额度）、grok.com、X app",
         note: "2026-10-12 推出；年付 $80（官方标 $7/月）；不含 Grok Bot、云端 Agent 与 Bugbot；X 认证标记等权益需关联个人 X 账户；标价不含税",
         url: "https://docs.x.ai/x-subscription/pricing" },
     { id: "plan-0215", vendor: "xAI", plan: "X Subscription Premium", cat: "official", region: "intl", priceM: 30, priceY: 25, annualTotal: 300, cur: "USD", seat: false,
@@ -488,21 +551,21 @@ const PLANS: Plan[] = [
         quota: "每席额度同个人 Premium（4× Plus），每席独立周池、席间不共享；团队共享预充值余额",
         models: "同个人 Premium",
         tools: "同个人 Premium，另含 SAML/OIDC SSO、集中计费与用量分析、团队隐私设置",
-        note: "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型请求另加 Cursor Token Rate $0.25/百万 tokens（Grok、Composer 等第一方模型免收）；席位档可混搭；标价不含税",
+        note: "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型从首次调用起按 API 牌价另付。符合条件的第三方请求再加 $0.25/百万 tokens。所有价格层缓存读取价均低于 $0.10/百万 tokens 的第三方模型，以及 Grok、Composer 等第一方模型，免收这笔附加费；席位档可混搭；标价不含税",
         url: "https://docs.x.ai/x-subscription/pricing" },
     { id: "plan-0219", fieldRefs: { "models": "plan-0215", "tools": "plan-0215" }, vendor: "xAI", plan: "X Subscription Teams（Super 席位）", cat: "team", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: true,
         windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
         quota: "每席额度同个人 Super（15× Plus），每席独立周池、席间不共享；高峰优先；团队共享预充值余额",
         models: "同个人 Premium",
         tools: "同个人 Premium，另含 SAML/OIDC SSO、集中计费与用量分析、团队隐私设置",
-        note: "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型请求另加 Cursor Token Rate $0.25/百万 tokens（Grok、Composer 等第一方模型免收）；席位档可混搭；标价不含税",
+        note: "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型从首次调用起按 API 牌价另付。符合条件的第三方请求再加 $0.25/百万 tokens。所有价格层缓存读取价均低于 $0.10/百万 tokens 的第三方模型，以及 Grok、Composer 等第一方模型，免收这笔附加费；席位档可混搭；标价不含税",
         url: "https://docs.x.ai/x-subscription/pricing" },
     { id: "plan-0220", fieldRefs: { "models": "plan-0215", "tools": "plan-0215" }, vendor: "xAI", plan: "X Subscription Teams（Ultra 席位）", cat: "team", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: true,
         windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
         quota: "每席额度同个人 Ultra（50× Plus），每席独立周池、席间不共享；团队共享预充值余额",
         models: "同个人 Premium",
         tools: "同个人 Premium，另含 SAML/OIDC SSO、集中计费与用量分析、团队隐私设置",
-        note: "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型请求另加 Cursor Token Rate $0.25/百万 tokens（Grok、Composer 等第一方模型免收）；席位档可混搭；标价不含税",
+        note: "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型从首次调用起按 API 牌价另付。符合条件的第三方请求再加 $0.25/百万 tokens。所有价格层缓存读取价均低于 $0.10/百万 tokens 的第三方模型，以及 Grok、Composer 等第一方模型，免收这笔附加费；席位档可混搭；标价不含税",
         url: "https://docs.x.ai/x-subscription/pricing" },
     { id: "plan-0028", vendor: "Mistral", plan: "Mistral Vibe Free", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
         quota: "受限编码会话（Vibe）；含 $10/月 API credits",
@@ -993,13 +1056,13 @@ const PLANS: Plan[] = [
         tools: "Cursor IDE",
         note: "已并入 X Subscription Free（Cursor 编程 Agent 入门额度），见该条",
         url: "https://cursor.com/pricing", sameAs: "plan-0213" },
-    { id: "plan-0097", vendor: "Cursor", plan: "Start（印度专属）", cat: "tool", region: "intl", priceM: 649, priceY: null, cur: "INR", seat: false,
+    { id: "plan-0097", vendor: "Cursor", plan: "Start（印度专属，老用户续费）", cat: "tool", region: "intl", priceM: 649, priceY: null, cur: "INR", seat: false,
         windowPeriod: "month", purchaseCountries: ["IN"],
         quota: "仅 Cursor Models 池（月度重置）；无 Other Models 池、Bugbot、Auto 与按需加购",
-        models: "Grok 4.5–4.7（含 Fast/500K 变体）、Composer 2.5（含 Fast）",
-        tools: "Cursor IDE",
-        note: "印度专属；₹649/月含税，按 INR 原币记录，不能把近似美元换算当官方报价",
-        url: "https://cursor.com/docs/models-and-pricing" },
+        models: "Grok 4.5–4.7（固定中等推理、标准速度）、Composer 2.5（标准速度）",
+        tools: "Cursor IDE、Cloud Agents、Cursor for iOS",
+        note: "仅印度原订阅者可续用，₹649/月含税，以 INR 结算。新用户从 X Subscription 选择。",
+        url: "https://cursor.com/docs/account/pricing/legacy-cursor-plans", renewalOnly: true },
     { id: "plan-0098", vendor: "Cursor", plan: "Pro（老用户续费）", cat: "tool", region: "intl", priceM: 20, priceY: 16, cur: "USD", seat: false,
         quotaSharing: "separate",
         quota: "双池：Cursor Models 池（Grok 4.5–4.7、Composer 2.5 大额）+ Other Models 池（第三方按牌价折算）；Tab 无限；超额按 API 牌价按需付费",
@@ -1772,7 +1835,7 @@ const PLANS: Plan[] = [
         quota: "有限访问地区每日 5 小时，VPN 或代理每日 4 小时；实验模型不扣小时。1 小时 = 5 Freebucks。",
         models: "DeepSeek V4.1 Flash 实验变体和 Flash Fast 适用于完整及有限访问。GPT-6 Luna 在新账户上可能需要付费；Muse Spark 1.3 适用于付费档。",
         tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
-        note: "含模型费用，无需 API key；连接外部 Claude Code/Codex 账户的模型另由原订阅承担。官方 README 说明消息/轨迹/文件可能用于广告个性化，带训练标记模型另有内容使用条件。隐私页 10-13 更新版本于 11-12 生效，仅作预告；旧文章与当前 README 额度不同，以实际地区/客户端为准。",
+        note: "含模型费用，无需 API key；连接外部 Claude Code/Codex 账户的模型另由原订阅承担。官方 README 说明消息/轨迹/文件可能用于广告个性化，带训练标记模型另有内容使用条件。隐私页 10-13 更新版本原定于 11-12 生效，最新条款与额度以实际地区/客户端为准。",
         url: "https://freebuff.com/" },
     { id: "plan-0226", vendor: "Kimchi", plan: "Open source（BYOK）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
         codingSurface: true, ownClient: true, includedModelQuota: false, modelAccess: "byok", windowPeriod: "unknown", quotaSharing: "unknown",
@@ -1870,8 +1933,14 @@ const MAINLAND_ACCESS: MainlandAccess[] = [
         evidence: "官方支持国家与地区列表不含中国大陆、香港和澳门；Claude 应用与 API 只在列出的地区提供，未列出即不支持。" },
     { vendor: "OpenAI", status: "unsupported", checkedAt: "2026-10-10", url: "https://developers.openai.com/api/docs/supported-countries",
         evidence: "官方支持国家与地区列表不含中国大陆、香港和澳门；页面写明在列表以外访问或提供访问其服务，账号可能被封禁或暂停。" },
-    { vendor: "Google", planIds: ["plan-0016", "plan-0017", "plan-0018", "plan-0019"], status: "unsupported", checkedAt: "2026-10-10", url: "https://support.google.com/googleone/answer/16476811?hl=en",
-        evidence: "Google AI Plus、AI Pro、AI Ultra 会员的可购地区列表都不含中国大陆（香港、澳门在列）；Gemini 网页版在中国大陆只开放 Workspace 账号。" },
+    { vendor: "Google", planIds: ["plan-0016", "plan-0246"], status: "unsupported", checkedAt: "2026-11-06", url: "https://support.google.com/googleone/answer/16548195?hl=en",
+        evidence: "Google One 要求 400 GB 和 2 TB 的 AI Plus 订阅者居住在支持地区，中国大陆未列入清单。" },
+    { vendor: "Google", planIds: ["plan-0017"], status: "unsupported", checkedAt: "2026-11-06", url: "https://support.google.com/googleone/answer/16476811?hl=en",
+        evidence: "Google One 列出的 AI Pro 订阅地区未含中国大陆。帮助页列有 5 TB 与 10 TB 两种存储容量。" },
+    { vendor: "Google", planIds: ["plan-0018", "plan-0019"], status: "unsupported", checkedAt: "2026-11-06", url: "https://support.google.com/googleone/answer/16476748?hl=en",
+        evidence: "Google One 列出的 AI Ultra 订阅地区未含中国大陆。" },
+    { vendor: "Google", planIds: ["plan-0243"], status: "unsupported", checkedAt: "2026-11-06", url: "https://antigravity.google/docs/faq/",
+        evidence: "个人账户须年满 18 岁并关联 Antigravity 支持的国家或地区。中国大陆未列入支持地区。" },
     { vendor: "Cursor", status: "restricted", checkedAt: "2026-10-10", url: "https://cursor.com/docs/account/regions",
         evidence: "官方说明部分模型供应商有地区限制，受限地区不能使用其模型，自备 API Key 也可能失败；Anthropic、OpenAI、Google 的支持地区都不含中国大陆。" },
     { "vendor": "Meta", "status": "unsupported", "checkedAt": "2026-10-26", "url": "https://dev.meta.ai/legal/geographic-use-policy", "evidence": "10-26 重读官方地理政策（页面仍为10-12版），中国含香港、澳门仍列受限地区；Muse Code订阅文档直接说明服务受同一Model API条款约束。" },
@@ -2563,22 +2632,22 @@ const ESTIMATES: QuotaRow[] = [
         tps: "~100(估)", method: "实测+反推", confidence: "低",
         note: "社区实测 10–45 prompts/5h（约 30–60K tokens/prompt）；毛利反推 $20×3–10x÷$2.23/M ≈ 27–90M/月，取交集",
         source: "portkey.ai / morphllm.com" },
-    { vendor: "Anthropic", plan: "Claude Max 5x", ver: "—", model: "Claude Sonnet 5",
+    { vendor: "Anthropic", plan: "Claude Max（原 Max 5x）", ver: "—", model: "Claude Sonnet 5",
         region: "intl",
         ref: "plan-0003",
         wkLowM: 25, wkHighM: 100,
         apiIn: 2, apiOut: 10, apiCache: 0.2,
         tps: "~100(估)", method: "倍率推算", confidence: "低",
-        note: "官方口径 5× Pro 用量，按 Pro 估算区间等比放大",
+        note: "按 Pro 的社区周用量估计乘以官方周额度倍率 5 推算，实际可用 tokens 随模型和任务变化",
         source: "claude.com/pricing" },
-    { vendor: "Anthropic", plan: "Claude Max 20x", ver: "—", model: "Claude Sonnet 5",
+    { vendor: "Anthropic", plan: "Claude Ultra（原 Max 20x）", ver: "—", model: "Claude Sonnet 5",
         region: "intl",
         ref: "plan-0004",
-        wkLowM: 100, wkHighM: 400,
+        wkLowM: 50, wkHighM: 200,
         apiIn: 2, apiOut: 10, apiCache: 0.2,
         tps: "~100(估)", method: "倍率推算", confidence: "低",
-        note: "官方口径 20× Pro；社区实测约 200–900 prompts/5h",
-        source: "portkey.ai" },
+        note: "按 Pro 的社区周用量估计乘以官方周额度倍率 10 推算。已验证账户免 5 小时上限，待验证账户仍有临时限额",
+        source: "claude.com/pricing" },
     { vendor: "OpenAI", plan: "ChatGPT Plus", ver: "—", model: "GPT-6 Sol",
         region: "intl",
         ref: "plan-0010",
@@ -2645,11 +2714,11 @@ const ESTIMATES: QuotaRow[] = [
         source: "devin.ai/pricing" },
     { vendor: "Google", plan: "Google AI Pro", ver: "—", model: "Gemini 3.1 Pro",
         region: "intl",
-        ref: "plan-0017",
+        ref: "plan-0017", windowPeriod: "unknown",
         wkLowM: 5, wkHighM: 18,
         apiIn: 2, apiOut: 12, apiCache: 0.2,
         tps: "~150(估)", method: "毛利反推", confidence: "低",
-        note: "官方仅称 4× Gemini 访问；按 Gemini 3.1 Pro 混合价 $2.63/M 估算",
+        note: "历史估算按 Gemini 应用用量和 Gemini 3.1 Pro 混合价 $2.63/M 反推周用量。Antigravity 另有 5 小时窗口，此估算无法推导该窗口的 token 数",
         source: "one.google.com" },
     { vendor: "Factory (Droid)", plan: "Droid Pro", ver: "—", model: "Claude Sonnet 5",
         region: "intl",
@@ -3368,6 +3437,151 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "10-12历史公告确认Wonder API/Muse Code与Full订阅入口；核查日不作新品或GA发布日期。",
             "checkedAt": "2026-10-26"
         },
+        "claude-personal-pricing-20261106": {
+            "url": "https://claude.com/pricing",
+            "evidence": "美国网页个人档 Pro 月付 $20 或年付 $200，Max 月付 $100，Ultra 月付 $200。Max 每 5 小时和每周均为 Pro 的 5 倍，Ultra 每周为 Pro 的 10 倍。Max、Ultra 每月另有 $100、$200 平台 API 赠额。",
+            "checkedAt": "2026-11-06"
+        },
+        "claude-code-limits-20261106": {
+            "url": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan",
+            "evidence": "Claude 对话与 Claude Code 的活动计入同一订阅用量。Pro、Max 有 5 小时与每周上限，Ultra 未验证账户仍有临时限制。用量达到上限后可等待恢复，或启用另外计费的 usage credits。",
+            "checkedAt": "2026-11-06"
+        },
+        "claude-max-plan-20261106": {
+            "url": "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
+            "evidence": "Max（原 Max 5x）每月 $100，5 小时及每周用量均为 Pro 的 5 倍，还有单独的 Fable 周上限。",
+            "checkedAt": "2026-11-06"
+        },
+        "claude-ultra-plan-20261106": {
+            "url": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+            "evidence": "Max 20x 自动迁移至 Ultra，仍为每月 $200。Ultra 每周用量为 Pro 的 10 倍，已验证账户免 5 小时上限，待验证账户仍有临时限额，可在 Settings > Usage 查看状态。",
+            "checkedAt": "2026-11-06"
+        },
+        "openai-codex-pricing-20261106": {
+            "url": "https://learn.chatgpt.com/docs/pricing",
+            "evidence": "个人订阅月费为 Plus $20、Pro $100/$200/$500。Plus 的 GPT-6.1 Sol 每 5 小时约 15–160 条本地消息是估算，本地与云任务共用额度，且可能受每周限额影响。Pro 当前无 5 小时上限，本页未列 $100 与 $200 的固定 Codex 用量倍率。Plus、Pro 达到限额后均可加购 ChatGPT credits；剩余额度和重置时间可查看用量仪表盘或 Codex CLI 的 /status。",
+            "checkedAt": "2026-11-06"
+        },
+        "openai-codex-speed-20261106": {
+            "url": "https://learn.chatgpt.com/docs/agent-configuration/speed",
+            "evidence": "以 ChatGPT 个人订阅登录 Codex 时，GPT-6 Astra 和 GPT-6.1 Sol 的 Ultrafast 资格仅随 Pro $500 提供。其他自助订阅加购 credits 也不会开通此速度模式。",
+            "checkedAt": "2026-11-06"
+        },
+        "openai-codex-pro-prices-20261106": {
+            "url": "https://learn.chatgpt.com/docs/pricing",
+            "evidence": "Codex 个人订阅列出 ChatGPT Plus $20/月，以及 $100、$200 和 $500 三个 Pro 月付价格。",
+            "checkedAt": "2026-11-06"
+        },
+        "openai-codex-ultrafast-20261106": {
+            "url": "https://learn.chatgpt.com/docs/agent-configuration/speed",
+            "evidence": "个人订阅中，Pro $500 可在 Codex 为 GPT-6 Astra 与 GPT-6.1 Sol 开启 Ultrafast。仅 Astra 公布 token 生成最高为 Standard 的 8 倍。先扣订阅用量，按标准速率的 8 倍计量，再使用已购 credits，按 6 倍计费。其他自助档即使加购 credits 也不会获得此模式。",
+            "checkedAt": "2026-11-06"
+        },
+        "xai-legacy-build-web-20261106": {
+            "url": "https://x.ai/news/grok-build-for-everyone",
+            "evidence": "xAI 宣布 Grok Build 的网页和移动版已从 SuperGrok Heavy 的早期测试扩至全部套餐，可制作、运行和分享应用。",
+            "checkedAt": "2026-11-06"
+        },
+        "xai-grok-bot-legacy-20261106": {
+            "url": "https://docs.x.ai/grok-bot/faq",
+            "evidence": "旧 Grok Bot 可关联个人 SuperGrok、SuperGrok Plus、SuperGrok Heavy 和 X Premium+，不能关联 Lite。旧自助 Grok Business 成员可用持有席位的 Grok 账户登录。关联多个符合条件的订阅时，取现有较高的 Bot 周额度。",
+            "checkedAt": "2026-11-06"
+        },
+        "cursor-legacy-plans-20261106": {
+            "url": "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+            "evidence": "Cursor 列出印度限定 Start 为仍可续用的历史档，每月 649 卢比含税，附带 Cloud Agents 和每月重置的 Cursor Models 额度。Grok 固定中等推理与标准速度，Composer 使用标准速度。该档无法开启 Fast、调用第三方模型或在额度用尽后加购用量。新客户使用 X Subscription。",
+            "checkedAt": "2026-11-06"
+        },
+        "xai-plan-api-pricing-20261106": {
+            "url": "https://x.ai/pricing",
+            "evidence": "xAI 将个人 Plus 标为每月 8 美元。付费订阅具备 Grok API 访问资格，API 调用按模型标准费率另计，不能使用 Grok 和 Cursor 共用的每周订阅额度。",
+            "checkedAt": "2026-11-06"
+        },
+        "cursor-team-model-fee-20261106": {
+            "url": "https://cursor.com/docs/account/teams/pricing",
+            "evidence": "团队在 Cursor 使用第三方模型时，从首次调用起按 API 牌价扣共享充值余额。符合计费条件的第三方请求另有每百万 token 0.25 美元的 Cursor 附加费；若某第三方模型在所有定价层的缓存读取价都严格低于每百万 token 0.10 美元，该模型免付 Cursor 附加费。第一方模型亦免附加费。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-us-20261106": {
+            "url": "https://gemini.google/us/subscriptions/?hl=en",
+            "evidence": "美国官网列个人免费版、400 GB AI Plus $4.99/月、Pro $19.99/月、Ultra 5x $99.99/月和 Ultra 20x $199.99/月。这里列的是常规月价，地区、学生试用等优惠另计。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-storage-20261106": {
+            "url": "https://one.google.com/about/plans?gl=US&hl=en",
+            "evidence": "美国 Google One 的可购套餐还列有 Google AI Plus（2 TB），$9.99/月，含 2 TB Gmail、Drive 和 Photos 存储。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-plus-20261106": {
+            "url": "https://support.google.com/googleone/answer/16882689?hl=en",
+            "evidence": "Plus 有 400 GB 与 2 TB 两种容量。2 TB 含 400 GB 的全部权益，另有储存和部分 Google 服务福利。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-one-20261106": {
+            "url": "https://one.google.com/about/google-ai-plans/?gl=US&hl=en",
+            "evidence": "对照表列出 Plus 两种容量、Pro 5 TB、Ultra 5x 20 TB、Ultra 20x 30 TB，以及相应开发工具访问级别。Pro 年价 $199.99。Pro 及两档 Ultra 每月的 Google Cloud credits 分别为 $10、$40、$100。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-antiprice-20261106": {
+            "url": "https://antigravity.google/pricing",
+            "evidence": "Individuals 工作入口 $0/月，提供编辑器补全和基础周限额。Google Cloud 组织可在 Gemini Enterprise Standard/Plus 用 Antigravity；该页只列两个版本整体从 $30/席/月起，未逐版列出单价。另有零固定席位费、用量另计的 PAYG。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-antiplans-20261106": {
+            "url": "https://antigravity.google/docs/plans/",
+            "evidence": "Pro 和 Ultra 有 5 小时与每周限制。其他账户按周重置基础额度。复杂任务消耗较多；Pro/Ultra 超额可另购 AI 点数。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-models-20261106": {
+            "url": "https://antigravity.google/docs/models/",
+            "evidence": "Antigravity 按 Free & AI Plus、Pro、Ultra 和 Enterprise 区分模型。各档可用 Gemini 3.8 Flash。付费 Pro、Ultra 与 Enterprise 支持 Gemini 4 Argon，普通 Pro 试用受限。Claude 的范围依套餐及试用资格而异。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-multiplier-20261106": {
+            "url": "https://antigravity.google/blog/changes-to-antigravity-plans/",
+            "evidence": "两档 Ultra 的 Antigravity Gemini 模型共享可用量分别为 Pro 的 5 倍和 20 倍，实际消耗依模型及 token 类型计；非 Gemini 模型仍有独立限额。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-jules-20261106": {
+            "url": "https://jules.google/docs/changelog",
+            "evidence": "2026-10-29 公告：Jules 可处理已有会话至 11 月 11 日，此后转只读，12 月 31 日关闭。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-cli-20261106": {
+            "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+            "evidence": "从 2026-06-18 起，个人免费、Google AI Pro/Ultra 旧 Gemini CLI 和 Code Assist IDE 插件停止接受使用个人订阅登录的请求。官方指向 Antigravity 产品。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-business-20261106": {
+            "url": "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview",
+            "evidence": "有效非试用的 Gemini Enterprise Standard、Plus，以及指定客户的 Standard Emerging Market 与 Pay-as-you-go 支持 Antigravity app、CLI、IDE 扩展和 Android Studio。须启用 Cloud Billing，并向开发者授予用户角色。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-credits-20261106": {
+            "url": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+            "evidence": "Standard/Plus 的开发工具额度分别按每席每月 $10/$15 计入滚动七天的项目共享池。Standard Emerging Market 的开发工具无随席额度。组织可开启按量超额并设置项目预算。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-editions-20261106": {
+            "url": "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
+            "evidence": "企业开发工具在 Standard、Plus 和按量版中提供；Business 和 Frontline 无该功能。合作方 Claude 模型由管理员启用后额外按量计费，包含额度仅适用于第一方 Gemini。Standard/Plus 每席数据索引分别为 30/75 GiB。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-sunset-20261106": {
+            "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+            "evidence": "Code Assist Standard/Enterprise 自 2026-10-09 停止接受新订阅。老客年约可续至 2027-01-31，月约可续至 2027-12-31。现有组织可在 2027-01-31 前添加席位。新购 Gemini Enterprise Standard/Plus 的开发工具改为 Antigravity。旧 Code Assist 只支持 Gemini 3.x 系列。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-oldprice-20261106": {
+            "url": "https://cloud.google.com/products/gemini/pricing",
+            "evidence": "单独的 Code Assist 旧定价按席计算。Standard 月付 $22.80、年约折合 $19/月，Enterprise 月付 $54、年约折合 $45/月。Enterprise 支持私有代码库定制。",
+            "checkedAt": "2026-11-06"
+        },
+        "google-picker-program-20261106": {
+            "url": "https://developers.google.com/profile/help/faq",
+            "evidence": "独立 Google Developer Program Premium 已停止新订及续订。原月约至 2026-10-18，年约最多至 2027-09-18。官方对新用户指向个人 Google AI Pro/Ultra 或面向组织的 Gemini Enterprise Standard/Plus。",
+            "checkedAt": "2026-11-06"
+        },
         "opencode-go-membership-20261130": {
             "url": "https://opencode.ai/docs/console/go/",
             "evidence": "Go 和 Go Plus 覆盖订阅者与工作区 API keys，其他成员使用免费模型或工作区余额。付费模型共享一个额度。官网列出区域和隐私设置条件，当前模型可从公开 models 接口查看。",
@@ -3969,30 +4183,33 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "与官方原币种标价核对；税费及地区实付以结账页为准。"
         },
         "plan:plan-0002": {
-            "status": "verified",
-            "checkedAt": "2026-10-13",
+            "status": "changed",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "claude-plans-20261013"
+                "claude-personal-pricing-20261106",
+                "claude-code-limits-20261106"
             ],
-            "reason": "定价页核对年付 $200（折 $16.67/月）与月付 $20 不变；Pro 不含 Max/Team 的月度 API 赠额。"
+            "reason": "官网列出月付 $20 或年付 $200；核实聊天与 Claude Code 共用 5 小时和周额度，补充超额付费选项。"
         },
         "plan:plan-0003": {
             "status": "changed",
-            "checkedAt": "2026-10-13",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "claude-plans-20261013",
-                "claude-api-credits-20261013"
+                "claude-personal-pricing-20261106",
+                "claude-code-limits-20261106",
+                "claude-max-plan-20261106"
             ],
-            "reason": "月价 $100 不变；补充 10-07 起逐步开放的每月 $100 Claude Platform API 赠额。"
+            "reason": "官方现名 Max，每月 $100。5 小时与每周额度均为 Pro 的 5 倍。"
         },
         "plan:plan-0004": {
             "status": "changed",
-            "checkedAt": "2026-10-13",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "claude-plans-20261013",
-                "claude-api-credits-20261013"
+                "claude-personal-pricing-20261106",
+                "claude-code-limits-20261106",
+                "claude-ultra-plan-20261106"
             ],
-            "reason": "月价 $200 不变；补充每月 $200 Claude Platform API 赠额。"
+            "reason": "原 Max 20x 自动迁移到 Ultra，网页月价 $200。每周为 Pro 的 10 倍，已验证账户免 5 小时限制。"
         },
         "plan:plan-0005": {
             "status": "changed",
@@ -4163,12 +4380,13 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0024": {
             "status": "unverified",
-            "checkedAt": "2026-10-13",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "xai-x-subscription-launch-20261013",
-                "xai-x-subscription-overview-20261013"
+                "xai-plan-api-pricing-20261106",
+                "xai-legacy-build-web-20261106",
+                "xai-grok-bot-legacy-20261106"
             ],
-            "reason": "官方 10-12 公告：原 SuperGrok 套餐不再接受新注册，现有用户可保留；本档历史价仍无官方公开金额，继续待核。"
+            "reason": "现行新购入口为 X Subscription。原 Lite 账户可用面向全档的网页 Build，无法关联 Grok Bot。本次没有可确认其网页续费金额的官方价目，历史价保留待核。"
         },
         "plan:plan-0025": {
             "status": "changed",
@@ -4190,12 +4408,13 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0027": {
             "status": "unverified",
-            "checkedAt": "2026-10-13",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "xai-x-subscription-launch-20261013",
-                "xai-x-subscription-overview-20261013"
+                "xai-plan-api-pricing-20261106",
+                "xai-legacy-build-web-20261106",
+                "xai-grok-bot-legacy-20261106"
             ],
-            "reason": "官方 10-12 公告：原 SuperGrok 套餐不再接受新注册，现有用户可保留；本档历史价仍无官方公开金额，继续待核。"
+            "reason": "原 Heavy 账户可保留 Grok Build，仍可关联 Grok Bot。新用户使用统一订阅，本次没有可确认 Heavy 网页续费金额的官方价目，历史价保留待核。"
         },
         "plan:plan-0028": {
             "status": "changed",
@@ -4886,11 +5105,11 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0097": {
             "status": "changed",
-            "checkedAt": "2026-10-04",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "tools-cursor-docs"
+                "cursor-legacy-plans-20261106"
             ],
-            "reason": "印度专属现售标价为 ₹649/月含税；旧 $8 是换算近似，不能作为原币厂商标价。"
+            "reason": "Cursor 将印度 Start 明列为旧用户保留档，确认续费价、云端 Agent 权益和标准速度限制。新用户只能从统一订阅选择。"
         },
         "plan:plan-0098": {
             "status": "changed",
@@ -6136,15 +6355,12 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官方公告与定价文档：新用户免费档为 X Subscription Free，含 Grok 每日访问与 Cursor 编程 Agent 入门额度，额度为 Limited，未公布具体数值。"
         },
         "plan:plan-0214": {
-            "status": "verified",
-            "checkedAt": "2026-10-13",
+            "status": "changed",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "xai-x-subscription-launch-20261013",
-                "xai-x-subscription-pricing-20261013",
-                "xai-x-subscription-usage-20261013",
-                "tools-cursor-pricing-20261013"
+                "xai-plan-api-pricing-20261106"
             ],
-            "reason": "官方定价文档：月付 $8、年付 $80；额度为基准档，仅 Grok 模型，不含 Grok Bot。"
+            "reason": "补明 Grok API 按标准模型费率另付，防止读者把 API 访问资格理解为可以抵扣调用费的订阅额度。"
         },
         "plan:plan-0215": {
             "status": "verified",
@@ -6180,40 +6396,28 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官方定价文档：月付 $200、年付 $2000；50× Plus 共享周池。"
         },
         "plan:plan-0218": {
-            "status": "verified",
-            "checkedAt": "2026-10-13",
+            "status": "changed",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "xai-x-subscription-launch-20261013",
-                "xai-x-subscription-pricing-20261013",
-                "xai-x-subscription-usage-20261013",
-                "tools-cursor-pricing-20261013",
-                "xai-cursor-token-rate-20261013"
+                "cursor-team-model-fee-20261106"
             ],
-            "reason": "官方定价文档：团队 Premium 席位 $30/席/月，额度同个人 Premium；团队档对第三方模型另收 $0.25/百万 tokens。"
+            "reason": "Cursor 团队定价说明区分第三方模型 API 用量费与 Cursor 附加费，符合低缓存价条件的模型只付前一项。"
         },
         "plan:plan-0219": {
-            "status": "verified",
-            "checkedAt": "2026-10-13",
+            "status": "changed",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "xai-x-subscription-launch-20261013",
-                "xai-x-subscription-pricing-20261013",
-                "xai-x-subscription-usage-20261013",
-                "tools-cursor-pricing-20261013",
-                "xai-cursor-token-rate-20261013"
+                "cursor-team-model-fee-20261106"
             ],
-            "reason": "官方定价文档：团队 Super 席位 $100/席/月，额度同个人 Super。"
+            "reason": "Cursor 团队定价说明区分第三方模型 API 用量费与 Cursor 附加费，符合低缓存价条件的模型只付前一项。"
         },
         "plan:plan-0220": {
-            "status": "verified",
-            "checkedAt": "2026-10-13",
+            "status": "changed",
+            "checkedAt": "2026-11-06",
             "sourceIds": [
-                "xai-x-subscription-launch-20261013",
-                "xai-x-subscription-pricing-20261013",
-                "xai-x-subscription-usage-20261013",
-                "tools-cursor-pricing-20261013",
-                "xai-cursor-token-rate-20261013"
+                "cursor-team-model-fee-20261106"
             ],
-            "reason": "官方定价文档：团队 Ultra 席位 $200/席/月，额度同个人 Ultra。"
+            "reason": "Cursor 团队定价说明区分第三方模型 API 用量费与 Cursor 附加费，符合低缓存价条件的模型只付前一项。"
         },
         "api:Anthropic|Claude Haiku 5.5": {
             "status": "verified",
@@ -6397,6 +6601,50 @@ const PRICE_CHECKS: PriceChecks = {
                 "opencode-official-e91bff38d374c47d"
             ],
             "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
+        },
+        "plan:plan-0243": {
+            "status": "verified",
+            "checkedAt": "2026-11-06",
+            "sourceIds": [
+                "google-picker-antiprice-20261106",
+                "google-picker-antiplans-20261106",
+                "google-picker-models-20261106"
+            ],
+            "reason": "新收录个人免费的 Antigravity 编程入口，原 Code Assist/Gemini CLI 已另行退役。"
+        },
+        "plan:plan-0244": {
+            "status": "custom",
+            "checkedAt": "2026-11-06",
+            "sourceIds": [
+                "google-picker-business-20261106",
+                "google-picker-credits-20261106",
+                "google-picker-editions-20261106",
+                "google-picker-antiprice-20261106"
+            ],
+            "reason": "新收录当前可采购的企业开发工具订阅。官方只报 Standard/Plus 整体起价，逐版席位价留待询价。"
+        },
+        "plan:plan-0245": {
+            "status": "custom",
+            "checkedAt": "2026-11-06",
+            "sourceIds": [
+                "google-picker-business-20261106",
+                "google-picker-credits-20261106",
+                "google-picker-editions-20261106",
+                "google-picker-antiprice-20261106"
+            ],
+            "reason": "新收录当前可采购的企业开发工具订阅。官方只报 Standard/Plus 整体起价，逐版席位价留待询价。"
+        },
+        "plan:plan-0246": {
+            "status": "verified",
+            "checkedAt": "2026-11-06",
+            "sourceIds": [
+                "google-picker-storage-20261106",
+                "google-picker-plus-20261106",
+                "google-picker-one-20261106",
+                "google-picker-antiplans-20261106",
+                "google-picker-models-20261106"
+            ],
+            "reason": "新收录美国独立销售的 2 TB 档，编程用量与 400 GB Plus 相同。"
         },
         "api:Anthropic|Claude Fable 5.2": {
             "status": "verified",
@@ -6594,7 +6842,7 @@ const BENCHMARK_SUMMARY: BenchmarkSummary = { "schemaVersion": 1, "checkedAt": "
 
 /* 自动生成：npm run maintenance:build。导航「我的关注」未读提醒用的套餐变更 ID 与复查间隔；完整变更见 maintenance-data.js（按需加载）。 */
 /** @type {MaintenanceSummary} */
-const MAINTENANCE_SUMMARY: MaintenanceSummary = { "schemaVersion": 1, "staleAfterDays": 14, "changes": [{ "id": "plan-0089", "changeId": "change-18d01e0d90ebcf45b4301043" }, { "id": "plan-0092", "changeId": "change-28d08d316629756c50e1217c" }, { "id": "plan-0093", "changeId": "change-2cf2686c16fce08a99e140c3" }, { "id": "plan-0094", "changeId": "change-67e83839abf4038197d01535" }, { "id": "plan-0040", "changeId": "change-70dedbb302ed3435414313e1" }, { "id": "plan-0095", "changeId": "change-9391e7c93cf39215b5670289" }, { "id": "plan-0165", "changeId": "change-045d5a4fd64c74d3a1f3bb25" }, { "id": "plan-0228", "changeId": "change-081062c5d98b8b99a9498447" }, { "id": "plan-0031", "changeId": "change-0970bd593fe7299a9d08aeba" }, { "id": "plan-0075", "changeId": "change-0c84fee9dbf47f2a16d1eb0b" }, { "id": "plan-0227", "changeId": "change-0fc3520ac971ae4982ad91db" }, { "id": "plan-0211", "changeId": "change-0fe12e03a6b11a8ce5bf818f" }, { "id": "plan-0187", "changeId": "change-14d0d237c89088306a62d822" }, { "id": "plan-0118", "changeId": "change-1c66db7685559e2275dece51" }, { "id": "plan-0077", "changeId": "change-1d4bafb8b5c2b1bc7488270c" }, { "id": "plan-0047", "changeId": "change-1ef6a767d8e67fdc86ad4dbc" }, { "id": "plan-0040", "changeId": "change-24996081599c791b9342547c" }, { "id": "plan-0147", "changeId": "change-260c00b07e32c24fa65ded18" }, { "id": "plan-0091", "changeId": "change-2e27aee11fe327ddebc7d89d" }, { "id": "plan-0164", "changeId": "change-2f50dfd47226a78740766281" }, { "id": "plan-0115", "changeId": "change-319035a4139a99845c25d38e" }, { "id": "plan-0169", "changeId": "change-32296337734353fc8df68d04" }, { "id": "plan-0221", "changeId": "change-39c96a9806a809fe82c14698" }, { "id": "plan-0015", "changeId": "change-3a71f9f0b679ba315e8a86af" }, { "id": "plan-0089", "changeId": "change-466d54eef60906d18c1c0529" }, { "id": "plan-0092", "changeId": "change-4bbed7584a322088e74ba261" }, { "id": "plan-0022", "changeId": "change-50296b1834d92f8e3bc89abe" }, { "id": "plan-0046", "changeId": "change-532355a10b8f41bee4babed5" }, { "id": "plan-0159", "changeId": "change-54515f6ae95c4f25dfb97438" }, { "id": "plan-0021", "changeId": "change-54a6999457a336dc6417a30a" }, { "id": "plan-0160", "changeId": "change-5a22238f51d67789aa19e5df" }, { "id": "plan-0018", "changeId": "change-5d236ee4136d0e025c69c001" }, { "id": "plan-0014", "changeId": "change-5dd5c3da611f779bf21d8256" }, { "id": "plan-0173", "changeId": "change-62417e25c8b47ddca48d64b4" }, { "id": "plan-0095", "changeId": "change-6426f9720727abf407491eeb" }, { "id": "plan-0229", "changeId": "change-64f6d23f8db2782ec6a8d233" }, { "id": "plan-0242", "changeId": "change-65a3e1eea331470b1cff8904" }, { "id": "plan-0225", "changeId": "change-6622a68ea3e8e150824f8cdb" }, { "id": "plan-0019", "changeId": "change-6a069381dc2f59f9ca2324ed" }, { "id": "plan-0167", "changeId": "change-708b995cfc6784923ddd198b" }, { "id": "plan-0089", "changeId": "change-7241b5e90e51084d6f713a66" }, { "id": "plan-0203", "changeId": "change-752b40da6a6c10304df1224c" }, { "id": "plan-0233", "changeId": "change-79b74f8022a661b1c591bf91" }, { "id": "plan-0013", "changeId": "change-7b0738253ecf6c459ff63fb1" }, { "id": "plan-0017", "changeId": "change-816f871dfd02c9c2fe0a2dd3" }, { "id": "plan-0089", "changeId": "change-86857d893dfd676ea34c3d9f" }, { "id": "plan-0113", "changeId": "change-88f7b9e3e238ea889f4e7567" }, { "id": "plan-0017", "changeId": "change-897b5beec7be13fa49397b1a" }, { "id": "plan-0032", "changeId": "change-8986155e2d8b2516237c4164" }, { "id": "plan-0078", "changeId": "change-8a0bcc323fa35bed095419ec" }, { "id": "plan-0171", "changeId": "change-8cd77b72a7c89f337e7e1584" }, { "id": "plan-0127", "changeId": "change-8e8e70c3724a143936086cc2" }, { "id": "plan-0093", "changeId": "change-9013572548f6a1ef4220813e" }, { "id": "plan-0010", "changeId": "change-913163562c60a940289895f0" }, { "id": "plan-0040", "changeId": "change-93bb846d23c694f77db66f34" }, { "id": "plan-0048", "changeId": "change-967add262960f9bb2fa76f3b" }, { "id": "plan-0144", "changeId": "change-9721ef2c8b3f8a3dba57a205" }, { "id": "plan-0126", "changeId": "change-98b9ffbd67a5e1ddf869dc15" }, { "id": "plan-0186", "changeId": "change-9b04359fd8abaa882f77fdfa" }, { "id": "plan-0016", "changeId": "change-9f80b31df0d9d110ae816df5" }, { "id": "plan-0223", "changeId": "change-9f8d738cd8949063a0557218" }, { "id": "plan-0166", "changeId": "change-aab6c42b3221850c7875b665" }, { "id": "plan-0168", "changeId": "change-b64e2a1e6f0ee03c5871c14e" }, { "id": "plan-0158", "changeId": "change-bcc00118693d9c203d78defa" }, { "id": "plan-0012", "changeId": "change-c00fd0c31618ea7750f8347a" }, { "id": "plan-0170", "changeId": "change-c012f6659d0fe38183cf2974" }, { "id": "plan-0040", "changeId": "change-c09bf9f8c77cfdcc95ac61d7" }, { "id": "plan-0157", "changeId": "change-c1e49b50dc0805b90fd8f3ad" }, { "id": "plan-0148", "changeId": "change-c514b0ea753436eeafeaeaef" }, { "id": "plan-0222", "changeId": "change-c5ec31f0b671d901aa0bd190" }, { "id": "plan-0094", "changeId": "change-c92e8674b7296d61d52d6e62" }, { "id": "plan-0185", "changeId": "change-ce0d0a1632e00770eef0d569" }, { "id": "plan-0049", "changeId": "change-cfead76dc978c43da4701e76" }, { "id": "plan-0202", "changeId": "change-d1ac32e60a948e1ef3b6f2bc" }, { "id": "plan-0240", "changeId": "change-d4f553221c280f16902d8d68" }, { "id": "plan-0033", "changeId": "change-de3576a1f1ba610f8c616d45" }, { "id": "plan-0074", "changeId": "change-e2b7bb522c9cf78c09a83939" }, { "id": "plan-0172", "changeId": "change-ebb69827f6195dcaddbbbcb7" }, { "id": "plan-0020", "changeId": "change-ec772b8c30d7a3a312981ac9" }, { "id": "plan-0234", "changeId": "change-ec908c63c0ac8e6b27499f4c" }, { "id": "plan-0241", "changeId": "change-ed35900998d84b5bb881f5b3" }, { "id": "plan-0210", "changeId": "change-f09e38e210404e168c4ea7c9" }, { "id": "plan-0076", "changeId": "change-f20dd4464c8c07fa604dcb99" }, { "id": "plan-0011", "changeId": "change-f3ef12668953c85c6fcf99fa" }, { "id": "plan-0224", "changeId": "change-f55b8ee37f74434c94a503b2" }, { "id": "plan-0146", "changeId": "change-f5ff6a5cbbc3cbc6f469a35e" }, { "id": "plan-0224", "changeId": "change-4f218b72dacbc36c28cff472" }, { "id": "plan-0222", "changeId": "change-7bb3de5626c0a953174c9649" }, { "id": "plan-0221", "changeId": "change-db81a7a10d44a611b7950a07" }, { "id": "plan-0223", "changeId": "change-f6e1d5f7128a01d4787fbf6b" }, { "id": "plan-0040", "changeId": "change-15f5d31c6e8b463993648b38" }, { "id": "plan-0127", "changeId": "change-2ae693cc1d1f2b71f282c21b" }, { "id": "plan-0039", "changeId": "change-53233e0b148a39f9bf7112dd" }, { "id": "plan-0228", "changeId": "change-5515d59692180521d962c029" }, { "id": "plan-0227", "changeId": "change-6a3893ad79362c9cfa9b8e48" }, { "id": "plan-0092", "changeId": "change-6bc6df8e107656825f53ac72" }, { "id": "plan-0230", "changeId": "change-7033bbf6398cc976a79d799e" }, { "id": "plan-0089", "changeId": "change-8241744f587f88bb9081dd81" }, { "id": "plan-0225", "changeId": "change-9d7173303251f49317337d22" }, { "id": "plan-0091", "changeId": "change-9fc53e3ab3d78dbafd89b1a0" }, { "id": "plan-0094", "changeId": "change-a018c88c11698cfecf999863" }, { "id": "plan-0095", "changeId": "change-ae02d5d674403a35dbe5cb9a" }, { "id": "plan-0093", "changeId": "change-bdc8f2924acdf684623367fa" }, { "id": "plan-0229", "changeId": "change-bfb8db87ab8b9a77f63aa696" }, { "id": "plan-0126", "changeId": "change-c1af7accef97bac98822d9eb" }, { "id": "plan-0231", "changeId": "change-c515c861ae4ab9cd119e8a20" }, { "id": "plan-0232", "changeId": "change-dd4b9bdeef95be64fcec1ad6" }, { "id": "plan-0226", "changeId": "change-fc5560986f2e74a0d756cfa6" }, { "id": "plan-0092", "changeId": "change-1a9c094306a4b8d518ea71bd" }, { "id": "plan-0224", "changeId": "change-1e92d0efd88a842e6dbcf5f2" }, { "id": "plan-0094", "changeId": "change-451f08c4ebe113de4e4de9bc" }, { "id": "plan-0018", "changeId": "change-82f1725e0bd394f2390d9e76" }, { "id": "plan-0222", "changeId": "change-8fcb085c06b794b2f599e7d2" }, { "id": "plan-0223", "changeId": "change-b5452ecfdff2f9867de07ca1" }, { "id": "plan-0221", "changeId": "change-bf99e20cc2de31e8b4614432" }, { "id": "plan-0017", "changeId": "change-d7a069852d2ffc239d61c0e5" }, { "id": "plan-0016", "changeId": "change-d94cb07f37527fd06c9cc1b0" }, { "id": "plan-0095", "changeId": "change-e25a4e2dcaa833a4ffc9b3c7" }, { "id": "plan-0096", "changeId": "change-0b06380cd89f6485db9eda14" }, { "id": "plan-0216", "changeId": "change-1b6ba8b6cfa68a93e86979b0" }, { "id": "plan-0006", "changeId": "change-1e37795fc06e1ba51fe8ac00" }, { "id": "plan-0098", "changeId": "change-22d7f8da4a3682977dd91c82" }, { "id": "plan-0025", "changeId": "change-275df2271ad0b1589415cd2d" }, { "id": "plan-0026", "changeId": "change-32527572330ca65b201dd10b" }, { "id": "plan-0099", "changeId": "change-335f01f430472e8277fb98d7" }, { "id": "plan-0220", "changeId": "change-38ed48266f362048a7553326" }, { "id": "plan-0095", "changeId": "change-3c704d5feda6494ce3ef6e8f" }, { "id": "plan-0091", "changeId": "change-3fbfc58974b733142929d1da" }, { "id": "plan-0213", "changeId": "change-448b6054b5f776b2b1558d29" }, { "id": "plan-0218", "changeId": "change-4b4ed277e67ae1f78b0ae4dc" }, { "id": "plan-0217", "changeId": "change-4e04840c90de0c6e4b0b3917" }, { "id": "plan-0013", "changeId": "change-674064063fb6d0f2a0100da3" }, { "id": "plan-0003", "changeId": "change-72fedbdce78e01a5ded89b43" }, { "id": "plan-0214", "changeId": "change-7cca6ceb8b757d39d6ae2f9a" }, { "id": "plan-0023", "changeId": "change-7f5d3df973101d4ce4b83957" }, { "id": "plan-0219", "changeId": "change-8206cc5c3512000df26cfd9d" }, { "id": "plan-0102", "changeId": "change-870a9310ba08288505e6fdde" }, { "id": "plan-0005", "changeId": "change-8a3995cf02d1607a8c978b42" }, { "id": "plan-0103", "changeId": "change-8b40222f8a5c880f9f7a676a" }, { "id": "plan-0215", "changeId": "change-928d3b86d2be689a22528633" }, { "id": "plan-0004", "changeId": "change-a19395449fa2b39372a73e95" }, { "id": "plan-0092", "changeId": "change-a22185256844ee8caf81a9ca" }, { "id": "plan-0094", "changeId": "change-be419e92b67bc5e585819631" }, { "id": "plan-0100", "changeId": "change-f5a81c0184ee5e43c3181499" }, { "id": "plan-0101", "changeId": "change-f978ae82afb2cf9f2c3a3d1f" }, { "id": "plan-0135", "changeId": "change-1ddd2f26b385ca4cce5c0889" }, { "id": "plan-0101", "changeId": "change-255d9ace38e030ac418c588e" }, { "id": "plan-0033", "changeId": "change-3182b6de09f4ddd7c58e06f0" }, { "id": "plan-0134", "changeId": "change-3f6953b4667c1dd71f3a9ec6" }, { "id": "plan-0026", "changeId": "change-480f09d4107d62f910374368" }, { "id": "plan-0197", "changeId": "change-503b4179a50e7cf33d46eab1" }, { "id": "plan-0102", "changeId": "change-5dd6fd47e0331163af1b6c6e" }, { "id": "plan-0017", "changeId": "change-5e5a0320dc4615f448119a35" }, { "id": "plan-0139", "changeId": "change-67a89830e048c3cc060aa4b8" }, { "id": "plan-0154", "changeId": "change-717c2777ffebf7b15a65edc9" }, { "id": "plan-0025", "changeId": "change-72dda49670b16f04542dc0e8" }, { "id": "plan-0156", "changeId": "change-7f021aeddba731b72a8bc19a" }, { "id": "plan-0097", "changeId": "change-91702b0165a550bf34053640" }, { "id": "plan-0138", "changeId": "change-925841d5dc56d189fb387575" }, { "id": "plan-0032", "changeId": "change-a34ee27e1bc9661f445d3d90" }, { "id": "plan-0160", "changeId": "change-c54acaae59581333114da30f" }, { "id": "plan-0016", "changeId": "change-d0e2173924d84dc157d0522d" }, { "id": "plan-0149", "changeId": "change-d4c060d1224d283a18e43f10" }, { "id": "plan-0155", "changeId": "change-feeb742795ef7f3f0970bf39" }, { "id": "plan-0031", "changeId": "change-ff4c63f9bac95e9d5c32726f" }] };
+const MAINTENANCE_SUMMARY: MaintenanceSummary = { "schemaVersion": 1, "staleAfterDays": 14, "changes": [{ "id": "plan-0089", "changeId": "change-18d01e0d90ebcf45b4301043" }, { "id": "plan-0092", "changeId": "change-28d08d316629756c50e1217c" }, { "id": "plan-0093", "changeId": "change-2cf2686c16fce08a99e140c3" }, { "id": "plan-0094", "changeId": "change-67e83839abf4038197d01535" }, { "id": "plan-0040", "changeId": "change-70dedbb302ed3435414313e1" }, { "id": "plan-0095", "changeId": "change-9391e7c93cf39215b5670289" }, { "id": "plan-0165", "changeId": "change-045d5a4fd64c74d3a1f3bb25" }, { "id": "plan-0228", "changeId": "change-081062c5d98b8b99a9498447" }, { "id": "plan-0031", "changeId": "change-0970bd593fe7299a9d08aeba" }, { "id": "plan-0075", "changeId": "change-0c84fee9dbf47f2a16d1eb0b" }, { "id": "plan-0227", "changeId": "change-0fc3520ac971ae4982ad91db" }, { "id": "plan-0211", "changeId": "change-0fe12e03a6b11a8ce5bf818f" }, { "id": "plan-0187", "changeId": "change-14d0d237c89088306a62d822" }, { "id": "plan-0118", "changeId": "change-1c66db7685559e2275dece51" }, { "id": "plan-0077", "changeId": "change-1d4bafb8b5c2b1bc7488270c" }, { "id": "plan-0047", "changeId": "change-1ef6a767d8e67fdc86ad4dbc" }, { "id": "plan-0040", "changeId": "change-24996081599c791b9342547c" }, { "id": "plan-0147", "changeId": "change-260c00b07e32c24fa65ded18" }, { "id": "plan-0091", "changeId": "change-2e27aee11fe327ddebc7d89d" }, { "id": "plan-0164", "changeId": "change-2f50dfd47226a78740766281" }, { "id": "plan-0115", "changeId": "change-319035a4139a99845c25d38e" }, { "id": "plan-0169", "changeId": "change-32296337734353fc8df68d04" }, { "id": "plan-0221", "changeId": "change-39c96a9806a809fe82c14698" }, { "id": "plan-0015", "changeId": "change-3a71f9f0b679ba315e8a86af" }, { "id": "plan-0089", "changeId": "change-466d54eef60906d18c1c0529" }, { "id": "plan-0092", "changeId": "change-4bbed7584a322088e74ba261" }, { "id": "plan-0022", "changeId": "change-50296b1834d92f8e3bc89abe" }, { "id": "plan-0046", "changeId": "change-532355a10b8f41bee4babed5" }, { "id": "plan-0159", "changeId": "change-54515f6ae95c4f25dfb97438" }, { "id": "plan-0021", "changeId": "change-54a6999457a336dc6417a30a" }, { "id": "plan-0160", "changeId": "change-5a22238f51d67789aa19e5df" }, { "id": "plan-0018", "changeId": "change-5d236ee4136d0e025c69c001" }, { "id": "plan-0014", "changeId": "change-5dd5c3da611f779bf21d8256" }, { "id": "plan-0173", "changeId": "change-62417e25c8b47ddca48d64b4" }, { "id": "plan-0095", "changeId": "change-6426f9720727abf407491eeb" }, { "id": "plan-0229", "changeId": "change-64f6d23f8db2782ec6a8d233" }, { "id": "plan-0242", "changeId": "change-65a3e1eea331470b1cff8904" }, { "id": "plan-0225", "changeId": "change-6622a68ea3e8e150824f8cdb" }, { "id": "plan-0019", "changeId": "change-6a069381dc2f59f9ca2324ed" }, { "id": "plan-0167", "changeId": "change-708b995cfc6784923ddd198b" }, { "id": "plan-0089", "changeId": "change-7241b5e90e51084d6f713a66" }, { "id": "plan-0203", "changeId": "change-752b40da6a6c10304df1224c" }, { "id": "plan-0233", "changeId": "change-79b74f8022a661b1c591bf91" }, { "id": "plan-0013", "changeId": "change-7b0738253ecf6c459ff63fb1" }, { "id": "plan-0017", "changeId": "change-816f871dfd02c9c2fe0a2dd3" }, { "id": "plan-0089", "changeId": "change-86857d893dfd676ea34c3d9f" }, { "id": "plan-0113", "changeId": "change-88f7b9e3e238ea889f4e7567" }, { "id": "plan-0017", "changeId": "change-897b5beec7be13fa49397b1a" }, { "id": "plan-0032", "changeId": "change-8986155e2d8b2516237c4164" }, { "id": "plan-0078", "changeId": "change-8a0bcc323fa35bed095419ec" }, { "id": "plan-0171", "changeId": "change-8cd77b72a7c89f337e7e1584" }, { "id": "plan-0127", "changeId": "change-8e8e70c3724a143936086cc2" }, { "id": "plan-0093", "changeId": "change-9013572548f6a1ef4220813e" }, { "id": "plan-0010", "changeId": "change-913163562c60a940289895f0" }, { "id": "plan-0040", "changeId": "change-93bb846d23c694f77db66f34" }, { "id": "plan-0048", "changeId": "change-967add262960f9bb2fa76f3b" }, { "id": "plan-0144", "changeId": "change-9721ef2c8b3f8a3dba57a205" }, { "id": "plan-0126", "changeId": "change-98b9ffbd67a5e1ddf869dc15" }, { "id": "plan-0186", "changeId": "change-9b04359fd8abaa882f77fdfa" }, { "id": "plan-0016", "changeId": "change-9f80b31df0d9d110ae816df5" }, { "id": "plan-0223", "changeId": "change-9f8d738cd8949063a0557218" }, { "id": "plan-0166", "changeId": "change-aab6c42b3221850c7875b665" }, { "id": "plan-0168", "changeId": "change-b64e2a1e6f0ee03c5871c14e" }, { "id": "plan-0158", "changeId": "change-bcc00118693d9c203d78defa" }, { "id": "plan-0012", "changeId": "change-c00fd0c31618ea7750f8347a" }, { "id": "plan-0170", "changeId": "change-c012f6659d0fe38183cf2974" }, { "id": "plan-0040", "changeId": "change-c09bf9f8c77cfdcc95ac61d7" }, { "id": "plan-0157", "changeId": "change-c1e49b50dc0805b90fd8f3ad" }, { "id": "plan-0148", "changeId": "change-c514b0ea753436eeafeaeaef" }, { "id": "plan-0222", "changeId": "change-c5ec31f0b671d901aa0bd190" }, { "id": "plan-0094", "changeId": "change-c92e8674b7296d61d52d6e62" }, { "id": "plan-0185", "changeId": "change-ce0d0a1632e00770eef0d569" }, { "id": "plan-0049", "changeId": "change-cfead76dc978c43da4701e76" }, { "id": "plan-0202", "changeId": "change-d1ac32e60a948e1ef3b6f2bc" }, { "id": "plan-0240", "changeId": "change-d4f553221c280f16902d8d68" }, { "id": "plan-0033", "changeId": "change-de3576a1f1ba610f8c616d45" }, { "id": "plan-0074", "changeId": "change-e2b7bb522c9cf78c09a83939" }, { "id": "plan-0172", "changeId": "change-ebb69827f6195dcaddbbbcb7" }, { "id": "plan-0020", "changeId": "change-ec772b8c30d7a3a312981ac9" }, { "id": "plan-0234", "changeId": "change-ec908c63c0ac8e6b27499f4c" }, { "id": "plan-0241", "changeId": "change-ed35900998d84b5bb881f5b3" }, { "id": "plan-0210", "changeId": "change-f09e38e210404e168c4ea7c9" }, { "id": "plan-0076", "changeId": "change-f20dd4464c8c07fa604dcb99" }, { "id": "plan-0011", "changeId": "change-f3ef12668953c85c6fcf99fa" }, { "id": "plan-0224", "changeId": "change-f55b8ee37f74434c94a503b2" }, { "id": "plan-0146", "changeId": "change-f5ff6a5cbbc3cbc6f469a35e" }, { "id": "plan-0019", "changeId": "change-07ea645d6c84a15b6cab21e6" }, { "id": "plan-0214", "changeId": "change-317d796e501826105114762a" }, { "id": "plan-0010", "changeId": "change-37ac9350dcdfdc1d843c996b" }, { "id": "plan-0016", "changeId": "change-4240287a94ac1789fda37e58" }, { "id": "plan-0013", "changeId": "change-62bc320a4875f4aa79ee5189" }, { "id": "plan-0097", "changeId": "change-75459604f978c931009251ca" }, { "id": "plan-0218", "changeId": "change-7e5921f69875b0a16b1d7d59" }, { "id": "plan-0219", "changeId": "change-7f4daaa2708caad1f71d0635" }, { "id": "plan-0017", "changeId": "change-8948ce6ac65ce3d48ab26eb3" }, { "id": "plan-0243", "changeId": "change-8ce8c5bb065bcb7b0cd6fb97" }, { "id": "plan-0220", "changeId": "change-9560415214b019cd10eb90de" }, { "id": "plan-0011", "changeId": "change-9c10a4847cc9008db4eb7b5e" }, { "id": "plan-0012", "changeId": "change-a6858bbf8e42b74f1fceb90e" }, { "id": "plan-0021", "changeId": "change-b39ce671ef3b29183a325b3c" }, { "id": "plan-0003", "changeId": "change-caa43a761019f7f825192b96" }, { "id": "plan-0020", "changeId": "change-d64f97d7bc97548fa25066a4" }, { "id": "plan-0246", "changeId": "change-d9c5c52b2c4b1fd806c314ed" }, { "id": "plan-0244", "changeId": "change-dd097cecdf37b59cb9bda273" }, { "id": "plan-0002", "changeId": "change-e9a6b9c65fdc5597c2851809" }, { "id": "plan-0245", "changeId": "change-eb624b7d6fe8bb088506ecc5" }, { "id": "plan-0022", "changeId": "change-ef255b00e2e01eb697dc443f" }, { "id": "plan-0018", "changeId": "change-f6676b668c13abc5e142ddf7" }, { "id": "plan-0004", "changeId": "change-f6c98dcb7bcb1da785d4d1ce" }, { "id": "plan-0224", "changeId": "change-4f218b72dacbc36c28cff472" }, { "id": "plan-0222", "changeId": "change-7bb3de5626c0a953174c9649" }, { "id": "plan-0221", "changeId": "change-db81a7a10d44a611b7950a07" }, { "id": "plan-0223", "changeId": "change-f6e1d5f7128a01d4787fbf6b" }, { "id": "plan-0040", "changeId": "change-15f5d31c6e8b463993648b38" }, { "id": "plan-0127", "changeId": "change-2ae693cc1d1f2b71f282c21b" }, { "id": "plan-0039", "changeId": "change-53233e0b148a39f9bf7112dd" }, { "id": "plan-0228", "changeId": "change-5515d59692180521d962c029" }, { "id": "plan-0227", "changeId": "change-6a3893ad79362c9cfa9b8e48" }, { "id": "plan-0092", "changeId": "change-6bc6df8e107656825f53ac72" }, { "id": "plan-0230", "changeId": "change-7033bbf6398cc976a79d799e" }, { "id": "plan-0089", "changeId": "change-8241744f587f88bb9081dd81" }, { "id": "plan-0225", "changeId": "change-9d7173303251f49317337d22" }, { "id": "plan-0091", "changeId": "change-9fc53e3ab3d78dbafd89b1a0" }, { "id": "plan-0094", "changeId": "change-a018c88c11698cfecf999863" }, { "id": "plan-0095", "changeId": "change-ae02d5d674403a35dbe5cb9a" }, { "id": "plan-0093", "changeId": "change-bdc8f2924acdf684623367fa" }, { "id": "plan-0229", "changeId": "change-bfb8db87ab8b9a77f63aa696" }, { "id": "plan-0126", "changeId": "change-c1af7accef97bac98822d9eb" }, { "id": "plan-0231", "changeId": "change-c515c861ae4ab9cd119e8a20" }, { "id": "plan-0232", "changeId": "change-dd4b9bdeef95be64fcec1ad6" }, { "id": "plan-0226", "changeId": "change-fc5560986f2e74a0d756cfa6" }, { "id": "plan-0092", "changeId": "change-1a9c094306a4b8d518ea71bd" }, { "id": "plan-0224", "changeId": "change-1e92d0efd88a842e6dbcf5f2" }, { "id": "plan-0094", "changeId": "change-451f08c4ebe113de4e4de9bc" }, { "id": "plan-0018", "changeId": "change-82f1725e0bd394f2390d9e76" }, { "id": "plan-0222", "changeId": "change-8fcb085c06b794b2f599e7d2" }, { "id": "plan-0223", "changeId": "change-b5452ecfdff2f9867de07ca1" }, { "id": "plan-0221", "changeId": "change-bf99e20cc2de31e8b4614432" }, { "id": "plan-0017", "changeId": "change-d7a069852d2ffc239d61c0e5" }, { "id": "plan-0016", "changeId": "change-d94cb07f37527fd06c9cc1b0" }, { "id": "plan-0095", "changeId": "change-e25a4e2dcaa833a4ffc9b3c7" }, { "id": "plan-0096", "changeId": "change-0b06380cd89f6485db9eda14" }, { "id": "plan-0216", "changeId": "change-1b6ba8b6cfa68a93e86979b0" }, { "id": "plan-0006", "changeId": "change-1e37795fc06e1ba51fe8ac00" }, { "id": "plan-0098", "changeId": "change-22d7f8da4a3682977dd91c82" }, { "id": "plan-0025", "changeId": "change-275df2271ad0b1589415cd2d" }, { "id": "plan-0026", "changeId": "change-32527572330ca65b201dd10b" }, { "id": "plan-0099", "changeId": "change-335f01f430472e8277fb98d7" }, { "id": "plan-0220", "changeId": "change-38ed48266f362048a7553326" }, { "id": "plan-0095", "changeId": "change-3c704d5feda6494ce3ef6e8f" }, { "id": "plan-0091", "changeId": "change-3fbfc58974b733142929d1da" }, { "id": "plan-0213", "changeId": "change-448b6054b5f776b2b1558d29" }, { "id": "plan-0218", "changeId": "change-4b4ed277e67ae1f78b0ae4dc" }, { "id": "plan-0217", "changeId": "change-4e04840c90de0c6e4b0b3917" }, { "id": "plan-0013", "changeId": "change-674064063fb6d0f2a0100da3" }, { "id": "plan-0003", "changeId": "change-72fedbdce78e01a5ded89b43" }, { "id": "plan-0214", "changeId": "change-7cca6ceb8b757d39d6ae2f9a" }, { "id": "plan-0023", "changeId": "change-7f5d3df973101d4ce4b83957" }, { "id": "plan-0219", "changeId": "change-8206cc5c3512000df26cfd9d" }, { "id": "plan-0102", "changeId": "change-870a9310ba08288505e6fdde" }, { "id": "plan-0005", "changeId": "change-8a3995cf02d1607a8c978b42" }, { "id": "plan-0103", "changeId": "change-8b40222f8a5c880f9f7a676a" }, { "id": "plan-0215", "changeId": "change-928d3b86d2be689a22528633" }, { "id": "plan-0004", "changeId": "change-a19395449fa2b39372a73e95" }, { "id": "plan-0092", "changeId": "change-a22185256844ee8caf81a9ca" }, { "id": "plan-0094", "changeId": "change-be419e92b67bc5e585819631" }, { "id": "plan-0100", "changeId": "change-f5a81c0184ee5e43c3181499" }, { "id": "plan-0101", "changeId": "change-f978ae82afb2cf9f2c3a3d1f" }, { "id": "plan-0135", "changeId": "change-1ddd2f26b385ca4cce5c0889" }, { "id": "plan-0101", "changeId": "change-255d9ace38e030ac418c588e" }, { "id": "plan-0033", "changeId": "change-3182b6de09f4ddd7c58e06f0" }, { "id": "plan-0134", "changeId": "change-3f6953b4667c1dd71f3a9ec6" }, { "id": "plan-0026", "changeId": "change-480f09d4107d62f910374368" }, { "id": "plan-0197", "changeId": "change-503b4179a50e7cf33d46eab1" }, { "id": "plan-0102", "changeId": "change-5dd6fd47e0331163af1b6c6e" }, { "id": "plan-0017", "changeId": "change-5e5a0320dc4615f448119a35" }, { "id": "plan-0139", "changeId": "change-67a89830e048c3cc060aa4b8" }, { "id": "plan-0154", "changeId": "change-717c2777ffebf7b15a65edc9" }, { "id": "plan-0025", "changeId": "change-72dda49670b16f04542dc0e8" }, { "id": "plan-0156", "changeId": "change-7f021aeddba731b72a8bc19a" }, { "id": "plan-0097", "changeId": "change-91702b0165a550bf34053640" }, { "id": "plan-0138", "changeId": "change-925841d5dc56d189fb387575" }, { "id": "plan-0032", "changeId": "change-a34ee27e1bc9661f445d3d90" }, { "id": "plan-0160", "changeId": "change-c54acaae59581333114da30f" }, { "id": "plan-0016", "changeId": "change-d0e2173924d84dc157d0522d" }, { "id": "plan-0149", "changeId": "change-d4c060d1224d283a18e43f10" }, { "id": "plan-0155", "changeId": "change-feeb742795ef7f3f0970bf39" }, { "id": "plan-0031", "changeId": "change-ff4c63f9bac95e9d5c32726f" }] };
 
 /* 项目公开入口与纠错提交渠道。 */
 const PUBLIC_PROJECT = Object.freeze({
@@ -6602,6 +6850,6 @@ const PUBLIC_PROJECT = Object.freeze({
     githubIssuesBase: "https://github.com/yufeng97/coding-plan-comparison/issues",
 });
 
-export { RATE_USD_CNY, RATE_INR_CNY, META, MODEL_ROLES, matchModelRoles, isRetiredPlan, isOneTimePlan, isRenewalOnly, isFourWeekPlan, isDuplicateListing, isSoldOut, isPersonalMonthly, isFreeCodingEntry, isOnSalePlan, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, RELAY_VENDORS, isRelay, OWN_CLIENT_RE, OWN_CLIENT_EXCLUDE_RE, findPlanReference, resolvedField, hasOwnClient, PLANS, MAINLAND_ACCESS, mainlandAccessOf, API_PRICES, CALC_DEFAULT_API, PAYG_REFERENCES, METRICS_RAW, PLAN_TOKENS, ESTIMATES, PRICE_CHECKS, priceCheckOf, isPriceConfirmed, displayPriceReason, INTERNAL_TEXT_RE, CHANGE_FIELD_LABELS, CHANGE_VALUE_LABELS, CHANGE_ABSENT_TEXT, ADDITION_FIELDS, isAdditionChange, changeValueText, changeDisplay, BENCHMARK_SUMMARY, MAINTENANCE_SUMMARY, PUBLIC_PROJECT };
+export { RATE_USD_CNY, RATE_INR_CNY, META, MODEL_ROLES, matchModelRoles, isRetiredPlan, isOneTimePlan, isRenewalOnly, isFourWeekPlan, isDuplicateListing, isSoldOut, isPersonalMonthly, isFreeCodingEntry, isOnSalePlan, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, RELAY_VENDORS, isRelay, OWN_CLIENT_RE, OWN_CLIENT_EXCLUDE_RE, LEGACY_PLAN_IDS, PLAN_ID_INDEX, findPlanReference, resolvedField, hasOwnClient, PLANS, MAINLAND_ACCESS, mainlandAccessOf, API_PRICES, CALC_DEFAULT_API, PAYG_REFERENCES, METRICS_RAW, PLAN_TOKENS, ESTIMATES, PRICE_CHECKS, priceCheckOf, isPriceConfirmed, displayPriceReason, INTERNAL_TEXT_RE, CHANGE_FIELD_LABELS, CHANGE_VALUE_LABELS, CHANGE_ABSENT_TEXT, ADDITION_FIELDS, isAdditionChange, changeValueText, changeDisplay, BENCHMARK_SUMMARY, MAINTENANCE_SUMMARY, PUBLIC_PROJECT };
 export { DYNAMICS } from "./dynamics";
 export { SOURCES, UNCERTAIN } from "./sources";

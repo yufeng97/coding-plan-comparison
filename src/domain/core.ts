@@ -51,8 +51,8 @@ const VENDOR_SHORT: Record<string, string> = {
 
 export const RATE = RATE_USD_CNY;
 
-/* 「帮我选」模型角色表的归类日期，取自 data.js 的 MODEL_ROLES.asOf */
-export const MODEL_ROLES_ASOF = MODEL_ROLES.find((r) => r.asOf)?.asOf || META.updated;
+/* 「帮我选」模型角色表的归类日期，取 data.js 的 MODEL_ROLES 中最新的 asOf */
+export const MODEL_ROLES_ASOF = MODEL_ROLES.map((r) => r.asOf || "").filter(Boolean).sort().pop() || META.updated;
 
 /* ---------- 计划主索引：METRICS_RAW / ESTIMATES / PLAN_TOKENS 经 ref 引用 PLANS 的价格（单一数据源） ---------- */
 /** 额度行解析后的完整口径：身份、名称与价格来自引用的套餐，模型与额度口径保留在行内。 */
@@ -141,11 +141,14 @@ export function mainlandAccessText(p: Plan | null | undefined) {
     return p && p.region === "cn" ? "国内服务" : "未核实官方支持地区";
 }
 
+export function planOfferOk(p: Plan | null | undefined) {
+    return !p || !(isRetiredPlan(p) || !isPriceConfirmed(p) || isOneTimePlan(p) || isRenewalOnly(p) || !offerable(p));
+}
+
 /** 额度行对应的档位是否仍可正常购买（排除停售、待核价、一次性、仅老用户与限量）。
  * 经 ref 读取主表的结构化状态（校验器要求每行都有 ref），不按行名猜测购买资格。 */
 export function metricOfferOk(m: Pick<QuotaRow, "ref">) {
-    const p = findPlanReference(m.ref);
-    return !p || !(isRetiredPlan(p) || !isPriceConfirmed(p) || isOneTimePlan(p) || isRenewalOnly(p) || !offerable(p));
+    return planOfferOk(findPlanReference(m.ref));
 }
 
 function adoptMetric(m: QuotaRow, isEst: boolean): MetricRow | null {
@@ -302,9 +305,14 @@ export function tableVendors() {
     return [...new Set(PLANS.filter(isOnSalePlan).map((p) => p.vendor))].sort((a, b) => a.localeCompare(b, "zh-CN"));
 }
 
+/** 批量筛选时只分词一次。没有有效关键词时，调用方可直接跳过文本匹配。 */
+export function searchMatcher(query: string | null | undefined) {
+    const terms = String(query || "").trim().split(/\s+/).map(foldSearch).filter(Boolean);
+    return terms.length ? (blob: string) => terms.every((term) => blob.includes(term)) : null;
+}
+
 export function queryHit(blob: string, q: string | null | undefined) {
-    const terms = String(q || "").trim().split(/\s+/).map(foldSearch).filter(Boolean);
-    return terms.every((term) => blob.includes(term));
+    return searchMatcher(q)?.(blob) ?? true;
 }
 
 /* ---------- 统计卡 ---------- */

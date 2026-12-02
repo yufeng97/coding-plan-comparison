@@ -244,7 +244,7 @@ const UNCERTAIN: string[] = [
     "汇率日期与官网原价核查日期分别记录；USD 按页面标注的参考汇率折算，INR 按同日 USD/CNY 与 USD/INR 交叉汇率换算，仅作人民币对比。",
     "讯飞套餐列的是DeepSeek-V4-Flash，现售DeepSeek Flash API为不同版本；额度表用当前Flash牌价做代理估算并标低置信，真实请求上限按抵扣系数2修正，夜间0.8另标。",
     "腾讯云Coding Plan的模型清单与Token Plan独立牌价不可混为同一额度承诺；供应库存的官方页面口径有冲突，不保证每日补货。",
-    "Claude Code 每 5 小时 prompt 数：Anthropic 官方不公布固定次数（按 token 计量）；第三方估算 Pro 约 10–45 条/5h、Max 20x 约 200–900 条/5h，仅供参考。",
+    "Claude Code 的用量取决于模型、对话长度及文件大小。Pro 每 5 小时约 10–45 条属于社区估算；以账户用量面板显示的剩余额度为准。",
     "旧 Cursor 各档（2026-10-12 起仅老用户续费）「包含用量」官方不再公布具体 credits/token 数值；日常 Agent 用户月耗 $60–100 是消费情景，不是 $20 Pro 订阅包含额度，因此不折成套餐 tokens 或参与成本排行。Windsurf/Devin 新配额制的具体 token 预算官方未公布。",
     "The X Subscription 只公布相对额度（Plus 为基准，Premium 4×、Super 15×、Ultra 50×），没有公布每周 tokens 或 credits 数值，因此不折成套餐 tokens、不参与成本排行；团队年付价、各国结账币种与税费、中国大陆可购买资格尚未核实。Cursor 印度专属 Start（₹649）是否仍向新用户开放，在印度以外无法核实，暂按原记录保留。",
     "JetBrains AI Pro/Ultimate 的具体用量额度为 JS 渲染未能核实。Kilo 个人平台免费，推理按供应商原价或 BYOK，见 kilo.ai/pricing。",
@@ -268,7 +268,7 @@ const UNCERTAIN: string[] = [
     "AICodeMirror 的 creditLimit 单位口径（305K/699K/1.678M credits）官方未公布，无法换算美元面值或 token 数。",
     "88code：2026-09-30 本机访问 www.88code.ai 返回 403，docs.88code.org 连接失败。可达文档快照写明 FREE 已停发；包月为 PLUS ¥198 / PRO ¥398 / MAX ¥698，另有一次性 PayGo ¥66（200 刀）与 ¥666（1988 刀）。现网是否仍可下单未证实。",
     "ZenMux 订阅的滚动 7 天周上限具体 Flows 数值、新用户注册赠金、充值服务费率均未在页面公布（JS 渲染未抓全）；Flows 汇率随时间浮动（25 Flows=$1 为 2026-09-19 快照）。",
-    "ChatGPT Pro 三档（$100/$200/$500）的额度差官方未公布：2026-10-01 官方页仅注明 Pro 目前无 5 小时上限、Astra Ultrafast 仅 $500 档；此前的 5x/20x 倍率与条数区间为旧口径，额度表中相关估算行已降为低置信。GPT-6.1 Sol 的 1.1M 上下文来自第三方规格页，官方文档仅给长上下文档价（>272K 输入档）。",
+    "Codex 定价页未列 $100 与 $200 Pro 的固定用量倍率。Pro 当前无 5 小时上限，仍可能有每周限额。额度表里的旧倍率仅用于低置信度的历史估算。GPT-6.1 Sol 的 1.1M 上下文来自第三方规格页，官方文档仅给长上下文档价（>272K 输入档）。",
     "Claude 订阅页模型列表只写「Sonnet」「Haiku」不分版本；Sonnet 5.5（2026-09-28 上线）按 API 定价页与 Cursor/Copilot 模型列表推定为当前订阅档所含版本。Haiku 5.5（2026-10-07 上线）是否已替换订阅内的 Haiku 4.5 未见官方说明，套餐表仍写 Haiku 4.5。",
     "Meta Muse Code 订阅文档已直接确认默认 Contributor，关闭后未来内容不用于训练、但用量较少，差额未公开。Wonder 系列在韩国不可用；Windows 不支持语音输入。订阅外 API Key 仍按量计费，不能把关闭订阅训练模式等同于全部 API 调用免费。"
 ];

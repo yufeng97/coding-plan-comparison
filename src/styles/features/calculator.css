@@ -12,6 +12,9 @@
 .usage-coverage-table thead th { color: var(--faint); font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--line); }
 .usage-coverage-table th[scope="row"] { color: var(--ink); font-weight: 600; border-bottom: 1px dashed var(--line); }
 .usage-coverage-table td:last-child { text-align: left; font-family: inherit; }
+.usage-coverage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-weight: 400; }
+.usage-coverage-actions .chip { font-size: 11px; padding: 2px 7px; }
+.usage-coverage-toggle { margin-top: 8px; }
 
 /* ---------- 费用计算表单与结果 ---------- */
 .cost-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }

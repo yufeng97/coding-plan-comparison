@@ -37,7 +37,7 @@ const NARROW_CHART_WIDTH = 480;
 
 const chartNarrowMode = new Map<string, boolean>();
 /* 专用图表的标签规则随容器一起保留，缩放时只更新宽度与布局。 */
-const chartAxisFormatters = new Map<string, (label: string) => string>();
+const chartAxisFormatters = new Map<string, (label: string, width: number) => string>();
 
 export function chartHostWidth(hostEl: HTMLElement, measuredWidth: number = 0) {
     return measuredWidth || hostEl.getBoundingClientRect().width || window.innerWidth - 72;
@@ -103,26 +103,30 @@ export function fitAxisLabel(label: string, maxWidth: number, fontSize: number) 
     return start.trimEnd() + "…" + end.trimStart() + tail;
 }
 
-export function chartAxisLabel(hostEl: HTMLElement, fontSize: number = 12.5, measuredWidth: number = 0, formatter?: (label: string) => string) {
+export function chartAxisLabel(hostEl: HTMLElement, fontSize: number = 12.5, measuredWidth: number = 0, formatter?: (label: string, width: number) => string) {
     if (formatter)
         chartAxisFormatters.set(hostEl.id, formatter);
     const customFormatter = chartAxisFormatters.get(hostEl.id);
     const width = chartHostWidth(hostEl, measuredWidth);
     const narrow = isNarrowChart(hostEl, width);
     chartNarrowMode.set(hostEl.id, narrow);
+    const format = customFormatter ? (label: string) => customFormatter(label, width) : undefined;
     if (narrow) {
         const labelWidth = Math.max(120, width - 40);
         return { color: PAL.catLabel, fontSize: 11, inside: true, align: "left", verticalAlign: "bottom",
             padding: [0, 0, 11, 2], width: labelWidth, overflow: "truncate", margin: 0,
-            formatter: customFormatter ?? ((label: string) => fitAxisLabel(label, labelWidth, 11)) };
+            formatter: format ?? ((label: string) => fitAxisLabel(label, labelWidth, 11)) };
     }
     const labelWidth = Math.max(60, Math.min(width < NARROW_CHART_WIDTH ? 110 : 260, width * 0.34));
     return { color: PAL.catLabel, fontSize, width: labelWidth, overflow: "truncate", margin: 8,
-        formatter: customFormatter ?? ((label: string) => fitAxisLabel(label, labelWidth, fontSize)) };
+        formatter: format ?? ((label: string) => fitAxisLabel(label, labelWidth, fontSize)) };
 }
 
 /** 图表 id → ECharts 实例。 */
 export const chartCache: Record<string, EChartsType> = {};
+
+/** 应用层注入的图表交互回调（保持 browser → application 分层单向依赖）。 */
+export const chartHooks: { onPlanClick?: (planId: string) => void } = {};
 
 let chartLibraryPromise: Promise<void> | null = null;
 
@@ -187,10 +191,7 @@ export function ensureChartLibrary(): Promise<void> {
 export function showChartError(id: string, err: unknown) {
     const ids = id === "chartApi" ? [id, "chartPower"] : [id];
     ids.forEach((chartId) => {
-        if (chartCache[chartId]) {
-            chartCache[chartId].dispose();
-            delete chartCache[chartId];
-        }
+        releaseChart(chartId);
         const el = byId(chartId);
         if (el) {
             el.removeAttribute("aria-busy");
@@ -209,8 +210,14 @@ export function deferChartRender(id: string, render: () => void) {
         return false;
     const scheduled = queuedChartRequests.has(id);
     queuedChartRenders.set(id, render);
-    el.setAttribute("aria-busy", "true");
-    el.innerHTML = '<p class="chart-loading" role="status">正在加载图表…</p>';
+    const loadingIds = id === "chartApi" ? [id, "chartPower"] : [id];
+    for (const targetId of loadingIds) {
+        const target = byId(targetId);
+        if (target) {
+            target.setAttribute("aria-busy", "true");
+            target.innerHTML = '<p class="chart-loading" role="status">正在加载图表…</p>';
+        }
+    }
     if (!scheduled) {
         const request = { host: el };
         queuedChartRequests.set(id, request);
@@ -222,13 +229,18 @@ export function deferChartRender(id: string, render: () => void) {
             queuedChartRenders.delete(id);
             if (!el.isConnected || byId(id) !== el)
                 return;
-            el.removeAttribute("aria-busy");
-            el.innerHTML = "";
+            for (const targetId of loadingIds) {
+                const target = byId(targetId);
+                if (target) {
+                    target.removeAttribute("aria-busy");
+                    target.innerHTML = "";
+                }
+            }
             try {
                 if (latest)
                     latest();
                 markChartsForResize();
-                resizeVisibleCharts();
+                resizeVisibleCharts(registeredRenderers);
             }
             catch (err) {
                 showChartError(id, err);
@@ -324,18 +336,25 @@ export function markChartsForResize(ids: string[] = Object.keys(chartCache)) {
     });
 }
 
+let resizeBound = false;
+let registeredRenderers: Record<string, () => void> = {};
+
 export function bindChartResize(renderers: Record<string, () => void>) {
+    registeredRenderers = renderers;
+    if (resizeBound)
+        return;
+    resizeBound = true;
     window.addEventListener("resize", () => {
         markChartsForResize();
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => resizeVisibleCharts(renderers), 150);
+        resizeTimer = setTimeout(() => resizeVisibleCharts(registeredRenderers), 150);
     }, { passive: true });
     let scrollQueued = false;
     window.addEventListener("scroll", () => {
         if (scrollQueued || pendingChartResizes.size === 0)
             return;
         scrollQueued = true;
-        const update = () => { scrollQueued = false; resizeVisibleCharts(renderers); };
+        const update = () => { scrollQueued = false; resizeVisibleCharts(registeredRenderers); };
         if (typeof window.requestAnimationFrame === "function")
             window.requestAnimationFrame(update);
         else

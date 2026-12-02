@@ -39,7 +39,8 @@ function reset() {
 }
 async function draw() {
   if (!chartCache.chartPersonal && !queuedChartRenders.has("chartPersonal")) return;
-  await nextTick(); renderPersonalChart();
+  await nextTick();
+  renderPersonalChart(model.value.shown);
 }
 watch([model, () => pickerState.billing], draw);
 onMounted(() => { personalViewHooks.cancelSearch = cancelSearch; personalViewHooks.hasPendingSearch = () => timer !== undefined; });
@@ -47,7 +48,13 @@ onBeforeUnmount(() => { clearTimeout(timer); personalViewHooks.cancelSearch = un
 function change(key: "cat" | "region" | "billing", value: string) { updateAppState(() => { state[key] = value; }); }
 function toggleAll() { updateAppState(() => { state.limit = state.limit == null ? PERSONAL_DEFAULT_LIMIT : null; }); }
 function showExcluded() {
-  updateAppState(() => { Object.assign(tableState, { search: state.q, cat: "all", region: "all", vendor: "all", fromPicker: false, extra: true }); }, renderTable);
+  updateAppState(() => {
+    Object.assign(tableState, { search: displayedSearch.value, cat: state.cat, region: state.region, vendor: "all", fromPicker: false, extra: true });
+    if (tableState.sortKey === "selectedMonthly") {
+      tableState.sortKey = APP_DEFAULTS.table.sortKey;
+      tableState.sortDir = APP_DEFAULTS.table.sortDir;
+    }
+  }, renderTable);
   navigateToSection("#table");
 }
 </script>
@@ -69,10 +76,15 @@ function showExcluded() {
     </div>
     <div id="chartPersonal" class="chart" :hidden="!model.shown.length"></div>
   </div>
-  <p class="chart-note" id="notePersonal">当前筛选：{{ model.rows.length }} 个档位（显示 {{ model.shown.length }}） ｜ 汇率 1 USD ≈ {{ RATE }} CNY，1 INR ≈ {{ Number(RATE_INR_CNY.toFixed(6)) }} CNY（{{ META.rateAsOf }}，<a :href="safeLink(META.rateSource)" target="_blank" rel="noopener">汇率来源</a>） ｜ 红色是中转站，不和官方订阅、工具订阅放在同一类颜色里 ｜ 搜索按空格分词，各词均须匹配；词内忽略大小写与连字符，支持产品别名并展开「同某档」
+  <p class="chart-note" id="notePersonal">当前筛选：{{ model.rows.length }} 个档位（显示 {{ model.shown.length }}） ｜ 汇率 1 USD ≈ {{ RATE }} CNY，1 INR ≈ {{ Number(RATE_INR_CNY.toFixed(6)) }} CNY（{{ META.rateAsOf }}<template v-if="safeLink(META.rateSource)">，<a :href="safeLink(META.rateSource)" target="_blank" rel="noopener">汇率来源</a></template>） ｜ 红色是中转站，不和官方订阅、工具订阅放在同一类颜色里 ｜ 搜索按空格分词，各词均须匹配；词内忽略大小写与连字符，支持产品别名并展开「同某档」
     <template v-if="model.noFilter && model.rows.length > PERSONAL_DEFAULT_LIMIT"> ｜ <button type="button" id="showAllPersonal" class="linkish" @click.stop="toggleAll">{{ model.shown.length < model.rows.length ? `显示全部 ${model.rows.length} 档` : `收起为 ${PERSONAL_DEFAULT_LIMIT} 档` }}</button></template>
     <template v-if="model.annual"> ｜ 未列公开年付价的档位已排除</template>
-    <template v-if="model.excluded.length"><br>这张图只画已核实价格的个人{{ model.annual ? "年付" : "月付" }}。同名模型还有 {{ model.excluded.length }} 档不在图上<template v-if="model.inTable.length">；价格表里有 {{ model.inTable.length }} 档：{{ excludedList(model.inTable, model.annual) }}，<button type="button" id="showExcludedInTable" class="linkish" @click.stop="showExcluded">在完整表里看</button></template><template v-if="model.free.length">；免费档见<a href="#free">免费入口</a>：{{ excludedList(model.free, model.annual) }}</template><template v-if="model.quote.length">；无公开价、需按量或询价：{{ excludedList(model.quote, model.annual) }}</template>。</template>
+    <template v-if="model.excludedCount"><br>另有 {{ model.excludedCount }} 档匹配记录：
+      <template v-if="model.inTable.length">价格表收录 {{ model.inTable.length }} 档，包括{{ excludedList(model.inTable, model.annual) }}。<button type="button" id="showExcludedInTable" class="linkish" @click.stop="showExcluded">在完整表里看</button>。</template>
+      <template v-if="model.free.length"><a href="#free">免费 Coding 入口</a>收录了{{ excludedList(model.free, model.annual) }}。</template>
+      <template v-if="model.otherFree.length">免费 Coding 入口未收录{{ excludedList(model.otherFree, model.annual) }}。</template>
+      <template v-if="model.quote.length">按量或询价档包括{{ excludedList(model.quote, model.annual) }}。</template>
+    </template>
   </p>
   <p class="chart-note">手机上套餐名显示在价格柱上方；点按价格柱查看完整套餐信息，或到<a href="#table">数据表</a>搜索并勾选对比。</p>
 </template>

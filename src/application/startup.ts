@@ -1,4 +1,5 @@
 import { cmpState } from '../state/app';
+import { chartHooks } from '../browser/charts/host';
 import { byId, qsa } from '../browser/dom';
 import { focusTableControl, isCmpModalOpen } from '../browser/interaction';
 import { debugModeEnabled, syncUrl } from '../browser/url-state';
@@ -10,6 +11,7 @@ import { LAZY_CHARTS, LAZY_DONE, observeLazyCharts, renderLazyIfNeeded } from '.
 import { navigationHooks } from './navigation';
 import { bindBackToTop, bindScrollProgress, onScrollFrame } from './page-widgets';
 import { auditProfiles, renderPicker } from './picker';
+import { showPlanDetails } from './plan-details';
 import { activatePageForTarget, navigateToSection, onDocumentClick } from './section-navigation';
 import { syncPresetButtons } from './service-actions';
 import { openCmpModal, populateModelFilter, renderCmpBar, renderMetricsTable, renderTable } from './tables';
@@ -36,6 +38,7 @@ export function startApplication() {
     document.addEventListener("pointerdown", forgetPlanFocus, { passive: true });
     navigationHooks.navigate = navigateToSection;
     navigationHooks.restore = restoreHistoryState;
+    chartHooks.onPlanClick = (id) => { void showPlanDetails(id); };
     /* 地址栏条件已由 main.ts 在挂载前恢复（applyUrlState），这里不再重复解析。 */
     let initialSection = "quick";
     try {
