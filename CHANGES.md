@@ -2,6 +2,14 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-02 每日巡检
+
+- 官方公告（2026-11-30）确认 Cursor 桌面应用改称 Grok Build，原终端产品成为配套 TUI。核心 IDE、会话和第三方模型体验不变，个人订阅标价仍为每月 $0 / $8 / $30 / $100 / $200。订阅文档最后更新仍是 2026-10-11。2026-12-07 起，外部应用中的 @Cursor 改为 @Build。
+- GitHub Copilot 的 JetBrains 插件不再支持 IDE 2025.2，需 2025.3 或以上。各档月费未改。
+- OpenCode Go / Go Plus / Go Teams 月费仍为 $10 / $40 / $20。Gemini 4 Argon 的模型接口标价现为输入 $4、输出 $20、缓存 $0.20，月度上限仍是 $30 / $120 / $35，没有按已结束的五折窗口把上限翻倍。文档补充 Beam Contributor 与 Iceman Contributor Free，以及 Go Teams 第二席已含在 $40 最低消费中。
+- Kiro 各档月费和 credits 未改。定价页写明 GovCloud（US）约高 20% 且无免费档，Pro 及以上可使用 Kiro Web，并把 China 列在可购买账单地址中。模型可用性仍随供应商地区政策。
+- Freebuff 免费档仍为 $0。README 更新了有限访问与付费档的模型目录，付费档没有公开价格。首页仍写 Unlimited。
+
 ## 2026-12-01 每日巡检
 
 - Gemini 4 Argon 与 Gemini 4 Carbon 的 Standard API 价按官网日程改为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。2026-11-30 及以前的介绍价是 $2 / $10 / $0.10。Batch、Flex 与 Priority 的 12 月 1 日价格写在备注。
