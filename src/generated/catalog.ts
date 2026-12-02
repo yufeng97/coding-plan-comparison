@@ -10,7 +10,7 @@ const RATE_USD_CNY = 6.66;
 /* 同一汇率日期：Frankfurter USD/INR=92.5、USD/CNY=6.6646；保留印度原价。 */
 const RATE_INR_CNY = 6.6646 / 92.5;
 const META = {
-    updated: "2026-12-01",
+    updated: "2026-12-02",
     rate: RATE_USD_CNY,
     rateAsOf: "2026-12-01",
     rateSource: "https://api.frankfurter.dev/v1/2026-12-01?base=USD&symbols=CNY,INR",
@@ -515,15 +515,15 @@ const PLANS: Plan[] = [
         codingSurface: true, ownClient: true,
         quota: "有限额度：Grok 每日访问（Chat/Imagine/Voice/Build 受限）与 Cursor 编程 Agent 入门额度；无 Grok Bot 与云端 Agent",
         models: "Grok 4.5–4.7 等第一方模型（受限）",
-        tools: "Cursor IDE（Agent 受限）、Grok Build（受限）、grok.com、X app",
-        note: "2026-10-12 起取代 Grok Free 与 Cursor Hobby，作为新用户的免费档；含标准 X 账户功能",
+        tools: "Grok Build 桌面应用（原 Cursor，Agent 受限）、Grok Build 终端（受限）、grok.com、X app",
+        note: "2026-10-12 起取代 Grok Free 与 Cursor Hobby，作为新用户的免费档；含标准 X 账户功能 2026-11-30 官方公告把 Cursor 桌面应用并入 Grok Build 品牌，并写明核心 IDE、会话与第三方模型体验不变；本次未改月费。订阅文档最后更新仍为 2026-10-11，正文仍使用 Cursor。2026-12-07 起，Slack、GitHub、Linear、Jira 等处的 @Cursor 改为 @Build。",
         url: "https://docs.x.ai/x-subscription/pricing" },
     { id: "plan-0214", vendor: "xAI", plan: "X Subscription Plus", cat: "official", region: "intl", priceM: 8, priceY: 6.67, annualTotal: 80, cur: "USD", seat: false,
         windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
         quota: "基准额度（Base）：Grok 与 Cursor 共享每周第一方用量池；用尽后可预充值续用或等每周刷新",
         models: "仅 Grok 模型（Grok 4.5–4.7）；不提供第三方模型",
-        tools: "Cursor IDE / CLI、Grok Build、Grok Chat/Voice/Imagine、Grok API（按模型费率另计，独立于订阅周额度）、grok.com、X app",
-        note: "2026-10-12 推出；年付 $80（官方标 $7/月）；不含 Grok Bot、云端 Agent 与 Bugbot；X 认证标记等权益需关联个人 X 账户；标价不含税",
+        tools: "Grok Build 桌面应用（原 Cursor IDE）与终端、Grok Chat/Voice/Imagine、Grok API（按模型费率另计，独立于订阅周额度）、grok.com、X app",
+        note: "2026-10-12 推出；年付 $80（官方标 $7/月）；不含 Grok Bot、云端 Agent 与 Bugbot；X 认证标记等权益需关联个人 X 账户；标价不含税 2026-11-30 官方公告把 Cursor 桌面应用并入 Grok Build 品牌，并写明核心 IDE、会话与第三方模型体验不变；本次未改月费。订阅文档最后更新仍为 2026-10-11，正文仍使用 Cursor。2026-12-07 起，Slack、GitHub、Linear、Jira 等处的 @Cursor 改为 @Build。",
         url: "https://docs.x.ai/x-subscription/pricing" },
     { id: "plan-0215", vendor: "xAI", plan: "X Subscription Premium", cat: "official", region: "intl", priceM: 30, priceY: 25, annualTotal: 300, cur: "USD", seat: false,
         windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
@@ -652,9 +652,9 @@ const PLANS: Plan[] = [
     { id: "plan-0040", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go", cat: "tool", region: "intl", priceM: 10, priceY: null, cur: "USD", seat: false,
         windowPeriod: "5h",
         quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
-        models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5 等；部分模型受地区或工作区隐私设置限制。",
+        models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
         tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
-        note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-01 模型接口月度上限仍为 30 美元，未单列折扣结束后的上限。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+        note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 30 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
         url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
     { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
         quota: "私有化/自有 LLM 网关场景不按 token 收费",
@@ -880,33 +880,33 @@ const PLANS: Plan[] = [
     { id: "plan-0075", vendor: "AWS Kiro", plan: "Pro", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
         quota: "1,000 credits/月",
         models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
-        tools: "Kiro IDE / CLI / Agent",
-        note: "首次从 Free 升级到 Pro 时，当月剩余时间免费，并赠送 500 个有效期 12 个月的试用 credits。",
+        tools: "Kiro IDE、CLI、Web、iOS 与 Android、Crew，以及 ACP IDE 和软件开发自动化。经 OpenClaw 等第三方 harness 把请求转到 Kiro 原生界面之外不被允许。Kiro Web 使用同一套 credits，不另收费。",
+        note: "首次从 Free 升级到 Pro 时，当月剩余时间免费，并赠送 500 个有效期 12 个月的试用 credits。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
         url: "https://kiro.dev/pricing" },
     { id: "plan-0076", fieldRefs: { "models": "plan-0075", "tools": "plan-0075" }, vendor: "AWS Kiro", plan: "Pro+", cat: "tool", region: "intl", priceM: 40, priceY: null, cur: "USD", seat: false,
         quota: "2,000 credits/月",
         models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
         tools: "同 Pro 档",
-        note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。",
+        note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
         url: "https://kiro.dev/pricing" },
     { id: "plan-0077", fieldRefs: { "models": "plan-0075", "tools": "plan-0075" }, vendor: "AWS Kiro", plan: "Pro Max", cat: "tool", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
         quota: "5,000 credits/月",
         models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
         tools: "同 Pro 档",
-        note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。",
+        note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
         url: "https://kiro.dev/pricing" },
     { id: "plan-0078", fieldRefs: { "models": "plan-0075", "tools": "plan-0075" }, vendor: "AWS Kiro", plan: "Power", cat: "tool", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: false,
         quota: "10,000 credits/月",
         models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
         tools: "同 Pro 档",
-        note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。",
+        note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
         url: "https://kiro.dev/pricing" },
     { id: "plan-0241", vendor: "AWS Kiro", plan: "Teams（Credit pooling）", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
         codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "month", quotaSharing: "shared",
         quota: "至少 2 席；每席每月 500 credits 汇入团队共享池，加购 $0.04/credit。",
         models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
-        tools: "Kiro IDE 和 CLI；管理员分配共享池席位。",
-        note: "每个共享池至少有两个席位。",
+        tools: "Kiro IDE、CLI、Web、移动应用与 Crew；管理员分配共享池席位。经 OpenClaw 等第三方 harness 把请求转到 Kiro 原生界面之外不被允许。",
+        note: "每个共享池至少有两个席位。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
         url: "https://kiro.dev/pricing/" },
     { id: "plan-0079", vendor: "Factory (Droid)", plan: "Droid Pro", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
         windowPeriod: "5h",
@@ -981,14 +981,14 @@ const PLANS: Plan[] = [
         quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
         models: "同 Go",
         tools: "同 Go",
-        note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-01 模型接口月度上限仍为 120 美元，未单列折扣结束后的上限。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+        note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 120 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
         url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
     { id: "plan-0240", fieldRefs: { "models": "plan-0040", "tools": "plan-0040" }, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Teams", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
         windowPeriod: "5h", quotaSharing: "separate", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
         quota: "至少 2 席，每名成员的付费模型共享该成员的月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $205、GLM-5.3 Flash $65、DeepSeek V4.1 Flash $105、Kimi K3 $20。各模型不可相加。",
         models: "同 Go",
         tools: "同 Go",
-        note: "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。",
+        note: "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。Gemini 4 Argon 的 2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。",
         url: "https://opencode.ai/docs/console/go/" },
     /* ---------- 第三方工具订阅 · 国际 ---------- */
     { id: "plan-0090", vendor: "GitHub Copilot", plan: "Free", cat: "tool", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
@@ -1833,9 +1833,9 @@ const PLANS: Plan[] = [
     { id: "plan-0225", vendor: "Freebuff", plan: "Free（广告支持）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
         codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "unknown", quotaSharing: "unknown",
         quota: "有限访问地区每日 5 小时，VPN 或代理每日 4 小时；实验模型不扣小时。1 小时 = 5 Freebucks。",
-        models: "DeepSeek V4.1 Flash 实验变体和 Flash Fast 适用于完整及有限访问。GPT-6 Luna 在新账户上可能需要付费；Muse Spark 1.3 适用于付费档。",
+        models: "有限与完整访问均含 DeepSeek V4.1 Flash、Flash Slow、Flash Fast，Solar Mini 4、Solar Pro 4，以及不扣小时的 Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。付费档另含 GPT-6 Luna（较新账户可能需要付费）、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5（100K 上下文）和 GPT-6.1 Terra（每天两场）。README 写明已从目录移除 GLM 5.3 Flash、MiMo 2.6 Pro、GPT-6.1 Sol、Gemini 4 Argon、Gemini 3.8 Flash 与 MiMo v2.6 Flash Fast。付费档金额未公布。",
         tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
-        note: "含模型费用，无需 API key；连接外部 Claude Code/Codex 账户的模型另由原订阅承担。官方 README 说明消息/轨迹/文件可能用于广告个性化，带训练标记模型另有内容使用条件。隐私页 10-13 更新版本原定于 11-12 生效，最新条款与额度以实际地区/客户端为准。",
+        note: "含模型费用，无需 API key；连接外部 Claude Code/Codex 账户的模型另由原订阅承担。官方 README 说明消息/轨迹/文件可能用于广告个性化，带训练标记模型另有内容使用条件。隐私页 10-13 更新版本原定于 11-12 生效，最新条款与额度以实际地区/客户端为准。2026-12-02 核对 README：首页仍写 100% free 与 Unlimited usage，有限访问额度仍以每日 5 小时、VPN 或代理 4 小时为准。",
         url: "https://freebuff.com/" },
     { id: "plan-0226", vendor: "Kimchi", plan: "Open source（BYOK）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
         codingSurface: true, ownClient: true, includedModelQuota: false, modelAccess: "byok", windowPeriod: "unknown", quotaSharing: "unknown",
@@ -2748,7 +2748,7 @@ const ESTIMATES: QuotaRow[] = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS: PriceChecks = {
-    "checkedAt": "2026-12-01",
+    "checkedAt": "2026-12-02",
     "sources": {
         "claude-plans": {
             "url": "https://claude.com/pricing",
@@ -4171,6 +4171,55 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://opencode.ai/inference/go/v1/models",
             "evidence": "gemini-4-argon monthly_usage：go 30、go-plus 120、go-teams 35。glm-5.3 为 200/400/205，glm-5.3-flash 为 60/180/65，deepseek-v4.1-flash 为 100/200/105，kimi-k3 为 15/60/20。",
             "checkedAt": "2026-12-01"
+        },
+        "official-opencode-go-20261202": {
+            "url": "https://opencode.ai/docs/console/go/",
+            "evidence": "2026-12-02 打开 Go 文档：Go $10/月、Go Plus $40/月、Go Teams $20/成员/月且至少 2 人。2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入收 $20 并获得完整月度额度。Gemini 4 Argon 仍写五折适用于 2026-11-30 之前。Beam Contributor 免费且需允许训练，中国大陆及港澳等地区不可用。Iceman Contributor Free 为限时免费，需允许把提示和补全用于改进模型。",
+            "checkedAt": "2026-12-02"
+        },
+        "official-opencode-models-20261202": {
+            "url": "https://opencode.ai/inference/go/v1/models",
+            "evidence": "2026-12-02 模型接口：gemini-4-argon 的 cost 为输入 $4、缓存读取 $0.20、输出 $20；go.monthly_usage 仍为 go 30、go-plus 120、go-teams 35。GLM-5.3 为 200/400/205，DeepSeek V4.1 Flash 为 100/200/105，Kimi K3 为 15/60/20。",
+            "checkedAt": "2026-12-02"
+        },
+        "official-grok-build-20261130": {
+            "url": "https://grok.com/news/cursor-is-now-grok-build",
+            "evidence": "公告日期 2026-11-30：Cursor 桌面应用改称 Grok Build，原 Grok Build 终端成为配套 TUI。核心 IDE、会话和第三方模型体验不变。2026-12-07 起外部应用的 @Cursor 改为 @Build，调用 agent 的命令行和 API 自动化继续有效。公告未给出新的订阅价格。",
+            "checkedAt": "2026-12-02"
+        },
+        "official-grok-pricing-20261202": {
+            "url": "https://grok.com/pricing",
+            "evidence": "2026-12-02 cursor.com/pricing 跳转到 grok.com/pricing。个人档仍为 Free $0、Plus $8、Premium $30、Super $100、Ultra $200，均为每月。页面写第三方模型在 Grok Build 中另计，未列出新的月费。",
+            "checkedAt": "2026-12-02"
+        },
+        "official-x-subscription-docs-20261202": {
+            "url": "https://docs.grok.com/x-subscription/pricing",
+            "evidence": "2026-12-02 docs.x.ai/x-subscription/pricing 跳转到该页。标价仍为 Free $0、Plus $8/月或 $80/年、Premium $30/月或 $300/年、Super $100/月或 $1000/年、Ultra $200/月或 $2000/年。团队席位仍为 $30/$100/$200。页面最后更新仍为 October 11, 2026，正文仍写 Cursor。",
+            "checkedAt": "2026-12-02"
+        },
+        "official-kiro-pricing-20261202": {
+            "url": "https://kiro.dev/pricing/",
+            "evidence": "2026-12-02 定价页：Free $0/50 credits，Pro $20/1000，Pro+ $40/2000，Pro Max $100/5000，Power $200/10000，均为每用户每月。团队汇池 $20/席、每席 500 credits，至少 2 席，加购 $0.04/credit。GovCloud（US）约高 20% 且无免费档。可购买账单地址包含 China。Kiro Web 对 Pro 及以上使用同一套 credits。OpenClaw 等把请求转到原生界面之外的第三方 harness 不被允许。加购包 $5（125 credits）至 $100，12 个月有效。",
+            "checkedAt": "2026-12-02"
+        },
+        "official-freebuff-readme-20261202": {
+            "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
+            "evidence": "2026-12-02 README：有限访问每日 5 小时，VPN 或代理 4 小时，1 小时 = 5 Freebucks。实验模型 Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning 不扣小时。付费档另列 GPT-6 Luna、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5 与 GPT-6.1 Terra，但未公布金额。已移除 GLM 5.3 Flash、MiMo 2.6 Pro、GPT-6.1 Sol、Gemini 4 Argon、Gemini 3.8 Flash 与 MiMo v2.6 Flash Fast。",
+            "checkedAt": "2026-12-02"
+        },
+        "official-freebuff-home-20261202": {
+            "url": "https://freebuff.com/",
+            "evidence": "2026-12-02 首页仍写 100% free coding agent 与 Unlimited usage, funded by ads，没有列出付费档价格。",
+            "checkedAt": "2026-12-02"
+        },
+        "official-copilot-jetbrains-20261130": {
+            "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+            "evidence": "2026-11-30 更新日志：JetBrains 插件不再支持 IDE 2025.2，需 2025.3 或以上才能继续收到 Copilot 更新。同页还有自动化任务预览，以及可在 Copilot agent 中配置 Microsoft Foundry 和 Azure OpenAI 模型。未写月费或额度变化。"
+        },
+        "official-kiro-clients-20261202": {
+            "url": "https://kiro.dev/pricing/",
+            "evidence": "2026-12-02 定价页写明订阅可用于 Kiro IDE、CLI、Web、iOS 与 Android、Crew、ACP IDE，以及软件开发自动化。把请求转到 Kiro 原生界面之外的第三方 harness（例如 OpenClaw）不被允许。Kiro Web 对 Pro 及以上使用同一套 credits，不另收费。",
+            "checkedAt": "2026-12-02"
         }
     },
     "rows": {
@@ -4673,12 +4722,12 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0040": {
             "status": "changed",
-            "checkedAt": "2026-12-01",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "opencode-go-argon-20261201",
-                "opencode-go-models-20261201"
+                "official-opencode-go-20261202",
+                "official-opencode-models-20261202"
             ],
-            "reason": "折扣截止日期已过，但官网仍只写五折适用于 2026 年 11 月 30 日之前，模型接口未改月度上限。备注去掉已过期的“至 2026-11-30”表述，不把现行上限乘 2。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0041": {
             "status": "custom",
@@ -4968,40 +5017,35 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0075": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "official-06c454c94c23be0b6c5f",
-                "review-e85bd0db503583f651",
-                "review-df105ef21018f0bad6"
+                "official-kiro-clients-20261202"
             ],
-            "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+            "reason": "2026-12-02 定价页确认 Pro 可用 Kiro IDE、CLI、Web、iOS、Android、Crew 与 ACP IDE。把请求转到原生界面之外的第三方 harness 不被允许，Kiro Web 不另收费。"
         },
         "plan:plan-0076": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "official-eccf3de9b81229cf9d30",
-                "review-e85bd0db503583f651"
+                "official-kiro-pricing-20261202"
             ],
-            "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0077": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "official-1f683f8499d54bd541a1",
-                "review-e85bd0db503583f651"
+                "official-kiro-pricing-20261202"
             ],
-            "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0078": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "official-5d03c8d0985bb17fdce0",
-                "review-e85bd0db503583f651"
+                "official-kiro-pricing-20261202"
             ],
-            "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0079": {
             "status": "verified",
@@ -5037,12 +5081,12 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0089": {
             "status": "changed",
-            "checkedAt": "2026-12-01",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "opencode-go-argon-20261201",
-                "opencode-go-models-20261201"
+                "official-opencode-go-20261202",
+                "official-opencode-models-20261202"
             ],
-            "reason": "与 Go 相同。Plus 的 Argon 月度上限仍为 120 美元，未单列折扣结束后的上限。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0090": {
             "status": "verified",
@@ -6344,23 +6388,25 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "华北2≤32K标准调用、隐式命中0.8元保持现值，不用显式命中0.4元覆盖。"
         },
         "plan:plan-0213": {
-            "status": "verified",
-            "checkedAt": "2026-10-13",
+            "status": "changed",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "xai-x-subscription-launch-20261013",
-                "xai-x-subscription-pricing-20261013",
-                "xai-x-subscription-usage-20261013",
-                "tools-cursor-pricing-20261013"
+                "official-grok-build-20261130",
+                "official-grok-pricing-20261202",
+                "official-x-subscription-docs-20261202"
             ],
-            "reason": "官方公告与定价文档：新用户免费档为 X Subscription Free，含 Grok 每日访问与 Cursor 编程 Agent 入门额度，额度为 Limited，未公布具体数值。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0214": {
             "status": "changed",
-            "checkedAt": "2026-11-06",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
+                "official-grok-build-20261130",
+                "official-grok-pricing-20261202",
+                "official-x-subscription-docs-20261202",
                 "xai-plan-api-pricing-20261106"
             ],
-            "reason": "补明 Grok API 按标准模型费率另付，防止读者把 API 访问资格理解为可以抵扣调用费的订阅额度。"
+            "reason": "2026-12-02 对照官网原文更新权益说明（仍保留 Grok API 按标准模型费率另付说明）。月费数字没有变化。"
         },
         "plan:plan-0215": {
             "status": "verified",
@@ -6437,12 +6483,12 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0225": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "official-ac45c7dc75535125307a",
-                "review-60299d2c99f646a865"
+                "official-freebuff-readme-20261202",
+                "official-freebuff-home-20261202"
             ],
-            "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0226": {
             "status": "verified",
@@ -6563,11 +6609,11 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0241": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "official-70931ebcdfcc711d954f"
+                "official-kiro-pricing-20261202"
             ],
-            "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0242": {
             "status": "changed",
@@ -6595,12 +6641,12 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0240": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-02",
             "sourceIds": [
-                "opencode-official-dddf75dd37e367b5",
-                "opencode-official-e91bff38d374c47d"
+                "official-opencode-go-20261202",
+                "official-opencode-models-20261202"
             ],
-            "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
+            "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
         },
         "plan:plan-0243": {
             "status": "verified",
@@ -6842,7 +6888,7 @@ const BENCHMARK_SUMMARY: BenchmarkSummary = { "schemaVersion": 1, "checkedAt": "
 
 /* 自动生成：npm run maintenance:build。导航「我的关注」未读提醒用的套餐变更 ID 与复查间隔；完整变更见 maintenance-data.js（按需加载）。 */
 /** @type {MaintenanceSummary} */
-const MAINTENANCE_SUMMARY: MaintenanceSummary = { "schemaVersion": 1, "staleAfterDays": 14, "changes": [{ "id": "plan-0089", "changeId": "change-18d01e0d90ebcf45b4301043" }, { "id": "plan-0092", "changeId": "change-28d08d316629756c50e1217c" }, { "id": "plan-0093", "changeId": "change-2cf2686c16fce08a99e140c3" }, { "id": "plan-0094", "changeId": "change-67e83839abf4038197d01535" }, { "id": "plan-0040", "changeId": "change-70dedbb302ed3435414313e1" }, { "id": "plan-0095", "changeId": "change-9391e7c93cf39215b5670289" }, { "id": "plan-0165", "changeId": "change-045d5a4fd64c74d3a1f3bb25" }, { "id": "plan-0228", "changeId": "change-081062c5d98b8b99a9498447" }, { "id": "plan-0031", "changeId": "change-0970bd593fe7299a9d08aeba" }, { "id": "plan-0075", "changeId": "change-0c84fee9dbf47f2a16d1eb0b" }, { "id": "plan-0227", "changeId": "change-0fc3520ac971ae4982ad91db" }, { "id": "plan-0211", "changeId": "change-0fe12e03a6b11a8ce5bf818f" }, { "id": "plan-0187", "changeId": "change-14d0d237c89088306a62d822" }, { "id": "plan-0118", "changeId": "change-1c66db7685559e2275dece51" }, { "id": "plan-0077", "changeId": "change-1d4bafb8b5c2b1bc7488270c" }, { "id": "plan-0047", "changeId": "change-1ef6a767d8e67fdc86ad4dbc" }, { "id": "plan-0040", "changeId": "change-24996081599c791b9342547c" }, { "id": "plan-0147", "changeId": "change-260c00b07e32c24fa65ded18" }, { "id": "plan-0091", "changeId": "change-2e27aee11fe327ddebc7d89d" }, { "id": "plan-0164", "changeId": "change-2f50dfd47226a78740766281" }, { "id": "plan-0115", "changeId": "change-319035a4139a99845c25d38e" }, { "id": "plan-0169", "changeId": "change-32296337734353fc8df68d04" }, { "id": "plan-0221", "changeId": "change-39c96a9806a809fe82c14698" }, { "id": "plan-0015", "changeId": "change-3a71f9f0b679ba315e8a86af" }, { "id": "plan-0089", "changeId": "change-466d54eef60906d18c1c0529" }, { "id": "plan-0092", "changeId": "change-4bbed7584a322088e74ba261" }, { "id": "plan-0022", "changeId": "change-50296b1834d92f8e3bc89abe" }, { "id": "plan-0046", "changeId": "change-532355a10b8f41bee4babed5" }, { "id": "plan-0159", "changeId": "change-54515f6ae95c4f25dfb97438" }, { "id": "plan-0021", "changeId": "change-54a6999457a336dc6417a30a" }, { "id": "plan-0160", "changeId": "change-5a22238f51d67789aa19e5df" }, { "id": "plan-0018", "changeId": "change-5d236ee4136d0e025c69c001" }, { "id": "plan-0014", "changeId": "change-5dd5c3da611f779bf21d8256" }, { "id": "plan-0173", "changeId": "change-62417e25c8b47ddca48d64b4" }, { "id": "plan-0095", "changeId": "change-6426f9720727abf407491eeb" }, { "id": "plan-0229", "changeId": "change-64f6d23f8db2782ec6a8d233" }, { "id": "plan-0242", "changeId": "change-65a3e1eea331470b1cff8904" }, { "id": "plan-0225", "changeId": "change-6622a68ea3e8e150824f8cdb" }, { "id": "plan-0019", "changeId": "change-6a069381dc2f59f9ca2324ed" }, { "id": "plan-0167", "changeId": "change-708b995cfc6784923ddd198b" }, { "id": "plan-0089", "changeId": "change-7241b5e90e51084d6f713a66" }, { "id": "plan-0203", "changeId": "change-752b40da6a6c10304df1224c" }, { "id": "plan-0233", "changeId": "change-79b74f8022a661b1c591bf91" }, { "id": "plan-0013", "changeId": "change-7b0738253ecf6c459ff63fb1" }, { "id": "plan-0017", "changeId": "change-816f871dfd02c9c2fe0a2dd3" }, { "id": "plan-0089", "changeId": "change-86857d893dfd676ea34c3d9f" }, { "id": "plan-0113", "changeId": "change-88f7b9e3e238ea889f4e7567" }, { "id": "plan-0017", "changeId": "change-897b5beec7be13fa49397b1a" }, { "id": "plan-0032", "changeId": "change-8986155e2d8b2516237c4164" }, { "id": "plan-0078", "changeId": "change-8a0bcc323fa35bed095419ec" }, { "id": "plan-0171", "changeId": "change-8cd77b72a7c89f337e7e1584" }, { "id": "plan-0127", "changeId": "change-8e8e70c3724a143936086cc2" }, { "id": "plan-0093", "changeId": "change-9013572548f6a1ef4220813e" }, { "id": "plan-0010", "changeId": "change-913163562c60a940289895f0" }, { "id": "plan-0040", "changeId": "change-93bb846d23c694f77db66f34" }, { "id": "plan-0048", "changeId": "change-967add262960f9bb2fa76f3b" }, { "id": "plan-0144", "changeId": "change-9721ef2c8b3f8a3dba57a205" }, { "id": "plan-0126", "changeId": "change-98b9ffbd67a5e1ddf869dc15" }, { "id": "plan-0186", "changeId": "change-9b04359fd8abaa882f77fdfa" }, { "id": "plan-0016", "changeId": "change-9f80b31df0d9d110ae816df5" }, { "id": "plan-0223", "changeId": "change-9f8d738cd8949063a0557218" }, { "id": "plan-0166", "changeId": "change-aab6c42b3221850c7875b665" }, { "id": "plan-0168", "changeId": "change-b64e2a1e6f0ee03c5871c14e" }, { "id": "plan-0158", "changeId": "change-bcc00118693d9c203d78defa" }, { "id": "plan-0012", "changeId": "change-c00fd0c31618ea7750f8347a" }, { "id": "plan-0170", "changeId": "change-c012f6659d0fe38183cf2974" }, { "id": "plan-0040", "changeId": "change-c09bf9f8c77cfdcc95ac61d7" }, { "id": "plan-0157", "changeId": "change-c1e49b50dc0805b90fd8f3ad" }, { "id": "plan-0148", "changeId": "change-c514b0ea753436eeafeaeaef" }, { "id": "plan-0222", "changeId": "change-c5ec31f0b671d901aa0bd190" }, { "id": "plan-0094", "changeId": "change-c92e8674b7296d61d52d6e62" }, { "id": "plan-0185", "changeId": "change-ce0d0a1632e00770eef0d569" }, { "id": "plan-0049", "changeId": "change-cfead76dc978c43da4701e76" }, { "id": "plan-0202", "changeId": "change-d1ac32e60a948e1ef3b6f2bc" }, { "id": "plan-0240", "changeId": "change-d4f553221c280f16902d8d68" }, { "id": "plan-0033", "changeId": "change-de3576a1f1ba610f8c616d45" }, { "id": "plan-0074", "changeId": "change-e2b7bb522c9cf78c09a83939" }, { "id": "plan-0172", "changeId": "change-ebb69827f6195dcaddbbbcb7" }, { "id": "plan-0020", "changeId": "change-ec772b8c30d7a3a312981ac9" }, { "id": "plan-0234", "changeId": "change-ec908c63c0ac8e6b27499f4c" }, { "id": "plan-0241", "changeId": "change-ed35900998d84b5bb881f5b3" }, { "id": "plan-0210", "changeId": "change-f09e38e210404e168c4ea7c9" }, { "id": "plan-0076", "changeId": "change-f20dd4464c8c07fa604dcb99" }, { "id": "plan-0011", "changeId": "change-f3ef12668953c85c6fcf99fa" }, { "id": "plan-0224", "changeId": "change-f55b8ee37f74434c94a503b2" }, { "id": "plan-0146", "changeId": "change-f5ff6a5cbbc3cbc6f469a35e" }, { "id": "plan-0019", "changeId": "change-07ea645d6c84a15b6cab21e6" }, { "id": "plan-0214", "changeId": "change-317d796e501826105114762a" }, { "id": "plan-0010", "changeId": "change-37ac9350dcdfdc1d843c996b" }, { "id": "plan-0016", "changeId": "change-4240287a94ac1789fda37e58" }, { "id": "plan-0013", "changeId": "change-62bc320a4875f4aa79ee5189" }, { "id": "plan-0097", "changeId": "change-75459604f978c931009251ca" }, { "id": "plan-0218", "changeId": "change-7e5921f69875b0a16b1d7d59" }, { "id": "plan-0219", "changeId": "change-7f4daaa2708caad1f71d0635" }, { "id": "plan-0017", "changeId": "change-8948ce6ac65ce3d48ab26eb3" }, { "id": "plan-0243", "changeId": "change-8ce8c5bb065bcb7b0cd6fb97" }, { "id": "plan-0220", "changeId": "change-9560415214b019cd10eb90de" }, { "id": "plan-0011", "changeId": "change-9c10a4847cc9008db4eb7b5e" }, { "id": "plan-0012", "changeId": "change-a6858bbf8e42b74f1fceb90e" }, { "id": "plan-0021", "changeId": "change-b39ce671ef3b29183a325b3c" }, { "id": "plan-0003", "changeId": "change-caa43a761019f7f825192b96" }, { "id": "plan-0020", "changeId": "change-d64f97d7bc97548fa25066a4" }, { "id": "plan-0246", "changeId": "change-d9c5c52b2c4b1fd806c314ed" }, { "id": "plan-0244", "changeId": "change-dd097cecdf37b59cb9bda273" }, { "id": "plan-0002", "changeId": "change-e9a6b9c65fdc5597c2851809" }, { "id": "plan-0245", "changeId": "change-eb624b7d6fe8bb088506ecc5" }, { "id": "plan-0022", "changeId": "change-ef255b00e2e01eb697dc443f" }, { "id": "plan-0018", "changeId": "change-f6676b668c13abc5e142ddf7" }, { "id": "plan-0004", "changeId": "change-f6c98dcb7bcb1da785d4d1ce" }, { "id": "plan-0224", "changeId": "change-4f218b72dacbc36c28cff472" }, { "id": "plan-0222", "changeId": "change-7bb3de5626c0a953174c9649" }, { "id": "plan-0221", "changeId": "change-db81a7a10d44a611b7950a07" }, { "id": "plan-0223", "changeId": "change-f6e1d5f7128a01d4787fbf6b" }, { "id": "plan-0040", "changeId": "change-15f5d31c6e8b463993648b38" }, { "id": "plan-0127", "changeId": "change-2ae693cc1d1f2b71f282c21b" }, { "id": "plan-0039", "changeId": "change-53233e0b148a39f9bf7112dd" }, { "id": "plan-0228", "changeId": "change-5515d59692180521d962c029" }, { "id": "plan-0227", "changeId": "change-6a3893ad79362c9cfa9b8e48" }, { "id": "plan-0092", "changeId": "change-6bc6df8e107656825f53ac72" }, { "id": "plan-0230", "changeId": "change-7033bbf6398cc976a79d799e" }, { "id": "plan-0089", "changeId": "change-8241744f587f88bb9081dd81" }, { "id": "plan-0225", "changeId": "change-9d7173303251f49317337d22" }, { "id": "plan-0091", "changeId": "change-9fc53e3ab3d78dbafd89b1a0" }, { "id": "plan-0094", "changeId": "change-a018c88c11698cfecf999863" }, { "id": "plan-0095", "changeId": "change-ae02d5d674403a35dbe5cb9a" }, { "id": "plan-0093", "changeId": "change-bdc8f2924acdf684623367fa" }, { "id": "plan-0229", "changeId": "change-bfb8db87ab8b9a77f63aa696" }, { "id": "plan-0126", "changeId": "change-c1af7accef97bac98822d9eb" }, { "id": "plan-0231", "changeId": "change-c515c861ae4ab9cd119e8a20" }, { "id": "plan-0232", "changeId": "change-dd4b9bdeef95be64fcec1ad6" }, { "id": "plan-0226", "changeId": "change-fc5560986f2e74a0d756cfa6" }, { "id": "plan-0092", "changeId": "change-1a9c094306a4b8d518ea71bd" }, { "id": "plan-0224", "changeId": "change-1e92d0efd88a842e6dbcf5f2" }, { "id": "plan-0094", "changeId": "change-451f08c4ebe113de4e4de9bc" }, { "id": "plan-0018", "changeId": "change-82f1725e0bd394f2390d9e76" }, { "id": "plan-0222", "changeId": "change-8fcb085c06b794b2f599e7d2" }, { "id": "plan-0223", "changeId": "change-b5452ecfdff2f9867de07ca1" }, { "id": "plan-0221", "changeId": "change-bf99e20cc2de31e8b4614432" }, { "id": "plan-0017", "changeId": "change-d7a069852d2ffc239d61c0e5" }, { "id": "plan-0016", "changeId": "change-d94cb07f37527fd06c9cc1b0" }, { "id": "plan-0095", "changeId": "change-e25a4e2dcaa833a4ffc9b3c7" }, { "id": "plan-0096", "changeId": "change-0b06380cd89f6485db9eda14" }, { "id": "plan-0216", "changeId": "change-1b6ba8b6cfa68a93e86979b0" }, { "id": "plan-0006", "changeId": "change-1e37795fc06e1ba51fe8ac00" }, { "id": "plan-0098", "changeId": "change-22d7f8da4a3682977dd91c82" }, { "id": "plan-0025", "changeId": "change-275df2271ad0b1589415cd2d" }, { "id": "plan-0026", "changeId": "change-32527572330ca65b201dd10b" }, { "id": "plan-0099", "changeId": "change-335f01f430472e8277fb98d7" }, { "id": "plan-0220", "changeId": "change-38ed48266f362048a7553326" }, { "id": "plan-0095", "changeId": "change-3c704d5feda6494ce3ef6e8f" }, { "id": "plan-0091", "changeId": "change-3fbfc58974b733142929d1da" }, { "id": "plan-0213", "changeId": "change-448b6054b5f776b2b1558d29" }, { "id": "plan-0218", "changeId": "change-4b4ed277e67ae1f78b0ae4dc" }, { "id": "plan-0217", "changeId": "change-4e04840c90de0c6e4b0b3917" }, { "id": "plan-0013", "changeId": "change-674064063fb6d0f2a0100da3" }, { "id": "plan-0003", "changeId": "change-72fedbdce78e01a5ded89b43" }, { "id": "plan-0214", "changeId": "change-7cca6ceb8b757d39d6ae2f9a" }, { "id": "plan-0023", "changeId": "change-7f5d3df973101d4ce4b83957" }, { "id": "plan-0219", "changeId": "change-8206cc5c3512000df26cfd9d" }, { "id": "plan-0102", "changeId": "change-870a9310ba08288505e6fdde" }, { "id": "plan-0005", "changeId": "change-8a3995cf02d1607a8c978b42" }, { "id": "plan-0103", "changeId": "change-8b40222f8a5c880f9f7a676a" }, { "id": "plan-0215", "changeId": "change-928d3b86d2be689a22528633" }, { "id": "plan-0004", "changeId": "change-a19395449fa2b39372a73e95" }, { "id": "plan-0092", "changeId": "change-a22185256844ee8caf81a9ca" }, { "id": "plan-0094", "changeId": "change-be419e92b67bc5e585819631" }, { "id": "plan-0100", "changeId": "change-f5a81c0184ee5e43c3181499" }, { "id": "plan-0101", "changeId": "change-f978ae82afb2cf9f2c3a3d1f" }, { "id": "plan-0135", "changeId": "change-1ddd2f26b385ca4cce5c0889" }, { "id": "plan-0101", "changeId": "change-255d9ace38e030ac418c588e" }, { "id": "plan-0033", "changeId": "change-3182b6de09f4ddd7c58e06f0" }, { "id": "plan-0134", "changeId": "change-3f6953b4667c1dd71f3a9ec6" }, { "id": "plan-0026", "changeId": "change-480f09d4107d62f910374368" }, { "id": "plan-0197", "changeId": "change-503b4179a50e7cf33d46eab1" }, { "id": "plan-0102", "changeId": "change-5dd6fd47e0331163af1b6c6e" }, { "id": "plan-0017", "changeId": "change-5e5a0320dc4615f448119a35" }, { "id": "plan-0139", "changeId": "change-67a89830e048c3cc060aa4b8" }, { "id": "plan-0154", "changeId": "change-717c2777ffebf7b15a65edc9" }, { "id": "plan-0025", "changeId": "change-72dda49670b16f04542dc0e8" }, { "id": "plan-0156", "changeId": "change-7f021aeddba731b72a8bc19a" }, { "id": "plan-0097", "changeId": "change-91702b0165a550bf34053640" }, { "id": "plan-0138", "changeId": "change-925841d5dc56d189fb387575" }, { "id": "plan-0032", "changeId": "change-a34ee27e1bc9661f445d3d90" }, { "id": "plan-0160", "changeId": "change-c54acaae59581333114da30f" }, { "id": "plan-0016", "changeId": "change-d0e2173924d84dc157d0522d" }, { "id": "plan-0149", "changeId": "change-d4c060d1224d283a18e43f10" }, { "id": "plan-0155", "changeId": "change-feeb742795ef7f3f0970bf39" }, { "id": "plan-0031", "changeId": "change-ff4c63f9bac95e9d5c32726f" }] };
+const MAINTENANCE_SUMMARY: MaintenanceSummary = { "schemaVersion": 1, "staleAfterDays": 14, "changes": [{ "id": "plan-0213", "changeId": "change-0ad8965f0f941bcdd20bafac" }, { "id": "plan-0075", "changeId": "change-0c5dbe0bbba443e1e41a7cab" }, { "id": "plan-0078", "changeId": "change-1c610c23eb91a0b3de740fcb" }, { "id": "plan-0076", "changeId": "change-51eaf51cf97b12ac6a49a3a3" }, { "id": "plan-0040", "changeId": "change-84a0056be74ef3e8b05cfd67" }, { "id": "plan-0089", "changeId": "change-c30aad9d25be29b9d872855f" }, { "id": "plan-0241", "changeId": "change-da92174e22b399cfb943812b" }, { "id": "plan-0077", "changeId": "change-db2fa3f0ab1b179f0415b3e7" }, { "id": "plan-0214", "changeId": "change-efe5d100d5d124587679056b" }, { "id": "plan-0240", "changeId": "change-f3a4647840b005f94fd21bfb" }, { "id": "plan-0075", "changeId": "change-f4dd052d3891e63e4b4dbc72" }, { "id": "plan-0225", "changeId": "change-faf4e38ddcb66e04b239f272" }, { "id": "plan-0089", "changeId": "change-18d01e0d90ebcf45b4301043" }, { "id": "plan-0092", "changeId": "change-28d08d316629756c50e1217c" }, { "id": "plan-0093", "changeId": "change-2cf2686c16fce08a99e140c3" }, { "id": "plan-0094", "changeId": "change-67e83839abf4038197d01535" }, { "id": "plan-0040", "changeId": "change-70dedbb302ed3435414313e1" }, { "id": "plan-0095", "changeId": "change-9391e7c93cf39215b5670289" }, { "id": "plan-0165", "changeId": "change-045d5a4fd64c74d3a1f3bb25" }, { "id": "plan-0228", "changeId": "change-081062c5d98b8b99a9498447" }, { "id": "plan-0031", "changeId": "change-0970bd593fe7299a9d08aeba" }, { "id": "plan-0075", "changeId": "change-0c84fee9dbf47f2a16d1eb0b" }, { "id": "plan-0227", "changeId": "change-0fc3520ac971ae4982ad91db" }, { "id": "plan-0211", "changeId": "change-0fe12e03a6b11a8ce5bf818f" }, { "id": "plan-0187", "changeId": "change-14d0d237c89088306a62d822" }, { "id": "plan-0118", "changeId": "change-1c66db7685559e2275dece51" }, { "id": "plan-0077", "changeId": "change-1d4bafb8b5c2b1bc7488270c" }, { "id": "plan-0047", "changeId": "change-1ef6a767d8e67fdc86ad4dbc" }, { "id": "plan-0040", "changeId": "change-24996081599c791b9342547c" }, { "id": "plan-0147", "changeId": "change-260c00b07e32c24fa65ded18" }, { "id": "plan-0091", "changeId": "change-2e27aee11fe327ddebc7d89d" }, { "id": "plan-0164", "changeId": "change-2f50dfd47226a78740766281" }, { "id": "plan-0115", "changeId": "change-319035a4139a99845c25d38e" }, { "id": "plan-0169", "changeId": "change-32296337734353fc8df68d04" }, { "id": "plan-0221", "changeId": "change-39c96a9806a809fe82c14698" }, { "id": "plan-0015", "changeId": "change-3a71f9f0b679ba315e8a86af" }, { "id": "plan-0089", "changeId": "change-466d54eef60906d18c1c0529" }, { "id": "plan-0092", "changeId": "change-4bbed7584a322088e74ba261" }, { "id": "plan-0022", "changeId": "change-50296b1834d92f8e3bc89abe" }, { "id": "plan-0046", "changeId": "change-532355a10b8f41bee4babed5" }, { "id": "plan-0159", "changeId": "change-54515f6ae95c4f25dfb97438" }, { "id": "plan-0021", "changeId": "change-54a6999457a336dc6417a30a" }, { "id": "plan-0160", "changeId": "change-5a22238f51d67789aa19e5df" }, { "id": "plan-0018", "changeId": "change-5d236ee4136d0e025c69c001" }, { "id": "plan-0014", "changeId": "change-5dd5c3da611f779bf21d8256" }, { "id": "plan-0173", "changeId": "change-62417e25c8b47ddca48d64b4" }, { "id": "plan-0095", "changeId": "change-6426f9720727abf407491eeb" }, { "id": "plan-0229", "changeId": "change-64f6d23f8db2782ec6a8d233" }, { "id": "plan-0242", "changeId": "change-65a3e1eea331470b1cff8904" }, { "id": "plan-0225", "changeId": "change-6622a68ea3e8e150824f8cdb" }, { "id": "plan-0019", "changeId": "change-6a069381dc2f59f9ca2324ed" }, { "id": "plan-0167", "changeId": "change-708b995cfc6784923ddd198b" }, { "id": "plan-0089", "changeId": "change-7241b5e90e51084d6f713a66" }, { "id": "plan-0203", "changeId": "change-752b40da6a6c10304df1224c" }, { "id": "plan-0233", "changeId": "change-79b74f8022a661b1c591bf91" }, { "id": "plan-0013", "changeId": "change-7b0738253ecf6c459ff63fb1" }, { "id": "plan-0017", "changeId": "change-816f871dfd02c9c2fe0a2dd3" }, { "id": "plan-0089", "changeId": "change-86857d893dfd676ea34c3d9f" }, { "id": "plan-0113", "changeId": "change-88f7b9e3e238ea889f4e7567" }, { "id": "plan-0017", "changeId": "change-897b5beec7be13fa49397b1a" }, { "id": "plan-0032", "changeId": "change-8986155e2d8b2516237c4164" }, { "id": "plan-0078", "changeId": "change-8a0bcc323fa35bed095419ec" }, { "id": "plan-0171", "changeId": "change-8cd77b72a7c89f337e7e1584" }, { "id": "plan-0127", "changeId": "change-8e8e70c3724a143936086cc2" }, { "id": "plan-0093", "changeId": "change-9013572548f6a1ef4220813e" }, { "id": "plan-0010", "changeId": "change-913163562c60a940289895f0" }, { "id": "plan-0040", "changeId": "change-93bb846d23c694f77db66f34" }, { "id": "plan-0048", "changeId": "change-967add262960f9bb2fa76f3b" }, { "id": "plan-0144", "changeId": "change-9721ef2c8b3f8a3dba57a205" }, { "id": "plan-0126", "changeId": "change-98b9ffbd67a5e1ddf869dc15" }, { "id": "plan-0186", "changeId": "change-9b04359fd8abaa882f77fdfa" }, { "id": "plan-0016", "changeId": "change-9f80b31df0d9d110ae816df5" }, { "id": "plan-0223", "changeId": "change-9f8d738cd8949063a0557218" }, { "id": "plan-0166", "changeId": "change-aab6c42b3221850c7875b665" }, { "id": "plan-0168", "changeId": "change-b64e2a1e6f0ee03c5871c14e" }, { "id": "plan-0158", "changeId": "change-bcc00118693d9c203d78defa" }, { "id": "plan-0012", "changeId": "change-c00fd0c31618ea7750f8347a" }, { "id": "plan-0170", "changeId": "change-c012f6659d0fe38183cf2974" }, { "id": "plan-0040", "changeId": "change-c09bf9f8c77cfdcc95ac61d7" }, { "id": "plan-0157", "changeId": "change-c1e49b50dc0805b90fd8f3ad" }, { "id": "plan-0148", "changeId": "change-c514b0ea753436eeafeaeaef" }, { "id": "plan-0222", "changeId": "change-c5ec31f0b671d901aa0bd190" }, { "id": "plan-0094", "changeId": "change-c92e8674b7296d61d52d6e62" }, { "id": "plan-0185", "changeId": "change-ce0d0a1632e00770eef0d569" }, { "id": "plan-0049", "changeId": "change-cfead76dc978c43da4701e76" }, { "id": "plan-0202", "changeId": "change-d1ac32e60a948e1ef3b6f2bc" }, { "id": "plan-0240", "changeId": "change-d4f553221c280f16902d8d68" }, { "id": "plan-0033", "changeId": "change-de3576a1f1ba610f8c616d45" }, { "id": "plan-0074", "changeId": "change-e2b7bb522c9cf78c09a83939" }, { "id": "plan-0172", "changeId": "change-ebb69827f6195dcaddbbbcb7" }, { "id": "plan-0020", "changeId": "change-ec772b8c30d7a3a312981ac9" }, { "id": "plan-0234", "changeId": "change-ec908c63c0ac8e6b27499f4c" }, { "id": "plan-0241", "changeId": "change-ed35900998d84b5bb881f5b3" }, { "id": "plan-0210", "changeId": "change-f09e38e210404e168c4ea7c9" }, { "id": "plan-0076", "changeId": "change-f20dd4464c8c07fa604dcb99" }, { "id": "plan-0011", "changeId": "change-f3ef12668953c85c6fcf99fa" }, { "id": "plan-0224", "changeId": "change-f55b8ee37f74434c94a503b2" }, { "id": "plan-0146", "changeId": "change-f5ff6a5cbbc3cbc6f469a35e" }, { "id": "plan-0019", "changeId": "change-07ea645d6c84a15b6cab21e6" }, { "id": "plan-0214", "changeId": "change-317d796e501826105114762a" }, { "id": "plan-0010", "changeId": "change-37ac9350dcdfdc1d843c996b" }, { "id": "plan-0016", "changeId": "change-4240287a94ac1789fda37e58" }, { "id": "plan-0013", "changeId": "change-62bc320a4875f4aa79ee5189" }, { "id": "plan-0097", "changeId": "change-75459604f978c931009251ca" }, { "id": "plan-0218", "changeId": "change-7e5921f69875b0a16b1d7d59" }, { "id": "plan-0219", "changeId": "change-7f4daaa2708caad1f71d0635" }, { "id": "plan-0017", "changeId": "change-8948ce6ac65ce3d48ab26eb3" }, { "id": "plan-0243", "changeId": "change-8ce8c5bb065bcb7b0cd6fb97" }, { "id": "plan-0220", "changeId": "change-9560415214b019cd10eb90de" }, { "id": "plan-0011", "changeId": "change-9c10a4847cc9008db4eb7b5e" }, { "id": "plan-0012", "changeId": "change-a6858bbf8e42b74f1fceb90e" }, { "id": "plan-0021", "changeId": "change-b39ce671ef3b29183a325b3c" }, { "id": "plan-0003", "changeId": "change-caa43a761019f7f825192b96" }, { "id": "plan-0020", "changeId": "change-d64f97d7bc97548fa25066a4" }, { "id": "plan-0246", "changeId": "change-d9c5c52b2c4b1fd806c314ed" }, { "id": "plan-0244", "changeId": "change-dd097cecdf37b59cb9bda273" }, { "id": "plan-0002", "changeId": "change-e9a6b9c65fdc5597c2851809" }, { "id": "plan-0245", "changeId": "change-eb624b7d6fe8bb088506ecc5" }, { "id": "plan-0022", "changeId": "change-ef255b00e2e01eb697dc443f" }, { "id": "plan-0018", "changeId": "change-f6676b668c13abc5e142ddf7" }, { "id": "plan-0004", "changeId": "change-f6c98dcb7bcb1da785d4d1ce" }, { "id": "plan-0224", "changeId": "change-4f218b72dacbc36c28cff472" }, { "id": "plan-0222", "changeId": "change-7bb3de5626c0a953174c9649" }, { "id": "plan-0221", "changeId": "change-db81a7a10d44a611b7950a07" }, { "id": "plan-0223", "changeId": "change-f6e1d5f7128a01d4787fbf6b" }, { "id": "plan-0040", "changeId": "change-15f5d31c6e8b463993648b38" }, { "id": "plan-0127", "changeId": "change-2ae693cc1d1f2b71f282c21b" }, { "id": "plan-0039", "changeId": "change-53233e0b148a39f9bf7112dd" }, { "id": "plan-0228", "changeId": "change-5515d59692180521d962c029" }, { "id": "plan-0227", "changeId": "change-6a3893ad79362c9cfa9b8e48" }, { "id": "plan-0092", "changeId": "change-6bc6df8e107656825f53ac72" }, { "id": "plan-0230", "changeId": "change-7033bbf6398cc976a79d799e" }, { "id": "plan-0089", "changeId": "change-8241744f587f88bb9081dd81" }, { "id": "plan-0225", "changeId": "change-9d7173303251f49317337d22" }, { "id": "plan-0091", "changeId": "change-9fc53e3ab3d78dbafd89b1a0" }, { "id": "plan-0094", "changeId": "change-a018c88c11698cfecf999863" }, { "id": "plan-0095", "changeId": "change-ae02d5d674403a35dbe5cb9a" }, { "id": "plan-0093", "changeId": "change-bdc8f2924acdf684623367fa" }, { "id": "plan-0229", "changeId": "change-bfb8db87ab8b9a77f63aa696" }, { "id": "plan-0126", "changeId": "change-c1af7accef97bac98822d9eb" }, { "id": "plan-0231", "changeId": "change-c515c861ae4ab9cd119e8a20" }, { "id": "plan-0232", "changeId": "change-dd4b9bdeef95be64fcec1ad6" }, { "id": "plan-0226", "changeId": "change-fc5560986f2e74a0d756cfa6" }, { "id": "plan-0092", "changeId": "change-1a9c094306a4b8d518ea71bd" }, { "id": "plan-0224", "changeId": "change-1e92d0efd88a842e6dbcf5f2" }, { "id": "plan-0094", "changeId": "change-451f08c4ebe113de4e4de9bc" }, { "id": "plan-0018", "changeId": "change-82f1725e0bd394f2390d9e76" }, { "id": "plan-0222", "changeId": "change-8fcb085c06b794b2f599e7d2" }, { "id": "plan-0223", "changeId": "change-b5452ecfdff2f9867de07ca1" }, { "id": "plan-0221", "changeId": "change-bf99e20cc2de31e8b4614432" }, { "id": "plan-0017", "changeId": "change-d7a069852d2ffc239d61c0e5" }, { "id": "plan-0016", "changeId": "change-d94cb07f37527fd06c9cc1b0" }, { "id": "plan-0095", "changeId": "change-e25a4e2dcaa833a4ffc9b3c7" }, { "id": "plan-0096", "changeId": "change-0b06380cd89f6485db9eda14" }, { "id": "plan-0216", "changeId": "change-1b6ba8b6cfa68a93e86979b0" }, { "id": "plan-0006", "changeId": "change-1e37795fc06e1ba51fe8ac00" }, { "id": "plan-0098", "changeId": "change-22d7f8da4a3682977dd91c82" }, { "id": "plan-0025", "changeId": "change-275df2271ad0b1589415cd2d" }, { "id": "plan-0026", "changeId": "change-32527572330ca65b201dd10b" }, { "id": "plan-0099", "changeId": "change-335f01f430472e8277fb98d7" }, { "id": "plan-0220", "changeId": "change-38ed48266f362048a7553326" }, { "id": "plan-0095", "changeId": "change-3c704d5feda6494ce3ef6e8f" }, { "id": "plan-0091", "changeId": "change-3fbfc58974b733142929d1da" }, { "id": "plan-0213", "changeId": "change-448b6054b5f776b2b1558d29" }, { "id": "plan-0218", "changeId": "change-4b4ed277e67ae1f78b0ae4dc" }, { "id": "plan-0217", "changeId": "change-4e04840c90de0c6e4b0b3917" }, { "id": "plan-0013", "changeId": "change-674064063fb6d0f2a0100da3" }, { "id": "plan-0003", "changeId": "change-72fedbdce78e01a5ded89b43" }, { "id": "plan-0214", "changeId": "change-7cca6ceb8b757d39d6ae2f9a" }, { "id": "plan-0023", "changeId": "change-7f5d3df973101d4ce4b83957" }, { "id": "plan-0219", "changeId": "change-8206cc5c3512000df26cfd9d" }, { "id": "plan-0102", "changeId": "change-870a9310ba08288505e6fdde" }, { "id": "plan-0005", "changeId": "change-8a3995cf02d1607a8c978b42" }, { "id": "plan-0103", "changeId": "change-8b40222f8a5c880f9f7a676a" }, { "id": "plan-0215", "changeId": "change-928d3b86d2be689a22528633" }, { "id": "plan-0004", "changeId": "change-a19395449fa2b39372a73e95" }, { "id": "plan-0092", "changeId": "change-a22185256844ee8caf81a9ca" }, { "id": "plan-0094", "changeId": "change-be419e92b67bc5e585819631" }, { "id": "plan-0100", "changeId": "change-f5a81c0184ee5e43c3181499" }, { "id": "plan-0101", "changeId": "change-f978ae82afb2cf9f2c3a3d1f" }, { "id": "plan-0135", "changeId": "change-1ddd2f26b385ca4cce5c0889" }, { "id": "plan-0101", "changeId": "change-255d9ace38e030ac418c588e" }, { "id": "plan-0033", "changeId": "change-3182b6de09f4ddd7c58e06f0" }, { "id": "plan-0134", "changeId": "change-3f6953b4667c1dd71f3a9ec6" }, { "id": "plan-0026", "changeId": "change-480f09d4107d62f910374368" }, { "id": "plan-0197", "changeId": "change-503b4179a50e7cf33d46eab1" }, { "id": "plan-0102", "changeId": "change-5dd6fd47e0331163af1b6c6e" }, { "id": "plan-0017", "changeId": "change-5e5a0320dc4615f448119a35" }, { "id": "plan-0139", "changeId": "change-67a89830e048c3cc060aa4b8" }, { "id": "plan-0154", "changeId": "change-717c2777ffebf7b15a65edc9" }, { "id": "plan-0025", "changeId": "change-72dda49670b16f04542dc0e8" }, { "id": "plan-0156", "changeId": "change-7f021aeddba731b72a8bc19a" }, { "id": "plan-0097", "changeId": "change-91702b0165a550bf34053640" }, { "id": "plan-0138", "changeId": "change-925841d5dc56d189fb387575" }, { "id": "plan-0032", "changeId": "change-a34ee27e1bc9661f445d3d90" }, { "id": "plan-0160", "changeId": "change-c54acaae59581333114da30f" }, { "id": "plan-0016", "changeId": "change-d0e2173924d84dc157d0522d" }, { "id": "plan-0149", "changeId": "change-d4c060d1224d283a18e43f10" }, { "id": "plan-0155", "changeId": "change-feeb742795ef7f3f0970bf39" }, { "id": "plan-0031", "changeId": "change-ff4c63f9bac95e9d5c32726f" }] };
 
 /* 项目公开入口与纠错提交渠道。 */
 const PUBLIC_PROJECT = Object.freeze({

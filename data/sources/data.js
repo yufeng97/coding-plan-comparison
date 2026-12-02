@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.66;
 const RATE_INR_CNY = 6.6646 / 92.5;
 
 const META = {
-  updated: "2026-12-01",
+  updated: "2026-12-02",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-01",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-01?base=USD&symbols=CNY,INR",
@@ -496,15 +496,15 @@ const PLANS = [
     codingSurface: true, ownClient: true,
     quota: "有限额度：Grok 每日访问（Chat/Imagine/Voice/Build 受限）与 Cursor 编程 Agent 入门额度；无 Grok Bot 与云端 Agent",
     models: "Grok 4.5–4.7 等第一方模型（受限）",
-    tools: "Cursor IDE（Agent 受限）、Grok Build（受限）、grok.com、X app",
-    note: "2026-10-12 起取代 Grok Free 与 Cursor Hobby，作为新用户的免费档；含标准 X 账户功能",
+    tools: "Grok Build 桌面应用（原 Cursor，Agent 受限）、Grok Build 终端（受限）、grok.com、X app",
+    note: "2026-10-12 起取代 Grok Free 与 Cursor Hobby，作为新用户的免费档；含标准 X 账户功能 2026-11-30 官方公告把 Cursor 桌面应用并入 Grok Build 品牌，并写明核心 IDE、会话与第三方模型体验不变；本次未改月费。订阅文档最后更新仍为 2026-10-11，正文仍使用 Cursor。2026-12-07 起，Slack、GitHub、Linear、Jira 等处的 @Cursor 改为 @Build。",
     url: "https://docs.x.ai/x-subscription/pricing" },
   { id: "plan-0214", vendor: "xAI", plan: "X Subscription Plus", cat: "official", region: "intl", priceM: 8, priceY: 6.67, annualTotal: 80, cur: "USD", seat: false,
     windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
     quota: "基准额度（Base）：Grok 与 Cursor 共享每周第一方用量池；用尽后可预充值续用或等每周刷新",
     models: "仅 Grok 模型（Grok 4.5–4.7）；不提供第三方模型",
-    tools: "Cursor IDE / CLI、Grok Build、Grok Chat/Voice/Imagine、Grok API（按模型费率另计，独立于订阅周额度）、grok.com、X app",
-    note: "2026-10-12 推出；年付 $80（官方标 $7/月）；不含 Grok Bot、云端 Agent 与 Bugbot；X 认证标记等权益需关联个人 X 账户；标价不含税",
+    tools: "Grok Build 桌面应用（原 Cursor IDE）与终端、Grok Chat/Voice/Imagine、Grok API（按模型费率另计，独立于订阅周额度）、grok.com、X app",
+    note: "2026-10-12 推出；年付 $80（官方标 $7/月）；不含 Grok Bot、云端 Agent 与 Bugbot；X 认证标记等权益需关联个人 X 账户；标价不含税 2026-11-30 官方公告把 Cursor 桌面应用并入 Grok Build 品牌，并写明核心 IDE、会话与第三方模型体验不变；本次未改月费。订阅文档最后更新仍为 2026-10-11，正文仍使用 Cursor。2026-12-07 起，Slack、GitHub、Linear、Jira 等处的 @Cursor 改为 @Build。",
     url: "https://docs.x.ai/x-subscription/pricing" },
   { id: "plan-0215", vendor: "xAI", plan: "X Subscription Premium", cat: "official", region: "intl", priceM: 30, priceY: 25, annualTotal: 300, cur: "USD", seat: false,
     windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
@@ -637,9 +637,9 @@ const PLANS = [
   { id: "plan-0040", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go", cat: "tool", region: "intl", priceM: 10, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
-    models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5 等；部分模型受地区或工作区隐私设置限制。",
+    models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
     tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-01 模型接口月度上限仍为 30 美元，未单列折扣结束后的上限。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 30 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
   { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "私有化/自有 LLM 网关场景不按 token 收费",
@@ -870,33 +870,33 @@ const PLANS = [
   { id: "plan-0075", vendor: "AWS Kiro", plan: "Pro", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
     quota: "1,000 credits/月",
     models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
-    tools: "Kiro IDE / CLI / Agent",
-    note: "首次从 Free 升级到 Pro 时，当月剩余时间免费，并赠送 500 个有效期 12 个月的试用 credits。",
+    tools: "Kiro IDE、CLI、Web、iOS 与 Android、Crew，以及 ACP IDE 和软件开发自动化。经 OpenClaw 等第三方 harness 把请求转到 Kiro 原生界面之外不被允许。Kiro Web 使用同一套 credits，不另收费。",
+    note: "首次从 Free 升级到 Pro 时，当月剩余时间免费，并赠送 500 个有效期 12 个月的试用 credits。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
     url: "https://kiro.dev/pricing" },
   { id: "plan-0076", fieldRefs: {"models":"plan-0075","tools":"plan-0075"}, vendor: "AWS Kiro", plan: "Pro+", cat: "tool", region: "intl", priceM: 40, priceY: null, cur: "USD", seat: false,
     quota: "2,000 credits/月",
     models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
     tools: "同 Pro 档",
-    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。",
+    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
     url: "https://kiro.dev/pricing" },
   { id: "plan-0077", fieldRefs: {"models":"plan-0075","tools":"plan-0075"}, vendor: "AWS Kiro", plan: "Pro Max", cat: "tool", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
     quota: "5,000 credits/月",
     models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
     tools: "同 Pro 档",
-    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。",
+    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
     url: "https://kiro.dev/pricing" },
   { id: "plan-0078", fieldRefs: {"models":"plan-0075","tools":"plan-0075"}, vendor: "AWS Kiro", plan: "Power", cat: "tool", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: false,
     quota: "10,000 credits/月",
     models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
     tools: "同 Pro 档",
-    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。",
+    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
     url: "https://kiro.dev/pricing" },
   { id: "plan-0241", vendor: "AWS Kiro", plan: "Teams（Credit pooling）", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "month", quotaSharing: "shared",
     quota: "至少 2 席；每席每月 500 credits 汇入团队共享池，加购 $0.04/credit。",
     models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
-    tools: "Kiro IDE 和 CLI；管理员分配共享池席位。",
-    note: "每个共享池至少有两个席位。",
+    tools: "Kiro IDE、CLI、Web、移动应用与 Crew；管理员分配共享池席位。经 OpenClaw 等第三方 harness 把请求转到 Kiro 原生界面之外不被允许。",
+    note: "每个共享池至少有两个席位。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
     url: "https://kiro.dev/pricing/" },
   { id: "plan-0079", vendor: "Factory (Droid)", plan: "Droid Pro", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
@@ -971,14 +971,14 @@ const PLANS = [
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-01 模型接口月度上限仍为 120 美元，未单列折扣结束后的上限。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 120 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
   { id: "plan-0240", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Teams", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
     windowPeriod: "5h", quotaSharing: "separate", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
     quota: "至少 2 席，每名成员的付费模型共享该成员的月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $205、GLM-5.3 Flash $65、DeepSeek V4.1 Flash $105、Kimi K3 $20。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。",
+    note: "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。Gemini 4 Argon 的 2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。",
     url: "https://opencode.ai/docs/console/go/" },
 
   /* ---------- 第三方工具订阅 · 国际 ---------- */
@@ -1855,9 +1855,9 @@ const PLANS = [
   { id: "plan-0225", vendor: "Freebuff", plan: "Free（广告支持）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "unknown", quotaSharing: "unknown",
     quota: "有限访问地区每日 5 小时，VPN 或代理每日 4 小时；实验模型不扣小时。1 小时 = 5 Freebucks。",
-    models: "DeepSeek V4.1 Flash 实验变体和 Flash Fast 适用于完整及有限访问。GPT-6 Luna 在新账户上可能需要付费；Muse Spark 1.3 适用于付费档。",
+    models: "有限与完整访问均含 DeepSeek V4.1 Flash、Flash Slow、Flash Fast，Solar Mini 4、Solar Pro 4，以及不扣小时的 Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。付费档另含 GPT-6 Luna（较新账户可能需要付费）、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5（100K 上下文）和 GPT-6.1 Terra（每天两场）。README 写明已从目录移除 GLM 5.3 Flash、MiMo 2.6 Pro、GPT-6.1 Sol、Gemini 4 Argon、Gemini 3.8 Flash 与 MiMo v2.6 Flash Fast。付费档金额未公布。",
     tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
-    note: "含模型费用，无需 API key；连接外部 Claude Code/Codex 账户的模型另由原订阅承担。官方 README 说明消息/轨迹/文件可能用于广告个性化，带训练标记模型另有内容使用条件。隐私页 10-13 更新版本原定于 11-12 生效，最新条款与额度以实际地区/客户端为准。",
+    note: "含模型费用，无需 API key；连接外部 Claude Code/Codex 账户的模型另由原订阅承担。官方 README 说明消息/轨迹/文件可能用于广告个性化，带训练标记模型另有内容使用条件。隐私页 10-13 更新版本原定于 11-12 生效，最新条款与额度以实际地区/客户端为准。2026-12-02 核对 README：首页仍写 100% free 与 Unlimited usage，有限访问额度仍以每日 5 小时、VPN 或代理 4 小时为准。",
     url: "https://freebuff.com/" },
   { id: "plan-0226", vendor: "Kimchi", plan: "Open source（BYOK）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, includedModelQuota: false, modelAccess: "byok", windowPeriod: "unknown", quotaSharing: "unknown",
@@ -2787,6 +2787,9 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-11-30","text":"官方公告 Cursor 桌面应用改称 Grok Build，原 Grok Build 终端成为配套 TUI，并换上 Cursor 的 agent harness 与第三方模型。公告写核心 IDE、会话和第三方模型体验不变，没有宣布订阅调价。cursor.com/pricing 现跳转到 grok.com/pricing，个人档仍为每月 $0 / $8 / $30 / $100 / $200。订阅文档最后更新仍是 2026-10-11，正文仍写 Cursor。2026-12-07 起，Slack、GitHub、Linear、Jira 等处的 @Cursor 改为 @Build；调用 agent 的命令行和 API 自动化继续有效。","source":"Grok 官方公告 / 定价页 / 订阅文档","url":"https://grok.com/news/cursor-is-now-grok-build"},
+  {"date":"2026-11-30","text":"GitHub Copilot 的 JetBrains 插件不再支持 IDE 2025.2，需 2025.3 或以上才能继续收到更新。同一次更新加入可定时运行的自动化任务预览，并可以在 Copilot agent 中配置 Microsoft Foundry 与 Azure OpenAI 模型。各档月费未改。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains"},
+  {"date":"2026-12-02","checked":true,"text":"核对 OpenCode Go：月费仍为 Go $10、Go Plus $40、Go Teams $20/成员（至少 2 人，最低 $40/月已含第二位成员）。Gemini 4 Argon 的模型接口标价现为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度上限仍是 $30 / $120 / $35。文档仍写五折适用于 2026-11-30 之前，没有写出其后的新上限，因此没有把上限翻倍。新增 Beam Contributor（免费，需允许训练，中国大陆及港澳等多个地区不可用）和 Iceman Contributor Free（限时免费，需允许用于改进模型）。","source":"OpenCode Go 文档与模型接口","url":"https://opencode.ai/docs/console/go/"},
   {"date":"2026-12-01","checked":true,"text":"核对 Gemini API 定价：Gemini 4 Argon 与 Gemini 4 Carbon 的 Standard 付费档自该日起为每百万 tokens 输入 $4、输出 $20、缓存 $0.20（此前介绍价 $2 / $10 / $0.10）。Batch 与 Flex 为 $2 / $10 / $0.10，Priority 为 $7.20 / $36 / $0.36。免费层仍不可用。页面仍并列写出 11 月 30 日前的介绍价。","source":"Gemini API 定价","url":"https://aistudio.google.com/docs/pricing.md"},
   {"date":"2026-11-30","text":"GitHub Copilot 下线 Claude Opus 4.8 (fast)。全部 Copilot 体验的模型选择器不再提供该模型，建议改用最新 Claude Opus。各档月费未改。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"},
   {"date":"2026-11-25","text":"GitHub 预告 12 月 30 日起调整部分组织的 Copilot 代码审查默认计费对象。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization"},
@@ -2953,6 +2956,8 @@ const SOURCES = [
     "https://antigravity.google/docs/models",
   ]},
   { group: "xAI（Grok / The X Subscription）", urls: [
+    "https://grok.com/news/cursor-is-now-grok-build",
+    "https://grok.com/pricing",
     "https://x.ai/news/x-subscription",
     "https://docs.x.ai/x-subscription/pricing",
     "https://docs.x.ai/x-subscription/usage-limits",
@@ -2968,6 +2973,7 @@ const SOURCES = [
   ]},
   { group: "DeepSeek", urls: [ "https://api-docs.deepseek.com/quick_start/pricing" ]},
   { group: "GitHub Copilot", urls: [
+    "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
     "https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option",
     "https://docs.github.com/en/early-access/copilot/hydrafusion",
     "https://github.com/features/copilot/plans",
@@ -2982,6 +2988,7 @@ const SOURCES = [
     "https://github.blog/changelog/2026-10-12-client-telemetry-user-attribution-and-configurable-capture",
   ]},
   { group: "Cursor", urls: [
+    "https://grok.com/news/cursor-is-now-grok-build",
     "https://cursor.com/pricing",
     "https://cursor.com/docs/models-and-pricing.md",
     "https://cursor.com/docs/account/teams/pricing.md",
@@ -3178,7 +3185,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-02",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4601,6 +4608,55 @@ const PRICE_CHECKS = {
       "url": "https://opencode.ai/inference/go/v1/models",
       "evidence": "gemini-4-argon monthly_usage：go 30、go-plus 120、go-teams 35。glm-5.3 为 200/400/205，glm-5.3-flash 为 60/180/65，deepseek-v4.1-flash 为 100/200/105，kimi-k3 为 15/60/20。",
       "checkedAt": "2026-12-01"
+    },
+    "official-opencode-go-20261202": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "2026-12-02 打开 Go 文档：Go $10/月、Go Plus $40/月、Go Teams $20/成员/月且至少 2 人。2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入收 $20 并获得完整月度额度。Gemini 4 Argon 仍写五折适用于 2026-11-30 之前。Beam Contributor 免费且需允许训练，中国大陆及港澳等地区不可用。Iceman Contributor Free 为限时免费，需允许把提示和补全用于改进模型。",
+      "checkedAt": "2026-12-02"
+    },
+    "official-opencode-models-20261202": {
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "2026-12-02 模型接口：gemini-4-argon 的 cost 为输入 $4、缓存读取 $0.20、输出 $20；go.monthly_usage 仍为 go 30、go-plus 120、go-teams 35。GLM-5.3 为 200/400/205，DeepSeek V4.1 Flash 为 100/200/105，Kimi K3 为 15/60/20。",
+      "checkedAt": "2026-12-02"
+    },
+    "official-grok-build-20261130": {
+      "url": "https://grok.com/news/cursor-is-now-grok-build",
+      "evidence": "公告日期 2026-11-30：Cursor 桌面应用改称 Grok Build，原 Grok Build 终端成为配套 TUI。核心 IDE、会话和第三方模型体验不变。2026-12-07 起外部应用的 @Cursor 改为 @Build，调用 agent 的命令行和 API 自动化继续有效。公告未给出新的订阅价格。",
+      "checkedAt": "2026-12-02"
+    },
+    "official-grok-pricing-20261202": {
+      "url": "https://grok.com/pricing",
+      "evidence": "2026-12-02 cursor.com/pricing 跳转到 grok.com/pricing。个人档仍为 Free $0、Plus $8、Premium $30、Super $100、Ultra $200，均为每月。页面写第三方模型在 Grok Build 中另计，未列出新的月费。",
+      "checkedAt": "2026-12-02"
+    },
+    "official-x-subscription-docs-20261202": {
+      "url": "https://docs.grok.com/x-subscription/pricing",
+      "evidence": "2026-12-02 docs.x.ai/x-subscription/pricing 跳转到该页。标价仍为 Free $0、Plus $8/月或 $80/年、Premium $30/月或 $300/年、Super $100/月或 $1000/年、Ultra $200/月或 $2000/年。团队席位仍为 $30/$100/$200。页面最后更新仍为 October 11, 2026，正文仍写 Cursor。",
+      "checkedAt": "2026-12-02"
+    },
+    "official-kiro-pricing-20261202": {
+      "url": "https://kiro.dev/pricing/",
+      "evidence": "2026-12-02 定价页：Free $0/50 credits，Pro $20/1000，Pro+ $40/2000，Pro Max $100/5000，Power $200/10000，均为每用户每月。团队汇池 $20/席、每席 500 credits，至少 2 席，加购 $0.04/credit。GovCloud（US）约高 20% 且无免费档。可购买账单地址包含 China。Kiro Web 对 Pro 及以上使用同一套 credits。OpenClaw 等把请求转到原生界面之外的第三方 harness 不被允许。加购包 $5（125 credits）至 $100，12 个月有效。",
+      "checkedAt": "2026-12-02"
+    },
+    "official-freebuff-readme-20261202": {
+      "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
+      "evidence": "2026-12-02 README：有限访问每日 5 小时，VPN 或代理 4 小时，1 小时 = 5 Freebucks。实验模型 Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning 不扣小时。付费档另列 GPT-6 Luna、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5 与 GPT-6.1 Terra，但未公布金额。已移除 GLM 5.3 Flash、MiMo 2.6 Pro、GPT-6.1 Sol、Gemini 4 Argon、Gemini 3.8 Flash 与 MiMo v2.6 Flash Fast。",
+      "checkedAt": "2026-12-02"
+    },
+    "official-freebuff-home-20261202": {
+      "url": "https://freebuff.com/",
+      "evidence": "2026-12-02 首页仍写 100% free coding agent 与 Unlimited usage, funded by ads，没有列出付费档价格。",
+      "checkedAt": "2026-12-02"
+    },
+    "official-copilot-jetbrains-20261130": {
+      "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+      "evidence": "2026-11-30 更新日志：JetBrains 插件不再支持 IDE 2025.2，需 2025.3 或以上才能继续收到 Copilot 更新。同页还有自动化任务预览，以及可在 Copilot agent 中配置 Microsoft Foundry 和 Azure OpenAI 模型。未写月费或额度变化。"
+    },
+    "official-kiro-clients-20261202": {
+      "url": "https://kiro.dev/pricing/",
+      "evidence": "2026-12-02 定价页写明订阅可用于 Kiro IDE、CLI、Web、iOS 与 Android、Crew、ACP IDE，以及软件开发自动化。把请求转到 Kiro 原生界面之外的第三方 harness（例如 OpenClaw）不被允许。Kiro Web 对 Pro 及以上使用同一套 credits，不另收费。",
+      "checkedAt": "2026-12-02"
     }
   },
   "rows": {
@@ -5103,12 +5159,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0040": {
       "status": "changed",
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "opencode-go-argon-20261201",
-        "opencode-go-models-20261201"
+        "official-opencode-go-20261202",
+        "official-opencode-models-20261202"
       ],
-      "reason": "折扣截止日期已过，但官网仍只写五折适用于 2026 年 11 月 30 日之前，模型接口未改月度上限。备注去掉已过期的“至 2026-11-30”表述，不把现行上限乘 2。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0041": {
       "status": "custom",
@@ -5398,40 +5454,35 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0075": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "official-06c454c94c23be0b6c5f",
-        "review-e85bd0db503583f651",
-        "review-df105ef21018f0bad6"
+        "official-kiro-clients-20261202"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "2026-12-02 定价页确认 Pro 可用 Kiro IDE、CLI、Web、iOS、Android、Crew 与 ACP IDE。把请求转到原生界面之外的第三方 harness 不被允许，Kiro Web 不另收费。"
     },
     "plan:plan-0076": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "official-eccf3de9b81229cf9d30",
-        "review-e85bd0db503583f651"
+        "official-kiro-pricing-20261202"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0077": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "official-1f683f8499d54bd541a1",
-        "review-e85bd0db503583f651"
+        "official-kiro-pricing-20261202"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0078": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "official-5d03c8d0985bb17fdce0",
-        "review-e85bd0db503583f651"
+        "official-kiro-pricing-20261202"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0079": {
       "status": "verified",
@@ -5467,12 +5518,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0089": {
       "status": "changed",
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "opencode-go-argon-20261201",
-        "opencode-go-models-20261201"
+        "official-opencode-go-20261202",
+        "official-opencode-models-20261202"
       ],
-      "reason": "与 Go 相同。Plus 的 Argon 月度上限仍为 120 美元，未单列折扣结束后的上限。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0090": {
       "status": "verified",
@@ -6774,23 +6825,25 @@ const PRICE_CHECKS = {
       "reason": "华北2≤32K标准调用、隐式命中0.8元保持现值，不用显式命中0.4元覆盖。"
     },
     "plan:plan-0213": {
-      "status": "verified",
-      "checkedAt": "2026-10-13",
+      "status": "changed",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "xai-x-subscription-launch-20261013",
-        "xai-x-subscription-pricing-20261013",
-        "xai-x-subscription-usage-20261013",
-        "tools-cursor-pricing-20261013"
+        "official-grok-build-20261130",
+        "official-grok-pricing-20261202",
+        "official-x-subscription-docs-20261202"
       ],
-      "reason": "官方公告与定价文档：新用户免费档为 X Subscription Free，含 Grok 每日访问与 Cursor 编程 Agent 入门额度，额度为 Limited，未公布具体数值。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0214": {
       "status": "changed",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
+        "official-grok-build-20261130",
+        "official-grok-pricing-20261202",
+        "official-x-subscription-docs-20261202",
         "xai-plan-api-pricing-20261106"
       ],
-      "reason": "补明 Grok API 按标准模型费率另付，防止读者把 API 访问资格理解为可以抵扣调用费的订阅额度。"
+      "reason": "2026-12-02 对照官网原文更新权益说明（仍保留 Grok API 按标准模型费率另付说明）。月费数字没有变化。"
     },
     "plan:plan-0215": {
       "status": "verified",
@@ -6867,12 +6920,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0225": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "official-ac45c7dc75535125307a",
-        "review-60299d2c99f646a865"
+        "official-freebuff-readme-20261202",
+        "official-freebuff-home-20261202"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0226": {
       "status": "verified",
@@ -6993,11 +7046,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0241": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "official-70931ebcdfcc711d954f"
+        "official-kiro-pricing-20261202"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0242": {
       "status": "changed",
@@ -7025,12 +7078,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0240": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sourceIds": [
-        "opencode-official-dddf75dd37e367b5",
-        "opencode-official-e91bff38d374c47d"
+        "official-opencode-go-20261202",
+        "official-opencode-models-20261202"
       ],
-      "reason": "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。"
+      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
     },
     "plan:plan-0243": {
       "status": "verified",

@@ -51,6 +51,8 @@ const SOURCES: SourceGroup[] = [
             "https://antigravity.google/docs/models",
         ] },
     { group: "xAI（Grok / The X Subscription）", urls: [
+            "https://grok.com/news/cursor-is-now-grok-build",
+            "https://grok.com/pricing",
             "https://x.ai/news/x-subscription",
             "https://docs.x.ai/x-subscription/pricing",
             "https://docs.x.ai/x-subscription/usage-limits",
@@ -66,6 +68,7 @@ const SOURCES: SourceGroup[] = [
         ] },
     { group: "DeepSeek", urls: ["https://api-docs.deepseek.com/quick_start/pricing"] },
     { group: "GitHub Copilot", urls: [
+            "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
             "https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option",
             "https://docs.github.com/en/early-access/copilot/hydrafusion",
             "https://github.com/features/copilot/plans",
@@ -80,6 +83,7 @@ const SOURCES: SourceGroup[] = [
             "https://github.blog/changelog/2026-10-12-client-telemetry-user-attribution-and-configurable-capture",
         ] },
     { group: "Cursor", urls: [
+            "https://grok.com/news/cursor-is-now-grok-build",
             "https://cursor.com/pricing",
             "https://cursor.com/docs/models-and-pricing.md",
             "https://cursor.com/docs/account/teams/pricing.md",
