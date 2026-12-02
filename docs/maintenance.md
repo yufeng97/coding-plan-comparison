@@ -104,13 +104,19 @@ GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 A
 
 ### 用 Cursor 云电脑巡检与审 PR
 
-GitHub Actions 继续负责确定性采集（资讯队列缓存在 Actions 里）。Cursor 云电脑适合在此之后做**阅读官网、起草数据 PR、审查 PR**。它不是一台一直开着的电脑：每次自动化启动一台新的云主机，结束后休眠并删除，虚拟机里的 cron 不会留到下一次。资讯队列目录 `data/audit/news/` 被 gitignore，所以审核结论必须写进 PR，不能只留在那次云电脑上。
+GitHub Actions 负责确定性采集（每天 08:17 采集并把增量候选 JSON 推到专用分支 `automation/news-feed`）。Cursor 云电脑在此之后按**双轨制**分工执行：
 
-在 [cursor.com/automations](https://cursor.com/automations) 新建两条并保存后才会运行。Free 与 Plus 不含 Cloud Agents / Automations；需要当前文档所列的包含云代理的方案。本仓库没有代为打开这些开关。
+- **轨道 A（纯新闻自动筛选并自动上线）**：读取 `automation/news-feed` 分支与受版本控制的 `data/news/decisions.json` 审核账本，只筛选增量候选，将核实后的精选中文动态写入 `data/news/curated.json` 并更新 `decisions.json`。因不触碰可执行文件 `data/sources/data.js` 或套餐价格，PR 经 [auto-merge-news.yml](../.github/workflows/auto-merge-news.yml) 核验路径白名单、Schema、URL 可达性与完整 CI 后自动合并到 `main` 并部署。
+- **轨道 B（价格、额度与新套餐巡检 · 人工复核合并）**：聚焦 `curated.json` 中标有 `needsPricingFollowUp: true` 或官网页面变化的价格与新厂商，仍走增量核价台账与人工复核合并。
+
+Cursor 云电脑按次启动，跑完即销毁，虚拟机里的 cron 不会留到下一次；审核记忆由 Git 中的 `data/news/decisions.json` 持久化，避免跨日重复审稿。
+
+在 [cursor.com/automations](https://cursor.com/automations) 新建并保存对应规则后才会运行。Free 与 Plus 不含 Cloud Agents / Automations；需要当前文档所列的包含云代理的方案。本仓库没有代为打开这些开关。
 
 | 自动化 | 触发 | 提示文件 | 允许的结果 |
 |---|---|---|---|
-| 每日巡检 | 定时，America/Los_Angeles 每天 18:00（排在 Actions 资讯采集之后） | [.github/automation/cursor-daily.md](../.github/automation/cursor-daily.md) | 仅开待复核 PR，不合并、不改价格逻辑 |
+| 每日新闻筛选（轨道 A） | 定时，America/Los_Angeles 每天 17:00（排在 Actions 08:17 采集与推送 `automation/news-feed` 之后） | [.github/automation/cursor-news-curate.md](../.github/automation/cursor-news-curate.md) | 仅改 `data/news/curated.json` 与 `decisions.json`；经门禁与 CI 后自动合并上线 |
+| 每日价格巡检（轨道 B） | 定时，America/Los_Angeles 每天 18:00 | [.github/automation/cursor-daily.md](../.github/automation/cursor-daily.md) | 仅开待复核 PR，不合并、不改价格逻辑 |
 | PR 审查 | Pull request opened 与 pushed | [.github/automation/cursor-pr-review.md](../.github/automation/cursor-pr-review.md) | 只评论。价格与额度变更不要自动 Approve |
 
 仓库需已在 Cursor 的 GitHub 集成里授权。审查评论以 `cursor` 身份出现。另可在 Automations 里为同一仓库打开 Bugbot，它按 diff 留言且不合并；个人账号只审查自己作为作者的 PR。两者都不要设成价格变更的自动合并条件。

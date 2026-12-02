@@ -180,16 +180,16 @@
     },
     {
       "id": "cursor-changelog",
-      "name": "Cursor 更新日志",
+      "name": "Grok Build（原 Cursor）更新日志",
       "kind": "page",
-      "url": "https://cursor.com/changelog",
+      "url": "https://grok.com/product/build/changelog",
       "authority": "official"
     },
     {
       "id": "cursor-pricing",
-      "name": "Cursor 定价页",
+      "name": "Grok Build（原 Cursor）定价页",
       "kind": "page",
-      "url": "https://cursor.com/pricing",
+      "url": "https://grok.com/pricing",
       "authority": "official"
     },
     {

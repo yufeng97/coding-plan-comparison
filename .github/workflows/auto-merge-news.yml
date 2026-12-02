@@ -1,0 +1,153 @@
+name: 自动校验并合并精选新闻 PR
+
+# 轨道 A（纯新闻动态自动上线闭环）：
+# 1. 仅放行同仓库非草稿 PR，且 diff 严格限定在 data/news/curated.json 与 data/news/decisions.json（绝不碰 data.js 或代码）；
+# 2. 对新增/变更的精选条目执行 JSON Schema、纯文本安全检查与公网 URL 可达性验证；
+# 3. 复用完整 CI（Linux / Windows，三种浏览器）通过后自动 squash 合并到 main，并调用共享部署队列发布上线。
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-merge-news-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NEWS_ONLY_PATHS: '^data/news/(curated|decisions)\.json$'
+
+jobs:
+  gate:
+    name: 精选新闻路径白名单与 URL 门禁
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      eligible: ${{ steps.scope.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: 检查改动是否严格落在纯新闻 JSON 白名单内
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
+          if [ ! -s "$RUNNER_TEMP/changed.txt" ]; then
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+            echo "无文件变更，跳过自动新闻合并"
+            exit 0
+          fi
+          if grep -Ev "$NEWS_ONLY_PATHS" "$RUNNER_TEMP/changed.txt"; then
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+            echo "包含纯新闻 JSON 白名单之外的文件，走人工审核流程"
+            exit 0
+          fi
+          if git diff --summary "$BASE_SHA" "$HEAD_SHA" | grep -E "mode 120000|mode 160000"; then
+            echo "::error::补丁含符号链接或子模块，拒绝自动合并"
+            exit 1
+          fi
+          echo "eligible=true" >> "$GITHUB_OUTPUT"
+          echo "符合纯新闻白名单："
+          cat "$RUNNER_TEMP/changed.txt"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.scope.outputs.eligible == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: 按 lockfile 安装开发依赖（不执行依赖安装脚本）
+        if: steps.scope.outputs.eligible == 'true'
+        run: npm ci --ignore-scripts
+      - name: 校验精选新闻 Schema 与新增 URL 可达性
+        if: steps.scope.outputs.eligible == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/news/validate-curated.js --check-urls --base-ref "$BASE_SHA"
+
+  verify:
+    name: 精选新闻完整 CI
+    needs: gate
+    if: needs.gate.outputs.eligible == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ github.event.pull_request.head.sha }}
+
+  merge:
+    name: 自动合入精选新闻到 main
+    needs: [gate, verify]
+    if: ${{ !cancelled() && needs.gate.outputs.eligible == 'true' && needs.verify.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+    outputs:
+      merge_sha: ${{ steps.merge.outputs.merge_sha }}
+    steps:
+      - name: 再次核对文件白名单并自动 Squash 合并
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          actual_head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')
+          if [ "$actual_head" != "$HEAD_SHA" ]; then
+            echo "::notice::PR 在校验期间已有新提交，跳过本次合并"
+            exit 0
+          fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename' > "$RUNNER_TEMP/api-files.txt"
+          if [ ! -s "$RUNNER_TEMP/api-files.txt" ] || grep -Ev "$NEWS_ONLY_PATHS" "$RUNNER_TEMP/api-files.txt"; then
+            echo "::error::合并前二次核对发现白名单外文件，拒绝自动合并"
+            exit 1
+          fi
+          if result=$(gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA" 2>&1); then
+            echo "$result"
+          else
+            echo "::warning title=未能自动合并精选新闻 PR::$result"
+            echo "请在仓库 Settings → Actions → General 确认允许工作流读写 PR，或手动点击合并。" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          merge_sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.merge_commit_sha // empty')
+          if [[ ! "$merge_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::无法读取合并后的提交 SHA"
+            exit 1
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$merge_sha" -f state=success -f context=daily-data/full-ci \
+            -f description="精选新闻自动合入：已通过路径门禁、URL 核验与完整 CI" -f target_url="$RUN_URL" > /dev/null
+          echo "merge_sha=$merge_sha" >> "$GITHUB_OUTPUT"
+          echo "精选新闻 PR #${PR_NUMBER} 已自动合并到 main：\`$merge_sha\`" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: 发布精选新闻更新
+    needs: [gate, merge]
+    if: ${{ !cancelled() && needs.merge.outputs.merge_sha != '' }}
+    # 与 pages.yml、daily-data.yml 共用发布队列。
+    concurrency:
+      group: site-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      sha: ${{ needs.merge.outputs.merge_sha }}
+    secrets: inherit

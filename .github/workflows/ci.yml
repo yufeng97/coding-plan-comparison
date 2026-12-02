@@ -51,7 +51,9 @@ jobs:
       - name: TypeScript、Vue 模板及维护脚本类型检查
         run: npm run typecheck
       - name: 数据校验
-        run: npm run validate
+        run: |
+          npm run validate
+          npm run news:validate-curated
       - name: 生成的维护、测评公共数据与 README 统计匹配原始事实
         run: |
           npm run maintenance:check

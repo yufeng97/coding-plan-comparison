@@ -4,7 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import publicPaths from "../lib/paths.js";
 /* 只允许应用源码、明确登记的公开数据、公共资源与 npm 依赖；data/ 下的维护台账仍属私有输入。 */
-const PUBLIC_SOURCES = /^(?:index\.html$|(?:src|node_modules)\/|data\/(?:sources\/(?:data|project-data)|generated\/(?:maintenance-data|maintenance-summary|benchmark-data|benchmark-summary))\.js$|data\/news\/official\.json$|data\/generated\/(?:feeds\/|changes\.xml$)|public\/img\/)/;
+const PUBLIC_SOURCES = /^(?:index\.html$|(?:src|node_modules)\/|data\/(?:sources\/(?:data|project-data)|generated\/(?:maintenance-data|maintenance-summary|benchmark-data|benchmark-summary))\.js$|data\/news\/(?:official|curated)\.json$|data\/generated\/(?:feeds\/|changes\.xml$)|public\/img\/)/;
 /** 词法路径与真实路径（展开链接、短名后）都须在项目内的公共源目录中，且不含隐藏段；
  *  防止经 junction / 符号链接把 data/audit/、scripts/ 等私有文件打进发布产物。 */
 export function assertPublicSource(root, file) {
@@ -72,7 +72,7 @@ export function publicAssets({ root }) {
         try { rel = decodeURIComponent(String(req.url || "").split("?")[0]).replace(/^\/+/, ""); }
         catch { res.statusCode = 400; res.end(); return; }
         /* Vite 默认以项目根提供静态文件；开发也只开放前端源文件、依赖、虚拟模块及发布 URL。 */
-        const allowed = /^(?:(?:index\.html)?$|(?:src|node_modules|js|libs|img|feeds)\/|data\/news\/official\.json$|changes\.xml$|@(?:vite|id|fs)\/|__vite_ping$)/;
+        const allowed = /^(?:(?:index\.html)?$|(?:src|node_modules|js|libs|img|feeds)\/|data\/news\/(?:official|curated)\.json$|changes\.xml$|@(?:vite|id|fs)\/|__vite_ping$)/;
         if (!allowed.test(rel) || rel.includes("\\")) { res.statusCode = 403; res.end(); return; }
         if (rel.startsWith("@id/")) {
           try {

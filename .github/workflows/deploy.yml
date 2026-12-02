@@ -64,6 +64,7 @@ jobs:
           npm run check
           npm run typecheck
           npm run validate
+          npm run news:validate-curated
           npm run maintenance:check
           npm run benchmark:check
           npm run readme:check

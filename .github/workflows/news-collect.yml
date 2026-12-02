@@ -21,6 +21,8 @@ jobs:
     permissions:
       contents: read
       actions: write
+    outputs:
+      feed_ready: ${{ steps.export-feed.outputs.ready }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,6 +69,13 @@ jobs:
         with:
           path: data/audit/news/*.json
           key: ${{ steps.cache-key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+      - name: 导出供外部自动化消费的增量候选队列
+        id: export-feed
+        if: ${{ always() && hashFiles('data/audit/news/latest.json') != '' }}
+        continue-on-error: true
+        run: |
+          node scripts/news/export-feed.js --input data/audit/news/latest.json --output data/audit/news/pending-candidates.json
+          echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: 下载待审队列、来源健康与报告
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -80,3 +89,44 @@ jobs:
       - name: 来源部分失败时仍明确标记失败
         if: steps.collect.outcome == 'failure'
         run: exit 1
+
+  # 单独作业仅推送增量候选 JSON 到 automation/news-feed，不执行仓库代码，也不改动 main。
+  # 即使部分来源失败，仍推送已采集到的可用候选供 Cursor 自动化消费。
+  publish-feed:
+    name: 推送增量候选分支（automation/news-feed）
+    needs: collect
+    if: ${{ always() && github.ref == 'refs/heads/main' && needs.collect.outputs.feed_ready == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coding-plan-news-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/news-feed
+      - name: 推送 pending-candidates.json 到 automation/news-feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FEED_DIR: ${{ runner.temp }}/news-feed
+        run: |
+          src="$FEED_DIR/news/pending-candidates.json"
+          health="$FEED_DIR/news/health.json"
+          if [ ! -f "$src" ]; then
+            src="$FEED_DIR/pending-candidates.json"
+            health="$FEED_DIR/health.json"
+          fi
+          test -s "$src"
+          work="$RUNNER_TEMP/feed-repo"
+          mkdir -p "$work"
+          cp "$src" "$work/pending-candidates.json"
+          if [ -f "$health" ]; then cp "$health" "$work/health.json"; fi
+          cd "$work"
+          git init -q -b automation/news-feed
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pending-candidates.json
+          if [ -f health.json ]; then git add health.json; fi
+          git commit -q -m "chore(news): 增量候选队列 $(TZ=Asia/Shanghai date +%F)"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push --force "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/automation/news-feed

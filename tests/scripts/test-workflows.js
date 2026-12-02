@@ -63,7 +63,7 @@ async function main() {
     assert.match(ci, /group: ci-\$\{\{ inputs\.ref \|\| github\.ref \}\}/);
     for (const name of ["ci.yml", "deploy.yml"]) assert.match(workflows[name], /npm run readme:check/, `${name} 核对 README 统计`);
     assert.doesNotMatch(workflows["deploy.yml"], /^\s*concurrency:/m, "调用方持有 site-deploy；被调用方同名并发组会互相等待");
-    for (const name of ["pages.yml", "daily-data.yml"]) {
+    for (const name of ["pages.yml", "daily-data.yml", "auto-merge-news.yml"]) {
       assert.match(workflows[name], /concurrency:\n\s+group: site-deploy\n\s+cancel-in-progress: false\n(?:.*\n){0,6}?\s+uses: \.\/\.github\/workflows\/deploy\.yml/, `${name} 调用发布时排队`);
     }
     assert.match(workflows["pages.yml"], /context == "daily-data\/full-ci"/, "手动发布认可每日更新的完整 CI 状态");
@@ -140,6 +140,37 @@ async function main() {
     }
     assert.match(collect, /collect-news\.js --days "\$NEWS_WINDOW_DAYS"/);
     assert.doesNotMatch(news, /CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY|gh pr merge/, "基础采集不依赖 Claude，也不自动合并");
+    const publishFeed = jobBlock(news, "publish-feed");
+    assert.match(publishFeed, /HEAD:refs\/heads\/automation\/news-feed/, "增量候选只推到专用分支");
+    assert.doesNotMatch(publishFeed, /push[^\n]*refs\/heads\/main|HEAD:refs\/heads\/main/, "候选分支作业不得推 main");
+  });
+
+  await test("精选新闻自动合并门禁：拒绝 fork 与草稿，只放行两份纯新闻 JSON，二次白名单与完整 CI 后自动合入发布", () => {
+    const autoNews = workflows["auto-merge-news.yml"];
+    const value = /^\s+NEWS_ONLY_PATHS: '(.+)'$/m.exec(autoNews);
+    assert.ok(value, "缺少 NEWS_ONLY_PATHS");
+    const allowed = new RegExp(value[1]);
+    for (const file of ["data/news/curated.json", "data/news/decisions.json"]) {
+      assert.match(file, allowed, file + " 应放行");
+    }
+    for (const file of ["data/sources/data.js", "data/news/official.json", "data/news/curated.json.bak",
+      ".github/workflows/auto-merge-news.yml", "src/sections/follow/SiteDynamics.vue", "README.md", "package.json"]) {
+      assert.doesNotMatch(file, allowed, file + " 应拒绝");
+    }
+    const gate = jobBlock(autoNews, "gate");
+    assert.match(gate, /head\.repo\.full_name == github\.repository/);
+    assert.match(gate, /pull_request\.draft == false/);
+    assert.match(gate, /persist-credentials: false/);
+    assert.match(gate, /npm ci --ignore-scripts/);
+    assert.match(gate, /validate-curated\.js --check-urls --base-ref/);
+    assert.equal(autoNews.match(/grep -Ev "\$NEWS_ONLY_PATHS"/g)?.length, 2, "门禁与合并前各核对一次白名单");
+    const merge = jobBlock(autoNews, "merge");
+    assert.match(merge, /needs\.verify\.result == 'success'/);
+    assert.match(merge, /--match-head-commit "\$HEAD_SHA"/);
+    assert.match(merge, /context=daily-data\/full-ci/);
+    assert.match(jobBlock(autoNews, "verify"), /uses: \.\/\.github\/workflows\/ci\.yml/);
+    assert.match(workflows["ci.yml"], /npm run news:validate-curated/);
+    assert.match(workflows["deploy.yml"], /npm run news:validate-curated/);
   });
 
   await test("巡检 artifact 保留完整资讯状态和损坏原字节，补丁下载位置不变", () => {
