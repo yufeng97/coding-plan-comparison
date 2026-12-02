@@ -1,0 +1,3470 @@
+{
+  "date": "2026-11-30",
+  "ledger": "data/audit/pricing-incremental-2026-11-30-ebcf71076336.json",
+  "base": "1386d910065403cf83ea378b42bd6682af1bbc77",
+  "rules": [
+    "按当前官网重新核对同一套餐、地区、币种、周期和席位；多份旧提案合并到一个永久 ID。",
+    "“按现行官网重录”的字段以关联台账的 new/patch 或主干现值为准。旧文案里的附带主张没有逐字获批。",
+    "供复审的字段保存在原始提交中；当前官网没有明确说明的金额、预测、资格和期限不按旧提案自动推断。",
+    "历史 checked 巡检记录由此次核价覆盖，真实发布日期可核对的独立新闻单列。"
+  ],
+  "pulls": [
+    {
+      "number": 21,
+      "originalHead": "a8671e29c12223a5bee05274e68aee2711cda858",
+      "records": [
+        {
+          "id": "Google|Gemini 4 Hydrogen",
+          "vendor": "Google",
+          "name": "Gemini 4 Hydrogen",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://aistudio.google.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "Google|Gemini 4 Carbon",
+          "vendor": "Google",
+          "name": "Gemini 4 Carbon",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://aistudio.google.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "Anthropic|Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "name": "Claude Fable 5.2",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://platform.claude.com/docs/en/about-claude/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "Anthropic|Claude Mythos 5.2",
+          "vendor": "Anthropic",
+          "name": "Claude Mythos 5.2",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://platform.claude.com/docs/en/about-claude/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "plan-0017",
+          "vendor": "Google",
+          "name": "Google AI Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0018",
+          "vendor": "Google",
+          "name": "Google AI Ultra（5x）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0019",
+          "vendor": "Google",
+          "name": "Google AI Ultra（20x）",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0091",
+          "vendor": "GitHub Copilot",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0092",
+          "vendor": "GitHub Copilot",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "modelIncludes",
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0094",
+          "vendor": "GitHub Copilot",
+          "name": "Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0095",
+          "vendor": "GitHub Copilot",
+          "name": "Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://github.blog/changelog/2026-11-16-github-copilot-models-deprecated-on-november-16-2026",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-13-gemini-4-hydrogen-in-github-copilot",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-10-gemini-4-carbon-in-github-copilot",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-09-claude-fable-5-2-in-github-copilot",
+          "status": "合入官方动态"
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "originalHead": "4eb570a763b928c7af458429abdb4cfba6d0130b",
+      "records": [
+        {
+          "id": "plan-0010",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0011",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$100）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0012",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$200）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md",
+            "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0013",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$500）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md",
+            "https://learn.chatgpt.com/docs/agent-configuration/speed.md",
+            "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0014",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "OpenAI|gpt-6.2-astra",
+          "vendor": "OpenAI",
+          "name": "gpt-6.2-astra",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://developers.openai.com/api/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "OpenAI|gpt-6.2-sol",
+          "vendor": "OpenAI",
+          "name": "gpt-6.2-sol",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://developers.openai.com/api/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "OpenAI|gpt-6.1-terra",
+          "vendor": "OpenAI",
+          "name": "gpt-6.1-terra",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://developers.openai.com/api/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "plan-0010",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0011",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$100）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0012",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$200）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md",
+            "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0013",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$500）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "quota",
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md",
+            "https://learn.chatgpt.com/docs/agent-configuration/speed.md",
+            "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0014",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "quota"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0015",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/agent-configuration/speed.md"
+          ]
+        },
+        {
+          "id": "plan-0090",
+          "vendor": "GitHub Copilot",
+          "name": "Free",
+          "scope": "维持 Free 的现有模型资格；公告未消除年付资格歧义",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
+            "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot"
+          ]
+        },
+        {
+          "id": "plan-0091",
+          "vendor": "GitHub Copilot",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0092",
+          "vendor": "GitHub Copilot",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "modelIncludes",
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0093",
+          "vendor": "GitHub Copilot",
+          "name": "Max",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0094",
+          "vendor": "GitHub Copilot",
+          "name": "Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0095",
+          "vendor": "GitHub Copilot",
+          "name": "Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+          "status": "合入官方动态",
+          "dateEvidence": "OpenAI 英文发布页，Article 的 publicationDateText 为 November 17, 2026。"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models",
+          "status": "合入官方动态"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "originalHead": "54ee2275ea2fb4fbdb91d2e096df56567f15028a",
+      "records": [
+        {
+          "id": "Google|Gemini 4 Neon",
+          "vendor": "Google",
+          "name": "Gemini 4 Neon",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://aistudio.google.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "plan-0016",
+          "vendor": "Google",
+          "name": "Google AI Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0017",
+          "vendor": "Google",
+          "name": "Google AI Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0018",
+          "vendor": "Google",
+          "name": "Google AI Ultra（5x）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0019",
+          "vendor": "Google",
+          "name": "Google AI Ultra（20x）",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0091",
+          "vendor": "GitHub Copilot",
+          "name": "Pro",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0092",
+          "vendor": "GitHub Copilot",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "modelIncludes",
+            "models"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0093",
+          "vendor": "GitHub Copilot",
+          "name": "Max",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0094",
+          "vendor": "GitHub Copilot",
+          "name": "Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0095",
+          "vendor": "GitHub Copilot",
+          "name": "Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0233",
+          "vendor": "GitHub Copilot",
+          "name": "Copilot access（Cloud 许可席位）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0234",
+          "vendor": "GitHub Copilot",
+          "name": "Copilot access Standalone",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0210",
+          "vendor": "火山引擎方舟（字节）",
+          "name": "方舟 Coding Plan Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0211",
+          "vendor": "火山引擎方舟（字节）",
+          "name": "方舟 Coding Plan Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-18-gemini-4-neon-in-github-copilot",
+          "status": "合入官方动态"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "originalHead": "fd8a7711ad33f53811ad5e51a20b182c96df6c85",
+      "records": [
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "tools"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0075",
+          "vendor": "AWS Kiro",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "tools"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0164",
+          "vendor": "MiniMax",
+          "name": "Token Plan Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "plan",
+            "renewalOnly",
+            "models"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        },
+        {
+          "id": "plan-0165",
+          "vendor": "MiniMax",
+          "name": "Token Plan Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "plan",
+            "renewalOnly",
+            "models"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        },
+        {
+          "id": "plan-0166",
+          "vendor": "MiniMax",
+          "name": "Token Plan Ultra",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "plan",
+            "renewalOnly",
+            "models"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        },
+        {
+          "id": "plan-0164",
+          "vendor": "MiniMax",
+          "name": "Token Plan Plus（老用户续费）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "url"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        },
+        {
+          "id": "plan-0165",
+          "vendor": "MiniMax",
+          "name": "Token Plan Max（老用户续费）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "url"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        },
+        {
+          "id": "plan-0166",
+          "vendor": "MiniMax",
+          "name": "Token Plan Ultra（老用户续费）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "url"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        },
+        {
+          "id": "plan-0210",
+          "vendor": "火山引擎方舟（字节）",
+          "name": "方舟 Coding Plan Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0211",
+          "vendor": "火山引擎方舟（字节）",
+          "name": "方舟 Coding Plan Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "url",
+            "quotaSharing"
+          ],
+          "reconciled": [
+            "tools",
+            "note",
+            "quota"
+          ],
+          "retainedForReview": [
+            "models"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0089",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Plus",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "url",
+            "quotaSharing"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0235",
+          "canonicalId": "plan-0240",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0225",
+          "vendor": "Freebuff",
+          "name": "Free（广告支持）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0227",
+          "vendor": "Kimchi",
+          "name": "Coder",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0228",
+          "vendor": "Kimchi",
+          "name": "Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0229",
+          "vendor": "Kimchi",
+          "name": "Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ]
+        },
+        {
+          "id": "plan-0236",
+          "canonicalId": "plan-0242",
+          "vendor": "Kimchi",
+          "name": "Code Review",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0074",
+          "vendor": "AWS Kiro",
+          "name": "Free",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0075",
+          "vendor": "AWS Kiro",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "retainedForReview": [
+            "tools"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0076",
+          "vendor": "AWS Kiro",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0077",
+          "vendor": "AWS Kiro",
+          "name": "Pro Max",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0078",
+          "vendor": "AWS Kiro",
+          "name": "Power",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0237",
+          "canonicalId": "plan-0241",
+          "vendor": "AWS Kiro",
+          "name": "Credit pooling（团队席位）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0164",
+          "vendor": "MiniMax",
+          "name": "Token Plan Plus（老用户续费）",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "plan",
+            "renewalOnly"
+          ],
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        },
+        {
+          "id": "plan-0165",
+          "vendor": "MiniMax",
+          "name": "Token Plan Max（老用户续费）",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "plan",
+            "renewalOnly"
+          ],
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        },
+        {
+          "id": "plan-0166",
+          "vendor": "MiniMax",
+          "name": "Token Plan Ultra（老用户续费）",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "plan",
+            "renewalOnly"
+          ],
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+          ],
+          "officialFields": [
+            "note"
+          ]
+        }
+      ],
+      "news": []
+    },
+    {
+      "number": 25,
+      "originalHead": "9535a717678ab7526dbb300648f3e582078e2132",
+      "records": [
+        {
+          "id": "plan-0210",
+          "vendor": "火山引擎方舟（字节）",
+          "name": "方舟 Coding Plan Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0211",
+          "vendor": "火山引擎方舟（字节）",
+          "name": "方舟 Coding Plan Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0089",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0075",
+          "vendor": "AWS Kiro",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "tools"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0076",
+          "vendor": "AWS Kiro",
+          "name": "Pro+",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0077",
+          "vendor": "AWS Kiro",
+          "name": "Pro Max",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0078",
+          "vendor": "AWS Kiro",
+          "name": "Power",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "url",
+            "quotaSharing"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "retainedForReview": [
+            "models"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0089",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Plus",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "url",
+            "quotaSharing"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0074",
+          "vendor": "AWS Kiro",
+          "name": "Free",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0075",
+          "vendor": "AWS Kiro",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "retainedForReview": [
+            "tools"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0076",
+          "vendor": "AWS Kiro",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0077",
+          "vendor": "AWS Kiro",
+          "name": "Pro Max",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0078",
+          "vendor": "AWS Kiro",
+          "name": "Power",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0227",
+          "vendor": "Kimchi",
+          "name": "Coder",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0228",
+          "vendor": "Kimchi",
+          "name": "Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0225",
+          "vendor": "Freebuff",
+          "name": "Free（广告支持）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "retainedForReview": [
+            "tools",
+            "note"
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
+          "status": "合入官方动态"
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "originalHead": "e864a351156d08e1371a42efe779f088f866623e",
+      "records": [
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "Google|Gemini 4 Neon",
+          "vendor": "Google",
+          "name": "Gemini 4 Neon",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://aistudio.google.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "Google|Gemini 4 Carbon",
+          "vendor": "Google",
+          "name": "Gemini 4 Carbon",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://aistudio.google.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "Google|Gemini 4 Hydrogen",
+          "vendor": "Google",
+          "name": "Gemini 4 Hydrogen",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://aistudio.google.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "Google|Gemini 4 Argon",
+          "vendor": "Google",
+          "name": "Gemini 4 Argon",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://aistudio.google.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "plan-0017",
+          "vendor": "Google",
+          "name": "Google AI Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0018",
+          "vendor": "Google",
+          "name": "Google AI Ultra（5x）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "quotaSharing"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "retainedForReview": [
+            "models"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0089",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Plus",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "quotaSharing"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0091",
+          "vendor": "GitHub Copilot",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0092",
+          "vendor": "GitHub Copilot",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "modelIncludes"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0093",
+          "vendor": "GitHub Copilot",
+          "name": "Max",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0094",
+          "vendor": "GitHub Copilot",
+          "name": "Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0095",
+          "vendor": "GitHub Copilot",
+          "name": "Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "status": "合入官方动态"
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "originalHead": "2719c71aef464c382617eefa8e8dcc8499a3fe10",
+      "records": [
+        {
+          "id": "plan-0010",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0011",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$100）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0014",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "OpenAI|gpt-6.2-astra",
+          "vendor": "OpenAI",
+          "name": "gpt-6.2-astra",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://developers.openai.com/api/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "OpenAI|gpt-6.2-sol",
+          "vendor": "OpenAI",
+          "name": "gpt-6.2-sol",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://developers.openai.com/api/docs/pricing.md"
+          ],
+          "officialFields": [
+            "inUSD",
+            "outUSD",
+            "apiCache"
+          ]
+        },
+        {
+          "id": "plan-0010",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0011",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$100）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0012",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$200）",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md",
+            "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0013",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$500）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md",
+            "https://learn.chatgpt.com/docs/agent-configuration/speed.md",
+            "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0014",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0015",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/agent-configuration/speed.md"
+          ]
+        },
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "url"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "retainedForReview": [
+            "models"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0089",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Plus",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "url"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0238",
+          "canonicalId": "plan-0240",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go 多人档",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+          "status": "合入官方动态",
+          "dateEvidence": "OpenAI 英文发布页，Article 的 publicationDateText 为 November 17, 2026。"
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "originalHead": "5d78341e70d1ab2be0b8b19b545cb780728935c6",
+      "records": [
+        {
+          "id": "plan-0031",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0032",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0033",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0157",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0158",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0159",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0160",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding Plan 团队标准版",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/team.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0227",
+          "vendor": "Kimchi",
+          "name": "Coder",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0228",
+          "vendor": "Kimchi",
+          "name": "Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0126",
+          "vendor": "Sourcegraph Amp",
+          "name": "Hobby",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://ampcode.com/docs/model-selector"
+          ]
+        },
+        {
+          "id": "plan-0127",
+          "vendor": "Sourcegraph Amp",
+          "name": "Individual（Megawatt）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://ampcode.com/pricing",
+            "https://ampcode.com/docs/model-selector"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": []
+    },
+    {
+      "number": 29,
+      "originalHead": "3132ba4f829dcaa132f2b49ff23a79d94030d171",
+      "records": [
+        {
+          "id": "plan-0016",
+          "vendor": "Google",
+          "name": "Google AI Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0017",
+          "vendor": "Google",
+          "name": "Google AI Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0018",
+          "vendor": "Google",
+          "name": "Google AI Ultra（5x）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0019",
+          "vendor": "Google",
+          "name": "Google AI Ultra（20x）",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://one.google.com/about/google-ai-plans/?hl=en_US"
+          ]
+        },
+        {
+          "id": "plan-0091",
+          "vendor": "GitHub Copilot",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0092",
+          "vendor": "GitHub Copilot",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "modelIncludes",
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0093",
+          "vendor": "GitHub Copilot",
+          "name": "Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0094",
+          "vendor": "GitHub Copilot",
+          "name": "Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0095",
+          "vendor": "GitHub Copilot",
+          "name": "Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0157",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0158",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0159",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0160",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding Plan 团队标准版",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/team.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0031",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0032",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0033",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "url"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "retainedForReview": [
+            "models"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0089",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Plus",
+          "scope": "核对提案并按现行官网重录",
+          "alreadyMatches": [
+            "url"
+          ],
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0239",
+          "canonicalId": "plan-0240",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://cognition.com/blog/swe-2-1",
+          "status": "合入官方动态"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "originalHead": "a7421ec5e1b1b067f8dfde970c97edafc68fd435",
+      "records": [
+        {
+          "id": "plan-0157",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0158",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0159",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0160",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding Plan 团队标准版",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/team.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0031",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0032",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0033",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "tools"
+          ],
+          "retainedForReview": [
+            "models"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0157",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0158",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0159",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding V3 Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0160",
+          "vendor": "智谱 BigModel",
+          "name": "GLM Coding Plan 团队标准版",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.bigmodel.cn/cn/coding-plan/team.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0031",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Lite",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0032",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0033",
+          "vendor": "Z.ai",
+          "name": "GLM Coding V3 Max",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.z.ai/devpack/overview.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "tools",
+            "note",
+            "quota"
+          ],
+          "retainedForReview": [
+            "models"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0089",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0240",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0091",
+          "vendor": "GitHub Copilot",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0092",
+          "vendor": "GitHub Copilot",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "modelIncludes",
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0094",
+          "vendor": "GitHub Copilot",
+          "name": "Business",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0095",
+          "vendor": "GitHub Copilot",
+          "name": "Enterprise",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+            "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+          "status": "合入官方动态"
+        },
+        {
+          "url": "https://cognition.com/blog/swe-2-1",
+          "status": "合入官方动态"
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "originalHead": "01c4c11642f9a00efbd270af3dbdf6e8b013d071",
+      "records": [
+        {
+          "id": "plan-0074",
+          "vendor": "AWS Kiro",
+          "name": "Free",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0075",
+          "vendor": "AWS Kiro",
+          "name": "Pro",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models",
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0076",
+          "vendor": "AWS Kiro",
+          "name": "Pro+",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0077",
+          "vendor": "AWS Kiro",
+          "name": "Pro Max",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0078",
+          "vendor": "AWS Kiro",
+          "name": "Power",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0241",
+          "vendor": "AWS Kiro",
+          "name": "Teams（Credit pooling）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://kiro.dev/pricing/"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0228",
+          "vendor": "Kimchi",
+          "name": "Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0242",
+          "vendor": "Kimchi",
+          "name": "Code Review（附加项）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0225",
+          "vendor": "Freebuff",
+          "name": "Free（广告支持）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0221",
+          "vendor": "Meta",
+          "name": "Muse Code Everyday Usage",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://dev.meta.ai/docs/muse-code/subscriptions"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0222",
+          "vendor": "Meta",
+          "name": "Muse Code High Usage",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://dev.meta.ai/docs/muse-code/subscriptions"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0223",
+          "vendor": "Meta",
+          "name": "Muse Code Power Usage",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://dev.meta.ai/docs/muse-code/subscriptions"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0224",
+          "vendor": "Meta",
+          "name": "Muse Code Maximum Usage",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "models"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://dev.meta.ai/docs/muse-code/subscriptions"
+          ],
+          "officialFields": [
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0010",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota"
+          ],
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0011",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$100）",
+          "scope": "核对提案并按现行官网重录",
+          "retainedForReview": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0013",
+          "vendor": "OpenAI",
+          "name": "ChatGPT Pro（$500）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://learn.chatgpt.com/docs/pricing.md",
+            "https://learn.chatgpt.com/docs/agent-configuration/speed.md",
+            "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0127",
+          "vendor": "Sourcegraph Amp",
+          "name": "Individual（Megawatt）",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://ampcode.com/pricing",
+            "https://ampcode.com/docs/model-selector"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": []
+    },
+    {
+      "number": 32,
+      "originalHead": "bb8c2483d24470264b201d24b8dbec1a5cac1439",
+      "records": [
+        {
+          "id": "plan-0226",
+          "vendor": "Kimchi",
+          "name": "Open source（BYOK）",
+          "scope": "已核实开源自托管与自带推理资格",
+          "sources": [
+            "https://kimchi.dev/pricing"
+          ]
+        },
+        {
+          "id": "plan-0227",
+          "vendor": "Kimchi",
+          "name": "Coder",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0228",
+          "vendor": "Kimchi",
+          "name": "Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "quota",
+            "note"
+          ],
+          "sources": [
+            "https://kimchi.dev/pricing",
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0229",
+          "vendor": "Kimchi",
+          "name": "Enterprise",
+          "scope": "复核当前条目",
+          "sources": [
+            "https://docs.kimchi.dev/docs/model-apis-pricing"
+          ]
+        }
+      ],
+      "news": [
+        {
+          "url": "https://autoclaw.z.ai/blog/model/GLM-5.4/",
+          "status": "合入官方动态"
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "originalHead": "7493a48083fa00205b7d7a4d01b722cbff2ef855",
+      "records": [
+        {
+          "id": "plan-0040",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "tools",
+            "note",
+            "quota"
+          ],
+          "retainedForReview": [
+            "models"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0089",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Plus",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "note",
+            "quota"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        },
+        {
+          "id": "plan-0240",
+          "vendor": "OpenCode (Anomaly/SST)",
+          "name": "OpenCode Go Teams",
+          "scope": "核对提案并按现行官网重录",
+          "reconciled": [
+            "new"
+          ],
+          "sources": [
+            "https://opencode.ai/docs/console/go/",
+            "https://opencode.ai/inference/go/v1/models"
+          ],
+          "officialFields": [
+            "priceM",
+            "quota"
+          ]
+        }
+      ],
+      "news": []
+    }
+  ],
+  "reviewNotes": {
+    "Google": "美国 Google One 公开列示部分 Ultra 共享权益，5x 与 20x 的独立 Colab 配额留待账单或官方对照表。",
+    "GitHub Copilot": "依据现行套餐矩阵；年付保留模型与提前关闭模型单独处理。Free 档的 MAI 资格说明存在歧义。",
+    "火山引擎方舟（字节）": "现行文档确认额度窗口。9.9 和 49.9 元属于截止 11 月 8 日的活动。",
+    "MiniMax": "旧 Token Plan 官方确认原价续费，iOS 到期除外。新 M Plan 的价格须另查，不能沿用旧档。",
+    "Kimchi": "Teams 官网只列出 25 席与不限团队，未单列每席月积分。Code Review 的发现计入现有预算。",
+    "OpenCode (Anomaly/SST)": "Go Teams 重复提案归到 plan-0240；模型月限额以当前模型接口为准，多个上限不可相加。",
+    "Meta": "现行订阅文档明确五小时及每周的额度口径，未列具体周条数或各档月费。"
+  }
+}

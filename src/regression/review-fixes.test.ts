@@ -443,7 +443,7 @@ test("大陆可用性只按官方登记展示，不从厂商名推测，校验�
   assert.match(app.mainlandAccessText(app.findPlanReference("plan-0010")), /官方支持地区不含中国大陆（\d{4}-\d{2}-\d{2} 核查）/);
   assert.equal(app.mainlandAccessText(app.findPlanReference("plan-0157")), "国内服务");
   assert.equal(app.mainlandAccessText(app.findPlanReference("plan-0021")), "未核实官方支持地区");
-  for (const id of ["plan-0233", "plan-0236"]) {
+  for (const id of ["plan-0243", "plan-0246"]) {
     assert.match(app.mainlandAccessText(app.findPlanReference(id)), /官方支持地区不含中国大陆/);
   }
   const csv = app.tableRowsCsv([app.findPlanReference("plan-0002")!]);
@@ -452,7 +452,7 @@ test("大陆可用性只按官方登记展示，不从厂商名推测，校验�
   assert.match(page.byId("quickGrid").textContent!, /官方支持地区不含中国大陆；需要外币或国际账号支付/);
   const invalidEntries: [string, string, RegExp][] = [
     ['status: "restricted", checkedAt: "2026-10-10", url: "https://cursor.com/docs/account/regions"', 'status: "blocked", checkedAt: "2026-10-10", url: "https://cursor.com/docs/account/regions"', /status 只能是/],
-    ['planIds: ["plan-0016", "plan-0236"]', 'planIds: ["plan-0016", "plan-0098"]', /planIds 须为该厂商/],
+    ['planIds: ["plan-0016", "plan-0246"]', 'planIds: ["plan-0016", "plan-0098"]', /planIds 须为该厂商/],
     ['url: "https://www.anthropic.com/supported-countries"', 'url: "http://www.anthropic.com/supported-countries"', /HTTPS/],
   ];
   for (const [from, to, pattern] of invalidEntries) {

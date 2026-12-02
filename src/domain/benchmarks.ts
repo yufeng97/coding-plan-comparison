@@ -46,7 +46,8 @@ export function publicModelClauseIncludes(part: string, label: string) {
     /* 冒号不截断否定语境：「本档不支持：Kimi-K3」整句仍是否定。 */
     const prefix = part.slice(0, match.index + match[1].length).split(/[）)，,；;]/).pop() ?? "";
     const suffix = part.slice(match.index + match[0].length);
-    const endedMatch = suffix.split(/[。；;]/)[0]?.match(/(?:的免费访问计划|访问计划|免费访问|免费额度|支持)?于\s*(\d{4}-\d{2}-\d{2})\s*(?:结束|停止|下线|终止|到期)/);
+    const suffixNoModeNote = suffix.replace(/[（(]\s*(?:fast|standard|ultrafast|turbo|preview)\b[^）)]*[）)]/gi, "");
+    const endedMatch = suffixNoModeNote.split(/[。；;]/)[0]?.match(/(?:的免费访问计划|访问计划|免费访问|免费额度|支持)?(?:已)?于\s*(\d{4}-\d{2}-\d{2})\s*(?:结束|停止|下线|终止|到期)/);
     if (endedMatch && endedMatch[1] < META.updated)
         return false;
     return !/不含|不支持|不可用/.test(prefix) &&

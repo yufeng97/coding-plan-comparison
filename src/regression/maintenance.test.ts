@@ -218,8 +218,8 @@ test("Claude 共享品牌、GPT 全系简称保留精确版本与包含资格", 
   assert.equal(app.publicModelPlans("kimi-k3").some((p: Plan) => (p.modelExcludes || []).includes("Kimi-K3")), false);
   const newer = app.publicNewerVersion("claude-opus-5", app.publicModelPlans("claude-opus-5"))!;
   assert.deepEqual({ family: newer.family, version: newer.version }, { family: "Opus", version: 5.5 });
-  assert.deepEqual(app.publicModelPlans("GPT-6.1 Sol").filter((p: Plan) => p.vendor === "OpenAI").map((p: Plan) => p.id), ["plan-0010", "plan-0011", "plan-0012", "plan-0013"]);
-  assert.equal(app.publicModelPlans("GPT-6.2 Sol").some((p: Plan) => p.vendor === "OpenAI"), false);
+  assert.deepEqual(app.publicModelPlans("GPT-6.1 Sol").filter((p: Plan) => p.vendor === "OpenAI").map((p: Plan) => p.id).sort(), ["plan-0010", "plan-0011", "plan-0012", "plan-0013", "plan-0014"]);
+  assert.equal(app.publicModelPlans("GPT-6.2 Sol").some((p: Plan) => p.vendor === "OpenAI"), true);
   assert.equal(app.publicModelPlans("claude-fable-5").some((p: Plan) => p.vendor === "Anthropic"), false);
   assert.equal(app.publicModelIncluded(app.findPlanReference("plan-0001")!, "Claude Haiku 4.5"), true);
   for (const model of ["GPT-6 Luna", "GPT-6 Astra"]) assert.ok(ids(model).includes("plan-0010"));
@@ -345,7 +345,7 @@ test("公开图表条数不改变表格与 CSV，DeepSWE 两版本独立排名",
   assert.equal(app.selectedPublicBenchmark().id, "deepswe-v1");
   assert.ok(app.planCodingBenchmarks(app.findPlanReference("plan-0159")).some((r) => r.protocol.id === "deepswe-v1-1"));
   assert.ok(app.planCodingBenchmarks(app.findPlanReference("plan-0002")).some((r) => r.protocol.id === "deepswe-v1"));
-  assert.ok(app.planCodingBenchmarks(app.findPlanReference("plan-0164")).some((r) => r.protocol.id === "deepswe-v1" && app.publicModelDisplayName(r.row.model) === "MiniMax-M3"));
+  assert.ok(!app.planCodingBenchmarks(app.findPlanReference("plan-0164")).some((r) => r.protocol.id === "deepswe-v1" && app.publicModelDisplayName(r.row.model) === "MiniMax-M3"));
   page.healthy();
 });
 

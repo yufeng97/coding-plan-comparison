@@ -309,7 +309,7 @@
     },
     {
       "kind": "plan",
-      "id": "plan-0233",
+      "id": "plan-0243",
       "vendor": "Google",
       "name": "Antigravity Free",
       "status": "verified",
@@ -322,7 +322,7 @@
       "reason": "新收录个人免费的 Antigravity 编程入口，原 Code Assist/Gemini CLI 已另行退役。",
       "patch": {},
       "new": {
-        "id": "plan-0233",
+        "id": "plan-0243",
         "vendor": "Google",
         "plan": "Antigravity Free",
         "cat": "official",
@@ -343,7 +343,7 @@
     },
     {
       "kind": "plan",
-      "id": "plan-0234",
+      "id": "plan-0244",
       "vendor": "Google",
       "name": "Gemini Enterprise Standard",
       "status": "custom",
@@ -357,7 +357,7 @@
       "reason": "新收录当前可采购的企业开发工具订阅。官方只报 Standard/Plus 整体起价，逐版席位价留待询价。",
       "patch": {},
       "new": {
-        "id": "plan-0234",
+        "id": "plan-0244",
         "vendor": "Google",
         "plan": "Gemini Enterprise Standard",
         "cat": "cloud",
@@ -379,7 +379,7 @@
     },
     {
       "kind": "plan",
-      "id": "plan-0235",
+      "id": "plan-0245",
       "vendor": "Google",
       "name": "Gemini Enterprise Plus",
       "status": "custom",
@@ -393,7 +393,7 @@
       "reason": "新收录当前可采购的企业开发工具订阅。官方只报 Standard/Plus 整体起价，逐版席位价留待询价。",
       "patch": {},
       "new": {
-        "id": "plan-0235",
+        "id": "plan-0245",
         "vendor": "Google",
         "plan": "Gemini Enterprise Plus",
         "cat": "cloud",
@@ -415,7 +415,7 @@
     },
     {
       "kind": "plan",
-      "id": "plan-0236",
+      "id": "plan-0246",
       "vendor": "Google",
       "name": "Google AI Plus（2 TB）",
       "status": "verified",
@@ -430,7 +430,7 @@
       "reason": "新收录美国独立销售的 2 TB 档，编程用量与 400 GB Plus 相同。",
       "patch": {},
       "new": {
-        "id": "plan-0236",
+        "id": "plan-0246",
         "vendor": "Google",
         "plan": "Google AI Plus（2 TB）",
         "cat": "official",

@@ -1,0 +1,724 @@
+[
+  {
+    "vendor": "Anthropic",
+    "sources": [
+      {
+        "url": "https://claude.com/pricing",
+        "ids": [
+          "plan-0001",
+          "plan-0003",
+          "plan-0004",
+          "plan-0007"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "OpenAI",
+    "sources": [
+      {
+        "url": "https://learn.chatgpt.com/docs/pricing",
+        "ids": [
+          "plan-0008",
+          "plan-0009",
+          "plan-0015"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Google",
+    "sources": [
+      {
+        "url": "https://one.google.com/about/google-ai-plans/",
+        "ids": [
+          "plan-0016",
+          "plan-0017",
+          "plan-0018",
+          "plan-0019"
+        ]
+      },
+      {
+        "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+        "ids": [
+          "plan-0020"
+        ]
+      },
+      {
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+        "ids": [
+          "plan-0021",
+          "plan-0022"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "xAI",
+    "sources": [
+      {
+        "url": "https://x.ai/pricing",
+        "ids": [
+          "plan-0023",
+          "plan-0024",
+          "plan-0025",
+          "plan-0026",
+          "plan-0027"
+        ]
+      },
+      {
+        "url": "https://docs.x.ai/x-subscription/pricing",
+        "ids": [
+          "plan-0218",
+          "plan-0219",
+          "plan-0220"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Mistral",
+    "sources": [
+      {
+        "url": "https://mistral.ai/pricing",
+        "ids": [
+          "plan-0028"
+        ],
+        "canonical": "https://mistral.ai/pricing/"
+      }
+    ]
+  },
+  {
+    "vendor": "Z.ai",
+    "sources": [
+      {
+        "url": "https://docs.z.ai/devpack/transition.md",
+        "ids": [
+          "plan-0034",
+          "plan-0035"
+        ]
+      },
+      {
+        "url": "https://docs.z.ai/devpack/notice/usage-revision.md",
+        "ids": [
+          "plan-0036",
+          "plan-0037",
+          "plan-0038"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "OpenCode (Anomaly/SST)",
+    "sources": [
+      {
+        "url": "https://opencode.ai/v2/docs/console/models/",
+        "ids": [
+          "plan-0039"
+        ],
+        "canonical": "https://opencode.ai/docs/console/models/"
+      },
+      {
+        "url": "https://opencode.ai/docs/enterprise",
+        "ids": [
+          "plan-0041"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "R4 Coder（r4.codes）",
+    "sources": [
+      {
+        "url": "https://r4.codes/",
+        "ids": [
+          "plan-0042",
+          "plan-0043",
+          "plan-0044",
+          "plan-0045"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "ZenMux",
+    "sources": [
+      {
+        "url": "https://zenmux.ai/docs/guide/pay-as-you-go.html",
+        "ids": [
+          "plan-0050"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "PackyCode/PackyAPI",
+    "sources": [
+      {
+        "url": "https://packyapi.com/",
+        "ids": [
+          "plan-0051"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "PackyCode (Codex 站)",
+    "sources": [
+      {
+        "url": "https://codex.packycode.com/pricing",
+        "ids": [
+          "plan-0052"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "AICodeMirror",
+    "sources": [
+      {
+        "url": "https://www.aicodemirror.com/api/pricing",
+        "ids": [
+          "plan-0053",
+          "plan-0054",
+          "plan-0055"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "88code",
+    "sources": [
+      {
+        "url": "https://docs.88code.org/88code/pricing.html",
+        "ids": [
+          "plan-0056",
+          "plan-0057",
+          "plan-0058",
+          "plan-0059",
+          "plan-0060",
+          "plan-0061"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "DuckCoding",
+    "sources": [
+      {
+        "url": "https://www.duckcoding.ai/pricing",
+        "ids": [
+          "plan-0062"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "AIGoCode",
+    "sources": [
+      {
+        "url": "https://www.aigocode.net/",
+        "ids": [
+          "plan-0063",
+          "plan-0064",
+          "plan-0065"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "DevPass",
+    "sources": [
+      {
+        "url": "https://devpass.llmgateway.io/",
+        "ids": [
+          "plan-0066"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Chutes (chutes.ai)",
+    "sources": [
+      {
+        "url": "https://chutes.ai/pricing",
+        "ids": [
+          "plan-0067"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Command Code",
+    "sources": [
+      {
+        "url": "https://commandcode.ai/pricing",
+        "ids": [
+          "plan-0068",
+          "plan-0069",
+          "plan-0070",
+          "plan-0071",
+          "plan-0072",
+          "plan-0073"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "阶跃星辰 StepFun",
+    "sources": [
+      {
+        "url": "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "ids": [
+          "plan-0084",
+          "plan-0085",
+          "plan-0086",
+          "plan-0087"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "GitHub Copilot",
+    "sources": [
+      {
+        "url": "https://github.com/features/copilot/plans",
+        "ids": [
+          "plan-0090"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Cursor",
+    "sources": [
+      {
+        "url": "https://cursor.com/pricing",
+        "ids": [
+          "plan-0096",
+          "plan-0099",
+          "plan-0100",
+          "plan-0103"
+        ]
+      },
+      {
+        "url": "https://cursor.com/docs/models-and-pricing",
+        "ids": [
+          "plan-0097",
+          "plan-0098"
+        ]
+      },
+      {
+        "url": "https://cursor.com/docs/account/teams/pricing.md",
+        "ids": [
+          "plan-0101"
+        ]
+      },
+      {
+        "url": "https://cursor.com/docs/models-and-pricing.md",
+        "ids": [
+          "plan-0102"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Cognition Devin Desktop（原 Windsurf）",
+    "sources": [
+      {
+        "url": "https://devin.ai/pricing",
+        "ids": [
+          "plan-0104"
+        ]
+      },
+      {
+        "url": "https://docs.devin.ai/desktop/accounts/quota.md",
+        "ids": [
+          "plan-0105"
+        ]
+      },
+      {
+        "url": "https://docs.devin.ai/admin/billing/self-serve.md",
+        "ids": [
+          "plan-0106",
+          "plan-0107"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Cognition Devin（云 agent）",
+    "sources": [
+      {
+        "url": "https://devin.ai/pricing",
+        "ids": [
+          "plan-0108"
+        ]
+      },
+      {
+        "url": "https://docs.devin.ai/admin/billing/self-serve.md",
+        "ids": [
+          "plan-0109",
+          "plan-0110"
+        ]
+      },
+      {
+        "url": "https://docs.devin.ai/admin/billing/enterprise.md",
+        "ids": [
+          "plan-0111"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Zed",
+    "sources": [
+      {
+        "url": "https://zed.dev/pricing",
+        "ids": [
+          "plan-0112"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Augment Code",
+    "sources": [
+      {
+        "url": "https://docs.augmentcode.com/models/token-based-pricing.md",
+        "ids": [
+          "plan-0116"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Cline",
+    "sources": [
+      {
+        "url": "https://docs.cline.bot/getting-started/cline-provider.md",
+        "ids": [
+          "plan-0117"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Roo Code",
+    "sources": [
+      {
+        "url": "https://github.com/RooCodeInc/Roo-Code",
+        "ids": [
+          "plan-0119"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Roo Code（Roomote）",
+    "sources": [
+      {
+        "url": "https://roomote.dev/",
+        "ids": [
+          "plan-0120",
+          "plan-0121",
+          "plan-0122",
+          "plan-0123"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Kilo Code",
+    "sources": [
+      {
+        "url": "https://kilo.ai/pricing",
+        "ids": [
+          "plan-0124",
+          "plan-0125"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Sourcegraph Amp",
+    "sources": [
+      {
+        "url": "https://ampcode.com/pricing",
+        "ids": [
+          "plan-0126"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "JetBrains AI",
+    "sources": [
+      {
+        "url": "https://www.jetbrains.com/ai-ides/buy/",
+        "ids": [
+          "plan-0128",
+          "plan-0129",
+          "plan-0130",
+          "plan-0131"
+        ],
+        "canonical": "https://www.jetbrains.com/store/ai/"
+      }
+    ]
+  },
+  {
+    "vendor": "OpenRouter",
+    "sources": [
+      {
+        "url": "https://openrouter.ai/pricing",
+        "ids": [
+          "plan-0132"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Lovable",
+    "sources": [
+      {
+        "url": "https://docs.lovable.dev/introduction/subscription-plans.md",
+        "ids": [
+          "plan-0133",
+          "plan-0136"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Bolt.new",
+    "sources": [
+      {
+        "url": "https://bolt.new/pricing",
+        "ids": [
+          "plan-0137",
+          "plan-0138",
+          "plan-0139",
+          "plan-0140"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Replit",
+    "sources": [
+      {
+        "url": "https://replit.com/pricing",
+        "ids": [
+          "plan-0141",
+          "plan-0142",
+          "plan-0143"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "腾讯云 CodeBuddy",
+    "sources": [
+      {
+        "url": "https://www.codebuddy.cn/pricing/?tab=enterprise",
+        "ids": [
+          "plan-0149"
+        ]
+      },
+      {
+        "url": "https://www.codebuddy.cn/pricing/",
+        "ids": [
+          "plan-0188"
+        ]
+      },
+      {
+        "url": "https://copilot.tencent.com",
+        "ids": [
+          "plan-0189",
+          "plan-0190",
+          "plan-0191"
+        ],
+        "canonical": "https://copilot.tencent.com/"
+      }
+    ]
+  },
+  {
+    "vendor": "华为云",
+    "sources": [
+      {
+        "url": "https://www.huaweicloud.com/product/codearts.html",
+        "ids": [
+          "plan-0150"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "智谱 BigModel",
+    "sources": [
+      {
+        "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+        "ids": [
+          "plan-0151",
+          "plan-0152"
+        ]
+      },
+      {
+        "url": "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision",
+        "ids": [
+          "plan-0153",
+          "plan-0154",
+          "plan-0155",
+          "plan-0156"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "月之暗面 Kimi",
+    "sources": [
+      {
+        "url": "https://www.kimi.com/code",
+        "ids": [
+          "plan-0161",
+          "plan-0162",
+          "plan-0163"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "百度千帆",
+    "sources": [
+      {
+        "url": "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html",
+        "ids": [
+          "plan-0178",
+          "plan-0179",
+          "plan-0180",
+          "plan-0181"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "七牛云",
+    "sources": [
+      {
+        "url": "https://www.qiniu.com/ai/plan",
+        "ids": [
+          "plan-0182",
+          "plan-0183",
+          "plan-0184"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "字节跳动 Trae（国内版）",
+    "sources": [
+      {
+        "url": "https://www.trae.cn/pricing",
+        "ids": [
+          "plan-0192",
+          "plan-0193",
+          "plan-0194",
+          "plan-0195",
+          "plan-0196"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "字节跳动 Trae（国际版）",
+    "sources": [
+      {
+        "url": "https://www.trae.ai/pricing",
+        "ids": [
+          "plan-0197"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "百度 DuMate",
+    "sources": [
+      {
+        "url": "https://www.dumate.cn/",
+        "ids": [
+          "plan-0198",
+          "plan-0199",
+          "plan-0200"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "百度文心快码 Comate",
+    "sources": [
+      {
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
+        "ids": [
+          "plan-0201"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "阿里云百炼",
+    "sources": [
+      {
+        "url": "https://help.aliyun.com/zh/model-studio/token-plan-overview",
+        "ids": [
+          "plan-0204",
+          "plan-0205",
+          "plan-0206",
+          "plan-0207",
+          "plan-0208"
+        ]
+      },
+      {
+        "url": "https://help.aliyun.com/zh/model-studio/coding-plan",
+        "ids": [
+          "plan-0209"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "火山引擎方舟（字节）",
+    "sources": [
+      {
+        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+        "ids": [
+          "plan-0212"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Kimchi",
+    "sources": [
+      {
+        "url": "https://kimchi.dev/pricing",
+        "ids": [
+          "plan-0226",
+          "plan-0229"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "HumanLayer",
+    "sources": [
+      {
+        "url": "https://www.humanlayer.dev/",
+        "ids": [
+          "plan-0230",
+          "plan-0231",
+          "plan-0232"
+        ]
+      }
+    ]
+  }
+]

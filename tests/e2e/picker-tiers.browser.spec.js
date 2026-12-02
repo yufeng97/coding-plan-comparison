@@ -15,7 +15,7 @@ test("mobile picker can look up Ultrafast, Google and xAI without changing the a
   await expect(decision).toContainText("订阅额度按标准模式的 8 倍消耗");
   await expect(decision).toContainText("高于当前月预算");
   await vendor.selectOption("Google");
-  await plan.selectOption("plan-0236");
+  await plan.selectOption("plan-0246");
   await expect(decision).toContainText("2 TB");
   await vendor.selectOption("xAI");
   await plan.selectOption("plan-0215");

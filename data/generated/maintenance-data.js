@@ -3,19 +3,19 @@
 var MAINTENANCE = {
   "schemaVersion": 1,
   "generatedAt": "2026-12-01",
-  "checkedThrough": "2026-11-30",
+  "checkedThrough": "2026-12-01",
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "dbbe5a6186cbb00046fd34dfb81be9a293275621ce0532308608380ce7767537",
-    "history": "ab646d4c0ca6f3a0b8e9a5834ca385ee3f0c16e590062433bdb05fe498c8cf70",
-    "calendar": "a7184cae7537b7e9bf2cca89a76ed291a2959d654c861f00f9b7b629073b529c"
+    "data": "f9013b24497f1b720a7b11b6de693a15aaab1ac272e81a2167eee34a5bbecbc6",
+    "history": "da5af74d09496b5d56a9bf77a28065b8c3dd575379564c5e3384ef654f703e8c",
+    "calendar": "0076d544c479cdb493c4b4dfb06c4beab008a26af524dc98088f88e677a648ff"
   },
   "summary": {
-    "total": 286,
-    "verified": 242,
+    "total": 299,
+    "verified": 257,
     "unverified": 24,
-    "stale": 284
+    "stale": 215
   },
   "records": [
     {
@@ -147,198 +147,175 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "OpenAI",
       "name": "ChatGPT Plus",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://learn.chatgpt.com/docs/pricing"
+        "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0011",
       "kind": "plan",
       "vendor": "OpenAI",
       "name": "ChatGPT Pro（$100）",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://learn.chatgpt.com/docs/agent-configuration/speed",
-        "https://learn.chatgpt.com/docs/pricing"
+        "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0012",
       "kind": "plan",
       "vendor": "OpenAI",
       "name": "ChatGPT Pro（$200）",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://learn.chatgpt.com/docs/agent-configuration/speed",
-        "https://learn.chatgpt.com/docs/pricing"
+        "https://learn.chatgpt.com/docs/pricing.md",
+        "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0013",
       "kind": "plan",
       "vendor": "OpenAI",
       "name": "ChatGPT Pro（$500）",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://learn.chatgpt.com/docs/agent-configuration/speed",
-        "https://learn.chatgpt.com/docs/pricing"
+        "https://learn.chatgpt.com/docs/agent-configuration/speed.md",
+        "https://learn.chatgpt.com/docs/pricing.md",
+        "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0014",
       "kind": "plan",
       "vendor": "OpenAI",
       "name": "ChatGPT Business",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://learn.chatgpt.com/docs/pricing"
+        "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0015",
       "kind": "plan",
       "vendor": "OpenAI",
       "name": "ChatGPT Enterprise",
-      "checkedAt": "2026-10-04",
-      "status": "custom",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://learn.chatgpt.com/docs/pricing"
+        "https://learn.chatgpt.com/docs/agent-configuration/speed.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0016",
       "kind": "plan",
       "vendor": "Google",
-      "name": "Google AI Plus（400 GB）",
-      "checkedAt": "2026-11-06",
+      "name": "Google AI Plus",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://antigravity.google/docs/models/",
-        "https://antigravity.google/docs/plans/",
-        "https://gemini.google/us/subscriptions/?hl=en",
-        "https://one.google.com/about/google-ai-plans/?gl=US&hl=en",
-        "https://one.google.com/about/plans?gl=US&hl=en",
-        "https://support.google.com/googleone/answer/16882689?hl=en"
+        "https://one.google.com/about/google-ai-plans/?hl=en_US"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0017",
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Pro",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://antigravity.google/docs/models/",
-        "https://antigravity.google/docs/plans/",
-        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
-        "https://gemini.google/us/subscriptions/?hl=en",
-        "https://jules.google/docs/changelog",
-        "https://one.google.com/about/google-ai-plans/?gl=US&hl=en"
+        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0018",
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Ultra（5x）",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://antigravity.google/blog/changes-to-antigravity-plans/",
-        "https://antigravity.google/docs/models/",
-        "https://antigravity.google/docs/plans/",
-        "https://gemini.google/us/subscriptions/?hl=en",
-        "https://one.google.com/about/google-ai-plans/?gl=US&hl=en"
+        "https://one.google.com/about/google-ai-plans/?hl=en_US"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0019",
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Ultra（20x）",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://antigravity.google/blog/changes-to-antigravity-plans/",
-        "https://antigravity.google/docs/models/",
-        "https://antigravity.google/docs/plans/",
-        "https://gemini.google/us/subscriptions/?hl=en",
-        "https://one.google.com/about/google-ai-plans/?gl=US&hl=en"
+        "https://one.google.com/about/google-ai-plans/?hl=en_US"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0020",
       "kind": "plan",
       "vendor": "Google",
-      "name": "Gemini CLI / Code Assist 个人免费版",
-      "checkedAt": "2026-11-06",
+      "name": "Gemini CLI / Code Assist 个人免费版（已下架）",
+      "checkedAt": "2026-11-30",
       "status": "retired",
       "sourceUrls": [
-        "https://antigravity.google/pricing",
         "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0021",
       "kind": "plan",
       "vendor": "Google",
       "name": "Gemini Code Assist Standard（老用户续费）",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://cloud.google.com/products/gemini/pricing",
-        "https://developers.google.com/profile/help/faq",
         "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0022",
       "kind": "plan",
       "vendor": "Google",
       "name": "Gemini Code Assist Enterprise（老用户续费）",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://cloud.google.com/products/gemini/pricing",
-        "https://developers.google.com/profile/help/faq",
         "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 25,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
-      "id": "plan-0233",
+      "id": "plan-0243",
       "kind": "plan",
       "vendor": "Google",
       "name": "Antigravity Free",
@@ -353,7 +330,7 @@ var MAINTENANCE = {
       "stale": true
     },
     {
-      "id": "plan-0234",
+      "id": "plan-0244",
       "kind": "plan",
       "vendor": "Google",
       "name": "Gemini Enterprise Standard",
@@ -369,7 +346,7 @@ var MAINTENANCE = {
       "stale": true
     },
     {
-      "id": "plan-0235",
+      "id": "plan-0245",
       "kind": "plan",
       "vendor": "Google",
       "name": "Gemini Enterprise Plus",
@@ -385,7 +362,7 @@ var MAINTENANCE = {
       "stale": true
     },
     {
-      "id": "plan-0236",
+      "id": "plan-0246",
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Plus（2 TB）",
@@ -634,39 +611,39 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Z.ai",
       "name": "GLM Coding V3 Lite",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://z.ai/subscribe"
+        "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0032",
       "kind": "plan",
       "vendor": "Z.ai",
       "name": "GLM Coding V3 Pro",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://z.ai/subscribe"
+        "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0033",
       "kind": "plan",
       "vendor": "Z.ai",
       "name": "GLM Coding V3 Max",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://z.ai/subscribe"
+        "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0034",
@@ -751,13 +728,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-01",
       "status": "changed",
       "sourceUrls": [
         "https://opencode.ai/docs/console/go/",
         "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 1,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -830,52 +807,52 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "ZenMux",
       "name": "Free",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0047",
       "kind": "plan",
       "vendor": "ZenMux",
       "name": "Starter",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0048",
       "kind": "plan",
       "vendor": "ZenMux",
       "name": "Max",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0049",
       "kind": "plan",
       "vendor": "ZenMux",
       "name": "Ultra",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0050",
@@ -1207,69 +1184,78 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "AWS Kiro",
       "name": "Free",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0075",
       "kind": "plan",
       "vendor": "AWS Kiro",
       "name": "Pro",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://kiro.dev/docs/billing/subscription-portal/",
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0076",
       "kind": "plan",
       "vendor": "AWS Kiro",
       "name": "Pro+",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://kiro.dev/docs/billing/subscription-portal/",
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0077",
       "kind": "plan",
       "vendor": "AWS Kiro",
       "name": "Pro Max",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://kiro.dev/docs/billing/subscription-portal/",
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0078",
       "kind": "plan",
       "vendor": "AWS Kiro",
       "name": "Power",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://kiro.dev/docs/billing/subscription-portal/",
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "plan-0241",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Teams（Credit pooling）",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
+      "sourceUrls": [
+        "https://kiro.dev/pricing/"
+      ],
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0079",
@@ -1406,6 +1392,20 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go Plus",
+      "checkedAt": "2026-12-01",
+      "status": "changed",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0240",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Teams",
       "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
@@ -1433,70 +1433,91 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "GitHub Copilot",
       "name": "Pro",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://docs.github.com/en/early-access/copilot/hydrafusion",
-        "https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option"
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0092",
       "kind": "plan",
       "vendor": "GitHub Copilot",
       "name": "Pro+",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-12-01",
       "status": "changed",
       "sourceUrls": [
-        "https://docs.github.com/en/early-access/copilot/hydrafusion",
-        "https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option"
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0093",
       "kind": "plan",
       "vendor": "GitHub Copilot",
       "name": "Max",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-12-01",
       "status": "changed",
       "sourceUrls": [
-        "https://docs.github.com/en/early-access/copilot/hydrafusion",
-        "https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option"
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0094",
       "kind": "plan",
       "vendor": "GitHub Copilot",
       "name": "Business",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-12-01",
       "status": "changed",
       "sourceUrls": [
-        "https://docs.github.com/en/early-access/copilot/hydrafusion",
-        "https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option"
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0095",
       "kind": "plan",
       "vendor": "GitHub Copilot",
       "name": "Enterprise",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-12-01",
       "status": "changed",
       "sourceUrls": [
-        "https://docs.github.com/en/early-access/copilot/hydrafusion",
-        "https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option"
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0233",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Copilot access（Cloud 许可席位）",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+      ],
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "plan-0234",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Copilot access Standalone",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+      ],
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0096",
@@ -1747,13 +1768,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Zed",
       "name": "Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://zed.dev/pricing"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0114",
@@ -1773,14 +1794,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Augment Code",
       "name": "Business",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://docs.augmentcode.com/models/token-based-pricing",
-        "https://www.augmentcode.com/pricing"
+        "https://docs.augmentcode.com/models/token-based-pricing.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0116",
@@ -1814,13 +1834,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Cline",
       "name": "ClinePass",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://docs.cline.bot/getting-started/clinepass"
+        "https://docs.cline.bot/getting-started/clinepass.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0119",
@@ -1918,30 +1938,27 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Sourcegraph Amp",
       "name": "Hobby",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://ampcode.com/docs/the-dial",
-        "https://ampcode.com/news/use-your-claude-plan",
-        "https://ampcode.com/pricing"
+        "https://ampcode.com/docs/model-selector"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0127",
       "kind": "plan",
       "vendor": "Sourcegraph Amp",
       "name": "Individual（Megawatt）",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://ampcode.com/docs/the-dial",
-        "https://ampcode.com/news/use-your-claude-plan",
+        "https://ampcode.com/docs/model-selector",
         "https://ampcode.com/pricing"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0128",
@@ -2162,13 +2179,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "AWS",
       "name": "Amazon Q Developer Free",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://aws.amazon.com/q/developer/pricing/"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0145",
@@ -2188,39 +2205,39 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "阿里云 Qoder CN（原通义灵码）",
       "name": "团队版",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://qoder.com.cn/pricing"
+        "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0147",
       "kind": "plan",
       "vendor": "阿里云 Qoder CN（原通义灵码）",
       "name": "企业标准版",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://qoder.com.cn/pricing"
+        "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0148",
       "kind": "plan",
       "vendor": "阿里云 Qoder CN（原通义灵码）",
       "name": "企业专属版",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://qoder.com.cn/pricing"
+        "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0149",
@@ -2331,52 +2348,52 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "智谱 BigModel",
       "name": "GLM Coding V3 Lite",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://bigmodel.cn/glm-coding"
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0158",
       "kind": "plan",
       "vendor": "智谱 BigModel",
       "name": "GLM Coding V3 Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://bigmodel.cn/glm-coding"
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0159",
       "kind": "plan",
       "vendor": "智谱 BigModel",
       "name": "GLM Coding V3 Max",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://bigmodel.cn/glm-coding"
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0160",
       "kind": "plan",
       "vendor": "智谱 BigModel",
       "name": "GLM Coding Plan 团队标准版",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://bigmodel.cn/glm-coding"
+        "https://docs.bigmodel.cn/cn/coding-plan/team.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0161",
@@ -2421,131 +2438,131 @@ var MAINTENANCE = {
       "id": "plan-0164",
       "kind": "plan",
       "vendor": "MiniMax",
-      "name": "Token Plan Plus",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "name": "Token Plan Plus（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://platform.minimax.cn/docs/guides/pricing-token-plan"
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0165",
       "kind": "plan",
       "vendor": "MiniMax",
-      "name": "Token Plan Max",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "name": "Token Plan Max（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://platform.minimax.cn/docs/guides/pricing-token-plan"
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0166",
       "kind": "plan",
       "vendor": "MiniMax",
-      "name": "Token Plan Ultra",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "name": "Token Plan Ultra（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://platform.minimax.cn/docs/guides/pricing-token-plan"
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0167",
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan Lite",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0168",
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan Standard",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0169",
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0170",
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan Max",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0171",
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan 团队 Standard",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0172",
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan 团队 Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0173",
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan 团队 Max",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0174",
@@ -2695,39 +2712,39 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "阿里云 Qoder CN（原通义灵码）",
       "name": "个人体验版（Free）",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://qoder.com.cn/pricing"
+        "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0186",
       "kind": "plan",
       "vendor": "阿里云 Qoder CN（原通义灵码）",
       "name": "个人专业版（Pro）",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://qoder.com.cn/pricing"
+        "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0187",
       "kind": "plan",
       "vendor": "阿里云 Qoder CN（原通义灵码）",
       "name": "个人高级版（Pro+）",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://qoder.com.cn/pricing"
+        "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0188",
@@ -2916,26 +2933,26 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "腾讯云（LKEAP 知识引擎）",
       "name": "腾讯云 Coding Plan Lite",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130092"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0203",
       "kind": "plan",
       "vendor": "腾讯云（LKEAP 知识引擎）",
       "name": "腾讯云 Coding Plan Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130092"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0204",
@@ -3021,28 +3038,28 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "火山引擎方舟（字节）",
       "name": "方舟 Coding Plan Lite",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
-        "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0211",
       "kind": "plan",
       "vendor": "火山引擎方舟（字节）",
       "name": "方舟 Coding Plan Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
-        "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
       ],
-      "ageDays": 58,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0212",
@@ -3063,15 +3080,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Freebuff",
       "name": "Free（广告支持）",
-      "checkedAt": "2026-10-15",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://freebuff.com/",
-        "https://freebuff.com/privacy-policy",
-        "https://github.com/CodebuffAI/freebuff"
+        "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0226",
@@ -3091,44 +3106,54 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Kimchi",
       "name": "Coder",
-      "checkedAt": "2026-10-15",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://docs.kimchi.dev/docs/model-apis-pricing",
-        "https://kimchi.dev/pricing",
-        "https://kimchi.dev/terms-of-service"
+        "https://kimchi.dev/pricing"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0228",
       "kind": "plan",
       "vendor": "Kimchi",
       "name": "Teams",
-      "checkedAt": "2026-10-15",
-      "status": "verified",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
         "https://docs.kimchi.dev/docs/model-apis-pricing",
-        "https://kimchi.dev/pricing",
-        "https://kimchi.dev/terms-of-service"
+        "https://kimchi.dev/pricing"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0229",
       "kind": "plan",
       "vendor": "Kimchi",
       "name": "Enterprise",
-      "checkedAt": "2026-10-15",
-      "status": "custom",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
       "sourceUrls": [
-        "https://kimchi.dev/pricing",
-        "https://kimchi.dev/terms-of-service"
+        "https://docs.kimchi.dev/docs/model-apis-pricing"
       ],
-      "ageDays": 47,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "plan-0242",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Code Review（附加项）",
+      "checkedAt": "2026-11-30",
+      "status": "changed",
+      "sourceUrls": [
+        "https://kimchi.dev/pricing"
+      ],
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0230",
@@ -3177,64 +3202,52 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Meta",
       "name": "Muse Code Everyday Usage",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://dev.meta.ai/docs/models",
-        "https://dev.meta.ai/docs/muse-code/",
-        "https://dev.meta.ai/docs/muse-code/subscriptions",
-        "https://dev.meta.ai/products/muse-code"
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 36,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0222",
       "kind": "plan",
       "vendor": "Meta",
       "name": "Muse Code High Usage",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://dev.meta.ai/docs/models",
-        "https://dev.meta.ai/docs/muse-code/",
-        "https://dev.meta.ai/docs/muse-code/subscriptions",
-        "https://dev.meta.ai/products/muse-code"
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 36,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0223",
       "kind": "plan",
       "vendor": "Meta",
       "name": "Muse Code Power Usage",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://dev.meta.ai/docs/models",
-        "https://dev.meta.ai/docs/muse-code/",
-        "https://dev.meta.ai/docs/muse-code/subscriptions",
-        "https://dev.meta.ai/products/muse-code"
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 36,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "plan-0224",
       "kind": "plan",
       "vendor": "Meta",
       "name": "Muse Code Maximum Usage",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-11-30",
       "status": "changed",
       "sourceUrls": [
-        "https://dev.meta.ai/docs/models",
-        "https://dev.meta.ai/docs/muse-code/",
-        "https://dev.meta.ai/docs/muse-code/subscriptions",
-        "https://dev.meta.ai/products/muse-code"
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 36,
-      "stale": true
+      "ageDays": 1,
+      "stale": false
     },
     {
       "id": "Anthropic|Claude Sonnet 5.5",
@@ -3411,14 +3424,13 @@ var MAINTENANCE = {
       "kind": "api",
       "vendor": "Google",
       "name": "Gemini 4 Argon",
-      "checkedAt": "2026-10-14",
-      "status": "verified",
+      "checkedAt": "2026-12-01",
+      "status": "changed",
       "sourceUrls": [
-        "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
-        "https://ai.google.dev/gemini-api/docs/pricing"
+        "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 48,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "Z.ai|GLM-5.3",
@@ -3761,6 +3773,110 @@ var MAINTENANCE = {
       "stale": true
     },
     {
+      "id": "Anthropic|Claude Fable 5.2",
+      "kind": "api",
+      "vendor": "Anthropic",
+      "name": "Claude Fable 5.2",
+      "checkedAt": "2026-11-30",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      ],
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "Anthropic|Claude Mythos 5.2",
+      "kind": "api",
+      "vendor": "Anthropic",
+      "name": "Claude Mythos 5.2",
+      "checkedAt": "2026-11-30",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      ],
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "Google|Gemini 4 Carbon",
+      "kind": "api",
+      "vendor": "Google",
+      "name": "Gemini 4 Carbon",
+      "checkedAt": "2026-12-01",
+      "status": "changed",
+      "sourceUrls": [
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "Google|Gemini 4 Hydrogen",
+      "kind": "api",
+      "vendor": "Google",
+      "name": "Gemini 4 Hydrogen",
+      "checkedAt": "2026-11-30",
+      "status": "verified",
+      "sourceUrls": [
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "OpenAI|gpt-6.2-astra",
+      "kind": "api",
+      "vendor": "OpenAI",
+      "name": "gpt-6.2-astra",
+      "checkedAt": "2026-11-30",
+      "status": "verified",
+      "sourceUrls": [
+        "https://developers.openai.com/api/docs/pricing.md"
+      ],
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "OpenAI|gpt-6.2-sol",
+      "kind": "api",
+      "vendor": "OpenAI",
+      "name": "gpt-6.2-sol",
+      "checkedAt": "2026-11-30",
+      "status": "verified",
+      "sourceUrls": [
+        "https://developers.openai.com/api/docs/pricing.md"
+      ],
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "OpenAI|gpt-6.1-terra",
+      "kind": "api",
+      "vendor": "OpenAI",
+      "name": "gpt-6.1-terra",
+      "checkedAt": "2026-11-30",
+      "status": "verified",
+      "sourceUrls": [
+        "https://developers.openai.com/api/docs/pricing.md"
+      ],
+      "ageDays": 1,
+      "stale": false
+    },
+    {
+      "id": "Google|Gemini 4 Neon",
+      "kind": "api",
+      "vendor": "Google",
+      "name": "Gemini 4 Neon",
+      "checkedAt": "2026-11-30",
+      "status": "verified",
+      "sourceUrls": [
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "ageDays": 1,
+      "stale": false
+    },
+    {
       "id": "DeepSeek|deepseek-flash",
       "kind": "payg",
       "vendor": "DeepSeek",
@@ -3917,7 +4033,7 @@ var MAINTENANCE = {
       ],
       "reviewOn": "2026-11-09",
       "source": "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
-      "note": "原活动截至 11-08；常规续费价与个人资格需重新检查。",
+      "note": "2026-11-30 核对活动页：6 月 8 日至 11 月 8 日的首两月优惠已结束。公告常规价为 Lite 40 元、Pro 200 元。",
       "daysUntil": -22,
       "overdue": true,
       "due": true
@@ -3964,10 +4080,58 @@ var MAINTENANCE = {
       "planIds": [],
       "reviewOn": "2026-12-01",
       "source": "https://ai.google.dev/gemini-api/docs/pricing",
-      "note": "官方写明介绍价 $2 / $10（缓存 $0.10）至 2026-11-30，12-01 起 $4 / $20 / $0.20；核对官网后再改 API 行，不按日期自动改价。",
+      "note": "2026-12-01 已核对官网：Standard 现价按该日起的 $4 / $20 / $0.20 写入，缓存 $0.20。页面仍并列写出 11 月 30 日前介绍价。Carbon 同一表格同样更新。",
       "daysUntil": 0,
       "overdue": false,
       "due": true
+    },
+    {
+      "id": "opencode-argon-discount-20261130",
+      "title": "复核 OpenCode Gemini 4 Argon 折扣结束后的标价",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2026-12-01",
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "note": "2026-12-01 复核：文档仍写五折至 11 月 30 日，模型接口月度上限仍为 Go $30 / Plus $120 / Teams $35。未单列折扣结束后的上限，未改额度或月费。",
+      "daysUntil": 0,
+      "overdue": false,
+      "due": true
+    },
+    {
+      "id": "kimchi-deepseek-v41-flash-20261202",
+      "title": "复核 Kimchi deepseek-v4.1-flash 是否已停服",
+      "vendor": "Kimchi",
+      "planIds": [
+        "plan-0227",
+        "plan-0228",
+        "plan-0229"
+      ],
+      "reviewOn": "2026-12-02",
+      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "note": "官网预告该日停服并推荐 deepseek-v4.1-flash-1017，届时复核模型目录。",
+      "daysUntil": 1,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "kimchi-kimi-k3-minimax-m3-20261217",
+      "title": "复核 Kimchi kimi-k3 与 minimax-m3 是否已停服",
+      "vendor": "Kimchi",
+      "planIds": [
+        "plan-0227",
+        "plan-0228",
+        "plan-0229"
+      ],
+      "reviewOn": "2026-12-17",
+      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。",
+      "daysUntil": 16,
+      "overdue": false,
+      "due": false
     },
     {
       "id": "gemini-intro-20261231",
@@ -3984,10 +4148,10 @@ var MAINTENANCE = {
         "plan-0020",
         "plan-0021",
         "plan-0022",
-        "plan-0233",
-        "plan-0234",
-        "plan-0235",
-        "plan-0236"
+        "plan-0243",
+        "plan-0244",
+        "plan-0245",
+        "plan-0246"
       ],
       "daysUntil": 31,
       "overdue": false,
@@ -4017,6 +4181,602 @@ var MAINTENANCE = {
   ],
   "changes": [
     {
+      "changeId": "change-0c7510203cae1ed7c367c387",
+      "id": "Google|Gemini 4 Carbon",
+      "kind": "api",
+      "vendor": "Google",
+      "name": "Gemini 4 Carbon",
+      "checkedAt": "2026-12-01",
+      "sourceUrls": [
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "fields": [
+        "apiCache",
+        "inUSD",
+        "note",
+        "outUSD"
+      ],
+      "before": {
+        "apiCache": 0.1,
+        "inUSD": 2,
+        "note": "Standard 付费档，每百万 tokens；缓存价格为输入缓存命中。",
+        "outUSD": 10
+      },
+      "after": {
+        "apiCache": 0.2,
+        "inUSD": 4,
+        "note": "Standard 每百万 tokens：输入 $4、输出（含 thinking）$20、缓存 $0.20（2026-11-30 及以前介绍价 $2 / $10 / $0.10）。Batch 与 Flex $2 / $10 / $0.10，Priority $7.20 / $36 / $0.36。只支持隐式缓存；免费层不可用。",
+        "outUSD": 20
+      },
+      "model": "Gemini 4 Carbon"
+    },
+    {
+      "changeId": "change-18d01e0d90ebcf45b4301043",
+      "id": "plan-0089",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "checkedAt": "2026-12-01",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。Gemini 4 Argon 五折至 2026-11-30，数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      },
+      "after": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-01 模型接口月度上限仍为 120 美元，未单列折扣结束后的上限。数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      },
+      "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-28d08d316629756c50e1217c",
+      "id": "plan-0092",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Pro+",
+      "checkedAt": "2026-12-01",
+      "sourceUrls": [
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": [
+          "Claude Haiku 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8（保留资格的个人年付订阅）",
+          "Claude Opus 4.8 (fast mode) (preview)",
+          "Claude Opus 5.5",
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 4.6",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 3.8 Flash",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "Grok 4.5",
+          "Grok 4.6",
+          "Grok 4.7",
+          "Kimi K3",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费"
+      },
+      "after": {
+        "modelIncludes": [
+          "Claude Haiku 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8（保留资格的个人年付订阅）",
+          "Claude Opus 5.5",
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 4.6",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 3.8 Flash",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "Grok 4.5",
+          "Grok 4.6",
+          "Grok 4.7",
+          "Kimi K3",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。"
+      },
+      "plan": "Pro+"
+    },
+    {
+      "changeId": "change-2cf2686c16fce08a99e140c3",
+      "id": "plan-0093",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Max",
+      "checkedAt": "2026-12-01",
+      "sourceUrls": [
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": [
+          "Claude Haiku 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8 (fast mode) (preview)",
+          "Claude Opus 5.5",
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 3.8 Flash",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "Grok 4.5",
+          "Grok 4.6",
+          "Grok 4.7",
+          "Kimi K3",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费"
+      },
+      "after": {
+        "modelIncludes": [
+          "Claude Haiku 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8（fast 已于 2026-11-30 下线）",
+          "Claude Opus 5.5",
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 3.8 Flash",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "Grok 4.5",
+          "Grok 4.6",
+          "Grok 4.7",
+          "Kimi K3",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。"
+      },
+      "plan": "Max"
+    },
+    {
+      "changeId": "change-67e83839abf4038197d01535",
+      "id": "plan-0094",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Business",
+      "checkedAt": "2026-12-01",
+      "sourceUrls": [
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。"
+      },
+      "after": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。"
+      },
+      "plan": "Business"
+    },
+    {
+      "changeId": "change-70dedbb302ed3435414313e1",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-12-01",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。Gemini 4 Argon 五折至 2026-11-30，数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      },
+      "after": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-01 模型接口月度上限仍为 30 美元，未单列折扣结束后的上限。数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      },
+      "plan": "OpenCode Go"
+    },
+    {
+      "changeId": "change-9391e7c93cf39215b5670289",
+      "id": "plan-0095",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-01",
+      "sourceUrls": [
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。"
+      },
+      "after": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-b98615ae1d6ee03e1b679937",
+      "id": "Google|Gemini 4 Argon",
+      "kind": "api",
+      "vendor": "Google",
+      "name": "Gemini 4 Argon",
+      "checkedAt": "2026-12-01",
+      "sourceUrls": [
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "fields": [
+        "apiCache",
+        "inUSD",
+        "note",
+        "outUSD"
+      ],
+      "before": {
+        "apiCache": 0.1,
+        "inUSD": 2,
+        "note": "介绍价至 2026-11-30，12-01 起 $4 / $20、缓存 $0.20；输出含 thinking；Batch/Flex 半价，Priority $3.60/$18；只支持隐式缓存；1M 统一输入输出上下文；免费层不可用",
+        "outUSD": 10
+      },
+      "after": {
+        "apiCache": 0.2,
+        "inUSD": 4,
+        "note": "Standard 每百万 tokens：输入 $4、输出（含 thinking）$20、缓存 $0.20（2026-11-30 及以前介绍价 $2 / $10 / $0.10）。Batch 与 Flex $2 / $10 / $0.10，Priority $7.20 / $36 / $0.36。只支持隐式缓存；1M 统一输入输出上下文；免费层不可用。",
+        "outUSD": 20
+      },
+      "model": "Gemini 4 Argon"
+    },
+    {
+      "changeId": "change-045d5a4fd64c74d3a1f3bb25",
+      "id": "plan-0165",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Max（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "plan",
+        "renewalOnly",
+        "url"
+      ],
+      "before": {
+        "models": "MiniMax-M3、M2.7、图像、语音",
+        "note": "适合高频编程 Agent 与多模态调用",
+        "plan": "Token Plan Max",
+        "renewalOnly": null,
+        "url": "https://platform.minimax.cn/docs/guides/pricing-token-plan.md"
+      },
+      "after": {
+        "models": "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Explore 或 Build，升级后不能切回。",
+        "plan": "Token Plan Max（老用户续费）",
+        "renewalOnly": true,
+        "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      },
+      "plan": "Token Plan Max（老用户续费）"
+    },
+    {
+      "changeId": "change-081062c5d98b8b99a9498447",
+      "id": "plan-0228",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing",
+        "https://kimchi.dev/pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "Kimi K3、GLM 5.3 / Flash、DeepSeek V4.1 Flash、MiniMax M3 等托管开放权重模型，按路由和可用性",
+        "note": "每席位月价；官网入口为 Book a call。税另计，credit 分配范围未说明，不能按席位推算总额度；超额模型及外部 provider 路由费用另计。",
+        "quota": "官网列每月含 $45 模型 credits；最多 150 席位、无限队；credit 是否逐席位累计未说明"
+      },
+      "after": {
+        "models": "Kimchi 托管模型含 GLM-5.3、DeepSeek V4.1 Flash、Kimi、MiniMax 与 Muse Spark。外部提供商的模型按其牌价另加转发费。",
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。",
+        "quota": "包含 Coder 权益；官网未单列 Teams 的月度 credits 或逐席发放规则。最多 25 席位，团队数不限。"
+      },
+      "plan": "Teams"
+    },
+    {
+      "changeId": "change-0970bd593fe7299a9d08aeba",
+      "id": "plan-0031",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Lite",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/overview.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "GLM-5.3、GLM-5.3-Flash",
+        "note": "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行",
+        "quota": "2,000 credits/5h + 10,000 credits/周；官方估算 48–104M tokens/周（GLM-5.3）"
+      },
+      "after": {
+        "models": "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
+        "note": "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+        "quota": "2,000 credits/5 小时，10,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 72–146 百万 tokens。"
+      },
+      "plan": "GLM Coding V3 Lite"
+    },
+    {
+      "changeId": "change-0c84fee9dbf47f2a16d1eb0b",
+      "id": "plan-0075",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://kiro.dev/pricing/"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "Auto、Claude Sonnet 5 / Opus 5、GPT-5.6 系列、GLM-5 等（分区域可用）",
+        "note": "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。",
+        "quota": "1,000 credits/月（不结转）"
+      },
+      "after": {
+        "models": "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+        "note": "首次从 Free 升级到 Pro 时，当月剩余时间免费，并赠送 500 个有效期 12 个月的试用 credits。",
+        "quota": "1,000 credits/月"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-0fc3520ac971ae4982ad91db",
+      "id": "plan-0227",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Coder",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing",
+        "https://kimchi.dev/pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "Kimi K3、GLM 5.3 / Flash、DeepSeek V4.1 Flash、MiniMax M3 等托管开放权重模型，按路由和可用性",
+        "note": "公开月付价，税另计；模型 credit 不是固定 tokens 或无限推理。超额按公开用量价；外部 provider 路由另有 token surcharge。Kimi K2.7 将于 2026-10-19 退役，不作为长期主力模型。",
+        "quota": "每月含 $25 模型 credits；最多 3 席位、1 队，按模型 token 单价消耗"
+      },
+      "after": {
+        "models": "Kimchi 托管模型含 GLM-5.3、DeepSeek V4.1 Flash、Kimi、MiniMax 与 Muse Spark。外部提供商的模型按其牌价另加转发费。",
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。",
+        "quota": "每月含 $25 模型 credits；最多 3 席位、1 个团队。"
+      },
+      "plan": "Coder"
+    },
+    {
+      "changeId": "change-0fe12e03a6b11a8ce5bf818f",
+      "id": "plan-0211",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "官网常规价 ¥200/月；2026-06-08 至 2026-11-08 活动期内，每账号新购、续费、升配共享最多两个月 ¥49.9 优惠资格，第三个月起恢复原价；名额有限。",
+        "quota": "5 小时 + 周 + 月三级请求次数窗口（约为 Lite 的 5 倍量级）"
+      },
+      "after": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。",
+        "quota": "5 小时窗口从首次请求起算；每周一 00:00:00 重置周限额；每订阅月第 1 日 00:00:00 重置月限额。具体额度见开通管理页。"
+      },
+      "plan": "方舟 Coding Plan Pro"
+    },
+    {
+      "changeId": "change-14d0d237c89088306a62d822",
+      "id": "plan-0187",
+      "kind": "plan",
+      "vendor": "阿里云 Qoder CN（原通义灵码）",
+      "name": "个人高级版（Pro+）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/lingma/billing-description"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "6,000 Credits/月（续费加赠至 7,000，第三方口径）"
+      },
+      "after": {
+        "quota": "6,000 Credits / 月"
+      },
+      "plan": "个人高级版（Pro+）"
+    },
+    {
+      "changeId": "change-1c66db7685559e2275dece51",
+      "id": "plan-0118",
+      "kind": "plan",
+      "vendor": "Cline",
+      "name": "ClinePass",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.cline.bot/getting-started/clinepass.md"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "GLM-5.3/5.2、Kimi K3/K2.7、DeepSeek V4、MiniMax M3、Qwen3.8 等开源模型用量为标准 API 的 2–5×；5h/周/月三层计量"
+      },
+      "after": {
+        "quota": "开放编程模型的 API 速率上限约为标准访问的 2-5 倍。"
+      },
+      "plan": "ClinePass"
+    },
+    {
+      "changeId": "change-1d4bafb8b5c2b1bc7488270c",
+      "id": "plan-0077",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Pro Max",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://kiro.dev/pricing/"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "同 Pro 档",
+        "quota": "5,000 credits/月（不结转）"
+      },
+      "after": {
+        "models": "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+        "quota": "5,000 credits/月"
+      },
+      "plan": "Pro Max"
+    },
+    {
+      "changeId": "change-1ef6a767d8e67fdc86ad4dbc",
+      "id": "plan-0047",
+      "kind": "plan",
+      "vendor": "ZenMux",
+      "name": "Starter",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://zenmux.ai/docs/guide/subscription.html"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "50 Flows/5h（25 Flows = $1，汇率浮动）+ 滚动 7 天周上限；速率 10–15 RPM"
+      },
+      "after": {
+        "quota": "每 5 小时 50 Flows；每月另有 4 次窗口重置。"
+      },
+      "plan": "Starter"
+    },
+    {
       "changeId": "change-24996081599c791b9342547c",
       "id": "plan-0040",
       "kind": "plan",
@@ -4039,6 +4799,171 @@ var MAINTENANCE = {
       "plan": "OpenCode Go"
     },
     {
+      "changeId": "change-260c00b07e32c24fa65ded18",
+      "id": "plan-0147",
+      "kind": "plan",
+      "vendor": "阿里云 Qoder CN（原通义灵码）",
+      "name": "企业标准版",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/lingma/billing-description"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "3,000 Credits/人/月，10 席位起订"
+      },
+      "after": {
+        "quota": "3,000 Credits / 席位·月，可团队共享"
+      },
+      "plan": "企业标准版"
+    },
+    {
+      "changeId": "change-2e27aee11fe327ddebc7d89d",
+      "id": "plan-0091",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "Claude Haiku 4.5/5.5、Sonnet 4.6/5/5.5，Gemini 3.7–3.8 Flash，GPT-5 mini、GPT-5.3-Codex、GPT-5.4/5.4 mini、GPT-5.6 Luna/Terra、GPT-6 Luna，Kimi K3，Grok 4.5–4.7，MAI-Code-1.1-Flash 等（不含旗舰）",
+        "quota": "1,500 AI credits/月（基础 1,000 + 弹性 500，约 $15 用量）；补全与 next-edit 无限"
+      },
+      "after": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Hydrogen、GPT-5.3-Codex、GPT-5.6 Luna、GPT-6 Luna、GPT-6.1 Terra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "quota": "1,500 AI credits/月（基础 1,000 + 弹性 500）。"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-2f50dfd47226a78740766281",
+      "id": "plan-0164",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Plus（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "plan",
+        "renewalOnly",
+        "url"
+      ],
+      "before": {
+        "models": "MiniMax-M3、M2.7（含图像/语音）",
+        "note": "订阅 Key 与按量 Key 不互通；额度不结转；超额可购积分包（¥30=4,489 / ¥150=22,460 / ¥500=74,900 积分）",
+        "plan": "Token Plan Plus",
+        "renewalOnly": null,
+        "url": "https://platform.minimax.cn/docs/guides/pricing-token-plan.md"
+      },
+      "after": {
+        "models": "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Go、Explore 或 Build，升级后不能切回。",
+        "plan": "Token Plan Plus（老用户续费）",
+        "renewalOnly": true,
+        "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      },
+      "plan": "Token Plan Plus（老用户续费）"
+    },
+    {
+      "changeId": "change-319035a4139a99845c25d38e",
+      "id": "plan-0115",
+      "kind": "plan",
+      "vendor": "Augment Code",
+      "name": "Business",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.augmentcode.com/models/token-based-pricing.md"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "含 $100/月用量（LLM token 按供应商牌价 + 40% 服务费；Cosmos 计算 $0.19/小时）；超额同价按量"
+      },
+      "after": {
+        "quota": "每月含 $100 用量，覆盖模型、计算与服务费。最多 50 席，无逐席费用。"
+      },
+      "plan": "Business"
+    },
+    {
+      "changeId": "change-32296337734353fc8df68d04",
+      "id": "plan-0169",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "380 亿 Credits/月。官方场景：以 flash 为基准约 5,600 轮"
+      },
+      "after": {
+        "quota": "每月 380 亿 Credits。"
+      },
+      "plan": "Token Plan Pro"
+    },
+    {
+      "changeId": "change-39c96a9806a809fe82c14698",
+      "id": "plan-0221",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Everyday Usage",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "Muse Spark、Muse Wonder、Muse Image；不含 Muse Wonder Full",
+        "quota": "每 5 小时 10–50 条提示（含图片与视频上传）；用尽可升级或等待刷新"
+      },
+      "after": {
+        "models": "Muse Ember、Muse Spark、Muse Wonder、Muse Image。",
+        "quota": "每 5 小时 10–50 条提示；另有每周上限，官网未公布固定周条数。"
+      },
+      "plan": "Muse Code Everyday Usage"
+    },
+    {
+      "changeId": "change-3a71f9f0b679ba315e8a86af",
+      "id": "plan-0015",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Enterprise",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://learn.chatgpt.com/docs/agent-configuration/speed.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "联系销售"
+      },
+      "after": {
+        "note": "符合条件的 Enterprise 工作区可用 Astra 和 Sol Ultrafast；管理员须启用相应模型和速度权限。"
+      },
+      "plan": "ChatGPT Enterprise"
+    },
+    {
       "changeId": "change-466d54eef60906d18c1c0529",
       "id": "plan-0089",
       "kind": "plan",
@@ -4059,6 +4984,460 @@ var MAINTENANCE = {
         "quota": "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。"
       },
       "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-4bbed7584a322088e74ba261",
+      "id": "plan-0092",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Pro+",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "modelBaseRef",
+        "modelIncludes",
+        "models",
+        "quota"
+      ],
+      "before": {
+        "modelBaseRef": "plan-0091",
+        "modelIncludes": [
+          "Claude Opus 4.8/5/5.5",
+          "Fable 5/5.1",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra/Sol",
+          "GPT-6.1 Sol",
+          "Gemini 4 Argon"
+        ],
+        "models": "Pro 全部 + Claude Opus 4.8/5/5.5、Fable 5/5.1、GPT-5.6 Sol、GPT-6 Astra/Sol、GPT-6.1 Sol、Gemini 4 Argon 等旗舰",
+        "quota": "7,000 AI credits/月（约 $70 用量）"
+      },
+      "after": {
+        "modelBaseRef": null,
+        "modelIncludes": [
+          "Claude Haiku 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8（保留资格的个人年付订阅）",
+          "Claude Opus 4.8 (fast mode) (preview)",
+          "Claude Opus 5.5",
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 4.6",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 3.8 Flash",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "Grok 4.5",
+          "Grok 4.6",
+          "Grok 4.7",
+          "Kimi K3",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "quota": "7,000 AI credits/月（基础 3,900 + 弹性 3,100）。"
+      },
+      "plan": "Pro+"
+    },
+    {
+      "changeId": "change-50296b1834d92f8e3bc89abe",
+      "id": "plan-0022",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Enterprise（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "plan",
+        "renewalOnly",
+        "url"
+      ],
+      "before": {
+        "models": "Gemini 2.5 → Gemini 3（Preview 通道陆续开放）",
+        "note": "年付 $45/user/月，月付 $54/user/月",
+        "plan": "Gemini Code Assist Enterprise",
+        "renewalOnly": null,
+        "url": "https://codeassist.google/"
+      },
+      "after": {
+        "models": "支持限于 Gemini 3.x 系列。",
+        "note": "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。",
+        "plan": "Gemini Code Assist Enterprise（老用户续费）",
+        "renewalOnly": true,
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      },
+      "plan": "Gemini Code Assist Enterprise（老用户续费）"
+    },
+    {
+      "changeId": "change-532355a10b8f41bee4babed5",
+      "id": "plan-0046",
+      "kind": "plan",
+      "vendor": "ZenMux",
+      "name": "Free",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://zenmux.ai/docs/guide/subscription.html"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "5 Flows/5h，仅限网页 Studio 聊天，无 API 访问"
+      },
+      "after": {
+        "quota": "每 5 小时 5 Flows。"
+      },
+      "plan": "Free"
+    },
+    {
+      "changeId": "change-54515f6ae95c4f25dfb97438",
+      "id": "plan-0159",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Max",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "GLM-5.3、GLM-5.3-Flash",
+        "note": "连续包月/包季 8 折约 ¥862.4/月；连续包年 7 折 ¥754.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 ¥469/月续费；官方称较按量 API 最高省 92%",
+        "quota": "每 5 小时 28,000 积分 + 每周 140,000 积分"
+      },
+      "after": {
+        "models": "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
+        "note": "连续包月/包季 8 折约 ¥862.4/月；连续包年 7 折 ¥754.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 ¥469/月续费；官方称较按量 API 最高省 92% 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+        "quota": "28,000 credits/5 小时，140,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 10.14～20.28 亿 tokens。"
+      },
+      "plan": "GLM Coding V3 Max"
+    },
+    {
+      "changeId": "change-54a6999457a336dc6417a30a",
+      "id": "plan-0021",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Standard（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "plan",
+        "renewalOnly",
+        "url"
+      ],
+      "before": {
+        "models": "Gemini 2.5 → Gemini 3",
+        "note": "年付 $19/user/月，月付 $22.80/user/月；Google Developer Program Premium（$299/年）内含",
+        "plan": "Gemini Code Assist Standard",
+        "renewalOnly": null,
+        "url": "https://codeassist.google/"
+      },
+      "after": {
+        "models": "支持限于 Gemini 3.x 系列。",
+        "note": "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。",
+        "plan": "Gemini Code Assist Standard（老用户续费）",
+        "renewalOnly": true,
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      },
+      "plan": "Gemini Code Assist Standard（老用户续费）"
+    },
+    {
+      "changeId": "change-5a22238f51d67789aa19e5df",
+      "id": "plan-0160",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding Plan 团队标准版",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.bigmodel.cn/cn/coding-plan/team.md"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "GLM-5.3、GLM-5.3-Flash",
+        "quota": "每席位每 5 小时 15,000 积分 + 每周 66,000 积分；2 席位起购，无上限"
+      },
+      "after": {
+        "models": "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
+        "quota": "每席 15,000 credits/5 小时、66,000 credits/周。95% 缓存命中时，GLM-5.4 每周约 4.79～9.57 亿 tokens。"
+      },
+      "plan": "GLM Coding Plan 团队标准版"
+    },
+    {
+      "changeId": "change-5d236ee4136d0e025c69c001",
+      "id": "plan-0018",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Ultra（5x）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://one.google.com/about/google-ai-plans/?hl=en_US"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Gemini 4 Argon、Gemini 3.1 Pro、Deep Think、Gemini Agent"
+      },
+      "after": {
+        "models": "Gemini 4 Carbon（Gemini 应用与 Search AI Mode）；Google AI Studio 与 Antigravity 可用 Gemini 4 Neon。"
+      },
+      "plan": "Google AI Ultra（5x）"
+    },
+    {
+      "changeId": "change-5dd5c3da611f779bf21d8256",
+      "id": "plan-0014",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Business",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://learn.chatgpt.com/docs/pricing.md"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "GPT-6 系列",
+        "quota": "标准席位限额同 Plus；另有 $100 Premium 席位（官方未公布与 Pro 档的用量倍率）"
+      },
+      "after": {
+        "models": "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
+        "quota": "标准席位：本地消息/5 小时（官方估算）：GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。"
+      },
+      "plan": "ChatGPT Business"
+    },
+    {
+      "changeId": "change-62417e25c8b47ddca48d64b4",
+      "id": "plan-0173",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan 团队 Max",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "820 亿 Credits/席/月"
+      },
+      "after": {
+        "quota": "每席每月 820 亿 Credits。"
+      },
+      "plan": "Token Plan 团队 Max"
+    },
+    {
+      "changeId": "change-6426f9720727abf407491eeb",
+      "id": "plan-0095",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Enterprise",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+        "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "旗舰模型优先访问（含 Gemini 4 Argon）+ 自定义模型",
+        "note": "Copilot 代码审查默认扣发起成员的额度，组织可改为计入仓库所属组织（须启用 AI Credits 付费用量）；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费",
+        "quota": "3,900 AI credits/席/月"
+      },
+      "after": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。",
+        "quota": "3,900 AI credits/席/月，汇入共享额度池。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-64f6d23f8db2782ec6a8d233",
+      "id": "plan-0229",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "企业询价，不将展示能力推断为固定含模型额度；实际税费/commit/模型计费依订单。"
+      },
+      "after": {
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-65a3e1eea331470b1cff8904",
+      "id": "plan-0242",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Code Review（附加项）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://kimchi.dev/pricing"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "includedModelQuota",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "includedModelQuota": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "tool",
+        "codingSurface": true,
+        "cur": "USD",
+        "includedModelQuota": false,
+        "models": "按仓库选择审查模型。",
+        "note": "官网入口为 Request Access，按用户按月计费。",
+        "ownClient": false,
+        "plan": "Code Review（附加项）",
+        "priceM": 25,
+        "quota": "仓库数不限；审查发现计入现有预算上限，独立推理额度未列明。",
+        "region": "intl",
+        "seat": true,
+        "tools": "GitHub 和 GitLab 代码审查。",
+        "url": "https://kimchi.dev/pricing",
+        "windowPeriod": "month"
+      },
+      "plan": "Code Review（附加项）"
+    },
+    {
+      "changeId": "change-6622a68ea3e8e150824f8cdb",
+      "id": "plan-0225",
+      "kind": "plan",
+      "vendor": "Freebuff",
+      "name": "Free（广告支持）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "MiMo 2.6 Flash、GLM 5.3 Flash、DeepSeek V4.1 Flash、Solar Mini 4 / Pro 4；其他模型按地区与档位",
+        "quota": "广告支持的免费模型推理；每日 Freebucks 与可用模型按地区、产品和客户端 picker 显示，不承诺无限量"
+      },
+      "after": {
+        "models": "DeepSeek V4.1 Flash 实验变体和 Flash Fast 适用于完整及有限访问。GPT-6 Luna 在新账户上可能需要付费；Muse Spark 1.3 适用于付费档。",
+        "quota": "有限访问地区每日 5 小时，VPN 或代理每日 4 小时；实验模型不扣小时。1 小时 = 5 Freebucks。"
+      },
+      "plan": "Free（广告支持）"
+    },
+    {
+      "changeId": "change-6a069381dc2f59f9ca2324ed",
+      "id": "plan-0019",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Ultra（20x）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://one.google.com/about/google-ai-plans/?hl=en_US"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "同 Ultra 5x + Project Genie 世界模型（独占）"
+      },
+      "after": {
+        "models": "同 Google AI Ultra（5x）；Project Genie（受支持地区与账户条件限制）。"
+      },
+      "plan": "Google AI Ultra（20x）"
+    },
+    {
+      "changeId": "change-708b995cfc6784923ddd198b",
+      "id": "plan-0167",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Lite",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "41 亿 Credits/月（4.1B）。mimo-v2.6-flash：缓存 2 / 未命中 100 / 输出 200 Credits 每 token；pro 为 2.5 / 300 / 600。夜间 0:00–8:00 消耗 ×0.8"
+      },
+      "after": {
+        "quota": "每月 41 亿 Credits。"
+      },
+      "plan": "Token Plan Lite"
     },
     {
       "changeId": "change-7241b5e90e51084d6f713a66",
@@ -4084,6 +5463,396 @@ var MAINTENANCE = {
         "url": "https://opencode.ai/docs/console/go/"
       },
       "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-752b40da6a6c10304df1224c",
+      "id": "plan-0203",
+      "kind": "plan",
+      "vendor": "腾讯云（LKEAP 知识引擎）",
+      "name": "腾讯云 Coding Plan Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1823/130092"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "每 5 小时最多约 6,000 次请求 + 每周约 45,000 次 + 每订阅月约 90,000 次"
+      },
+      "after": {
+        "quota": "每 5 小时：最多约 6,000 次请求；每周：最多约 45,000 次请求；每订阅月：最多约 90,000 次请求"
+      },
+      "plan": "腾讯云 Coding Plan Pro"
+    },
+    {
+      "changeId": "change-79b74f8022a661b1c591bf91",
+      "id": "plan-0233",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Copilot access（Cloud 许可席位）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "fieldRefs",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "fieldRefs": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "team",
+        "codingSurface": true,
+        "cur": "USD",
+        "fieldRefs": {
+          "models": "plan-0095",
+          "tools": "plan-0095"
+        },
+        "includedModelQuota": false,
+        "modelAccess": "metered",
+        "models": "同 Enterprise 档",
+        "note": "与 Copilot Enterprise 具有相同的功能和模型资格。席位费与按量费用分别计费。",
+        "plan": "Copilot access（Cloud 许可席位）",
+        "priceM": 0,
+        "quota": "不含 AI credits，使用量单独计费。",
+        "region": "intl",
+        "seat": true,
+        "tools": "同 Enterprise 档",
+        "url": "https://docs.github.com/en/copilot/get-started/plans"
+      },
+      "plan": "Copilot access（Cloud 许可席位）"
+    },
+    {
+      "changeId": "change-7b0738253ecf6c459ff63fb1",
+      "id": "plan-0013",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$500）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://learn.chatgpt.com/docs/agent-configuration/speed.md",
+        "https://learn.chatgpt.com/docs/pricing.md",
+        "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "同 Pro $100 + Ultrafast（GPT-6 Astra / GPT-6.1 Sol）",
+        "note": "2026-09 底新增档位；Ultrafast 另有符合条件的 Enterprise/Edu 可用",
+        "quota": "同 Pro $200：目前无 5 小时上限；独享 Ultrafast（GPT-6 Astra 与 GPT-6.1 Sol，订阅内按 8x 计量、credits 按 6x）"
+      },
+      "after": {
+        "models": "同 Pro $100；Ultrafast（GPT-6.2 Astra / GPT-6.2 Sol）。",
+        "note": "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。",
+        "quota": "目前没有五小时上限；具体用量与重置时间见账户用量页。"
+      },
+      "plan": "ChatGPT Pro（$500）"
+    },
+    {
+      "changeId": "change-816f871dfd02c9c2fe0a2dd3",
+      "id": "plan-0017",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://one.google.com/about/google-ai-plans/?hl=en_US"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Gemini 3.1 Pro、Deep Research、Gemini Spark"
+      },
+      "after": {
+        "models": "Gemini 应用、Google Antigravity 和 Google AI Studio 可用 Gemini 4 Neon。"
+      },
+      "plan": "Google AI Pro"
+    },
+    {
+      "changeId": "change-86857d893dfd676ea34c3d9f",
+      "id": "plan-0089",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "fields": [
+        "note",
+        "quotaSharing"
+      ],
+      "before": {
+        "note": "订阅覆盖购买者与工作区 API key。各模型上限不同，Go Plus 相对于 Go 的用量倍数因模型而异。",
+        "quotaSharing": null
+      },
+      "after": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。Gemini 4 Argon 五折至 2026-11-30，数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+        "quotaSharing": "shared"
+      },
+      "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-88f7b9e3e238ea889f4e7567",
+      "id": "plan-0113",
+      "kind": "plan",
+      "vendor": "Zed",
+      "name": "Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://zed.dev/pricing"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "edit predictions 无限 + 含 $5 托管 tokens；超出按 API 牌价 +10%"
+      },
+      "after": {
+        "quota": "每月含 $5 托管模型用量；超出按量计费，编辑预测不限次数。"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-897b5beec7be13fa49397b1a",
+      "id": "plan-0017",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules、Gemini CLI"
+      },
+      "after": {
+        "tools": "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules"
+      },
+      "plan": "Google AI Pro"
+    },
+    {
+      "changeId": "change-8986155e2d8b2516237c4164",
+      "id": "plan-0032",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/overview.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "GLM-5.3、GLM-5.3-Flash",
+        "note": "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行",
+        "quota": "12,000 credits/5h + 60,000 credits/周；官方估算 290–627M tokens/周（Flash 约 877–1,901M/周）"
+      },
+      "after": {
+        "models": "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
+        "note": "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+        "quota": "12,000 credits/5 小时，60,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 440–870 百万 tokens。"
+      },
+      "plan": "GLM Coding V3 Pro"
+    },
+    {
+      "changeId": "change-8a0bcc323fa35bed095419ec",
+      "id": "plan-0078",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Power",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://kiro.dev/pricing/"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "同 Pro 档",
+        "quota": "10,000 credits/月（不结转）"
+      },
+      "after": {
+        "models": "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+        "quota": "10,000 credits/月"
+      },
+      "plan": "Power"
+    },
+    {
+      "changeId": "change-8cd77b72a7c89f337e7e1584",
+      "id": "plan-0171",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan 团队 Standard",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "110 亿 Credits/席/月。团队版不享首购 88 折"
+      },
+      "after": {
+        "quota": "每席每月 110 亿 Credits。"
+      },
+      "plan": "Token Plan 团队 Standard"
+    },
+    {
+      "changeId": "change-8e8e70c3724a143936086cc2",
+      "id": "plan-0127",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://ampcode.com/docs/model-selector",
+        "https://ampcode.com/pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "Amp 自动路由/按量模型，或自有 Key；可连接 ChatGPT Plus/Pro；Claude Pro/Max 仅 Claude Code 模式",
+        "note": "Megawatt $20/月（不变）；ChatGPT/Claude 模型资格与用量由原订阅决定；Amp 自有模式、orbs 及未被外部订阅覆盖的工具可能消耗 Amp credits。官方卡片与正文对 agent 用量口径有差异，未推断调价；既有 Gigawatt $200/月、480,000 orb 分钟为此前核实记录，本轮未重新核价",
+        "quota": "45,000 orb 分钟/月；官方正文仍称含 agent 用量、未公布固定额度；可自备 Key/外部订阅，orbs 不由外部订阅支付"
+      },
+      "after": {
+        "models": "可通过模型选择器选择可用模型和推理强度。Staff Pick 当前为 Claude Opus 5.5。",
+        "note": "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。",
+        "quota": "45,000 分钟托管 orb/月；自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。"
+      },
+      "plan": "Individual（Megawatt）"
+    },
+    {
+      "changeId": "change-9013572548f6a1ef4220813e",
+      "id": "plan-0093",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Max",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "modelBaseRef",
+        "modelIncludes",
+        "models",
+        "quota"
+      ],
+      "before": {
+        "modelBaseRef": "plan-0092",
+        "modelIncludes": [],
+        "models": "旗舰模型优先访问（Pro+ 同级模型池）",
+        "quota": "20,000 AI credits/月（约 $200 用量）"
+      },
+      "after": {
+        "modelBaseRef": null,
+        "modelIncludes": [
+          "Claude Haiku 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8 (fast mode) (preview)",
+          "Claude Opus 5.5",
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 3.8 Flash",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "Grok 4.5",
+          "Grok 4.6",
+          "Grok 4.7",
+          "Kimi K3",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "quota": "20,000 AI credits/月（基础 10,000 + 弹性 10,000）。"
+      },
+      "plan": "Max"
+    },
+    {
+      "changeId": "change-913163562c60a940289895f0",
+      "id": "plan-0010",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Plus",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://learn.chatgpt.com/docs/pricing.md"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "GPT-6.1 Sol / GPT-6 Sol / Luna / Astra、GPT-5.6 系列",
+        "quota": "Codex 本地消息/5h（官方估算区间）：GPT-6.1 Sol 15–160 条、GPT-6 Sol 15–150 条、Luna 350–3,000 条、Astra 5–45 条；另有每周限额"
+      },
+      "after": {
+        "models": "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
+        "quota": "本地消息/5 小时（官方估算）：GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。"
+      },
+      "plan": "ChatGPT Plus"
     },
     {
       "changeId": "change-93bb846d23c694f77db66f34",
@@ -4112,6 +5881,886 @@ var MAINTENANCE = {
         "url": "https://opencode.ai/docs/console/go/"
       },
       "plan": "OpenCode Go"
+    },
+    {
+      "changeId": "change-967add262960f9bb2fa76f3b",
+      "id": "plan-0048",
+      "kind": "plan",
+      "vendor": "ZenMux",
+      "name": "Max",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://zenmux.ai/docs/guide/subscription.html"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "300 Flows/5h + 滚动 7 天周上限"
+      },
+      "after": {
+        "quota": "每 5 小时 300 Flows；每月另有 3 次窗口重置。"
+      },
+      "plan": "Max"
+    },
+    {
+      "changeId": "change-9721ef2c8b3f8a3dba57a205",
+      "id": "plan-0144",
+      "kind": "plan",
+      "vendor": "AWS",
+      "name": "Amazon Q Developer Free",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://aws.amazon.com/q/developer/pricing/"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "50 次 agentic 请求/月；Java 代码转换 1,000 行/月"
+      },
+      "after": {
+        "quota": "50 次 agentic 请求/月；Java 代码转换 1,000 行/月。"
+      },
+      "plan": "Amazon Q Developer Free"
+    },
+    {
+      "changeId": "change-98b9ffbd67a5e1ddf869dc15",
+      "id": "plan-0126",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Hobby",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://ampcode.com/docs/model-selector"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "BYOK；可连接 ChatGPT Plus/Pro；Claude Pro/Max 仅 Claude Code 模式（均受原订阅模型资格/额度限制）"
+      },
+      "after": {
+        "models": "可通过模型选择器选择可用模型和推理强度。Staff Pick 当前为 Claude Opus 5.5。"
+      },
+      "plan": "Hobby"
+    },
+    {
+      "changeId": "change-9b04359fd8abaa882f77fdfa",
+      "id": "plan-0186",
+      "kind": "plan",
+      "vendor": "阿里云 Qoder CN（原通义灵码）",
+      "name": "个人专业版（Pro）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/lingma/billing-description"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "2,000 Credits/月（续费每月加赠 1,000）"
+      },
+      "after": {
+        "quota": "2,000 Credits / 月"
+      },
+      "plan": "个人专业版（Pro）"
+    },
+    {
+      "changeId": "change-9f80b31df0d9d110ae816df5",
+      "id": "plan-0016",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Plus",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://one.google.com/about/google-ai-plans/?hl=en_US"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Gemini 3.6 Flash、Deep Research"
+      },
+      "after": {
+        "models": "Gemini 应用内可用 Gemini 4 Hydrogen 和 Deep Research。"
+      },
+      "plan": "Google AI Plus"
+    },
+    {
+      "changeId": "change-9f8d738cd8949063a0557218",
+      "id": "plan-0223",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Power Usage",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "Muse Wonder Full、Muse Wonder、Muse Spark、Muse Image",
+        "quota": "Everyday 的 20 倍用量（以 Everyday 每 5 小时额度为基准）；更大文件上传"
+      },
+      "after": {
+        "models": "Muse Ember、Muse Spark、Muse Wonder、Muse Image，另含 Muse Wonder Full。",
+        "quota": "Everyday 的 20 倍用量；另有每周上限，官网未公布固定周条数。"
+      },
+      "plan": "Muse Code Power Usage"
+    },
+    {
+      "changeId": "change-aab6c42b3221850c7875b665",
+      "id": "plan-0166",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Ultra（老用户续费）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "plan",
+        "renewalOnly",
+        "url"
+      ],
+      "before": {
+        "models": "MiniMax-M3、M2.7、图像、语音",
+        "note": "重度 Agent 工作流；受邀订阅/升级 9 折",
+        "plan": "Token Plan Ultra",
+        "renewalOnly": null,
+        "url": "https://platform.minimax.cn/docs/guides/pricing-token-plan.md"
+      },
+      "after": {
+        "models": "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Build，升级后不能切回。",
+        "plan": "Token Plan Ultra（老用户续费）",
+        "renewalOnly": true,
+        "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      },
+      "plan": "Token Plan Ultra（老用户续费）"
+    },
+    {
+      "changeId": "change-b64e2a1e6f0ee03c5871c14e",
+      "id": "plan-0168",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Standard",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "110 亿 Credits/月。官方场景：以 flash 为基准约 1,600 轮中等～复杂任务"
+      },
+      "after": {
+        "quota": "每月 110 亿 Credits。"
+      },
+      "plan": "Token Plan Standard"
+    },
+    {
+      "changeId": "change-bcc00118693d9c203d78defa",
+      "id": "plan-0158",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "GLM-5.3、GLM-5.3-Flash（抵扣系数：GLM-5.3 输入 6.9/缓存 1.7/输出 24；Flash 2.3/0.56/8）",
+        "note": "连续包月/包季 8 折约 ¥430.4/月；连续包年 7 折 ¥376.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 V2 价 ¥149/月续费",
+        "quota": "每 5 小时 12,000 积分 + 每周 60,000 积分"
+      },
+      "after": {
+        "models": "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
+        "note": "连续包月/包季 8 折约 ¥430.4/月；连续包年 7 折 ¥376.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 V2 价 ¥149/月续费 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+        "quota": "12,000 credits/5 小时，60,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 4.4～8.70 亿 tokens。"
+      },
+      "plan": "GLM Coding V3 Pro"
+    },
+    {
+      "changeId": "change-c00fd0c31618ea7750f8347a",
+      "id": "plan-0012",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$200）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://learn.chatgpt.com/docs/pricing.md",
+        "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "同 Pro $100",
+        "quota": "同 Pro $100：目前无 5 小时上限，配额高于 $100 档（官方未公布具体倍率）"
+      },
+      "after": {
+        "models": "同 Pro $100；Ultrafast（GPT-6.2 Sol）。",
+        "quota": "目前没有五小时上限；具体用量与重置时间见账户用量页。"
+      },
+      "plan": "ChatGPT Pro（$200）"
+    },
+    {
+      "changeId": "change-c012f6659d0fe38183cf2974",
+      "id": "plan-0170",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Max",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "820 亿 Credits/月。官方场景：以 flash 为基准约 12,800 轮"
+      },
+      "after": {
+        "quota": "每月 820 亿 Credits。"
+      },
+      "plan": "Token Plan Max"
+    },
+    {
+      "changeId": "change-c09bf9f8c77cfdcc95ac61d7",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "fields": [
+        "note",
+        "quotaSharing",
+        "tools"
+      ],
+      "before": {
+        "note": "订阅覆盖购买者与工作区 API key。其他成员使用免费模型或工作区余额；超出限额后可选择用余额付费。",
+        "quotaSharing": null,
+        "tools": "OpenCode 及经验证兼容客户端（Claude Code、Codex、ZCode、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1"
+      },
+      "after": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。Gemini 4 Argon 五折至 2026-11-30，数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+        "quotaSharing": "shared",
+        "tools": "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1"
+      },
+      "plan": "OpenCode Go"
+    },
+    {
+      "changeId": "change-c1e49b50dc0805b90fd8f3ad",
+      "id": "plan-0157",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Lite",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "GLM-5.3、GLM-5.3-Flash（旧版 5.2/5.1 自动路由至 5.3）",
+        "note": "连续包月/包季 8 折约 ¥94.4/月；连续包年 7 折 ¥82.6/月（2026-10-01 购买页在售）；工作日 14:00–18:00 高峰，非高峰积分 5 折；双节活动与夜间畅用已于 10-07 结束；老用户可按旧价 ¥49/月续费",
+        "quota": "每 5 小时 2,000 积分 + 每周 10,000 积分（积分=(输入×6.9+缓存×1.7+输出×24)/10000）"
+      },
+      "after": {
+        "models": "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
+        "note": "连续包月/包季 8 折约 ¥94.4/月；连续包年 7 折 ¥82.6/月（2026-10-01 购买页在售）；工作日 14:00–18:00 高峰，非高峰积分 5 折；双节活动与夜间畅用已于 10-07 结束；老用户可按旧价 ¥49/月续费 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+        "quota": "2,000 credits/5 小时，10,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 0.72～1.46 亿 tokens。"
+      },
+      "plan": "GLM Coding V3 Lite"
+    },
+    {
+      "changeId": "change-c514b0ea753436eeafeaeaef",
+      "id": "plan-0148",
+      "kind": "plan",
+      "vendor": "阿里云 Qoder CN（原通义灵码）",
+      "name": "企业专属版",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/lingma/billing-description"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "3,000 Credits/人/月，50 席位起订"
+      },
+      "after": {
+        "quota": "3,000 Credits / 席位·月，可团队共享"
+      },
+      "plan": "企业专属版"
+    },
+    {
+      "changeId": "change-c5ec31f0b671d901aa0bd190",
+      "id": "plan-0222",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code High Usage",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "Muse Spark、Muse Wonder、Muse Image；不含 Muse Wonder Full",
+        "quota": "Everyday 的 5 倍用量（以 Everyday 每 5 小时额度为基准）；更多多模态输入"
+      },
+      "after": {
+        "models": "Muse Ember、Muse Spark、Muse Wonder、Muse Image。",
+        "quota": "Everyday 的 5 倍用量；另有每周上限，官网未公布固定周条数。"
+      },
+      "plan": "Muse Code High Usage"
+    },
+    {
+      "changeId": "change-c92e8674b7296d61d52d6e62",
+      "id": "plan-0094",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Business",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
+        "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "含旗舰模型（含 Gemini 4 Argon）+ Copilot CLI/App",
+        "note": "按授予席位计费；Copilot 代码审查默认扣发起成员的额度，组织可改为计入仓库所属组织（须启用 AI Credits 付费用量）；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费",
+        "quota": "1,900 AI credits/席/月"
+      },
+      "after": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8 (fast mode) (preview)、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。",
+        "quota": "1,900 AI credits/席/月，汇入共享额度池。"
+      },
+      "plan": "Business"
+    },
+    {
+      "changeId": "change-ce0d0a1632e00770eef0d569",
+      "id": "plan-0185",
+      "kind": "plan",
+      "vendor": "阿里云 Qoder CN（原通义灵码）",
+      "name": "个人体验版（Free）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/lingma/billing-description"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "300 Credits（一次性）+ 为期 2 周的 Pro 试用"
+      },
+      "after": {
+        "quota": "有限的体验额度，含为期 2 周的试用及 300 Credits"
+      },
+      "plan": "个人体验版（Free）"
+    },
+    {
+      "changeId": "change-cfead76dc978c43da4701e76",
+      "id": "plan-0049",
+      "kind": "plan",
+      "vendor": "ZenMux",
+      "name": "Ultra",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://zenmux.ai/docs/guide/subscription.html"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "800 Flows/5h + 滚动 7 天周上限"
+      },
+      "after": {
+        "quota": "每 5 小时 800 Flows；每月另有 2 次窗口重置。"
+      },
+      "plan": "Ultra"
+    },
+    {
+      "changeId": "change-d1ac32e60a948e1ef3b6f2bc",
+      "id": "plan-0202",
+      "kind": "plan",
+      "vendor": "腾讯云（LKEAP 知识引擎）",
+      "name": "腾讯云 Coding Plan Lite",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1823/130092"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "每 5 小时最多约 1,200 次请求 + 每周约 9,000 次 + 每订阅月约 18,000 次"
+      },
+      "after": {
+        "quota": "每 5 小时：最多约 1,200 次请求；每周：最多约 9,000 次请求；每订阅月：最多约 18,000 次请求"
+      },
+      "plan": "腾讯云 Coding Plan Lite"
+    },
+    {
+      "changeId": "change-d4f553221c280f16902d8d68",
+      "id": "plan-0240",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Teams",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "fieldRefs",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "fieldRefs": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "team",
+        "codingSurface": true,
+        "cur": "USD",
+        "fieldRefs": {
+          "models": "plan-0040",
+          "tools": "plan-0040"
+        },
+        "includedModelQuota": true,
+        "modelAccess": "included",
+        "models": "同 Go",
+        "note": "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。",
+        "ownClient": true,
+        "plan": "OpenCode Go Teams",
+        "priceM": 20,
+        "quota": "至少 2 席，每名成员的付费模型共享该成员的月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $205、GLM-5.3 Flash $65、DeepSeek V4.1 Flash $105、Kimi K3 $20。各模型不可相加。",
+        "quotaSharing": "separate",
+        "region": "intl",
+        "seat": true,
+        "tools": "同 Go",
+        "url": "https://opencode.ai/docs/console/go/",
+        "windowPeriod": "5h"
+      },
+      "plan": "OpenCode Go Teams"
+    },
+    {
+      "changeId": "change-de3576a1f1ba610f8c616d45",
+      "id": "plan-0033",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Max",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/overview.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "GLM-5.3、GLM-5.3-Flash",
+        "note": "当前月付 $168，季付 $403.2，年付 $1411.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行",
+        "quota": "28,000 credits/5h + 140,000 credits/周；官方估算 676–1,463M tokens/周（Flash 约 2,047–4,433M/周）"
+      },
+      "after": {
+        "models": "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
+        "note": "当前月付 $168，季付 $403.2，年付 $1411.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+        "quota": "28,000 credits/5 小时，140,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 1,014–2,028 百万 tokens。"
+      },
+      "plan": "GLM Coding V3 Max"
+    },
+    {
+      "changeId": "change-e2b7bb522c9cf78c09a83939",
+      "id": "plan-0074",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Free",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://kiro.dev/pricing/"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "开放权重模型（Qwen3 Coder Next、DeepSeek 3.2、MiniMax M2.1 等）+ Claude Sonnet 4.5",
+        "quota": "50 credits/月（不结转）；加购 $0.04/credit（$5/125 起，12 个月有效）"
+      },
+      "after": {
+        "models": "开放权重模型与 Claude Sonnet 4.5。",
+        "quota": "50 credits/月"
+      },
+      "plan": "Free"
+    },
+    {
+      "changeId": "change-ebb69827f6195dcaddbbbcb7",
+      "id": "plan-0172",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan 团队 Pro",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "380 亿 Credits/席/月"
+      },
+      "after": {
+        "quota": "每席每月 380 亿 Credits。"
+      },
+      "plan": "Token Plan 团队 Pro"
+    },
+    {
+      "changeId": "change-ec772b8c30d7a3a312981ac9",
+      "id": "plan-0020",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini CLI / Code Assist 个人免费版（已下架）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+      ],
+      "fields": [
+        "availability",
+        "note",
+        "plan",
+        "quota",
+        "url"
+      ],
+      "before": {
+        "availability": null,
+        "note": "更高限额需 AI Pro/Ultra 订阅或 API 按量",
+        "plan": "Gemini CLI / Code Assist 个人免费版",
+        "quota": "Gemini CLI：1,000 次模型请求/日（60 次/分）；Code Assist：6,000 次代码补全 + 240 次 chat/日",
+        "url": "https://codeassist.google/"
+      },
+      "after": {
+        "availability": "retired",
+        "note": "该个人订阅入口已于 2026-06-18 停止服务。Google 提供 Antigravity 迁移文档。",
+        "plan": "Gemini CLI / Code Assist 个人免费版（已下架）",
+        "quota": "历史个人免费额度已停止用于 Code Assist IDE 扩展和 Gemini CLI 的个人订阅登录。",
+        "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+      },
+      "plan": "Gemini CLI / Code Assist 个人免费版（已下架）"
+    },
+    {
+      "changeId": "change-ec908c63c0ac8e6b27499f4c",
+      "id": "plan-0234",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Copilot access Standalone",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "fieldRefs",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "fieldRefs": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "team",
+        "codingSurface": true,
+        "cur": "USD",
+        "fieldRefs": {
+          "models": "plan-0095",
+          "tools": "plan-0095"
+        },
+        "includedModelQuota": false,
+        "modelAccess": "metered",
+        "models": "同 Enterprise 档",
+        "note": "与 Copilot Enterprise 具有相同的功能和模型资格。席位费与按量费用分别计费。",
+        "plan": "Copilot access Standalone",
+        "priceM": 10,
+        "quota": "不含 AI credits，使用量单独计费。",
+        "region": "intl",
+        "seat": true,
+        "tools": "同 Enterprise 档",
+        "url": "https://docs.github.com/en/copilot/get-started/plans"
+      },
+      "plan": "Copilot access Standalone"
+    },
+    {
+      "changeId": "change-ed35900998d84b5bb881f5b3",
+      "id": "plan-0241",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Teams（Credit pooling）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://kiro.dev/pricing/"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "team",
+        "codingSurface": true,
+        "cur": "USD",
+        "includedModelQuota": true,
+        "modelAccess": "included",
+        "models": "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+        "note": "每个共享池至少有两个席位。",
+        "ownClient": true,
+        "plan": "Teams（Credit pooling）",
+        "priceM": 20,
+        "quota": "至少 2 席；每席每月 500 credits 汇入团队共享池，加购 $0.04/credit。",
+        "quotaSharing": "shared",
+        "region": "intl",
+        "seat": true,
+        "tools": "Kiro IDE 和 CLI；管理员分配共享池席位。",
+        "url": "https://kiro.dev/pricing/",
+        "windowPeriod": "month"
+      },
+      "plan": "Teams（Credit pooling）"
+    },
+    {
+      "changeId": "change-f09e38e210404e168c4ea7c9",
+      "id": "plan-0210",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Lite",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "官网常规价 ¥40/月；2026-06-08 至 2026-11-08 活动期内，每账号新购、续费、升配共享最多两个月 ¥9.9 优惠资格，第三个月起恢复原价；名额有限。",
+        "quota": "5 小时 + 周 + 月三级请求次数窗口（具体数值以控制台为准）"
+      },
+      "after": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。",
+        "quota": "5 小时窗口从首次请求起算；每周一 00:00:00 重置周限额；每订阅月第 1 日 00:00:00 重置月限额。具体额度见开通管理页。"
+      },
+      "plan": "方舟 Coding Plan Lite"
+    },
+    {
+      "changeId": "change-f20dd4464c8c07fa604dcb99",
+      "id": "plan-0076",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Pro+",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://kiro.dev/pricing/"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "同 Pro 档",
+        "quota": "2,000 credits/月（不结转）"
+      },
+      "after": {
+        "models": "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+        "quota": "2,000 credits/月"
+      },
+      "plan": "Pro+"
+    },
+    {
+      "changeId": "change-f3ef12668953c85c6fcf99fa",
+      "id": "plan-0011",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$100）",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://learn.chatgpt.com/docs/pricing.md"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "GPT-6 全系（Astra/Sol/6.1 Sol/Luna）、GPT-5.6 系列",
+        "quota": "官方 2026-10-01 页面口径：Pro 各档目前无 5 小时上限（用量见仪表盘）；含 Plus 全部模型与权益"
+      },
+      "after": {
+        "models": "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
+        "quota": "目前没有五小时上限；具体用量与重置时间见账户用量页。"
+      },
+      "plan": "ChatGPT Pro（$100）"
+    },
+    {
+      "changeId": "change-f55b8ee37f74434c94a503b2",
+      "id": "plan-0224",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Maximum Usage",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
+      ],
+      "fields": [
+        "models",
+        "quota"
+      ],
+      "before": {
+        "models": "Muse Wonder Full、Muse Wonder、Muse Spark、Muse Image",
+        "quota": "Everyday 的 80 倍用量（以 Everyday 每 5 小时额度为基准）；用尽只能等待刷新"
+      },
+      "after": {
+        "models": "Muse Ember、Muse Spark、Muse Wonder、Muse Image，另含 Muse Wonder Full。",
+        "quota": "Everyday 的 80 倍用量；另有每周上限，官网未公布固定周条数。"
+      },
+      "plan": "Muse Code Maximum Usage"
+    },
+    {
+      "changeId": "change-f5ff6a5cbbc3cbc6f469a35e",
+      "id": "plan-0146",
+      "kind": "plan",
+      "vendor": "阿里云 Qoder CN（原通义灵码）",
+      "name": "团队版",
+      "checkedAt": "2026-11-30",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/lingma/billing-description"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "3,000 Credits/人/月，1 席位起订"
+      },
+      "after": {
+        "quota": "3,000 Credits / 席位·月"
+      },
+      "plan": "团队版"
     },
     {
       "changeId": "change-07ea645d6c84a15b6cab21e6",
@@ -4152,134 +6801,6 @@ var MAINTENANCE = {
         "windowPeriod": "5h"
       },
       "plan": "Google AI Ultra（20x）"
-    },
-    {
-      "changeId": "change-12b9dfd629d330af0a1635b2",
-      "id": "plan-0233",
-      "kind": "plan",
-      "vendor": "Google",
-      "name": "Antigravity Free",
-      "checkedAt": "2026-11-06",
-      "sourceUrls": [
-        "https://antigravity.google/docs/models/",
-        "https://antigravity.google/docs/plans/",
-        "https://antigravity.google/pricing"
-      ],
-      "fields": [
-        "cat",
-        "codingSurface",
-        "cur",
-        "models",
-        "note",
-        "ownClient",
-        "plan",
-        "priceM",
-        "priceY",
-        "quota",
-        "region",
-        "seat",
-        "tools",
-        "url",
-        "windowPeriod"
-      ],
-      "before": {
-        "cat": null,
-        "codingSurface": null,
-        "cur": null,
-        "models": null,
-        "note": null,
-        "ownClient": null,
-        "plan": null,
-        "priceM": null,
-        "priceY": null,
-        "quota": null,
-        "region": null,
-        "seat": null,
-        "tools": null,
-        "url": null,
-        "windowPeriod": null
-      },
-      "after": {
-        "cat": "official",
-        "codingSurface": true,
-        "cur": "USD",
-        "models": "Gemini 3.8 Flash。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束",
-        "note": "面向支持地区的个人 Google 账户，$0/月。付费 Pro 可提高编程额度",
-        "ownClient": true,
-        "plan": "Antigravity Free",
-        "priceM": 0,
-        "priceY": 0,
-        "quota": "基础额度按周刷新，消耗量随任务复杂度而变",
-        "region": "intl",
-        "seat": false,
-        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和编辑器补全",
-        "url": "https://antigravity.google/pricing",
-        "windowPeriod": "week"
-      },
-      "plan": "Antigravity Free"
-    },
-    {
-      "changeId": "change-2c2a578dcd12afbc7eb51e3e",
-      "id": "plan-0234",
-      "kind": "plan",
-      "vendor": "Google",
-      "name": "Gemini Enterprise Standard",
-      "checkedAt": "2026-11-06",
-      "sourceUrls": [
-        "https://antigravity.google/pricing",
-        "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview",
-        "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
-        "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"
-      ],
-      "fields": [
-        "cat",
-        "codingSurface",
-        "cur",
-        "models",
-        "note",
-        "ownClient",
-        "plan",
-        "quota",
-        "quotaSharing",
-        "region",
-        "seat",
-        "tools",
-        "url",
-        "windowPeriod"
-      ],
-      "before": {
-        "cat": null,
-        "codingSurface": null,
-        "cur": null,
-        "models": null,
-        "note": null,
-        "ownClient": null,
-        "plan": null,
-        "quota": null,
-        "quotaSharing": null,
-        "region": null,
-        "seat": null,
-        "tools": null,
-        "url": null,
-        "windowPeriod": null
-      },
-      "after": {
-        "cat": "cloud",
-        "codingSurface": true,
-        "cur": "USD",
-        "models": "Gemini 4 Argon、Gemini 3.8 Flash 等第一方模型",
-        "note": "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，免费试用不含开发工具。特定市场还有 Standard Emerging Market，需向 Google 确认资格，其开发工具按量计费，无附赠额度",
-        "ownClient": true,
-        "plan": "Gemini Enterprise Standard",
-        "quota": "每席每月计入 $10 的第一方 Gemini 开发工具额度，按滚动七天在团队共享。允许超额时按量付费，合作方模型需另付",
-        "quotaSharing": "shared",
-        "region": "intl",
-        "seat": true,
-        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和 Android Studio，管理员可配置开发工具权限",
-        "url": "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview",
-        "windowPeriod": "week"
-      },
-      "plan": "Gemini Enterprise Standard"
     },
     {
       "changeId": "change-317d796e501826105114762a",
@@ -4512,6 +7033,71 @@ var MAINTENANCE = {
       "plan": "Google AI Pro"
     },
     {
+      "changeId": "change-8ce8c5bb065bcb7b0cd6fb97",
+      "id": "plan-0243",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Antigravity Free",
+      "checkedAt": "2026-11-06",
+      "sourceUrls": [
+        "https://antigravity.google/docs/models/",
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "official",
+        "codingSurface": true,
+        "cur": "USD",
+        "models": "Gemini 3.8 Flash。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束",
+        "note": "面向支持地区的个人 Google 账户，$0/月。付费 Pro 可提高编程额度",
+        "ownClient": true,
+        "plan": "Antigravity Free",
+        "priceM": 0,
+        "priceY": 0,
+        "quota": "基础额度按周刷新，消耗量随任务复杂度而变",
+        "region": "intl",
+        "seat": false,
+        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和编辑器补全",
+        "url": "https://antigravity.google/pricing",
+        "windowPeriod": "week"
+      },
+      "plan": "Antigravity Free"
+    },
+    {
       "changeId": "change-9560415214b019cd10eb90de",
       "id": "plan-0220",
       "kind": "plan",
@@ -4675,8 +7261,160 @@ var MAINTENANCE = {
       "plan": "Gemini CLI / Code Assist 个人免费版"
     },
     {
-      "changeId": "change-d90e910d1a663cf1678f9e75",
-      "id": "plan-0235",
+      "changeId": "change-d9c5c52b2c4b1fd806c314ed",
+      "id": "plan-0246",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Plus（2 TB）",
+      "checkedAt": "2026-11-06",
+      "sourceUrls": [
+        "https://antigravity.google/docs/models/",
+        "https://antigravity.google/docs/plans/",
+        "https://one.google.com/about/google-ai-plans/?gl=US&hl=en",
+        "https://one.google.com/about/plans?gl=US&hl=en",
+        "https://support.google.com/googleone/answer/16882689?hl=en"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "official",
+        "codingSurface": false,
+        "cur": "USD",
+        "models": "Gemini 应用与 Deep Research。Antigravity 的模型与个人免费版相同",
+        "note": "美国 $9.99/月，含 2 TB 云存储。额外空间和其他 Google 服务福利适合需要扩容的用户，提高 Antigravity 限额需选 Pro 或 Ultra",
+        "plan": "Google AI Plus（2 TB）",
+        "priceM": 9.99,
+        "quota": "Gemini 应用用量是免费版的 2 倍。Antigravity 沿用个人免费版的基础周额度",
+        "region": "intl",
+        "seat": false,
+        "tools": "Gemini 应用、Search AI 功能。Antigravity 可使用免费档的编程入口",
+        "url": "https://one.google.com/about/plans?gl=US&hl=en",
+        "windowPeriod": "week"
+      },
+      "plan": "Google AI Plus（2 TB）"
+    },
+    {
+      "changeId": "change-dd097cecdf37b59cb9bda273",
+      "id": "plan-0244",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Enterprise Standard",
+      "checkedAt": "2026-11-06",
+      "sourceUrls": [
+        "https://antigravity.google/pricing",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "cloud",
+        "codingSurface": true,
+        "cur": "USD",
+        "models": "Gemini 4 Argon、Gemini 3.8 Flash 等第一方模型",
+        "note": "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，免费试用不含开发工具。特定市场还有 Standard Emerging Market，需向 Google 确认资格，其开发工具按量计费，无附赠额度",
+        "ownClient": true,
+        "plan": "Gemini Enterprise Standard",
+        "quota": "每席每月计入 $10 的第一方 Gemini 开发工具额度，按滚动七天在团队共享。允许超额时按量付费，合作方模型需另付",
+        "quotaSharing": "shared",
+        "region": "intl",
+        "seat": true,
+        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和 Android Studio，管理员可配置开发工具权限",
+        "url": "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview",
+        "windowPeriod": "week"
+      },
+      "plan": "Gemini Enterprise Standard"
+    },
+    {
+      "changeId": "change-e9a6b9c65fdc5597c2851809",
+      "id": "plan-0002",
+      "kind": "plan",
+      "vendor": "Anthropic",
+      "name": "Claude Pro",
+      "checkedAt": "2026-11-06",
+      "sourceUrls": [
+        "https://claude.com/pricing",
+        "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+      ],
+      "fields": [
+        "note",
+        "quota",
+        "quotaSharing"
+      ],
+      "before": {
+        "note": "年付 $200/年（官方标 $17/月）；超额可购 Fable usage credits",
+        "quota": "≥5× Free 用量/5h + 每周上限；Claude Code 与聊天共享用量池",
+        "quotaSharing": null
+      },
+      "after": {
+        "note": "年付 $200/年（官方标 $17/月）。用完订阅额度后可等待恢复，也可启用 usage credits 按实际用量另付",
+        "quota": "Claude Code 与聊天共享 5 小时和每周额度，实际用量随所用模型、对话长度和文件大小变化",
+        "quotaSharing": "shared"
+      },
+      "plan": "Claude Pro"
+    },
+    {
+      "changeId": "change-eb624b7d6fe8bb088506ecc5",
+      "id": "plan-0245",
       "kind": "plan",
       "vendor": "Google",
       "name": "Gemini Enterprise Plus",
@@ -4736,34 +7474,6 @@ var MAINTENANCE = {
         "windowPeriod": "week"
       },
       "plan": "Gemini Enterprise Plus"
-    },
-    {
-      "changeId": "change-e9a6b9c65fdc5597c2851809",
-      "id": "plan-0002",
-      "kind": "plan",
-      "vendor": "Anthropic",
-      "name": "Claude Pro",
-      "checkedAt": "2026-11-06",
-      "sourceUrls": [
-        "https://claude.com/pricing",
-        "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
-      ],
-      "fields": [
-        "note",
-        "quota",
-        "quotaSharing"
-      ],
-      "before": {
-        "note": "年付 $200/年（官方标 $17/月）；超额可购 Fable usage credits",
-        "quota": "≥5× Free 用量/5h + 每周上限；Claude Code 与聊天共享用量池",
-        "quotaSharing": null
-      },
-      "after": {
-        "note": "年付 $200/年（官方标 $17/月）。用完订阅额度后可等待恢复，也可启用 usage credits 按实际用量另付",
-        "quota": "Claude Code 与聊天共享 5 小时和每周额度，实际用量随所用模型、对话长度和文件大小变化",
-        "quotaSharing": "shared"
-      },
-      "plan": "Claude Pro"
     },
     {
       "changeId": "change-ef255b00e2e01eb697dc443f",
@@ -4874,67 +7584,6 @@ var MAINTENANCE = {
         "windowPeriod": "week"
       },
       "plan": "Claude Ultra（原 Max 20x）"
-    },
-    {
-      "changeId": "change-fb49ac1a918a7905c32c8646",
-      "id": "plan-0236",
-      "kind": "plan",
-      "vendor": "Google",
-      "name": "Google AI Plus（2 TB）",
-      "checkedAt": "2026-11-06",
-      "sourceUrls": [
-        "https://antigravity.google/docs/models/",
-        "https://antigravity.google/docs/plans/",
-        "https://one.google.com/about/google-ai-plans/?gl=US&hl=en",
-        "https://one.google.com/about/plans?gl=US&hl=en",
-        "https://support.google.com/googleone/answer/16882689?hl=en"
-      ],
-      "fields": [
-        "cat",
-        "codingSurface",
-        "cur",
-        "models",
-        "note",
-        "plan",
-        "priceM",
-        "quota",
-        "region",
-        "seat",
-        "tools",
-        "url",
-        "windowPeriod"
-      ],
-      "before": {
-        "cat": null,
-        "codingSurface": null,
-        "cur": null,
-        "models": null,
-        "note": null,
-        "plan": null,
-        "priceM": null,
-        "quota": null,
-        "region": null,
-        "seat": null,
-        "tools": null,
-        "url": null,
-        "windowPeriod": null
-      },
-      "after": {
-        "cat": "official",
-        "codingSurface": false,
-        "cur": "USD",
-        "models": "Gemini 应用与 Deep Research。Antigravity 的模型与个人免费版相同",
-        "note": "美国 $9.99/月，含 2 TB 云存储。额外空间和其他 Google 服务福利适合需要扩容的用户，提高 Antigravity 限额需选 Pro 或 Ultra",
-        "plan": "Google AI Plus（2 TB）",
-        "priceM": 9.99,
-        "quota": "Gemini 应用用量是免费版的 2 倍。Antigravity 沿用个人免费版的基础周额度",
-        "region": "intl",
-        "seat": false,
-        "tools": "Gemini 应用、Search AI 功能。Antigravity 可使用免费档的编程入口",
-        "url": "https://one.google.com/about/plans?gl=US&hl=en",
-        "windowPeriod": "week"
-      },
-      "plan": "Google AI Plus（2 TB）"
     },
     {
       "changeId": "change-4f218b72dacbc36c28cff472",
@@ -7984,12 +10633,12 @@ var MAINTENANCE = {
     {
       "vendor": "AWS",
       "path": "feeds/aws-32fd72a0.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "AWS Kiro",
       "path": "feeds/aws-kiro-0ecde887.xml",
-      "changes": 0
+      "changes": 6
     },
     {
       "vendor": "Anthropic",
@@ -7999,7 +10648,7 @@ var MAINTENANCE = {
     {
       "vendor": "Augment Code",
       "path": "feeds/augment-code-0bc4da79.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "Bolt.new",
@@ -8019,7 +10668,7 @@ var MAINTENANCE = {
     {
       "vendor": "Cline",
       "path": "feeds/cline-8a91b069.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "Cognition Devin Desktop（原 Windsurf）",
@@ -8064,17 +10713,17 @@ var MAINTENANCE = {
     {
       "vendor": "Freebuff",
       "path": "feeds/freebuff-daa47b1f.xml",
-      "changes": 1
+      "changes": 2
     },
     {
       "vendor": "GitHub Copilot",
       "path": "feeds/github-copilot-ed249d41.xml",
-      "changes": 12
+      "changes": 23
     },
     {
       "vendor": "Google",
       "path": "feeds/google-ce770667.xml",
-      "changes": 16
+      "changes": 26
     },
     {
       "vendor": "HumanLayer",
@@ -8094,7 +10743,7 @@ var MAINTENANCE = {
     {
       "vendor": "Kimchi",
       "path": "feeds/kimchi-0d33637c.xml",
-      "changes": 4
+      "changes": 8
     },
     {
       "vendor": "Lovable",
@@ -8104,12 +10753,12 @@ var MAINTENANCE = {
     {
       "vendor": "Meta",
       "path": "feeds/meta-4f749de7.xml",
-      "changes": 10
+      "changes": 14
     },
     {
       "vendor": "MiniMax",
       "path": "feeds/minimax-b248f2e0.xml",
-      "changes": 0
+      "changes": 3
     },
     {
       "vendor": "Mistral",
@@ -8119,12 +10768,12 @@ var MAINTENANCE = {
     {
       "vendor": "OpenAI",
       "path": "feeds/openai-8b7d1a31.xml",
-      "changes": 8
+      "changes": 14
     },
     {
       "vendor": "OpenCode (Anomaly/SST)",
       "path": "feeds/opencode-anomaly-sst-b37c3c66.xml",
-      "changes": 7
+      "changes": 12
     },
     {
       "vendor": "OpenRouter",
@@ -8164,22 +10813,22 @@ var MAINTENANCE = {
     {
       "vendor": "Sourcegraph Amp",
       "path": "feeds/sourcegraph-amp-32d9877a.xml",
-      "changes": 2
+      "changes": 4
     },
     {
       "vendor": "Z.ai",
       "path": "feeds/z-ai-39e22747.xml",
-      "changes": 3
+      "changes": 6
     },
     {
       "vendor": "Zed",
       "path": "feeds/zed-a90e4dc6.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "ZenMux",
       "path": "feeds/zenmux-b426c4a5.xml",
-      "changes": 0
+      "changes": 4
     },
     {
       "vendor": "xAI",
@@ -8209,12 +10858,12 @@ var MAINTENANCE = {
     {
       "vendor": "小米 MiMo",
       "path": "feeds/mimo-8a7b0bfc.xml",
-      "changes": 0
+      "changes": 7
     },
     {
       "vendor": "智谱 BigModel",
       "path": "feeds/bigmodel-506d1ac0.xml",
-      "changes": 4
+      "changes": 8
     },
     {
       "vendor": "月之暗面 Kimi",
@@ -8224,7 +10873,7 @@ var MAINTENANCE = {
     {
       "vendor": "火山引擎方舟（字节）",
       "path": "feeds/vendor-61a9ad49.xml",
-      "changes": 0
+      "changes": 2
     },
     {
       "vendor": "火山引擎（豆包/方舟）",
@@ -8264,7 +10913,7 @@ var MAINTENANCE = {
     {
       "vendor": "腾讯云（LKEAP 知识引擎）",
       "path": "feeds/lkeap-a6c496f5.xml",
-      "changes": 0
+      "changes": 2
     },
     {
       "vendor": "讯飞星辰 MaaS",
@@ -8279,7 +10928,7 @@ var MAINTENANCE = {
     {
       "vendor": "阿里云 Qoder CN（原通义灵码）",
       "path": "feeds/qoder-cn-2a5f554a.xml",
-      "changes": 0
+      "changes": 6
     },
     {
       "vendor": "阿里云百炼",

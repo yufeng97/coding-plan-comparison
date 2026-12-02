@@ -7,17 +7,17 @@ const guideOnlyAdvice: Partial<Record<string, TierAdvice>> = {
     limits: "Plus 增加的是 Gemini 应用用量。用 Antigravity 改项目，仍是免费版的基础周额度和模型。",
     switchTier: "只用 Antigravity 就选免费版。只缺存储可升到 2 TB Plus。需要更高编程额度或 Gemini 4 Argon 则选 Pro。",
   },
-  "plan-0236": {
+  "plan-0246": {
     fit: "已经用满或快用满 400 GB，照片、邮箱和项目文件需要 2 TB 空间，又想保留 Plus 的 Gemini 网页权益，选这一档。",
     limits: "比 400 GB Plus 每月多付 5 美元，两档的 Antigravity 模型和基础周额度相同。",
     switchTier: "400 GB 够用就留在便宜的 Plus。经常因编程额度停工，选 Pro 才会提高 Antigravity 限额。",
   },
-  "plan-0234": {
+  "plan-0244": {
     fit: "团队需要给开发者分配受管理的 Antigravity 或 Android Studio 席位，可以从 Gemini Enterprise Standard 开始。",
     limits: "每席每月贡献 10 美元的 Gemini 开发工具额度，按周在团队共享。需要开通 Cloud Billing 并分配权限，Claude 等合作方模型另计费。",
     switchTier: "偶有高峰可按需开启超额付费并设预算。团队长期用尽共享额度，再把 Plus 报价与当前超额账单比较。",
   },
-  "plan-0235": {
+  "plan-0245": {
     fit: "团队已有 Standard，开发者常用尽共享的 Gemini 额度，也需要更大的企业数据索引空间，适合比较 Plus 的席位报价。",
     limits: "每席每月贡献 15 美元的 Gemini 开发工具额度，按周共享。与 Standard 一样，调用合作方模型要额外付费。",
     switchTier: "Standard 的共享额度已足够，或支出主要来自 Claude，就保留 Standard。若项目用量零散，可比较纯按量方案。",

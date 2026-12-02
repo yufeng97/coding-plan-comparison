@@ -67,9 +67,13 @@ export function claudeUsageLimits(plan: Plan) {
     return resolvedField(plan, "quota").split("；另含")[0]!;
 }
 
-/** Codex 目录首句保留适用范围与限制，后续的分模型明细在完整权益中展示。 */
+/** Codex 额度上限说明：保留完整额度口径，统一「5 小时」写法，并在备注注明用量共享时附带该句。 */
 export function codexUsageLimits(plan: Plan) {
-    return resolvedField(plan, "quota").split("。")[0]!;
+    const quota = resolvedField(plan, "quota").replace(/五小时/g, "5 小时").replace(/。+$/, "");
+    const shared = /共享/.test(plan.note) && !/共享|共用/.test(quota)
+        ? plan.note.split("；").find((part) => /共享/.test(part))
+        : "";
+    return shared ? `${quota}；${shared}` : quota;
 }
 
 export function tierAdviceReasons(plan: Plan, context?: string, advice = tierAdvice[plan.id]) {

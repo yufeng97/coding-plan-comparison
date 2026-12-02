@@ -1,5 +1,5 @@
 export const googleTierAdvice = {
-  "plan-0233": {
+  "plan-0243": {
     fit: "偶尔用 Antigravity 在项目里改个函数、补几条测试，基础周额度能撑到下次刷新，就用免费版。",
     limits: "免费版可用 Gemini Flash，额度按周刷新。一次跨文件重构可能比几次小修改消耗更多额度。",
     switchTier: "每周多次因为额度停工，或需要用 Gemini 4 Argon 排查复杂问题，选付费 Pro。两档 Plus 在 Antigravity 里都和免费版同档。",

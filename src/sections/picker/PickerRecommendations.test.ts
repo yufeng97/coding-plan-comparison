@@ -145,7 +145,7 @@ test.each([
     expect(text).toMatch(/本地/);
   } else {
     expect(text).toMatch(/(?:没有|无|取消|不限|不设|免)[^。；]{0,12}5\s*小时|5\s*小时[^。；]{0,12}(?:取消|解除)/);
-    expect(text).toContain("周");
+    expect(text).toMatch(/周|账户用量页/);
     expect(text).not.toMatch(/(?:5|20)\s*[×x]\s*Plus/i);
   }
   if (id === "plan-0011") expect(text).toMatch(/高于当前预算|超出.*预算/);

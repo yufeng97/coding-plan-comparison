@@ -15,11 +15,11 @@ const plan = (page: Awaited<ReturnType<typeof openPage>>, id: string) => {
 
 test("审查 P0/P1 修复：Antigravity 排除停服模型、Google 20x 仅限 Gemini、Freebuff Flash 不误判旗舰、斜杠与非 OpenAI 模型名匹配", async () => {
   const page = await openPage(), app = page.runtime;
-  const antigravityFree = plan(page, "plan-0233");
+  const antigravityFree = plan(page, "plan-0243");
   assert.equal(app.planProfile(antigravityFree).included.some((r) => r.id === "claude-opus"), false, "Antigravity Free 停服 Claude 不应匹配 claude-opus");
   assert.equal(app.planProfile(antigravityFree).headline, null);
 
-  const googleUltra = plan(page, "plan-0019");
+  const googleUltra = { ...plan(page, "plan-0019"), quota: "Antigravity 中 Gemini 共享的额度为 Pro 的 20 倍，非 Gemini 模型单独限流" };
   const claudeOpusRole = MODEL_ROLES.find((r) => r.id === "claude-opus")!;
   const geminiRole = MODEL_ROLES.find((r) => r.id === "gemini")!;
   assert.equal(app.multiplier(googleUltra, claudeOpusRole), 0, "Google Ultra 的 20x 仅限 Gemini，不应加权到 Claude Opus");
@@ -44,6 +44,9 @@ test("审查 P0/P1 修复：Antigravity 排除停服模型、Google 20x 仅限 G
   const copilotPlan = plan(page, "plan-0092");
   assert.equal(app.publicModelIncluded(copilotPlan, "GPT-6 Sol"), true, "非 OpenAI 厂商的 GPT-6 Astra/Sol 简写也应匹配");
   assert.equal(app.publicModelIncluded(copilotPlan, "gpt-6-sol"), true);
+  const copilotMax = plan(page, "plan-0093");
+  assert.equal(app.planProfile(copilotMax).headline?.id, "claude-opus", "fast 模式单独下线不应误伤 Copilot Max 的 Claude Opus 角色");
+  assert.equal(app.publicModelIncluded(copilotMax, "Claude Opus 4.8"), true, "fast 模式单独下线不应排除基础模型 Claude Opus 4.8");
 
   assert.equal(fmtVal(649, "INR"), "₹649.0");
   assert.equal(MODEL_ROLES_ASOF, MODEL_ROLES.reduce((latest, r) => (r.asOf > latest ? r.asOf : latest), ""));

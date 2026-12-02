@@ -103,7 +103,10 @@ test("输入搜索后在同一事件轮进入对比按钮，延迟筛掉该套�
     expect(document.activeElement).toBe(selected);
     await vi.advanceTimersByTimeAsync(151);
     await flushPromises();
-    expect(compareButtons().map(button => button.dataset.planId)).toEqual(runtime.computeTableRows().slice(0, 20).map((plan: Plan) => plan.id));
+    const rows = runtime.computeTableRows();
+    const selectedIndex = rows.findIndex((plan: Plan) => plan.id === selected.dataset.planId);
+    const visibleCount = Math.max(20, Math.ceil((selectedIndex + 1) / 20) * 20);
+    expect(compareButtons().map(button => button.dataset.planId)).toEqual(rows.slice(0, visibleCount).map((plan: Plan) => plan.id));
     if (query === "Claude") expect(document.activeElement).toBe(selected);
     else {
       expect(selected.isConnected).toBe(false);

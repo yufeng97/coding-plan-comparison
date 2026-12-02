@@ -63,14 +63,13 @@ export default defineConfig({
         entryFileNames: "js/[name]-[hash].js",
         chunkFileNames: "js/[name]-[hash].js",
         assetFileNames: assetFileName,
-        /* 合并首屏公共模块，减少碎片分包导致的 Brotli 词典损失；异步视图、动态/来源数据与维护模块保持独立按需加载。 */
+        /* 合并首屏模块到单一主块，消除跨 chunk 的 Brotli 词典损失；异步视图、动态/来源数据与维护模块保持独立按需加载。 */
         codeSplitting: {
           includeDependenciesRecursively: false,
           groups: [
             {
-              name: "shared",
-              minShareCount: 2,
-              test: /[\\/](?:node_modules[\\/]@?vue|src[\\/](?:generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/]guide-only-tier-advice)|state|browser|application[\\/](?!maintenance)))/,
+              name: "app",
+              test: /[\\/](?:node_modules[\\/]@?vue|src[\\/](?:App\.vue|components[\\/](?!SourceLink|PlanLinks)|layouts[\\/]|composables[\\/]|sections[\\/](?:picker[\\/](?!PickerTierGuidePanel)|pricing[\\/]|compare[\\/]|calculator[\\/]|site[\\/](?!SiteSources)|DeferredSection|deferred-sections)|generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/]guide-only-tier-advice)|state|browser|application[\\/](?!maintenance)))/,
               priority: 10,
             },
           ],

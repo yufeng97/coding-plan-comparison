@@ -54,8 +54,8 @@ test("shows the $500 and $200 Codex decisions even outside the active region and
 test.each([
   {
     vendor: "Google",
-    personal: ["plan-0233", "plan-0016", "plan-0236", "plan-0017", "plan-0018", "plan-0019"],
-    seats: ["plan-0234", "plan-0235"],
+    personal: ["plan-0243", "plan-0016", "plan-0246", "plan-0017", "plan-0018", "plan-0019"],
+    seats: ["plan-0244", "plan-0245"],
     legacy: ["plan-0021", "plan-0022"],
     excluded: ["plan-0020"],
   },
