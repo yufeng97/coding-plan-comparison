@@ -69,7 +69,7 @@ export default defineConfig({
           groups: [
             {
               name: "app",
-              test: /[\\/](?:node_modules[\\/]@?vue|src[\\/](?:App\.vue|components[\\/](?!SourceLink|PlanLinks)|layouts[\\/]|composables[\\/]|sections[\\/](?:picker[\\/](?!PickerTierGuidePanel)|pricing[\\/]|compare[\\/]|calculator[\\/]|site[\\/](?!SiteSources)|DeferredSection|deferred-sections)|generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/]guide-only-tier-advice)|state|browser|application[\\/](?!maintenance)))/,
+              test: /(?:vite\/preload-helper|plugin-vue:export-helper|[\\/](?:node_modules[\\/]@?vue|src[\\/](?:App\.vue|components[\\/](?!SourceLink\.vue|PlanLinks)|layouts[\\/]|composables[\\/]|sections[\\/](?:picker[\\/](?!PickerTierGuidePanel)|pricing[\\/]|compare[\\/]|calculator[\\/]|follow[\\/](?:PlanHistory|ChangeCard)|site[\\/](?!SiteSources)|DeferredSection|deferred-sections)|generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/]guide-only-tier-advice)|state|browser|application[\\/](?!maintenance))))/,
               priority: 10,
             },
           ],
