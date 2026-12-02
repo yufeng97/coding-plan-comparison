@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "items": [
     {
+      "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "publishedAt": "2026-12-02T17:00:00.000Z",
+      "source": "Google Gemini 模型公告"
+    },
+    {
+      "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+      "url": "https://mistral.ai/news/glm-5-4/",
+      "publishedAt": "2026-12-02T05:19:19.000Z",
+      "source": "Mistral 官方发布博客"
+    },
+    {
       "title": "Automation and more in GitHub Copilot for JetBrains",
       "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
       "publishedAt": "2026-11-30T19:59:59.000Z",
