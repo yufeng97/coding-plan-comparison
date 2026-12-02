@@ -84,6 +84,11 @@ export function cancelPendingSectionNavigation() {
     stopActiveNavigationTracking = null;
 }
 
+/** 当前章节导航版本号：供回到顶部保护判断之后是否又发起了新的章节导航。 */
+export function sectionNavigationToken() {
+    return sectionNavigationVersion;
+}
+
 export function navigateToSection(hash: string, updateHistory: boolean = true, moveFocus: boolean = true, allowInitialLayout: boolean = false) {
     stopActiveNavigationTracking?.();
     stopActiveNavigationTracking = null;

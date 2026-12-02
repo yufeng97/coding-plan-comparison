@@ -657,3 +657,79 @@ test("后退保留keyed方案节点且不触发focusin，前进清焦时仍找�
     page.healthy();
   }
 });
+
+test("初始锚点载入期间回到顶部会抵御延迟锚点回拉，用户滚动或新导航后立即放手", async () => {
+  let finishFonts = () => {};
+  const fontsReady = new Promise<void>((resolve) => { finishFonts = resolve; });
+  const page = await openPage({ url: "/index.html#s4", fontsReady, animationFrames: true });
+  const scrollCalls: (ScrollToOptions | undefined)[] = [];
+  const originalScrollTo = window.scrollTo;
+  const originalReadyState = Object.getOwnPropertyDescriptor(Document.prototype, "readyState");
+  const originalMatchMedia = window.matchMedia;
+  window.matchMedia = ((media: string) => ({
+    matches: media.includes("prefers-reduced-motion"), media, onchange: null,
+    addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => true,
+  })) as typeof window.matchMedia;
+  window.scrollTo = ((options?: ScrollToOptions | number, y?: number) => {
+    const opt = typeof options === "number" ? { top: y ?? 0 } : options;
+    scrollCalls.push(opt);
+    window.scrollY = opt?.top ?? 0;
+  }) as typeof window.scrollTo;
+  Object.defineProperty(document, "readyState", { configurable: true, get: () => "interactive" });
+  try {
+    page.byId("s4").getBoundingClientRect = () => ({ top: 68 }) as DOMRect;
+    page.byId("dynamics").getBoundingClientRect = () => ({ top: 5000 }) as DOMRect;
+    window.scrollY = 9910;
+    page.fireWindow("scroll");
+    vi.advanceTimersByTime(20);
+
+    fire(page.byId("toTop"), "click");
+    assert.equal(window.scrollY, 0, "点击回到顶部立即归零");
+    assert.equal(document.activeElement, document.querySelector(".hero h1"));
+
+    /* 模拟 WebKit 在程序化 scrollTo(0) 后的下一帧或 load 时把视口再次拉回原锚点。 */
+    window.scrollY = 9910;
+    page.fireWindow("scroll");
+    assert.equal(window.scrollY, 0, "载入期间非用户回拉应立即补回页首");
+
+    /* 晚到的字体就绪不会把视口按旧的阅读锚点拉回原章节。 */
+    finishFonts();
+    await page.settle();
+    assert.equal(window.scrollY, 0, "字体就绪后保持在页首");
+
+    /* 模拟 load 后延迟锚点再次拉回，随后在 load 下一帧撤除保护。 */
+    window.scrollY = 9910;
+    page.fireWindow("load");
+    vi.advanceTimersByTime(20);
+    assert.equal(window.scrollY, 0, "load 阶段的延迟回拉也应补回页首");
+
+    /* load 稳定后用户手动滚动不得被拉回。 */
+    window.scrollY = 600;
+    page.fireWindow("scroll");
+    assert.equal(window.scrollY, 600, "load 完成后不再干涉后续滚动");
+
+    /* 再次在载入期间回到顶部：一旦用户滚轮滚动，保护必须立即退出。 */
+    fire(page.byId("toTop"), "click");
+    assert.equal(window.scrollY, 0);
+    page.fireWindow("wheel");
+    window.scrollY = 500;
+    page.fireWindow("scroll");
+    assert.equal(window.scrollY, 500, "用户滚轮后不再拉回页首");
+
+    /* 再次在载入期间回到顶部：发起新章节导航时保护同样立即退出。 */
+    fire(page.byId("toTop"), "click");
+    assert.equal(window.scrollY, 0);
+    page.runtime.navigateToSection("#table", false, false);
+    window.scrollY = 1200;
+    page.fireWindow("scroll");
+    assert.equal(window.scrollY, 1200, "新章节导航开始后不再拉回页首");
+
+    assert.ok(scrollCalls.length >= 4);
+    page.healthy();
+  } finally {
+    window.scrollTo = originalScrollTo;
+    window.matchMedia = originalMatchMedia;
+    if (originalReadyState) Object.defineProperty(document, "readyState", originalReadyState);
+    else delete (document as { readyState?: string }).readyState;
+  }
+});
