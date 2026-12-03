@@ -6,7 +6,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { publicBenchmarkConfiguration, publicBenchmarkDate, publicChartAxisName, publicChartFamily, publicCostText, publicModelDisplayName, publicModelPlans, publicNewerVersion, publicScoreText, publicUncertaintyLabel } from "@domain/benchmarks";
 import { esc } from "@domain/core";
 import { publicBenchmarkChartState, publicBenchmarkState } from "@state/maintenance";
-import { axisStyle, chartAxisLabel, chartCache, deferChartRender, makeChart, markChartsForResize, PAL, tipStyle } from "@browser/charts/host";
+import { axisStyle, chartAxisLabel, deferChartRender, makeChart, markChartsForResize, PAL, tipStyle } from "@browser/charts/host";
 import { downloadCsvText, downloadTextFile, focusTableControl } from "@browser/interaction";
 import { benchmarkData, publicBenchmarkData } from "@browser/maintenance-data";
 import { optionalDataLoaded } from "@browser/optional-data";
@@ -142,8 +142,7 @@ async function renderChart() {
     animation: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     textStyle: { fontFamily: PAL.sans },
     grid: { left: 8, right: cost ? 78 : 64, top: 12, bottom: 46, containLabel: true },
-    // Fixed positioning keeps wrapped tooltips out of WebKit's chart scroll extent.
-    tooltip: { ...tipStyle(host, true), extraCssText: "position: fixed; max-width: min(420px, calc(100vw - 24px)); box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; z-index: 2000;", trigger: "item", formatter: (item: ChartItem) => {
+    tooltip: { ...tipStyle(host), trigger: "item", formatter: (item: ChartItem) => {
       const r = shown[item.dataIndex]; if (!r) return "";
       return `<b>#${r.rank} ${esc(publicModelDisplayName(r.model))}</b><br/>${esc(benchmark.name)} · ${esc(benchmark.metric)}：${esc(publicScoreText(r.score, benchmark.unit))}<br/>${esc(publicBenchmarkConfiguration(r))}<br/>每任务成本：${esc(publicCostText(r.costUSD))}<br/>${esc(r.uncertainty || "置信区间未公布")}`;
     } },
@@ -158,22 +157,12 @@ async function renderChart() {
 }
 /* 导航、主题和尺寸变化通过共享绘图入口通知组件。 */
 watch([chartRows, costMetric, () => state.mode], renderChart);
-function hideTooltip() {
-  const section = chartHost.value?.closest<HTMLElement>(".section");
-  if (section?.hidden) return;
-  const chart = chartCache.chartPublicBenchmark;
-  if (chart) chart.dispatchAction({ type: "hideTip" });
-}
 onMounted(() => {
   publicBenchmarkHooks.renderChart = renderChart;
-  window.addEventListener("scroll", hideTooltip, { capture: true, passive: true });
-  window.addEventListener("resize", hideTooltip, { passive: true });
   if (optionalDataLoaded("benchmark")) void renderChart();
 });
 onBeforeUnmount(() => {
   publicBenchmarkHooks.renderChart = null;
-  window.removeEventListener("scroll", hideTooltip, { capture: true });
-  window.removeEventListener("resize", hideTooltip);
   clearTimeout(searchTimer);
 });
 

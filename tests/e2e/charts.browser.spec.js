@@ -216,6 +216,16 @@ test("resize跳过同尺寸画布，切子标签后同步窄屏尺寸且图例�
   await page.locator("#chartApi").scrollIntoViewIfNeeded();
   await expect.poll(() => page.evaluate(`${chartOf("chartApi")}.getWidth() === document.getElementById('chartApi').clientWidth`)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.mouse.move(0, 0);
+  await page.evaluate(`${chartOf("chartApi")}.dispatchAction({type:'showTip',seriesIndex:1,dataIndex:0})`);
+  const tooltip = page.locator("#chartApi > div").filter({ hasText: "输入：" });
+  await expect(tooltip).toBeVisible();
+  const bounds = await tooltip.boundingBox();
+  expect(bounds.x).toBeGreaterThanOrEqual(0);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(375);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
+  await page.evaluate(() => scrollBy({ top: 32, behavior: "instant" }));
+  await expect(tooltip).toBeHidden();
   await page.locator('[data-explore-tab="s1"]').click();
   await expect.poll(() => page.evaluate(`${chartOf("chartPersonal")}.getWidth() === document.getElementById('chartPersonal').clientWidth`)).toBe(true);
   await page.locator('[data-explore-tab="s4"]').click();

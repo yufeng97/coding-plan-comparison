@@ -124,6 +124,13 @@ export function chartAxisLabel(hostEl: HTMLElement, fontSize: number = 12.5, mea
 
 /** 图表 id → ECharts 实例。 */
 export const chartCache: Record<string, EChartsType> = {};
+const positionedTooltips = new Set<string>();
+
+function hidePositionedTooltips() {
+    for (const id of positionedTooltips)
+        chartCache[id]?.dispatchAction({ type: "hideTip" });
+    positionedTooltips.clear();
+}
 
 /** 应用层注入的图表交互回调（保持 browser → application 分层单向依赖）。 */
 export const chartHooks: { onPlanClick?: (planId: string) => void } = {};
@@ -138,6 +145,7 @@ export const queuedChartRenders = new Map<string, () => void>();
 const queuedChartRequests = new Map<string, { host: HTMLElement }>();
 
 export function releaseChart(id: string) {
+    positionedTooltips.delete(id);
     queuedChartRenders.delete(id);
     queuedChartRequests.delete(id);
     if (chartCache[id]) {
@@ -344,7 +352,9 @@ export function bindChartResize(renderers: Record<string, () => void>) {
     if (resizeBound)
         return;
     resizeBound = true;
+    window.addEventListener("scroll", hidePositionedTooltips, { capture: true, passive: true });
     window.addEventListener("resize", () => {
+        hidePositionedTooltips();
         markChartsForResize();
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => resizeVisibleCharts(registeredRenderers), 150);
@@ -409,16 +419,17 @@ export function axisStyle() {
     };
 }
 
-export function tipStyle(hostEl: HTMLElement, viewportFixed: boolean = false) {
+export function tipStyle(hostEl: HTMLElement) {
     return {
         backgroundColor: PAL.tipBg,
         borderColor: PAL.tipBorder,
         borderWidth: 1,
         textStyle: { color: PAL.tipText, fontSize: 12.5, fontFamily: PAL.sans },
-        // 随图表所属标签收起，避免旧提示坐标撑高切换后的页面。
+        // 节点随所属标签收起。使用视口坐标，避免 WebKit 把换行提示框的旧宽度计入图表滚动范围。
         appendToBody: false,
-        extraCssText: "max-width: min(420px, calc(100vw - 24px)); white-space: normal; overflow-wrap: anywhere; z-index: 2000;",
+        extraCssText: "position: fixed; max-width: min(420px, calc(100vw - 24px)); box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; z-index: 2000;",
         position(point: number[], _params: unknown, _el: unknown, _rect: unknown, size: { contentSize: number[] }) {
+            positionedTooltips.add(hostEl.id);
             const box = hostEl.getBoundingClientRect();
             const bw = Math.min(size.contentSize[0] || 280, window.innerWidth - 24);
             const bh = size.contentSize[1] || 72;
@@ -436,7 +447,7 @@ export function tipStyle(hostEl: HTMLElement, viewportFixed: boolean = false) {
                 y = 8;
             if (y + bh > window.innerHeight - 8)
                 y = Math.max(8, window.innerHeight - bh - 8);
-            return viewportFixed ? [x, y] : [x - box.left, y - box.top];
+            return [x, y];
         },
     };
 }
