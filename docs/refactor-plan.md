@@ -13,7 +13,7 @@
 | 额度与 API 口径（基线稳定） | 已有 `METRICS_RAW`/`ESTIMATES`、`referenceOnly` 标记与本地 `ccusage`/日志解析 | 同一额度记录继续收口原始值、可比值与不可换算原因。[额度计算](../src/domain/metrics.ts) · [来源口径](../src/domain/provenance.ts) |
 | 公开评测与厂商指标（已增强） | 已接入五大公共榜单与 9 家厂商官方模型指标（`model-reports.json` / `PublishedModelReports`） | 构建模型版本反向索引与可分享 `?modelId=…#benchmarks` 详情入口。[正式成绩快照](../data/benchmarks/public-results.json) · [评测视图](../src/sections/benchmarks/PublicBenchmarks.vue) |
 | 新闻采集与自动上线（轨道 A 已通） | 轨道 A（`auto-merge-news.yml` + `curated.json` + `decisions.json`）已实现纯新闻自动校验合并上线；xAI 定价域名已迁至 `docs.grok.com` | 为精选补受影响 `planIds`/`modelIds` 与复核关闭回链，并对精选超 100 条做长期归档。[精选校验](../scripts/news/validate-curated.js) · [官方索引](../scripts/news/official-index.js) |
-| 页面入口、视觉与 CI 门禁 | 五大主入口与两个辅助入口采用统一字体与暖灰绿主题。推荐卡先展示实付与理由，选中态有独立配色，分享锚点为子标签留出空间。工具预算测试按入口文件定位依赖组 | 在远程 Linux CI 验证同一改动，并在采集环境核对 xAI 新地址的实际抓取与价格解析。[样式入口](../src/styles/index.css) · [项目说明](../README.md) |
+| 页面入口、视觉与 CI 门禁 | 五大主入口与两个辅助入口采用统一字体与暖灰绿主题。推荐卡先展示实付与理由，选中态有独立配色，分享锚点为子标签留出空间。工具预算测试按入口文件定位依赖组 | 跨平台整站回归随主分支 CI 执行。变更外部地址时，继续在实际采集环境单独复验网络获取与解析。[样式入口](../src/styles/index.css) · [项目说明](../README.md) |
 
 ## 2. 数据由谁维护，页面读什么
 
@@ -63,7 +63,7 @@
 |---|---|---|---|
 | M0 · 固定基线 | 已完成 | 记录实施基线并固定推荐条件、典型额度、分享链接与预渲染产物回归样例 | 相同快照可稳定重放原结果，明确区分意图调整与回归差异 |
 | M1 · 选购一致性与五大视图（R1–R3） | 已完成 | 重构五大任务视图与四路推荐引擎，通过 `pickerDefault` 统一路线卡、摘要与计算器默认项；接入厂商官方模型指标 | 修改偏好或协议后，首页、复制摘要与计算器默认项一致；API 对照与可购买首选清楚分开 |
-| M1.5 · 视觉规范与 CI 验证 | 本地验收通过，远程结果见 CI；采集待验 | 沉静灰绿双主题、双轨字体、手机首屏结论与可读选中态。子导航完成挂载后对齐，保留键盘焦点与主动滚动。评测区间、维护事实哈希和体积依赖组均有独立回归 | Windows 标准测试、构建预算及 Chromium / Firefox / WebKit 全套回归；375、390、768、1440px 亮暗主题的五个主入口、两个辅助入口和两类弹窗。Linux 与 Windows 结果按提交 SHA 查看[主分支 CI](https://github.com/yufeng97/coding-plan-comparison/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)。xAI 端到端采集由实际作业验收 |
+| M1.5 · 视觉规范与 CI 验证 | 本地与采集环境通过，整站远程结果按提交查阅 | 沉静灰绿双主题、双轨字体、手机首屏结论与可读选中态。子导航完成挂载后对齐，保留键盘焦点与主动滚动。评测区间、维护事实哈希和体积依赖组均有独立回归 | Windows 标准测试、构建预算及 Chromium / Firefox / WebKit 全套回归；375、390、768、1440px 亮暗主题的五个主入口、两个辅助入口和两类弹窗。Linux 与 Windows 结果按提交 SHA 查看[主分支 CI](https://github.com/yufeng97/coding-plan-comparison/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)。xAI 采集环境的复验见下文 |
 | M2 · 串起实体和证据（R2、R4、R6） | 待推进 | 建立小批已审核的模型与权益显式映射，接入 `?modelId=…#benchmarks` 详情跳转与差异报告 | 双向走通「套餐 → 模型版本 → 榜单 → 可购档位」，未知版本停在家族说明并给出原因 |
 | M3 · 每日动态闭环（R5、R6） | 待推进 | 补全批次健康公开摘要、精选 `planIds`/`modelIds` 关联、复核回链与历史归档 | 从一条额度新闻定位受影响端点、档位与核价闭环；缺报、重复、源失败均能重放 |
 | M4 · 扩大覆盖（R7、R8） | 待推进 | 逐厂商迁移权益与模型规格，加入端点差异、团队席位池与共享池计算、模型关注订阅 | 发布覆盖率与未知字段清单，用户可导出复算模型页与团队席位成本差 |
@@ -74,7 +74,7 @@
 
 **跨平台复验。** 首次推送后，Windows 通过全套检查；Linux WebKit 在 API 图表从桌面缩至 375px 后出现整页横向溢出。画布已缩到 329px，长提示框仍使页面的滚动宽度达到 644px。图表现共用视口定位，并在滚动或缩放时收起提示。浏览器回归同时检查提示框边缘与页面宽度。[首次推送的 CI](https://github.com/yufeng97/coding-plan-comparison/actions/runs/47054340995)
 
-**采集环境。** 本机通过系统网络获取 xAI 新定价页，以仓库的 `auditFeed` 核对 5 档，价格与目录一致。Node 采集器在本机直连时于 TLS 握手前报告 `ECONNRESET`，需由实际采集作业确认网络链路。
+**采集环境。** 本机通过系统网络获取 xAI 新定价页，以仓库的 `auditFeed` 核对 5 档，价格与目录一致。Node 采集器在本机直连时于 TLS 握手前报告 `ECONNRESET`，随后在与每日作业相同的 Ubuntu Runner 和 Node 22 下，以仓库的网络模块直连并执行真实核价。5 档全部匹配，价格差异为零。本次为单一来源的只读复验。[采集环境运行记录](https://github.com/yufeng97/coding-plan-comparison/actions/runs/47056799586)
 
 接下来建议优先推进 M2 的小批模型权益显式映射与 `?modelId=…` 跳转验证，使「推荐 → 榜单 → 模型版本 → 可购档位」形成完整双向闭环。
 
