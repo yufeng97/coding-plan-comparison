@@ -2,22 +2,23 @@
 .free-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-bottom: 20px; }
 .free-card {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px 18px; transition: border-color .18s; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column;
+  padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-card); transition: border-color .18s ease, box-shadow .18s ease;
 }
-.free-card:hover { border-color: var(--line-strong); }
+.free-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-hover); }
 .free-card .fc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .free-card .fc-vendor { font-size: 14.5px; font-weight: 800; color: var(--ink); }
 .fc-cost { color: var(--ink); font-weight: 700; margin: 6px 0; }
-.checked-date { display: inline-block; margin-left: 10px; font-size: 11px; color: var(--muted); }
-.free-card .fc-plan { font: 600 12px var(--mono); color: var(--muted); }
-.free-card .fc-region { font: 600 10.5px var(--mono); padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line-strong); color: var(--faint); }
+.checked-date { display: inline-block; margin-left: 10px; font-size: 12px; color: var(--muted); }
+.free-card .fc-plan { font: 600 12px var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); }
+.free-card .fc-region { font: 600 12px var(--sans); padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line-strong); color: var(--faint); }
 .free-card .fc-quota { margin-top: 9px; font-size: 13px; color: var(--text); line-height: 1.6; }
 .free-card .fc-quota b { color: var(--green); }
 .free-card .fc-tools { margin-top: 5px; font-size: 12px; color: var(--faint); }
 .free-card .fc-badges { margin-top: 2px; }
 .free-card .fc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.free-card .fc-actions .chip { font-size: 11.5px; padding: 4px 8px; }
-.free-card .fc-link { display: inline-block; margin-top: 9px; font: 600 11.5px var(--mono); color: var(--muted); }
+.free-card .fc-actions .chip { font-size: 12px; padding: 4px 8px; }
+.free-card .fc-link { display: inline-block; margin-top: 9px; font: 600 12px var(--sans); color: var(--muted); }
 .free-card .fc-link:hover { color: var(--accent); }
 .fc-footer { margin-top: auto; padding-top: 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
 .free-search { min-width: min(100%, 190px); }
@@ -35,11 +36,11 @@
 td.td-vendor { color: var(--ink); font-weight: 700; white-space: nowrap; }
 .plan-name { white-space: nowrap; }
 .td-trust { white-space: nowrap; font-size: 12px; }
-.td-trust .sub { display: block; margin-top: 4px; font-size: 11px; }
+.td-trust .sub { display: block; margin-top: 4px; font-size: 12px; }
 td.td-plan { color: var(--ink); white-space: normal; }
-.money-value, td.td-price, .cost-scenario-results td { color: var(--gold); font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+.money-value, td.td-price, .cost-scenario-results td { color: var(--price-ink); font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 600; font-synthesis-weight: none; }
 td.td-price { white-space: nowrap; font-size: 12.5px; }
-td.td-price .sub { color: var(--faint); font-weight: 400; }
+td.td-price .sub { color: var(--faint); font-family: var(--sans); font-weight: 400; }
 .td-quota { min-width: 260px; max-width: 380px; }
 .td-models, .td-note { min-width: 160px; max-width: 260px; }
 .region-cn { color: var(--muted); white-space: nowrap; }
@@ -70,21 +71,21 @@ td.td-price .sub { color: var(--faint); font-weight: 400; }
 /* 首列覆盖横滚内容：透明行色必须叠在不透明面板上，悬停也保留底层。 */
 #metricsTable tbody tr:hover td:first-child { background: linear-gradient(var(--row-hover), var(--row-hover)), var(--panel); }
 .metrics-vendor { color: var(--ink); }
-.metrics-plan { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.metrics-plan { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .table-sort-hint { color: var(--muted); font-size: 12px; }
-td.tps-cell { color: var(--faint); font-size: 11.5px; font-family: var(--mono); }
-td.model-cell { color: var(--accent-2); font-size: 11.5px; }
+td.tps-cell { color: var(--faint); font-size: 12px; font-family: var(--mono); font-synthesis-weight: none; }
+td.model-cell { color: var(--accent-2); font-size: 12px; }
 #metricsTable td.model-cell { min-width: 140px; max-width: 240px; white-space: normal; overflow-wrap: anywhere; }
-.model-price { display: block; max-width: 220px; margin-top: 2px; color: var(--faint); font-size: 10.5px; line-height: 1.5; white-space: normal; }
+.model-price { display: block; max-width: 220px; margin-top: 2px; color: var(--faint); font-size: 12px; line-height: 1.5; white-space: normal; }
 .model-price > span { white-space: nowrap; }
-.model-reference-note { color: var(--faint); font-size: 10px; }
-td.tok-cell { color: var(--muted); font-weight: 600; font-family: var(--mono); font-size: 12px; }
+.model-reference-note { color: var(--faint); font-size: 12px; }
+td.tok-cell { color: var(--muted); font-weight: 600; font-family: var(--mono); font-size: 12px; font-synthesis-weight: none; }
 td.val-cell { font-size: 12px; }
-td.rate-cell { font-weight: 700; font-size: 12.5px; font-family: var(--mono); }
+td.rate-cell { font-weight: 600; font-size: 12.5px; font-family: var(--mono); font-synthesis-weight: none; }
 .rate-hi { color: var(--green); }
 .rate-mid { color: var(--gold); }
 .rate-lo { color: var(--red); }
-.ver-tag { display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 700; font-family: var(--mono); }
+.ver-tag { display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; font-family: var(--sans); }
 .ver-v3 { background: var(--cat-tool-soft); color: var(--cat-tool-text); }
 .ver-v2 { background: var(--cat-cloud-soft); color: var(--cat-cloud-text); }
 .ver-na { background: var(--ver-na-bg); color: var(--faint); }
@@ -93,13 +94,13 @@ td.rate-cell { font-weight: 700; font-size: 12.5px; font-family: var(--mono); }
 .est-row td { background: var(--surface); }
 .est-row:hover td { background: var(--row-hover); }
 .est-badge {
-  display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 10px;
-  font-family: var(--mono); background: var(--ver-na-bg); color: var(--faint); vertical-align: 1px;
+  display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 12px;
+  font-family: var(--sans); background: var(--ver-na-bg); color: var(--faint); vertical-align: 1px;
 }
-.prov-cell { font-size: 11px; color: var(--faint); }
+.prov-cell { font-size: 12px; color: var(--faint); }
 .conf {
   display: inline-block; padding: 1px 6px; border-radius: 4px;
-  font-size: 10px; margin-right: 5px; font-weight: 700; font-family: var(--mono);
+  font-size: 12px; margin-right: 5px; font-weight: 600; font-family: var(--sans);
 }
 .conf-hi { background: var(--cat-tool-soft); color: var(--cat-tool-text); }
 .conf-mid { background: var(--cat-cloud-soft); color: var(--gold); }
@@ -131,7 +132,7 @@ table.is-empty thead { display: none; }
 
 /* 排行明细表 */
 #rankDetailTable { min-width: 640px; }
-.cost-value { font-family: var(--mono); font-weight: 800; }
+.cost-value { font-family: var(--mono); font-weight: 600; font-synthesis-weight: none; }
 /* 没有对应额度的单元格（credits 制、按量参照行等）。 */
 .token-empty { color: var(--faint); }
 
@@ -164,12 +165,12 @@ table.is-empty thead { display: none; }
 #tokenInsight { display: flex; flex-direction: column; gap: 16px; }
 .token-insight-list { max-height: 600px; overflow: auto; min-height: 0; flex: none; }
 .token-insight-note { margin: 0; flex: none; }
-.token-insight-meta { display: block; color: var(--muted); font-size: 11px; font-family: var(--sans); font-weight: 400; }
+.token-insight-meta { display: block; color: var(--muted); font-size: 12px; font-family: var(--sans); font-weight: 400; }
 
 /* ---------- 窄屏（≤767px）：数据表与额度表改为卡片 ---------- */
 @media (max-width: 767px) {
   #tableColsToggle { display: inline-block; }
-  /* 保留排序表头操作，记录改为手机卡片，关键价格无需横向滚动。 */
+  /* 窄屏已分页，卡片按真实高度排版，避免进入视口时推走下方的分页按钮。 */
   .table-wrap:has(#planTable), .metrics-wrap { overflow: visible; max-height: none; border: 0; background: transparent; content-visibility: visible; contain-intrinsic-size: none; }
   #planTable, #metricsTable, #metricsTable.is-compact { display: block; min-width: 0; width: 100%; font-size: 12px; }
   #planTable thead, #metricsTable thead { display: block; margin-bottom: 12px; }
@@ -182,7 +183,7 @@ table.is-empty thead { display: none; }
   #planTable tbody tr, #metricsTable tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; padding: 12px; background: var(--panel); gap: 10px 12px; }
   #planTable tbody td, #metricsTable tbody td, #metricsTable tbody td:first-child,
   #planTable tbody .td-vendor, #planTable tbody .td-plan, #metricsTable td.model-cell { display: block; position: static; width: auto; max-width: none; min-width: 0; border: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; background: transparent; box-shadow: none; text-align: left; }
-  #planTable tbody td::before, #metricsTable tbody td::before { content: attr(data-label); display: block; color: var(--faint); font-weight: 400; font-family: var(--sans); font-size: 10px; margin-bottom: 4px; }
+  #planTable tbody td::before, #metricsTable tbody td::before { content: attr(data-label); display: block; color: var(--faint); font-weight: 400; font-family: var(--sans); font-size: 12px; margin-bottom: 4px; }
   #planTable td[data-column="plan"], #planTable td[data-column="quota"], #planTable td[data-column="url"],
   #metricsTable td[data-column="plan"], #metricsTable td[data-column="model"], #metricsTable td[data-column="prov"] { grid-column: 1 / -1; }
   #planTable td[data-column="vendor"], #planTable td[data-column="plan"] { font-size: 14px; }
@@ -194,12 +195,6 @@ table.is-empty thead { display: none; }
   #metricsTable .model-price, #metricsTable td.model-cell { max-width: none; }
 }
 
-/* 手机按卡片占位，行数随分页和筛选变化。首次使用近似内容高度，读过的行复用实测高度。 */
-@media screen and (max-width: 767px) {
-  #planTable:not(.is-empty) tbody tr { content-visibility: auto; contain-intrinsic-block-size: auto 28rem; }
-  #metricsTable:not(.is-empty) tbody tr { content-visibility: auto; contain-intrinsic-block-size: auto 18rem; }
-}
-
 /* ---------- 排行分组、额度表说明与免费入口筛选 ---------- */
 #rankDetailTable tr.rank-divider th { padding: 10px 12px 6px; color: var(--muted); font-weight: 700; background: var(--panel); border-top: 2px solid var(--line-strong); }
 .metrics-legend { margin-top: 8px; }
@@ -208,7 +203,7 @@ table.is-empty thead { display: none; }
 .token-insight-count { margin: -4px 0 8px; color: var(--faint); font-size: 12px; }
 .filter-dimensions {
   display: flex; align-items: stretch; width: 100%; padding: 12px 16px;
-  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow-card);
 }
 .filter-dimensions > * { display: grid; align-content: start; gap: 6px; min-width: 0; }
 .filter-dimensions > * + * { margin-inline-start: 20px; padding-inline-start: 20px; border-inline-start: 1px solid var(--line-strong); }

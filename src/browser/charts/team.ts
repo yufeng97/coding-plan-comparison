@@ -23,8 +23,9 @@ export function renderTeamChart() {
     }));
     chart.setOption({
         backgroundColor: "transparent",
+        textStyle: { fontFamily: PAL.sans },
         /* 数据被筛空时给出占位标题，而不是一块空白画布 */
-        ...(rows.length ? {} : { title: { text: "暂无可对比的团队/企业档", left: "center", top: "middle", textStyle: { color: PAL.dim, fontSize: 13, fontWeight: 500 } } }),
+        ...(rows.length ? {} : { title: { text: "暂无可对比的团队/企业档", left: "center", top: "middle", textStyle: { color: PAL.dim, fontSize: 13, fontWeight: 500, fontFamily: PAL.sans } } }),
         tooltip: {
             trigger: "item", ...tipStyle(el),
             formatter: (d: { data: PlanBar }) => {

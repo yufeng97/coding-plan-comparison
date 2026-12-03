@@ -34,17 +34,17 @@
 #publicBenchmarkTable td { vertical-align: top; min-width: 110px; }
 #publicBenchmarkTable td.public-score-cost { min-width: 175px; max-width: 250px; }
 #publicBenchmarkTable td.public-model-plans-cell { min-width: 230px; max-width: 320px; }
-.public-score-rank { font-family: var(--mono); color: var(--muted); }
-.public-score-value { font: 600 17px var(--mono); color: var(--accent); white-space: nowrap; }
-.public-score-config { display: block; color: var(--muted); font: 400 11.5px/1.7 var(--sans); margin-top: 6px; overflow-wrap: anywhere; white-space: normal; }
-.public-score-more { font: 400 11.5px/1.7 var(--sans); color: var(--muted); margin-top: 7px; }
+.public-score-rank { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.public-score-value { font: 600 17px var(--mono); font-variant-numeric: tabular-nums; font-synthesis-weight: none; color: var(--accent); white-space: nowrap; }
+.public-score-config { display: block; color: var(--muted); font: 400 12px/1.7 var(--sans); margin-top: 6px; overflow-wrap: anywhere; white-space: normal; }
+.public-score-more { font: 400 12px/1.7 var(--sans); color: var(--muted); margin-top: 7px; }
 .public-score-more summary { cursor: pointer; color: var(--accent); }
-.public-score-more p { font-size: 11.5px; margin: 8px 0; line-height: 1.7; }
+.public-score-more p { font-size: 12px; margin: 8px 0; line-height: 1.7; }
 #contributorBenchmarkTools > .maintenance-panel { margin: 14px 0; }
 
 /* 分数不确定区间与模型对应的套餐 */
-.public-score-uncertainty { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 400; white-space: normal; }
-.public-model-plans { font-size: 11px; font-weight: 400; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+.public-score-uncertainty { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 400; white-space: normal; }
+.public-model-plans { font-size: 12px; font-weight: 400; line-height: 1.7; margin-top: 8px; color: var(--muted); }
 .public-model-plans-cell > .public-model-plans:first-child { margin-top: 0; }
 .public-model-plans a { text-decoration: underline; text-underline-offset: 3px; }
 .public-model-plans summary { cursor: pointer; }
@@ -76,5 +76,5 @@
     display: block; min-width: 0; max-width: none; padding: 0; border: 0; background: transparent; overflow-wrap: anywhere;
   }
   #publicBenchmarkTable tbody th, #publicBenchmarkTable td.public-model-plans-cell, #publicBenchmarkTable td.public-score-source { grid-column: 1 / -1; }
-  #publicBenchmarkTable tbody td::before { content: attr(data-label); display: block; color: var(--faint); font-size: 10px; margin-bottom: 3px; }
+  #publicBenchmarkTable tbody td::before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; margin-bottom: 3px; }
 }

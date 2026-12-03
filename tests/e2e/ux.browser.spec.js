@@ -245,8 +245,19 @@ test("评测显示合理精度和来源区间，未公布区间单独说明", as
   await expect(first.locator("td").nth(2)).toHaveText(top.costUSD == null ? "未公布" : "$" + Number(top.costUSD.toFixed(2)));
   const uncertainty = first.locator(".public-score-uncertainty");
   await expect(uncertainty).toBeVisible();
-  await expect(uncertainty).toContainText("来源区间");
-  await expect(uncertainty).toHaveAttribute("title", top.uncertainty);
+  if (top.uncertainty) await expect(uncertainty).toHaveAttribute("title", top.uncertainty);
+  expect(await page.locator("#publicBenchmarkBody").innerText()).not.toMatch(/74\.115|4\.4291/);
+  /* 带数值区间的协议：切换后验证「来源区间」显示、合理精度截断与完整区间提示 */
+  const rangeRe = /([\d.]+)%?\s*[–—-]\s*([\d.]+)%/;
+  const rangedProtocol = BENCHMARKS.public.benchmarks.find((benchmark) => rangeRe.test(topScore(benchmark.id)?.uncertainty || ""));
+  if (!rangedProtocol) throw new Error("缺少含数值区间的评测协议");
+  await page.locator("#publicBenchmarkFamily").selectOption(rangedProtocol.family);
+  await page.locator("#publicBenchmarkSelect").selectOption(rangedProtocol.id);
+  const rangedTop = topScore(rangedProtocol.id);
+  const rangedFirst = page.locator("#publicBenchmarkBody tr").first();
+  const rangedUncertainty = rangedFirst.locator(".public-score-uncertainty");
+  await expect(rangedUncertainty).toContainText("来源区间");
+  await expect(rangedUncertainty).toHaveAttribute("title", rangedTop.uncertainty);
   expect(await page.locator("#publicBenchmarkBody").innerText()).not.toMatch(/74\.115|4\.4291/);
   /* 来源没有公布区间的成绩：经页面筛选到该行 */
   const plain = BENCHMARKS.public.scores.find((score) => !score.uncertainty);

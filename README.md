@@ -7,7 +7,7 @@
 - 主站：[coding-plan-comparison-tau.vercel.app](https://coding-plan-comparison-tau.vercel.app/)；备用：[GitHub Pages](https://yufeng97.github.io/coding-plan-comparison/)（内容相同，一处较慢时可换另一处）
 - 纠错与收录：[项目 Issues](https://github.com/yufeng97/coding-plan-comparison/issues)，网站按贡献类型预填标题与证据模板
 
-固定导航按「选套餐 / 模型评测 / 我的关注」三项任务浏览，页头的「章节」下拉在选套餐视图里随时跳到任一章节；来源说明与提交纠错在页脚。
+固定导航按「怎么选 / 价格与额度 / 用量算账 / 模型评测 / 动态与关注」五大任务浏览；「价格与额度」与「动态与关注」内部提供子视图标签快速切换，来源说明与提交纠错在页脚。
 
 每条价格附官网核查日期和来源；国际档标注有官方说明的中国大陆可用性（如官方支持地区不含中国大陆），没有官方说明的标「未核实」。
 
@@ -15,8 +15,9 @@
 
 | 文档 | 内容 |
 |---|---|
-| [编码套餐选购与模型数据站 · 产品需求 v0.1](docs/product-requirements.md) | 面向购买者、极客和维护者的使用场景、首版范围与验收标准 |
-| [编码套餐选购与模型数据站 · 重构方案 v0.1](docs/refactor-plan.md) | 现有实现、套餐与模型的数据关系、每日新闻流程及分阶段迁移方案 |
+| [开发规则](AGENTS.md) · [设计规范](DESIGN.md) | 面向开发者和 AI 的代码归属、验证命令、视觉约定与交互验收 |
+| [编码套餐选购与模型数据站 · 产品需求 v0.2](docs/product-requirements.md) | 面向购买者、极客和维护者的使用场景、功能范围、视觉/字体规范与验收标准 |
+| [编码套餐选购与模型数据站 · 重构方案 v0.2](docs/refactor-plan.md) | 现有实现、阶段进展、套餐与模型的数据关系、每日新闻流程及后续里程碑 |
 | [架构与发布](docs/architecture.md) | 页面结构、文件职责、开发约定、构建与部署 |
 | [数据维护手册](docs/maintenance.md) | 每日自动更新、逐条核价、资讯巡检、新厂商收录、模型评测、中国大陆可用性登记与变更订阅 |
 | [贡献指南](CONTRIBUTING.md) | 增量核价输入格式、新套餐字段与提交流程 |
@@ -30,7 +31,7 @@
 
 推荐规则收在「推荐规则与口径」里。卡片首层保留首次付款、续期简句、理由和操作；12 个月费用情景、评测与档位表合并在可展开详情中。具体 GLM / GPT Sol、Luna、Astra 版本以本档明确模型列表为准，Cursor 的复杂模型按量池另行提示总费用。
 
-「我的关注」优先显示关注与变更，核查统计和公开 JSON 下载收在后方详情中。
+「动态与关注」分设「每日精选与官方动态」与「我的关注与核查看板」子标签，优先展示近期精选与已关注套餐变化，核查统计和公开 JSON 下载收在后方详情中。「模型评测」除五大公共榜单外，还按发布方提供官方公布的模型指标卡。
 
 - **模型官方订阅**：Anthropic Claude、OpenAI Codex（ChatGPT）、Google Gemini/Antigravity、xAI The X Subscription（Grok + Cursor + X，2026-10-12 起取代 SuperGrok 与 Cursor 新购档）、Meta Muse Code、Mistral、智谱 BigModel 与 Z.ai 的 GLM Coding Plan（V1/V2/V3）、月之暗面 Kimi、MiniMax、小米 MiMo、阶跃 Step Plan 等
 - **第三方工具与中转站**：GitHub Copilot、Cursor（原个人与团队档现仅老用户续费）、Windsurf/Devin、Zed、Cline、Roo Code、Kilo Code、Amp、JetBrains AI、Augment、OpenRouter、Lovable、Bolt.new、Replit、AWS Kiro、Factory Droid、Canopy Wave、OpenCode、Command Code、Freebuff、Kimchi、HumanLayer、腾讯 CodeBuddy、字节 Trae、百度文心快码、ZenMux（API 聚合平台），以及 R4 Coder、PackyCode、AICodeMirror、88code、DuckCoding、AIGoCode、DevPass、Chutes 等 API 中转站
@@ -52,9 +53,11 @@
 - **08:17 新闻候选采集**（[news-collect.yml](.github/workflows/news-collect.yml)）：
   - 无需 Claude 凭据，采集最近 14 天的新闻并保留队列、页面基线与来源健康；也可手动调整时间窗口。
   - 每次运行保留完整报告供下载。官方编程新闻的标题、原文链接和发布日期进入[新闻索引](data/news/official.json)。
-- **采集完成后更新新闻、汇率与评测**（[daily-data.yml](.github/workflows/daily-data.yml)）：
-  - 新闻索引或欧洲央行参考汇率有变化时，先在候选分支跑完整 CI（Linux／Windows、三种浏览器），通过后自动合入 `main` 并发布。
-  - 公开评测从固定的官方榜单采集，成绩有新增、变化或撤回时开 PR，由维护者核对后合并。
+- **采集完成后更新新闻、核价、汇率与评测**（[daily-data.yml](.github/workflows/daily-data.yml)）：
+  - 官方新闻索引、已适配的多厂商官网核价（`pricing:official`）或欧洲央行参考汇率有变化时，先在候选分支跑完整 CI（Linux／Windows、三种浏览器），通过后自动合入 `main` 并发布。
+  - 公开评测与厂商公布模型指标从固定的官方来源采集，成绩或指标有新增、变化或撤回时开 PR，由维护者核对后合并。
+- **纯新闻精选自动上线（轨道 A）**（[auto-merge-news.yml](.github/workflows/auto-merge-news.yml)）：
+  - 仅修改 `data/news/curated.json` 与 `data/news/decisions.json` 的精选新闻 PR 经路径白名单、Schema、URL 可达性及完整 CI 校验通过后自动 squash 合入 `main`，并触发 `pages.yml` 发布上线。
 - **09:00 价格与资讯**（[daily-inspection.yml](.github/workflows/daily-inspection.yml)，可选，需配置 Claude 凭据）：
   - Claude Code 采集资讯，逐条打开官网核实价格、套餐和模型发布，只改数据文件，然后开 PR。
   - 网页内容可能含提示注入，因此 PR 须由维护者核对官方链接后合并。
@@ -136,7 +139,7 @@
 
 credits 月池按当前输入／缓存比例及官方 API 单价折算，其他套餐按页面基准参考下限筛选，并分别标明依据。
 
-推荐旁的「按我的用量核对」带入预算及可精确匹配的模型，并展开 API 区计算器。
+推荐下方的「按我的真实用量算账 →」带入预算及可精确匹配的模型，并打开「用量算账」视图。
 
 可以用轻度使用、日常开发、高强度使用预设起步，再修改：
 
@@ -231,7 +234,7 @@ npm run size:check   # 检查发布产物的 brotli 体积预算（首屏 HTML�
 
 ### 样式与配置
 
-`src/styles/index.css` 按层叠顺序导入主题、基础、页面骨架、跨区块组件、各功能与窄屏调整。其他位置：
+`src/styles/index.css` 按层叠顺序导入主题（`theme.css` 定义亮暗双主题同源配色、`--sans`/`--mono` 双轨字体栈及表面层级变量）、基础（`base.css` 统一表单字体继承与防伪粗体）、页面骨架、跨区块组件、各功能与窄屏调整；ECharts 画布同步读取 `--sans` 与 `--chart-*` 语义色。其他位置：
 
 - 组件独用的样式：各自的 `<style scoped>`；
 - 字体：`src/assets/fonts/`；

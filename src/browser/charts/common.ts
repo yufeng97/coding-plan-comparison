@@ -21,7 +21,7 @@ export function chartLogAxis(values: number[], name: string) {
         type: "log", logBase: 10,
         min, startValue: min,
         name: name + "（对数刻度）", nameLocation: "middle", nameGap: 30,
-        nameTextStyle: { color: PAL.dim, fontSize: 11 }, ...axisStyle(),
+        nameTextStyle: { color: PAL.dim, fontSize: 11, fontFamily: PAL.sans }, ...axisStyle(),
         axisLabel: { ...axisStyle().axisLabel, formatter: (v: number) => Number(v.toPrecision(5)).toLocaleString("zh-CN", { maximumFractionDigits: 6 }) },
     };
 }

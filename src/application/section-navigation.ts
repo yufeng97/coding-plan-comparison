@@ -259,6 +259,8 @@ function navigateToSectionReady(hash: string, moveFocus: boolean) {
         : target.id === "dynamics" || target.id === "updates"
             ? byId("newsTabs")
             : null;
+    // 浏览器在 load 时还可能执行原生 fragment 滚动，让该定位也为整行子导航留位。
+    if (tabAnchor) target.style.scrollMarginTop = tabAnchor.offsetHeight + "px";
     (tabAnchor || target).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     if (moveFocus) {
         if (target.getAttribute("tabindex") == null)

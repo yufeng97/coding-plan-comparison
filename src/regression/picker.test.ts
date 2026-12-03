@@ -373,7 +373,7 @@ test("推荐卡评测行只列本档明确包含的精确版本，转义文案�
 test("同档候选的额度都无法折算时，主卡写明按月费较低选出", async () => {
   const page = await openPage();
   const app = page.runtime;
-  const reasons = () => Array.from(mainCardElement()!.querySelectorAll(".qc-reasons li"), (li) => li.textContent);
+  const reasons = () => Array.from(mainCardElement()!.querySelectorAll(".qc-reasons li, .qc-more-reasons li"), (li) => li.textContent);
   const state = async (region: string, budget: string, tool = "any") => {
     await setPicker(page, { region, budget, tool, task: "hard", billing: "M" });
     const pool = app.eligibleProfiles(), main = app.chooseMain(pool);
@@ -424,7 +424,7 @@ test("国内 Claude Code 不限预算使用 Ultra（原 Max 20x）作国际参�
   assert.equal(card.element.querySelector(".qc-value em")!.textContent, "$200");
   assert.match(card.element.querySelector(".qc-value")!.textContent!, /^\$200\/月/);
   assert.match(card.text, /与主计划采用相同规则/);
-  const reasons = card.element.querySelector(".qc-reasons")!.textContent!;
+  const reasons = Array.from(card.element.querySelectorAll(".qc-reasons li, .qc-more-reasons li"), el => el.textContent).join(" ");
   assert.match(reasons, /地区.*(?:不符|仅供参考)|地区外/);
   assert.match(reasons, /验证/);
   assert.match(reasons, /5\s*小时/);

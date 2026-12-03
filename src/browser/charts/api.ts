@@ -52,6 +52,7 @@ export function renderApiChart() {
         : `输入：$${a.inUSD}/1M ｜ 输出：$${a.outUSD}/1M`;
     chart.setOption({
         backgroundColor: "transparent",
+        textStyle: { fontFamily: PAL.sans },
         tooltip: {
             trigger: "axis", ...tipStyle(apiEl), axisPointer: { type: "shadow" },
             formatter: (ps: { dataIndex: number }[]) => {
@@ -94,7 +95,8 @@ export function renderApiChart() {
     const powerLabel = { show: true, position: "right", color: PAL.text, fontSize: 11, formatter: (d: { value: number | null }) => (d.value != null ? Number(d.value.toFixed(1)) + "M" : "") };
     chart2.setOption({
         backgroundColor: "transparent",
-        title: { text: "$10 可购买的输出 tokens（M）", left: "center", top: 4, textStyle: { color: PAL.dim, fontSize: 12, fontWeight: 500 } },
+        textStyle: { fontFamily: PAL.sans },
+        title: { text: "$10 可购买的输出 tokens（M）", left: "center", top: 4, textStyle: { color: PAL.dim, fontSize: 12, fontWeight: 500, fontFamily: PAL.sans } },
         tooltip: {
             trigger: "axis", ...tipStyle(el2), axisPointer: { type: "shadow" },
             formatter: (ps: { dataIndex: number }[]) => {

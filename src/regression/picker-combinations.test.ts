@@ -35,8 +35,8 @@ test("225组四维推荐满足资格、预算、工具和地区；升级/补充�
     const cards = allCards.filter((el) => !el.classList.contains("quick-card-api"));
     const ids: string[] = [];
     for (const card of cards) {
-      const reasons = card.querySelector(".qc-reasons");
-      check(reasons && reasons.children.length >= 1 && reasons.children.length <= 3, "卡片理由不在1–3条内");
+      const reasons = card.querySelectorAll(".qc-reasons li, .qc-more-reasons li");
+      check(reasons.length >= 1 && reasons.length <= 3, "卡片理由不在1–3条内");
       const details = card.querySelector<HTMLDetailsElement>(".qc-details");
       check(details && !details.open && !details.hasAttribute("open"), "购买详情未默认折叠");
       check(card.querySelector(".qc-primary"), "缺少主操作按钮");

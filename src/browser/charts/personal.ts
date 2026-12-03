@@ -105,9 +105,10 @@ export function renderPersonalChart(displayedPlans?: Plan[]) {
     }));
     chart.setOption({
         backgroundColor: "transparent",
+        textStyle: { fontFamily: PAL.sans },
         tooltip: { trigger: "item", ...tipStyle(el), formatter: (d: { data: PlanBar }) => personalTooltip(d.data._p) },
         grid: { left: 12, right: 64, top: 24, bottom: 44, containLabel: true },
-        xAxis: { type: "value", name: "人民币（元/月）", nameLocation: "middle", nameGap: 30, nameTextStyle: { color: PAL.dim, fontSize: 11 }, ...axisStyle() },
+        xAxis: { type: "value", name: "人民币（元/月）", nameLocation: "middle", nameGap: 30, nameTextStyle: { color: PAL.dim, fontSize: 11, fontFamily: PAL.sans }, ...axisStyle() },
         yAxis: {
             type: "category", data: labels, inverse: true, ...axisStyle(),
             axisLabel: chartAxisLabel(el),

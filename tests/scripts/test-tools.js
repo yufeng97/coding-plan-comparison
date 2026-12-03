@@ -65,7 +65,7 @@ async function main() {
     write("index.html", '<link rel="modulepreload" href="./js/one.js"><link rel="modulepreload" href="./js/preload.js">');
     write("css/index-fixture.css", "body{}");
     write("libs/echarts-fixture.js", "");
-    const budget = checkBundleSize(root).find(row => row.budget === 172);
+    const budget = checkBundleSize(root).find(row => row.file.split(" + ").includes("js/index-fixture.js"));
     assert.ok(budget);
     const bytes = Object.values(scripts).reduce((sum, code) => sum + brotliCompressSync(code).length, 0);
     assert.equal(budget.kib, bytes / 1024);

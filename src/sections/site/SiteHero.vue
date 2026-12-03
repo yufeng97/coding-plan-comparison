@@ -15,7 +15,7 @@ const latestNews = typeof __LATEST_NEWS__ !== 'undefined' ? __LATEST_NEWS__ : nu
       <div class="hero-top">
         <div>
           <h1>Coding Plan 比价中心</h1>
-          <p class="hero-meta">数据版本 <strong id="heroDate">{{ META.updated }}</strong> · 参考汇率 USD/CNY <span id="rateText">{{ RATE_USD_CNY }}</span></p>
+          <p class="hero-intro">按预算和工具比较订阅价格、额度与公开评测。</p>
         </div>
         <a v-if="latestNews" class="hero-news-pill" href="#dynamics">
           <span class="hero-news-tag">最新动态</span>
@@ -25,6 +25,7 @@ const latestNews = typeof __LATEST_NEWS__ !== 'undefined' ? __LATEST_NEWS__ : nu
       </div>
       <details class="hero-details" id="heroDetails">
         <summary>数据覆盖与核价信息</summary>
+        <p class="hero-meta">数据版本 <strong id="heroDate">{{ META.updated }}</strong> · 参考汇率 USD/CNY <span id="rateText">{{ RATE_USD_CNY }}</span></p>
         <p class="hero-meta" id="priceAuditSummary">{{ auditSummary }}</p>
         <site-stats></site-stats>
       </details>

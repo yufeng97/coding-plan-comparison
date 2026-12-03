@@ -36,7 +36,7 @@ export function applyTheme(requested: string) {
     catch (e) { /* 存储受限只影响回访记忆。 */ }
     refreshPalette();
     const browserColor = (getComputedStyle(document.documentElement).getPropertyValue("--paper") || "").trim()
-        || (eff === "dark" ? "#131511" : "#f1f2ee");
+        || (eff === "dark" ? "#151c18" : "#f3f4ee");
     /* 两个带系统 media 的标签都写实际主题色，手动选择主题也能更新浏览器外观。 */
     qsa('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", browserColor));
 }

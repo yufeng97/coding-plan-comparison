@@ -101,7 +101,7 @@ function selectPlan(event: Event) {
 <style scoped>
 .tier-guide-controls { display: grid; grid-template-columns: max-content minmax(8rem, 10rem) max-content minmax(0, 21rem) max-content; align-items: center; gap: 8px 10px; }
 .tier-guide-controls .select { min-width: 0; width: 100%; text-overflow: ellipsis; }
-.tier-guide-price { border-inline-start: 1px solid var(--line); padding-inline-start: 12px; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tier-guide-price { border-inline-start: 1px solid var(--line); padding-inline-start: 12px; white-space: nowrap; font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; font-synthesis-weight: none; color: var(--price-ink); }
 .tier-guide-panel .tier-guide-notes { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .tier-guide-controls label, .tier-guide-source { font-size: 13px; }
 .tier-guide-reasons { max-width: 72ch; margin: 12px 0; }

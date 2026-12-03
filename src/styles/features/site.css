@@ -1,28 +1,35 @@
-/* ---------- 动态时间线 ---------- */
-.dynamics-list { list-style: none; margin-bottom: 20px; display: grid; gap: 8px; }
-.dynamics-list li {
-  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 12px 16px; font-size: 13.5px; color: var(--text); display: flex; gap: 14px;
-  align-items: flex-start;
+/* ---------- 动态时间线（亮暗双模式统一分组列表风格） ---------- */
+.dynamics-list {
+  list-style: none; margin-bottom: 20px; display: grid; gap: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-l);
+  background: var(--panel); box-shadow: var(--shadow-card); overflow: hidden;
 }
+.dynamics-list li {
+  padding: 15px 18px; font-size: 13.5px; color: var(--text);
+  display: flex; gap: 16px; align-items: flex-start; transition: background-color .15s;
+}
+.dynamics-list li + li { border-top: 1px solid var(--row-border); }
+.dynamics-list li:hover { background: var(--row-hover); }
 .dyn-date {
   flex-shrink: 0; height: fit-content; white-space: nowrap;
-  font: 600 11px var(--mono); color: var(--muted);
-  border: 1px solid var(--line-strong); padding: 2px 7px; border-radius: 5px; margin-top: 1px;
+  font: 500 12px var(--mono); font-variant-numeric: tabular-nums; font-synthesis-weight: none;
+  color: var(--muted); background: var(--panel-2);
+  border: 1px solid var(--line); padding: 2px 8px; border-radius: 5px; margin-top: 2px;
 }
-.dyn-date.is-checked { color: var(--faint); border-style: dashed; }
-.dyn-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.dyn-heading { margin: 0 0 10px; font-size: 15px; color: var(--ink); }
-.dyn-title { display: block; margin: 3px 0; color: var(--ink); }
+.dyn-date.is-checked { color: var(--faint); border-style: dashed; background: transparent; }
+.dyn-body { flex: 1; min-width: 0; max-width: 88ch; overflow-wrap: anywhere; }
+.dyn-heading { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.dyn-title { display: block; margin: 5px 0 4px; font-size: 15px; font-weight: 700; color: var(--ink); }
 .dyn-price-note { display: inline-block; margin-inline-start: 0.5em; color: var(--gold); font-weight: 600; }
-.method-box .dynamics-list { padding: 0; }
-.dyn-src { display: inline-block; margin-left: 8px; font: 600 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
-.dyn-src:hover { color: var(--accent); }
+.method-box .dynamics-list { margin-top: 12px; margin-bottom: 4px; border: 0; box-shadow: none; background: transparent; border-radius: 0; }
+.method-box .dynamics-list li { padding-inline: 0; }
+.dyn-src { display: inline-block; margin-left: 8px; font: 600 12px var(--sans); color: var(--accent); white-space: nowrap; }
+.dyn-src:hover { color: var(--accent-2); }
 
 /* ---------- 来源 ---------- */
 .source-card {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-l);
-  padding: 20px; font-size: 13px; color: var(--muted); margin-bottom: 10px;
+  padding: 20px; font-size: 13px; color: var(--muted); margin-bottom: 10px; box-shadow: var(--shadow-card);
 }
 .source-card :is(h2, h3) { color: var(--ink); font-size: 14.5px; margin-bottom: 12px; font-weight: 700; }
 #sourceList .method-box ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -45,11 +52,11 @@
   display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
   padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
   background: var(--panel); color: var(--text); font-size: 12.5px; text-decoration: none;
-  transition: border-color .18s, background-color .18s;
+  box-shadow: var(--shadow-card); transition: border-color .18s, background-color .18s, box-shadow .18s;
 }
-.hero-news-pill:hover { border-color: var(--accent-2); background: var(--hover); text-decoration: none; }
-.hero-news-tag { flex-shrink: 0; padding: 1px 6px; border-radius: 4px; background: var(--brand-soft); color: var(--ink); font-size: 11px; font-weight: 700; }
-.hero-news-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 44ch; }
+.hero-news-pill:hover { border-color: var(--accent); background: var(--panel); box-shadow: var(--shadow-hover); text-decoration: none; }
+.hero-news-tag { flex-shrink: 0; padding: 1px 7px; border-radius: 4px; background: var(--brand-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
+.hero-news-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 44ch; font-variant-numeric: tabular-nums; }
 .hero-news-more { flex-shrink: 0; color: var(--accent); font-weight: 600; font-size: 12px; }
 .hero-details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
 
@@ -58,23 +65,6 @@
 }
 
 /* 动态时间线的状态标记 */
-.dyn-status { display: inline-block; margin-left: 8px; padding: 1px 6px; border-radius: 4px; font-size: 11px; background: var(--panel-2); color: var(--muted); }
+.dyn-status { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; background: var(--panel-2); color: var(--muted); }
 .dyn-upcoming { color: var(--gold); }
-.dyn-curated { color: var(--accent, var(--text)); }
-
-html[data-theme="dark"] :is(#newsTabs, #dynamics, #updates) { max-width: 1000px; }
-html[data-theme="dark"] .dynamics-list {
-  gap: 0; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--panel);
-}
-html[data-theme="dark"] .dynamics-list li {
-  gap: 18px; padding: 16px 18px; border: 0; border-radius: 0; background: transparent; color: var(--text);
-}
-html[data-theme="dark"] .dynamics-list li + li { border-top: 1px solid var(--line); }
-html[data-theme="dark"] .dyn-date { padding: 0; border: 0; margin-top: 4px; color: var(--faint); }
-html[data-theme="dark"] .dyn-body { max-width: 88ch; }
-html[data-theme="dark"] .dyn-title { margin: 5px 0; font-size: 15px; }
-html[data-theme="dark"] .dyn-status { margin-left: 0; }
-html[data-theme="dark"] .dyn-curated.dyn-status { background: var(--brand-soft); }
-@media (max-width: 700px) {
-  html[data-theme="dark"] .dynamics-list li { flex-direction: column; gap: 4px; padding: 14px; }
-}
+.dyn-curated.dyn-status { background: var(--brand-soft); color: var(--accent); }

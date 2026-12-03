@@ -23,7 +23,7 @@
   .hero h1 { font-size: 24px; }
   .hero .hero-meta { margin-top: 8px; }
   .hero .hero-details { margin-top: 10px; }
-  .hero-meta { font-family: var(--sans); line-height: 1.8; }
+  .hero-meta { line-height: 1.8; }
   .controls { gap: 8px; }
   .controls-table { padding: 10px 12px; gap: 8px; }
   .controls-table > .control-filters { padding-bottom: 8px; }
@@ -58,7 +58,7 @@
   .has-compare .to-top { bottom: 110px; }
   .toast { bottom: 76px; }
   .has-compare .toast { bottom: 160px; }
-  .dynamics-list li { flex-direction: column; gap: 6px; min-width: 0; }
+  .dynamics-list li { flex-direction: column; gap: 6px; padding: 14px; min-width: 0; }
   .dyn-src { white-space: normal; overflow-wrap: anywhere; }
 }
 

@@ -4,25 +4,25 @@
 .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
 .chip-group { display: flex; gap: 7px; flex-wrap: wrap; }
 .chip {
-  padding: 6px 13px; min-height: 34px; border-radius: var(--radius-s); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  padding: 6px 13px; min-height: 34px; border-radius: var(--radius-s); font-family: var(--sans); font-size: 12.5px; font-weight: 600; cursor: pointer;
   background: var(--chip-bg); color: var(--muted);
   border: 1px solid var(--line-strong); transition: color .15s, background-color .15s, border-color .15s;
   text-decoration: none;
 }
 a.chip:hover { text-decoration: none; }
-.chip:hover { color: var(--ink); border-color: var(--chip-hover-border); }
+.chip:not(.active):hover { color: var(--ink); border-color: var(--chip-hover-border); background: var(--hover); }
 .chip:disabled, .cmp-add:disabled, .cmp-add[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .chip.active {
-  background: var(--brand-soft); border-color: var(--accent); color: var(--accent);
+  background: var(--brand-soft); border-color: var(--accent); color: var(--accent); font-weight: 700;
 }
 .controls-table {
   align-items: center; padding: 12px 14px; gap: 10px 12px;
-  background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-card);
 }
 .controls-table > .control-filters { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .control-filters .search-input { flex: 1 1 220px; width: auto; }
 .controls-table > .control-group[aria-label^="导出"] { margin-left: auto; }
-.controls-table .chip:not(.active) { background: var(--panel); }
+.controls-table .chip:not(.active) { background: var(--chip-bg); }
 .legend-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 14px; margin: 0 0 6px; padding: 0 6px; font-size: 12px; color: var(--muted); }
 .legend-inline span { display: inline-flex; align-items: center; gap: 6px; }
 .legend-inline i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
@@ -47,18 +47,18 @@ html[data-theme="dark"] :is(.search-input, .select, .maintenance-select select, 
 .search-input { width: 250px; }
 /* 计算器里不合法的输入：边框与说明同时提示，aria-invalid 供读屏识别。 */
 :is(.cost-form input, .search-input)[aria-invalid="true"] { border-color: var(--red); }
-.table-count { color: var(--faint); font-size: 12px; font-family: var(--mono); margin-left: auto; }
+.table-count { color: var(--faint); font-size: 12px; font-family: var(--sans); font-variant-numeric: tabular-nums; margin-left: auto; }
 
 /* ---------- 数据表外框、表头与单元格 ---------- */
 .table-wrap {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-l);
-  overflow: auto; max-height: 780px; margin-bottom: 10px;
+  box-shadow: var(--shadow-card); overflow: auto; max-height: 780px; margin-bottom: 10px;
 }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 thead th {
   position: sticky; top: 0; z-index: 5;
   background: var(--panel-2); color: var(--muted); text-align: left;
-  padding: 9px 12px; font-weight: 700; font-size: 11.5px; white-space: nowrap;
+  padding: 9px 12px; font-weight: 700; font-size: 12px; white-space: nowrap;
   border-bottom: 1px solid var(--line-strong);
 }
 /* 可排序表头：th 只承载列名与 aria-sort，点击与键盘操作交给整格大小的按钮。 */
@@ -79,7 +79,7 @@ tbody tr:hover td { background: var(--row-hover); }
 
 /* ---------- 分类标签 ---------- */
 /* 窄列里允许换行时只在空格与标点处断开（keep-all），不把「云厂商」拆成单字。 */
-.tag { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; word-break: keep-all; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; word-break: keep-all; }
 .tag-official { background: var(--cat-official-soft); color: var(--cat-official-text); }
 .tag-tool { background: var(--cat-tool-soft); color: var(--cat-tool-text); }
 .tag-cloud { background: var(--cat-cloud-soft); color: var(--cat-cloud-text); }
@@ -89,21 +89,21 @@ tbody tr:hover td { background: var(--row-hover); }
 .method-box {
   margin-top: 14px; margin-bottom: 10px;
   border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 14px 20px; background: var(--panel);
+  padding: 14px 20px; background: var(--panel); box-shadow: var(--shadow-card);
 }
 .method-box summary { cursor: pointer; color: var(--ink); font-size: 13.5px; font-weight: 700; user-select: none; }
 .method-box summary:hover { color: var(--brand-button); }
 html[data-theme="dark"] .method-box summary:hover { color: var(--brand); }
 .method-box ol { margin: 14px 0 8px 22px; display: grid; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.7; }
 .method-box b { color: var(--ink); }
-.method-box code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: 11.5px; font-family: var(--mono); }
+.method-box code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: 12px; font-family: var(--mono); font-synthesis-weight: none; }
 .method-box p { font-size: 12.5px; color: var(--faint); margin-top: 10px; line-height: 1.7; }
 
 /* ---------- 对比与关注按钮（CompareButton / WatchButton） ---------- */
 .cmp-add {
   display: inline-block; margin-top: 6px; padding: 2px 8px;
   background: var(--panel); border: 1px solid var(--line-strong); border-radius: 999px;
-  color: var(--accent-2); font: 600 11.5px var(--sans); cursor: pointer;
+  color: var(--accent-2); font: 600 12px var(--sans); cursor: pointer;
 }
 .cmp-add:hover { border-color: var(--accent-2); color: var(--ink); }
 .cmp-add.on { color: var(--green); border-color: var(--green); font-weight: 700; }
@@ -121,8 +121,8 @@ html[data-theme="dark"] .method-box summary:hover { color: var(--brand); }
 /* ---------- 套餐徽章（PlanBadges）：推荐卡、数据表、对比窗口共用 ---------- */
 .badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; max-width: 280px; }
 .badge {
-  display: inline-block; padding: 1px 6px; border-radius: 999px;
-  border: 1px solid var(--line-strong); font: 600 10.5px var(--mono); color: var(--muted); white-space: nowrap;
+  display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--badge-bg);
+  border: 1px solid var(--line); font: 600 12px var(--sans); color: var(--muted); white-space: nowrap;
 }
 .badge-agent { color: var(--ink); }
 .badge-risk { color: var(--gold); border-color: var(--risk-border); }
@@ -130,13 +130,13 @@ html[data-theme="dark"] .method-box summary:hover { color: var(--brand); }
 /* ---------- 次要文字与价格核查（PriceCheck / PlanPrice） ---------- */
 /* .sub 是全站通用的次要说明：各表格只调整排版，不再各自定义颜色与字重。 */
 .sub { color: var(--faint); font-size: 12px; font-weight: 400; }
-.price-check-status { display: block; margin-top: 4px; font-size: 11px; }
+.price-check-status { display: block; margin-top: 4px; font-size: 12px; }
 /* 核查日期超过复查间隔时标金色。 */
 .sub.check-stale { color: var(--gold); }
 .price-check-details { margin-top: 5px; white-space: normal; max-width: 260px; }
-.price-check-details summary { cursor: pointer; color: var(--accent-2); font-size: 11px; }
+.price-check-details summary { cursor: pointer; color: var(--accent-2); font-size: 12px; }
 .price-check-details summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-.price-check-details p { margin: 5px 0 0; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.price-check-details p { margin: 5px 0 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 
 /* ---------- 状态提示 ---------- */
 .table-feedback { min-height: 0; color: var(--muted); font-size: 12px; margin-bottom: 10px; }
@@ -146,7 +146,7 @@ html[data-theme="dark"] .method-box summary:hover { color: var(--brand); }
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 170;
   max-width: min(92vw, 520px); padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 10px;
-  background: var(--panel); color: var(--text); font-size: 12.5px; box-shadow: 0 8px 24px rgba(16, 17, 15, .18);
+  background: var(--panel); color: var(--text); font-size: 12.5px; box-shadow: var(--shadow-float);
 }
 .toast:empty { display: none; }
 .has-compare .toast { bottom: 84px; }

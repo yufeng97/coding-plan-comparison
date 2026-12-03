@@ -42,6 +42,7 @@ export function renderRankChart() {
     });
     chart.setOption({
         backgroundColor: "transparent",
+        textStyle: { fontFamily: PAL.sans },
         tooltip: {
             trigger: "item", ...tipStyle(el),
             formatter: (d: { data: RankBar }) => {
@@ -67,7 +68,7 @@ export function renderRankChart() {
             },
         },
         grid: { left: 12, right: 76, top: 20, bottom: 44, containLabel: true },
-        xAxis: { type: "value", name: "¥ / 百万 tokens", nameLocation: "middle", nameGap: 30, nameTextStyle: { color: PAL.dim, fontSize: 11 }, ...axisStyle() },
+        xAxis: { type: "value", name: "¥ / 百万 tokens", nameLocation: "middle", nameGap: 30, nameTextStyle: { color: PAL.dim, fontSize: 11, fontFamily: PAL.sans }, ...axisStyle() },
         yAxis: {
             type: "category", data: labels, inverse: true, ...axisStyle(),
             axisLabel: chartAxisLabel(el, 11.5),

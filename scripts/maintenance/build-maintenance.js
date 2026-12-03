@@ -114,7 +114,8 @@ function buildMaintenanceUnlocked(workspace, options = {}) {
   const maintenance = {
     schemaVersion: 1, generatedAt: asOf, checkedThrough: data.PRICE_CHECKS.checkedAt, staleAfterDays: staleDays, rssSite: site,
     inputHashes: {
-      data: crypto.createHash("sha256").update(source.replace(/\r\n/g, "\n")).digest("hex"),
+      /* 只对维护摘要依赖的结构化核价与目录事实计算规范化哈希：修改注释、动态或辅助函数不再让并发核价 PR 的合并提交误报过期。 */
+      data: crypto.createHash("sha256").update(canonical({ PLANS: data.PLANS, API_PRICES: data.API_PRICES, PAYG_REFERENCES: data.PAYG_REFERENCES, PRICE_CHECKS: data.PRICE_CHECKS })).digest("hex"),
       history: crypto.createHash("sha256").update(canonical(history)).digest("hex"),
       calendar: crypto.createHash("sha256").update(canonical(fs.existsSync(path.join(root, calendarFile)) ? JSON.parse(fs.readFileSync(path.join(root, calendarFile), "utf8")) : null)).digest("hex"),
     },

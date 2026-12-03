@@ -89,7 +89,7 @@ const feeds = [
   },
   {
     vendor: "xAI",
-    url: "https://docs.x.ai/x-subscription/pricing",
+    url: "https://docs.grok.com/x-subscription/pricing",
     parse: c.xai,
   },
   { vendor: "Zed", url: "https://zed.dev/pricing", parse: c.zed },
@@ -179,8 +179,12 @@ async function download(url) {
             "CodingPlanComparison/1.0 (+https://github.com/yufeng97/coding-plan-comparison)",
         },
       });
-      if (r.response.status !== 200 || r.finalURL !== url || !r.text.trim())
-        throw new Error("官方地址、响应状态或正文有变");
+      if (r.response.status !== 200)
+        throw new Error(`官方响应状态异常（HTTP ${r.response.status}）`);
+      if (r.finalURL !== url)
+        throw new Error(`官方地址已跳转至 ${r.finalURL}`);
+      if (!r.text.trim())
+        throw new Error("官方响应正文为空");
       return r.text;
     } catch (error) {
       if (attempt === 2) throw error;

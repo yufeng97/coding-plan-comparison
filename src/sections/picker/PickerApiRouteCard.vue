@@ -12,7 +12,7 @@ defineProps<{ apiRef: ApiRouteReference; protocolName: string }>();
     <div class="qc-title">
       <span class="qc-title-label">{{ apiRef.isFreeBudget ? '免费工具（BYOK）+ 按量 API' : '轻量 / 按量 API 对照' }}</span>
     </div>
-    <h3 class="qc-plan">{{ apiRef.isFreeBudget ? '开源免费工具 + 自备 API Key' : '不买订阅 · 按实际用量付费' }}</h3>
+    <h2 class="qc-plan">{{ apiRef.isFreeBudget ? '开源免费工具 + 自备 API Key' : '不买订阅 · 按实际用量付费' }}</h2>
     <div class="qc-value">
       <em>按量计费</em>
       <small class="qc-converted">以轻度 {{ apiRef.lightMonthlyM }}M tokens/月估算</small>

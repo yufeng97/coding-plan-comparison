@@ -1,3 +1,4 @@
+import { nextTick } from 'vue';
 import { cmpState } from '../state/app';
 import { chartHooks } from '../browser/charts/host';
 import { byId, qsa } from '../browser/dom';
@@ -89,8 +90,13 @@ export function startApplication() {
     boot("chartResize", bindChartResize);
     boot("syncUrl", syncUrl);
     /* 直接打开分享锚点时也先铺好上方布局。 */
-    if (location.hash)
-        navigateToSection(location.hash, false, false, true);
+    if (location.hash) {
+        const initialHash = location.hash;
+        // 激活视图后，等待 Vue 挂载子标签，再执行首次 fragment 定位。
+        void nextTick(() => {
+            if (location.hash === initialHash) navigateToSection(initialHash, false, false, true);
+        });
+    }
     /* Vue 已挂载并恢复当前条件；清除默认预渲染标记，让带参数链接显示当前结果。 */
     qsa("[data-prerendered]").forEach((el) => el.removeAttribute("data-prerendered"));
     document.documentElement.classList.remove("has-query", "js-pending");

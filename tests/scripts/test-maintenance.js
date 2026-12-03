@@ -229,4 +229,16 @@ test("--check检测data事实/history/calendar变化与丢失产物，不改任�
   assert.deepEqual(snapshot(), before);
 });
 
+test("注释与无关辅助常量改动不使维护产物过期，结构化核价事实改动仍被捕获", ({ root, snapshot }) => {
+  buildMaintenance(root, { asOf: "2026-10-08" });
+  const dataFile = path.join(root, "data/sources/data.js");
+  fs.appendFileSync(dataFile, "\n// 无关注释与辅助常量改动\nconst UNRELATED_HELPER_NOTE = 42;\n");
+  const before = snapshot();
+  assert.equal(buildMaintenance(root, { check: true }).checked, true);
+  assert.deepEqual(snapshot(), before);
+  fs.appendFileSync(dataFile, '\nPLANS.find(p=>p.id==="plan-0002").note+="；真实核价字段变化。";\n');
+  assert.throws(() => buildMaintenance(root, { check: true }), /产物过期/);
+  assert.deepEqual(snapshot(), before);
+});
+
 console.log("维护摘要回归：" + passed + " 通过");

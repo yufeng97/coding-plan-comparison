@@ -17,7 +17,7 @@
 .usage-coverage-table th[scope="row"] { color: var(--ink); font-weight: 600; border-bottom: 1px dashed var(--line); }
 .usage-coverage-table td:last-child { text-align: left; font-family: inherit; }
 .usage-coverage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-weight: 400; }
-.usage-coverage-actions .chip { font-size: 11px; padding: 2px 7px; }
+.usage-coverage-actions .chip { font-size: 12px; padding: 2px 7px; }
 .usage-coverage-toggle { margin-top: 8px; }
 
 /* ---------- 费用计算表单与结果 ---------- */
@@ -32,16 +32,17 @@
 .cost-model { grid-column: span 2; }
 .cost-form input, .cost-form select { width: 100%; min-width: 0; min-height: 38px; padding: 8px 10px; font: inherit; }
 .cost-form button { align-self: end; }
-.cost-result { margin-top: 14px; padding: 14px; border-radius: var(--radius); background: var(--panel-2); overflow-wrap: anywhere; }
+.cost-result { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); overflow-wrap: anywhere; }
 .cost-result p + p { margin-top: 8px; }
 .cost-result strong { color: var(--ink); font-size: 15px; }
 .cost-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .cost-kpi {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-s);
   padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  box-shadow: var(--shadow-card);
 }
-.cost-kpi-label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-.cost-kpi-val { font-size: 16px; font-family: var(--mono); color: var(--ink); line-height: 1.3; }
+.cost-kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.cost-kpi-val { font-size: 16px; font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; font-synthesis-weight: none; color: var(--ink); line-height: 1.3; }
 .cost-kpi-val small { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--muted); }
 .cost-kpi.is-over .cost-kpi-val { color: var(--red); font-family: var(--sans); font-size: 14.5px; }
 .cost-kpi.is-ok .cost-kpi-val { color: var(--green); font-family: var(--sans); font-size: 14.5px; }
@@ -66,5 +67,5 @@
   .usage-coverage-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
   .usage-coverage-table tbody th, .usage-coverage-table tbody td { display: block; padding: 0; border: 0; overflow-wrap: anywhere; }
   .usage-coverage-table tbody th { grid-column: 1 / -1; }
-  .usage-coverage-table tbody td::before { content: attr(data-label); display: block; color: var(--faint); font-size: 10px; margin-bottom: 3px; }
+  .usage-coverage-table tbody td::before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; margin-bottom: 3px; }
 }

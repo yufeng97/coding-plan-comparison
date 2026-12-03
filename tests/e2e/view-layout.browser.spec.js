@@ -58,3 +58,38 @@ for (const width of [375, 1280]) {
     await expect(page.locator('[data-site-view="compare"]')).toHaveAttribute("aria-current", "page");
   });
 }
+
+for (const width of [375, 1440]) {
+  for (const [hash, nav] of [["table", "#exploreTabs"], ["dynamics", "#newsTabs"]]) {
+    test(`${width}px 冷启动 #${hash} 的子导航可直接点击`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto("/#" + hash);
+      await waitForApp(page);
+      await page.evaluate(() => document.fonts.ready);
+      const tabs = page.locator(nav + " button");
+      // DOM 可见或 Playwright 自动滚动成功，都不能证明初始位置没有被顶栏挡住。
+      const hit = await tabs.evaluateAll(items => items.every(item => {
+        const rect = item.getBoundingClientRect();
+        return item.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
+      }));
+      expect(hit).toBe(true);
+    });
+  }
+}
+
+test("375px 首页无需滚动即可读到推荐档位、实付与选择理由", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await waitForApp(page);
+  await page.evaluate(() => document.fonts.ready);
+  const first = page.locator("#quickGrid > .quick-card").first();
+  for (const selector of [".qc-plan", ".qc-value", ".qc-payment-summary", ".qc-reasons li"]) {
+    const item = first.locator(selector).first();
+    await expect(item).toBeVisible();
+    expect(await item.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return scrollY === 0 && rect.top >= 0 && rect.bottom <= innerHeight;
+    })).toBe(true);
+  }
+  expect(await first.locator(".qc-kpi-label").first().evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
+});

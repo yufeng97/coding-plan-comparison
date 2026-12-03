@@ -5,7 +5,7 @@ import { esc } from '../../domain/core';
 
 /** 图表配色：随主题由 refreshPalette 从 CSS 变量重建。 */
 export interface ChartPalette {
-    text: string; dim: string; catLabel: string; faint: string; gold: string; green: string;
+    sans: string; text: string; dim: string; catLabel: string; faint: string; gold: string; green: string;
     red: string; info: string; axisLine: string; splitLine: string; tipBg: string;
     tipBorder: string; tipText: string;
     /** 系列色（--chart-*）：API 输入/输出、国际/国内与每周 tokens 的官方/估算，图例与图表同源。 */
@@ -14,9 +14,9 @@ export interface ChartPalette {
 
 /* 类别色值以 src/styles/theme.css 的 --cat-* 变量为单一数据源：图表、HTML 图例、类别标签共用。
    主题切换时 refreshPalette() 会重读变量（暗色取更亮的一组），图例与图表同步。 */
-export let CAT_COLOR: Record<PlanCategory, string> = { official: "#5575f6", tool: "#16b8a6", cloud: "#ff973d", team: "#8d6bea" };
+export let CAT_COLOR: Record<PlanCategory, string> = { official: "#3b639c", tool: "#1f7063", cloud: "#9c5f25", team: "#6e5694" };
 
-export let RELAY_COLOR = "#d4534a";
+export let RELAY_COLOR = "#cc4949";
 
 export function refreshCategoryColors() {
     const cs = getComputedStyle(document.documentElement);
@@ -62,7 +62,7 @@ function labelTextWidth(text: string, fontSize: number) {
         }
     }
     if (measureContext && typeof measureContext.measureText === "function") {
-        measureContext.font = fontSize + "px sans-serif";
+        measureContext.font = fontSize + "px " + (PAL.sans || "sans-serif");
         return measureContext.measureText(text).width;
     }
     return Array.from(text).reduce((sum, ch) => sum + (ch.charCodeAt(0) < 0x2e80 ? 0.55 : 1) * fontSize, 0);
@@ -113,12 +113,12 @@ export function chartAxisLabel(hostEl: HTMLElement, fontSize: number = 12.5, mea
     const format = customFormatter ? (label: string) => customFormatter(label, width) : undefined;
     if (narrow) {
         const labelWidth = Math.max(120, width - 40);
-        return { color: PAL.catLabel, fontSize: 11, inside: true, align: "left", verticalAlign: "bottom",
+        return { color: PAL.catLabel, fontSize: 11, fontFamily: PAL.sans, inside: true, align: "left", verticalAlign: "bottom",
             padding: [0, 0, 11, 2], width: labelWidth, overflow: "truncate", margin: 0,
             formatter: format ?? ((label: string) => fitAxisLabel(label, labelWidth, 11)) };
     }
     const labelWidth = Math.max(60, Math.min(width < NARROW_CHART_WIDTH ? 110 : 260, width * 0.34));
-    return { color: PAL.catLabel, fontSize, width: labelWidth, overflow: "truncate", margin: 8,
+    return { color: PAL.catLabel, fontSize, fontFamily: PAL.sans, width: labelWidth, overflow: "truncate", margin: 8,
         formatter: format ?? ((label: string) => fitAxisLabel(label, labelWidth, fontSize)) };
 }
 
@@ -370,24 +370,27 @@ export function refreshPalette() {
     const light = document.documentElement.dataset.theme === "light";
     const cs = getComputedStyle(document.documentElement);
     const color = (name: string, fallback: string) => (cs.getPropertyValue(name) || "").trim() || fallback;
+    const sans = color("--sans", 'Manrope, "PingFang SC", "Microsoft YaHei", sans-serif');
     PAL = light ? {
-        text: "#10110f", dim: "#6f726b", catLabel: "#3a3d38", faint: color("--faint", "#6b6f66"),
-        gold: color("--gold", "#996100"), green: color("--green", "#287c3e"),
-        red: color("--red", "#b52a25"), info: color("--info", "#2458ae"),
-        axisLine: "rgba(16,17,15,.22)", splitLine: "rgba(16,17,15,.07)",
-        tipBg: "rgba(255,255,255,.98)", tipBorder: "rgba(16,17,15,.18)", tipText: "#10110f",
-        chartInput: color("--chart-input", "#4f46e5"), chartOutput: color("--chart-output", "#c0266d"),
-        chartIntl: color("--chart-intl", "#0e7490"), chartCn: color("--chart-cn", "#047857"),
-        chartOfficial: color("--chart-official", "#287c3e"), chartEstimate: color("--chart-estimate", "#996100"),
+        sans,
+        text: color("--ink", "#20302a"), dim: color("--muted", "#475b50"), catLabel: color("--text", "#33433b"), faint: color("--faint", "#53665a"),
+        gold: color("--gold", "#945800"), green: color("--green", "#1f6f43"),
+        red: color("--red", "#be2929"), info: color("--info", "#1d5bbf"),
+        axisLine: color("--line-strong", "#bdcbbf"), splitLine: color("--row-border", "#e5ebe3"),
+        tipBg: color("--panel", "#fdfdf9"), tipBorder: color("--line-strong", "#bdcbbf"), tipText: color("--ink", "#20302a"),
+        chartInput: color("--chart-input", "#4340d6"), chartOutput: color("--chart-output", "#be1f68"),
+        chartIntl: color("--chart-intl", "#0b738f"), chartCn: color("--chart-cn", "#0d7a5c"),
+        chartOfficial: color("--chart-official", "#1f6f43"), chartEstimate: color("--chart-estimate", "#945800"),
     } : {
-        text: "#eceee8", dim: "#9fa39a", catLabel: "#c8ccc2", faint: color("--faint", "#868a83"),
-        gold: color("--gold", "#e9b117"), green: color("--green", "#4cbf6b"),
-        red: color("--red", "#ef554f"), info: color("--info", "#6d9bff"),
-        axisLine: "rgba(236,238,232,.2)", splitLine: "rgba(236,238,232,.08)",
-        tipBg: "rgba(22,24,21,.97)", tipBorder: "rgba(236,238,232,.16)", tipText: "#eceee8",
+        sans,
+        text: color("--ink", "#eaf0e9"), dim: color("--muted", "#b5c2b7"), catLabel: color("--text", "#dce5dc"), faint: color("--faint", "#a2b0a4"),
+        gold: color("--gold", "#e6b85c"), green: color("--green", "#4cc378"),
+        red: color("--red", "#f0645f"), info: color("--info", "#78a9ff"),
+        axisLine: color("--line-strong", "#4a584e"), splitLine: color("--row-border", "rgba(234,240,233,.07)"),
+        tipBg: color("--panel", "#1c241f"), tipBorder: color("--line-strong", "#4a584e"), tipText: color("--ink", "#eaf0e9"),
         chartInput: color("--chart-input", "#818cf8"), chartOutput: color("--chart-output", "#f472b6"),
         chartIntl: color("--chart-intl", "#22d3ee"), chartCn: color("--chart-cn", "#34d399"),
-        chartOfficial: color("--chart-official", "#4cbf6b"), chartEstimate: color("--chart-estimate", "#e9b117"),
+        chartOfficial: color("--chart-official", "#4cc378"), chartEstimate: color("--chart-estimate", "#e6b85c"),
     };
     refreshCategoryColors();
 }
@@ -401,7 +404,7 @@ export function withAlpha(color: string, alpha: number) {
 export function axisStyle() {
     return {
         axisLine: { lineStyle: { color: PAL.axisLine } },
-        axisLabel: { color: PAL.dim, fontSize: 12 },
+        axisLabel: { color: PAL.dim, fontSize: 12, fontFamily: PAL.sans },
         splitLine: { lineStyle: { color: PAL.splitLine } },
     };
 }
@@ -411,7 +414,7 @@ export function tipStyle(hostEl: HTMLElement, viewportFixed: boolean = false) {
         backgroundColor: PAL.tipBg,
         borderColor: PAL.tipBorder,
         borderWidth: 1,
-        textStyle: { color: PAL.tipText, fontSize: 12.5 },
+        textStyle: { color: PAL.tipText, fontSize: 12.5, fontFamily: PAL.sans },
         // 随图表所属标签收起，避免旧提示坐标撑高切换后的页面。
         appendToBody: false,
         extraCssText: "max-width: min(420px, calc(100vw - 24px)); white-space: normal; overflow-wrap: anywhere; z-index: 2000;",

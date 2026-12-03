@@ -6,14 +6,14 @@
 .follow-feeds { margin-top: 10px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 
 .maintenance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
-.maintenance-panel { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); min-width: 0; overflow-wrap: anywhere; }
+.maintenance-panel { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); min-width: 0; overflow-wrap: anywhere; box-shadow: var(--shadow-card); }
 .maintenance-panel :is(h2, h3) { margin: 0 0 12px; font-size: 17px; }
 .maintenance-panel p { font-size: 13px; line-height: 1.75; }
 .maintenance-meta { font-size: 12px; color: var(--muted); line-height: 1.7; }
 .trust-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 0; }
 .trust-counts div { min-width: 0; }
 .trust-counts dt { font-size: 12px; color: var(--muted); }
-.trust-counts dd { margin: 4px 0 0; font-size: 25px; font-family: var(--mono); }
+.trust-counts dd { margin: 4px 0 0; font-size: 25px; font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; font-synthesis-weight: none; }
 .maintenance-toolbar, .maintenance-plan-actions, .followed-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
 .maintenance-toolbar strong { font-size: 13px; margin-right: auto; }
 .maintenance-plan-actions .cmp-add, .maintenance-plan-actions .watch-plan { margin: 0; }
@@ -24,7 +24,7 @@
 .change-card, .benchmark-run { border-top: 1px solid var(--line); padding: 14px 0; overflow-wrap: anywhere; }
 .change-fields { padding-left: 18px; font-size: 12px; line-height: 1.8; }
 .change-card p { margin: 7px 0; }
-.change-unread { font-size: 10px; padding: 2px 5px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); margin-left: 8px; white-space: nowrap; }
+.change-unread { font-size: 12px; font-weight: 600; padding: 2px 6px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); margin-left: 8px; white-space: nowrap; }
 .maintenance-records li { display: flex; flex-direction: column; gap: 7px; font-size: 12px; line-height: 1.6; padding: 12px 0; border-top: 1px solid var(--line); }
 .maintenance-records span { color: var(--muted); }
 .benchmark-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }

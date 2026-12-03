@@ -58,11 +58,7 @@ const newsTabs: readonly [NewsTabId, string][] = [
   <site-hero></site-hero>
 
   <!-- ======== 视图 1：怎么选 ======== -->
-  <section class="section" id="quick">
-    <div class="section-head">
-      <h2><span class="sec-no">01</span>怎么选</h2>
-      <p>按预算、地区与工具，基于公开评测、可折算额度与 API 单价并排给出多路线对照。</p>
-    </div>
+  <section class="section" id="quick" aria-label="怎么选">
     <picker-controls></picker-controls>
     <picker-recommendations></picker-recommendations>
   </section>
@@ -85,56 +81,56 @@ const newsTabs: readonly [NewsTabId, string][] = [
 
   <section class="section" id="s1" hidden>
     <div class="section-head">
-      <h2><span class="sec-no">02</span>个人订阅价格全景</h2>
+      <h2>个人订阅价格全景</h2>
       <p>已核实价格的个人月付档，按统一折算人民币从低到高排列；免费档见「免费入口」，一次性预付、每 4 周收费和仅老用户续费在「完整标价表」。悬停查看原币价格、额度口径与模型。</p>
     </div><personal-prices></personal-prices></section>
 
   <section class="section" id="free" hidden>
     <div class="section-head">
-      <h2><span class="sec-no">03</span>免费 Coding 入口</h2>
+      <h2>免费 Coding 入口</h2>
       <p>官方免费模型额度与编程工具免费档。卡片会区分免费推理和平台免费；需要自备 API Key（BYOK）或按量付费的工具，使用模型仍会产生费用。</p>
     </div><free-plans></free-plans></section>
 
   <section class="section" id="table" hidden>
     <div class="section-head">
-      <h2><span class="sec-no">04</span>公开标价记录</h2>
+      <h2>公开标价记录</h2>
       <p>有公开标价的记录（含一次性预付、仅老用户续费及待核实历史价），来源栏逐条标注核查状态与依据；免费档在「免费入口」。计划名下点「＋对比」可并排比较 2–4 档。</p>
     </div><plan-table></plan-table></section>
 
   <section class="section" id="rank" hidden>
     <div class="section-head">
-      <h2 id="rankTitle"><span class="sec-no">05</span>每百万 tokens 满额使用折算成本（<span id="rankTitleBasis">{{ rankPaymentLabel() }}</span>）<span class="sec-tag">进阶</span></h2>
+      <h2 id="rankTitle">每百万 tokens 满额使用折算成本（<span id="rankTitleBasis">{{ rankPaymentLabel() }}</span>）<span class="sec-tag">进阶</span></h2>
       <p>按参考额度全部用满折算每百万 tokens 成本；用量较少时实际成本更高。实心柱依据官方额度规则，斜纹柱为第三方、请求次数估算或模拟对照，不代表模型质量或保证可用额度。</p>
     </div><rank-chart></rank-chart></section>
 
   <section class="section" id="s3b" hidden>
     <div class="section-head">
-      <h2><span class="sec-no">06</span>额度深度对比<span class="sec-tag">进阶</span></h2>
+      <h2>额度深度对比<span class="sec-tag">进阶</span></h2>
       <p>默认只看月费、主要模型、每月大约能用多少、每百万 tokens 成本和置信度。5 小时窗口、每周明细和推算方法可以展开。DeepSeek、GLM、Kimi、MiniMax、Qwen 的官方 API 按量价也在表里，按同一套假设折成每百万成本。</p>
     </div><metrics-table></metrics-table><metrics-methodology></metrics-methodology></section>
 
   <section class="section" id="s3" hidden>
     <div class="section-head">
-      <h2><span class="sec-no">07</span>每周可用 tokens 对比（官方额度折算 + 社区推算）<span class="sec-tag">进阶</span></h2>
+      <h2>每周可用 tokens 对比（官方额度折算 + 社区推算）<span class="sec-tag">进阶</span></h2>
       <p>跨厂商比较「一周能用多少 token」：<strong class="text-green">绿色柱</strong>为官方每周额度折算，<strong class="text-gold">黄色柱</strong>为其他折算或社区推算，折算假设见图旁说明。不同模型的 token 数不能代表产出质量，点按柱形查看月费与依据。</p>
     </div><weekly-tokens></weekly-tokens></section>
 
   <section class="section" id="s2" hidden>
     <div class="section-head">
-      <h2><span class="sec-no">08</span>团队 / 企业档（席位 / 整包价格）</h2>
+      <h2>团队 / 企业档（席位 / 整包价格）</h2>
       <p>整包价按团队或账户计费。悬停可查看原币报价与额度。</p>
     </div><team-prices></team-prices></section>
 
   <section class="section" id="s4" hidden>
     <div class="section-head">
-      <h2><span class="sec-no">09</span>API 按量计费：token 的单价</h2>
+      <h2>API 按量计费：token 的单价</h2>
       <p>订阅之外另一条路线：直接按 token 付费。左图为各厂商主流编程模型每百万 tokens 的输入/输出单价（统一折算美元，悬停可看原币）；右图为同等 $10 预算按<strong>输出价</strong>能买到的 token 量。</p>
     </div><api-prices></api-prices></section>
 
   <!-- ======== 视图 3：用量算账（独立高频工具） ======== -->
   <section class="section" id="calculator" hidden>
     <div class="section-head">
-      <h1><span class="sec-no">03</span>用量算账：买订阅还是按量用 API？</h1>
+      <h1>用量算账：买订阅还是按量用 API？</h1>
       <p>支持导入 <code>ccusage</code> 或 Claude Code / Codex 会话日志（纯本地浏览器解析，不上传），对比同模型按量月费、能覆盖你用量的在售订阅以及回本点。</p>
     </div>
     <cost-calculator :show-coverage="siteViewState.current === 'calculator'"></cost-calculator>
@@ -142,7 +138,7 @@ const newsTabs: readonly [NewsTabId, string][] = [
 
   <!-- ======== 视图 4：模型评测 ======== -->
   <section class="section" id="benchmarks" hidden>
-    <div class="section-head"><h1><span class="sec-no">11</span>模型公开评测</h1><p>查看公开来源的模型分数、评测配置与范围。每个版本和协议独立展示，不合成跨榜总分。</p></div>
+    <div class="section-head"><h1>模型公开评测</h1><p>查看公开来源的模型分数、评测配置与范围。每个版本和协议独立展示，不合成跨榜总分。</p></div>
     <OptionalDataStatus id="benchmarkDataStatus" kind="benchmark" />
     <div class="maintenance-panel public-benchmark-panel">
       <div id="publicBenchmarkApp"><public-benchmarks v-if="!prerender && siteViewState.visited.benchmarks"></public-benchmarks></div>
@@ -173,14 +169,14 @@ const newsTabs: readonly [NewsTabId, string][] = [
 
   <section class="section" id="dynamics" hidden>
     <div class="section-head">
-      <h1><span class="sec-no">10</span>每日精选与官方动态</h1>
+      <h1>每日精选与官方动态</h1>
       <p>查看影响订阅价格、额度和工具使用的每日最新变化。公告按来源日期排列，只有核对日期的资料收在「本站核对记录」。</p>
     </div>
     <DeferredSection name="dynamics" :initial="initialSections?.dynamics" />
   </section>
 
   <section class="section" id="updates" hidden>
-    <div class="section-head"><h1><span class="sec-no">12</span>我的关注与核查看板</h1><p>查看关注套餐的已确认变更，核对价格来源与复查安排。<a href="changes.xml">订阅全部变更 RSS ↗</a>；关注套餐后可单独订阅对应厂商。</p></div>
+    <div class="section-head"><h1>我的关注与核查看板</h1><p>查看关注套餐的已确认变更，核对价格来源与复查安排。<a href="changes.xml">订阅全部变更 RSS ↗</a>；关注套餐后可单独订阅对应厂商。</p></div>
     <OptionalDataStatus id="maintenanceDataStatus" kind="maintenance" />
     <div id="updatesApp"><follow-updates v-if="!prerender && (siteViewState.visited.updates || dataRevision.maintenance > 0)"></follow-updates></div>
     <p class="maintenance-meta">核查快照与已确认变更由维护脚本整理。变价候选、资讯与到期提示需复核；没有证据时不自动更新官方价格。</p>
@@ -188,12 +184,12 @@ const newsTabs: readonly [NewsTabId, string][] = [
 
   <!-- ======== 页脚辅助视图：贡献与来源 ======== -->
   <section class="section" id="contribute" hidden>
-    <div class="section-head"><h1><span class="sec-no">13</span>帮助补全与纠错</h1><p>提交新厂商、官方变更证据或可复现测评，帮助其他人做选择。</p></div>
+    <div class="section-head"><h1>帮助补全与纠错</h1><p>提交新厂商、官方变更证据或可复现测评，帮助其他人做选择。</p></div>
     <div class="maintenance-panel" id="contributionApp"><contribution v-if="!prerender && siteViewState.visited.contribute"></contribution></div>
   </section>
 
   <section class="section" id="sources" hidden>
-    <div class="section-head"><h1><span class="sec-no">14</span>数据来源与说明</h1></div><DeferredSection name="sources" :initial="initialSections?.sources" /></section>
+    <div class="section-head"><h1>数据来源与说明</h1></div><DeferredSection name="sources" :initial="initialSections?.sources" /></section>
 
 </main>
 

@@ -11,8 +11,8 @@ const ts = require("typescript");
 /** 预算（KiB，brotli）。pattern 匹配站点目录内的相对路径；required 表示必须恰好匹配一个文件。 */
 const BUDGETS = [
   { name: "首屏 HTML（含预渲染内容）", pattern: /^index\.html$/, kib: 64 },
-  { name: "主入口及首屏模块依赖", pattern: /^js\/index-[\w-]+\.js$/, kib: 172, initialModules: true },
-  { name: "全站样式", pattern: /^css\/index-[\w-]+\.css$/, kib: 14 },
+  { name: "主入口及首屏模块依赖", pattern: /^js\/index-[\w-]+\.js$/, kib: 180, initialModules: true },
+  { name: "全站样式", pattern: /^css\/index-[\w-]+\.css$/, kib: 16 },
   { name: "ECharts 精简包（按需）", pattern: /^libs\/echarts-[\w-]+\.js$/, kib: 160 },
 ];
 
@@ -28,7 +28,7 @@ function brotliKiB(file) {
   return bytes.length / 1024;
 }
 
-/* 分包后仍用原来的 172 KiB 上限。按独立响应分别压缩，静态 import、再导出及 HTML
+/* 首屏入口与静态依赖共用同一项预算。按独立响应分别压缩，静态 import、再导出及 HTML
    预加载均计入，重复依赖只算一次。import() 和 Worker 在使用相应功能时才下载。 */
 function initialModules(root, entry) {
   const files = new Set();

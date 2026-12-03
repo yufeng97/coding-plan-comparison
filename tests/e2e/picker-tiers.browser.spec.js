@@ -96,8 +96,9 @@ for (const width of [375, 1280]) {
     await page.goto("/?budget=200&region=cn&tool=cursor&task=hard");
     /* Cursor 的自家订阅现为 X Subscription；复杂任务参考选能按量用第三方旗舰的 Premium。 */
     const own = page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0215"])');
-    await expect(own.locator(".qc-reasons")).toContainText("复杂任务模型在按量池");
-    await expect(own.locator(".qc-reasons")).not.toContainText("没有匹配");
+    const reasons = own.locator(".qc-reasons li, .qc-more-reasons li");
+    await expect(reasons.filter({ hasText: "复杂任务模型在按量池" })).toBeVisible();
+    await expect(reasons.filter({ hasText: "没有匹配" })).toHaveCount(0);
     await expect(own.locator(".qc-actions")).toBeVisible();
     await expect(own.locator(".qc-primary")).toBeVisible();
     const payment = own.locator(":scope > .qc-payment-summary");

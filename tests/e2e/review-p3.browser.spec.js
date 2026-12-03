@@ -48,6 +48,17 @@ for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"]))
       await expect(primary).toHaveCSS("text-decoration-line", "none");
     }
     expect(await secondary.evaluate(element => getComputedStyle(element).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    await primary.click();
+    await page.mouse.move(0, 0);
+    await expect(primary).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(async () => (await textContrast(primary))[0].ratio).toBeGreaterThanOrEqual(4.5);
+    await secondary.focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(primary).toBeFocused();
+    expect((await textContrast(primary))[0].ratio).toBeGreaterThanOrEqual(4.5);
+    await page.keyboard.press("Space");
+    await expect(primary).toHaveAttribute("aria-pressed", "false");
+    await expect.poll(async () => (await textContrast(primary))[0].ratio).toBeGreaterThanOrEqual(4.5);
   });
 
   test(`${colorScheme} 筛选按钮、表头与工具标签文字达到普通文本对比度`, async ({ page }) => {
@@ -103,7 +114,7 @@ for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await waitForApp(page);
-    const size = await page.locator("#quick .section-head h2").evaluate(element => getComputedStyle(element).fontSize);
+    const size = await page.locator("#s1 .section-head h2").evaluate(element => getComputedStyle(element).fontSize);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Coding Plan 比价中心");
     for (const [id, targetId, title] of [["calculator", "calculator", "用量算账"], ["benchmarks", "benchmarks", "模型公开评测"], ["updates", "dynamics", "每日精选与官方动态"], ["sources", "sources", "数据来源与说明"], ["contribute", "contribute", "帮助补全与纠错"]]) {

@@ -140,6 +140,7 @@ async function renderChart() {
   const labels = shown.map((r) => `#${r.rank} ${publicModelDisplayName(r.model)}${state.mode === "all" ? " · " + [r.reasoning, r.agent].filter(Boolean).join(" / ") : ""}`);
   makeChart("chartPublicBenchmark").setOption({
     animation: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    textStyle: { fontFamily: PAL.sans },
     grid: { left: 8, right: cost ? 78 : 64, top: 12, bottom: 46, containLabel: true },
     // Fixed positioning keeps wrapped tooltips out of WebKit's chart scroll extent.
     tooltip: { ...tipStyle(host, true), extraCssText: "position: fixed; max-width: min(420px, calc(100vw - 24px)); box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; z-index: 2000;", trigger: "item", formatter: (item: ChartItem) => {

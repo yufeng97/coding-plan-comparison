@@ -258,7 +258,7 @@ DeepSWE v1.1 / v1 可独立切换；分数柱状图与表格共用当前协议�
 | 指标 | 第一方入口 | 本站保留的口径 |
 |---|---|---|
 | DeepSWE v1.1 / v1 | [Datacurve](https://deepswe.datacurve.ai/) | 113 个长程编程任务、pass@1、mini-swe-agent、各推理档位与置信区间；v1.1 调整隔离验收与报告，各版本独立排名；这里是评测名，不是同名开源模型 |
-| CursorBench 4.0 / 3.0 发布节选 | [Cursor 官方评测](https://cursor.com/evals)、[Composer 2 发布表](https://cursor.com/blog/composer-2) | 4.0 为默认；3.0 仅含 Composer 2 / 1.5 / 1 的发布成绩，费用等未知保留 null。3.1 / 3.2 旧榜已被替换，未找到可完整核验的数据；不能补成完整历史榜或声称可复现内部评测 |
+| CursorBench 4.1 / 3.0 发布节选 | [Cursor 官方评测](https://cursor.com/evals)、[Composer 2 发布表](https://cursor.com/blog/composer-2) | 4.1 为默认；3.0 仅含 Composer 2 / 1.5 / 1 的发布成绩，费用等未知保留 null。3.1 / 3.2 / 4.0 旧榜已被替换，未找到可完整核验的数据；不能补成完整历史榜或声称可复现内部评测 |
 | OSWorld | [Verified](https://osworld-v1.xlang.ai/)、[2.0](https://osworld-v2.xlang.ai/) | 桌面操作任务；版本、实际样本数、步数、工具、单次/多次尝试分表，2.0 完整完成与部分得分分别展示 |
 | Humanity's Last Exam | [CAIS](https://lastexam.ai/)、[Diamond](https://lastexam.ai/blog/hle-diamond) | 专家知识与推理；原版/Diamond、纯文本/多模态、high/max、无工具/web+code 分表 |
 | SWE-bench Verified | [官方 Bash Only 榜](https://www.swebench.com/) | 500 个 issue 修复任务；仅 mini-SWE-agent、单次尝试及官方团队运行/核验行，小版本逐行标注 |
@@ -281,7 +281,7 @@ npm test
 
 `collect` 只写忽略目录 `data/audit/benchmark-sources/`，保留原始下载 SHA-256、完整历史候选和来源连续失败；变化比较按协议/精确模型/推理/Agent 的稳定 ID，日期刷新不会冒充成绩变化。任何必需来源失败或格式改变均返回非零码，保留正式数据与上一份完整候选。`publish` 要求审核者、理由及哈希匹配的原始证据，然后原子替换 `data/benchmarks/public-results.json`；`benchmark:build` 生成浏览器可离线读取的 `BENCHMARKS.public`（按需加载），并从中派生首屏加载的 `data/generated/benchmark-summary.js`：仅编程协议的每模型最佳配置与本协议名次，供「帮我选」卡片显示本档明确包含的模型成绩。「模型能力优先」按所选评测的已公布成绩参与推荐排序，默认采用 CursorBench 4.1，额度与价格优先时仅作参考；`benchmark:check` 在 CI 只读核对两份产物。采集本身不提交或部署：[每日数据更新](#公开评测)在有变化时生成候选并开 PR 等待复核，也可从 [手动采集工作流](../.github/workflows/benchmark-collect.yml) 下载待审材料。
 
-核查日期是本站本次下载/核对时间，官方更新日另记；未公布的运行日、工具、费用或样本数保留未知。费用列属于评测任务或 rollout 的官方成本，DeepSWE 的部分模型按官网当前价格修正表折算，CursorBench 4.0 按公布的 token 价格计算，3.0 历史发布节选的费用未公布；不把原始费用、折算费用或未知费用混为真实账单，不等同订阅月费。不跨模型/协议推断未公布的成绩，也不把空值补成零。
+核查日期是本站本次下载/核对时间，官方更新日另记；未公布的运行日、工具、费用或样本数保留未知。费用列属于评测任务或 rollout 的官方成本，DeepSWE 的部分模型按官网当前价格修正表折算，CursorBench 4.1 按公布的 token 价格计算，3.0 历史发布节选的费用未公布；不把原始费用、折算费用或未知费用混为真实账单，不等同订阅月费。不跨模型/协议推断未公布的成绩，也不把空值补成零。
 
 厂商指标覆盖 Google、OpenAI、Anthropic、DeepSeek、智谱、月之暗面、xAI、阿里 Qwen 和 MiniMax。每日任务复查已登记的模型卡、发布文章、博客正文接口和内嵌图表，按型号保留原文链接、单位及评测条件。模型卡未列发布日期时只显示核查时间。新增型号或来源版式变化时需核对适配器，重新采集并审核候选快照。
 

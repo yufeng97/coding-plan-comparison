@@ -7,7 +7,7 @@ A site that compares the prices, token quotas and public benchmarks of AI Coding
 - Main site: [coding-plan-comparison-tau.vercel.app](https://coding-plan-comparison-tau.vercel.app/). Mirror: [GitHub Pages](https://yufeng97.github.io/coding-plan-comparison/) (same content; switch to it if the main site is slow).
 - Corrections and additions: [project issues](https://github.com/yufeng97/coding-plan-comparison/issues). The site pre-fills the title and evidence template for each type of contribution.
 
-The fixed navigation covers three tasks: 「选套餐」 (choose a plan), 「模型评测」 (model benchmarks) and 「我的关注」 (watchlist). In the plan view, the 「章节」 (sections) menu in the header jumps to any section. Source notes and the correction form are in the footer.
+The fixed navigation covers five tasks: 「怎么选」 (Choose a plan), 「价格与额度」 (Prices & quotas), 「用量算账」 (Usage calculator), 「模型评测」 (Model benchmarks), and 「动态与关注」 (Updates & watchlist). 「价格与额度」 and 「动态与关注」 provide subview tabs; source notes and the correction form are in the footer.
 
 Every price shows its official-site check date and source. For international plans, the site states mainland China availability only when the vendor has said so officially, for example when mainland China is outside the supported regions. Plans without an official statement are marked 「未核实」 (unverified).
 
@@ -17,6 +17,9 @@ These documents are in Chinese.
 
 | Document | Contents |
 |---|---|
+| [Development rules](AGENTS.md) · [Design guidelines](DESIGN.md) | Code ownership, verification commands, visual conventions, and interaction checks for contributors and AI agents |
+| [Product requirements v0.2](docs/product-requirements.md) | User tasks, functional scope, visual & typography standards, and acceptance criteria |
+| [Refactor plan v0.2](docs/refactor-plan.md) | Current implementation status, milestone progress, plan/model data relations, and roadmap |
 | [Architecture and release](docs/architecture.md) | Page structure, file responsibilities, development conventions, build and deployment |
 | [Data maintenance guide](docs/maintenance.md) | Daily automatic updates, per-record price checks, news monitoring, onboarding new vendors, model benchmarks, mainland China availability and change feeds |
 | [Contributing guide](CONTRIBUTING.md) | Input format for incremental price checks, fields for new plans and the submission process |
@@ -30,7 +33,7 @@ Recommendation cards show monthly price, included models, the lower bound of the
 
 The recommendation rules are under 「推荐规则与口径」 (rules and definitions). Each card shows the first payment, a short renewal note, the reasons and the actions at the top. The 12-month cost scenarios, benchmarks and tier table are in the expandable details. The exact GLM, GPT Sol, Luna and Astra versions follow each tier's own model list. For Cursor, the card states the total cost of the metered pool for complex models separately.
 
-「我的关注」 (Watchlist) shows watched plans and their changes first. Verification statistics and public JSON downloads are in the details further down.
+「动态与关注」 (Updates & watchlist) splits into 「每日精选与官方动态」 (Curated & official updates) and 「我的关注与核查看板」 (Watchlist & verification), showing recent news and watched plan changes first, with verification statistics and public JSON downloads further down. Alongside the five public leaderboards, 「模型评测」 (Model benchmarks) also presents vendor-published model reports grouped by publisher.
 
 - **Official model subscriptions**: Anthropic Claude, OpenAI Codex (ChatGPT), Google Gemini/Antigravity, xAI The X Subscription (Grok + Cursor + X; since 2026-10-12 it replaces SuperGrok and new Cursor purchases), Meta Muse Code, Mistral, the GLM Coding Plan (V1/V2/V3) from Zhipu BigModel and Z.ai, Moonshot Kimi, MiniMax, Xiaomi MiMo, StepFun Step Plan and more
 - **Third-party tools and relays**: GitHub Copilot, Cursor (former individual and team tiers are now renewal-only), Windsurf/Devin, Zed, Cline, Roo Code, Kilo Code, Amp, JetBrains AI, Augment, OpenRouter, Lovable, Bolt.new, Replit, AWS Kiro, Factory Droid, Canopy Wave, OpenCode, Command Code, Freebuff, Kimchi, HumanLayer, Tencent CodeBuddy, ByteDance Trae, Baidu Comate, ZenMux (an API aggregation platform), plus API relays such as R4 Coder, PackyCode, AICodeMirror, 88code, DuckCoding, AIGoCode, DevPass and Chutes
@@ -52,9 +55,11 @@ GitHub Actions updates and publishes the data on a schedule (times are Beijing t
 - **08:17, news candidates** ([news-collect.yml](.github/workflows/news-collect.yml)):
   - No Claude credentials are required. It collects the past 14 days of news and preserves the queue, page baselines and source health; the window can also be set for a manual run.
   - Download the full report from the run artifacts. Dated programming headlines from configured official feeds and blogs enter the [news index](data/news/official.json).
-- **After collection, news, exchange rates and benchmarks** ([daily-data.yml](.github/workflows/daily-data.yml)):
-  - When the news index or European Central Bank reference rate changes, the full CI (Linux and Windows, three browsers) runs on a candidate branch first. Once it passes, the update is merged into `main` and published automatically.
-  - Public benchmarks are collected from fixed official leaderboards. When scores are added, changed or withdrawn, a PR is opened for the maintainer to check and merge.
+- **After collection, news, pricing, exchange rates and benchmarks** ([daily-data.yml](.github/workflows/daily-data.yml)):
+  - When the news index, adapted official vendor pricing (`pricing:official`), or European Central Bank reference rate changes, the full CI (Linux and Windows, three browsers) runs on a candidate branch first. Once it passes, the update is merged into `main` and published automatically.
+  - Public benchmarks and vendor-published model reports are collected from fixed official sources. When scores or metrics are added, changed or withdrawn, a PR is opened for the maintainer to check and merge.
+- **Auto-merging curated news (Track A)** ([auto-merge-news.yml](.github/workflows/auto-merge-news.yml)):
+  - Curated news PRs modifying only `data/news/curated.json` and `data/news/decisions.json` are squash-merged into `main` and deployed via `pages.yml` automatically after passing path allowlist, schema, URL reachability and full CI checks.
 - **09:00, prices and news** ([daily-inspection.yml](.github/workflows/daily-inspection.yml); optional, needs Claude credentials):
   - Claude Code collects news and opens the official pages to verify prices, plans and model releases one by one. It edits only data files, then opens a PR.
   - Web pages may contain prompt injection, so the maintainer must check the official links before merging.
@@ -136,7 +141,7 @@ Below the results are three comparisons:
 
 Monthly credit pools are converted at the current input/cache ratio and official API prices. Other plans are filtered by the lower bound of the page's reference quota. Each result states its basis.
 
-「按我的用量核对」 (check against my usage), next to the recommendations, carries over your budget and any exactly matching model, then opens the calculator in the API section.
+「按我的真实用量算账 →」 (Check against my usage), below the recommendations, carries over your budget and any exactly matching model, then opens the 「用量算账」 (Usage calculator) view.
 
 You can start from the light, everyday or heavy-use preset, then adjust:
 
@@ -231,7 +236,7 @@ Run these three commands in order. Also regenerate the catalog after benchmark s
 
 ### Styles and configuration
 
-`src/styles/index.css` imports the styles in cascade order: theme, base, page skeleton, cross-section components, features and narrow-screen adjustments. Other locations:
+`src/styles/index.css` imports the styles in cascade order: theme (`theme.css` defines unified light/dark palettes, dual-track `--sans`/`--mono` font stacks, and surface elevation tokens), base (`base.css` inherits fonts across form controls and prevents faux-bold synthesis), page skeleton, cross-section components, features and narrow-screen adjustments; ECharts canvases inherit `--sans` and semantic `--chart-*` colors. Other locations:
 
 - component-specific styles: each component's `<style scoped>`;
 - fonts: `src/assets/fonts/`;

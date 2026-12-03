@@ -48,9 +48,9 @@ const report = computed(() => matches.value.find(r => r.model === chosen.value) 
 </template>
 
 <style scoped>
-.model-report { margin: 1rem 0; }
+.model-report { margin: 16px 0; }
 .model-report label { max-width: 25rem; }
-.model-report caption { padding: .75rem; text-align: left; }
+.model-report caption { padding: 10px 12px; text-align: left; color: var(--muted); font-size: 12px; }
 .model-report th, .model-report td { text-align: left; }
-.model-report td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.model-report td:nth-child(2) { white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; font-synthesis-weight: none; }
 </style>

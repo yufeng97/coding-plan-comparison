@@ -121,6 +121,7 @@ export function renderTokensChart() {
     });
     chart.setOption({
         backgroundColor: "transparent",
+        textStyle: { fontFamily: PAL.sans },
         tooltip: {
             trigger: "item", ...tipStyle(el),
             formatter: (d: { data: TokenBar }) => {

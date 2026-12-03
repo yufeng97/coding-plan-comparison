@@ -54,8 +54,7 @@ function showDetails(event: MouseEvent) {
       </span>
       <WatchButton :plan="plan" class="qc-watch" />
     </div>
-    <h3 class="qc-plan">{{ planTitle(plan) }}</h3>
-    <p v-if="pickerDefault?.plan.id === plan.id" class="qc-default-plan" data-picker-default>默认方案 · {{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</p>
+    <h2 class="qc-plan">{{ planTitle(plan) }}</h2>
     <div class="qc-value">
       <em v-if="plan.priceM === 0">免费</em>
       <em v-else-if="!quote.available">未列公开{{ quote.label }}价</em>
@@ -63,6 +62,9 @@ function showDetails(event: MouseEvent) {
     </div>
     <p v-if="compactPayment.length" class="qc-payment-summary">{{ compactPayment[0] }}</p>
 
+    <ul v-if="model.reasons.length" class="qc-reasons"><li>{{ model.reasons[0] }}</li></ul>
+
+    <p v-if="pickerDefault?.plan.id === plan.id" class="qc-default-plan" data-picker-default>默认方案 · {{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</p>
     <dl v-if="model.kpis" class="qc-kpis">
       <div class="qc-kpi">
         <dt class="qc-kpi-label">公开评测</dt>
@@ -78,7 +80,7 @@ function showDetails(event: MouseEvent) {
       </div>
     </dl>
 
-    <ul class="qc-reasons"><li v-for="reason in model.reasons.slice(0, 3)" :key="reason">{{ reason }}</li></ul>
+    <ul v-if="model.reasons.length > 1" class="qc-more-reasons"><li v-for="reason in model.reasons.slice(1, 3)" :key="reason">{{ reason }}</li></ul>
     <div v-if="notices.length" class="qc-conditions">
       <p v-for="notice in notices" :key="notice.text" :class="`qc-${notice.kind}`">{{ notice.text }} <button v-if="notice.action" type="button" class="linkish" :data-set-picker="`${notice.action.key}=${notice.action.value}`" @click.stop="setPicker(notice.action.key, notice.action.value)">{{ notice.action.text }}</button></p>
     </div>

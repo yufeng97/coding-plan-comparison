@@ -41,8 +41,7 @@ async function expectNoPageOverflow(page, phase) {
 test("公开榜默认 CursorBench，搜索保留原榜名次且空态可键盘清除", async ({ page }) => {
   await page.goto("/#benchmarks"); await waitForApp(page);
   await expect(page.locator('[data-site-view="benchmarks"]')).toHaveAttribute("aria-current", "page");
-  await expect(page.locator("#benchmarks .sec-no")).toHaveText("11");
-  await expect(page.locator("#updates .sec-no")).toHaveText("12");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("模型公开评测");
   expect(await page.evaluate(() => !!(document.getElementById("benchmarks").compareDocumentPosition(document.getElementById("updates")) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await waitForData(page, "benchmark");
   const select = page.locator("#publicBenchmarkSelect");
