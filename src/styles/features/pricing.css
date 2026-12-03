@@ -187,7 +187,7 @@ table.is-empty thead { display: none; }
   #planTable td[data-column="plan"], #planTable td[data-column="quota"], #planTable td[data-column="url"],
   #metricsTable td[data-column="plan"], #metricsTable td[data-column="model"], #metricsTable td[data-column="prov"] { grid-column: 1 / -1; }
   #planTable td[data-column="vendor"], #planTable td[data-column="plan"] { font-size: 14px; }
-  #planTable td[data-column="priceM"], #metricsTable td[data-column="price"], #metricsTable td[data-column="cpm"] { font-size: 15px; color: var(--ink); }
+  #planTable td[data-column="priceM"], #metricsTable td[data-column="price"], #metricsTable td[data-column="cpm"] { font-size: 15px; }
   #planTable .td-quota { max-width: none; }
   #planTable tbody td.col-opt { display: none; }
   #planTable.show-all-cols tbody td.col-opt { display: block; grid-column: 1 / -1; }

@@ -42,8 +42,8 @@
   --cat-tool-text: #195c51;
   --cat-cloud-text: #7a4919;
   --cat-team-text: #574178;
-  /* 常规价格使用沉稳深墨 --price-ink，--gold 专用于风险、超期提示与中等区间。 */
-  --price-ink: #20302a;
+  /* 表格金额使用独立的金色；风险和超期提示沿用 --gold。 */
+  --price-ink: #906000;
   --gold: #945800;
   --green: #1f6f43;
   --red: #be2929;
@@ -132,7 +132,7 @@ html[data-theme="dark"] {
   --cat-tool-text: #2fd4bd;
   --cat-cloud-text: #ffb066;
   --cat-team-text: #ab8ff5;
-  --price-ink: #eaf0e9;
+  --price-ink: #e3b95f;
   --gold: #e6b85c;
   --green: #4cc378;
   --red: #f0645f;
