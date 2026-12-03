@@ -41,7 +41,7 @@ export function rankNote() {
   const total = rankRows("all").length;
   const count = state.vendor !== "all" ? `当前口径全厂商共 ${total} 档，${rankVendorLabel(state.vendor)} ${all.length} 档` : `共 ${all.length} 档`;
   const mixed = rows.findIndex((r: ReturnType<typeof rankRows>[number]) => rankIsEstimate(r.m)) > 0 ? "先列官方口径折算，再列估算；估算组单独排序，不与上方直接比较名次。" : "";
-  return `${count}${all.length > rows.length ? `，图中显示 ${rows.length} 档` : ""}。可按厂商查看 Claude、ChatGPT、Kimi 等套餐。${tier}${scope}${excluded}${mixed}实色柱：依据官方额度规则折算；斜纹柱：第三方、请求次数估算或模拟对照。绿色 ≤¥0.30 · 黄色 ≤¥1 · 红色 >¥1。`;
+  return `${count}${all.length > rows.length ? `，图中显示 ${rows.length} 档` : ""}。可按厂商查看 Claude、ChatGPT、Kimi 等套餐。${tier}${scope}${excluded}${mixed}实色柱依据官方额度规则折算，斜纹柱为第三方、请求次数估算或模拟对照。`;
 }
 
 /** 每周 tokens 旁的性价比列表：与图表同一份数据，按每 ¥100/月 可得的每周 tokens 排序。 */

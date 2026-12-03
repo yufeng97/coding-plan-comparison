@@ -11,7 +11,7 @@ test("手机端年付摘要与默认卡一致，导入用量后显示换档依�
       writeText: async text => { document.documentElement.dataset.copied = text; },
     } });
   });
-  await page.goto("/?budget=500&billing=Y#quick");
+  await page.goto("/?budget=500&billing=Y&proto=deepswe-v1-1#quick");
   const card = page.locator(".quick-card").filter({ has: page.locator("[data-picker-default]") });
   const title = await card.locator(".qc-plan").innerText();
   await expect(card.locator("[data-picker-default]")).toContainText("GLM-5.3 · 年付");
@@ -269,6 +269,20 @@ test("选购用量入口打开计算器并带入精确模型，示例预设和�
   await expect(page.locator("#costFeedback")).toContainText("同名的 API 模型");
   expect(await page.locator("#costModel").inputValue()).not.toBe("");
   await expect(page.locator("[data-cost-scenario-result]")).toHaveCount(3);
+  const presets = page.getByRole("group", { name: "工作量预设", exact: true });
+  const scenarios = page.getByRole("group", { name: "费用情景", exact: true });
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const edges = await page.locator(".cost-scenario-results tr").evaluateAll(rows => rows.map(row => Array.from(row.children, cell => {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      return range.getClientRects()[0].left;
+    })));
+    for (const row of edges.slice(1)) row.forEach((x, i) => expect(Math.abs(x - edges[0][i])).toBeLessThan(2));
+    const first = await presets.boundingBox();
+    const second = await scenarios.boundingBox();
+    expect(Math.max(second.x - first.x - first.width, second.y - first.y - first.height)).toBeGreaterThanOrEqual(12);
+  }
   await expect(page.locator("#costResult")).toContainText("不代表真实用户用量");
   await page.locator('[data-cost-preset="light"]').click();
   await expect(page.locator("#costRequests")).toHaveValue("20");

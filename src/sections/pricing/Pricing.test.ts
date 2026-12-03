@@ -67,6 +67,21 @@ test("价格图的搜索去向区分可用免费入口、其他免费档和重�
   expect([...devin.free, ...devin.otherFree, ...devin.quote, ...devin.inTable].some((p) => p.sameAs)).toBe(false);
 });
 
+test("个人图只给同屏跨地区的同名套餐补充地区，原名与提示信息保留", async () => {
+  await personal.render();
+  const local = app.PLANS.find(p => p.id === "plan-0193")!;
+  const cn: Plan = { ...local, vendor: "示例", plan: "开发版", region: "cn" };
+  const intl: Plan = { ...cn, region: "intl", id: "plan-0194" };
+  const labels = () => charts.get("chartPersonal")!.option!.yAxis.data;
+  app.renderPersonalChart([cn, intl, local]);
+  expect(labels()).toEqual(["示例 · 开发版（国内）", "示例 · 开发版（国际）", app.shortVendor(local.vendor) + " · " + local.plan]);
+  for (const [plan, region] of [[cn, "国内"], [intl, "国际"]] as const) {
+    app.renderPersonalChart([plan]);
+    expect(labels()).toEqual(["示例 · 开发版"]);
+    expect(app.personalTooltip(plan)).toContain("地区：" + region);
+  }
+});
+
 test("个人价格搜索立即写分享条件且防抖显示、排除公开年付价缺失档，清除后恢复焦点", async () => {
   await personal.render();
   app.renderPersonalChart(); await flushPromises();

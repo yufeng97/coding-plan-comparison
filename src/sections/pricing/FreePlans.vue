@@ -30,11 +30,13 @@ function showDetails(id: string, event: MouseEvent) {
 }
 </script>
 <template>
-  <div class="controls free-controls">
-    <ChipRadioGroup id="chipFreeRegion" class="chip-group" label="免费入口地区" data-key="free-region" :options="regions" :model-value="state.region" @select="state.region = $event" />
-    <ChipRadioGroup id="chipFreeKind" class="chip-group" label="免费类型" data-key="free-kind" :options="kinds" :model-value="state.kind" @select="state.kind = $event" />
+  <div class="controls filter-toolbar">
     <input ref="search" type="search" class="search-input free-search" id="freeSearch" aria-label="搜索免费入口" placeholder="搜索厂商 / 模型 / 工具…" :value="state.q" @input="state.q = boundedSearch(targetValue($event))">
     <span class="table-count" id="freeCount" role="status" aria-live="polite">显示 {{ rows.length }} / {{ all.length }} 个免费入口</span>
+    <div class="filter-dimensions">
+      <ChipRadioGroup id="chipFreeRegion" show-label label="免费入口地区" data-key="free-region" :options="regions" :model-value="state.region" @select="state.region = $event" />
+      <ChipRadioGroup id="chipFreeKind" show-label label="免费类型" data-key="free-kind" :options="kinds" :model-value="state.kind" @select="state.kind = $event" />
+    </div>
   </div>
   <div class="free-grid" id="freeGrid">
     <p v-if="!rows.length" class="chart-empty">没有符合条件的免费入口。<button type="button" class="chip" @click="resetFilters">清除筛选，查看全部</button></p>

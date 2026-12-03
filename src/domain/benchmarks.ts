@@ -1,6 +1,7 @@
 import { isFreeCodingEntry, isRelay, resolvedField, PLANS, META, BENCHMARK_SUMMARY } from '../generated/catalog';
 import { displayModelName, escRe, planOfferOk, cnyOf } from './core';
 import { activeIncludedModelText } from './core';
+import { DEFAULT_PROTOCOL_ID } from './benchmark-protocols';
 
 /** 只接受 https 来源链接；其他协议（含 javascript:）一律视为未公布。 */
 export function publicBenchmarkSourceUrl(url: unknown) {
@@ -233,7 +234,7 @@ function planBenchmarkRow(p: Plan, protocol: BenchmarkSummaryProtocol, role: Rol
 
 /* 帮我选卡片：本档明确列出的模型在各编程协议中的最佳名次，读首屏摘要，不依赖完整榜单。
    与「可用套餐」同一精确版本匹配；协议分别列出，不合成总分。摘要行已按分数降序，find 即本档最佳。 */
-export function planCodingBenchmarks(p: Plan | null | undefined, role: RoleFilter = null): PlanBenchmarkHit[] {
+export function planCodingBenchmarks(p: Plan | null | undefined, role: RoleFilter = null, preferredId: string = DEFAULT_PROTOCOL_ID): PlanBenchmarkHit[] {
     if (BENCHMARK_SUMMARY.schemaVersion !== 1 || !p || !publicPlanEligible(p))
         return [];
     const families = new Set<string>();
@@ -244,13 +245,12 @@ export function planCodingBenchmarks(p: Plan | null | undefined, role: RoleFilte
         if (row)
             families.add(protocol.family);
         return row ? { protocol, row } : null;
-    }).filter((hit): hit is PlanBenchmarkHit => hit !== null);
+    }).filter((hit): hit is PlanBenchmarkHit => hit !== null)
+      .sort((a, b) => Number(preferredId.startsWith(b.protocol.family + "-")) - Number(preferredId.startsWith(a.protocol.family + "-")));
 }
 
 /* 「模型能力优先」只读一个协议，避免把不同评测的分数混排；摘要行已按分数降序，find 即本档最佳。 */
-export const ABILITY_PROTOCOL_ID = "deepswe-v1-1";
-
-export function planProtocolScore(p: Plan | null | undefined, role: RoleFilter = null, protocolId: string = ABILITY_PROTOCOL_ID): PlanBenchmarkHit | null {
+export function planProtocolScore(p: Plan | null | undefined, role: RoleFilter = null, protocolId: string = DEFAULT_PROTOCOL_ID): PlanBenchmarkHit | null {
     if (BENCHMARK_SUMMARY.schemaVersion !== 1 || !p || !publicPlanEligible(p))
         return null;
     const protocol = BENCHMARK_SUMMARY.protocols.find((x) => x.id === protocolId);
@@ -279,17 +279,19 @@ export function publicBenchmarkConfiguration(row: Pick<PublicBenchmarkScore, "re
 export interface PublicChartFamily { id: string; label: string; re: RegExp }
 
 export const PUBLIC_CHART_FAMILIES: PublicChartFamily[] = [
-    { id: "gpt", label: "GPT / o 系列", re: /^(?:gpt|o[134](?:\b|-))/i },
-    { id: "claude", label: "Claude", re: /^claude/i },
-    { id: "gemini", label: "Gemini", re: /^gemini/i },
-    { id: "glm", label: "GLM", re: /^glm/i },
-    { id: "kimi", label: "Kimi", re: /^kimi/i },
+    { id: "gpt", label: "OpenAI · GPT / o", re: /^(?:gpt|o[134](?:\b|-))/i },
+    { id: "claude", label: "Anthropic · Claude", re: /^claude/i },
+    { id: "gemini", label: "Google · Gemini", re: /^gemini/i },
+    { id: "glm", label: "智谱 · GLM", re: /^glm/i },
+    { id: "kimi", label: "月之暗面 · Kimi", re: /^kimi/i },
     { id: "deepseek", label: "DeepSeek", re: /^deepseek/i },
-    { id: "qwen", label: "Qwen", re: /^qwen/i },
+    { id: "qwen", label: "阿里 · Qwen", re: /^qwen/i },
     { id: "minimax", label: "MiniMax", re: /^minimax/i },
-    { id: "grok", label: "Grok", re: /^grok/i },
-    { id: "composer", label: "Composer", re: /^composer/i },
-    { id: "mimo", label: "MiMo", re: /^mimo/i },
+    { id: "grok", label: "xAI · Grok", re: /^grok/i },
+    { id: "composer", label: "Cursor · Composer", re: /^composer/i },
+    { id: "mimo", label: "小米 · MiMo", re: /^mimo/i },
+    { id: "meta", label: "Meta", re: /^(?:muse[ -]|llama)/i },
+    { id: "mistral", label: "Mistral AI", re: /^(?:devstral|mistral|magistral|codestral)/i },
     { id: "other", label: "其他系列", re: /./ },
 ];
 

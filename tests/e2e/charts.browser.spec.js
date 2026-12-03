@@ -27,6 +27,27 @@ async function openPersonal(page) {
   await expect.poll(() => page.evaluate("echarts.version")).toBe("6.1.0");
 }
 
+test("个人价格筛选有可见分组，窄屏换行后方向键只切换本组", async ({ page }) => {
+  await page.goto("/#s1");
+  const region = page.getByRole("radiogroup", { name: "地区", exact: true });
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 850 });
+    const groups = page.locator("#s1 .filter-dimensions > [role=radiogroup]");
+    await expect(groups.locator(".filter-caption")).toHaveText(["类别", "地区", "计费周期"]);
+    const boxes = await groups.evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().toJSON()));
+    if (width === 375) {
+      expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom - 1);
+    } else {
+      expect(boxes[1].left).toBeGreaterThanOrEqual(boxes[0].right);
+      expect(boxes[1].top).toBe(boxes[0].top);
+    }
+  }
+  await region.getByRole("radio", { name: "全部地区" }).press("ArrowRight");
+  await expect(region.getByRole("radio", { name: "国内" })).toBeChecked();
+  await expect(page.locator("#chipCat [aria-checked=true]")).toHaveText("全部类别");
+  await expect(page.locator("#chipBilling [aria-checked=true]")).toHaveText("月付");
+});
+
 test("发布产物加载真实图表并可筛选，控制台无报错", async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto("/index.html#s1");

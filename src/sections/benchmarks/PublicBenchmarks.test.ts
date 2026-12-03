@@ -260,7 +260,7 @@ test("排名图保留协议原名次；成本图跳过缺值、保留零成本�
   expect(hidden("#publicBenchmarkChartWrap")).toBe(true);
 });
 
-test("图例随搜索更新、按模型族取色，成本图隐藏图例", async () => {
+test("分数与成本共用厂商配色，图例仅列实际绘制的模型", async () => {
   /* 取色读 CSS 变量：返回变量名本身，便于断言 */
   vi.spyOn(window, "getComputedStyle").mockImplementation(() => ({ getPropertyValue: (key: string) => key }) as CSSStyleDeclaration);
   const data = fixtureData();
@@ -274,7 +274,11 @@ test("图例随搜索更新、按模型族取色，成本图隐藏图例", async
   expect(view.wrapper.get("#publicBenchmarkChartLegend").text()).not.toContain("Claude");
   expect(option.series[0].itemStyle.color({ dataIndex: 0 })).toBe("--bench-glm");
   await view.wrapper.get('[data-public-chart="cost"]').trigger("click");
-  expect(hidden("#publicBenchmarkChartLegend")).toBe(true);
+  expect(hidden("#publicBenchmarkChartLegend")).toBe(false);
+  expect((await renderChart()).series[0].itemStyle.color({ dataIndex: 0 })).toBe("--bench-glm");
+  await view.wrapper.get("#publicModelClearBtn").trigger("click");
+  expect(view.wrapper.get("#publicBenchmarkChartLegend").text()).toContain("智谱 · GLM");
+  expect(view.wrapper.get("#publicBenchmarkChartLegend").text()).not.toContain("Claude");
 });
 
 test("数据未到达时只提示待加载，不下「没有记录」类结论", async () => {

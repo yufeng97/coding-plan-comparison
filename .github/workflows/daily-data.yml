@@ -45,7 +45,7 @@ jobs:
       pricing_failures: ${{ steps.pricing.outputs.failed_sources }}
       news_outcome: ${{ steps.news.outcome }}
       rates_outcome: ${{ steps.rates.outcome }}
-      bench_outcome: ${{ steps.bench.outcome }}
+      bench_outcome: ${{ (steps.bench.outcome == 'failure' || steps.reports.outcome == 'failure') && 'failure' || steps.bench.outcome }}
       bench_failures: ${{ steps.bench-health.outputs.max }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -118,7 +118,7 @@ jobs:
       - name: 恢复评测来源健康记录
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: data/audit/benchmark-sources/health.json
+          path: data/audit/benchmark-sources/**/health.json
           key: benchmark-health-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             benchmark-health-
@@ -126,31 +126,49 @@ jobs:
         id: bench
         continue-on-error: true
         run: npm run benchmark:collect
+      - name: 采集厂商公布的模型指标
+        id: reports
+        continue-on-error: true
+        run: npm run benchmark:collect -- --model-reports
       - name: 统计评测来源连续失败次数
         id: bench-health
         if: always()
         run: |
-          max=$(node -e "const fs=require('node:fs'),f=process.argv[1];const h=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):{sources:[]};console.log(Math.max(0,...h.sources.map((s)=>s.consecutiveFailures||0)))" data/audit/benchmark-sources/health.json)
+          max=$(node -e "const fs=require('node:fs');const sources=process.argv.slice(1).filter(f=>fs.existsSync(f)).flatMap(f=>JSON.parse(fs.readFileSync(f)).sources);console.log(Math.max(0,...sources.map(s=>s.consecutiveFailures)))" data/audit/benchmark-sources/{,model-reports/}health.json)
           echo "max=$max" >> "$GITHUB_OUTPUT"
       - name: 保存评测来源健康记录
-        if: always() && hashFiles('data/audit/benchmark-sources/health.json') != ''
+        if: always() && hashFiles('data/audit/benchmark-sources/**/health.json') != ''
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: data/audit/benchmark-sources/health.json
+          path: data/audit/benchmark-sources/**/health.json
           key: benchmark-health-${{ github.run_id }}-${{ github.run_attempt }}
       - name: 评测有变化时发布候选并推送（待维护者复核）
         id: bench-commit
-        if: steps.bench.outcome == 'success'
+        if: steps.bench.outcome == 'success' || steps.reports.outcome == 'success'
         env:
           SUMMARY: ${{ runner.temp }}/benchmark-summary.md
+          BOARDS: ${{ steps.bench.outcome }}
+          REPORTS: ${{ steps.reports.outcome }}
         run: |
-          changes=$(node scripts/benchmarks/public-scores.js summary --output "$SUMMARY" | sed -n 's/^changes=//p')
-          if [ "${changes:-0}" -eq 0 ]; then echo "公开评测无变化"; exit 0; fi
+          boards=0; reports=0
+          touch "$SUMMARY"
+          if [ "$BOARDS" = success ]; then
+            boards=$(node scripts/benchmarks/public-scores.js summary --output "$SUMMARY" | sed -n 's/^changes=//p')
+          fi
+          if [ "$REPORTS" = success ]; then
+            reports=$(node scripts/benchmarks/public-scores.js summary --model-reports --output "$SUMMARY.reports" | sed -n 's/^changes=//p')
+            cat "$SUMMARY.reports" >> "$SUMMARY"
+          fi
+          if (( boards + reports == 0 )); then echo "公开评测无变化"; exit 0; fi
           # 基于 origin/main 独立切分支，避免同轮 rates/news 候选未合入时与评测 PR 耦合。
           git checkout -B automation/benchmarks origin/main
-          npm run benchmark:publish -- --input data/audit/benchmark-sources/latest.json \
-            --reviewer "GitHub Actions 每日采集（待维护者复核）" \
-            --reason "固定官方榜单自动采集，原始下载哈希已校验；新增、变化与撤回由维护者在 PR 中逐榜核对后合并"
+          reviewer="GitHub Actions 每日采集（待维护者复核）"
+          if (( boards > 0 )); then
+            npm run benchmark:publish -- --input data/audit/benchmark-sources/latest.json --reviewer "$reviewer" --reason "固定官方榜单采集，原始下载哈希已校验，待维护者核对"
+          fi
+          if (( reports > 0 )); then
+            npm run benchmark:publish -- --model-reports --input data/audit/benchmark-sources/model-reports/latest.json --reviewer "$reviewer" --reason "厂商发布原文和模型卡采集，原始下载哈希已校验，待维护者核对"
+          fi
           npm run benchmark:build
           npm run catalog:build
           npm run readme:build
@@ -168,6 +186,7 @@ jobs:
           RATES: ${{ steps.rates.outcome }}
           RATES_SHA: ${{ steps.rates-commit.outputs.sha }}
           BENCH: ${{ steps.bench.outcome }}
+          REPORTS: ${{ steps.reports.outcome }}
           BENCH_SHA: ${{ steps.bench-commit.outputs.sha }}
           SUMMARY: ${{ runner.temp }}/benchmark-summary.md
         run: |
@@ -177,6 +196,7 @@ jobs:
             echo "- OpenCode Go 与 Go Plus 官方核价：${PRICING}"
             echo "- 汇率：${RATES}${RATES_SHA:+，候选 \`$RATES_SHA\`}"
             echo "- 公开评测采集：${BENCH}${BENCH_SHA:+，候选 \`$BENCH_SHA\`}"
+            echo "- 厂商模型指标采集：${REPORTS}"
             if [ -f "$SUMMARY" ]; then echo; cat "$SUMMARY"; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -275,9 +295,9 @@ jobs:
         run: |
           body="$RUNNER_TEMP/pr-body.md"
           {
-            echo "由「每日数据更新」工作流根据固定官方榜单自动生成。按维护手册，公开评测的新增、变化与撤回须由维护者逐榜核对官方页面后合并；合并后 main 的 CI 通过即自动发布。"
+            echo "每日工作流根据榜单、模型卡和发布博客的采集差异生成此 PR。维护者可按下方型号或协议核对原文，合并后由 main 的 CI 验证并发布。"
             echo
-            echo "- 修改记录 / 永久 ID：\`data/benchmarks/public-results.json\` 及派生的评测数据、类型化目录与 README 统计；不涉及套餐价格。"
+            echo "- 榜单成绩位于 \`data/benchmarks/public-results.json\`，厂商指标位于 \`data/benchmarks/model-reports.json\`。具体变更见下方摘要。"
             echo "- 官方证据与核查日期：见下方采集时间；原始下载的 SHA-256 记在快照的 artifacts 中。"
             echo "- 原币、周期、续费 / 促销及资格差异：不涉及。"
             if [ "$VERIFY" = success ]; then

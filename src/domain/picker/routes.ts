@@ -1,5 +1,6 @@
 import { API_PRICES, BENCHMARK_SUMMARY, isFreeCodingEntry, isPriceConfirmed, isPurchaseCountryAllowed, isRelay, offerable, PLANS, mainlandAccessOf } from '../../generated/catalog';
 import { planProtocolScore, publicModelDisplayName, publicModelIncluded, publicScoreText, type PlanBenchmarkHit } from '../benchmarks';
+import { validRouteProtocol, protocolDisplayName, type RouteProtocolId } from '../benchmark-protocols';
 import { activeIncludedModelText, fmtCNY, METRICS_ALL, metricOfferOk } from '../core';
 import { computeMetrics, fmtTok, isFlagshipModelName } from '../metrics';
 import { provenance } from '../provenance';
@@ -11,21 +12,6 @@ import type { PickerCriteria } from './rules';
 /* ============ 证据驱动的多路线推荐器 ============ */
 /* 所有路线结论均来自可核查字段（公开评测协议成绩、高/中置信月额度下限、明确列出的模型家族数、已核价月费与 API 单价），
    不依赖人工主观降级或跨榜合成分数。 */
-
-export const ROUTE_PROTOCOLS = [
-    ["deepswe-v1-1", "DeepSWE v1.1"],
-    ["cursorbench-4-1", "CursorBench 4.1"],
-] as const;
-
-export type RouteProtocolId = (typeof ROUTE_PROTOCOLS)[number][0];
-
-export function validRouteProtocol(value: string | undefined): RouteProtocolId {
-    return ROUTE_PROTOCOLS.some(([id]) => id === value) ? (value as RouteProtocolId) : "deepswe-v1-1";
-}
-
-export function protocolDisplayName(protocolId: RouteProtocolId) {
-    return ROUTE_PROTOCOLS.find(([id]) => id === protocolId)?.[1] ?? "DeepSWE v1.1";
-}
 
 export interface PlanQuotaEvidence {
     model: string;

@@ -24,10 +24,10 @@ describe("PickerControls & PickerRecommendations (multi-route Plan B)", () => {
     expect(cards.length).toBeGreaterThanOrEqual(3);
     expect(wrapper.find(".quick-card-api").exists()).toBe(true);
     const text = wrapper.get("#quickGrid").text();
-    expect(text).toContain("公开评测领先");
+    expect(text).not.toContain("公开评测领先");
     expect(text).toContain("公开额度最大");
     expect(text).toContain("按量计费");
-    expect(wrapper.get("#pickerNote").text()).toContain("DeepSWE v1.1");
+    expect(wrapper.get("#pickerNote").text()).toContain("CursorBench 4.1 暂无匹配成绩");
     expect(wrapper.findAll(".qc-kpis").length).toBeGreaterThanOrEqual(2);
     wrapper.unmount();
   });
@@ -40,12 +40,13 @@ describe("PickerControls & PickerRecommendations (multi-route Plan B)", () => {
     });
     await flushPromises();
 
-    /* 切换评测依据为 CursorBench 4.1 */
-    await wrapper.get("#pickerProtocol").setValue("cursorbench-4-1");
+    /* 切换评测依据为 DeepSWE v1.1 */
+    await wrapper.get("#pickerProtocol").setValue("deepswe-v1-1");
     await flushPromises();
-    expect(pickerState.protocol).toBe("cursorbench-4-1");
-    expect(location.search).toContain("proto=cursorbench-4-1");
-    expect(wrapper.get("#pickerNote").text()).toContain("CursorBench 4.1");
+    expect(pickerState.protocol).toBe("deepswe-v1-1");
+    expect(location.search).toContain("proto=deepswe-v1-1");
+    expect(wrapper.get("#pickerNote").text()).toContain("DeepSWE v1.1");
+    expect(wrapper.get("#quickGrid").text()).toContain("公开评测领先");
 
     /* 切换地区为「全球 · 排除限大陆」 */
     await wrapper.get("#pickerRegion").setValue("usable");

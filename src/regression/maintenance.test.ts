@@ -332,6 +332,8 @@ test("完整权益历史展开才加载，失败后重新展开恢复，summary 
 
 test("公开图表条数不改变表格与 CSV，DeepSWE 两版本独立排名", async () => {
   const page = await openPage({ url: "/#benchmarks" }), app = page.runtime;
+  assert.equal(app.selectedPublicBenchmark().id, "cursorbench-4-1");
+  Object.assign(app.publicBenchmarkState, { family: "deepswe", id: "deepswe-v1-1" });
   const count = app.publicBenchmarkRows().length;
   assert.equal(app.publicBenchmarkChartRows().length, 20);
   app.publicBenchmarkChartState.limit = "10";

@@ -224,8 +224,14 @@ interface PublicBenchmarkScore {
   score: number; costUSD: number | null; costNote: string | null; uncertainty: string | null;
   tokens: number | null; steps: number | null; sourceUrl: string; checkedAt: string;
 }
+interface PublishedModelReport {
+  publisher: string; model: string; publishedAt: string | null; checkedAt: string;
+  sourceUrl: string; announcementUrl?: string; methodologyUrl?: string;
+  references?: { label: string; url: string; sha256: string }[];
+  metrics: { category: string; name: string; note: string; value: number; unit: "%" | "分" | "Elo" | "USD" | "秒"; bound?: "<"; reasoning?: string | null; approximate?: true }[];
+}
 interface PublicBenchmarkSnapshot { schemaVersion: number; checkedAt: string; benchmarks: PublicBenchmarkProtocol[]; scores: PublicBenchmarkScore[]; }
-interface BenchmarkSnapshot { schemaVersion: number; generatedAt: string; tasks: BenchmarkTask[]; runs: BenchmarkRun[]; methodology: string | string[]; public?: PublicBenchmarkSnapshot; }
+interface BenchmarkSnapshot { schemaVersion: number; generatedAt: string; tasks: BenchmarkTask[]; runs: BenchmarkRun[]; methodology: string | string[]; public?: PublicBenchmarkSnapshot; publishedModels?: { modelReports: PublishedModelReport[] }; }
 /** 帮我选卡片的编程评测摘要（data/generated/benchmark-summary.js，由 npm run benchmark:build 生成，随首屏加载）。 */
 interface BenchmarkSummaryRow { model: string; reasoning: string | null; score: number; rank: number; }
 interface BenchmarkSummaryProtocol { id: string; family: string; name: string; version: string; metric: string; unit: string; checkedAt: string; total: number; rows: BenchmarkSummaryRow[]; }

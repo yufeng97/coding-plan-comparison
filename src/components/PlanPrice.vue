@@ -3,6 +3,7 @@ import { isOneTimePlan } from "@generated/catalog";
 import { cnyOf, fmtCNY, planPriceLabel, priceText, priceUnit } from "@domain/core";
 import { annualPaymentText } from "@domain/picker/payment";
 import { pickerFirstPaymentText, priceLine } from "@state/picker";
+import MoneyText from "./MoneyText.vue";
 withDefaults(defineProps<{ plan: Plan; annual?: boolean; selected?: boolean; compare?: boolean }>(), { annual: false, selected: false, compare: false });
 </script>
 
@@ -16,7 +17,7 @@ withDefaults(defineProps<{ plan: Plan; annual?: boolean; selected?: boolean; com
     </template>
   </template>
   <template v-else>
-    {{ planPriceLabel(plan) }}
+    <MoneyText :text="planPriceLabel(plan)" />
     <template v-if="plan.priceM != null && plan.priceM > 0"><br><span class="sub">≈{{ fmtCNY(cnyOf(plan, 'M') ?? 0) }}/{{ priceUnit(plan) }}</span></template>
     <template v-if="compare && plan.priceY != null"><span class="sub"> · {{ planPriceLabel(plan, 'Y') }}</span></template>
     <template v-if="!compare && plan.singleMonthPrice != null && plan.singleMonthPrice > 0"><br><span class="sub">连续包月价；单月一次购买 {{ priceText({ ...plan, priceM: plan.singleMonthPrice }, 'priceM') }}</span></template>

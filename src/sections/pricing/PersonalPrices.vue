@@ -59,17 +59,19 @@ function showExcluded() {
 }
 </script>
 <template>
-  <div class="controls">
+  <div class="controls filter-toolbar">
     <input type="search" id="chartSearch" ref="searchInput" class="search-input" maxlength="200" placeholder="搜索厂商 / 计划 / 模型…" aria-label="搜索个人订阅图表" :value="searchText" @input="search(targetValue($event))">
-    <ChipRadioGroup id="chipCat" class="chip-group" label="类别" data-key="cat" :options="categories" :model-value="state.cat" @select="change('cat', $event)" />
-    <ChipRadioGroup id="chipRegion" class="chip-group" label="地区" data-key="region" :options="regions" :model-value="state.region" @select="change('region', $event)" />
-    <ChipRadioGroup id="chipBilling" class="chip-group" label="计费周期" data-key="billing" :options="billings" :model-value="state.billing" :disabled="state.fromPicker" :describedby="state.fromPicker ? 'personalScope' : undefined" @select="change('billing', $event)" />
     <button type="button" class="chip" id="personalResetBtn" @click.stop="reset">清除筛选</button>
-    <div class="legend-inline" id="chartLegend"><span v-for="[id, label] in categories.slice(1)" :key="id"><i :style="{ background: `var(--cat-${id})` }"></i>{{ label }}</span><span><i style="background: var(--cat-relay)"></i>中转站</span></div>
     <PickerScope name="personal" />
+    <div class="filter-dimensions">
+      <ChipRadioGroup id="chipCat" show-label label="类别" data-key="cat" :options="categories" :model-value="state.cat" @select="change('cat', $event)" />
+      <ChipRadioGroup id="chipRegion" show-label label="地区" data-key="region" :options="regions" :model-value="state.region" @select="change('region', $event)" />
+      <ChipRadioGroup id="chipBilling" show-label label="计费周期" data-key="billing" :options="billings" :model-value="state.billing" :disabled="state.fromPicker" :describedby="state.fromPicker ? 'personalScope' : undefined" @select="change('billing', $event)" />
+    </div>
   </div>
   <PickerScope name="personal" paragraph />
   <div class="chart-card">
+    <div class="legend-inline" id="chartLegend"><span v-for="[id, label] in categories.slice(1)" :key="id"><i :style="{ background: `var(--cat-${id})` }"></i>{{ label }}</span><span><i style="background: var(--cat-relay)"></i>中转站</span></div>
     <div id="chartPersonalEmpty" class="chart-empty" :hidden="model.shown.length > 0" role="status">
       <template v-if="state.fromPicker && pickerState.budget === '0'">选购预算为「免费」，这张图只画付费月付档。免费档见<a href="#free">免费 Coding 入口</a>。<button type="button" class="linkish" data-apply-picker="personal" @click.stop="applyPickerScope('personal')">取消选购条件</button></template>
       <template v-else>{{ model.annual ? "没有匹配的公开年付套餐；未列年付价的档位已排除。请更换关键词或清除筛选。" : "没有匹配的个人月付套餐。请更换关键词或清除筛选。" }}</template>

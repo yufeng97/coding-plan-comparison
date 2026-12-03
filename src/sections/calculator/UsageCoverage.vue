@@ -5,6 +5,7 @@ import { fmtTok } from "@domain/metrics";
 import { fmtCalcCNY } from "@domain/workload";
 import { calcState } from "@state/app";
 import { priceLine } from "@state/picker";
+import MoneyText from "../../components/MoneyText.vue";
 import { usageCoverageRows, usageReferenceRows } from "@app/calculator";
 import { showPlanDetails } from "@app/plan-details";
 import CompareButton from "../../components/CompareButton.vue";
@@ -34,7 +35,7 @@ function showDetails(id: string, event: MouseEvent) {
         <caption class="sr-only">月额度折算或基准参考下限不低于约 {{ fmtTok(monthlyM) }} tokens/月的套餐</caption>
         <thead><tr><th scope="col">套餐</th><th scope="col">模型</th><th scope="col">所选付款月均</th><th scope="col">月额度折算 / 基准参考</th><th scope="col">同模型按量</th><th scope="col">订阅回本点</th></tr></thead>
         <tbody><tr v-for="row in visibleRows" :key="row.p.id">
-          <th scope="row" data-label="套餐">{{ planTitle(row.p) }}<div class="usage-coverage-actions"><button type="button" class="linkish" :data-view-plan="row.p.id" :aria-label="`查看 ${planTitle(row.p)} 完整权益`" @click.stop="showDetails(row.p.id, $event)">完整权益</button><CompareButton :plan="row.p" scope="usageCoverage" /></div></th><td data-label="模型">{{ displayModelName(row.m.model) }}</td><td data-label="所选付款月均">{{ priceLine(row.p) }}</td><td data-label="月额度折算 / 基准参考">{{ fmtTok(row.c.moLow) }}（置信{{ row.conf }}）<br>{{ row.quotaBasis === "workload" ? "按当前比例折算" : "页面基准参考下限" }}</td><td data-label="同模型按量">{{ saving(row.apiMonthlyCNY, row.quote.monthlyCNY) }}</td><td data-label="订阅回本点">{{ row.breakEvenM == null ? "—" : `超过约 ${fmtTok(row.breakEvenM)} tokens/月` }}</td>
+          <th scope="row" data-label="套餐">{{ planTitle(row.p) }}<div class="usage-coverage-actions"><button type="button" class="linkish" :data-view-plan="row.p.id" :aria-label="`查看 ${planTitle(row.p)} 完整权益`" @click.stop="showDetails(row.p.id, $event)">完整权益</button><CompareButton :plan="row.p" scope="usageCoverage" /></div></th><td data-label="模型">{{ displayModelName(row.m.model) }}</td><td data-label="所选付款月均"><MoneyText :text="priceLine(row.p)" /></td><td data-label="月额度折算 / 基准参考">{{ fmtTok(row.c.moLow) }}（置信{{ row.conf }}）<br>{{ row.quotaBasis === "workload" ? "按当前比例折算" : "页面基准参考下限" }}</td><td data-label="同模型按量"><MoneyText :text="saving(row.apiMonthlyCNY, row.quote.monthlyCNY)" /></td><td data-label="订阅回本点">{{ row.breakEvenM == null ? "—" : `超过约 ${fmtTok(row.breakEvenM)} tokens/月` }}</td>
         </tr></tbody>
       </table></div>
       <button v-if="rows.length > 5" id="usageCoverageToggle" type="button" class="chip usage-coverage-toggle" :aria-expanded="expanded" @click="expanded = !expanded">{{ expanded ? "收起至前 5 档" : `展开全部 ${rows.length} 档` }}</button>
@@ -46,7 +47,7 @@ function showDetails(id: string, event: MouseEvent) {
       <div class="table-wrap" tabindex="0" role="region" aria-label="页面基准参考套餐，可横向滚动"><table class="mini-table usage-coverage-table">
         <thead><tr><th scope="col">套餐</th><th scope="col">模型</th><th scope="col">所选付款月均</th><th scope="col">80%/95% 基准参考</th><th scope="col">同模型按量</th></tr></thead>
         <tbody><tr v-for="row in refRows" :key="row.p.id">
-          <th scope="row" data-label="套餐">{{ planTitle(row.p) }}</th><td data-label="模型">{{ displayModelName(row.m.model) }}</td><td data-label="所选付款月均">{{ priceLine(row.p) }}</td><td data-label="80%/95% 基准参考">{{ fmtTok(row.c.moLow) }}（置信{{ row.conf }}）</td><td data-label="同模型按量">{{ saving(row.apiMonthlyCNY, row.quote.monthlyCNY) }}</td>
+          <th scope="row" data-label="套餐">{{ planTitle(row.p) }}</th><td data-label="模型">{{ displayModelName(row.m.model) }}</td><td data-label="所选付款月均"><MoneyText :text="priceLine(row.p)" /></td><td data-label="80%/95% 基准参考">{{ fmtTok(row.c.moLow) }}（置信{{ row.conf }}）</td><td data-label="同模型按量"><MoneyText :text="saving(row.apiMonthlyCNY, row.quote.monthlyCNY)" /></td>
         </tr></tbody>
       </table></div>
     </details>

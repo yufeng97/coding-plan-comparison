@@ -14,6 +14,100 @@ const snapshot = () => structuredClone({ schemaVersion: 1, checkedAt: now, bench
 let passed = 0;
 async function test(label, run) { await run(); passed++; console.log("✓ " + label); }
 async function main() {
+  await test("模型卡按准确表头取值，跨行配置、未知成绩和单位分别处理", () => {
+    const { cardReport } = require("../../scripts/benchmarks/sources/google-model-reports");
+    const source = { checkedAt: now, url: "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      text: '<span>Published 18 November 2026</span><table><tr><th>Category</th><th>Benchmark</th><th>Notes</th><th>Other</th><th>Gemini 4 Neon</th></tr>' +
+        '<tr><td rowspan="2">Coding</td><td rowspan="2">SWE-sweep</td><td>Provider harness</td><td>11%</td><td>39.0%</td></tr>' +
+        '<tr><td>Mini-SWE harness</td><td>12%</td><td>12.8%</td></tr>' +
+        '<tr><td>Indices</td><td>AA Index v5.0.1</td><td></td><td>19</td><td>61</td></tr>' +
+        '<tr><td>Other</td><td>Missing</td><td></td><td>100%</td><td>—</td></tr></table>' };
+    const report = cardReport(source, "Neon");
+    assert.deepEqual(report.metrics.map(m => [m.name, m.note, m.value, m.unit]), [
+      ["SWE-sweep", "Provider harness", 39, "%"], ["SWE-sweep", "Mini-SWE harness", 12.8, "%"], ["AA Index v5.0.1", "", 61, "分"],
+    ]);
+    assert.throws(() => cardReport({ ...source, text: source.text.replace("39.0%", "39x") }, "Neon"), /单位/);
+    assert.throws(() => cardReport(source, "Carbon"), /型号列/);
+    const evidence = { url: source.url, checkedAt: now, sha256: digest(bytes) };
+    const data = { schemaVersion: 1, checkedAt: now, modelReports: [report], scores: [], benchmarks: [], artifacts: [evidence] };
+    validatePublic(data, Date.now(), true);
+    assert.throws(() => validatePublic(data), /采集类型/);
+    assert.throws(() => validatePublic({ ...data, artifacts: [artifact] }, Date.now(), true), /证据/);
+    assert.throws(() => validatePublic({ ...data, modelReports: [report, report] }, Date.now(), true), /重复/);
+    assert.throws(() => validatePublic({ ...data, modelReports: [{ ...report, publisher: "OpenAI" }] }, Date.now(), true), /发布厂商/);
+  });
+  await test("厂商对照表按准确型号取列，拒绝混合配置、空值和重复的成绩行", () => {
+    const { tableReport } = require("../../scripts/benchmarks/sources/publisher-model-reports");
+    const spec = { model: "Fixture", publisher: "Anthropic", column: "Fixture", url: "https://www.anthropic.com/claude-sonnet-5-5", rows: [["Benchmark", "Benchmark", "编程"]] };
+    const row = "<tr><td>Benchmark</td><td>90%</td><td>42% Xhigh effort</td></tr>";
+    const html = "<p>September 28, 2026</p><table><tr><th></th><th>Comparator</th><th>Fixture</th></tr><tr><td>Benchmark</td><td></td></tr>" + row + "</table>";
+    const parse = text => tableReport({ text, checkedAt: now }, spec);
+    assert.deepEqual(parse(html).metrics[0], { name: "Benchmark", category: "编程", value: 42, unit: "%", note: "Xhigh effort" });
+    for (const value of ["—", "42% 50%", "42 USD"]) assert.throws(() => parse(html.replace("42% Xhigh effort", value)), /指标条件/);
+    assert.throws(() => parse(html.replace(row, row + row)), /不唯一/);
+    assert.throws(() => parse(html.replace("<th>Fixture", "<th>Other")), /评测表/);
+  });
+  await test("Grok 按列名提取成绩，区分脚注推理档位、百分比和千分位分数", () => {
+    const { parse } = require("../../scripts/benchmarks/sources/release-model-reports").releases.find(r => r.id === "xai");
+    const row = cells => '<div class="grid grid-cols-test">' + cells.map(cell => "<div>" + cell + "</div>").join("") + "</div>";
+    const measures = ["Software engineering CursorBench 4.0", "Software engineering DeepSWE v1.1", "Multi-hour terminal work Terminal-Bench 4.0", "Electrical engineering EEBench", "Multi-hour office work AA Briefcase v1.1", "Legal work Harvey Legal Agent Benchmark", "Clinical reasoning HealthBench Professional"];
+    const html = '<time datetime="2026-09-21">Sep 21, 2026</time><figure>' + row(["", "Other", "Grok 4.6 High", "Grok 4.7 xHigh"]) +
+      measures.map((m, i) => row([m, "-", i === 4 ? "955" : "24%", i === 4 ? "1,103" : i === 1 ? "73%*" : "48%"])).join("") +
+      "<p>* high effort</p><figcaption>Token prices and benchmark scores for Grok 4.7, Grok 4.6, and other models.</figcaption></figure>";
+    const report = parse({ text: html, checkedAt: now })[0];
+    assert.deepEqual(report.metrics.slice(0, 2).map(m => [m.value, m.note]), [[48, "推理档位 xHigh"], [73, "推理档位 High（原表脚注）"]]);
+    assert.equal(report.metrics.find(m => m.unit === "分").value, 1103);
+    assert.throws(() => parse({ text: html.replace("73%*", "73"), checkedAt: now }), /单位/);
+  });
+  await test("MiniMax 只读取具名模型的发布正文，保留原文的分与百分比", () => {
+    const { parse } = require("../../scripts/benchmarks/sources/release-model-reports").releases.find(r => r.id === "minimax");
+    const html = "<article><h1>MiniMax M3.1 Flash: fixture</h1><time>2026-10-19</time><ul><li>Scoring 77 on BankerToolBench,</li><li>It achieves 71% on DeepSWE v1.1,</li><li>It scores 60 points on OSWorld V2, and 25 points on Agents’ Last Exam (ALE),</li><li>a strong score of 80% on CyberGym,</li></ul></article>";
+    assert.deepEqual(parse({ text: html, checkedAt: now })[0].metrics.map(m => m.unit), ["分", "%", "分", "分", "%"]);
+    assert.throws(() => parse({ text: html.replace("MiniMax M3.1 Flash:", "MiniMax M3:"), checkedAt: now }), /文章/);
+    assert.throws(() => parse({ text: html.replace("71%", "71 points"), checkedAt: now }), /DeepSWE/);
+  });
+  await test("Qwen 比较段落分别读取两代总分和费用，缺失单位时停止更新", () => {
+    const { parse } = require("../../scripts/benchmarks/sources/release-model-reports").releases.find(r => r.id === "qwen");
+    const article = content => ({ text: JSON.stringify({ success: true, data: { type: "qwen_ai", path: "qwen4-max", title: "Qwen4-Max: Fixture", language: "en-US", extra: { date: "2026-11-16" }, content } }), checkedAt: now });
+    const score = "<p>Work360 benchmark. Qwen4-Max scored 58.25, up from 48 for Qwen3.8-Max, in our evaluation.</p>";
+    const cost = "<p>Qwen4-Max outperforms Qwen3.8-Max. In our Work360 evaluation, the average cost per task drops from $4 to $0 — a reduction.</p>";
+    assert.deepEqual(parse(article(score + cost)).map(r => r.metrics.map(m => [m.value, m.unit])), [[[58.25, "分"], [0, "USD"]], [[48, "分"], [4, "USD"]]]);
+    assert.throws(() => parse(article(score + cost.replace("$4", "¥4"))), /成本/);
+    assert.throws(() => parse(article(score + score + cost)), /不唯一/);
+  });
+  await test("Qwen 编程图表核对正文引用与每份原始文件，换图或改字节须重新复核", async () => {
+    const { evidence, collectChartEvidence } = require("../../scripts/benchmarks/sources/qwen-coding-charts");
+    const images = evidence.filter(e => e.alt).map(e => '<img alt="' + e.alt + '" src=' + e.url + '>');
+    const html = images.join("");
+    const get = async url => ({ url, hash: evidence.find(e => e.url === url).sha256 });
+    const refs = await collectChartEvidence(html, get);
+    assert.deepEqual(refs.map(r => r.url), evidence.map(e => e.url));
+    for (const source of [images[0], html + images[0], html.replace(evidence[0].url, "https://example.org/new.png")])
+      await assert.rejects(collectChartEvidence(source, get), /引用变化/);
+    for (const changed of evidence)
+      await assert.rejects(collectChartEvidence(html, async url => url === changed.url ? { url, hash: digest("changed") } : get(url)), /已更新/);
+    const qwen = require("../../scripts/benchmarks/sources/release-model-reports").releases.find(r => r.id === "qwen");
+    const metrics = [{ category: "编程", name: "Terminal-Bench 4.0", value: 32, unit: "分", reasoning: "High", approximate: true, note: "估读" }];
+    const report = { model: "Qwen4-Max", publisher: qwen.publisher, sourceUrl: qwen.url, checkedAt: now, publishedAt: null, references: refs, metrics };
+    const data = { schemaVersion: 1, checkedAt: now, scores: [], benchmarks: [], modelReports: [report],
+      artifacts: [{ url: qwen.url, checkedAt: now, sha256: digest("article") }, ...refs.map(r => ({ url: r.url, sha256: r.sha256, checkedAt: now }))] };
+    validatePublic(data, Date.now(), true);
+    assert.throws(() => validatePublic({ ...data, artifacts: data.artifacts.slice(0, -1) }, Date.now(), true), /图表来源/);
+  });
+  await test("OpenAI 内嵌图表保留模型与推理档位，仅在纵轴明确为百分比时换算", () => {
+    const { openaiReports } = require("../../scripts/benchmarks/sources/publisher-model-reports");
+    function article(format) {
+      const values = [{ model: "GPT-6.2 Astra", effortLabel: "High", score: 0 }, { model: "GPT-6.2 Sol", effortLabel: "Low", score: 0.438 }, { model: "Other", effortLabel: "Max", score: 0.99 }];
+      const charts = [["frontiercode-2", "FrontierCode 2.0"], ["agents-last-exam", "Agents' Last Exam v1.1"], ["multistep-professional-tasks", "GDPval v2 (Internal)"], ["automationbench", "AutomationBench 1.0.6"]]
+        .map(([anchorId, name]) => ({ anchorId, data: { vegaLiteSpec: { title: { text: name }, data: { values }, encoding: { y: { field: "score", axis: { format } } } } } }));
+      return { checkedAt: now, text: "self.__next_f.push([1," + JSON.stringify(JSON.stringify(charts)) + "])" };
+    }
+    const reports = openaiReports(article(".1~%"));
+    assert.deepEqual(reports.map(r => [r.model, r.metrics.length, r.metrics[0].value, r.metrics[0].note]), [
+      ["GPT-6.2 Astra", 4, 0, "推理档位 High"], ["GPT-6.2 Sol", 4, 43.8, "推理档位 Low"],
+    ]);
+    assert.throws(() => openaiReports(article(".1f")), /口径/);
+  });
   await test("合法零分保留；未知费用与配置保留 null", () => {
     const data = snapshot(); data.scores[0].score = 0;
     assert.equal(validatePublic(data).scores[0].costUSD, null);

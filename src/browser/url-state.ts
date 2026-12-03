@@ -1,5 +1,6 @@
 import { findPlanReference } from '../generated/catalog';
 import { rankVendorValues } from '../domain/rank';
+import { DEFAULT_PROTOCOL_ID, ROUTE_PROTOCOLS } from '../domain/benchmark-protocols';
 import { tableVendors } from '../domain/core';
 import { pickerState, personalState, tableState, metricsState, rankState, cmpState, calcState, calcUiState, PERSONAL_DEFAULT_LIMIT, APP_DEFAULTS, boundedSearch, MODEL_FILTER_VALUES, CMP_MAX } from '../state/app';
 import { CALC_DEFAULT_MODEL, validCalcValue, type CalcState } from '../domain/workload';
@@ -52,7 +53,7 @@ export const URL_KEYS: Record<string, () => string> = {
     billing: () => pickerState.billing,
     priority: () => pickerState.priority,
     mainland: () => pickerState.mainland || "all",
-    proto: () => pickerState.protocol || "deepswe-v1-1",
+    proto: () => pickerState.protocol || DEFAULT_PROTOCOL_ID,
     papply: () => personalState.fromPicker ? "1" : "0",
     tapply: () => tableState.fromPicker ? "1" : "0",
     mapply: () => metricsState.fromPicker ? "1" : "0",
@@ -104,7 +105,7 @@ export const URL_VALID = {
     billing: new Set(["M", "A", "Y"]),
     priority: new Set(["quota", "ability", "price"]),
     mainland: new Set(["all", "usable"]),
-    proto: new Set(["deepswe-v1-1", "cursorbench-4-1"]),
+    proto: new Set<string>(ROUTE_PROTOCOLS.map(([id]) => id)),
     pcat: new Set(["all", "official", "tool", "cloud"]),
     pregion: new Set(["all", "cn", "intl"]),
     pbilling: new Set(["M", "Y"]),

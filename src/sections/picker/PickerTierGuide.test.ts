@@ -29,10 +29,10 @@ test("shows the $500 and $200 Codex decisions even outside the active region and
   expect(wrapper.get('label[for="tierGuidePlan"]').text()).toBe("套餐");
   const select = wrapper.get("select#tierGuidePlan");
   await select.setValue("plan-0013");
-  const decision = wrapper.get('[aria-live="polite"]');
+  const decision = wrapper.get('.tier-guide-panel');
   const plan = findPlanReference("plan-0013")!;
-  expect(decision.findAll("li").map(li => li.text())).toEqual(tierAdviceReasons(plan));
-  expect(decision.findAll("li")).toHaveLength(3);
+  expect(decision.findAll("dd").map(item => item.text())).toEqual(tierAdviceReasons(plan));
+  expect(decision.findAll("dt").map(item => item.text())).toEqual(["适合谁", "额度与限制", "何时换档"]);
   expect(decision.text()).toMatch(/Ultrafast/i);
   expect(decision.text()).toContain("$300");
   expect(decision.text()).toContain("$500/月");
@@ -46,12 +46,19 @@ test("shows the $500 and $200 Codex decisions even outside the active region and
   expect(decision.text()).not.toMatch(/超出当前地区筛选|高于当前月预算/);
   expect(decision.text()).toContain("年付价须向官网确认");
   await select.setValue("plan-0012");
-  expect(decision.findAll("li").map(li => li.text())).toEqual(tierAdviceReasons(findPlanReference("plan-0012")!));
+  expect(decision.findAll("dd").map(item => item.text())).toEqual(tierAdviceReasons(findPlanReference("plan-0012")!));
   expect(decision.text()).toContain("$200/月");
   expect(decision.findAll("a")).toHaveLength(1);
 });
 
 test.each([
+  {
+    vendor: "Anthropic",
+    personal: ["plan-0001", "plan-0002", "plan-0003", "plan-0004"],
+    seats: ["plan-0005", "plan-0006", "plan-0007"],
+    legacy: [],
+    excluded: [],
+  },
   {
     vendor: "Google",
     personal: ["plan-0243", "plan-0016", "plan-0246", "plan-0017", "plan-0018", "plan-0019"],
@@ -73,15 +80,19 @@ test.each([
   await planSelect.setValue("plan-0013");
   await vendorSelect.setValue(vendor);
   expect(personal).toContain(planSelect.element.value);
-  const decision = wrapper.get('[aria-live="polite"]');
+  const decision = wrapper.get('.tier-guide-panel');
   for (const [label, ids] of [["个人套餐", personal], ["组织席位", seats], ["存量套餐", legacy]] as const) {
+    if (!ids.length) {
+      expect(planSelect.find('optgroup[label="' + label + '"]').exists()).toBe(false);
+      continue;
+    }
     const options = planSelect.get('optgroup[label="' + label + '"]').findAll("option").map(o => o.attributes("value"));
     expect(options).toEqual(expect.arrayContaining(ids));
     for (const id of ids) {
       const plan = findPlanReference(id)!;
       await planSelect.setValue(id);
-      expect(decision.findAll("li")).toHaveLength(3);
-      expect(decision.findAll("li").map(li => li.text())).toEqual(guideAdviceReasons(plan));
+      expect(decision.findAll("dd")).toHaveLength(3);
+      expect(decision.findAll("dd").map(item => item.text())).toEqual(guideAdviceReasons(plan));
       expect(decision.get("a").attributes("href")).toBe(plan.url);
       if (id === "plan-0024" || id === "plan-0027") {
         expect(decision.text()).toContain("历史价");

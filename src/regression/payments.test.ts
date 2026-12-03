@@ -98,7 +98,7 @@ test("Trae Lite与Pro未单列续费价时按标价估算，首月优惠不作�
 });
 
 test("已记录连续包月金额参与预算，普通月订阅标价估算明确标注，缺少年价保留未知", async () => {
-  const page = await openPage({ url: "/?budget=100" });
+  const page = await openPage({ url: "/?budget=100&proto=deepswe-v1-1" });
   const app = page.runtime;
   const grid = page.byId("quickGrid");
   assert.equal(app.eligibleProfiles().some((x: { p: Plan }) => x.p.id === "plan-0157"), false);

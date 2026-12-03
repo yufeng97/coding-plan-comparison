@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { setPicker } from "@app/picker";
-import { ROUTE_PROTOCOLS } from "@domain/picker/routes";
+import { ROUTE_PROTOCOLS } from "@domain/benchmark-protocols";
 import { pickerState } from "@state/app";
 import PickerSelect from "./PickerSelect.vue";
 </script>

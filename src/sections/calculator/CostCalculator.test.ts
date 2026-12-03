@@ -269,9 +269,10 @@ test("新文件尚在读取时，上一份后台解析已失效", async () => {
   await calculator.render();
   const old = deferred<UsageSummary>(), latest = deferred<string>();
   const oldContent = usageJson(800000, 200000);
-  vi.spyOn(usageParser, "parseUsageInBackground").mockReturnValueOnce(old.promise);
+  const parse = vi.spyOn(usageParser, "parseUsageInBackground").mockReturnValueOnce(old.promise);
   await calculator.wrapper.get("#usageImportText").setValue(oldContent);
   await calculator.wrapper.get("#usageImportBtn").trigger("click");
+  await vi.waitFor(() => expect(parse).toHaveBeenCalledWith([oldContent]));
   await selectUsageFiles([{ size: 100, text: () => latest.promise }]);
   const state = { ...app.calcState };
   old.resolve(parseUsageExport([oldContent]));
@@ -304,9 +305,10 @@ test.each(["empty", "oversized", "failed", "reset"] as const)("新的 %s 操作�
 test.each(["reset", "edit", "unmount"] as const)("后台解析期间 %s 后不会再提交旧导入结果", async (action) => {
   await calculator.render();
   const pending = deferred<UsageSummary>(), content = usageJson(200000, 1800000);
-  vi.spyOn(usageParser, "parseUsageInBackground").mockReturnValueOnce(pending.promise);
+  const parse = vi.spyOn(usageParser, "parseUsageInBackground").mockReturnValueOnce(pending.promise);
   await calculator.wrapper.get("#usageImportText").setValue(content);
   await calculator.wrapper.get("#usageImportBtn").trigger("click");
+  await vi.waitFor(() => expect(parse).toHaveBeenCalledWith([content]));
   if (action === "unmount") calculator.unmount();
   else if (action === "edit") await calculator.wrapper.get("#costInput").setValue("70");
   else await calculator.wrapper.get("#costResetBtn").trigger("click");

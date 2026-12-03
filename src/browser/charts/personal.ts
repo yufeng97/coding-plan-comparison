@@ -1,7 +1,7 @@
 import { resolvedField, isRelay, META, PLANS, isPriceConfirmed, isPersonalMonthly, isRetiredPlan, isOnSalePlan, isDuplicateListing, isFreeCodingEntry } from '../../generated/catalog';
 import { personalState, pickerState } from '../../state/app';
 import { pickerMonthlyCNY, pickerPaymentQuote, priceLine, pickerFirstPaymentText, matchesPickerPurchase } from '../../state/picker';
-import { cnyOf, priceText, priceOf, currencySymbol, fmtCNY, safeHref, esc, trunc, searchMatcher, planSearchBlob, shortVendor } from '../../domain/core';
+import { cnyOf, priceText, priceOf, currencySymbol, fmtCNY, safeHref, esc, trunc, searchMatcher, planSearchBlob, shortVendor, REGION_LABEL } from '../../domain/core';
 import { PAL, RELAY_COLOR, chartHooks, deferChartRender, chartRowHeight, makeChart, CAT_COLOR, tipStyle, axisStyle, chartAxisLabel } from './host';
 import { byId, describeChart } from '../dom';
 import { chartHeight } from './common';
@@ -52,6 +52,17 @@ export const personalViewHooks: { cancelSearch?: () => void; hasPendingSearch?: 
 
 export function cancelPersonalSearch() { personalViewHooks.cancelSearch?.(); }
 
+function personalChartLabels(plans: Plan[]) {
+    const regions = new Map<string, Plan["region"] | "both">();
+    const labels = plans.map(plan => {
+        const label = (isRelay(plan) ? "中转 · " : "") + shortVendor(plan.vendor) + " · " + plan.plan;
+        const previous = regions.get(label);
+        regions.set(label, previous && previous !== plan.region ? "both" : plan.region);
+        return label;
+    });
+    return labels.map((label, i) => regions.get(label) === "both" ? label + "（" + REGION_LABEL[plans[i]!.region] + "）" : label);
+}
+
 export function personalTooltip(p: Plan) {
     const quote = personalState.fromPicker ? pickerPaymentQuote(p) : null;
     const billing = quote ? quote.mode : personalState.billing;
@@ -61,6 +72,7 @@ export function personalTooltip(p: Plan) {
     const uni = unified != null ? `${currencySymbol(p.cur) + Number(unified.toFixed(2))} ≈ ${fmtCNY(unifiedCNY ?? 0)}` : "—";
     const href = safeHref(p.url);
     return `<b style="font-size:13.5px">${esc(p.vendor)} · ${esc(p.plan)}</b><br/>
+    地区：${REGION_LABEL[p.region]}<br/>
     ${quote ? `选购口径：${esc(priceLine(p))}<br/>首次付款：${esc(pickerFirstPaymentText(p))}<br/>` : ""}
     ${billing === "Y" ? `折算价：${esc(uni)}<br/>` : ""}
     月付：${p.priceM != null ? esc(priceText(p, "priceM")) : "—"} ｜ ${esc(y)}<br/>
@@ -85,8 +97,7 @@ export function renderPersonalChart(displayedPlans?: Plan[]) {
     el.hidden = false;
     el.style.height = chartHeight(shown.length, chartRowHeight(el, 30), 130, 420) + "px";
     const chart = makeChart("chartPersonal");
-    /* 地区写在括号里，标签只用「 · 」分隔厂商与套餐；超宽时轴标签先截厂商名，保留套餐名。 */
-    const labels = shown.map((p) => (isRelay(p) ? "中转 · " : "") + shortVendor(p.vendor) + " · " + p.plan + (p.region === "cn" ? "（国内）" : ""));
+    const labels = personalChartLabels(shown);
     const data: PlanBar[] = shown.map((p) => ({
         value: Math.round(price(p) * 10) / 10,
         itemStyle: { color: isRelay(p) ? RELAY_COLOR : CAT_COLOR[p.cat], borderRadius: [0, 4, 4, 0] },
@@ -125,5 +136,5 @@ export function renderPersonalChart(displayedPlans?: Plan[]) {
     const priceBasis = (p: Plan) => personalState.fromPicker
         ? (pickerPaymentQuote(p).inferred ? "（未单列自动续费价，按标价）" : "")
         : "";
-    describeChart("chartPersonal", "个人订阅价格全景（" + billingLabel + "，人民币/月）" + shown.length + " 档，最低三档：" + shown.slice(0, 3).map((p) => shortVendor(p.vendor) + " " + p.plan + " " + fmtCNY(price(p)) + priceBasis(p)).join("、"));
+    describeChart("chartPersonal", "个人订阅价格全景（" + billingLabel + "，人民币/月）" + shown.length + " 档，最低三档：" + shown.slice(0, 3).map((p, i) => labels[i] + " " + fmtCNY(price(p)) + priceBasis(p)).join("、"));
 }

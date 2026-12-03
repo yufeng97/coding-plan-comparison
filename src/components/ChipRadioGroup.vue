@@ -4,6 +4,7 @@
 import { nextTick, ref } from "vue";
 const props = withDefaults(defineProps<{
   label?: string;
+  showLabel?: boolean;
   labelledby?: string;
   options: readonly (readonly [string, string])[];
   modelValue: string;
@@ -49,9 +50,12 @@ function tabbable(value: string) {
 
 <template>
   <div ref="group" role="radiogroup" :aria-label="labelledby ? undefined : label" :aria-labelledby="labelledby" :aria-disabled="disabled ? 'true' : undefined">
-    <button v-for="([value, text], index) in options" :key="value" type="button" role="radio" class="chip"
-      :class="{ active: value === modelValue }" :aria-checked="value === modelValue" :tabindex="tabbable(value) ? 0 : -1"
-      :disabled="optionDisabled(value)" :aria-describedby="describedby" v-bind="{ ['data-' + dataKey]: value }"
-      @click="emit('select', value)" @keydown="onKeydown($event, index)">{{ text }}</button>
+    <span v-if="showLabel" class="filter-caption" aria-hidden="true">{{ label }}</span>
+    <div class="chip-group">
+      <button v-for="([value, text], index) in options" :key="value" type="button" role="radio" class="chip"
+        :class="{ active: value === modelValue }" :aria-checked="value === modelValue" :tabindex="tabbable(value) ? 0 : -1"
+        :disabled="optionDisabled(value)" :aria-describedby="describedby" v-bind="{ ['data-' + dataKey]: value }"
+        @click="emit('select', value)" @keydown="onKeydown($event, index)">{{ text }}</button>
+    </div>
   </div>
 </template>

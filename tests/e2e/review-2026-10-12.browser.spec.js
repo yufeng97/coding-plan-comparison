@@ -138,14 +138,18 @@ test("桌面两项筛选并排，切到无成绩协议后仍可在原焦点切�
   expect(budget.y).toBe(region.y);
   expect(region.x).toBeGreaterThan(budget.x);
   const protocol = page.getByRole("combobox", { name: "评测依据" });
-  await expect(page.locator("#quickGrid #pickerProtocol")).toBeVisible();
+  await expect(page.locator(".picker-status-bar #pickerProtocol")).toBeVisible();
+  const original = await protocol.elementHandle();
   await protocol.focus();
-  await protocol.selectOption("cursorbench-4-1");
+  await expect(protocol).toHaveValue("cursorbench-4-1");
+  await protocol.selectOption("deepswe-v1-1");
   await expect(page.locator(".picker-status-bar #pickerProtocol")).toBeVisible();
   await expect(protocol).toBeFocused();
-  await expect(page).toHaveURL(/proto=cursorbench-4-1/);
-  await protocol.selectOption("deepswe-v1-1");
-  await expect(page.locator("#quickGrid #pickerProtocol")).toBeVisible();
+  await expect(page).toHaveURL(/proto=deepswe-v1-1/);
+  await protocol.selectOption("cursorbench-4-1");
+  await expect(page).not.toHaveURL(/proto=/);
+  expect(await protocol.evaluate((el, initial) => el === initial, original)).toBe(true);
+  await expect(page.locator(".picker-status-bar #pickerProtocol")).toBeVisible();
   await expect(protocol).toBeFocused();
 });
 

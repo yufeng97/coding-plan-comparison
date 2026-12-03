@@ -40,12 +40,12 @@ export function renderTeamChart() {
         xAxis: chartLogAxis(data.map((d) => d.value), "人民币 · 元/月"),
         yAxis: {
             type: "category", inverse: true,
-            data: rows.map((p) => (p.seat ? "每席/月 · " : "整包/月 · ") + planLabel(p)),
+            data: rows.map(planLabel),
             ...axisStyle(), axisLabel: chartAxisLabel(el),
             axisLine: { lineStyle: { color: PAL.axisLine } },
         },
         series: [{ type: "bar", data, barWidth: 16, label: { show: true, position: "right", color: PAL.text, fontSize: 12, formatter: (d: { value: number }) => "¥" + d.value.toLocaleString("zh-CN") } }],
     }, true);
     chart.resize();
-    describeChart("chartTeam", "团队/企业档 " + rows.length + " 项，先列每席月价，再列整包月价，各组内按价格升序。价格采用对数刻度，相邻主刻度为十倍；不同计价单位不作排名比较。");
+    describeChart("chartTeam", "团队/企业档 " + rows.length + " 项，先列每席月价，再列整包月价。组内按月费升序，横轴为十倍对数刻度。");
 }

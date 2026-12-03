@@ -122,7 +122,7 @@ const newsTabs: readonly [NewsTabId, string][] = [
   <section class="section" id="s2" hidden>
     <div class="section-head">
       <h2><span class="sec-no">08</span>团队 / 企业档（席位 / 整包价格）</h2>
-      <p>按席位计费的团队与企业档（Claude Team、Copilot Business、Cursor Teams 等）和云厂商企业级服务；标「整包」的按团队或账户整体计费，悬停可查看各自计价口径。</p>
+      <p>整包价按团队或账户计费。悬停可查看原币报价与额度。</p>
     </div><team-prices></team-prices></section>
 
   <section class="section" id="s4" hidden>

@@ -1,6 +1,7 @@
 import { PAYG_REFERENCES, METRICS_RAW, ESTIMATES } from '../generated/catalog';
 import { reactive, shallowReactive } from 'vue';
 import type { PickerCriteria } from '../domain/picker/rules';
+import { DEFAULT_PROTOCOL_ID } from '../domain/benchmark-protocols';
 import type { CalcState } from '../domain/workload';
 
 /* 各区块的可分享筛选状态。取值都是经 URL_VALID 白名单校验的字符串，与表单控件直接绑定。 */
@@ -24,7 +25,7 @@ export const personalState = reactive<PersonalState>({ cat: "all", region: "all"
 
 export const rankState = reactive<RankState>({ tier: "flagship", scope: "all", vendor: "all", fromPicker: false });
 
-export const pickerState = reactive<PickerState>({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: "deepswe-v1-1" });
+export const pickerState = reactive<PickerState>({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: DEFAULT_PROTOCOL_ID });
 
 export const tableState = reactive<TableState>({ search: "", cat: "all", region: "all", vendor: "all", sortKey: "priceM", sortDir: 1, fromPicker: false, extra: false });
 

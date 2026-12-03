@@ -8,7 +8,6 @@ import type { UsageSummary } from "@domain/usage-import";
 import { APP_DEFAULTS, calcState, calcUiState, pickerState } from "@state/app";
 import { pickerDefault } from "@state/picker";
 import { updateAppState } from "@browser/url-state";
-import { parseUsageInBackground } from "@browser/usage-parser";
 import { calculatorView, usageToCalculator } from "@app/calculator";
 import { PICKER_TOOL_LABELS } from "@app/picker";
 import { targetValue } from "@browser/dom";
@@ -149,7 +148,11 @@ async function importUsage(texts: string | string[], run = ++importRun) {
   const list = typeof texts === "string" ? [texts] : texts;
   usageFeedback.value = `正在解析 ${list.length} 份记录…`;
   let usage: UsageSummary;
-  try { usage = await parseUsageInBackground(list); }
+  try {
+    const { parseUsageInBackground } = await import("@browser/usage-parser");
+    if (run !== importRun) return;
+    usage = await parseUsageInBackground(list);
+  }
   catch (error) {
     if (run === importRun) usageFeedback.value = error instanceof Error ? error.message : String(error);
     return;
@@ -195,12 +198,27 @@ async function importFile(event: Event) {
       </div>
       <p id="usageImportFeedback" class="table-feedback" role="status" aria-live="polite">{{ usageFeedback }}</p>
     </details>
-    <div class="service-actions" id="costPresets" role="group" aria-label="工作量预设"><button v-for="[id, label] in presets" :key="id" type="button" class="chip" :class="{ active: presetActive(id) }" :data-cost-preset="id" :aria-pressed="presetActive(id)" @click.stop="choosePreset(id)">{{ label }}</button></div>
-    <div class="service-actions" id="costScenarios" role="group" aria-label="费用情景"><button v-for="(scenario, id) in COST_SCENARIOS" :key="id" type="button" class="chip" :class="{ active: scenarioActive(id) }" :data-cost-scenario="id" :aria-pressed="scenarioActive(id)" @click.stop="chooseScenario(id)">{{ scenario.label }}情景</button></div>
+    <div class="cost-choices">
+      <fieldset id="costPresets">
+        <legend>工作量预设</legend>
+        <div class="service-actions">
+          <button v-for="[id, label] in presets" :key="id" type="button" class="chip" :class="{ active: presetActive(id) }" :data-cost-preset="id" :aria-pressed="presetActive(id)" @click.stop="choosePreset(id)">{{ label }}</button>
+        </div>
+      </fieldset>
+      <fieldset id="costScenarios">
+        <legend>费用情景</legend>
+        <div class="service-actions">
+          <button v-for="(scenario, id) in COST_SCENARIOS" :key="id" type="button" class="chip" :class="{ active: scenarioActive(id) }" :data-cost-scenario="id" :aria-pressed="scenarioActive(id)" @click.stop="chooseScenario(id)">{{ scenario.label }}情景</button>
+        </div>
+      </fieldset>
+    </div>
     <form id="costForm" class="cost-form" @submit.prevent>
       <label class="cost-model">API 模型<select id="costModel" class="select" :value="draft.model" @change="input('model', targetValue($event))"><option v-if="!draft.model" value="" disabled selected>暂无匹配报价，可选择对照模型</option><option v-for="api in models" :key="api.vendor + api.model" :selected="draft.model === api.vendor + '|' + api.model" :value="api.vendor + '|' + api.model">{{ api.vendor }} · {{ displayModelName(apiModelId(api)) }}</option></select></label>
       <label v-for="item in workloadFields" :key="item.key">{{ item.label }}<input :id="COST_CONTROLS[item.key]" type="number" :min="item.min" :max="item.max" :step="item.step" :value="draft[item.key]" :aria-invalid="invalid(item.key) ? 'true' : undefined" @input="input(item.key, targetValue($event))"></label>
-      <label>{{ cacheField.label }}（<span id="costCacheUnit">{{ selected?.cur === 'CNY' ? "人民币" : selected?.cur === 'USD' ? "美元" : selected?.cur || "原币" }}</span> / 1M，选填）<input :id="COST_CONTROLS.cachePrice" :disabled="!selected" type="number" :min="cacheField.min" :max="cacheField.max" :step="cacheField.step" :value="draft.cachePrice" :aria-invalid="invalid('cachePrice') ? 'true' : undefined" :placeholder="officialCache != null && selected ? `留空采用官方 ${currencySymbol(selected.cur)}${officialCache}` : '未录入官方价，留空按普通输入价'" @input="input('cachePrice', targetValue($event))"></label>
+      <label>
+        <span>{{ cacheField.label }}（<span id="costCacheUnit">{{ selected?.cur === 'CNY' ? "人民币" : selected?.cur === 'USD' ? "美元" : selected?.cur || "原币" }}</span> / 1M，选填）</span>
+        <input :id="COST_CONTROLS.cachePrice" :disabled="!selected" type="number" :min="cacheField.min" :max="cacheField.max" :step="cacheField.step" :value="draft.cachePrice" :aria-invalid="invalid('cachePrice') ? 'true' : undefined" :placeholder="officialCache != null && selected ? `留空采用官方 ${currencySymbol(selected.cur)}${officialCache}` : '未录入官方价，留空按普通输入价'" @input="input('cachePrice', targetValue($event))">
+      </label>
       <label>{{ budgetField.label }}<input :id="COST_CONTROLS.budget" type="number" :min="budgetField.min" :max="budgetField.max" :step="budgetField.step" :value="draft.budget" :aria-invalid="invalid('budget') ? 'true' : undefined" @input="input('budget', targetValue($event))"><small v-if="pickerState.budget === 'any' && !state.budget">¥200 仅供 API 试算；套餐预算不限。</small></label>
       <button type="button" class="chip" id="costResetBtn" @click="reset">恢复计算默认值</button>
     </form>

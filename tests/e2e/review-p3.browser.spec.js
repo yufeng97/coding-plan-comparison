@@ -59,6 +59,12 @@ for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"]))
     expect(await controls.count()).toBeGreaterThanOrEqual(11);
     const failed = (await textContrast(controls)).filter(result => result.ratio < 4.5);
     expect(failed).toEqual([]);
+    await page.locator('.primary-nav [data-site-view="calculator"]').click();
+    await page.getByRole("button", { name: "日常开发", exact: true }).click();
+    await page.getByRole("button", { name: "典型情景", exact: true }).click();
+    const choices = page.locator(".cost-choices [aria-pressed=true]");
+    await expect(choices).toHaveCount(2);
+    expect((await textContrast(choices)).filter(result => result.ratio < 4.5)).toEqual([]);
     await page.locator('.primary-nav [data-site-view="benchmarks"]').click();
     await waitForData(page, "benchmark");
     const headings = page.locator("#publicBenchmarkTable thead th");

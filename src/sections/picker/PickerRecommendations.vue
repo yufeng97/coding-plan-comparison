@@ -21,7 +21,6 @@ const view = computed(() => {
   return pickerRouteView();
 });
 
-const rules = "每张路线卡只依据可核查的公开字段选出：公开评测领先按所选协议已公布成绩；公开额度最大按高/中置信度官方规则折算月下限；多模型一站式要求明确包含 ≥3 个模型家族；API 对照按已核价单价与统一轻度编码假设估算。未上榜或未公开额度均如实标出，不做主观加减分。中转站与国家限定套餐不参与通用推荐。";
 const grid = ref<HTMLElement | null>(null);
 let focusedPlan = "";
 function rememberFocus(event: FocusEvent) {
@@ -43,10 +42,6 @@ function openAllMatchingPlans() {
 watch(view, async () => {
   const active = document.activeElement;
   await nextTick();
-  if (active?.id === "pickerProtocol" && !active.isConnected) {
-    document.getElementById("pickerProtocol")?.focus({ preventScroll: true });
-    return;
-  }
   if (!focusedPlan || active?.isConnected) return;
   const replacement = Array.from(grid.value?.querySelectorAll<HTMLElement>("[data-plan-id], [data-view-plan]") ?? []).find((el) => el.dataset.planId === focusedPlan || el.dataset.viewPlan === focusedPlan);
   replacement?.closest(".qc-details")?.setAttribute("open", "");
@@ -56,8 +51,8 @@ watch(view, async () => {
 
 <template>
   <div class="picker-status-bar">
+    <PickerProtocolSelect />
     <p id="pickerNote" class="chart-note" role="status" aria-live="polite" aria-atomic="true">{{ view.note }}</p>
-    <PickerProtocolSelect v-if="!view.benchmarkPlanId" />
     <button v-if="view.poolCount > 0" type="button" class="linkish picker-all-link" @click="openAllMatchingPlans">查看全部 {{ view.poolCount }} 档 →</button>
   </div>
 
@@ -65,9 +60,7 @@ watch(view, async () => {
     <div v-if="view.empty" class="picker-empty">{{ view.empty }}
       <p><a href="#free" @click.prevent="navigateToSection('#free')">浏览免费入口</a> · <a href="#table" @click.prevent="navigateToSection('#table')">查看完整价格表</a></p>
     </div>
-    <PickerCard v-for="card in view.cards" :key="card.reference ? `reference:${card.plan.id}` : card.plan.id" :model="card">
-      <PickerProtocolSelect v-if="card.plan.id === view.benchmarkPlanId" />
-    </PickerCard>
+    <PickerCard v-for="card in view.cards" :key="card.reference ? `reference:${card.plan.id}` : card.plan.id" :model="card" />
     <PickerApiRouteCard :api-ref="view.apiRef" :protocol-name="view.protocolName" />
   </div>
 
@@ -78,6 +71,17 @@ watch(view, async () => {
 
   <div class="picker-secondary-panels">
     <PickerTierGuide />
-    <details id="pickerRules" class="method-box picker-rules"><summary>推荐依据与口径说明</summary><p id="pickerRulesNote" class="maintenance-meta">{{ rules }}</p></details>
+    <details id="pickerRules" class="method-box">
+      <summary>推荐依据与口径说明</summary>
+      <div class="picker-disclosure-body">
+        <dl class="picker-rule-list">
+          <dt>公开评测领先</dt><dd>比较所选评测协议已公布的成绩。</dd>
+          <dt>公开额度最大</dt><dd>按高、中置信度的官方规则折算每月可用额度下限。</dd>
+          <dt>多模型一站式</dt><dd>套餐明确包含至少三个模型家族。</dd>
+          <dt>API 按量对照</dt><dd>以相同的轻度编码用量和已核实的 API 单价估算费用。</dd>
+        </dl>
+        <p id="pickerRulesNote">成绩或额度缺失时，卡片会注明。中转站与国家限定套餐不参与通用推荐。</p>
+      </div>
+    </details>
   </div>
 </template>

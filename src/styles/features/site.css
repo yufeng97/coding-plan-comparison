@@ -61,3 +61,20 @@
 .dyn-status { display: inline-block; margin-left: 8px; padding: 1px 6px; border-radius: 4px; font-size: 11px; background: var(--panel-2); color: var(--muted); }
 .dyn-upcoming { color: var(--gold); }
 .dyn-curated { color: var(--accent, var(--text)); }
+
+html[data-theme="dark"] :is(#newsTabs, #dynamics, #updates) { max-width: 1000px; }
+html[data-theme="dark"] .dynamics-list {
+  gap: 0; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--panel);
+}
+html[data-theme="dark"] .dynamics-list li {
+  gap: 18px; padding: 16px 18px; border: 0; border-radius: 0; background: transparent; color: var(--text);
+}
+html[data-theme="dark"] .dynamics-list li + li { border-top: 1px solid var(--line); }
+html[data-theme="dark"] .dyn-date { padding: 0; border: 0; margin-top: 4px; color: var(--faint); }
+html[data-theme="dark"] .dyn-body { max-width: 88ch; }
+html[data-theme="dark"] .dyn-title { margin: 5px 0; font-size: 15px; }
+html[data-theme="dark"] .dyn-status { margin-left: 0; }
+html[data-theme="dark"] .dyn-curated.dyn-status { background: var(--brand-soft); }
+@media (max-width: 700px) {
+  html[data-theme="dark"] .dynamics-list li { flex-direction: column; gap: 4px; padding: 14px; }
+}

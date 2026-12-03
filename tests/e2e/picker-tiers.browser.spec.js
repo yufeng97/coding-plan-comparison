@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-test("mobile picker can look up Ultrafast, Google and xAI without changing the active filters", async ({ page }) => {
+test("mobile picker can look up Claude, Ultrafast, Google and xAI without changing the active filters", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/?budget=200&region=cn&tool=codex&task=hard#quick");
   const original = page.url();
@@ -10,25 +10,52 @@ test("mobile picker can look up Ultrafast, Google and xAI without changing the a
   const vendor = guide.getByLabel("厂商", { exact: true });
   const plan = guide.getByLabel("套餐", { exact: true });
   await plan.selectOption("plan-0013");
-  const decision = guide.locator('[aria-live="polite"]');
+  const decision = guide.locator('.tier-guide-panel');
   await expect(decision).toContainText("$300");
   await expect(decision).toContainText("订阅额度按标准模式的 8 倍消耗");
   await expect(decision).toContainText("高于当前月预算");
+  await vendor.selectOption({ label: "Claude（Anthropic）" });
+  await plan.selectOption("plan-0007");
+  await expect(decision).toContainText("年付折月");
+  await expect(decision).toContainText("审计日志");
   await vendor.selectOption("Google");
   await plan.selectOption("plan-0246");
   await expect(decision).toContainText("2 TB");
   await vendor.selectOption("xAI");
   await plan.selectOption("plan-0215");
   await expect(decision).toContainText("第三方模型");
-  await expect(decision.locator("li")).toHaveCount(3);
+  await expect(decision.locator("dd")).toHaveCount(3);
   expect(page.url()).toBe(original);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 for (const width of [375, 1280]) {
+  test(`${width}px 厂商建议的价格紧邻套餐，金额与单位不拆行`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/?region=all#quick");
+    await page.locator("#picker-tier-guide summary").click();
+    const plan = page.locator("#tierGuidePlan");
+    const price = page.locator(".tier-guide-price");
+    await plan.selectOption("plan-0013");
+    await expect(price).toHaveText("$500/月");
+    if (width === 375) {
+      await page.setViewportSize({ width: 320, height: 900 });
+      await page.selectOption("#tierGuideVendor", "Anthropic");
+      await plan.selectOption("plan-0007");
+      await expect(price).toHaveText("$20/席位/月");
+      await expect(page.locator(".tier-guide-notes")).toContainText("年付折月");
+      expect((await plan.boundingBox()).width).toBeGreaterThan(100);
+    }
+    const [selectBox, priceBox] = await Promise.all([plan.boundingBox(), price.boundingBox()]);
+    expect(priceBox.x - selectBox.x - selectBox.width).toBeGreaterThanOrEqual(0);
+    expect(priceBox.x - selectBox.x - selectBox.width).toBeLessThanOrEqual(12);
+    expect(Math.abs(selectBox.y + selectBox.height / 2 - priceBox.y - priceBox.height / 2)).toBeLessThan(2);
+    expect(priceBox.x + priceBox.width).toBeLessThanOrEqual(page.viewportSize().width);
+  });
+
   test(`${width}px Claude Code native reference follows budget while compatible main stays domestic`, async ({ page }) => {
     await page.setViewportSize({ width, height:900 });
-    await page.goto("/?budget=any&region=cn&tool=claude&task=hard");
+    await page.goto("/?budget=any&region=cn&tool=claude&task=hard&proto=deepswe-v1-1");
     const main = page.locator("#quickGrid > .quick-card").first();
     await expect(main.locator(".qc-plan")).toContainText("GLM Coding V3 Max");
     const own = page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0004"])');

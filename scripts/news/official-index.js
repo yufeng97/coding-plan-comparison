@@ -6,7 +6,7 @@ const config = require("../../data/config/news-sources.json");
 
 const topics = /\b(?:cod(?:e|ing|ex)|copilot|claude code|cursor|kiro|opencode|devstral|swe|agentic development)\b|编程|代码助手|编码智能体/i;
 const release = /\b(?:introducing|launch(?:es|ed)?|releas(?:es|ed)|now available|announc(?:ing|es))\b|发布|上线/i;
-const publication = { rss: "feed-publication", atom: "feed-publication", blog: "article-published" };
+const publication = { rss: "feed-publication", atom: "feed-publication", blog: "article-published", "qwen-blog": "article-published" };
 
 /** Keep only metadata explicitly published by a configured official source.
  * Never inherit a title or date from another variant of the same URL. */
@@ -33,7 +33,8 @@ function updateIndex(previous, report, startedAt, sources = config.sources) {
       if (!source || url.origin !== new URL(source.url).origin || copy.authority !== "official" ||
           copy.dateMeaning !== publication[source.kind] || copy.dateStatus !== "known" ||
           typeof copy.title !== "string") continue;
-      if (!topics.test(copy.title) && !(release.test(copy.title) && mentionsVersionedModel(copy.title))) continue;
+      const releaseText = source.kind === "qwen-blog" ? copy.title + " " + (copy.summary || "") : copy.title;
+      if (!topics.test(copy.title) && !(release.test(releaseText) && mentionsVersionedModel(copy.title))) continue;
       const time = Date.parse(copy.publishedAt);
       if (!Number.isFinite(time) || time > checked) continue;
       byUrl.set(url.href, { title: copy.title, url: url.href, publishedAt: new Date(time).toISOString(), source: source.name });

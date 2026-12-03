@@ -7,7 +7,9 @@ import { annualPaymentText, pickerMoney } from "@domain/picker/payment";
 import { roleDisplayName } from "@domain/picker/text";
 import { checkAgeText } from "@domain/table-format";
 import { dataRevision } from "@state/maintenance";
+import { pickerState } from "@state/app";
 import { pickerDefault, pickerPaymentQuote, priceLine } from "@state/picker";
+import MoneyText from "../../components/MoneyText.vue";
 import { setPicker } from "@app/picker";
 import { showPlanDetails } from "@app/plan-details";
 import WatchButton from "../../components/WatchButton.vue";
@@ -24,7 +26,7 @@ const verified = computed(() => check.value ? `${check.value.checkedAt}${checkAg
 const role = computed(() => props.model.role);
 const hits = computed(() => {
   void dataRevision.benchmark;
-  return planCodingBenchmarks(plan.value, null);
+  return planCodingBenchmarks(plan.value, null, pickerState.protocol);
 });
 const tiers = computed(() => tierRows(props.model));
 const tierRole = computed(() => cardTierRole(props.model));
@@ -54,7 +56,6 @@ function showDetails(event: MouseEvent) {
     </div>
     <h3 class="qc-plan">{{ planTitle(plan) }}</h3>
     <p v-if="pickerDefault?.plan.id === plan.id" class="qc-default-plan" data-picker-default>默认方案 · {{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</p>
-    <slot />
     <div class="qc-value">
       <em v-if="plan.priceM === 0">免费</em>
       <em v-else-if="!quote.available">未列公开{{ quote.label }}价</em>
@@ -101,7 +102,7 @@ function showDetails(event: MouseEvent) {
         <table v-if="tiers.length" class="qc-tiers">
           <caption>{{ shortVendor(plan.vendor) }} 各档{{ role && tierRole ? `（${roleDisplayName(plan, tierRole)} 所在系列）` : '' }}</caption>
           <thead><tr><th scope="col">档位</th><th scope="col">月费</th><th scope="col">额度依据</th><th scope="col">条件</th></tr></thead>
-          <tbody><tr v-for="tier in tiers" :key="tier.plan.id" :class="{ 'is-current': tier.current }"><th scope="row">{{ tier.plan.plan }}</th><td class="qc-tier-price" :data-cny="tier.price.toFixed(2)">{{ priceLine(tier.plan) }}</td><td>{{ tier.quota }}</td><td>{{ tier.status }}</td></tr></tbody>
+          <tbody><tr v-for="tier in tiers" :key="tier.plan.id" :class="{ 'is-current': tier.current }"><th scope="row">{{ tier.plan.plan }}</th><td class="qc-tier-price" :data-cny="tier.price.toFixed(2)"><MoneyText :text="priceLine(tier.plan)" /></td><td>{{ tier.quota }}</td><td>{{ tier.status }}</td></tr></tbody>
         </table>
         <p v-if="fullPayment.length" class="qc-payment-summary"><template v-for="(part, index) in fullPayment" :key="index"><br v-if="index">{{ part }}</template></p>
         <div class="badge-row"><PlanBadges :plan="plan" /></div>

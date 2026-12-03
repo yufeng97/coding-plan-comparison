@@ -1,0 +1,1509 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-03T03:41:59.694Z",
+  "benchmarks": [],
+  "scores": [],
+  "artifacts": [
+    {
+      "url": "https://qwen.ai/api/v2/article/?language=en-US&path=qwen4-max&type=qwen_ai",
+      "sha256": "acc7550597209813d5fc6598e2ccd7955ff882d5532f4ba476b7806cbca6fcef",
+      "checkedAt": "2026-12-03T03:41:57.274Z"
+    },
+    {
+      "url": "https://img.alicdn.com/imgextra/i1/O1CN010VgwbmS9yHH6DCXk_!!6000000004985-2-tps-3060-1440.png",
+      "sha256": "ce8865dd472075d10526da9fc3937711bad44375c69db32ccbc917ab9200d5b6",
+      "checkedAt": "2026-12-03T03:41:57.525Z"
+    },
+    {
+      "url": "https://img.alicdn.com/imgextra/i3/O1CN01d8WOyjWDWEKAxlwO_!!6000000007934-2-tps-5400-3600.png",
+      "sha256": "ac61cab69323d7fb16fd68639b5bde8aaaf55b6b247f33da1123c14809746a89",
+      "checkedAt": "2026-12-03T03:41:57.689Z"
+    },
+    {
+      "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf",
+      "sha256": "f7ee1ca2869459a35ba1223a08b50533d9de40fe34e50c964391cdb0cb7b695c",
+      "checkedAt": "2026-12-03T03:41:57.793Z"
+    },
+    {
+      "url": "https://spacexsi.com/news/grok-4-7",
+      "sha256": "9470fd45d727bcf1b907673361cd234c51938cd82974c48b88b1fac353168239",
+      "checkedAt": "2026-12-03T03:41:58.019Z"
+    },
+    {
+      "url": "https://www.anthropic.com/claude-sonnet-5-5",
+      "sha256": "d48584ba257ca386860df019154cb30ef14aa26a7906af67cffe0d84d04ebafb",
+      "checkedAt": "2026-12-03T03:41:58.344Z"
+    },
+    {
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "sha256": "622cb99f18d97602bfe3ef812e47f4db43302e4ac4038c5197f7db666d2d7a0c",
+      "checkedAt": "2026-12-03T03:41:58.442Z"
+    },
+    {
+      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "sha256": "5f0fda19e8b58b9e62dd1d677a4d7241889b077655c3712c22187547ca5b6111",
+      "checkedAt": "2026-12-03T03:41:58.653Z"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "sha256": "d6e74a9d51555c4f826fe18e5fc6054901f80f252871dd98ac1d6680fc061d99",
+      "checkedAt": "2026-12-03T03:41:58.667Z"
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "sha256": "2a40c737ded5a8e9a03959995a1d044b287c225e35902261e3074acad4a4aec0",
+      "checkedAt": "2026-12-03T03:41:58.683Z"
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "sha256": "eb44ba0aa8b075f337ab58585d8c3b458baee973946d749a170edcd7dadb3c9a",
+      "checkedAt": "2026-12-03T03:41:58.703Z"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "sha256": "7d414eae3e83a4fa3557f1bcf887e14f207e6d859b0285f19546ca54fdd5294d",
+      "checkedAt": "2026-12-03T03:41:58.718Z"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "sha256": "6f4aa535af6a06d64de0c968715cb1f3b4a7f00aaabe1ab282f71b1439e876a5",
+      "checkedAt": "2026-12-03T03:41:58.810Z"
+    },
+    {
+      "url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "sha256": "f2332ccec43eb0b90a346be737a8bd8afdab8f087392dea364eb9a8391c8c929",
+      "checkedAt": "2026-12-03T03:41:58.847Z"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "sha256": "ebc682eab829205a73cf8ec4c8c2e48e9fd3376a23018473aabb165a2a1c66ab",
+      "checkedAt": "2026-12-03T03:41:58.900Z"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+      "sha256": "f8516fdfc794f4b2bad3a252c4db2259da49c54c88c2a112d5a8b738736ea122",
+      "checkedAt": "2026-12-03T03:41:58.929Z"
+    },
+    {
+      "url": "https://www.anthropic.com/claude-haiku-5-5",
+      "sha256": "098d05e3df84a01c39852fb6c21a42ad0e36625221caae52a7c8c473b53cd58b",
+      "checkedAt": "2026-12-03T03:41:59.176Z"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "sha256": "19317b07b8e13d95badfc8acc75f1eade709a32d917765644d494c5e7846e3b0",
+      "checkedAt": "2026-12-03T03:41:59.625Z"
+    },
+    {
+      "url": "https://huggingface.co/zai-org/GLM-5.3",
+      "sha256": "a9a2cff9521b09d37a72c9c6ae8f1f1558a938973cef17c23691e9c9ce2a06f0",
+      "checkedAt": "2026-12-03T03:41:59.690Z"
+    }
+  ],
+  "modelReports": [
+    {
+      "publisher": "Google",
+      "model": "Gemini 4 Neon",
+      "publishedAt": "2026-11-18",
+      "checkedAt": "2026-12-03T03:41:58.810Z",
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-neon/",
+      "metrics": [
+        {
+          "category": "Capability Indices",
+          "name": "AA Index v5.0.1",
+          "note": "",
+          "value": 61,
+          "unit": "分"
+        },
+        {
+          "category": "Capability Indices",
+          "name": "Vals Index v2.2",
+          "note": "",
+          "value": 70.9,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "CursorBench 4.1",
+          "note": "Score",
+          "value": 65.4,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "Terminal-bench 4.1",
+          "note": "Cheating adjusted accuracy",
+          "value": 65.2,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "FrontierCode 2.0",
+          "note": "Main score",
+          "value": 46.2,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "SWE-sweep",
+          "note": "Provider harness",
+          "value": 39,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "SWE-sweep",
+          "note": "Mini-SWE harness",
+          "value": 12.8,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "AutomationBench",
+          "note": "",
+          "value": 56.3,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "Agents' Last Exam v1.1",
+          "note": "",
+          "value": 75.8,
+          "unit": "%"
+        },
+        {
+          "category": "Science and math",
+          "name": "RiemannBench",
+          "note": "",
+          "value": 84,
+          "unit": "%"
+        },
+        {
+          "category": "Science and math",
+          "name": "Terminal-Bench-Science 0.1",
+          "note": "",
+          "value": 70.5,
+          "unit": "%"
+        },
+        {
+          "category": "Reasoning",
+          "name": "HLE-Diamond",
+          "note": "",
+          "value": 71.3,
+          "unit": "%"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "MKA",
+          "note": "Climb WSR",
+          "value": 56.5,
+          "unit": "%"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "Chartography",
+          "note": "",
+          "value": 73.5,
+          "unit": "%"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "LVBench",
+          "note": "",
+          "value": 89,
+          "unit": "%"
+        },
+        {
+          "category": "Long context",
+          "name": "GraphWalks",
+          "note": "256k to 1M, BFS (F1)",
+          "value": 95.2,
+          "unit": "%"
+        },
+        {
+          "category": "Cybersecurity",
+          "name": "CWE-Bench v2",
+          "note": "",
+          "value": 70.7,
+          "unit": "%"
+        },
+        {
+          "category": "Cybersecurity",
+          "name": "SEC-bench Pro",
+          "note": "",
+          "value": 90.5,
+          "unit": "%"
+        },
+        {
+          "category": "Cybersecurity",
+          "name": "WebExploitBench v1.2",
+          "note": "",
+          "value": 51.3,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "Google",
+      "model": "Gemini 4 Hydrogen",
+      "publishedAt": "2026-11-12",
+      "checkedAt": "2026-12-03T03:41:58.718Z",
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/",
+      "metrics": [
+        {
+          "category": "Agentic coding",
+          "name": "SWE-sweep",
+          "note": "",
+          "value": 13.5,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "Terminal-Bench 4.1",
+          "note": "Cheating-adjusted",
+          "value": 57,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "Agents' Last Exam v1.1",
+          "note": "Score",
+          "value": 71.6,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "AutomationBench-AA",
+          "note": "",
+          "value": 76.1,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "Vending-Bench 2",
+          "note": "Bank balance ($)",
+          "value": 14549,
+          "unit": "USD"
+        },
+        {
+          "category": "Computer use",
+          "name": "OSWorld-2.1",
+          "note": "Offline subset",
+          "value": 77.6,
+          "unit": "%"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "MKA",
+          "note": "Climb WSR accuracy",
+          "value": 53.4,
+          "unit": "%"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "Chartography",
+          "note": "",
+          "value": 66.6,
+          "unit": "%"
+        },
+        {
+          "category": "Science and math",
+          "name": "Terminal-Bench-Science 0.1",
+          "note": "",
+          "value": 51.4,
+          "unit": "%"
+        },
+        {
+          "category": "Reasoning",
+          "name": "HLE-Diamond",
+          "note": "",
+          "value": 58.8,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "Google",
+      "model": "Gemini 4 Carbon",
+      "publishedAt": "2026-11-10",
+      "checkedAt": "2026-12-03T03:41:58.900Z",
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-carbon/",
+      "metrics": [
+        {
+          "category": "General capabilities",
+          "name": "AA Index v5.0",
+          "note": "",
+          "value": 59,
+          "unit": "分"
+        },
+        {
+          "category": "General capabilities",
+          "name": "Vals Index v2.2",
+          "note": "",
+          "value": 70.4,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "SWE-sweep",
+          "note": "",
+          "value": 9.6,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "FrontierSWE 2",
+          "note": "",
+          "value": 61.2,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "Terminal-Bench 4.0 (AA)",
+          "note": "",
+          "value": 65.2,
+          "unit": "%"
+        },
+        {
+          "category": "Computer use",
+          "name": "Agents' Last Exam v1.1",
+          "note": "Score",
+          "value": 77.4,
+          "unit": "%"
+        },
+        {
+          "category": "Computer use",
+          "name": "OSWorld-2.1",
+          "note": "Offline subset",
+          "value": 81.5,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "AutomationBench",
+          "note": "Zapier",
+          "value": 53.9,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "Vending-Bench 2",
+          "note": "Bank balance ($)",
+          "value": 16484,
+          "unit": "USD"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "Chartography",
+          "note": "",
+          "value": 72.5,
+          "unit": "%"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "Blueprint-Bench 2",
+          "note": "Similarity score",
+          "value": 58.6,
+          "unit": "%"
+        },
+        {
+          "category": "Long context",
+          "name": "GraphWalks",
+          "note": "256k to 1M, BFS (F1)",
+          "value": 96.2,
+          "unit": "%"
+        },
+        {
+          "category": "Science and math",
+          "name": "RiemannBench",
+          "note": "",
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "category": "Science and math",
+          "name": "Terminal-Bench-Science 0.1 (AA)",
+          "note": "",
+          "value": 64.8,
+          "unit": "%"
+        },
+        {
+          "category": "Cybersecurity",
+          "name": "CWE-bench",
+          "note": "",
+          "value": 71,
+          "unit": "%"
+        },
+        {
+          "category": "Cybersecurity",
+          "name": "ExploitGym",
+          "note": "",
+          "value": 54.8,
+          "unit": "%"
+        },
+        {
+          "category": "Cybersecurity",
+          "name": "SEC-bench Pro",
+          "note": "",
+          "value": 88.2,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "Google",
+      "model": "Gemini 4 Argon",
+      "publishedAt": "2026-10-13",
+      "checkedAt": "2026-12-03T03:41:58.929Z",
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+      "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+      "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-argon/",
+      "metrics": [
+        {
+          "category": "Knowledge work",
+          "name": "Vals Index",
+          "note": "",
+          "value": 68.9,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "AutomationBench",
+          "note": "Score",
+          "value": 51.3,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "Vals Finance Agent v2",
+          "note": "",
+          "value": 65.4,
+          "unit": "%"
+        },
+        {
+          "category": "Knowledge work",
+          "name": "Harvey's Legal Agent Benchmark",
+          "note": "",
+          "value": 19.6,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "DeepSWE v1.1",
+          "note": "",
+          "value": 77.9,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "FrontierSWE v2",
+          "note": "",
+          "value": 55,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "Vibe Code Bench",
+          "note": "",
+          "value": 91.9,
+          "unit": "%"
+        },
+        {
+          "category": "Agentic coding",
+          "name": "Terminal-bench 4.0",
+          "note": "",
+          "value": 57.4,
+          "unit": "%"
+        },
+        {
+          "category": "ML engineering",
+          "name": "PostTrainBench",
+          "note": "",
+          "value": 45.3,
+          "unit": "%"
+        },
+        {
+          "category": "Science and math",
+          "name": "Terminal-Bench Science 0.1",
+          "note": "",
+          "value": 57.6,
+          "unit": "%"
+        },
+        {
+          "category": "Science and math",
+          "name": "LABBench 2",
+          "note": "",
+          "value": 88.8,
+          "unit": "%"
+        },
+        {
+          "category": "Science and math",
+          "name": "RiemannBench",
+          "note": "",
+          "value": 76,
+          "unit": "%"
+        },
+        {
+          "category": "Long context",
+          "name": "GraphWalks",
+          "note": "Up to 128k, BFS (F1)",
+          "value": 99.7,
+          "unit": "%"
+        },
+        {
+          "category": "Long context",
+          "name": "GraphWalks",
+          "note": "256k to 1M, BFS (F1)",
+          "value": 84.2,
+          "unit": "%"
+        },
+        {
+          "category": "Computer use",
+          "name": "Agent's Last Exam",
+          "note": "Pass rate",
+          "value": 39.5,
+          "unit": "%"
+        },
+        {
+          "category": "Computer use",
+          "name": "OSWorld-2.0",
+          "note": "Offline subset Partial score",
+          "value": 69.2,
+          "unit": "%"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "Chartography",
+          "note": "",
+          "value": 71.6,
+          "unit": "%"
+        },
+        {
+          "category": "Multimodal understanding",
+          "name": "LVBench",
+          "note": "",
+          "value": 91.7,
+          "unit": "%"
+        },
+        {
+          "category": "Cybersecurity",
+          "name": "CWE-bench v1",
+          "note": "",
+          "value": 68,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "Google",
+      "publishedAt": "2026-12-02",
+      "checkedAt": "2026-12-03T03:41:58.667Z",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "model": "Gemini 4 Live",
+      "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-live/",
+      "metrics": [
+        {
+          "category": "实时语音",
+          "name": "Tau Voice v2",
+          "note": "high thinking",
+          "value": 79.6,
+          "unit": "%"
+        },
+        {
+          "category": "实时语音",
+          "name": "首段音频延迟",
+          "note": "首段音频开始输出的等待时间",
+          "value": 0.39,
+          "unit": "秒"
+        }
+      ]
+    },
+    {
+      "publisher": "Google",
+      "publishedAt": "2026-12-02",
+      "checkedAt": "2026-12-03T03:41:58.667Z",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "model": "Gemini 4 Live Translate",
+      "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-live-translate/",
+      "metrics": [
+        {
+          "category": "语音翻译",
+          "name": "首次翻译延迟",
+          "note": "Google 正文给出的上限，上一代超过 3 秒",
+          "bound": "<",
+          "value": 2,
+          "unit": "秒"
+        }
+      ]
+    },
+    {
+      "publisher": "OpenAI",
+      "model": "GPT-6.2 Astra",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "publishedAt": "2026-11-17",
+      "checkedAt": "2026-12-03T03:41:58.683Z",
+      "metrics": [
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 Low",
+          "unit": "%",
+          "value": 38.1
+        },
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 Medium",
+          "unit": "%",
+          "value": 42.2
+        },
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 High",
+          "unit": "%",
+          "value": 43.6
+        },
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 Xhigh",
+          "unit": "%",
+          "value": 44.1
+        },
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 Max",
+          "unit": "%",
+          "value": 44.2
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 Low",
+          "unit": "%",
+          "value": 65.8
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 Medium",
+          "unit": "%",
+          "value": 72.1
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 High",
+          "unit": "%",
+          "value": 76
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 Xhigh",
+          "unit": "%",
+          "value": 78.3
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 Max",
+          "unit": "%",
+          "value": 77.6
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 Low",
+          "unit": "%",
+          "value": 28.9
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 Medium",
+          "unit": "%",
+          "value": 39.3
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 High",
+          "unit": "%",
+          "value": 45
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 Xhigh",
+          "unit": "%",
+          "value": 47.8
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 Max",
+          "unit": "%",
+          "value": 50.4
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 Low",
+          "unit": "%",
+          "value": 37.1
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 Medium",
+          "unit": "%",
+          "value": 43.8
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 High",
+          "unit": "%",
+          "value": 47.9
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 Xhigh",
+          "unit": "%",
+          "value": 47.2
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 Max",
+          "unit": "%",
+          "value": 52.4
+        }
+      ]
+    },
+    {
+      "publisher": "OpenAI",
+      "model": "GPT-6.2 Sol",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "publishedAt": "2026-11-17",
+      "checkedAt": "2026-12-03T03:41:58.683Z",
+      "metrics": [
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 Low",
+          "unit": "%",
+          "value": 33.1
+        },
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 Medium",
+          "unit": "%",
+          "value": 38.3
+        },
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 High",
+          "unit": "%",
+          "value": 39.7
+        },
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 Xhigh",
+          "unit": "%",
+          "value": 39.8
+        },
+        {
+          "category": "编程",
+          "name": "FrontierCode 2.0",
+          "note": "推理档位 Max",
+          "unit": "%",
+          "value": 43.8
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 Low",
+          "unit": "%",
+          "value": 66.7
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 Medium",
+          "unit": "%",
+          "value": 70.3
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 High",
+          "unit": "%",
+          "value": 72
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 Xhigh",
+          "unit": "%",
+          "value": 72.5
+        },
+        {
+          "category": "工作流程",
+          "name": "Agents' Last Exam v1.1",
+          "note": "推理档位 Max",
+          "unit": "%",
+          "value": 73
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 Low",
+          "unit": "%",
+          "value": 23.1
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 Medium",
+          "unit": "%",
+          "value": 34.8
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 High",
+          "unit": "%",
+          "value": 42.7
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 Xhigh",
+          "unit": "%",
+          "value": 45
+        },
+        {
+          "category": "工作流程",
+          "name": "GDPval v2 (Internal)",
+          "note": "推理档位 Max",
+          "unit": "%",
+          "value": 46.9
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 Low",
+          "unit": "%",
+          "value": 31.2
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 Medium",
+          "unit": "%",
+          "value": 40.2
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 High",
+          "unit": "%",
+          "value": 41.2
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 Xhigh",
+          "unit": "%",
+          "value": 40.6
+        },
+        {
+          "category": "工作流程",
+          "name": "AutomationBench 1.0.6",
+          "note": "推理档位 Max",
+          "unit": "%",
+          "value": 41.1
+        }
+      ]
+    },
+    {
+      "publisher": "Anthropic",
+      "model": "Claude Fable 5.2",
+      "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "publishedAt": "2026-11-09",
+      "checkedAt": "2026-12-03T03:41:58.442Z",
+      "metrics": [
+        {
+          "name": "FrontierCode 2.0",
+          "category": "编程",
+          "note": "Xhigh effort",
+          "value": 49.1,
+          "unit": "%"
+        },
+        {
+          "name": "FrontierSWE v2",
+          "category": "编程",
+          "note": "最高可用推理档位",
+          "value": 69.9,
+          "unit": "%"
+        },
+        {
+          "name": "AutomationBench",
+          "category": "工作流程",
+          "note": "最高可用推理档位",
+          "value": 51.4,
+          "unit": "%"
+        },
+        {
+          "name": "OSWorld 2.1",
+          "category": "电脑操作",
+          "note": "离线子集，部分得分 · 最高可用推理档位",
+          "value": 89.3,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "publishedAt": "2026-11-09",
+      "checkedAt": "2026-12-03T03:41:58.442Z",
+      "metrics": [
+        {
+          "name": "FrontierCode 2.0",
+          "category": "编程",
+          "note": "最高可用推理档位",
+          "value": 45.5,
+          "unit": "%"
+        },
+        {
+          "name": "FrontierSWE v2",
+          "category": "编程",
+          "note": "最高可用推理档位",
+          "value": 62.3,
+          "unit": "%"
+        },
+        {
+          "name": "AutomationBench",
+          "category": "工作流程",
+          "note": "最高可用推理档位",
+          "value": 42.5,
+          "unit": "%"
+        },
+        {
+          "name": "OSWorld 2.1",
+          "category": "电脑操作",
+          "note": "离线子集，部分得分 · 最高可用推理档位",
+          "value": 87.2,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "Anthropic",
+      "model": "Claude Sonnet 5.5",
+      "sourceUrl": "https://www.anthropic.com/claude-sonnet-5-5",
+      "publishedAt": "2026-09-28",
+      "checkedAt": "2026-12-03T03:41:58.344Z",
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.0",
+          "category": "编程",
+          "note": "",
+          "value": 70.6,
+          "unit": "%"
+        },
+        {
+          "name": "CursorBench 4.0",
+          "category": "编程",
+          "note": "",
+          "value": 55.5,
+          "unit": "%"
+        },
+        {
+          "name": "OSWorld 2.1",
+          "category": "电脑操作",
+          "note": "partial",
+          "value": 80.1,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "Anthropic",
+      "model": "Claude Haiku 5.5",
+      "sourceUrl": "https://www.anthropic.com/claude-haiku-5-5",
+      "publishedAt": "2026-10-07",
+      "checkedAt": "2026-12-03T03:41:59.176Z",
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.0",
+          "category": "编程",
+          "note": "",
+          "value": 39.2,
+          "unit": "%"
+        },
+        {
+          "name": "OSWorld 2.1",
+          "category": "电脑操作",
+          "note": "Offline subset",
+          "value": 72.4,
+          "unit": "%"
+        },
+        {
+          "name": "FrontierCode 1.1 (Main)",
+          "category": "编程",
+          "note": "",
+          "value": 46.4,
+          "unit": "%"
+        },
+        {
+          "name": "Chartography",
+          "category": "视觉推理",
+          "note": "no tools",
+          "value": 46.4,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "publishedAt": null,
+      "checkedAt": "2026-12-03T03:41:58.703Z",
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.0",
+          "category": "编程",
+          "note": "Claude Code harness",
+          "value": 42.3,
+          "unit": "%"
+        },
+        {
+          "name": "DeepSWE v1.1",
+          "category": "编程",
+          "note": "Mini-SWE-V2 harness",
+          "value": 77,
+          "unit": "%"
+        },
+        {
+          "name": "Automation-Bench v1.0.6",
+          "category": "工作流程",
+          "note": "",
+          "value": 60.5,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "智谱 Z.ai",
+      "model": "GLM-5.3",
+      "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
+      "publishedAt": null,
+      "checkedAt": "2026-12-03T03:41:59.690Z",
+      "metrics": [
+        {
+          "name": "Terminal-Bench 2.1",
+          "category": "编程",
+          "note": "Claude Code 2.1.207，限时 6 小时",
+          "value": 88.2,
+          "unit": "%"
+        },
+        {
+          "name": "Terminal-Bench 3.0",
+          "category": "编程",
+          "note": "Claude Code 2.1.207，max，400K 上下文，avg@3",
+          "value": 28.3,
+          "unit": "%"
+        },
+        {
+          "name": "DeepSWE v1.1",
+          "category": "编程",
+          "note": "mini-swe-agent，400K 上下文，限时 6 小时",
+          "value": 66.9,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "publisher": "月之暗面 Moonshot AI",
+      "model": "Kimi K3",
+      "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
+      "publishedAt": null,
+      "checkedAt": "2026-12-03T03:41:58.847Z",
+      "metrics": [
+        {
+          "name": "Terminal-Bench 2.1",
+          "category": "编程",
+          "note": "max，Kimi Code harness",
+          "value": 88.3,
+          "unit": "%"
+        },
+        {
+          "name": "Kimi Code Bench 2.0",
+          "category": "编程",
+          "note": "厂商自建评测，max，Kimi Code harness",
+          "value": 72.9,
+          "unit": "%"
+        },
+        {
+          "name": "GPQA Diamond",
+          "category": "推理",
+          "note": "max",
+          "value": 93.5,
+          "unit": "%"
+        },
+        {
+          "name": "GDPval-AA v2",
+          "category": "工作流程",
+          "note": "Elo，模型卡引用 Artificial Analysis",
+          "value": 1686,
+          "unit": "分"
+        }
+      ]
+    },
+    {
+      "publisher": "xAI",
+      "model": "Grok 4.7",
+      "publishedAt": "2026-09-21",
+      "checkedAt": "2026-12-03T03:41:58.019Z",
+      "sourceUrl": "https://spacexsi.com/news/grok-4-7",
+      "metrics": [
+        {
+          "category": "编程",
+          "name": "CursorBench 4.0",
+          "value": 46.3,
+          "unit": "%",
+          "note": "推理档位 xHigh"
+        },
+        {
+          "category": "编程",
+          "name": "DeepSWE v1.1",
+          "value": 71,
+          "unit": "%",
+          "note": "推理档位 High（原表脚注）"
+        },
+        {
+          "category": "编程",
+          "name": "Terminal-Bench 4.0",
+          "value": 37.6,
+          "unit": "%",
+          "note": "推理档位 xHigh"
+        },
+        {
+          "category": "工程",
+          "name": "EEBench",
+          "value": 64,
+          "unit": "%",
+          "note": "推理档位 xHigh"
+        },
+        {
+          "category": "工作流程",
+          "name": "AA Briefcase v1.1",
+          "value": 1657,
+          "unit": "分",
+          "note": "推理档位 xHigh"
+        },
+        {
+          "category": "法律",
+          "name": "Harvey Legal Agent Benchmark",
+          "value": 19.6,
+          "unit": "%",
+          "note": "推理档位 xHigh"
+        },
+        {
+          "category": "推理",
+          "name": "HealthBench Professional",
+          "value": 56.7,
+          "unit": "%",
+          "note": "推理档位 xHigh"
+        }
+      ]
+    },
+    {
+      "publisher": "xAI",
+      "model": "Grok 4.6",
+      "publishedAt": "2026-09-21",
+      "checkedAt": "2026-12-03T03:41:58.019Z",
+      "sourceUrl": "https://spacexsi.com/news/grok-4-7",
+      "metrics": [
+        {
+          "category": "编程",
+          "name": "CursorBench 4.0",
+          "value": 40.4,
+          "unit": "%",
+          "note": "推理档位 High"
+        },
+        {
+          "category": "编程",
+          "name": "DeepSWE v1.1",
+          "value": 65.2,
+          "unit": "%",
+          "note": "推理档位 High"
+        },
+        {
+          "category": "编程",
+          "name": "Terminal-Bench 4.0",
+          "value": 20.3,
+          "unit": "%",
+          "note": "推理档位 High"
+        },
+        {
+          "category": "工程",
+          "name": "EEBench",
+          "value": 53,
+          "unit": "%",
+          "note": "推理档位 High"
+        },
+        {
+          "category": "工作流程",
+          "name": "AA Briefcase v1.1",
+          "value": 1546,
+          "unit": "分",
+          "note": "推理档位 High"
+        },
+        {
+          "category": "法律",
+          "name": "Harvey Legal Agent Benchmark",
+          "value": 15.8,
+          "unit": "%",
+          "note": "推理档位 High"
+        },
+        {
+          "category": "推理",
+          "name": "HealthBench Professional",
+          "value": 48.5,
+          "unit": "%",
+          "note": "推理档位 High"
+        }
+      ]
+    },
+    {
+      "publisher": "阿里 Qwen",
+      "model": "Qwen4-Max",
+      "sourceUrl": "https://qwen.ai/api/v2/article/?language=en-US&path=qwen4-max&type=qwen_ai",
+      "announcementUrl": "https://qwen.ai/blog?id=qwen4-max",
+      "checkedAt": "2026-12-03T03:41:57.274Z",
+      "publishedAt": "2026-11-16",
+      "metrics": [
+        {
+          "category": "工作流程",
+          "name": "Work360",
+          "unit": "分",
+          "value": 52.69,
+          "note": "阿里自建行业任务评测，综合得分"
+        },
+        {
+          "category": "成本",
+          "name": "Work360 每任务成本",
+          "unit": "USD",
+          "value": 1.67,
+          "note": "Work360 评测任务的平均费用"
+        },
+        {
+          "name": "DeepSWE v1.1",
+          "value": 75.7,
+          "unit": "分",
+          "reasoning": null,
+          "note": "智能体编程，柱图标值",
+          "category": "编程"
+        },
+        {
+          "name": "CodeArena",
+          "value": 1750,
+          "unit": "Elo",
+          "reasoning": "xHigh",
+          "note": "WebDev，博客引用 Arena；发布稿第 2 页列出相同分数与档位",
+          "category": "编程"
+        },
+        {
+          "name": "Terminal-Bench 4.0",
+          "value": 48.5,
+          "unit": "分",
+          "reasoning": "Xhigh",
+          "note": "柱图标值，对应效率图中的最高档",
+          "category": "编程"
+        },
+        {
+          "name": "Terminal-Bench 4.0",
+          "value": 32,
+          "unit": "分",
+          "reasoning": "High",
+          "approximate": true,
+          "note": "按效率图纵轴估读，取整",
+          "category": "编程"
+        },
+        {
+          "name": "Terminal-Bench 4.0",
+          "value": 30,
+          "unit": "分",
+          "reasoning": "Low",
+          "approximate": true,
+          "note": "按效率图纵轴估读，取整",
+          "category": "编程"
+        },
+        {
+          "name": "ProgramBench",
+          "value": 31.5,
+          "unit": "分",
+          "reasoning": null,
+          "note": "黑盒软件复现，柱图标值",
+          "category": "编程"
+        }
+      ],
+      "references": [
+        {
+          "label": "编程评测总览图",
+          "url": "https://img.alicdn.com/imgextra/i3/O1CN01d8WOyjWDWEKAxlwO_!!6000000007934-2-tps-5400-3600.png",
+          "sha256": "ac61cab69323d7fb16fd68639b5bde8aaaf55b6b247f33da1123c14809746a89"
+        },
+        {
+          "label": "推理档位对照图",
+          "url": "https://img.alicdn.com/imgextra/i1/O1CN010VgwbmS9yHH6DCXk_!!6000000004985-2-tps-3060-1440.png",
+          "sha256": "ce8865dd472075d10526da9fc3937711bad44375c69db32ccbc917ab9200d5b6"
+        },
+        {
+          "label": "阿里发布稿（第 2 页）",
+          "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf",
+          "sha256": "f7ee1ca2869459a35ba1223a08b50533d9de40fe34e50c964391cdb0cb7b695c"
+        }
+      ]
+    },
+    {
+      "publisher": "阿里 Qwen",
+      "model": "Qwen3.8-Max",
+      "sourceUrl": "https://qwen.ai/api/v2/article/?language=en-US&path=qwen4-max&type=qwen_ai",
+      "announcementUrl": "https://qwen.ai/blog?id=qwen4-max",
+      "checkedAt": "2026-12-03T03:41:57.274Z",
+      "publishedAt": "2026-11-16",
+      "metrics": [
+        {
+          "category": "工作流程",
+          "name": "Work360",
+          "unit": "分",
+          "value": 47.74,
+          "note": "阿里自建行业任务评测，综合得分"
+        },
+        {
+          "category": "成本",
+          "name": "Work360 每任务成本",
+          "unit": "USD",
+          "value": 4.43,
+          "note": "Work360 评测任务的平均费用"
+        }
+      ]
+    },
+    {
+      "publisher": "阿里 Qwen",
+      "model": "Qwen3.8-Flash-Next",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "publishedAt": null,
+      "checkedAt": "2026-12-03T03:41:59.625Z",
+      "metrics": [
+        {
+          "name": "DeepSWE v1.1",
+          "category": "编程",
+          "note": "两种 harness 取高分，本模型为 mini-SWE-agent，256K，temperature 1，top_p 0.95",
+          "value": 58.7,
+          "unit": "分"
+        },
+        {
+          "name": "SWE-bench Pro",
+          "category": "编程",
+          "note": "厂商修订题集，Claude Code，256K，temperature 1，top_p 0.95",
+          "value": 62.5,
+          "unit": "分"
+        },
+        {
+          "name": "SWE-bench Multilingual",
+          "category": "编程",
+          "note": "mini-SWE-agent，256K，temperature 1，top_p 0.95",
+          "value": 81,
+          "unit": "分"
+        },
+        {
+          "name": "GPQA Diamond",
+          "category": "推理",
+          "note": "",
+          "value": 91.7,
+          "unit": "分"
+        },
+        {
+          "name": "LiveCodeBench v6",
+          "category": "编程",
+          "note": "",
+          "value": 91.9,
+          "unit": "分"
+        }
+      ]
+    },
+    {
+      "publisher": "MiniMax",
+      "model": "MiniMax M3.1 Flash",
+      "sourceUrl": "https://www.minimax.io/blog/minimax-m31f",
+      "publishedAt": "2026-10-19",
+      "checkedAt": "2026-12-03T03:41:58.653Z",
+      "metrics": [
+        {
+          "name": "BankerToolBench",
+          "category": "工作流程",
+          "unit": "分",
+          "value": 76.2,
+          "note": ""
+        },
+        {
+          "name": "DeepSWE v1.1",
+          "category": "编程",
+          "unit": "%",
+          "value": 73.7,
+          "note": ""
+        },
+        {
+          "name": "OSWorld V2",
+          "category": "电脑操作",
+          "unit": "分",
+          "value": 61.7,
+          "note": ""
+        },
+        {
+          "name": "Agents’ Last Exam",
+          "category": "工作流程",
+          "unit": "分",
+          "value": 29.6,
+          "note": ""
+        },
+        {
+          "name": "CyberGym",
+          "category": "网络安全",
+          "unit": "%",
+          "value": 82,
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "review": {
+    "by": "Codex",
+    "reason": "核对 Qwen4-Max 四项编程柱图标值、Terminal-Bench 效率图各档及估读标记，并核对阿里发布稿第 2 页的 CodeArena xHigh 成绩，绑定三份原始文件 SHA-256",
+    "reviewedAt": "2026-12-03T03:42:35.890Z",
+    "candidateHash": "b7074ea5be8d00ed378fb141dc606c19dc24bd32351171adf2c3f6bfb666c454"
+  }
+}

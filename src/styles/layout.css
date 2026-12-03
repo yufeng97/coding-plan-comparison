@@ -48,8 +48,13 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
 .brand em { font-style: normal; font-weight: 600; color: var(--ink); }
 .brand-mark {
   display: inline-grid; place-items: center; width: 26px; height: 26px;
-  background: var(--brand); color: var(--brand-ink);
+  background: #b9ff00; color: #10110f;
   border-radius: var(--radius-s); font-family: var(--mono); font-size: 11px; font-weight: 600;
+}
+.header-actions { display: flex; align-items: center; gap: 6px; }
+.github-mark { width: 20px; height: 20px; background: currentColor; mask: url("../assets/mark-github.svg") center / contain no-repeat; }
+@media (forced-colors: active) {
+  .github-mark { forced-color-adjust: none; background: LinkText; }
 }
 .topnav, .primary-nav { display: flex; gap: 2px; flex-wrap: wrap; margin-right: auto; }
 .topnav a, .primary-nav a {
@@ -58,6 +63,7 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
 }
 .topnav a:hover, .primary-nav a:hover { color: var(--ink); background: var(--hover); text-decoration: none; }
 .topnav a[aria-current="location"], .primary-nav a[aria-current="page"] { color: var(--ink); background: var(--brand-soft); }
+html[data-theme="dark"] .primary-nav a[aria-current="page"] { color: var(--accent); }
 .nav-badge { display: inline-block; min-width: 16px; margin-left: 4px; padding: 0 5px; border-radius: 8px; background: var(--red); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 16px; text-align: center; vertical-align: 1px; }
 .nav-badge[hidden] { display: none; }
 /* 二级视角标签栏（价格与额度 / 动态与关注） */
@@ -65,12 +71,12 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
 .subview-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .subview-tab { font-size: 13px; padding: 7px 14px; }
 .footer .view-tabs { justify-content: center; padding: 0 0 14px; border: 0; }
-.theme-btn {
+.theme-btn, .github-link {
   display: inline-grid; place-items: center; width: 34px; height: 34px;
   background: transparent; border: 1px solid var(--line-strong); color: var(--muted);
   border-radius: var(--radius-s); font-size: 15px; cursor: pointer; transition: color .18s, background-color .18s, border-color .18s;
 }
-.theme-btn:hover { color: var(--ink); border-color: var(--chip-hover-border); background: var(--hover); }
+.theme-btn:hover, .github-link:hover { color: var(--ink); border-color: var(--chip-hover-border); background: var(--hover); }
 
 /* ---------- Hero ---------- */
 .hero { border-bottom: 1px solid var(--line); background: var(--paper); }
@@ -149,6 +155,7 @@ html.js-pending [data-prerendered] :is(button, input, select, textarea) { pointe
 .view-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 18px 0 8px; border-bottom: 1px solid var(--line); }
 .view-tab { padding: 9px 15px; border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; }
 .view-tab.active { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .view-tab.active { background: var(--brand-soft); color: var(--accent); }
 .view-tab:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
 
 @media (max-width: 767px) {

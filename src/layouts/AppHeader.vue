@@ -19,7 +19,12 @@ const unread = fromData("maintenance", followUnreadCount);
       <a href="#benchmarks" data-site-view="benchmarks">模型评测</a>
       <a href="#dynamics" data-site-view="updates">动态与关注<span id="followNavBadge" class="nav-badge" :hidden="!unread"><template v-if="unread"><span aria-hidden="true">{{ unread > 99 ? "99+" : unread }}</span><span class="sr-only">，{{ unread }} 条未读变更</span></template></span></a>
     </nav>
-    <ThemeButton />
+    <div class="header-actions">
+      <ThemeButton />
+      <a class="github-link" href="https://github.com/yufeng97/coding-plan-comparison" target="_blank" rel="noopener" aria-label="查看 GitHub 项目仓库（新标签页）" title="GitHub · yufeng97/coding-plan-comparison">
+        <span class="github-mark" aria-hidden="true"></span>
+      </a>
+    </div>
   </div>
 </header>
 </template>

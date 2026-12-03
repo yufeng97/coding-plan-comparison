@@ -1,5 +1,6 @@
 import { matchModelRoles, isPersonalMonthly, isFreeCodingEntry, resolvedField, PLANS, mainlandAccessOf } from '@generated/catalog';
 import { fmtCNY, mainlandAccessText, shortVendor, trunc } from "@domain/core";
+import { protocolDisplayName } from "@domain/benchmark-protocols";
 import { publicModelDisplayName, publicScoreText } from "@domain/benchmarks";
 import { fmtTok } from "@domain/metrics";
 import { PICKER_PRIORITY_LABELS } from "@domain/picker/ability";
@@ -161,7 +162,7 @@ export function pickerView() {
 export function priorityLabel() { return PICKER_PRIORITY_LABELS[pickerPriority() as keyof typeof PICKER_PRIORITY_LABELS]; }
 export function pickerPolicy() {
   const basis = state.task === "daily" ? "在当前条件内，日常优先独立额度池，再比较可折算额度和月费。" : "在当前条件内，复杂任务按模型用途分组，再比较可折算额度、倍率与套餐类别。";
-  const priority = pickerPriority() === "ability" ? "当前为「模型能力优先」：先比较主力模型在 DeepSWE v1.1 的已公布成绩，未上榜的排在后面，再按上述规则比较；不同评测不合成总分。" : pickerPriority() === "price" ? "当前为「价格优先」：在满足任务与条件的档位中先选所选付款方式月均价最低的，再按上述规则比较。" : "";
+  const priority = pickerPriority() === "ability" ? `当前按主力模型在 ${protocolDisplayName(state.protocol)} 的已公布成绩优先排序，未上榜的排在后面，再按上述规则比较。` : pickerPriority() === "price" ? "当前为「价格优先」：在满足任务与条件的档位中先选所选付款方式月均价最低的，再按上述规则比较。" : "";
   return basis + (state.budget === "any" ? "预算不限会优先较大额度档；省钱档与公开评测见详情。" : "公开评测仅供能力参考；额度未知时结合套餐类别与月费选择。") + priority;
 }
 export function paymentSummary(p: Plan, compact = false) {
@@ -257,12 +258,13 @@ export function pickerRouteView() {
   const result = currentPickerRoutes();
   const cards = result.routes.map((route) => routeToCard(route, result.protocolName));
   const empty = result.poolCount === 0 ? pickerEmptyReason([]) : "";
-  const note = result.poolCount > 0
-    ? `符合条件共 ${result.poolCount} 档 · 按 ${result.protocolName} 成绩、官方可折算额度与多模型覆盖并排对照，不做主观打分。`
+  const coverage = result.routes.some(route => route.kind === "benchmark")
+    ? `可比较 ${result.protocolName} 成绩、公开额度与模型覆盖。`
+    : `这些套餐在 ${result.protocolName} 暂无匹配成绩，可切换评测依据。`;
+  const note = result.poolCount > 0 ? `符合条件共 ${result.poolCount} 档 · ${coverage}`
     : "当前条件无在售套餐，可放宽预算或地区，或参考下方按量 API 路线。";
   return {
     cards,
-    benchmarkPlanId: result.routes.find(route => route.kind === "benchmark")?.plan.id,
     apiRef: result.apiRef,
     protocolId: result.protocolId,
     protocolName: result.protocolName,

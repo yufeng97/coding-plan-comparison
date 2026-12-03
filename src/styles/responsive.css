@@ -3,7 +3,7 @@
 @media (max-width: 960px) {
   :root { --header-height: 88px; }
   .topbar-inner { gap: 8px; padding: 8px 14px; }
-  .theme-btn { order: 2; margin-left: auto; }
+  .header-actions { order: 2; margin-left: auto; }
   /* 章节下拉与主题按钮同在第一行右侧；切到其他视图时下拉隐藏，主题按钮仍靠右。 */
   .section-jump { order: 2; margin-left: auto; }
   .section-jump:not([hidden]) + .theme-btn { margin-left: 0; }
@@ -45,7 +45,7 @@
   .chart-card { padding-left: 6px; padding-right: 6px; }
   .card-text { padding: 16px; }
   .quick-card { padding: 18px; }
-  .theme-btn { width: 40px; height: 40px; }
+  .theme-btn, .github-link { width: 40px; height: 40px; }
   .section-jump > summary { min-height: 40px; }
   .cmp-modal { padding: 12px; max-height: 92dvh; }
   .cmp-head { flex-wrap: wrap; }

@@ -192,4 +192,16 @@ function parseBlogArticle(html, articleURL) {
   return { title:title.slice(0, 500), url, summary, ...(publishedAt ? { publishedAt } : {}), dateMeaning:publishedAt ? "article-published" : "unknown", kind:"blog-article" };
 }
 
-module.exports = { parseBlogLinks, parseBlogArticle };
+function parseQwenBlog(text) {
+  const { success, data } = JSON.parse(text);
+  if (!success || !Array.isArray(data?.articles) || !data.articles.length) throw new Error("Qwen 博客目录缺少文章");
+  return data.articles.map(article => {
+    if (article?.type !== "qwen_ai" || article.language !== "en-US" || !/^[a-z0-9][a-z0-9._-]*$/i.test(article.path || "") || !article.title?.trim())
+      throw new Error("Qwen 博客条目缺少标题或文章标识");
+    const date = article.extra?.date;
+    return { title: article.title.slice(0, 500), url: "https://qwen.ai/blog?id=" + article.path,
+      summary: htmlText(article.extra?.description || article.extra?.introduction || "").slice(0, 360),
+      ...(date ? { publishedAt: publicationDate(date) } : {}), dateMeaning: date ? "article-published" : "unknown", kind: "blog-article" };
+  });
+}
+module.exports = { attributes, parseBlogLinks, parseBlogArticle, parseQwenBlog };

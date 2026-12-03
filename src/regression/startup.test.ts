@@ -92,7 +92,7 @@ test("同锚点popstate也恢复全部状态，push/replace不派发历史导航
   await page.settle();
   assert.equal((history.state as { fixture: string }).fixture, "saved");
   assert.equal(events.join(","), "popstate", "相同hash只产生popstate");
-  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "500", region: "intl", tool: "codex", task: "daily", billing: "M", priority: "quota", mainland: "all", protocol: "deepswe-v1-1" }));
+  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "500", region: "intl", tool: "codex", task: "daily", billing: "M", priority: "quota", mainland: "all", protocol: "cursorbench-4-1" }));
   assert.equal(JSON.stringify(app.personalState), JSON.stringify({ cat: "tool", region: "intl", billing: "Y", q: "Cursor", limit: null, fromPicker: false }));
   assert.equal(JSON.stringify(app.rankState), JSON.stringify({ tier: "all", scope: "credits", vendor: "all", fromPicker: false }));
   assert.equal(JSON.stringify(app.tableState), JSON.stringify({ search: "Cursor", cat: "tool", region: "intl", vendor: "all", sortKey: "priceY", sortDir: -1, fromPicker: false, extra: false }));
@@ -105,7 +105,7 @@ test("同锚点popstate也恢复全部状态，push/replace不派发历史导航
   history.forward();
   await page.settle();
   assert.equal((history.state as { fixture: string }).fixture, "replaced");
-  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: "deepswe-v1-1" }));
+  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: "cursorbench-4-1" }));
   assert.equal(JSON.stringify(app.personalState), JSON.stringify({ cat: "all", region: "all", billing: "M", q: "", limit: 20, fromPicker: false }));
   assert.equal(app.rankState.tier + ":" + app.rankState.scope, "flagship:all");
   assert.equal(app.tableState.search + ":" + app.tableState.sortKey + ":" + app.tableState.sortDir, ":priceM:1");

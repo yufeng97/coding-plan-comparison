@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const assert = require("node:assert/strict");
-const { parseBlogLinks, parseBlogArticle } = require("../../scripts/news/blog");
+const { parseBlogLinks, parseBlogArticle, parseQwenBlog } = require("../../scripts/news/blog");
 
 const ANTHROPIC = "https://www.anthropic.com/news";
 const PATHS = ["^/news/[^/]+/?$", "^/claude-[a-z0-9-]+-[0-9][a-z0-9-]*/?$"];
@@ -13,6 +13,14 @@ let passed = 0;
 function test(name, fn) { fn(); passed++; console.log("  ✓ " + name); }
 
 function tests() {
+  test("Qwen 前端文章目录生成博客链接并保留发表时区，缺失日期不猜测", () => {
+    const item = { type: "qwen_ai", language: "en-US", title: "Qwen release", path: "qwen-fixture", extra: { date: "2026-11-16T10:00:00+08:00" } };
+    const parse = article => parseQwenBlog(JSON.stringify({ success: true, data: { articles: [article] } }))[0];
+    assert.equal(parse(item).publishedAt, "2026-11-16T02:00:00.000Z");
+    assert.equal(parse(item).url, "https://qwen.ai/blog?id=qwen-fixture");
+    assert.equal(parse({ ...item, extra: {} }).dateMeaning, "unknown");
+    assert.throws(() => parse({ ...item, path: "../other" }));
+  });
   test("Anthropic 新闻索引兼容根路径新模型链接，同源/路径/导航过滤并去重", () => {
     const html = '<main><a href="/claude-haiku-5-5?utm_source=news#intro"><img alt="Haiku"></a>' +
       '<a href="https://www.anthropic.com/claude-haiku-5-5/">Introducing Haiku</a>' +

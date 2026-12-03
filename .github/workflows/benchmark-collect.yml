@@ -19,7 +19,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: 采集厂商公布的模型指标
+        run: npm run benchmark:collect -- --model-reports
       - name: 抓取官方成绩候选（不修改正式数据、不部署）
+        if: ${{ !cancelled() }}
         run: npm run benchmark:collect
       - name: 下载候选、原始哈希证据与来源健康
         if: always()

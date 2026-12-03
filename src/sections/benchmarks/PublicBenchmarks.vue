@@ -8,7 +8,7 @@ import { esc } from "@domain/core";
 import { publicBenchmarkChartState, publicBenchmarkState } from "@state/maintenance";
 import { axisStyle, chartAxisLabel, chartCache, deferChartRender, makeChart, markChartsForResize, PAL, tipStyle } from "@browser/charts/host";
 import { downloadCsvText, downloadTextFile, focusTableControl } from "@browser/interaction";
-import { publicBenchmarkData } from "@browser/maintenance-data";
+import { benchmarkData, publicBenchmarkData } from "@browser/maintenance-data";
 import { optionalDataLoaded } from "@browser/optional-data";
 import { resizeVisibleCharts } from "@app/chart-lifecycle";
 import { optionalPendingText, publicBenchmarkChartRows, publicBenchmarkCsv, publicBenchmarkFamilies, publicBenchmarkFamilyLabel, publicBenchmarkHooks, publicBenchmarkLabels, publicBenchmarkRows, publicChartColors, renderPublicBenchmarkChart, selectedPublicBenchmark } from "@app/maintenance";
@@ -17,6 +17,8 @@ import { fromData } from "../../composables/optional-data";
 import PlanLinks from "../../components/PlanLinks.vue";
 import SourceLink from "../../components/SourceLink.vue";
 import ChipRadioGroup from "../../components/ChipRadioGroup.vue";
+import PublishedModelReports from "./PublishedModelReports.vue";
+import { matchingPublicProtocols } from "@app/maintenance";
 import { useChartLifecycle } from "../../composables/chart-lifecycle";
 useChartLifecycle("chartPublicBenchmark");
 
@@ -33,6 +35,12 @@ const familyProtocols = fromData("benchmark", () => publicBenchmarkLabels(protoc
 const selected = fromData("benchmark", () => selectedPublicBenchmark());
 const rows = fromData("benchmark", () => publicBenchmarkRows());
 const chartRows = fromData("benchmark", () => publicBenchmarkChartRows());
+const publishedModels = fromData("benchmark", () => benchmarkData().publishedModels);
+const otherProtocols = fromData("benchmark", () => publicBenchmarkLabels(matchingPublicProtocols(state.search).filter(b => b.id !== selected.value?.id)));
+function switchSearchProtocol(id: string) {
+  const board = protocols.value.find(b => b.id === id);
+  if (board) { state.family = board.family; state.id = board.id; }
+}
 
 /* 协议不在当前用途下时 selectedPublicBenchmark 会回退到该用途的默认协议；写回状态，下拉框与导出保持一致。 */
 watch(selected, (benchmark) => {
@@ -141,7 +149,7 @@ async function renderChart() {
     xAxis: { type: "value", min: 0, ...(!cost && benchmark.unit === "%" ? { max: 100 } : {}), name: cost ? "USD / 任务" : benchmark.metric + "（" + benchmark.unit + "）", nameLocation: "middle", nameGap: 28, nameTextStyle: { color: PAL.dim, fontSize: 11 }, ...axisStyle() },
     yAxis: { type: "category", inverse: true, data: labels, axisTick: { show: false }, axisLine: { lineStyle: { color: PAL.axisLine } }, axisLabel: { ...chartAxisLabel(host, 12, 0, (label: string, width: number) => publicChartAxisName(label, width < 480)), lineHeight: 14 } },
     series: [{ type: "bar", data: shown.map((r) => cost ? r.costUSD : r.score), barWidth: 17,
-      itemStyle: { color: cost ? PAL.gold : (item: ChartItem) => colors[families[item.dataIndex].id], borderRadius: [0, 3, 3, 0] },
+      itemStyle: { color: (item: ChartItem) => colors[families[item.dataIndex].id], borderRadius: [0, 3, 3, 0] },
       label: { show: true, position: "right", color: PAL.text, fontSize: 11, formatter: (item: ChartItem) => cost ? publicCostText(item.value) : publicScoreText(item.value, benchmark.unit) } }],
   }, true);
   markChartsForResize(["chartPublicBenchmark"]);
@@ -202,6 +210,13 @@ function downloadJson() {
     <button id="publicModelClearBtn" type="button" class="chip" :disabled="!state.search" @click="clearSearch">清除搜索</button>
   </div>
 
+  <label v-if="otherProtocols.length" class="maintenance-select">其他含匹配记录的协议
+    <select value="" @change="switchSearchProtocol(targetValue($event))">
+      <option value="">选择协议（{{ otherProtocols.length }} 个）</option>
+      <option v-for="[protocol, label] in otherProtocols" :key="protocol.id" :value="protocol.id">{{ label }}</option>
+    </select>
+  </label>
+  <PublishedModelReports v-if="publishedModels" :reports="publishedModels.modelReports" :search="state.search" />
   <div id="publicBenchmarkMeta">
     <template v-if="selected">
       <h2>{{ selected.name }}</h2>
@@ -232,7 +247,7 @@ function downloadJson() {
       </select></label>
     </div>
     <p id="publicBenchmarkChartNote" class="maintenance-meta">{{ chartNote }}</p>
-    <div id="publicBenchmarkChartLegend" class="public-chart-legend" aria-label="模型系列配色" :hidden="costMetric">
+    <div id="publicBenchmarkChartLegend" class="public-chart-legend" role="group" aria-label="模型厂商与系列配色">
       <span v-for="family in legendFamilies" :key="family.id"><i aria-hidden="true" :style="{ background: familyColors[family.id] }"></i>{{ family.label }}</span>
     </div>
     <div class="public-chart-plot" role="region" aria-label="当前评测协议的模型排名图表">
@@ -255,7 +270,7 @@ function downloadJson() {
             <span class="public-score-config">{{ row.configSummary }}</span>
           </th>
           <td class="public-score-value" data-label="分数">{{ row.scoreText }}<span class="public-score-uncertainty" :title="row.uncertainty || undefined">{{ row.uncertaintyLabel }}</span></td>
-          <td class="public-score-cost" data-label="评测每任务成本">{{ row.costText }}</td>
+          <td class="public-score-cost" data-label="评测每任务成本"><span :class="{ 'money-value': row.costUSD != null }">{{ row.costText }}</span></td>
           <td class="public-model-plans-cell" data-label="适用套餐与说明">
             <div v-if="row.plans.length" class="public-model-plans">可用套餐：<PlanLinks :plans="row.plans.slice(0, 3)" />
               <details v-if="row.plans.length > 3"><summary>另外 {{ row.plans.length - 3 }} 档</summary><PlanLinks :plans="row.plans.slice(3)" /></details>
@@ -277,7 +292,8 @@ function downloadJson() {
   </div>
   <div class="maintenance-toolbar">
     <button id="downloadPublicBenchmarkCsvBtn" type="button" class="chip" :disabled="!rows.length" @click="downloadCsv">下载当前榜 CSV</button>
-    <button id="downloadPublicBenchmarkJsonBtn" type="button" class="chip" :disabled="!protocols.length" @click="downloadJson">下载全部评测 JSON</button>
+    <button id="downloadPublicBenchmarkJsonBtn" type="button" class="chip" :disabled="!protocols.length" @click="downloadJson">下载全部榜单 JSON</button>
+    <button v-if="publishedModels" type="button" class="chip" @click="downloadTextFile(JSON.stringify(publishedModels, null, 2) + '\n', 'coding-plan-model-reports.json', 'application/json;charset=utf-8')">下载厂商指标 JSON</button>
   </div>
   <p id="publicBenchmarkFeedback" class="table-feedback" role="status" aria-live="polite">{{ feedback }}</p>
 </template>

@@ -35,7 +35,12 @@ export function selectedPublicBenchmark() {
 const PREFERRED_PUBLIC_BENCHMARKS: Record<string, string> = { osworld: "osworld-2-25443e96866dc9ce", hle: "hle-diamond-2026-high-closed-book-multimodal", deepswe: "deepswe-v1-1" };
 
 export function defaultPublicBenchmarkForFamily(family: string, rows: PublicBenchmarkProtocol[]) {
-    const preferred = PREFERRED_PUBLIC_BENCHMARKS[String(family || "deepswe").toLowerCase()];
+    if (!family || family.toLowerCase() === "cursorbench") {
+        const cursor = rows.filter((b) => b.family.toLowerCase() === "cursorbench")
+            .sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
+        if (cursor.length) return cursor[0];
+    }
+    const preferred = PREFERRED_PUBLIC_BENCHMARKS[family.toLowerCase()];
     return rows.find((b) => b.id === preferred) || rows[0] || null;
 }
 
@@ -45,7 +50,7 @@ export function publicBenchmarkFamilyLabel(family: string) {
     return PUBLIC_BENCHMARK_FAMILY_LABELS[family.toLowerCase()] || family;
 }
 
-export const PUBLIC_BENCHMARK_FAMILY_ORDER = ["deepswe", "cursorbench", "swe-bench", "osworld", "hle"];
+export const PUBLIC_BENCHMARK_FAMILY_ORDER = ["cursorbench", "deepswe", "swe-bench", "osworld", "hle"];
 
 export function publicBenchmarkFamilies() {
     const orderOf = (family: string) => {
@@ -82,13 +87,28 @@ export function publicBenchmarkLabels(list: PublicBenchmarkProtocol[]): [PublicB
 /** 公开评测成绩加上本协议内的名次（同分同名次）。 */
 export type RankedPublicScore = PublicBenchmarkScore & { rank: number };
 
-export function publicBenchmarkRows(): RankedPublicScore[] {
-    const benchmark = selectedPublicBenchmark();
-    if (!benchmark)
-        return [];
-    /* 同一评测协议中的名次固定；搜索只筛行，不把第十名显示成第一名。 */
-    let sorted = publicBenchmarkData().scores.filter((r) => r.benchmarkId === benchmark.id && typeof r.score === "number" && Number.isFinite(r.score))
-        .slice().sort((a, b) => b.score - a.score || a.model.localeCompare(b.model));
+function publicScoreMatches(row: PublicBenchmarkScore, q: string) {
+    return queryHit(foldSearch([row.model, row.reasoning, row.agent].filter(Boolean).join(" ")), q);
+}
+
+export function matchingPublicProtocols(query: string) {
+    if (!query.trim()) return [];
+    const data = publicBenchmarkData();
+    const ids = new Set<string>();
+    const byProtocol = new Map<string, PublicBenchmarkScore[]>();
+    for (const row of data.scores) {
+        const group = byProtocol.get(row.benchmarkId);
+        if (group) group.push(row);
+        else byProtocol.set(row.benchmarkId, [row]);
+    }
+    for (const [id, group] of byProtocol) {
+        if (visiblePublicScores(group).some(row => publicScoreMatches(row, query))) ids.add(id);
+    }
+    return data.benchmarks.filter(board => ids.has(board.id));
+}
+
+function visiblePublicScores(group: PublicBenchmarkScore[]) {
+    let sorted = group.filter(r => Number.isFinite(r.score)).sort((a, b) => b.score - a.score || a.model.localeCompare(b.model));
     if (publicBenchmarkState.mode !== "all") {
         const seen = new Set<string>();
         sorted = sorted.filter((r) => {
@@ -98,6 +118,14 @@ export function publicBenchmarkRows(): RankedPublicScore[] {
             return true;
         });
     }
+    return sorted;
+}
+
+export function publicBenchmarkRows(): RankedPublicScore[] {
+    const benchmark = selectedPublicBenchmark();
+    if (!benchmark) return [];
+    const sorted = visiblePublicScores(publicBenchmarkData().scores.filter(r => r.benchmarkId === benchmark.id));
+    /* 搜索保留协议内名次。 */
     let rank = 0, previousScore: number | null = null;
     const ranked = sorted.map((r, i) => {
         if (previousScore !== r.score)
@@ -106,7 +134,7 @@ export function publicBenchmarkRows(): RankedPublicScore[] {
         return { ...r, rank };
     });
     const q = publicBenchmarkState.search.trim();
-    return q ? ranked.filter((r) => queryHit(foldSearch([r.model, r.reasoning, r.agent].filter(Boolean).join(" ")), q)) : ranked;
+    return q ? ranked.filter((r) => publicScoreMatches(r, q)) : ranked;
 }
 
 export function publicBenchmarkChartRows() {

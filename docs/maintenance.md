@@ -251,9 +251,9 @@ npm test
 
 ## 模型公开评测如何更新
 
-[模型公开评测](https://coding-plan-comparison-tau.vercel.app/#benchmarks) 展示评测发布方的实际公开成绩。默认展示 DeepSWE，在当前协议内可选每个准确模型已公布的最佳配置或全部配置，再搜索模型/推理档位/Agent。最佳配置只指该榜已测配置中的最高分，不保证适合所有任务；不把不同评测平均成综合排名，也不据此保证某个 Coding Plan 包含该版本模型。
+[模型公开评测](https://coding-plan-comparison-tau.vercel.app/#benchmarks) 展示评测发布方的实际公开成绩。默认展示 CursorBench 的最新收录版本，在当前协议内可选每个准确模型已公布的最佳配置或全部配置，再搜索模型/推理档位/Agent。最佳配置只指该榜已测配置中的最高分，不保证适合所有任务；不把不同评测平均成综合排名，也不据此保证某个 Coding Plan 包含该版本模型。
 
-DeepSWE v1.1 / v1 可独立切换；分数柱状图与表格共用当前协议、配置模式和搜索结果，保留协议内原名次。排名图按模型系列稳定配色并带图例，明暗主题分别适配；前 10、前 20 或全部匹配只影响图表，导出仍保留全部筛选记录。每任务成本视图按分数名次排列，跳过未公布费用。推荐卡每类编程评测只展示最新有匹配主力任务模型成绩的协议，不借用其他日常模型的分数；标明实际版本，仍不参与推荐排序。
+DeepSWE v1.1 / v1 可独立切换；分数柱状图与表格共用当前协议、配置模式和搜索结果，保留协议内原名次。分数图和成本图共用模型厂商配色，图例仅列出当前绘制的系列，明暗主题分别适配；前 10、前 20 或全部匹配只影响图表，导出仍保留全部筛选记录。每任务成本视图按分数名次排列，跳过未公布费用。推荐卡每类编程评测只展示最新有匹配主力任务模型成绩的协议，不借用其他日常模型的分数；标明实际版本，仍不参与推荐排序。
 
 | 指标 | 第一方入口 | 本站保留的口径 |
 |---|---|---|
@@ -279,9 +279,17 @@ npm run readme:build
 npm test
 ```
 
-`collect` 只写忽略目录 `data/audit/benchmark-sources/`，保留原始下载 SHA-256、完整历史候选和来源连续失败；变化比较按协议/精确模型/推理/Agent 的稳定 ID，日期刷新不会冒充成绩变化。任何必需来源失败或格式改变均返回非零码，保留正式数据与上一份完整候选。`publish` 要求审核者、理由及哈希匹配的原始证据，然后原子替换 `data/benchmarks/public-results.json`；`benchmark:build` 生成浏览器可离线读取的 `BENCHMARKS.public`（按需加载），并从中派生首屏加载的 `data/generated/benchmark-summary.js`：仅编程协议的每模型最佳配置与本协议名次，供「帮我选」卡片显示本档明确包含的模型成绩。「模型能力优先」按 DeepSWE v1.1 已公布成绩参与推荐排序，额度与价格优先时仅作参考；`benchmark:check` 在 CI 只读核对两份产物。采集本身不提交或部署：[每日数据更新](#公开评测)在有变化时生成候选并开 PR 等待复核，也可从 [手动采集工作流](../.github/workflows/benchmark-collect.yml) 下载待审材料。
+`collect` 只写忽略目录 `data/audit/benchmark-sources/`，保留原始下载 SHA-256、完整历史候选和来源连续失败；变化比较按协议/精确模型/推理/Agent 的稳定 ID，日期刷新不会冒充成绩变化。任何必需来源失败或格式改变均返回非零码，保留正式数据与上一份完整候选。`publish` 要求审核者、理由及哈希匹配的原始证据，然后原子替换 `data/benchmarks/public-results.json`；`benchmark:build` 生成浏览器可离线读取的 `BENCHMARKS.public`（按需加载），并从中派生首屏加载的 `data/generated/benchmark-summary.js`：仅编程协议的每模型最佳配置与本协议名次，供「帮我选」卡片显示本档明确包含的模型成绩。「模型能力优先」按所选评测的已公布成绩参与推荐排序，默认采用 CursorBench 4.1，额度与价格优先时仅作参考；`benchmark:check` 在 CI 只读核对两份产物。采集本身不提交或部署：[每日数据更新](#公开评测)在有变化时生成候选并开 PR 等待复核，也可从 [手动采集工作流](../.github/workflows/benchmark-collect.yml) 下载待审材料。
 
 核查日期是本站本次下载/核对时间，官方更新日另记；未公布的运行日、工具、费用或样本数保留未知。费用列属于评测任务或 rollout 的官方成本，DeepSWE 的部分模型按官网当前价格修正表折算，CursorBench 4.0 按公布的 token 价格计算，3.0 历史发布节选的费用未公布；不把原始费用、折算费用或未知费用混为真实账单，不等同订阅月费。不跨模型/协议推断未公布的成绩，也不把空值补成零。
+
+厂商指标覆盖 Google、OpenAI、Anthropic、DeepSeek、智谱、月之暗面、xAI、阿里 Qwen 和 MiniMax。每日任务复查已登记的模型卡、发布文章、博客正文接口和内嵌图表，按型号保留原文链接、单位及评测条件。模型卡未列发布日期时只显示核查时间。新增型号或来源版式变化时需核对适配器，重新采集并审核候选快照。
+
+资讯任务另行扫描 xAI 的新闻目录、Qwen 官网文章列表和 MiniMax 研究博客。新发布先进入资讯候选；登记了型号、评测口径和数据来源后，每日指标任务才会跟踪相应成绩。
+
+Qwen4-Max 的编程成绩来自博客的综合表现图和推理效率图，CodeArena 档位还可对照阿里发布稿第 2 页。采集时逐一核对博客中的图片引用，并下载两张 PNG 和发布稿，比对文件的 SHA-256。图片被替换、缺失或内容变化时，采集会在来源健康记录中注明原因，并保留上次核对的结果。复核时按图例找到 Qwen4-Max，区分柱顶标值与曲线估读值，再更新 `scripts/benchmarks/sources/qwen-coding-charts.js` 中的记录并重新采集。
+
+使用 `npm run benchmark:collect -- --model-reports` 单独刷新候选，核对 `data/audit/benchmark-sources/model-reports/` 下的差异和原文后，用 `npm run benchmark:publish -- --model-reports --input data/audit/benchmark-sources/model-reports/latest.json --reviewer 审核者 --reason 核查理由` 更新 `data/benchmarks/model-reports.json`。运行 `npm run benchmark:build` 后可在「模型评测 → 厂商公布的模型指标」查看。每日工作流分别检查榜单和厂商指标的实际变更。
 
 ## 贡献者如何跑本机任务验收
 

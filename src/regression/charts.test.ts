@@ -325,7 +325,7 @@ test("极值图使用明确标注的对数轴，团队价格按席位/整包分�
     assert.ok(!packageStarted || isPackage, "席位价不能夹在整包价格中间");
     assert.ok(row.value >= prior, "只在同一计价单位内排序");
     prior = row.value;
-    assert.match(team.yAxis.data[i], isPackage ? /^整包\/月 · / : /^每席\/月 · /);
+    assert.equal(team.yAxis.data[i], page.runtime.planLabel(row._p));
     assert.match(team.tooltip.formatter({ data: row }), isPackage ? /整包价\/月/ : /每席位\/用户\/月/);
   }
   page.healthy();

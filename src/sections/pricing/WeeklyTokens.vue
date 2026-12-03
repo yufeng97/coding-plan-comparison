@@ -11,7 +11,15 @@ function per100(midM: number, priceCNY: number) { return priceCNY > 0 ? (midM / 
 </script>
 <template>
   <div class="grid-2">
-    <div class="chart-card"><ChartLegend id="tokensLegend" chart="chartTokens" label="每周 tokens 图例" :items="TOKEN_LEGEND" /><div id="chartTokens" class="chart chart-fixed"></div></div>
+    <div class="chart-card">
+      <ChartLegend id="tokensLegend" chart="chartTokens" label="每周 tokens 图例" :items="TOKEN_LEGEND" />
+      <div class="legend-inline" role="group" aria-label="每周额度区间">
+        <strong>每周额度</strong>
+        <span><i class="key-solid"></i>实色至下限</span>
+        <span><i class="key-upper"></i>淡色至上限</span>
+      </div>
+      <div id="chartTokens" class="chart chart-fixed"></div>
+    </div>
     <div class="chart-card card-text" id="tokenInsight">
       <div class="token-insight-list" tabindex="0" role="region" aria-label="全部厂商的每周 tokens 性价比明细">
         <h3>性价比：每 ¥100/月 能买到多少每周 tokens（全部厂商）</h3>
@@ -20,7 +28,7 @@ function per100(midM: number, priceCNY: number) { return priceCNY > 0 ? (midM / 
           <caption class="sr-only">每 ¥100/月 可得的每周 tokens，按性价比从高到低</caption>
           <tbody>
             <tr v-for="row in rows" :key="row.label + row.model">
-              <td>{{ row.label }}<span class="token-insight-meta">{{ fmtCNY(row.priceCNY) }}/月 · <span v-if="row.isOfficial" class="conf conf-hi">官方额度折算</span><span v-else class="conf" :class="row.conf === '低' ? 'conf-lo' : 'conf-mid'">估算·{{ row.conf || "低" }}</span></span></td>
+              <td>{{ row.label }}<span class="token-insight-meta"><span class="money-value">{{ fmtCNY(row.priceCNY) }}</span>/月 · <span v-if="row.isOfficial" class="conf conf-hi">官方额度折算</span><span v-else class="conf" :class="row.conf === '低' ? 'conf-lo' : 'conf-mid'">估算·{{ row.conf || "低" }}</span></span></td>
               <td><b>{{ per100(row.midM, row.priceCNY) }}</b> tokens/周</td>
             </tr>
           </tbody>

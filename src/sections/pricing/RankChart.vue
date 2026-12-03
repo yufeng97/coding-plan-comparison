@@ -14,6 +14,7 @@ import { targetValue } from "@browser/dom";
 import { rankNote, rankVendors } from "./chart-models";
 import ChipRadioGroup from "../../components/ChipRadioGroup.vue";
 import PickerScope from "../../components/PickerScope.vue";
+import CostLegend from "../../components/CostLegend.vue";
 import { useChartLifecycle } from "../../composables/chart-lifecycle";
 useChartLifecycle("chartRank");
 const state = rankState;
@@ -37,18 +38,28 @@ function expandDetails() {
 }
 </script>
 <template>
-  <div class="controls">
-    <ChipRadioGroup id="chipRank" class="chip-group" label="模型档" data-key="rank" :options="tiers" :model-value="state.tier" @select="change('tier', $event)" />
-    <ChipRadioGroup id="chipRScope" class="chip-group" label="排行口径" data-key="rscope" :options="scopes" :model-value="state.scope" @select="change('scope', $event)" />
-    <select id="rankVendor" class="select" aria-label="排行厂商" :value="state.vendor" @change="change('vendor', targetValue($event))"><option value="all">全部厂商</option><option v-for="vendor in vendors" :key="vendor" :value="vendor">{{ rankVendorLabel(vendor) }}</option></select>
+  <div class="controls filter-toolbar">
+    <div class="filter-dimensions">
+      <ChipRadioGroup id="chipRank" show-label label="模型档" data-key="rank" :options="tiers" :model-value="state.tier" @select="change('tier', $event)" />
+      <ChipRadioGroup id="chipRScope" show-label label="排行口径" data-key="rscope" :options="scopes" :model-value="state.scope" @select="change('scope', $event)" />
+      <label for="rankVendor"><span class="filter-caption">厂商</span><select id="rankVendor" class="select" aria-label="排行厂商" :value="state.vendor" @change="change('vendor', targetValue($event))"><option value="all">全部厂商</option><option v-for="vendor in vendors" :key="vendor" :value="vendor">{{ rankVendorLabel(vendor) }}</option></select></label>
+    </div>
     <PickerScope name="rank" />
   </div>
   <PickerScope name="rank" paragraph />
-  <div class="chart-card"><div id="chartRank" class="chart"></div></div>
+  <div class="chart-card">
+    <CostLegend />
+    <div class="legend-inline" role="group" aria-label="成本估算依据">
+      <strong>折算依据</strong>
+      <span><i class="key-solid"></i>官方额度规则</span>
+      <span><i class="key-striped"></i>第三方、请求次数估算或模拟对照</span>
+    </div>
+    <div id="chartRank" class="chart"></div>
+  </div>
   <p class="chart-note" id="rankNote">{{ note }} <button type="button" class="linkish" id="openRankDetails" @click="expandDetails">查看完整排行明细</button></p>
   <details class="method-box" id="rankDetails" ref="details">
     <summary id="rankDetailsSummary">查看当前口径的完整排行明细</summary>
-    <p class="maintenance-meta">每百万 tokens 成本：绿色 ≤ ¥0.30、黄色 ≤ ¥1、红色 &gt; ¥1；与额度深度对比使用相同阈值。置信度另列高 / 中 / 低，不代表成本高低。</p>
+    <p class="maintenance-meta">明细沿用图中的成本色标。置信度见「依据 / 置信度」列。</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="成本排行明细，可横向滚动"><table id="rankDetailTable">
       <caption class="sr-only">与当前模型档和排行口径一致的全部套餐</caption>
       <thead><tr><th scope="col">套餐 / 模型</th><th scope="col">月费</th><th scope="col">每百万 tokens</th><th scope="col">月 tokens 区间</th><th scope="col">依据 / 置信度</th></tr></thead>

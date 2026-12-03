@@ -28,8 +28,10 @@ function reloadPage() {
 <template>
   <details id="picker-tier-guide" class="method-box" @toggle="onToggle">
     <summary>按厂商查看选档建议</summary>
-    <component :is="panel" v-if="panel" />
-    <p v-else-if="loading" role="status">正在加载选档建议…</p>
-    <p v-else-if="failed" role="status">选档建议加载失败。<button type="button" class="chip" @click="reloadPage">刷新重试</button></p>
+    <div class="picker-disclosure-body">
+      <component :is="panel" v-if="panel" />
+      <p v-else-if="loading" role="status">正在加载选档建议…</p>
+      <p v-else-if="failed" role="status">选档建议加载失败。<button type="button" class="chip" @click="reloadPage">刷新重试</button></p>
+    </div>
   </details>
 </template>

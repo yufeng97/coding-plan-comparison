@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CostLegend from "../../components/CostLegend.vue";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { displayModelName, METRICS_ALL } from "@domain/core";
 import { metricsState, pickerState } from "@state/app";
@@ -54,10 +55,20 @@ onBeforeUnmount(release);
   <!-- 工具栏：筛选一组、显示一组；行数与排序说明单独一行。 -->
   <div class="controls controls-table">
     <div class="control-group control-filters" role="group" aria-label="筛选额度表">
-      <select id="metricsModel" ref="modelSelect" class="select" aria-label="按模型筛选额度表" :value="state.model" @change.stop="change(() => { state.model = targetValue($event); })"><option value="all">全部模型</option><option v-for="model in models" :key="model" :value="model">{{ displayModelName(model) }}</option></select>
-      <select id="metricsVer" class="select" aria-label="按版本筛选额度表" :value="state.ver" @change.stop="change(() => { state.ver = targetValue($event); })"><option value="all">全部版本</option><option value="V3">V3（新版积分制）</option><option value="V2">V2（老用户续费）</option></select>
-      <select id="metricsTier" class="select" aria-label="额度表模型档" :value="state.tier" @change.stop="change(() => { state.tier = targetValue($event); })"><option value="flagship">只看旗舰</option><option value="all">含轻量模型</option></select>
-      <select id="metricsOffer" class="select" aria-label="额度表购买资格" :value="state.offer" @change.stop="change(() => { state.offer = targetValue($event); })"><option value="current">新用户可购买</option><option value="all">含历史与续费档</option></select>
+      <div class="table-filter-fields">
+        <label for="metricsModel"><span class="filter-caption">模型</span>
+          <select id="metricsModel" ref="modelSelect" class="select" aria-label="按模型筛选额度表" :value="state.model" @change.stop="change(() => { state.model = targetValue($event); })"><option value="all">全部模型</option><option v-for="model in models" :key="model" :value="model">{{ displayModelName(model) }}</option></select>
+        </label>
+        <label for="metricsVer"><span class="filter-caption">版本</span>
+          <select id="metricsVer" class="select" aria-label="按版本筛选额度表" :value="state.ver" @change.stop="change(() => { state.ver = targetValue($event); })"><option value="all">全部版本</option><option value="V3">V3（新版积分制）</option><option value="V2">V2（老用户续费）</option></select>
+        </label>
+        <label for="metricsTier"><span class="filter-caption">模型档</span>
+          <select id="metricsTier" class="select" aria-label="额度表模型档" :value="state.tier" @change.stop="change(() => { state.tier = targetValue($event); })"><option value="flagship">只看旗舰</option><option value="all">含轻量模型</option></select>
+        </label>
+        <label for="metricsOffer"><span class="filter-caption">购买资格</span>
+          <select id="metricsOffer" class="select" aria-label="额度表购买资格" :value="state.offer" @change.stop="change(() => { state.offer = targetValue($event); })"><option value="current">新用户可购买</option><option value="all">含历史与续费档</option></select>
+        </label>
+      </div>
       <button type="button" class="chip" data-apply-picker="metrics" :class="{ active: state.fromPicker }" :aria-pressed="state.fromPicker" :disabled="freePickerBudget && !state.fromPicker" :title="freePickerBudget && !state.fromPicker ? '选购预算为「免费」：这里只列付费档，免费档见「免费 Coding 入口」' : ''" @click.stop="applyPickerScope('metrics')">{{ state.fromPicker ? "取消选购条件" : "应用当前选购条件" }}</button>
       <button id="metricsResetBtn" type="button" class="chip" :disabled="isDefault" @click.stop="change(reset)">清除筛选</button>
     </div>
@@ -67,6 +78,7 @@ onBeforeUnmount(release);
     <p class="table-status"><span id="metricsCount" class="table-count" role="status" aria-live="polite" aria-atomic="true">{{ visibleRows.length === rows.length ? `${rows.length} 行` : `已显示 ${visibleRows.length} / ${rows.length} 行` }}</span><span id="metricsSortHint" class="table-sort-hint">{{ sortHint }}</span></p>
   </div>
   <p id="metricsScope" class="maintenance-meta">{{ scopeText }}</p>
+  <CostLegend />
   <div class="table-wrap metrics-wrap" tabindex="0" role="region" aria-label="额度对比表，可横向滚动">
     <table id="metricsTable" role="table" :class="{ 'is-compact': compact, 'is-empty': !rows.length }">
       <caption class="sr-only">套餐与官方 API 按量额度深度对比</caption>

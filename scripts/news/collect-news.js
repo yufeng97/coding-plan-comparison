@@ -5,7 +5,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { plainText, parseFeed, parseHN } = require("./feed");
 const { stripElements } = require("./html-scan");
-const { parseBlogLinks, parseBlogArticle } = require("./blog");
+const { parseBlogLinks, parseBlogArticle, parseQwenBlog } = require("./blog");
 const { publicURL, fetchNewsSource } = require("./network");
 const { normalizeURL } = require("./urls");
 const { validateInbox, updateInbox, validInstant, variantOf, mergeVariants } = require("./inbox");
@@ -18,7 +18,7 @@ const DEFAULT_KEYWORDS = ["coding plan", "token plan", "编程套餐", "编程�
 const MODEL_NAMES = /\b(?:gpt\s*\d|claude\s*(?:haiku|sonnet|opus|fable)\s*\d|(?:gemini(?:\s+omni)?|grok|deepseek|qwen|glm|mistral|kimi|mini\s*max|swe|hy|ripple)\s*[a-z]?\d)/i;
 const MODEL_ALIASES = { OpenAI: /\b(?:gpt\s*\d+\b|codex\b)/i, Anthropic: /\bclaude\b/i, Google: /\bgemini(?=\b|\d)/i, xAI: /\bgrok(?=\b|\d)/i };
 const SHARED_DOMAINS = ["github.com", "github.io", "huggingface.co", "vercel.app", "netlify.app", "pages.dev", "gitlab.com", "gitlab.io", "blogspot.com"];
-const KINDS = ["rss", "atom", "hn-search", "page", "blog"];
+const KINDS = ["rss", "atom", "hn-search", "page", "blog", "qwen-blog"];
 const MAX_STATE_ITEMS = 5000;
 
 /** @typedef {import('./feed').NewsItem} NewsItem */
@@ -216,12 +216,13 @@ async function collectNews(options) {
         validSource(source);
         if (ids.has(source.id)) throw new Error("来源 id 重复");
         ids.add(source.id);
-        const headers = { "user-agent": "CodingPlanNewsCollector/1.0", "accept": source.kind === "hn-search" ? "application/json" : "application/rss+xml, application/atom+xml, text/html, text/plain;q=0.9" };
+        const qwen = source.kind === "qwen-blog";
+        const headers = { "user-agent": "CodingPlanNewsCollector/1.0", "accept": source.kind === "hn-search" || qwen ? "application/json" : "application/rss+xml, application/atom+xml, text/html, text/plain;q=0.9" };
         // A multi-page HN query is always read as one bounded snapshot; one page's ETag cannot represent all pages.
         if (!["hn-search", "blog"].includes(source.kind) && compatibleCache?.etag) headers["if-none-match"] = compatibleCache.etag;
         if (!["hn-search", "blog"].includes(source.kind) && compatibleCache?.lastModified) headers["if-modified-since"] = compatibleCache.lastModified;
         result.requestURL = source.kind === "hn-search" ? hnRequestURL(source.url, start, end) : source.url;
-        const fetched = await fetchNewsSource(result.requestURL, { ...options, headers });
+        const fetched = await fetchNewsSource(result.requestURL, { ...options, headers, ...(qwen ? { maxBytes: 8 * 1024 * 1024 } : {}) });
         const page = source.kind === "page";
         if (fetched.response.status === 304) {
           if (source.kind === "blog") throw new Error("博客目录返回 304，无法核对文章内容变化");
@@ -233,6 +234,7 @@ async function collectNews(options) {
         } else {
           let pageHash, truncated = false;
           if (source.kind === "rss" || source.kind === "atom") items = parseFeed(fetched.text, fetched.finalURL, source.kind);
+          else if (qwen) items = parseQwenBlog(fetched.text);
           else if (source.kind === "blog") {
             const links = parseBlogLinks(fetched.text, fetched.finalURL, source.articlePaths, { maxArticles: source.maxArticles || 20 });
             truncated = links.truncated;
@@ -296,7 +298,7 @@ async function collectNews(options) {
           result.status = ["baseline", "partial"].includes(result.status) ? result.status : "ok";
           result.truncated = truncated;
         }
-        result.sourceDate = page ? "页面变化的观测时间，不是新闻发布日期或改价证据" : source.kind === "blog" ? "官方文章的真实发布日期；逐篇提取，缺失日期单列待核" : source.kind === "hn-search" ? "HN 帖子创建时间，不是原文发布时间；发现线索需核对官网" : "Feed 提供的发布日期；仅有 updated 时标记 feed-update";
+        result.sourceDate = page ? "页面变化的观测时间，不是新闻发布日期或改价证据" : source.kind === "blog" || qwen ? "官方文章的真实发布日期；缺失日期单列待核" : source.kind === "hn-search" ? "HN 帖子创建时间，不是原文发布时间；发现线索需核对官网" : "Feed 提供的发布日期；仅有 updated 时标记 feed-update";
       } catch (error) {
         result.error = error instanceof Error ? error.message : String(error);
         errors.push({ sourceId: result.id, message: result.error });

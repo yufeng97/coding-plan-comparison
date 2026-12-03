@@ -37,7 +37,8 @@ td.td-vendor { color: var(--ink); font-weight: 700; white-space: nowrap; }
 .td-trust { white-space: nowrap; font-size: 12px; }
 .td-trust .sub { display: block; margin-top: 4px; font-size: 11px; }
 td.td-plan { color: var(--ink); white-space: normal; }
-td.td-price { color: var(--gold); font-weight: 700; white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
+.money-value, td.td-price, .cost-scenario-results td { color: var(--gold); font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+td.td-price { white-space: nowrap; font-size: 12.5px; }
 td.td-price .sub { color: var(--faint); font-weight: 400; }
 .td-quota { min-width: 260px; max-width: 380px; }
 .td-models, .td-note { min-width: 160px; max-width: 260px; }
@@ -78,7 +79,7 @@ td.model-cell { color: var(--accent-2); font-size: 11.5px; }
 .model-price > span { white-space: nowrap; }
 .model-reference-note { color: var(--faint); font-size: 10px; }
 td.tok-cell { color: var(--muted); font-weight: 600; font-family: var(--mono); font-size: 12px; }
-td.val-cell { color: var(--gold); font-weight: 600; font-family: var(--mono); font-size: 12px; }
+td.val-cell { font-size: 12px; }
 td.rate-cell { font-weight: 700; font-size: 12.5px; font-family: var(--mono); }
 .rate-hi { color: var(--green); }
 .rate-mid { color: var(--gold); }
@@ -205,8 +206,23 @@ table.is-empty thead { display: none; }
 .metrics-legend > summary { cursor: pointer; color: var(--muted); font-weight: 600; }
 .metrics-legend-body { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--line-strong); display: grid; gap: 6px; line-height: 1.65; }
 .token-insight-count { margin: -4px 0 8px; color: var(--faint); font-size: 12px; }
-.free-controls { margin-bottom: 14px; }
-
-@media (max-width: 700px) {
-  .free-controls .chip-group { flex-wrap: wrap; }
+.filter-dimensions {
+  display: flex; align-items: stretch; width: 100%; padding: 12px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+}
+.filter-dimensions > * { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.filter-dimensions > * + * { margin-inline-start: 20px; padding-inline-start: 20px; border-inline-start: 1px solid var(--line-strong); }
+.filter-caption { font-size: 12px; font-weight: 700; color: var(--muted); }
+.table-filter-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px; flex-basis: 100%; }
+.table-filter-fields label { display: grid; gap: 4px; min-width: 0; }
+.controls .table-filter-fields :is(input, select) { width: 100%; min-width: 0; }
+.filter-dimensions .chip-group { gap: 4px; }
+.filter-dimensions .chip:not(.active):not(:hover) { border-color: transparent; color: var(--text); }
+@media (max-width: 860px) {
+  .filter-dimensions { display: grid; padding: 0 12px; }
+  .filter-dimensions > * { grid-template-columns: 6em minmax(0, 1fr); align-items: start; padding-block: 8px; }
+  .filter-dimensions > * + * { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--line); }
+  .filter-dimensions .filter-caption { align-self: start; padding-top: 8px; }
+  .filter-dimensions .chip { padding-inline: 9px; }
+  .table-filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

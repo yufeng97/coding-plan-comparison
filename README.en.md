@@ -26,7 +26,7 @@ These documents are in Chinese.
 
 The plan picker opens with monthly budget and service region. Expand 「更多条件」 (More filters) to choose a tool, change billing, or apply a preset. The collapsed summary shows the active tool and billing cycle. Budget and region appear side by side on desktop and stack on mobile.
 
-Recommendation cards show monthly price, included models, the lower bound of the reference quota and public benchmark results. Switch between DeepSWE v1.1 and CursorBench 4.1 on the benchmark-leading card. When no matching plan has a score, the selector stays available above the results.
+Recommendation cards show monthly price, included models, the lower bound of the reference quota and public benchmark results. The benchmark selector above the cards defaults to CursorBench 4.1 and also offers DeepSWE v1.1.
 
 The recommendation rules are under 「推荐规则与口径」 (rules and definitions). Each card shows the first payment, a short renewal note, the reasons and the actions at the top. The 12-month cost scenarios, benchmarks and tier table are in the expandable details. The exact GLM, GPT Sol, Luna and Astra versions follow each tier's own model list. For Cursor, the card states the total cost of the metered pool for complex models separately.
 

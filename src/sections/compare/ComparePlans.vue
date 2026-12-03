@@ -5,6 +5,7 @@ import { CAT_LABEL, cnyOf, displayModelName, mainlandAccessText, METRICS_ALL, pl
 import { planCodingBenchmarks, publicModelDisplayName, publicScoreText } from "@domain/benchmarks";
 import { computeMetrics, fmtTok } from "@domain/metrics";
 import { annualPaymentText } from "@domain/picker/payment";
+import MoneyText from "../../components/MoneyText.vue";
 import { provenance } from "@domain/provenance";
 import { fmtCpm } from "@domain/table-format";
 import { CMP_MAX, cmpState, cmpUiState } from "@state/app";
@@ -183,7 +184,7 @@ onBeforeUnmount(() => { release(); timers.forEach(clearTimeout); clearTimeout(to
           <template v-if="row.id === 'position'"><span class="tag" :class="`tag-${plan.cat}`">{{ CAT_LABEL[plan.cat] || plan.cat }}</span> {{ REGION_LABEL[plan.region] || "" }}<div v-if="planBadges(plan).length" class="badge-row"><PlanBadges :plan="plan" /></div></template>
           <template v-else-if="row.id === 'price'"><PlanPrice :plan="plan" compare /><span v-if="lowestPrice != null && cnyOf(plan, 'M') === lowestPrice" class="cmp-price-label">同周期最低价</span></template>
           <PriceCheck v-else-if="row.id === 'check'" :plan="plan" />
-          <template v-else>{{ rowValue(row.id, plan) }}</template>
+          <MoneyText v-else :text="rowValue(row.id, plan)" />
         </td></tr></tbody>
       </table></div>
     </dialog>

@@ -31,7 +31,7 @@ const fiveHourEmptyLabel = computed(() => {
   <span v-else-if="column === 'ver'" class="ver-tag" :class="row.m.ver === 'V3' ? 'ver-v3' : row.m.ver === 'V2' ? 'ver-v2' : 'ver-na'">{{ row.m.ver }}</span>
   <template v-else-if="column === 'model'">
     {{ displayModelName(row.m.model) }}<template v-if="row.m.note?.startsWith('对照')"><br><span class="model-reference-note">套餐列表未列 · 牌价对照</span></template>
-    <span v-if="priceParts.length" class="model-price" title="模型牌价，每百万 tokens"><template v-for="(part, index) in priceParts" :key="part"><template v-if="index"> / </template><span>{{ part }}</span></template></span>
+    <span v-if="priceParts.length" class="model-price" title="模型牌价，每百万 tokens"><template v-for="(part, index) in priceParts" :key="part"><template v-if="index"> / </template><span class="money-value">{{ part }}</span></template></span>
   </template>
   <template v-else-if="column === 'price'">{{ row.payg ? "按量" : fmtCNY(row.c.priceCNY) }}</template>
   <template v-else-if="column === 'tps'">{{ row.m.tps || "—" }}</template>
@@ -39,9 +39,9 @@ const fiveHourEmptyLabel = computed(() => {
   <template v-else-if="column === 't5h'"><template v-if="row.payg">—</template><TokenRange v-else :low="row.c.fLow" :high="row.c.fHigh" :empty-label="fiveHourEmptyLabel" /></template>
   <template v-else-if="column === 'twk'"><template v-if="row.payg">—</template><TokenRange v-else :low="row.c.wkLowM" :high="row.c.wkHighM" /></template>
   <template v-else-if="column === 'tmo'"><span v-if="row.payg" class="token-empty">无套餐额度</span><TokenRange v-else :low="row.c.moLow" :high="row.c.moHigh" /></template>
-  <template v-else-if="column === 'val5h'">{{ row.payg ? "—" : fmtVal(row.c.val5h, row.m.cur) }}</template>
-  <template v-else-if="column === 'valWk'">{{ row.payg ? "—" : fmtVal(row.c.valWk, row.m.cur) }}</template>
-  <template v-else-if="column === 'valMo'">{{ row.payg ? "—" : fmtVal(row.c.valMo, row.m.cur) }}</template>
+  <template v-else-if="column === 'val5h' || column === 'valWk' || column === 'valMo'">
+    <span v-if="!row.payg && row.c[column] != null" class="money-value">{{ fmtVal(row.c[column], row.m.cur) }}</span><template v-else>—</template>
+  </template>
   <template v-else-if="column === 'r5h'">{{ fmtRate(row.payg ? null : row.c.r5h) }}</template>
   <template v-else-if="column === 'rwk'">{{ fmtRate(row.payg ? null : row.c.rwk) }}</template>
   <template v-else-if="column === 'rmo'">{{ fmtRate(row.payg ? null : row.c.rmo) }}</template>

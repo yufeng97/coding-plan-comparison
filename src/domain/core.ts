@@ -331,8 +331,9 @@ export function planLabel(p: Pick<Plan, "vendor" | "plan">) {
 }
 
 /* 每百万 tokens 成本的档位阈值：排行图配色、排行说明与额度表共用（≤0.3 低 / ≤1 中 / >1 高） */
+export const CPM_LIMITS = { low: 0.3, mid: 1 } as const;
 export function cpmTier(v: number | null | undefined) {
-    return v == null ? "na" : v <= 0.3 ? "lo" : v <= 1 ? "mid" : "hi";
+    return v == null ? "na" : v <= CPM_LIMITS.low ? "lo" : v <= CPM_LIMITS.mid ? "mid" : "hi";
 }
 
 /* 套餐标题与模型清单：标题去掉与厂商末段重复的前缀；模型清单把「按量」的末段与包含部分分开。 */

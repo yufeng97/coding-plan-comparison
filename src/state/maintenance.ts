@@ -18,7 +18,7 @@ export const benchmarkFilter = reactive({ task: "all", tool: "all", model: "all"
 
 export const dataRevision = reactive({ maintenance: 0, benchmark: 0 });
 
-export const publicBenchmarkState = reactive({ id: "deepswe-v1-1", family: "", search: "", mode: "best" });
+export const publicBenchmarkState = reactive({ id: "", family: "", search: "", mode: "best" });
 
 export const publicBenchmarkChartState = reactive({ metric: "score", limit: "20" });
 

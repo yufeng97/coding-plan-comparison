@@ -13,9 +13,8 @@ a.chip:hover { text-decoration: none; }
 .chip:hover { color: var(--ink); border-color: var(--chip-hover-border); }
 .chip:disabled, .cmp-add:disabled, .cmp-add[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .chip.active {
-  background: var(--brand-button); border-color: var(--brand-button); color: #fff;
+  background: var(--brand-soft); border-color: var(--accent); color: var(--accent);
 }
-html[data-theme="dark"] .chip.active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .controls-table {
   align-items: center; padding: 12px 14px; gap: 10px 12px;
   background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
@@ -24,9 +23,12 @@ html[data-theme="dark"] .chip.active { background: var(--brand); border-color: v
 .control-filters .search-input { flex: 1 1 220px; width: auto; }
 .controls-table > .control-group[aria-label^="导出"] { margin-left: auto; }
 .controls-table .chip:not(.active) { background: var(--panel); }
-.legend-inline { display: flex; gap: 14px; margin-left: auto; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.legend-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 14px; margin: 0 0 6px; padding: 0 6px; font-size: 12px; color: var(--muted); }
 .legend-inline span { display: inline-flex; align-items: center; gap: 6px; }
 .legend-inline i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.legend-inline :is(.key-solid, .key-striped, .key-upper) { width: 18px; background: var(--muted); }
+.legend-inline .key-striped { border: 1px solid var(--muted); background: repeating-linear-gradient(135deg, var(--muted) 0 2px, transparent 2px 5px); }
+.legend-inline .key-upper { border: 1px solid var(--muted); background: color-mix(in srgb, var(--muted) 25%, transparent); }
 .chart-legend { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 6px 6px; }
 .chart-legend .chip { font-size: 12px; }
 /* 输入框、下拉与文本框共用一套外观：各区块只设宽度、内边距与字体，不另定边框、底色与焦点样式。 */

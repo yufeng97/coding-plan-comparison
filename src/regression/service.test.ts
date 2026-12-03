@@ -74,7 +74,7 @@ test("用量建议按实际选择的精确模型核对，不借用另一模型�
   const advice = page.byId("usageDecision").textContent!;
   assert.match(advice, /本次改按 mimo-v2.6-flash.*22.5M/);
   assert.match(advice, /按用量建议 .*MiMo/);
-  assert.doesNotMatch(advice, /MiMo-V2.6-Pro/);
+  assert.match(advice, /同模型参考月额度下限 90M tokens/);
   Object.assign(app.calcState, { model: app.CALC_DEFAULT_MODEL });
   await page.settle();
   assert.match(page.byId("usageDecision").textContent!, /Claude Sonnet 5.5.*缺少.*同模型额度依据.*暂无可确认/);
@@ -195,7 +195,7 @@ test("三种费用情景展示工作量范围与示例口径，预设和手工�
 });
 
 test("选购用量 CTA 带入预算与精确模型，模型改变清除缓存价，无匹配时明确保留", async () => {
-  const page = await openPage({ url: "/?budget=200&region=cn&task=hard" });
+  const page = await openPage({ url: "/?budget=200&region=cn&task=hard&proto=deepswe-v1-1" });
   const app = page.runtime;
   Object.assign(app.calcState, { model: app.CALC_DEFAULT_MODEL, cachePrice: "0.2" });
   page.fire(page.byId("checkWorkloadBtn"), "click");

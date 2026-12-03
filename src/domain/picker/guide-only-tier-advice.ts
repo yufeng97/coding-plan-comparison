@@ -2,6 +2,22 @@ import { tierAdviceReasons, type TierAdvice } from "./text";
 
 /* 手动查档才会用到的非编程升级、组织席位和存量套餐。 */
 const guideOnlyAdvice: Partial<Record<string, TierAdvice>> = {
+  "plan-0001": {
+    fit: "偶尔在网页版贴一段代码，请 Claude 解释或帮忙排错，可以从 Free 开始。",
+    switchTier: "需要在终端或 IDE 里用 Claude Code 修改项目时，从 Pro 开始比较。",
+  },
+  "plan-0005": {
+    fit: "团队希望统一管理成员和账单，并让开发者使用 Claude Code，可以先配标准席位。",
+    switchTier: "经常用尽额度的成员可单独升级 Premium，两种席位可以混搭。",
+  },
+  "plan-0006": {
+    fit: "标准席位的额度经常打断连续开发，可以给这些成员配 Premium。",
+    switchTier: "其他成员可继续使用标准席位。需要自动同步成员或审计日志时，再比较 Enterprise。",
+  },
+  "plan-0007": {
+    fit: "组织需要通过 SCIM 同步成员、按角色控制权限或保留审计日志时，适合评估 Enterprise。",
+    switchTier: "预算要同时计入年约席位费和 API 用量。只需要统一账单和成员管理时，可先比较 Team。",
+  },
   "plan-0016": {
     fit: "常把代码片段贴进 Gemini 网页问思路，又用得上 400 GB 云存储，适合这档 Plus。",
     limits: "Plus 增加的是 Gemini 应用用量。用 Antigravity 改项目，仍是免费版的基础周额度和模型。",

@@ -25,8 +25,8 @@ const regionLabel = (region: string) => REGION_LABEL[region as keyof typeof REGI
         <tr v-for="api in rows" :key="api.vendor + api.model">
           <th scope="row">{{ apiChartLabel(api) }}</th>
           <td>{{ regionLabel(api.region) }}</td>
-          <td>${{ Number(api.inUSD.toFixed(4)) }}</td>
-          <td>${{ Number(api.outUSD.toFixed(4)) }}</td>
+          <td class="td-price">${{ Number(api.inUSD.toFixed(4)) }}</td>
+          <td class="td-price">${{ Number(api.outUSD.toFixed(4)) }}</td>
           <td>{{ api.outUSD > 0 ? Number((10 / api.outUSD).toFixed(1)) + "M" : "—" }}</td>
           <td><PriceCheck :plan="api" kind="api" /></td>
         </tr>

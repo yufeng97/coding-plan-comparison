@@ -1,5 +1,6 @@
 import { isFreeCodingEntry, isPersonalMonthly, isOneTimePlan, isFourWeekPlan, mainlandAccessOf, PLANS, resolvedField } from '../../generated/catalog';
 import { publicScoreText, planCodingBenchmarks } from '../benchmarks';
+import { protocolDisplayName, validRouteProtocol } from '../benchmark-protocols';
 import { shortVendor, fmtCNY, planTitle, trunc, type MetricRow } from '../core';
 import { toCNY, fmtTok } from '../metrics';
 import { PICKER_PRIORITY_LABELS, abilityValue, abilityHit } from './ability';
@@ -188,7 +189,8 @@ export function createPickerRules(pickerState: PickerCriteria) {
                 return diff;
         }
         if (priority === "ability") {
-            const diff = abilityValue(b.p, b.headline) - abilityValue(a.p, a.headline);
+            const protocol = validRouteProtocol(pickerState.protocol);
+            const diff = abilityValue(b.p, b.headline, protocol) - abilityValue(a.p, a.headline, protocol);
             if (diff)
                 return diff;
         }
@@ -230,7 +232,8 @@ export function createPickerRules(pickerState: PickerCriteria) {
                 return diff;
         }
         if (priority === "ability") {
-            const diff = abilityValue(b.p, b.loose[0]) - abilityValue(a.p, a.loose[0]);
+            const protocol = validRouteProtocol(pickerState.protocol);
+            const diff = abilityValue(b.p, b.loose[0], protocol) - abilityValue(a.p, a.loose[0], protocol);
             if (diff)
                 return diff;
         }
@@ -285,7 +288,7 @@ export function createPickerRules(pickerState: PickerCriteria) {
     function candidateRole(x: PlanProfile) { return pickerState.task === "daily" || !x.headline ? x.loose[0] : x.headline; }
 
     function abilityText(x: PlanProfile) {
-        const hit = abilityHit(x.p, candidateRole(x));
+        const hit = abilityHit(x.p, candidateRole(x), validRouteProtocol(pickerState.protocol));
         return hit ? `第 ${hit.row.rank}/${hit.protocol.total} 名 · ${publicScoreText(hit.row.score, hit.protocol.unit)}` : "未上榜";
     }
 
@@ -468,9 +471,9 @@ export function createPickerRules(pickerState: PickerCriteria) {
         return { chosen: fit[0] || null, dreamed: dreamed || null, remain };
     }
 
-    /* 公开编程评测默认只作模型能力参考；选「模型能力优先」时按 DeepSWE v1.1 参与排序。成绩对应评测时的推理与 Agent 配置。 */
+    /* 公开编程评测默认只作模型能力参考；选「模型能力优先」时按所选协议参与排序。 */
     function benchmarkRankingNote() {
-        return pickerPriority() === "ability" ? "本次按 DeepSWE v1.1 参与排序" : "不参与推荐排序";
+        return pickerPriority() === "ability" ? `本次按 ${protocolDisplayName(pickerState.protocol)} 参与排序` : "不参与推荐排序";
     }
 
     /* 自家订阅与主计划共用任务/额度选档规则；有限预算先在预算内选。
@@ -530,8 +533,10 @@ export function createPickerRules(pickerState: PickerCriteria) {
             parts.push(`额度可按官方规则折算：${evidence}，可核对用量`);
         else
             parts.push("可用 token 总量没有可按官方规则折算的依据，主要按模型用途、公开额度规则和月费比较");
-        if (pickerPriority() === "ability")
-            parts.push(abilityHit(profile.p, role) ? "已按 DeepSWE v1.1 已公布成绩优先排序" : "主力模型未进入 DeepSWE v1.1，按额度与月费比较");
+        if (pickerPriority() === "ability") {
+            const protocol = validRouteProtocol(pickerState.protocol), name = protocolDisplayName(protocol);
+            parts.push(abilityHit(profile.p, role, protocol) ? `已按 ${name} 已公布成绩优先排序` : `主力模型未进入 ${name}，按额度与月费比较`);
+        }
         else if (planCodingBenchmarks(profile.p, role).length)
             parts.push("卡片上的公开编程评测只作模型能力参考，不参与排序");
         if (pickerPriority() === "price")

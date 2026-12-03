@@ -38,7 +38,7 @@ async function expectNoPageOverflow(page, phase) {
   }
 }
 
-test("公开榜默认DeepSWE，搜索保留原榜名次且空态可键盘清除", async ({ page }) => {
+test("公开榜默认 CursorBench，搜索保留原榜名次且空态可键盘清除", async ({ page }) => {
   await page.goto("/#benchmarks"); await waitForApp(page);
   await expect(page.locator('[data-site-view="benchmarks"]')).toHaveAttribute("aria-current", "page");
   await expect(page.locator("#benchmarks .sec-no")).toHaveText("11");
@@ -46,8 +46,9 @@ test("公开榜默认DeepSWE，搜索保留原榜名次且空态可键盘清除"
   expect(await page.evaluate(() => !!(document.getElementById("benchmarks").compareDocumentPosition(document.getElementById("updates")) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await waitForData(page, "benchmark");
   const select = page.locator("#publicBenchmarkSelect");
-  await expect(select).toHaveValue(/deepswe/);
-  await expect(select.locator('option[value="deepswe-v1"]')).toHaveCount(1);
+  await expect(select).toHaveValue("cursorbench-4-1");
+  await expect(page.locator("#publicBenchmarkFamily option").first()).toHaveValue("cursorbench");
+  await expect(select.locator('option[value="cursorbench-3-0-release"]')).toHaveCount(1);
   await expect(page.locator("#chartPublicBenchmark canvas")).toHaveCount(1);
   await expect(page.locator("#publicBenchmarkMode")).toHaveValue("best");
   const bestCount = await page.locator("#publicBenchmarkBody tr").count();
@@ -73,6 +74,51 @@ test("公开榜默认DeepSWE，搜索保留原榜名次且空态可键盘清除"
   await expect(page.locator("#contributorBenchmarkTools")).not.toHaveAttribute("open", "");
 });
 
+test("查 Gemini 4 时可切换到有成绩的协议并查看厂商原始指标", async ({ page }) => {
+  await page.goto("/#benchmarks"); await waitForApp(page); await waitForData(page, "benchmark");
+  await page.locator("#publicBenchmarkFamily").selectOption("deepswe");
+  await page.locator("#publicModelSearch").fill("gemini4");
+  const report = page.getByRole("region", { name: "厂商公布的模型指标", exact: true });
+  await expect(report.locator("option")).toHaveCount(7);
+  await report.getByRole("combobox").selectOption("Gemini 4 Neon");
+  await expect(report.getByRole("row").filter({ hasText: "Provider harness" })).toContainText("39%");
+  await expect(report.getByRole("row").filter({ hasText: "Mini-SWE harness" })).toContainText("12.8%");
+  await expect(report.getByRole("link", { name: "模型卡" })).toHaveAttribute("href", /model-cards\/gemini-4-neon\//);
+  await page.getByLabel("其他含匹配记录的协议").selectOption("cursorbench-4-1");
+  await expect(page.locator("#publicBenchmarkBody tr")).toHaveCount(4);
+  await page.locator("#publicModelSearch").fill("Gemini 4 Live Translate");
+  await expect(report.getByRole("table")).toContainText("<2 秒");
+  await expect(page.locator("#publicBenchmarkEmpty")).toBeVisible();
+});
+
+test("厂商指标按发布方分组，搜索后保留原文、型号、推理档位和单位", async ({ page }) => {
+  await page.goto("/#benchmarks"); await waitForApp(page); await waitForData(page, "benchmark");
+  const report = page.getByRole("region", { name: "厂商公布的模型指标", exact: true });
+  const select = report.getByRole("combobox");
+  for (const [publisher, model, metric] of [["xAI", "Grok 4.7", "CursorBench 4.0"], ["阿里 Qwen", "Qwen4-Max", "Work360 每任务成本"], ["MiniMax", "MiniMax M3.1 Flash", "OSWorld V2"]]) {
+    await expect(select.locator("optgroup").filter({ has: page.getByRole("option", { name: model, exact: true }) })).toHaveAttribute("label", publisher);
+    await select.selectOption(model);
+    await expect(report.getByRole("rowheader", { name: metric, exact: true })).toBeVisible();
+  }
+  await select.selectOption("Qwen4-Max");
+  const terminal = report.getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Terminal-Bench 4.0", exact: true }) });
+  await expect(terminal.filter({ hasText: "推理档位 Xhigh" })).toContainText("48.5 分");
+  await expect(terminal.filter({ hasText: "推理档位 High" })).toContainText("≈32 分");
+  await expect(terminal.filter({ hasText: "推理档位 Low" })).toContainText("≈30 分");
+  await expect(report.getByRole("row").filter({ hasText: "CodeArena" })).toContainText("1,750 Elo");
+  await expect(report.getByRole("row").filter({ hasText: "ProgramBench" })).toContainText("推理档位未披露");
+  await expect(report.getByRole("link", { name: "编程评测总览图" })).toHaveAttribute("href", /^https:\/\/img\.alicdn\.com\//);
+  await page.locator("#publicModelSearch").fill("openai");
+  await expect(select.locator("optgroup")).toHaveCount(1);
+  await select.selectOption("GPT-6.2 Astra");
+  await expect(report.getByRole("row").filter({ hasText: "FrontierCode 2.0" }).filter({ hasText: "推理档位 Max" })).toContainText("44.2%");
+  await expect(report.getByRole("table").locator("caption")).toContainText("OpenAI");
+  await expect(report.getByRole("link", { name: "官方原文" })).toHaveAttribute("href", /openai\.com\/index\//);
+  await page.locator("#publicModelSearch").fill("月之暗面");
+  await expect(report.getByRole("table").locator("caption")).toContainText("Kimi K3");
+  await expect(report.getByRole("row").filter({ hasText: "GDPval-AA v2" })).toContainText("1,686 分");
+});
+
 test("评测排名图随版本、搜索和成本视图更新，主题和窄屏切换保持正确尺寸", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -81,11 +127,26 @@ test("评测排名图随版本、搜索和成本视图更新，主题和窄屏�
   await waitForData(page, "benchmark");
   const chart = page.locator("#chartPublicBenchmark");
   await expect(chart.locator("canvas")).toHaveCount(1);
-  await expect.poll(() => page.evaluate(`${chartOf("chartPublicBenchmark")}.getOption().series[0].data.length`)).toBe(20);
-  const colors = await page.evaluate(`(() => { const data=${chartOf("chartPublicBenchmark")}.getModel().getSeriesByIndex(0).getData(); return Array.from({length:data.count()},(_,i)=>data.getItemVisual(i,'style').fill); })()`);
+  const modelCount = await page.locator("#publicBenchmarkBody tr").count();
+  await expect.poll(() => page.evaluate(`${chartOf("chartPublicBenchmark")}.getOption().series[0].data.length`)).toBe(Math.min(modelCount, 20));
+  const barColors = () => page.evaluate(`(() => {
+    const data = ${chartOf("chartPublicBenchmark")}.getModel().getSeriesByIndex(0).getData();
+    const style = document.createElement("i").style;
+    return Array.from({length: data.count()}, (_, i) => {
+      style.color = data.getItemVisual(i, 'style').fill;
+      return style.color;
+    });
+  })()`);
+  const colors = await barColors();
   expect(new Set(colors).size).toBeGreaterThan(3);
-  await expect(page.locator("#publicBenchmarkChartLegend")).toContainText("Claude");
-  await expect(page.locator("#publicBenchmarkChartLegend")).toContainText("GPT");
+  const legend = page.locator("#publicBenchmarkChartLegend");
+  await expect(legend).toContainText("Anthropic · Claude");
+  await expect(legend).toContainText("Meta");
+  await page.locator('[data-public-chart="cost"]').click();
+  await expect(legend).toBeVisible();
+  expect(await barColors()).toEqual(colors);
+  expect(await legend.locator("i").evaluateAll(items => items.map(el => getComputedStyle(el).backgroundColor))).toEqual([...new Set(colors)]);
+  await page.locator("#publicBenchmarkFamily").selectOption("deepswe");
   await page.locator("#publicBenchmarkSelect").selectOption("deepswe-v1");
   await expect(page.locator("#publicBenchmarkMeta")).toContainText("deepswe-v1");
   await page.locator("#publicBenchmarkChartLimit").selectOption("all");
@@ -94,7 +155,7 @@ test("评测排名图随版本、搜索和成本视图更新，主题和窄屏�
   expect(await page.evaluate(`${chartOf("chartPublicBenchmark")}.getOption().series[0].data.length`)).toBe(expected);
   await page.locator('[data-public-chart="cost"]').click();
   await expect(page.locator('[data-public-chart="cost"]')).toHaveAttribute("aria-checked", "true");
-  await expect(page.locator("#publicBenchmarkChartLegend")).toBeHidden();
+  await expect(legend).toBeVisible();
   expect(await page.evaluate(`${chartOf("chartPublicBenchmark")}.getOption().series[0].data.every(v=>typeof v==='number' && v>=0)`)).toBe(true);
   const target = await scoreRow(page.locator("#publicBenchmarkBody tr").last());
   await page.locator("#publicModelSearch").fill(target.model);

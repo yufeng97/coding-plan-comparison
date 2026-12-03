@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { isDuplicateListing, isRenewalOnly, isRetiredPlan, PLANS, priceCheckOf } from "@generated/catalog";
-import { cnyOf, planPriceLabel, REGION_LABEL } from "@domain/core";
+import { cnyOf, planPriceLabel, priceText, priceUnit, REGION_LABEL } from "@domain/core";
 import { BUDGET_EPS } from "@domain/picker/payment";
 import { guideAdviceReasons } from "@domain/picker/guide-only-tier-advice";
 import { pickerState } from "@state/app";
 import { pickerPaymentQuote } from "@state/picker";
 import SourceLink from "../../components/SourceLink.vue";
 
-const vendors = ["OpenAI", "Google", "xAI"] as const;
+const vendorOf = (plan: Plan) => plan.vendor === "Cursor" ? "xAI" : plan.vendor;
+const entries = PLANS.filter(plan => !isRetiredPlan(plan) && !isDuplicateListing(plan) && guideAdviceReasons(plan));
+const vendors = [...new Set(entries.map(vendorOf))];
 const groupNames = ["个人套餐", "组织席位", "存量套餐"] as const;
-const vendor = ref<typeof vendors[number]>("OpenAI");
+const reasonLabels = ["适合谁", "额度与限制", "何时换档"];
+const vendor = ref("OpenAI");
 const selectedId = ref("");
 
 function groupName(plan: Plan) {
@@ -20,10 +23,9 @@ function groupName(plan: Plan) {
 }
 
 const groups = computed(() => {
-  const entries = PLANS.filter(plan => (plan.vendor === "Cursor" ? "xAI" : plan.vendor) === vendor.value
-    && !isRetiredPlan(plan) && !isDuplicateListing(plan) && guideAdviceReasons(plan));
+  const vendorPlans = entries.filter(plan => vendorOf(plan) === vendor.value);
   return groupNames.map(name => {
-    const plans = entries.filter(plan => groupName(plan) === name);
+    const plans = vendorPlans.filter(plan => groupName(plan) === name);
     if (name === "个人套餐") plans.sort((a, b) => (cnyOf(a, "M") ?? Infinity) - (cnyOf(b, "M") ?? Infinity));
     return { name, plans };
   }).filter(group => group.plans.length);
@@ -32,10 +34,22 @@ const plans = computed(() => groups.value.flatMap(group => group.plans));
 const selected = computed(() => plans.value.find(plan => plan.id === selectedId.value) ?? plans.value[0]);
 const reasons = computed(() => selected.value && guideAdviceReasons(selected.value));
 const historicalPrice = computed(() => !!selected.value && priceCheckOf(selected.value)?.status === "unverified");
+const price = computed(() => {
+  const plan = selected.value;
+  if (!plan) return "";
+  if (plan.priceM != null) return planPriceLabel(plan);
+  if (plan.priceY != null) return priceText(plan, "priceY") + "/" + priceUnit(plan);
+  return plan.seat ? "席位价须询价" : planPriceLabel(plan);
+});
 const boundaries = computed(() => {
   const plan = selected.value;
   if (!plan) return [];
   const notes: string[] = [];
+  if (historicalPrice.value) notes.push("历史价，须核对原账单");
+  if (plan.priceM == null && plan.priceY != null) notes.push("年付折月，按年付款");
+  if (pickerState.billing === "Y" && plan.priceM != null && plan.priceY != null && plan.priceY > 0) {
+    notes.push(planPriceLabel(plan, "Y"));
+  }
   if (pickerState.region !== "all" && plan.region !== pickerState.region) {
     notes.push(REGION_LABEL[plan.region] + "套餐，超出当前地区筛选");
   }
@@ -54,35 +68,46 @@ function selectPlan(event: Event) {
 </script>
 
 <template>
-  <div class="tier-guide-controls">
-    <label for="tierGuideVendor">厂商</label>
-    <select id="tierGuideVendor" v-model="vendor" class="select" @change="selectedId = ''">
-      <option v-for="name in vendors" :key="name" :value="name">{{ name }}</option>
-    </select>
-    <label for="tierGuidePlan">套餐</label>
-    <select id="tierGuidePlan" class="select" :value="selected?.id" @change="selectPlan">
-      <optgroup v-for="group in groups" :key="group.name" :label="group.name">
-        <option v-for="plan in group.plans" :key="plan.id" :value="plan.id">{{ plan.vendor === 'Cursor' ? 'Cursor ' : '' }}{{ plan.plan }}</option>
-      </optgroup>
-    </select>
-  </div>
-  <div v-if="selected" aria-live="polite">
-    <p><b>{{ selected.priceM == null && selected.seat ? '席位价须询价' : planPriceLabel(selected) }}</b><template v-if="historicalPrice">（历史价，须核对原账单）</template><template v-if="pickerState.billing === 'Y' && selected.priceY != null && selected.priceY > 0"> · {{ planPriceLabel(selected, 'Y') }}</template>
-      <template v-for="note in boundaries" :key="note"> · {{ note }}</template>
-    </p>
-    <ol><li v-for="reason in reasons" :key="reason">{{ reason }}</li></ol>
-    <div class="tier-guide-source">
-      <SourceLink :url="selected.url" label="查看官方说明" />
-      <template v-if="selected.id === 'plan-0013'"> · <SourceLink url="https://learn.chatgpt.com/docs/agent-configuration/speed" label="Ultrafast 速度与计费" /></template>
-      <template v-if="selected.id === 'plan-0024' || selected.id === 'plan-0027'"> · <SourceLink url="https://docs.x.ai/grok-bot/faq" label="旧套餐的 Grok Bot 权益" /></template>
+  <div class="tier-guide-panel">
+    <div class="tier-guide-controls">
+      <label for="tierGuideVendor">厂商</label>
+      <select id="tierGuideVendor" v-model="vendor" class="select" @change="selectedId = ''">
+        <option v-for="name in vendors" :key="name" :value="name">{{ name === 'Anthropic' ? 'Claude（Anthropic）' : name }}</option>
+      </select>
+      <label for="tierGuidePlan">套餐</label>
+      <select id="tierGuidePlan" class="select" :value="selected?.id" @change="selectPlan">
+        <optgroup v-for="group in groups" :key="group.name" :label="group.name">
+          <option v-for="plan in group.plans" :key="plan.id" :value="plan.id">{{ plan.vendor === 'Cursor' ? 'Cursor ' : '' }}{{ plan.plan }}</option>
+        </optgroup>
+      </select>
+      <output class="tier-guide-price" for="tierGuideVendor tierGuidePlan" aria-label="套餐价格">{{ price }}</output>
+    </div>
+    <div v-if="selected">
+      <p v-if="boundaries.length" class="tier-guide-notes">{{ boundaries.join(' · ') }}</p>
+      <dl class="picker-rule-list tier-guide-reasons">
+        <template v-for="(reason, index) in reasons" :key="index">
+          <dt>{{ reasonLabels[index] }}</dt><dd>{{ reason }}</dd>
+        </template>
+      </dl>
+      <div class="tier-guide-source">
+        <SourceLink :url="selected.url" label="查看官方说明" />
+        <template v-if="selected.id === 'plan-0013'"> · <SourceLink url="https://learn.chatgpt.com/docs/agent-configuration/speed" label="Ultrafast 速度与计费" /></template>
+        <template v-if="selected.id === 'plan-0024' || selected.id === 'plan-0027'"> · <SourceLink url="https://docs.x.ai/grok-bot/faq" label="旧套餐的 Grok Bot 权益" /></template>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.tier-guide-controls { display: grid; grid-template-columns: max-content minmax(0, 140px) max-content minmax(0, 390px); align-items: center; gap: 8px 12px; margin-top: 14px; }
+.tier-guide-controls { display: grid; grid-template-columns: max-content minmax(8rem, 10rem) max-content minmax(0, 21rem) max-content; align-items: center; gap: 8px 10px; }
+.tier-guide-controls .select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.tier-guide-price { border-inline-start: 1px solid var(--line); padding-inline-start: 12px; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tier-guide-panel .tier-guide-notes { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .tier-guide-controls label, .tier-guide-source { font-size: 13px; }
+.tier-guide-reasons { max-width: 72ch; margin: 12px 0; }
 @media (max-width: 640px) {
-  .tier-guide-controls { grid-template-columns: max-content minmax(0, 1fr); }
+  .tier-guide-controls { grid-template-columns: max-content minmax(0, 1fr) max-content; }
+  #tierGuideVendor { grid-column: 2 / -1; }
+  .tier-guide-price { padding-inline-start: 8px; }
 }
 </style>

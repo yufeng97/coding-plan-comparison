@@ -1,44 +1,44 @@
 /* ============================================================
  * Coding Plan 全球比价中心 — 样式
- * 设计语言：暖纸底 / 墨色文字 / 荧光黄绿点缀 / 领域色系统 /
+ * 设计语言：灰绿色强调、分层中性表面、独立的数据系列色 /
  *           Manrope + IBM Plex Mono / 线框优先、阴影克制
  * 主题：html[data-theme="light"]（默认） / html[data-theme="dark"]
  * ============================================================ */
 
 :root {
   color-scheme: light;
-  --paper: #fbfbf8;
-  --panel: #fefefc;
-  --panel-2: #f4f5f0;
-  --line: #e2e4de;
-  --line-strong: #cfd2c9;
+  --paper: #f1f2ee;
+  --panel: #fafbf7;
+  --panel-2: #e9ede8;
+  --line: #d8dfd8;
+  --line-strong: #bfcbc2;
   /* 输入框、下拉与文本框靠边框识别：与 paper / panel / panel-2 均保持 3:1 以上。 */
-  --control-border: #858980;
-  --ink: #10110f;
-  --text: #2a2c28;
-  /* muted 与 faint 拉开一级：faint 在 panel-2 上仍有 4.5:1，muted 约 7:1。 */
-  --muted: #545850;
-  --faint: #6b6f66;
-  --brand: #b9ff00;
-  --brand-ink: #10110f;
-  --brand-soft: #edffc0;
-  --brand-button: #315f59;
-  --brand-button-hover: #3b7168;
-  --cat-official: #5575f6;
-  --cat-official-soft: #e9edff;
-  --cat-tool: #16b8a6;
-  --cat-tool-soft: #dff8f3;
-  --cat-cloud: #ff973d;
-  --cat-cloud-soft: #fff0df;
-  --cat-team: #8d6bea;
-  --cat-team-soft: #eee8ff;
+  --control-border: #79867e;
+  --ink: #26302f;
+  --text: #35413e;
+  /* 次要文字在次级表面同样保持可读。 */
+  --muted: #505f59;
+  --faint: #5b6961;
+  --brand: #a6c6b8;
+  --brand-ink: #19372d;
+  --brand-soft: #dce9e1;
+  --brand-button: #3e6559;
+  --brand-button-hover: #32574b;
+  --cat-official: #5a7198;
+  --cat-official-soft: #e6ebf1;
+  --cat-tool: #488175;
+  --cat-tool-soft: #dfede6;
+  --cat-cloud: #a37349;
+  --cat-cloud-soft: #f2e9dd;
+  --cat-team: #83729c;
+  --cat-team-soft: #ece7ef;
   --cat-relay: #d4534a;
-  --cat-official-text: #3654c2;
-  --cat-tool-text: #08766b;
-  --cat-cloud-text: #a74c05;
-  --cat-team-text: #7350bf;
-  --gold: #996100;
-  --green: #287c3e;
+  --cat-official-text: #455c80;
+  --cat-tool-text: #386458;
+  --cat-cloud-text: #805730;
+  --cat-team-text: #665378;
+  --gold: #906000;
+  --green: #356d46;
   --red: #b52a25;
   --red-soft: rgba(181,42,37,.09);
   --risk-border: rgba(153,97,0,.45);
@@ -50,10 +50,10 @@
   --chart-cn: #047857;
   --chart-official: var(--green);
   --chart-estimate: var(--gold);
-  --card-main: #287c3e;
-  --card-daily: #b45309;
-  --card-upgrade: #4f46e5;
-  --card-reference: #c0266d;
+  --card-main: #4b7765;
+  --card-daily: #97764d;
+  --card-upgrade: #6b7e9c;
+  --card-reference: #8a7184;
   --bench-gpt: #317a62;
   --bench-claude: #b35b35;
   --bench-gemini: #3972cc;
@@ -65,9 +65,11 @@
   --bench-grok: #697489;
   --bench-composer: #628737;
   --bench-mimo: #7673b9;
+  --bench-meta: #995478;
+  --bench-mistral: #94734e;
   --bench-other: #787d76;
-  --accent: #315f59;
-  --accent-2: #3b7168;
+  --accent: #365f52;
+  --accent-2: #467365;
   --hover: rgba(16,17,15,.045);
   --chip-bg: transparent;
   --chip-hover-border: rgba(16,17,15,.45);
@@ -78,7 +80,7 @@
   --surface: rgba(16,17,15,.018);
   --code-bg: rgba(16,17,15,.055);
   --ver-na-bg: rgba(16,17,15,.05);
-  --topbar-bg: rgba(251,251,248,.88);
+  --topbar-bg: rgba(241,242,238,.94);
   --radius-l: 12px;
   --radius: 10px;
   --radius-s: 7px;
@@ -96,14 +98,14 @@ html[data-theme="dark"] {
   --line-strong: #3d413a;
   --control-border: #727770;
   --ink: #eceee8;
-  --text: #d8dbd2;
-  --muted: #9fa39a;
-  --faint: #868a83;
-  --brand: #b9ff00;
-  --brand-ink: #10110f;
-  --brand-soft: rgba(185,255,0,.12);
-  --brand-button: #b9ff00;
-  --brand-button-hover: #cdff4d;
+  --text: #e0e4da;
+  --muted: #b7bdb1;
+  --faint: #a0a79a;
+  --brand: #84c9f3;
+  --brand-ink: #10222d;
+  --brand-soft: #213643;
+  --brand-button: #84c9f3;
+  --brand-button-hover: #a0d8f9;
   --cat-official: #8ba1ff;
   --cat-official-soft: rgba(139,161,255,.13);
   --cat-tool: #2fd4bd;
@@ -117,7 +119,7 @@ html[data-theme="dark"] {
   --cat-tool-text: #2fd4bd;
   --cat-cloud-text: #ffb066;
   --cat-team-text: #ab8ff5;
-  --gold: #e9b117;
+  --gold: #e3b95f;
   --green: #4cbf6b;
   --red: #ef554f;
   --red-soft: rgba(239,85,79,.12);
@@ -130,7 +132,7 @@ html[data-theme="dark"] {
   --chart-official: var(--green);
   --chart-estimate: var(--gold);
   --card-main: #34d399;
-  --card-daily: #f59e0b;
+  --card-daily: #d3aa61;
   --card-upgrade: #818cf8;
   --card-reference: #f472b6;
   --bench-gpt: #61cfab;
@@ -144,9 +146,11 @@ html[data-theme="dark"] {
   --bench-grok: #a7b5c9;
   --bench-composer: #add17a;
   --bench-mimo: #aba7ef;
+  --bench-meta: #e89ec8;
+  --bench-mistral: #d3ad86;
   --bench-other: #b7bbb3;
-  --accent: #b9ff00;
-  --accent-2: #d3ff5c;
+  --accent: #91d1f6;
+  --accent-2: #addffc;
   --hover: rgba(236,238,232,.05);
   --chip-bg: transparent;
   --chip-hover-border: rgba(236,238,232,.4);

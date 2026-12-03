@@ -66,6 +66,23 @@
       ]
     },
     {
+      "id": "xai-news",
+      "name": "xAI 官方发布博客",
+      "kind": "blog",
+      "url": "https://spacexsi.com/news",
+      "authority": "official",
+      "articlePaths": ["^/news/[^/]+/?$"],
+      "keywords": ["Grok"]
+    },
+    {
+      "id": "qwen-research",
+      "name": "阿里 Qwen 官方博客",
+      "kind": "qwen-blog",
+      "url": "https://qwen.ai/api/v2/article/retrieval?type=qwen_ai&language=en-US",
+      "authority": "official",
+      "keywords": ["Qwen"]
+    },
+    {
       "id": "minimax-research",
       "name": "MiniMax 官方研究博客",
       "kind": "blog",
