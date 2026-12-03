@@ -50,12 +50,13 @@ for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"]))
     expect(await secondary.evaluate(element => getComputedStyle(element).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
   });
 
-  test(`${colorScheme} 筛选按钮、表头、主计划标签与工具标签文字达到普通文本对比度`, async ({ page }) => {
+  test(`${colorScheme} 筛选按钮、表头与工具标签文字达到普通文本对比度`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto("/");
     await waitForApp(page);
-    const controls = page.locator(".picker .chip:not(:disabled), .picker-label, #planTable thead th, .qc-compare thead th, .qc-compare-tag, #tableBody .tag-tool");
-    expect(await controls.count()).toBeGreaterThan(20);
+    await page.locator("#pickerMoreSummary").click();
+    const controls = page.locator(".picker select, .picker-field label, .picker-summary");
+    expect(await controls.count()).toBeGreaterThanOrEqual(11);
     const failed = (await textContrast(controls)).filter(result => result.ratio < 4.5);
     expect(failed).toEqual([]);
     await page.locator('.primary-nav [data-site-view="benchmarks"]').click();
@@ -69,8 +70,8 @@ for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"]))
     await page.emulateMedia({ colorScheme });
     await page.goto("/");
     await waitForApp(page);
-    const links = page.locator(".chart-note a, .footer-mirror a");
-    expect(await links.count()).toBeGreaterThanOrEqual(4);
+    const links = page.locator(".footer-mirror a");
+    expect(await links.count()).toBeGreaterThanOrEqual(2);
     for (const link of await links.all()) await expect(link).toHaveCSS("text-decoration-line", /underline/);
     await expect(page.locator(".primary-nav a").first()).toHaveCSS("text-decoration-line", "none");
     await expect(page.locator(".brand")).toHaveCSS("text-decoration-line", "none");
@@ -82,9 +83,6 @@ for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await waitForApp(page);
-    await page.locator("#pickerPaymentSummary").focus();
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#quickGrid > .quick-card .watch-plan").first()).toBeFocused();
     const order = await page.evaluate(() => {
       const ids = ["picker", "quickGrid", "checkWorkloadBtn", "shareResultsBtn", "pickerRules"];
       return ids.map(id => document.getElementById(id).getBoundingClientRect().top + scrollY);
@@ -102,14 +100,12 @@ for (const width of [375, 1280]) {
     const size = await page.locator("#quick .section-head h2").evaluate(element => getComputedStyle(element).fontSize);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Coding Plan 比价中心");
-    for (const [id, title] of [["benchmarks", "模型公开评测"], ["updates", "我的关注与套餐变更"], ["sources", "数据来源与说明"], ["contribute", "帮助补全与纠错"]]) {
+    for (const [id, targetId, title] of [["calculator", "calculator", "用量算账"], ["benchmarks", "benchmarks", "模型公开评测"], ["updates", "dynamics", "每日精选与官方动态"], ["sources", "sources", "数据来源与说明"], ["contribute", "contribute", "帮助补全与纠错"]]) {
       await page.locator(`[data-site-view="${id}"]`).click();
       if (id === "benchmarks") await waitForData(page, "benchmark");
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.getByRole("heading", { level: 1 })).toContainText(title);
-      await expect(page.locator(`#${id} .section-head h1`)).toHaveCSS("font-size", size);
-      const childHeadings = page.locator(`#${id} h2`);
-      if (id !== "contribute") expect(await childHeadings.count()).toBeGreaterThan(0);
+      await expect(page.locator(`#${targetId} .section-head h1`)).toHaveCSS("font-size", size);
     }
   });
 }
@@ -118,19 +114,16 @@ test("辅助视图回到顶部后聚焦一级标题，计算器的额度标题�
   await page.setViewportSize({ width: 375, height: 600 });
   await page.goto("/");
   await waitForApp(page);
-  for (const id of ["benchmarks", "updates", "sources", "contribute"]) {
-    await page.locator(`[data-site-view="${id}"]`).click();
-    await page.locator(`#${id}`).evaluate(section => { /** @type {HTMLElement} */ (section).style.minHeight = "1800px"; });
+  for (const [view, targetId] of [["benchmarks", "benchmarks"], ["updates", "dynamics"], ["sources", "sources"], ["contribute", "contribute"]]) {
+    await page.locator(`[data-site-view="${view}"]`).click();
+    await page.locator(`#${targetId}`).evaluate(section => { /** @type {HTMLElement} */ (section).style.minHeight = "1800px"; });
     await page.evaluate(() => window.scrollTo({ top: 800, behavior: "instant" }));
     await expect(page.locator("#toTop")).toBeVisible();
     await page.locator("#toTop").click();
-    await expect(page.locator(`#${id} .section-head h1`)).toBeFocused();
+    await expect(page.locator(`#${targetId} .section-head h1`)).toBeFocused();
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   }
-  await page.locator('.primary-nav [data-site-view="compare"]').click();
-  await page.locator("#sectionMenu").evaluate(menu => { /** @type {HTMLDetailsElement} */ (menu).open = true; });
-  await page.locator('.topnav a[href="#s4"]').click();
-  await page.locator("#costCalculator > summary").click();
+  await page.locator('.primary-nav [data-site-view="calculator"]').click();
   await expect(page.locator(".usage-coverage h3")).toBeVisible();
   await expect(page.locator(".usage-coverage h3")).toHaveCSS("font-size", "14px");
 });

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { DYNAMICS } from '@generated/dynamics';
 import { computed } from 'vue';
-import officialIndex from '../../../data/news/official.json';
 import curatedIndex from '../../../data/news/curated.json';
 import { safeLink } from '@domain/core';
 import { dynamicStatus, dynamicText } from '@domain/table-format';
@@ -26,9 +25,11 @@ interface TimelineRow {
   status: { key: string; label: string };
   title: string;
   text: string;
+  note?: string;
   source: string;
   href: string;
-  curated: boolean;
+  needsPricingFollowUp?: boolean;
+  evidenceUrls?: string[];
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -39,14 +40,20 @@ const CATEGORY_LABELS: Record<string, string> = {
   industry: '行业动态',
 };
 
-const officialNews: { title: string; url: string; publishedAt: string; source: string }[] = officialIndex.items;
 const curatedNews: CuratedNewsItem[] = curatedIndex.items;
 
 const props = defineProps<{ day: string }>();
 const sorted = DYNAMICS.slice().sort((a, b) => b.date.localeCompare(a.date));
 
 function canonicalUrl(raw: string | undefined): string {
-  return raw ? raw.trim().replace(/\/+$/, '').toLowerCase() : '';
+  if (!raw || !URL.canParse(raw)) return raw || '';
+  const url = new URL(raw);
+  url.hash = '';
+  for (const key of [...url.searchParams.keys()]) {
+    if (/^utm_|^(gclid|dclid|fbclid|msclkid|mc_cid|mc_eid|igshid)$/i.test(key)) url.searchParams.delete(key);
+  }
+  url.searchParams.sort();
+  return url.origin + url.pathname.replace(/\/+$/, '') + url.search;
 }
 
 function view(row: typeof DYNAMICS[number]): TimelineRow {
@@ -58,19 +65,23 @@ function view(row: typeof DYNAMICS[number]): TimelineRow {
     text: dynamicText(row, props.day),
     source: row.source || '来源',
     href: safeLink(row.url),
-    curated: false,
   };
 }
 
-const manualAnnouncementUrls = new Set(
-  sorted.filter(row => !row.checked && row.url).map(row => canonicalUrl(row.url)),
-);
-
 const announcements = computed<TimelineRow[]>(() => {
   const manual = sorted.filter(row => !row.checked).map(view);
-  const curated: TimelineRow[] = curatedNews
-    .filter(item => !manualAnnouncementUrls.has(canonicalUrl(item.url)))
-    .map(item => ({
+  const manualByEvent = new Map(manual.map(row => [row.date + ' ' + canonicalUrl(row.href), row]));
+  const curated: TimelineRow[] = [];
+  for (const item of curatedNews) {
+    const existing = manualByEvent.get(item.date + ' ' + canonicalUrl(item.url));
+    if (existing) {
+      existing.title = item.title;
+      existing.note = existing.text !== item.summary ? item.summary : undefined;
+      existing.needsPricingFollowUp = item.needsPricingFollowUp;
+      existing.evidenceUrls = item.evidenceUrls;
+      continue;
+    }
+    curated.push({
       key: 'curated:' + item.id,
       date: item.date,
       status: { key: 'curated', label: CATEGORY_LABELS[item.category] || '精选动态' },
@@ -78,45 +89,51 @@ const announcements = computed<TimelineRow[]>(() => {
       text: item.summary,
       source: item.source || item.vendor || '来源',
       href: safeLink(item.url),
-      curated: true,
-    }));
+      needsPricingFollowUp: item.needsPricingFollowUp,
+      evidenceUrls: item.evidenceUrls,
+    });
+  }
   return [...curated, ...manual].sort((a, b) => b.date.localeCompare(a.date));
 });
 
-const checks = computed(() => sorted.filter(row => row.checked).map(view));
-
-const displayedUrls = computed(() => {
-  const urls = new Set<string>(manualAnnouncementUrls);
-  for (const item of curatedNews) urls.add(canonicalUrl(item.url));
-  return urls;
+const groups = computed(() => {
+  const past = announcements.value.filter(row => row.date <= props.day);
+  const upcoming = announcements.value.filter(row => row.date > props.day).sort((a, b) => a.date.localeCompare(b.date));
+  return [
+    { id: 'dynamicsList', title: '最近公告', rows: past.slice(0, 8), expanded: true },
+    { id: 'upcomingList', title: '即将生效', rows: upcoming },
+    { id: 'earlierList', title: '更早公告', rows: past.slice(8) },
+    { id: 'checkList', title: '本站核对记录（按核对日）', rows: sorted.filter(row => row.checked).map(view) },
+  ].filter(group => group.rows.length);
 });
 
-const news = computed(() => officialNews.filter(item => !displayedUrls.value.has(canonicalUrl(item.url))));
+const displayedUrls = computed(() => new Set(announcements.value.map(item => canonicalUrl(item.href))));
+
+const news = computed(() => __OFFICIAL_NEWS__.filter(item => !displayedUrls.value.has(canonicalUrl(item.url))));
 </script>
 <template>
-  <ul class="dynamics-list" id="dynamicsList">
-    <li v-for="row in announcements" :key="row.key" :class="row.status.key ? `dyn-${row.status.key}` : undefined">
-      <span class="dyn-date" :title="row.curated ? '自动筛选并核对官方来源的发布日期' : '来源写明的发生日期'">{{ row.date }}</span>
-      <div class="dyn-body">
-        <span v-if="row.status.label" class="dyn-status" :class="`dyn-${row.status.key}`">{{ row.status.label }}</span>
-        <strong v-if="row.title"> {{ row.title }}：</strong>{{ row.text }}
-        <a v-if="row.href" class="dyn-src" :href="row.href" target="_blank" rel="noopener" :title="`打开来源：${row.href}`">{{ row.source }} ↗</a>
-      </div>
-    </li>
-  </ul>
-  <details class="method-box">
-    <summary>本站核对记录（日期是核对日，不是厂商公告日）</summary>
-    <ul class="dynamics-list" id="checkList">
-      <li v-for="row in checks" :key="row.key" :class="row.status.key ? `dyn-${row.status.key}` : undefined">
-        <span class="dyn-date is-checked" title="本站这一天核对到该状态，不是厂商公告日">核实 {{ row.date }}</span>
-        <div class="dyn-body"><span v-if="row.status.label" class="dyn-status" :class="`dyn-${row.status.key}`">{{ row.status.label }}</span> {{ row.text }} <a v-if="row.href" class="dyn-src" :href="row.href" target="_blank" rel="noopener">{{ row.source }} ↗</a></div>
+  <component v-for="group in groups" :key="group.id" :is="group.expanded ? 'div' : 'details'" :class="{ 'method-box': !group.expanded }">
+    <h3 v-if="group.expanded" class="dyn-heading">{{ group.title }}</h3>
+    <summary v-else>{{ group.title }} · {{ group.rows.length }} 条</summary>
+    <ul class="dynamics-list" :id="group.id">
+      <li v-for="row in group.rows" :key="row.key" :class="row.status.key ? `dyn-${row.status.key}` : undefined">
+        <time class="dyn-date" :datetime="row.date" :class="{ 'is-checked': group.id === 'checkList' }">{{ group.id === 'checkList' ? '核实 ' : '' }}{{ row.date }}</time>
+        <div class="dyn-body">
+          <span v-if="row.status.label" class="dyn-status" :class="`dyn-${row.status.key}`">{{ row.status.label }}</span>
+          <strong v-if="row.title" class="dyn-title">{{ row.title }}</strong>{{ row.text }}
+          <span v-if="row.needsPricingFollowUp" class="dyn-price-note">套餐价格与额度待复核</span>
+          <a v-if="row.href" class="dyn-src" :href="row.href" target="_blank" rel="noopener" :title="`打开来源：${row.href}`">{{ row.source }} ↗</a>
+          <template v-for="(url, index) in row.evidenceUrls" :key="url"><a v-if="safeLink(url)" class="dyn-src" :href="safeLink(url)" target="_blank" rel="noopener">补充来源 {{ index + 1 }} ↗</a></template>
+          <details v-if="row.note"><summary>选购影响</summary><p>{{ row.note }}</p></details>
+        </div>
       </li>
     </ul>
-  </details>
+  </component>
   <details v-if="news.length" class="method-box" id="officialNews">
-    <summary>官方编程新闻（最近 {{ Math.min(news.length, 8) }} 条）</summary>
+    <summary>更多官方编程新闻 · {{ news.length }} 条</summary>
+    <p class="maintenance-meta">以下为官方公告索引（仅保留原文标题、发布日期与发布来源，不做主观分类猜测；所有未进入上方精选的官方公告均完整保留）。</p>
     <ul>
-      <li v-for="item in news.slice(0, 8)" :key="item.url">
+      <li v-for="item in news" :key="item.url">
         <time :datetime="item.publishedAt">{{ item.publishedAt.slice(0, 10) }}</time> ·
         <a v-if="safeLink(item.url)" :href="safeLink(item.url)" target="_blank" rel="noopener">{{ item.title }}</a><span v-else>{{ item.title }}</span> · {{ item.source }}
       </li>

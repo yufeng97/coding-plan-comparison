@@ -35,8 +35,11 @@ test("推荐卡直接加入对比并与数据表同身份按钮同步", async ({
   await page.keyboard.press("Enter");
   await expect(recommendation).toHaveAttribute("aria-pressed", "true");
   await expect(recommendation).toBeFocused();
+  await page.locator('.primary-nav [data-site-view="explore"]').click();
+  await page.locator('[data-explore-tab="table"]').click();
   await page.locator("#searchInput").fill(catalog.findPlanReference(id).plan);
   await expect(page.locator(`#tableBody .cmp-add[data-plan-id="${id}"]`)).toHaveAttribute("aria-pressed", "true");
+  await page.locator('.primary-nav [data-site-view="compare"]').click();
   await recommendation.focus();
   await page.keyboard.press("Enter");
   await expect(recommendation).toHaveAttribute("aria-pressed", "false");

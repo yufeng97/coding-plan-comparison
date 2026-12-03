@@ -1,0 +1,127 @@
+import { describe, expect, test } from "vitest";
+import { PLANS, matchModelRoles, resolvedField } from "../../generated/catalog";
+import { planProtocolScore, publicModelIncluded } from "../benchmarks";
+import { usageCoverageRows, usageReferenceRows } from "../../application/calculator";
+import { pickerState, APP_DEFAULTS } from "../../state/app";
+import { createPickerRules } from "./rules";
+import { buildPickerRoutes, includedModelFamilies } from "./routes";
+
+function runRoutes(overrides: Partial<Parameters<typeof createPickerRules>[0]> = {}) {
+  const criteria = {
+    budget: "200",
+    region: "cn",
+    tool: "any",
+    task: "both",
+    billing: "M",
+    priority: "quota",
+    mainland: "all",
+    protocol: "deepswe-v1-1",
+    ...overrides,
+  };
+  const rules = createPickerRules(criteria);
+  const pool = rules.eligibleProfiles();
+  return buildPickerRoutes(pool, criteria, {
+    monthlyCNY: rules.pickerMonthlyCNY,
+    quote: rules.pickerPaymentQuote,
+    priceLine: rules.priceLine,
+    ownVendorPlan: rules.ownVendorPlan,
+  });
+}
+
+describe("evidence-based multi-route picker (Codex #1-#10 acceptance)", () => {
+  test("#3 & #10: cn / ≤¥200 shows distinct evidence routes with flagship quota model and real candidates", () => {
+    const res = runRoutes();
+    expect(res.poolCount).toBeGreaterThan(10);
+    const byKind = new Map(res.routes.map((r) => [r.kind, r]));
+
+    const bench = byKind.get("benchmark");
+    expect(bench).toBeTruthy();
+    expect(bench!.benchmarkHit).not.toBeNull();
+    expect(bench!.benchmarkHit!.row.score).toBeGreaterThan(60);
+
+    const quota = byKind.get("quota");
+    expect(quota).toBeTruthy();
+    expect(quota!.quotaEvidence).not.toBeNull();
+    expect(quota!.plan.id).toBe("plan-0168");
+    /* 优先取主力旗舰行 mimo-v2.6-pro (~82M/月)，不拿 Flash (~242M/月) 冒充 */
+    expect(quota!.quotaEvidence!.model).toMatch(/pro/i);
+    expect(quota!.quotaEvidence!.tokens).toBeGreaterThan(70);
+    expect(quota!.quotaEvidence!.tokens).toBeLessThan(120);
+
+    const multi = byKind.get("multi");
+    expect(multi).toBeTruthy();
+    expect(multi!.families.length).toBeGreaterThanOrEqual(3);
+    /* plan-0175 仅记录 API 入口不进候选池 */
+    expect(res.routes.some((r) => r.plan.id === "plan-0175")).toBe(false);
+
+    expect(res.apiRef.items.length).toBeGreaterThanOrEqual(1);
+    expect(res.apiRef.isFreeBudget).toBe(false);
+  });
+
+  test("#1 [P1]: Freebuff free plan excludes removed & paid-only models across recommendations, benchmarks, and families", () => {
+    const freebuff = PLANS.find((p) => p.id === "plan-0225")!;
+    expect(freebuff).toBeTruthy();
+    expect(publicModelIncluded(freebuff, "Gemini 3.8 Flash")).toBe(false);
+    expect(publicModelIncluded(freebuff, "GPT-6 Luna")).toBe(false);
+    expect(publicModelIncluded(freebuff, "MiMo 2.6 Pro")).toBe(false);
+    expect(publicModelIncluded(freebuff, "DeepSeek V4.1 Flash")).toBe(true);
+    const hit = planProtocolScore(freebuff, null, "deepswe-v1-1");
+    expect(hit?.row.model).not.toBe("gemini-3-8-flash");
+    expect(hit?.row.model).not.toBe("gpt-5-6-luna");
+    const roles = matchModelRoles(resolvedField(freebuff, "models")).map((r) => r.id);
+    expect(roles).not.toContain("gpt-sol");
+    expect(roles).not.toContain("mimo-pro");
+    expect(roles).not.toContain("gemini-argon");
+    const families = includedModelFamilies(freebuff);
+    expect(families).not.toContain("MiMo");
+    expect(families).not.toContain("Gemini");
+    expect(families).toContain("DeepSeek");
+  });
+
+  test("#2 [P1]: MiMo Pro (82.15M baseline) is excluded from confirmed 40M coverage at 0% cache and moved to reference", () => {
+    Object.assign(pickerState, APP_DEFAULTS.picker, { region: "cn", tool: "any", billing: "M" });
+    const confirmed = usageCoverageRows(40, { input: "80", cache: "0" });
+    expect(confirmed.some((r) => r.p.id === "plan-0168")).toBe(false);
+    const reference = usageReferenceRows(40, { input: "80", cache: "0" });
+    expect(reference.some((r) => r.p.id === "plan-0168")).toBe(true);
+  });
+
+  test("#6 [P1]: team seat (plan-0171) and India renewal-only (plan-0097) are excluded from all generic pools", () => {
+    for (const overrides of [
+      { budget: "200", region: "cn" },
+      { budget: "any", region: "all" },
+      { budget: "0", region: "all" },
+    ]) {
+      const criteria = { tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: "deepswe-v1-1", ...overrides };
+      const poolIds = createPickerRules(criteria).eligibleProfiles().map((x) => x.p.id);
+      expect(poolIds).not.toContain("plan-0171");
+      expect(poolIds).not.toContain("plan-0097");
+    }
+  });
+
+  test("#7 [P1]: free BYOK tools exclude team/seat entries and flag international fallback under cn", () => {
+    const res = runRoutes({ budget: "0", region: "cn" });
+    expect(res.apiRef.isFreeBudget).toBe(true);
+    expect(res.apiRef.freeByokTools.length).toBeGreaterThan(0);
+    for (const tool of res.apiRef.freeByokTools) {
+      expect(tool.seat).toBe(false);
+      expect(tool.cat).not.toBe("team");
+    }
+    if (res.apiRef.freeByokTools.every((t) => t.region === "intl")) {
+      expect(res.apiRef.freeByokIntlFallback).toBe(true);
+    }
+    for (const r of res.routes) {
+      expect(r.plan.region).toBe("cn");
+      expect(r.plan.priceM).toBe(0);
+    }
+  });
+
+  test("#8 [P2]: region=intl + mainland=usable preserves exact subset distinct from region=all + mainland=usable", () => {
+    const intlUsable = runRoutes({ budget: "200", region: "intl", mainland: "usable" });
+    const allUsable = runRoutes({ budget: "200", region: "all", mainland: "usable" });
+    expect(intlUsable.poolCount).toBeLessThan(allUsable.poolCount);
+    for (const r of intlUsable.routes) {
+      expect(r.plan.region).toBe("intl");
+    }
+  });
+});

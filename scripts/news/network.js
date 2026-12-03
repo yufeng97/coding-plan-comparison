@@ -278,4 +278,15 @@ async function fetchSource(raw, options = {}) {
   } finally { clearTimeout(timer); }
 }
 
-module.exports = { publicURL, publicAddress, validateSourceURL, fetchSource, resolveHost, pinnedLookup, MAX_BYTES };
+/** Retry a transient GET failure once. Each attempt repeats the destination checks with a fresh deadline.
+ * @param {string} url @param {Parameters<typeof fetchSource>[1]} options */
+async function fetchNewsSource(url, options) {
+  try {
+    return await fetchSource(url, options);
+  } catch (error) {
+    const code = error?.cause?.code || error?.code;
+    if (!["ETIMEDOUT", "ECONNRESET", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"].includes(code)) throw error;
+    return fetchSource(url, options);
+  }
+}
+module.exports = { publicURL, publicAddress, validateSourceURL, fetchSource, fetchNewsSource, resolveHost, pinnedLookup, MAX_BYTES };

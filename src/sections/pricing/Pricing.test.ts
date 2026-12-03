@@ -31,7 +31,7 @@ beforeEach(() => {
   Object.assign(app.pickerState, app.APP_DEFAULTS.picker);
   Object.assign(app.rankState, app.APP_DEFAULTS.rank);
   Object.assign(app.calcState, app.APP_DEFAULTS.calc);
-  Object.assign(app.freeState, { region: "all", kind: "all" });
+  Object.assign(app.freeState, { region: "all", kind: "all", q: "" });
   for (const key of Object.keys(app.chartCache)) delete app.chartCache[key];
   for (const key of Object.keys(app.chartLegendSelections)) delete app.chartLegendSelections[key];
   charts.clear();
@@ -52,6 +52,10 @@ test("免费入口组合地区与类型，卡片保留推理费用和官网来�
     expect(card.get(".fc-cost").text()).toContain("推理另计");
     expect(card.get("a.fc-link").attributes("href")).toMatch(/^https:\/\//);
   }
+  await free.wrapper.get("#freeSearch").setValue("no-such-coding-plan");
+  await free.wrapper.get("#freeGrid .chart-empty button").trigger("click");
+  expect(free.wrapper.findAll(".free-card")).toHaveLength(total);
+  expect(focusedId()).toBe("freeSearch");
 });
 
 test("价格图的搜索去向区分可用免费入口、其他免费档和重复入口", () => {
@@ -140,7 +144,6 @@ test("尚未进入图表区时只渲染原生文字明细，不触发图表库�
   delete pageGlobals.echarts;
   await api.render();
   expect(api.wrapper.findAll("#apiDetailBody tr")).toHaveLength(app.API_PRICES.length);
-  expect(api.wrapper.get("#costResult").text()).toContain("预计月费");
   expect(app.queuedChartRenders.size).toBe(0);
   expect(api.wrapper.findAll(".chart-loading")).toHaveLength(0);
 });

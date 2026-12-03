@@ -1,4 +1,4 @@
-import { siteViewState, type AuxiliaryViewName } from '../state/app';
+import { siteViewState, type AuxiliaryViewName, type ExploreTabId, type NewsTabId } from '../state/app';
 import { byId, evtTarget, qs, qsa } from '../browser/dom';
 import { chartLibraryReady, ensureChartLibrary, markChartsForResize } from '../browser/charts/host';
 import { focusTableControl } from '../browser/interaction';
@@ -9,31 +9,89 @@ import { resizeVisibleCharts } from './chart-lifecycle';
 import { LAZY_CHARTS, bootLazy, chartPrecedes, retryLazyChart } from './lazy-charts';
 import { loadViewData, renderPublicBenchmarkChart } from './optional-views';
 
-/* 主选购页和辅助资料按标签显示；锚点仍是可分享、可前进后退的入口。 */
-const AUXILIARY_VIEWS = new Set<string>(["updates", "benchmarks", "sources", "contribute"]);
-let currentSiteView = "compare";
+/* 五大顶层视图：怎么选(compare) / 价格与额度(explore) / 用量算账(calculator) / 模型评测(benchmarks) / 动态与关注(updates)，
+   外加页脚资料视图 contribute / sources。所有旧锚点（#s1、#free、#table 等）自动映射到对应视图与子标签。 */
+type SiteViewName = "compare" | AuxiliaryViewName;
 
-/** 当前显示的视图：主选购页为 compare，辅助资料为对应章节 id。 */
+const EXPLORE_SECTION_TO_TAB: Record<string, ExploreTabId> = {
+    s1: "s1",
+    free: "free",
+    table: "table",
+    rank: "metrics",
+    s3b: "metrics",
+    s3: "metrics",
+    s2: "s2",
+    s4: "s4",
+};
+
+const EXPLORE_TAB_SECTIONS: Record<ExploreTabId, readonly string[]> = {
+    s1: ["s1"],
+    free: ["free"],
+    table: ["table"],
+    metrics: ["rank", "s3b", "s3"],
+    s2: ["s2"],
+    s4: ["s4"],
+};
+
+const NEWS_SECTION_TO_TAB: Record<string, NewsTabId> = {
+    dynamics: "dynamics",
+    updates: "updates",
+};
+
+let currentSiteView: SiteViewName = "compare";
+
+/** 当前显示的视图。 */
 export function siteView() { return currentSiteView; }
+
+function resolveViewAndTab(sectionId: string): { view: SiteViewName; exploreTab?: ExploreTabId; newsTab?: NewsTabId } {
+    if (sectionId === "explore") return { view: "explore", exploreTab: siteViewState.exploreTab };
+    if (sectionId in EXPLORE_SECTION_TO_TAB) return { view: "explore", exploreTab: EXPLORE_SECTION_TO_TAB[sectionId] };
+    if (sectionId === "calculator" || sectionId === "costCalculator") return { view: "calculator" };
+    if (sectionId === "benchmarks") return { view: "benchmarks" };
+    if (sectionId === "news") return { view: "updates", newsTab: siteViewState.newsTab };
+    if (sectionId in NEWS_SECTION_TO_TAB) return { view: "updates", newsTab: NEWS_SECTION_TO_TAB[sectionId] };
+    if (sectionId === "contribute") return { view: "contribute" };
+    if (sectionId === "sources") return { view: "sources" };
+    return { view: "compare" };
+}
+
+function visibleSectionIds(view: SiteViewName): Set<string> {
+    if (view === "compare") return new Set(["quick"]);
+    if (view === "explore") return new Set(EXPLORE_TAB_SECTIONS[siteViewState.exploreTab]);
+    if (view === "calculator") return new Set(["calculator"]);
+    if (view === "benchmarks") return new Set(["benchmarks"]);
+    if (view === "updates") return new Set([siteViewState.newsTab]);
+    return new Set([view]);
+}
+
+function bootVisibleCharts(visible: Set<string>) {
+    LAZY_CHARTS.forEach((item) => {
+        const el = byId(item.el);
+        const sec = el?.closest(".section");
+        if (sec && visible.has(sec.id))
+            bootLazy(item);
+    });
+}
 
 export function activatePageForTarget(target: Element | null) {
     const section = target && (target.classList.contains("section") ? target : target.closest(".section"));
-    const view = (section && AUXILIARY_VIEWS.has(section.id) ? section.id : "compare") as "compare" | AuxiliaryViewName;
+    const targetId = section?.id || target?.id || "quick";
+    const resolved = resolveViewAndTab(targetId);
+    const view = resolved.view;
     currentSiteView = view;
     siteViewState.current = view;
+    if (resolved.exploreTab)
+        siteViewState.exploreTab = resolved.exploreTab;
+    if (resolved.newsTab)
+        siteViewState.newsTab = resolved.newsTab;
     if (view === "benchmarks" || view === "updates" || view === "contribute")
         siteViewState.visited[view] = true;
-    qsa("main .section").forEach((item) => { item.hidden = AUXILIARY_VIEWS.has(item.id) ? item.id !== view : view !== "compare"; });
+
+    const visible = visibleSectionIds(view);
+    qsa("main .section").forEach((item) => { item.hidden = !visible.has(item.id); });
     const hero = qs(".hero");
     if (hero)
         hero.hidden = view !== "compare";
-    /* 页头的「章节」下拉只列选套餐视图的章节，其他视图隐藏并收起。 */
-    const jump = byId<HTMLDetailsElement>("sectionJump");
-    if (jump) {
-        jump.hidden = view !== "compare";
-        if (jump.hidden)
-            jump.open = false;
-    }
     qsa("[data-site-view]").forEach((link) => {
         const selected = link.dataset.siteView === view;
         link.classList.toggle("active", selected);
@@ -42,16 +100,24 @@ export function activatePageForTarget(target: Element | null) {
         else
             link.removeAttribute("aria-current");
     });
-    if (view === "updates")
+    if (view === "updates" && siteViewState.newsTab === "updates")
         loadViewData("maintenance");
     if (view === "benchmarks")
         loadViewData("benchmark");
-    /* 其他视图期间的主题、历史恢复或延迟加载可能已在隐藏容器里重绘图表。 */
     markChartsForResize();
     if (view === "benchmarks" && optionalDataLoaded("benchmark"))
         boot("publicBenchmarkChart", renderPublicBenchmarkChart);
     if (typeof requestAnimationFrame === "function")
         requestAnimationFrame(() => { resizeVisibleCharts(); updateActiveNav(); });
+}
+
+export function selectExploreTab(tab: ExploreTabId) {
+    const firstSection = EXPLORE_TAB_SECTIONS[tab][0];
+    navigateToSection("#" + firstSection);
+}
+
+export function selectNewsTab(tab: NewsTabId) {
+    navigateToSection("#" + tab);
 }
 
 /* 锚点跳转前完成目标前方图表的布局；滚动期间不再被懒加载增高顶偏。 */
@@ -68,6 +134,8 @@ function prepareSection(hash: string) {
         return null;
     if (id === "top")
         return target;
+    const visible = visibleSectionIds(currentSiteView);
+    bootVisibleCharts(visible);
     LAZY_CHARTS.forEach((item) => {
         if (chartPrecedes(item, target))
             bootLazy(item);
@@ -100,10 +168,14 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
     catch (err) {
         return;
     }
+    /* 先按 hash 解析并激活目标视图与子标签，再查 DOM 定位，避免懒挂载或未激活子视图导致冷启动深链丢失。 */
+    const resolvedTarget = byId(id);
+    if (!resolvedTarget && !resolveViewAndTab(id))
+        return;
+    activatePageForTarget(resolvedTarget || ({ id } as Element));
     const target = byId(id);
     if (!target)
         return;
-    activatePageForTarget(target);
     /* 先提交有效的导航意图，后续输入不会把尚在下载图表的历史入口覆盖掉。 */
     if (updateHistory && location.hash !== hash) {
         try {
@@ -182,7 +254,12 @@ function navigateToSectionReady(hash: string, moveFocus: boolean) {
     if (!target)
         return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    const tabAnchor = target.id === "s1" || target.id === "free" || target.id === "table" || target.id === "s2" || target.id === "s4"
+        ? byId("exploreTabs")
+        : target.id === "dynamics" || target.id === "updates"
+            ? byId("newsTabs")
+            : null;
+    (tabAnchor || target).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     if (moveFocus) {
         if (target.getAttribute("tabindex") == null)
             target.setAttribute("tabindex", "-1");

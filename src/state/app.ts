@@ -1,7 +1,7 @@
 import { PAYG_REFERENCES, METRICS_RAW, ESTIMATES } from '../generated/catalog';
 import { reactive, shallowReactive } from 'vue';
 import type { PickerCriteria } from '../domain/picker/rules';
-import { CALC_DEFAULT_MODEL, type CalcState } from '../domain/workload';
+import type { CalcState } from '../domain/workload';
 
 /* 各区块的可分享筛选状态。取值都是经 URL_VALID 白名单校验的字符串，与表单控件直接绑定。 */
 export interface PersonalState { cat: string; region: string; billing: string; q: string; limit: number | null; fromPicker: boolean; }
@@ -24,7 +24,7 @@ export const personalState = reactive<PersonalState>({ cat: "all", region: "all"
 
 export const rankState = reactive<RankState>({ tier: "flagship", scope: "all", vendor: "all", fromPicker: false });
 
-export const pickerState = reactive<PickerState>({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all" });
+export const pickerState = reactive<PickerState>({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: "deepswe-v1-1" });
 
 export const tableState = reactive<TableState>({ search: "", cat: "all", region: "all", vendor: "all", sortKey: "priceM", sortDir: 1, fromPicker: false, extra: false });
 
@@ -32,15 +32,24 @@ export const tableState = reactive<TableState>({ search: "", cat: "all", region:
 export const cmpState = shallowReactive<CompareState>({ items: [] });
 export const cmpUiState = reactive({ feedback: "", seq: 0 });
 
-export type AuxiliaryViewName = "benchmarks" | "updates" | "contribute" | "sources";
-export const siteViewState = reactive<{ current: "compare" | AuxiliaryViewName; visited: Record<"benchmarks" | "updates" | "contribute", boolean> }>({
+export type AuxiliaryViewName = "explore" | "calculator" | "benchmarks" | "updates" | "contribute" | "sources";
+export type ExploreTabId = "s1" | "free" | "table" | "metrics" | "s2" | "s4";
+export type NewsTabId = "dynamics" | "updates";
+export const siteViewState = reactive<{
+    current: "compare" | AuxiliaryViewName;
+    exploreTab: ExploreTabId;
+    newsTab: NewsTabId;
+    visited: Record<"benchmarks" | "updates" | "contribute", boolean>;
+}>({
     current: "compare",
+    exploreTab: "s1",
+    newsTab: "dynamics",
     visited: { benchmarks: false, updates: false, contribute: false },
 });
 
 export const metricsState = reactive<MetricsState>({ model: "all", ver: "all", tier: "flagship", offer: "current", sortKey: "cpm", sortDir: 1, fromPicker: false });
 
-export const calcState = reactive<CalcState>({ model: CALC_DEFAULT_MODEL, requests: "100", tokens: "20000", days: "22", input: "80", cache: "95", cachePrice: "", budget: "200", scenario: "typical" });
+export const calcState = reactive<CalcState>({ model: "", requests: "100", tokens: "20000", days: "22", input: "80", cache: "95", cachePrice: "", budget: "", scenario: "typical" });
 
 export const APP_DEFAULTS = { personal: { ...personalState }, rank: { ...rankState }, picker: { ...pickerState }, table: { ...tableState }, metrics: { ...metricsState }, calc: { ...calcState } };
 
@@ -51,7 +60,7 @@ export const themeView = reactive<{ mode: ThemeMode; effective: 'dark' | 'light'
 export const serviceUiState = reactive({ feedback: '', presetSaved: false });
 
 /* 费用计算器顶部的提示：「按我的用量核对」带入了什么条件。页面会跳到计算器，提示必须显示在那里而不是推荐区。 */
-export const calcUiState = reactive({ feedback: '' });
+export const calcUiState = reactive<{ feedback: string; usage: "" | "input" | "example" | "mixed" | "unknown" }>({ feedback: "", usage: "" });
 
 /* 额度表模型筛选的合法取值（与额度表模型下拉的数据源一致），供 URL 白名单校验 */
 export const MODEL_FILTER_VALUES = new Set([

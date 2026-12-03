@@ -636,6 +636,14 @@ async function tests() {
     const first = await collect([hn], async () => Response.json({ nbPages: 1, hits: [{ objectID: "old", title: "Coding agent old", url: "https://old.example.com/a", created_at: "2026-10-07T00:00:00Z" }] }), { now: OCT8 });
     const failed = await collect([hn], async (raw) => new URL(String(raw)).searchParams.get("page") === "0" ? Response.json({ nbPages: 3, hits: [] }) : new Response("down", { status: 500 }), { now: OCT8, state: first.state, inbox: first.inbox });
     assert.equal(failed.report.status, "failed"); assert.deepEqual(failed.state.sources, first.state.sources); assert.equal(failed.inbox.items.length, 1); assert.equal(failed.health.sources[0].consecutiveFailures, 1);
+    const partial = await collect([hn], async raw => new URL(String(raw)).searchParams.get("page") === "0"
+      ? Response.json({ nbPages: 2, hits: [{ objectID: "new", title: "Coding agent update", url: "https://new.example.com/b", created_at: "2026-10-07T00:00:00Z" }] })
+      : new Response("down", { status: 500 }), { now: OCT8, state: first.state, inbox: first.inbox });
+    assert.equal(partial.report.status, "partial");
+    assert.equal(partial.report.candidates[0].url, "https://new.example.com/b");
+    assert.equal(partial.report.sources[0].truncated, true);
+    assert.deepEqual(partial.state.sources, first.state.sources);
+    assert.equal(partial.inbox.items.length, 2);
   });
   await test("四输出后段替换失败报告/缓存/队列/健康全部回滚，保留人工决定", () => fixture(async (root) => {
     const options = { workspace: root, now: OCT8, resolver, fetcher: async () => new Response(rss(itemXML("Coding plan launch", "https://new.example.com/a"))) };

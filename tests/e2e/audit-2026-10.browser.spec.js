@@ -5,25 +5,26 @@ const { chartOf } = require("./helpers");
 
 test("手机上输入框与下拉字号不小于 16px，避免 iOS 聚焦时放大页面", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/#s4");
-  await page.locator("#costCalculator > summary").click();
+  await page.goto("/#calculator");
   await page.locator("#usageImport > summary").click();
   const sizes = await page.evaluate(() => ["#searchInput", "#chartSearch", "#selectCat", "#metricsModel", "#costRequests", "#costModel", "#usageImportText"]
     .map((selector) => [selector, parseFloat(getComputedStyle(/** @type {Element} */ (document.querySelector(selector))).fontSize)]));
   for (const [selector, size] of sizes) expect(size, String(selector)).toBeGreaterThanOrEqual(16);
 });
 
-test("推荐区前三档对比在手机上是卡片，不产生横向滚动；桌面为表格", async ({ page }) => {
+test("推荐区多路线卡在手机上单列不产生横向滚动，桌面并排展示", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/?budget=200&region=cn&task=hard");
-  const compare = page.locator("#quickGrid .qc-compare");
-  await expect(compare.locator("tbody tr")).toHaveCount(3);
-  await expect(compare.locator("thead")).toBeHidden();
+  await page.goto("/?budget=200&region=cn");
+  const cards = page.locator("#quickGrid .quick-card");
+  await expect(cards.first()).toBeVisible();
+  expect(await cards.count()).toBeGreaterThanOrEqual(3);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const box = await compare.locator("tbody tr").first().boundingBox();
+  const box = await cards.first().boundingBox();
   expect(box && box.x + box.width).toBeLessThanOrEqual(390);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await expect(compare.locator("thead")).toBeVisible();
+  const firstBox = await cards.nth(0).boundingBox();
+  const secondBox = await cards.nth(1).boundingBox();
+  expect(firstBox && secondBox && secondBox.x > firstBox.x).toBe(true);
 });
 
 test("窄屏图表把套餐名放在柱子上方，宽屏恢复左侧标签，缩放后整图重绘", async ({ page }) => {
@@ -54,7 +55,7 @@ test("预渲染发布页在脚本执行前即可阅读，启动后按链接条�
       await page.waitForFunction(() => window["codingPlanReady"] === true);
       expect(await page.locator("[data-prerendered]").count()).toBe(0);
       expect(await page.evaluate(() => document.documentElement.classList.contains("has-query"))).toBe(false);
-      await expect(page.locator('#picker [data-pick="budget"] [data-value="500"]')).toHaveAttribute("aria-checked", "true");
+      await expect(page.locator("#pickerBudget")).toHaveValue("500");
       expect(errors).toEqual([]);
     }
     await context.close();

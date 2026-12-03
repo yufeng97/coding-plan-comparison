@@ -5,8 +5,9 @@ import * as app from "../test/runtime";
 
 const near = (actual: number | null | undefined, expected: number) => expect(Math.abs((actual ?? NaN) - expected)).toBeLessThan(1e-8);
 const usdApi = { cur: "USD", inUSD: 2, outUSD: 10, cacheUSD: 0.2 };
+const formulaInputs = { ...app.APP_DEFAULTS.calc, model: app.CALC_DEFAULT_MODEL, budget: "200" };
 function workload(changes: Partial<typeof app.APP_DEFAULTS.calc> = {}, api: app.WorkloadApi = usdApi) {
-  return app.calculateWorkload({ ...app.APP_DEFAULTS.calc, ...changes }, api);
+  return app.calculateWorkload({ ...formulaInputs, ...changes }, api);
 }
 
 test("80%输入的缓存折扣只作用于输入，人民币预算按换算单价计算", () => {
@@ -70,7 +71,7 @@ describe("非法工作量和高于输入价的缓存价拒绝计算，不输出N
 });
 
 test("三种费用情景按明确示例假设计算，各自保留工作量区间，缓存缺价不虚构折扣", () => {
-  const rows = app.calculateCostScenarios({ ...app.APP_DEFAULTS.calc, cachePrice: "0.2" }, usdApi);
+  const rows = app.calculateCostScenarios({ ...formulaInputs, cachePrice: "0.2" }, usdApi);
   const rate = app.RATE_USD_CNY;
   for (const [i, usd] of [205.04, 98.208, 51.92].entries()) {
     near(rows[i].costNative, usd);
@@ -78,9 +79,9 @@ test("三种费用情景按明确示例假设计算，各自保留工作量区�
     near(rows[i].highCNY, usd * rate * 1.2);
     expect(rows[i].monthlyM).toBe(44);
   }
-  const noCache = app.calculateCostScenarios({ ...app.APP_DEFAULTS.calc, cachePrice: "" }, usdApi);
+  const noCache = app.calculateCostScenarios({ ...formulaInputs, cachePrice: "" }, usdApi);
   for (const [i, usd] of [228.8, 158.4, 123.2].entries()) near(noCache[i].costNative, usd);
-  expect(app.calculateCostScenarios({ ...app.APP_DEFAULTS.calc, requests: "0" }, usdApi).map((r) => r.costCNY)).toEqual([0, 0, 0]);
+  expect(app.calculateCostScenarios({ ...formulaInputs, requests: "0" }, usdApi).map((r) => r.costCNY)).toEqual([0, 0, 0]);
 });
 
 function codexUsageLog(session: string, extended = false) {

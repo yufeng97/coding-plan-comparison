@@ -34,7 +34,7 @@
   <p id="loadFailureText">数据暂时无法加载，请刷新重试。</p>
   <button type="button" class="chip" id="reloadPageBtn">重新加载</button>
 </div>
-<noscript><p class="load-failure">请启用 JavaScript，以查看套餐数据和使用筛选功能。</p></noscript>
+<noscript><style>#free[hidden],#table[hidden]{display:block!important}</style><p class="load-failure">当前未启用 JavaScript，以下展示预渲染的推荐、免费入口与公开标价表；启用 JavaScript 后可使用筛选、图表与用量计算器。</p></noscript>
     <div id="app"></div>
 
 <!-- ECharts 精简包由构建从 npm 生成（src/entries/echarts.ts），首屏不执行，接近图表时才加载 -->

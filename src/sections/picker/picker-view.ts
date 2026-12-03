@@ -1,12 +1,14 @@
 import { matchModelRoles, isPersonalMonthly, isFreeCodingEntry, resolvedField, PLANS, mainlandAccessOf } from '@generated/catalog';
 import { fmtCNY, mainlandAccessText, shortVendor, trunc } from "@domain/core";
+import { publicModelDisplayName, publicScoreText } from "@domain/benchmarks";
 import { fmtTok } from "@domain/metrics";
 import { PICKER_PRIORITY_LABELS } from "@domain/picker/ability";
 import { BUDGET_EPS, pickerMoney } from "@domain/picker/payment";
 import { matchesTool, planProfile, recommendablePlan, tokenEvidence, TOOL_NAMES, TOOL_OWN_VENDOR } from "@domain/picker/profile";
+import type { RouteCardData } from "@domain/picker/routes";
 import { tierAdviceReasons, meteredText, quotaLabel, roleDisplayName, roleUseText, sameWindowText, windowNoteShort, windowSentence } from "@domain/picker/text";
 import { pickerState } from "@state/app";
-import { alternativeProfiles, cheaperTiers, currentPickerSelection, nextTier, ownVendorPlan, peerNote, pickerChoiceReason, pickerEmptyReason, pickerMonthlyCNY, pickerPaymentQuote, pickerPriority, pickerToolRelationship, pickSupplement, priceDecidedMain, priceLine, rankedCandidates, unlockText, upgradeBudgetCeiling } from "@state/picker";
+import { alternativeProfiles, cheaperTiers, currentPickerRoutes, currentPickerSelection, matchesPickerRegion, nextTier, ownVendorPlan, peerNote, pickerChoiceReason, pickerEmptyReason, pickerMonthlyCNY, pickerPaymentQuote, pickerPriority, pickerToolRelationship, pickSupplement, priceDecidedMain, priceLine, rankedCandidates, unlockText, upgradeBudgetCeiling } from "@state/picker";
 
 /* 推荐卡片的视图模型只含文字与数据，卡片 DOM 由 Vue 组件渲染。 */
 
@@ -18,12 +20,13 @@ export type PickerProfile = {
 };
 export type PickerLine = { label: string; text: string };
 export type PickerNotice = { kind: "miss" | "avoid"; text: string; action?: { key: keyof typeof pickerState; value: string; text: string } };
+export type PickerCardKpis = { bench: string; benchMuted?: boolean; quota: string; quotaMuted?: boolean; models: string };
 export type PickerCardModel = {
-  accent: string; title: string; plan: Plan; reasons: string[]; lines: PickerLine[];
-  role?: PickerRole; tiers?: PickerProfile; reference?: boolean; ignoreRegion?: boolean; notices: PickerNotice[];
+  accent: string; title: string; extraBadges?: string[]; plan: Plan; reasons: string[]; lines: PickerLine[];
+  kpis?: PickerCardKpis; role?: PickerRole; tiers?: PickerProfile; reference?: boolean; ignoreRegion?: boolean; notices: PickerNotice[];
 };
 const state = pickerState;
-const accent = ["#34d399", "#f59e0b", "#6366f1", "#f472b6"];
+const accent = ["var(--card-main)", "var(--card-daily)", "var(--card-upgrade)", "var(--card-reference)"];
 /* 工具与自家厂商的对应只在 domain/picker/profile 维护一处；说明按工具区分。 */
 const ownNotes: Record<string, string> = {
   cursor: "Cursor 的新订阅由 X Subscription 承载：Grok 与 Cursor 共用每周额度，第三方模型从 Premium 起按 API 牌价另付；请对照具体档位的总费用、支持工具和额度规则。",
@@ -37,8 +40,9 @@ function card(index: number, title: string, plan: Plan, reasons: string[], lines
 }
 export function internationalNotice(p: Plan): PickerNotice {
   const access = mainlandAccessOf(p);
-  const lead = access ? (access.status === "unsupported" ? "官方支持地区不含中国大陆；" : "在中国大陆部分模型不可用；") : "";
-  return { kind: "avoid", text: lead + "需要外币或国际账号支付。" };
+  const text = access?.status === "unsupported" ? "官方支持地区不含中国大陆"
+    : access ? "在中国大陆部分模型不可用" : "中国大陆可用性待核实";
+  return { kind: "avoid", text: access ? `${text}（${access.checkedAt} 核查）。` : text + "，请在官网确认账号资格。" };
 }
 export function mainCard(main: PickerProfile, pool: PickerProfile[]) {
   const p = main.p;
@@ -78,7 +82,6 @@ export function mainCard(main: PickerProfile, pool: PickerProfile[]) {
   const result = card(0, daily || !main.headline ? "主计划 · 日常" : "主计划 · 复杂任务", p, reasons, lines, modelLabel);
   result.role = role;
   result.tiers = main;
-  if (p.region === "intl" && state.region !== "cn") result.notices.push(internationalNotice(p));
   return result;
 }
 export function dailyCard(main: PickerProfile, pool: PickerProfile[]) {
@@ -135,7 +138,6 @@ export function ownCard(main: PickerProfile | null) {
   else if (over) result.notices.push({ kind: "miss", text: `高于当前预算${state.budget === "0" ? "（筛选为免费）" : " " + fmtCNY(Number(state.budget))}。`, action: { key: "budget", value: "any", text: "把预算放开" } });
   if (mainlandMiss) result.notices.push({ kind: "avoid", text: `${vendor} 官方支持地区不含中国大陆，当前「排除不支持中国大陆」筛选把它排除了。`, action: { key: "mainland", value: "all", text: "取消排除限区再看" } });
   else if (regionMiss) result.notices.push({ kind: "avoid", text: `${vendor} 只有国际档，当前地区筛选把它排除了。`, action: { key: "region", value: "all", text: "把地区改成「不限」再看" } });
-  else if (p.region === "intl") result.notices.push(internationalNotice(p));
   return result;
 }
 export function pickerView() {
@@ -187,11 +189,85 @@ export function tierRows(model: PickerCardModel) {
   const role = tierRole(model);
   if (!role) return [];
   const cap = state.budget === "any" ? Infinity : Number(state.budget);
-  const profiles = PLANS.filter((p) => p.vendor === main.p.vendor && isPersonalMonthly(p) && recommendablePlan(p) && (model.ignoreRegion || ((state.region === "all" || p.region === state.region) && (state.mainland !== "usable" || mainlandAccessOf(p)?.status !== "unsupported"))) && matchesTool(p, state.tool) && pickerPaymentQuote(p).available).map((p) => planProfile(p) as PickerProfile);
+  const profiles = PLANS.filter((p) => p.vendor === main.p.vendor && isPersonalMonthly(p) && recommendablePlan(p) && (model.ignoreRegion || matchesPickerRegion(p)) && matchesTool(p, state.tool) && pickerPaymentQuote(p).available).map((p) => planProfile(p) as PickerProfile);
   const tiers = profiles.filter((x) => (x.headline && x.headline.id === role.id) || x.loose.some((r) => r.id === role.id)).filter((x) => x.p === main.p || pickerMonthlyCNY(x.p) <= upgradeBudgetCeiling() + BUDGET_EPS).sort((a, b) => pickerMonthlyCNY(a.p) - pickerMonthlyCNY(b.p));
   return tiers.length < 2 ? [] : tiers.map((x) => {
     const evidence = tokenEvidence(x.p, role);
     const price = pickerMonthlyCNY(x.p);
     return { plan: x.p, current: x.p === main.p, price, quota: evidence ? "下限约 " + fmtTok(evidence.tokens) + "/月" : trunc(resolvedField(x.p, "quota"), 80) || "未公开", status: x.p === main.p ? model.reference ? "当前参考" : "当前推荐" : price > cap + BUDGET_EPS ? "超出预算" : state.region !== "all" && x.p.region !== state.region ? "地区外参考" : "预算内" };
   });
+}
+
+function routeToCard(route: RouteCardData, protocolName: string): PickerCardModel {
+  const p = route.plan;
+  const prof = route.profile as PickerProfile;
+  const role = prof.headline || prof.loose[0] || undefined;
+  const bench = route.benchmarkHit
+    ? `${publicModelDisplayName(route.benchmarkHit.row.model)} · #${route.benchmarkHit.row.rank}/${route.benchmarkHit.protocol.total} (${publicScoreText(route.benchmarkHit.row.score, route.benchmarkHit.protocol.unit)})`
+    : `${protocolName} 未上榜`;
+  const quota = route.quotaEvidence
+    ? `${route.quotaEvidence.model} · 约 ${fmtTok(route.quotaEvidence.tokens)}/月（置信${route.quotaEvidence.conf}）`
+    : "未公开公式";
+  const models = route.families.length >= 3
+    ? `${route.families.slice(0, 2).join(" / ")} 等 ${route.families.length} 家`
+    : route.benchmarkHit
+      ? publicModelDisplayName(route.benchmarkHit.row.model)
+      : role
+        ? roleDisplayName(p, role)
+        : trunc(resolvedField(p, "models"), 24);
+
+  const lines: PickerLine[] = [];
+  const relationship = pickerToolRelationship(p);
+  if (relationship) lines.push(line("工具与模型", relationship));
+  lines.push(line(quotaLabel(p), windowSentence(p, role)));
+  const meter = meteredText(prof);
+  if (meter) lines.push(line("按量池", meter));
+
+  const notices: PickerNotice[] = [];
+  const q = pickerPaymentQuote(p);
+  if (route.reference) {
+    if (!q.available) {
+      notices.push({ kind: "miss", text: `所选付款方式（${q.label}）未列公开价格，仅供对照。`, action: { key: "billing", value: "M", text: "改看月付" } });
+    } else if (state.budget !== "any" && (q.monthlyCNY ?? 0) > (state.budget === "0" ? 0 : Number(state.budget) + BUDGET_EPS)) {
+      notices.push({ kind: "miss", text: `高于当前预算 ${state.budget === "0" ? "（免费）" : fmtCNY(Number(state.budget))}。`, action: { key: "budget", value: "any", text: "放开预算" } });
+    }
+    if (route.ignoreRegion) {
+      notices.push({ kind: "avoid", text: "该原生订阅不在当前地区筛选内，仅供对照。", action: { key: "region", value: "all", text: "查看全球" } });
+    }
+  }
+
+  return {
+    accent: route.accent,
+    title: route.badge,
+    extraBadges: route.extraBadges,
+    plan: p,
+    reasons: route.points,
+    lines,
+    kpis: { bench, benchMuted: !route.benchmarkHit, quota, quotaMuted: !route.quotaEvidence, models },
+    role,
+    tiers: prof,
+    reference: route.reference,
+    ignoreRegion: route.ignoreRegion,
+    notices,
+  };
+}
+
+/** 方案 B 多路线推荐视图模型：公开评测领先 / 公开额度最大 / 多模型或原生官方 / 低门槛 + 按量 API 对照。 */
+export function pickerRouteView() {
+  const result = currentPickerRoutes();
+  const cards = result.routes.map((route) => routeToCard(route, result.protocolName));
+  const empty = result.poolCount === 0 ? pickerEmptyReason([]) : "";
+  const note = result.poolCount > 0
+    ? `符合条件共 ${result.poolCount} 档 · 按 ${result.protocolName} 成绩、官方可折算额度与多模型覆盖并排对照，不做主观打分。`
+    : "当前条件无在售套餐，可放宽预算或地区，或参考下方按量 API 路线。";
+  return {
+    cards,
+    benchmarkPlanId: result.routes.find(route => route.kind === "benchmark")?.plan.id,
+    apiRef: result.apiRef,
+    protocolId: result.protocolId,
+    protocolName: result.protocolName,
+    poolCount: result.poolCount,
+    empty,
+    note,
+  };
 }

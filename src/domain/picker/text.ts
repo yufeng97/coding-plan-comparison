@@ -78,9 +78,10 @@ export function codexUsageLimits(plan: Plan) {
 
 export function tierAdviceReasons(plan: Plan, context?: string, advice = tierAdvice[plan.id]) {
     if (!advice) return;
-    const limits = advice.limits ?? (plan.vendor === "Anthropic" ? claudeUsageLimits(plan)
+    const rawLimit = advice.limits ?? (plan.vendor === "Anthropic" ? claudeUsageLimits(plan)
         : plan.vendor === "OpenAI" ? codexUsageLimits(plan)
-        : "额度上限为" + resolvedField(plan, "quota").replace(/（积分=[^）]*）/, "").replace(" + ", "，")) + "。";
+        : "额度上限为 " + resolvedField(plan, "quota").replace(/（积分=[^）]*）/, "").replace(" + ", "，"));
+    const limits = rawLimit.replace(/。+$/, "") + "。";
     return [context ? `${context}。${advice.fit}` : advice.fit, limits, advice.switchTier];
 }
 

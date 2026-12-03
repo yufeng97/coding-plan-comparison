@@ -3,7 +3,7 @@
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
-const { publicURL, fetchSource } = require("./network");
+const { publicURL, fetchNewsSource } = require("./network");
 const { normalizeURL } = require("./urls");
 const { stableId } = require("./inbox");
 
@@ -31,8 +31,8 @@ function validIsoDate(raw) {
 
 /** @param {Date} now @returns {string} */
 function maxAllowedDate(now) {
-  // 允许 UTC+14 时区差异（比 UTC 快最多 1 天）
-  return new Date(now.getTime() + 86400000).toISOString().slice(0, 10);
+  // 审核账本按北京时间记日，与编辑任务和采集窗口一致。
+  return new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 10);
 }
 
 /** @param {unknown} value @param {number} min @param {number} max @param {string} label @param {string[]} errors */
@@ -50,14 +50,14 @@ function checkPlainText(value, min, max, label, errors) {
   }
 }
 
-/** @param {unknown} value @param {string} label @param {string[]} errors @returns {string | null} */
-function checkPublicHttpsUrl(value, label, errors) {
+/** 精选和证据必须是 HTTPS。审核账本保留采集时的原始协议，才能稳定匹配候选 ID。 */
+function checkPublicUrl(value, label, errors, httpsOnly = true) {
   if (typeof value !== "string" || !value.trim()) {
-    errors.push(`${label} 必须是非空 HTTPS URL`);
+    errors.push(`${label} 必须是非空公网 URL`);
     return null;
   }
   try {
-    publicURL(value, true);
+    publicURL(value, httpsOnly);
     const normalized = normalizeURL(value);
     if (value !== normalized) {
       errors.push(`${label} 须使用规范化 URL（应为 ${normalized}）`);
@@ -136,6 +136,8 @@ function validateCuratedData(curated, decisions, options = {}) {
       errors.push(`${tag}.checkedAt 须为有效 YYYY-MM-DD`);
     } else if (item.checkedAt > limitDate) {
       errors.push(`${tag}.checkedAt 不得晚于当前日期（${item.checkedAt}）`);
+    } else if (item.checkedAt < item.date) {
+      errors.push(`${tag}.checkedAt 早于发布日期`);
     }
 
     checkPlainText(item.title, 4, 120, `${tag}.title`, errors);
@@ -147,7 +149,7 @@ function validateCuratedData(curated, decisions, options = {}) {
       errors.push(`${tag}.category 无效（允许：${CATEGORIES.join(", ")}）`);
     }
 
-    const normalized = checkPublicHttpsUrl(item.url, `${tag}.url`, errors);
+    const normalized = checkPublicUrl(item.url, `${tag}.url`, errors);
     if (normalized) {
       if (curatedUrls.has(normalized)) errors.push(`${tag}.url 重复：${normalized}`);
       else curatedUrls.add(normalized);
@@ -158,7 +160,7 @@ function validateCuratedData(curated, decisions, options = {}) {
         errors.push(`${tag}.evidenceUrls 必须是最多 5 项的数组`);
       } else {
         for (let j = 0; j < item.evidenceUrls.length; j++) {
-          checkPublicHttpsUrl(item.evidenceUrls[j], `${tag}.evidenceUrls[${j}]`, errors);
+          checkPublicUrl(item.evidenceUrls[j], `${tag}.evidenceUrls[${j}]`, errors);
         }
       }
     }
@@ -179,7 +181,7 @@ function validateCuratedData(curated, decisions, options = {}) {
     for (const key of Object.keys(item)) {
       if (!DECISION_KEYS.has(key)) errors.push(`${tag} 包含未允许字段：${key}`);
     }
-    const normalized = checkPublicHttpsUrl(item.url, `${tag}.url`, errors);
+    const normalized = checkPublicUrl(item.url, `${tag}.url`, errors, false);
     if (typeof item.id !== "string" || !/^[a-f0-9]{64}$/.test(item.id)) {
       errors.push(`${tag}.id 必须是 64 位小写 SHA-256 哈希`);
     } else if (normalized && item.id !== stableId(normalized)) {
@@ -225,7 +227,7 @@ async function checkUrlsReachable(urls, options = {}) {
   const unique = [...new Set(urls)];
   for (const url of unique) {
     try {
-      await fetchSource(url, {
+      await fetchNewsSource(url, {
         fetcher: options.fetcher,
         resolver: options.resolver,
         timeoutMs: options.timeoutMs || 15000,
@@ -245,20 +247,21 @@ async function checkUrlsReachable(urls, options = {}) {
   return { errors, warnings, checked: unique.length };
 }
 
-/** @param {string} root @param {string} baseRef @returns {Set<string>} */
-function readBaseCuratedUrls(root, baseRef) {
-  try {
-    const raw = execFileSync("git", ["show", `${baseRef}:data/news/curated.json`], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-    const parsed = JSON.parse(raw);
-    if (!parsed || !Array.isArray(parsed.items)) return new Set();
-    const urls = new Set();
-    for (const item of parsed.items) {
-      if (typeof item?.url === "string") urls.add(item.url);
-      if (Array.isArray(item?.evidenceUrls)) for (const u of item.evidenceUrls) if (typeof u === "string") urls.add(u);
+function readBaseItems(root, baseRef, file) {
+  const raw = execFileSync("git", ["show", `${baseRef}:data/news/${file}.json`], { cwd: root, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+  const parsed = JSON.parse(raw);
+  if (!Array.isArray(parsed?.items)) throw new Error(`无法读取基线 ${file}.json`);
+  return parsed.items;
+}
+
+/** 自动更新只允许在达到容量时淘汰最旧记录，人工纠错仍可走常规审核。 */
+function checkRetention(previous, next, limit, dateKey, file) {
+  const ids = new Set(next.map(item => item.id));
+  const earliest = next.reduce((min, item) => item[dateKey] < min ? item[dateKey] : min, "9999-12-31");
+  for (const item of previous) {
+    if (!ids.has(item.id) && (next.length < limit || item[dateKey] > earliest)) {
+      throw new Error(`${file}.json 意外移除了记录 ${item.id}，仅允许满额后淘汰最旧记录`);
     }
-    return urls;
-  } catch {
-    return new Set();
   }
 }
 
@@ -290,13 +293,18 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  const previous = args.baseRef ? readBaseItems(root, args.baseRef, "curated") : [];
+  if (args.baseRef) {
+    checkRetention(previous, curated.items, MAX_CURATED_ITEMS, "date", "curated");
+    checkRetention(readBaseItems(root, args.baseRef, "decisions"), decisions.items, MAX_DECISION_ITEMS, "reviewedAt", "decisions");
+  }
   if (args.checkUrls) {
-    const existing = args.baseRef ? readBaseCuratedUrls(root, args.baseRef) : new Set();
+    const existing = new Map(previous.map(item => [item.id, JSON.stringify(item)]));
     /** @type {string[]} */
     const targetUrls = [];
     for (const item of curated.items) {
-      if (!existing.has(item.url)) targetUrls.push(item.url);
-      for (const u of item.evidenceUrls || []) if (!existing.has(u)) targetUrls.push(u);
+      if (existing.get(item.id) === JSON.stringify(item)) continue;
+      targetUrls.push(item.url, ...(item.evidenceUrls || []));
     }
     const urlResult = await checkUrlsReachable(targetUrls);
     for (const warn of urlResult.warnings) console.warn("⚠ " + warn);
@@ -318,4 +326,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { CATEGORIES, DECISION_STATUSES, validateCuratedData, checkUrlsReachable, parseArgs };
+module.exports = { CATEGORIES, DECISION_STATUSES, validateCuratedData, checkRetention, checkUrlsReachable, parseArgs };

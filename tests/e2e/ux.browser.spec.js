@@ -8,6 +8,27 @@ const readIds = MAINTENANCE.changes.filter((change) => change.id === followed.id
 const storedFollow = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) || "null"), STORAGE_KEYS.follow);
 const tab = (page, name) => page.getByRole("link", { name, exact:true });
 
+test("手机首屏直达近期变化，历史公告可用键盘展开，已拒绝线索不出现在官方索引", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.locator(".hero-news-pill").click();
+  await expect(page).toHaveURL(/#dynamics$/);
+  const recent = page.locator("#dynamicsList > li");
+  expect(await recent.count()).toBeLessThanOrEqual(8);
+  await expect(recent.first()).toBeVisible();
+  const earlier = page.locator("details").filter({ has: page.locator("#earlierList") });
+  if (await earlier.count()) {
+    await expect(earlier.locator("li").first()).toBeHidden();
+    await earlier.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(earlier.locator("li").first()).toBeVisible();
+  }
+  const rejected = new Set(require("../../data/news/decisions.json").items.filter(item => item.status === "rejected").map(item => item.url));
+  const links = await page.locator("#officialNews a").evaluateAll(elements => elements.map(a => a.getAttribute("href")));
+  expect(links.filter(url => rejected.has(url))).toEqual([]);
+  expect(await page.locator("#dynamics").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
 test("首屏保留预渲染资料，来源、动态与用量解析只在对应操作后下载", async ({ page }) => {
   /** @type {string[]} */
   const requests = [];
@@ -20,7 +41,7 @@ test("首屏保留预渲染资料，来源、动态与用量解析只在对应�
   expect(await page.locator("#sourceList .source-group").count()).toBeGreaterThan(0);
   expect(await page.locator("#dynamicsList li").count()).toBeGreaterThan(0);
   expect(requests).toEqual([]);
-  await page.locator("#dynamicsList li").first().scrollIntoViewIfNeeded();
+  await tab(page, "动态与关注").click();
   await expect.poll(() => [...requests]).toEqual(["SiteDynamics"]);
 
   /* 下载期间原生折叠已经可用，接管后保留打开状态与焦点。 */
@@ -38,8 +59,7 @@ test("首屏保留预渲染资料，来源、动态与用量解析只在对应�
   await expect(group).toHaveAttribute("open", "");
   await expect(summary).toBeFocused();
 
-  await tab(page, "选套餐").click();
-  await page.locator("#costCalculator > summary").click();
+  await tab(page, "用量算账").click();
   await page.locator("#usageImport > summary").click();
   await page.locator("#usageImportText").fill('{"daily":[{"date":"2026-10-01","inputTokens":1000}]}');
   await page.locator("#usageImportBtn").click();
@@ -71,7 +91,7 @@ test("首页按标签延迟加载资料，历史返回和回首页保留视图�
   });
   await page.goto("/", { waitUntil:"networkidle" });
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
-  await expect(tab(page, "选套餐")).toHaveAttribute("aria-current", "page");
+  await expect(tab(page, "怎么选")).toHaveAttribute("aria-current", "page");
   expect(requests).toEqual([]);
   await expect(page.locator("#benchmarks")).toBeHidden();
   await expect(page.locator("#updates")).toBeHidden();
@@ -82,23 +102,25 @@ test("首页按标签延迟加载资料，历史返回和回首页保留视图�
   await expect(tab(page, "模型评测")).toHaveAttribute("aria-current", "page");
   expect(requests).toEqual(["benchmark"]);
 
-  await tab(page, "我的关注").click();
+  await tab(page, "动态与关注").click();
+  await page.locator('[data-news-tab="updates"]').click();
   await waitForData(page, "maintenance");
   await expect(page.locator("#benchmarks")).toBeHidden();
   expect(requests).toEqual(["benchmark", "maintenance"]);
 
   await page.goBack();
+  await page.goBack();
   await expect(tab(page, "模型评测")).toHaveAttribute("aria-current", "page");
   await expect(page.locator("#publicBenchmarkBody tr").first()).toBeVisible();
   await expect(page.locator("#updates")).toBeHidden();
-  await tab(page, "选套餐").click();
+  await tab(page, "怎么选").click();
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
   await expect(page.locator(".hero")).toBeVisible();
   await expect(page.locator("#benchmarks")).toBeHidden();
   expect(requests).toEqual(["benchmark", "maintenance"]);
 });
 
-for (const [kind, label] of [["benchmark", "模型评测"], ["maintenance", "我的关注"]]) {
+for (const [kind, label] of [["benchmark", "模型评测"], ["maintenance", "动态与关注"]]) {
   test(`${label}下载失败显示局部重试，恢复数据后首页仍可使用`, async ({ page }) => {
     let fail = true;
     let attempts = 0;
@@ -109,6 +131,7 @@ for (const [kind, label] of [["benchmark", "模型评测"], ["maintenance", "我
     await page.goto("/", { waitUntil:"networkidle" });
     expect(attempts).toBe(0);
     await tab(page, label).click();
+    if (kind === "maintenance") await page.locator('[data-news-tab="updates"]').click();
     const status = page.locator(`#${kind}DataStatus`);
     const retry = status.locator(`[data-retry-data="${kind}"]`);
     await expect(retry).toBeVisible();
@@ -121,7 +144,7 @@ for (const [kind, label] of [["benchmark", "模型评测"], ["maintenance", "我
     expect(attempts).toBe(2);
     if (kind === "benchmark") await expect(page.locator("#publicBenchmarkBody tr").first()).toBeVisible();
     else await expect(page.locator("#maintenanceSummary")).not.toBeEmpty();
-    await tab(page, "选套餐").click();
+    await tab(page, "怎么选").click();
     await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
     await expect(page.locator("#loadFailure")).toBeHidden();
   });
@@ -144,7 +167,8 @@ test("历史数据尚未下载时关注操作保留已读ID，打开维护页后
   // 还原当前主卡的关注状态，让维护页只检验预置套餐的已读历史。
   await watch.click();
   expect(requested).toBe(false);
-  await tab(page, "我的关注").click();
+  await tab(page, "动态与关注").click();
+  await page.locator('[data-news-tab="updates"]').click();
   await waitForData(page, "maintenance");
   await expect(page.locator("#followedChanges")).toContainText("没有未读");
   await expect(page.locator("#markFollowReadBtn")).toBeDisabled();
@@ -171,7 +195,7 @@ test("测评贡献下载失败可在当前标签重试，任务筛选返回后�
   await page.locator("#contributorBenchmarkTools > summary").click();
   await page.locator("#benchmarkTask").selectOption("csv-export");
   await expect(page.locator("#benchmarkTasks details")).toHaveCount(1);
-  await tab(page, "选套餐").click();
+  await tab(page, "怎么选").click();
   await tab(page, "模型评测").click();
   await expect(page.locator("#benchmarkTask")).toHaveValue("csv-export");
   await expect(page.locator("#benchmarkTasks details")).toHaveCount(1);

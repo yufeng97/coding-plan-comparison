@@ -11,6 +11,36 @@ const calculator = useMount(CostCalculator);
 beforeEach(() => {
   Object.assign(app.pickerState, app.APP_DEFAULTS.picker);
   Object.assign(app.calcState, app.APP_DEFAULTS.calc);
+  Object.assign(app.calcUiState, { feedback: "", usage: "" });
+});
+
+test("混合日志保留模型归属提示，恢复分享后须显式选择单模型试算", async () => {
+  await calculator.render();
+  const records = { daily: [
+    { model: "GLM-5.3", inputTokens: 800000, outputTokens: 200000 },
+    { model: "Claude Sonnet 5.5", inputTokens: 800000, outputTokens: 200000 },
+  ] };
+  await calculator.wrapper.get("#usageImportText").setValue(JSON.stringify(records));
+  await calculator.wrapper.get("#usageImportBtn").trigger("click");
+  await vi.waitFor(() => expect(calculator.wrapper.get("#usageDecision").text()).toContain("无法全部归到一个"));
+  const query = app.appQueryString();
+  expect(new URLSearchParams(query).get("cusage")).toBe("mixed");
+  expect(query).not.toContain("inputTokens");
+  app.applyUrlState("?" + query);
+  await calculator.wrapper.get("#costDays").setValue("20");
+  expect(calculator.wrapper.get("#usageDecision").text()).not.toContain("按用量建议");
+  await calculator.wrapper.get(".usage-decision button").trigger("click");
+  expect(calculator.wrapper.get("#usageDecisionTitle").text()).toBe("按示例用量选套餐");
+  expect(calculator.wrapper.get("#usageDecision").text()).toContain("tokens 测算");
+});
+
+test("工作量额度对照随大陆地区限制切换，并保留其他地区内的可选套餐", () => {
+  Object.assign(app.pickerState, { region: "intl", tool: "any", mainland: "all" });
+  const before = app.usageCoverageRows(1);
+  const allowed = before.filter(row => app.mainlandAccessOf(row.p)?.status !== "unsupported");
+  expect(allowed.length).toBeLessThan(before.length);
+  app.pickerState.mainland = "usable";
+  expect(app.usageCoverageRows(1).map(row => row.p.id)).toEqual(allowed.map(row => row.p.id));
 });
 
 test("工作量与情景使用相同缓存单价，非法数字显示错误且不写入分享状态", async () => {
@@ -21,8 +51,9 @@ test("工作量与情景使用相同缓存单价，非法数字显示错误且�
   await calculator.wrapper.get('[data-cost-scenario="conservative"]').trigger("click");
   expect(app.calcState.input).toBe("60"); expect(app.calcState.cache).toBe("50");
   expect(calculator.wrapper.findAll("[data-cost-scenario-result]")).toHaveLength(3);
-  const model = app.API_PRICES.find((price) => price.vendor + "|" + price.model === app.calcState.model);
-  const result = app.calculateWorkload(app.calcState, model);
+  const inputs = { ...app.calcState, model: calculator.wrapper.get<HTMLSelectElement>("#costModel").element.value, budget: calculator.wrapper.get<HTMLInputElement>("#costBudget").element.value };
+  const model = app.API_PRICES.find((price) => price.vendor + "|" + price.model === inputs.model);
+  const result = app.calculateWorkload(inputs, model);
   expect(calculator.wrapper.get("#costResult").text()).toContain(app.fmtCalcCNY(result!.costCNY));
   await calculator.wrapper.get("#costDays").setValue("99");
   expect(calculator.wrapper.get("#costResult").text()).toContain("有效数字");
@@ -93,7 +124,7 @@ test("credits 额度按当前输入缓存比例重算，其余套餐明确标为
   expect(smaller.c.fLow).toBeNull();
   expect(smaller.c.fHigh).toBeNull();
   expect(calculator.wrapper.get("#costResult").text()).toContain("套餐额度对照");
-  expect(calculator.wrapper.get("#costResult").text()).toContain("页面基准参考下限");
+  expect(calculator.wrapper.get("#costResult").text()).toContain("页面固定基准参考");
   expect(calculator.wrapper.get("#costResult").text()).not.toContain("能覆盖这个用量");
   const uncached = app.usageCoverageRows(1, { input: "80", cache: "0" }).find((row) => row.p.id === "plan-0091")!;
   const cached = app.usageCoverageRows(1, { input: "80", cache: "95" }).find((row) => row.p.id === "plan-0091")!;

@@ -140,7 +140,12 @@ function clear() {
 const modal = useModalDialog({
   dialog, backdrop, bodyClass: "has-cmp-modal",
   initialFocus: () => closeButton.value,
-  fallbackFocus: () => (count.value >= 2 ? document.getElementById("cmpOpenBtn") : null) ?? document.getElementById("searchInput"),
+  fallbackFocus: () => {
+    if (count.value >= 2) return document.getElementById("cmpOpenBtn");
+    const search = document.getElementById("searchInput");
+    if (search && !search.closest("[hidden]")) return search;
+    return (count.value > 0 ? document.getElementById("cmpClearBtn") : null) ?? search;
+  },
   canReturnFocus: (previous) => previous?.id !== "cmpOpenBtn" || count.value >= 2,
 });
 function closeModal() { onlyDiff.value = false; modal.close(); }

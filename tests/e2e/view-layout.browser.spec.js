@@ -17,6 +17,7 @@ for (const width of [375, 1280]) {
 
       for (const [view, data] of [["benchmarks", "benchmark"], ["updates", "maintenance"]]) {
         await page.locator(`[data-site-view="${view}"]`).click();
+        if (view === "updates") await page.locator('[data-news-tab="updates"]').click();
         await waitForData(page, /** @type {"benchmark" | "maintenance"} */ (data));
         await expect(page.locator(`#${view}`)).toBeVisible();
         await expect.poll(() => page.evaluate(() => {

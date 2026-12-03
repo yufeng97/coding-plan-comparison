@@ -146,7 +146,7 @@ test("并排对比支持逐项移出，移出后聚焦相邻按钮，关闭或�
   assert.equal(app.cmpState.items.length, 1);
   assert.equal(page.byId<HTMLDialogElement>("cmpModal").open, false);
   assert.equal(opener.disabled, true);
-  assert.equal(document.activeElement?.id, "searchInput", "只剩一档，禁用的比较入口不能接收焦点");
+  assert.equal(document.activeElement?.id, "cmpClearBtn", "只剩一档，禁用的比较入口不能接收焦点");
   assert.equal(page.byId("cmpBar").hidden, false);
   assert.match(page.byId("cmpBarText").textContent!, /再选 1 档/);
 
@@ -230,7 +230,7 @@ test("没有原生dialog接口时对比可显示、焦点循环、逐档移出�
   assert.equal(header.getAttribute("aria-hidden"), "false", "关闭恢复原来的aria-hidden而非一律删除");
   assert.equal(hero.getAttribute("inert"), "", "既有inert保留");
   assert.equal(hero.getAttribute("aria-hidden"), "true");
-  assert.equal(document.activeElement?.id, "searchInput");
+  assert.equal(document.activeElement?.id, "cmpClearBtn");
   app.cmpState.items = ["plan-0002", "plan-0003"].map((id) => plan(page, id));
   await page.settle();
   opener.focus();

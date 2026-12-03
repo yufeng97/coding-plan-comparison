@@ -1,6 +1,6 @@
 import { nextTick } from 'vue';
 import { calcState, cmpState, metricsState, personalState, pickerState, rankState, tableState } from '../state/app';
-import { byId, evtTarget, qsa } from '../browser/dom';
+import { byId, evtTarget, qs, qsa } from '../browser/dom';
 import { cancelPersonalSearch } from '../browser/charts/personal';
 import { focusTableControl, isCmpModalOpen } from '../browser/interaction';
 import { applyUrlState, setUrlRestoring } from '../browser/url-state';
@@ -52,6 +52,23 @@ let restoredAnchorHash: string | null = null;
 /* 六块可分享状态 + 对比选择的快照：纯锚点前进/后退时 URL 查询串不变，跳过全量重渲染 */
 function shareableStateSignature() {
     return JSON.stringify([personalState, rankState, pickerState, tableState, metricsState, calcState, cmpState.items.map((p) => p.id)]);
+}
+
+function restoreFallbackFocus() {
+    if (isCmpModalOpen()) {
+        focusTableControl(byId("cmpCloseBtn"));
+        return;
+    }
+    if (focusTableControl(byId("searchInput")))
+        return;
+    if (focusTableControl(byId("cmpClearBtn")))
+        return;
+    const visibleSection = qs<HTMLElement>("main .section:not([hidden])");
+    if (visibleSection) {
+        if (visibleSection.getAttribute("tabindex") == null)
+            visibleSection.setAttribute("tabindex", "-1");
+        visibleSection.focus({ preventScroll: true });
+    }
 }
 
 export async function restoreHistoryState(search: string | Event, restoreAnchor: boolean = true) {
@@ -126,7 +143,7 @@ export async function restoreHistoryState(search: string | Event, restoreAnchor:
         }
         const replacement = selector && focusedPlanId ? [...qsa(selector)].find((btn) => btn.dataset.planId === focusedPlanId && (!focusedScope || btn.dataset.cmpScope === focusedScope)) : null;
         if (!focusTableControl(replacement))
-            focusTableControl(byId(isCmpModalOpen() ? "cmpCloseBtn" : "searchInput"));
+            restoreFallbackFocus();
     }
     /* 原生历史锚点处理可能在 popstate 返回后再次清空焦点；只补回这一轮已恢复的位置。 */
     const restoredFocus = document.activeElement as HTMLElement | null;
@@ -140,7 +157,7 @@ export async function restoreHistoryState(search: string | Event, restoreAnchor:
             if (restoreVersion !== historyRestoreVersion || location.href !== restoredUrl || (active && active !== document.body && active.isConnected !== false && !isCurrentFragmentTarget(active)))
                 return;
             if (!focusTableControl(restoredFocus))
-                focusTableControl(byId(isCmpModalOpen() ? "cmpCloseBtn" : "searchInput"));
+                restoreFallbackFocus();
         });
     }
 }

@@ -27,8 +27,9 @@ test("价格表与价格图都支持多词和产品别名，并保留分享搜�
   await expect(page.locator('#tableBody .cmp-add[data-plan-id="plan-0010"]')).toBeVisible();
   await page.locator("#searchInput").fill("克劳德 Pro");
   await expect(page.locator('#tableBody .cmp-add[data-plan-id="plan-0002"]')).toBeVisible();
+  await page.locator('[data-explore-tab="s1"]').click();
+  await expect(page.locator("#chartPersonal canvas")).toHaveCount(1);
   await page.locator("#chartSearch").fill("OpenAI Plus");
-  await goToSection(page, "#s1");
   await expect(page.locator("#chartPersonalEmpty")).toBeHidden();
   await expect.poll(() => page.evaluate(`${chartOf("chartPersonal")}.getOption().series[0].data.some(row => row._p.id === 'plan-0010')`)).toBe(true);
   await expect(page).toHaveURL(/pq=OpenAI\+Plus/);
@@ -77,23 +78,23 @@ test("降级对比窗口允许逐条键盘核对来源，收起详情不占焦�
   await expect(page.locator("#cmpModal")).toBeHidden();
 });
 
-test("主要导航仅保留三个任务入口，更多章节展开且旧分享锚点可达", async ({ page }) => {
+test("主要导航保留五大任务入口，子标签与旧分享锚点均可达", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("navigation",{name:"主要内容"});
-  await expect(main.getByRole("link")).toHaveText(["选套餐","模型评测","我的关注"]);
-  await expect(page.locator("#sectionMenu")).not.toHaveAttribute("open");
+  await expect(main.getByRole("link")).toHaveText(["怎么选","价格与额度","用量算账","模型评测","动态与关注"]);
   await main.getByRole("link",{name:"模型评测"}).click();
   await expect(page.locator("#quick")).toBeHidden();
-  await main.getByRole("link",{name:"我的关注"}).click();
+  await main.getByRole("link",{name:"动态与关注"}).click();
+  await expect(page.locator("#dynamics")).toBeVisible();
+  await page.locator('[data-news-tab="updates"]').click();
   await expect(page.locator("#updates")).toBeVisible();
-  await main.getByRole("link",{name:"选套餐"}).click();
-  await page.locator("#sectionMenu > summary").click();
-  await page.getByRole("navigation",{name:"页面章节"}).getByRole("link",{name:"数据表",exact:true}).click();
+  await main.getByRole("link",{name:"价格与额度"}).click();
+  await page.locator('[data-explore-tab="table"]').click();
   await expect(page).toHaveURL(/#table$/);
   await expect(page.locator("#table")).toBeFocused();
   await page.goto("/#s3b");
   await expect(page.locator("#s3b")).toBeVisible();
-  await expect(main.getByRole("link",{name:"选套餐"})).toHaveAttribute("aria-current","page");
+  await expect(main.getByRole("link",{name:"价格与额度"})).toHaveAttribute("aria-current","page");
 });
 
 for (const width of [1024, 1280]) {
@@ -147,7 +148,7 @@ for (const width of [375, 1280]) {
     await card.locator(".qc-details > summary").click();
     await expect(bench).toBeVisible();
     await expect(bench.locator("li").first()).toContainText(/第 \d+\/\d+ 名/);
-    await expect(bench).toContainText("不参与推荐排序");
+    await expect(bench).toContainText("不跨榜合成总分");
     const fits = await card.evaluate((el) => {
       const box = el.getBoundingClientRect(), inner = /** @type {HTMLElement} */ (el.querySelector(".qc-bench")).getBoundingClientRect();
       return inner.left >= box.left - 1 && inner.right <= box.right + 1 && el.scrollWidth <= el.clientWidth + 1;
@@ -155,7 +156,7 @@ for (const width of [375, 1280]) {
     expect(fits).toBe(true);
     const widths = await page.evaluate(() => ({ doc:document.documentElement.scrollWidth, viewport:window.innerWidth }));
     expect(widths.doc).toBeLessThanOrEqual(widths.viewport + 1);
-    await bench.getByRole("link", { name:"查看评测" }).click();
+    await bench.getByRole("link", { name:/查看.*评测/ }).click();
     await expect(page).toHaveURL(/#benchmarks$/);
     await expect(page.locator("#publicBenchmarkBody tr").first()).toBeVisible();
   });

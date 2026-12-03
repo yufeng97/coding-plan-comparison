@@ -12,6 +12,10 @@
 }
 .dyn-date.is-checked { color: var(--faint); border-style: dashed; }
 .dyn-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dyn-heading { margin: 0 0 10px; font-size: 15px; color: var(--ink); }
+.dyn-title { display: block; margin: 3px 0; color: var(--ink); }
+.dyn-price-note { display: inline-block; margin-inline-start: 0.5em; color: var(--gold); font-weight: 600; }
+.method-box .dynamics-list { padding: 0; }
 .dyn-src { display: inline-block; margin-left: 8px; font: 600 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
 .dyn-src:hover { color: var(--accent); }
 
@@ -34,16 +38,23 @@
 .uncertain-list li { padding-left: 18px; position: relative; }
 .uncertain-list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 
-/* ---------- 首屏补充说明 ---------- */
-.hero-details { margin-top: 14px; }
+/* ---------- 首屏补充说明与最新动态速览 ---------- */
+.hero-details { margin-top: 12px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; }
+.hero-news-pill {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--panel); color: var(--text); font-size: 12.5px; text-decoration: none;
+  transition: border-color .18s, background-color .18s;
+}
+.hero-news-pill:hover { border-color: var(--accent-2); background: var(--hover); text-decoration: none; }
+.hero-news-tag { flex-shrink: 0; padding: 1px 6px; border-radius: 4px; background: var(--brand-soft); color: var(--ink); font-size: 11px; font-weight: 700; }
+.hero-news-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 44ch; }
+.hero-news-more { flex-shrink: 0; color: var(--accent); font-weight: 600; font-size: 12px; }
 .hero-details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
 
 @media (min-width: 701px) {
   .hero-details > summary { color: var(--faint); }
-}
-
-@media (max-width: 700px) {
-  .hero .prompt-mark { display: none; }
 }
 
 /* 动态时间线的状态标记 */

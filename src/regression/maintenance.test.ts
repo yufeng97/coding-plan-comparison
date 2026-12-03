@@ -191,7 +191,7 @@ test("贡献者任务筛选跨辅助标签保留，不存在的工具、模型�
   const page = await openPage({ url: "/#benchmarks" }), app = page.runtime;
   app.benchmarkFilter.task = "csv-export";
   app.refreshOptionalViews("benchmark");
-  page.fire(page.anchor("#updates"), "click");
+  page.fire(page.anchor("#dynamics"), "click");
   await page.settle();
   page.fire(page.anchor("#benchmarks"), "click");
   await page.settle();

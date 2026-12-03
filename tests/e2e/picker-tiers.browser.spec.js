@@ -31,13 +31,11 @@ for (const width of [375, 1280]) {
     await page.goto("/?budget=any&region=cn&tool=claude&task=hard");
     const main = page.locator("#quickGrid > .quick-card").first();
     await expect(main.locator(".qc-plan")).toContainText("GLM Coding V3 Max");
-    await expect(main.locator(".qc-reasons")).toContainText("Claude Code 兼容接入");
     const own = page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0004"])');
-    await expect(own.locator(".qc-title-label")).toHaveText("Anthropic 国际参考");
+    await expect(own.locator(".qc-title-label")).toContainText("工具原生官方");
     await expect(own.locator(".qc-value")).toContainText("$200");
     await expect(own.locator(".qc-plan")).toContainText(/Ultra.*Max 20x/i);
-    await expect(own.locator(".qc-reasons")).toContainText(/地区.*(?:不符|仅供参考)|地区外/);
-    await expect(own.locator(".qc-reasons")).toContainText(/验证/);
+    await expect(own.locator(".qc-conditions")).toContainText(/不在当前地区筛选内/);
     await expect(own.locator(".qc-tiers")).toBeHidden();
     await own.locator(".qc-details > summary").click();
     await expect(own.locator(".qc-tiers")).toBeVisible();
@@ -52,17 +50,16 @@ for (const width of [375, 1280]) {
       expect(await element.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const budget = page.locator('#picker [data-pick="budget"]');
-    await budget.getByRole("radio", { name:"≤ ¥500", exact:true }).click();
+    const budget = page.locator("#pickerBudget");
+    await budget.selectOption("500");
     const affordable = page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0002"])');
     await expect(affordable.locator(".qc-value")).toContainText("$20");
-    await expect(affordable.locator(".qc-reasons")).toContainText(/预算内|符合预算/);
-    await expect(affordable.locator(".qc-reasons")).toContainText(/地区.*(?:不符|仅供参考)|地区外/);
-    await expect(affordable.locator(".qc-title-label")).toHaveText("Anthropic 国际参考");
+    await expect(affordable.locator(".qc-conditions")).toContainText(/不在当前地区筛选内/);
+    await expect(affordable.locator(".qc-title-label")).toContainText("工具原生官方");
     await expect(page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0004"])')).toHaveCount(0);
     await expect(page).toHaveURL((url) => url.searchParams.get("budget") === "500"
       && url.searchParams.get("tool") === "claude" && (url.searchParams.get("region") || "cn") === "cn");
-    await expect(page.locator('#picker [data-pick="region"] [data-value="cn"]')).toHaveAttribute("aria-checked", "true");
+    await expect(page.locator("#pickerRegion")).toHaveValue("cn");
     await page.reload();
     await expect(page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0002"]) .qc-value')).toContainText("$20");
   });
@@ -74,7 +71,6 @@ for (const width of [375, 1280]) {
     const own = page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0215"])');
     await expect(own.locator(".qc-reasons")).toContainText("复杂任务模型在按量池");
     await expect(own.locator(".qc-reasons")).not.toContainText("没有匹配");
-    await expect(own.locator(".qc-bench")).toHaveCount(0);
     await expect(own.locator(".qc-actions")).toBeVisible();
     await expect(own.locator(".qc-primary")).toBeVisible();
     const payment = own.locator(":scope > .qc-payment-summary");

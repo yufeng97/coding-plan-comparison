@@ -352,4 +352,25 @@ export function splitModelAccess(text: string | null | undefined) {
     return { included: String(text || ""), metered: "" };
 }
 
+/** 套餐当前有效附赠模型文本：统一剥离已过期下线条款、已从目录移除条款、免费档里的付费档专属条款及按量另付部分。 */
+export function activeIncludedModelText(p: Pick<Plan, "models"> & Partial<Plan>) {
+    const raw = resolvedField(p as Plan, "models");
+    /* 仅某速度/预览模式（如 fast）下线的括号说明，不否定基础模型本身。 */
+    const noModeNotes = raw.replace(/[（(]\s*(?:fast|standard|ultrafast|turbo|preview)\b[^）)]*[）)]/gi, "");
+    const withoutItemSunsets = noModeNotes.replace(
+        /[^。；;、，,]+?[（(][^）)]*(?:已)?于\s*(\d{4}-\d{2}-\d{2})\s*(?:结束|停止|下线|终止|到期)[^）)]*[）)]/g,
+        (m, date) => (date < META.updated ? "" : m),
+    );
+    const active = withoutItemSunsets
+        .split(/(?<=[。；;])/)
+        .filter((clause) => {
+            if (/已(?:从目录)?移除/.test(clause)) return false;
+            if (p.priceM === 0 && /付费(?:档|版)(?:另含|包含|提供)/.test(clause)) return false;
+            const m = clause.match(/(?:的免费访问计划|访问计划|免费访问|免费额度|支持)?(?:已)?于\s*(\d{4}-\d{2}-\d{2})\s*(?:结束|停止|下线|终止|到期)/);
+            return !(m && m[1] < META.updated);
+        })
+        .join("");
+    return splitModelAccess(active).included;
+}
+
 export function freeKind(p: Plan) { return hasIncludedModelQuota(p) ? "included" : "byok"; }

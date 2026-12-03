@@ -1,5 +1,5 @@
 import { findPlanReference, PLANS, resolvedField, hasOwnClient, isPriceConfirmed, isRelay, isRetiredPlan, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, matchModelRoles } from '../../generated/catalog';
-import { splitModelAccess, METRICS_ALL, escRe, type MetricRow } from '../core';
+import { activeIncludedModelText, splitModelAccess, METRICS_ALL, escRe, type MetricRow } from '../core';
 import { computeMetrics, TOKENS_PER_REQ, type MetricsResult } from '../metrics';
 import { provenance } from '../provenance';
 
@@ -152,7 +152,9 @@ export function modelRoleAccess(p: Plan | null | undefined, seen: Set<Plan> = ne
     const inherited = base ? modelRoleAccess(base, stack) : { included: [], metered: [] };
     const local = Array.isArray(p.modelIncludes) ? p.modelIncludes.join("、")
         : p.modelBaseRef != null ? p.models : modelTextForRoles(p);
-    const access = splitModelAccess(local);
+    const access = Array.isArray(p.modelIncludes) || p.modelBaseRef != null
+        ? splitModelAccess(local)
+        : { included: activeIncludedModelText(p), metered: splitModelAccess(local).metered };
     const excluded = p.modelExcludes || [];
     const merge = (previous: ModelRole[], text: string) => [...new Map(previous.concat(matchModelRoles(text)).map((r) => [r.id, r])).values()]
         .filter((r) => !excluded.some((name) => r.re.test(name)));

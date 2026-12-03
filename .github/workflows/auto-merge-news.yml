@@ -34,11 +34,12 @@ jobs:
       contents: read
     outputs:
       eligible: ${{ steps.scope.outputs.eligible }}
+      tested_tree: ${{ steps.scope.outputs.tested_tree }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - name: 检查改动是否严格落在纯新闻 JSON 白名单内
         id: scope
@@ -46,7 +47,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
+          git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
           if [ ! -s "$RUNNER_TEMP/changed.txt" ]; then
             echo "eligible=false" >> "$GITHUB_OUTPUT"
             echo "无文件变更，跳过自动新闻合并"
@@ -57,10 +58,10 @@ jobs:
             echo "包含纯新闻 JSON 白名单之外的文件，走人工审核流程"
             exit 0
           fi
-          if git diff --summary "$BASE_SHA" "$HEAD_SHA" | grep -E "mode 120000|mode 160000"; then
-            echo "::error::补丁含符号链接或子模块，拒绝自动合并"
-            exit 1
-          fi
+          for path in data/news/{curated,decisions}.json; do
+            test "$(git ls-tree HEAD -- "$path" | cut -d' ' -f1)" = 100644 || { echo "::error::$path 须为普通 JSON 文件"; exit 1; }
+          done
+          echo "tested_tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
           echo "eligible=true" >> "$GITHUB_OUTPUT"
           echo "符合纯新闻白名单："
           cat "$RUNNER_TEMP/changed.txt"
@@ -86,7 +87,7 @@ jobs:
       contents: read
     uses: ./.github/workflows/ci.yml
     with:
-      ref: ${{ github.event.pull_request.head.sha }}
+      ref: ${{ github.sha }}
 
   merge:
     name: 自动合入精选新闻到 main
@@ -95,47 +96,71 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      actions: write
       contents: write
       pull-requests: write
-      statuses: write
     outputs:
       merge_sha: ${{ steps.merge.outputs.merge_sha }}
+      verify_again: ${{ steps.merge.outputs.verify_again }}
     steps:
-      - name: 再次核对文件白名单、自动 Squash 合并并触发 main 发布
+      - name: 核对 PR 状态、文件白名单与 Squash 合并结果
         id: merge
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TESTED_TREE: ${{ needs.gate.outputs.tested_tree }}
         run: |
-          actual_head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')
-          if [ "$actual_head" != "$HEAD_SHA" ]; then
-            echo "::notice::PR 在校验期间已有新提交，跳过本次合并"
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
+          if ! jq -e --arg head "$HEAD_SHA" '.head.sha == $head and .base.ref == "main" and (.draft | not) and (.state == "open" or .merged)' <<< "$pr" > /dev/null; then
+            echo "::notice::PR 已更新、关闭或转为草稿，跳过本次合并"
             exit 0
           fi
-          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename' > "$RUNNER_TEMP/api-files.txt"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[] | .filename, (.previous_filename // empty)' > "$RUNNER_TEMP/api-files.txt"
           if [ ! -s "$RUNNER_TEMP/api-files.txt" ] || grep -Ev "$NEWS_ONLY_PATHS" "$RUNNER_TEMP/api-files.txt"; then
             echo "::error::合并前二次核对发现白名单外文件，拒绝自动合并"
             exit 1
           fi
-          if result=$(gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA" 2>&1); then
-            echo "$result"
-          else
-            echo "::warning title=未能自动合并精选新闻 PR::$result"
-            echo "请在仓库 Settings → Actions → General 确认允许工作流读写 PR，或手动点击合并。" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+          if [ "$(jq -r '.merged' <<< "$pr")" != true ]; then
+            gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA"
           fi
-          merge_sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.merge_commit_sha // empty')
+          merge_sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq 'select(.merged) | .merge_commit_sha // empty')
           if [[ ! "$merge_sha" =~ ^[0-9a-f]{40}$ ]]; then
             echo "::error::无法读取合并后的提交 SHA"
             exit 1
           fi
-          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$merge_sha" -f state=success -f context=daily-data/full-ci \
+          merged_tree=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merge_sha" --jq '.tree.sha')
+          echo "merge_sha=$merge_sha" >> "$GITHUB_OUTPUT"
+          if [ "$merged_tree" != "$TESTED_TREE" ]; then echo "verify_again=true" >> "$GITHUB_OUTPUT"; fi
+
+  verify-merged:
+    needs: merge
+    if: needs.merge.outputs.verify_again == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.merge.outputs.merge_sha }}
+
+  publish:
+    needs: [merge, verify-merged]
+    if: >-
+      ${{ !cancelled() && needs.merge.result == 'success' && needs.merge.outputs.merge_sha != '' &&
+      (needs.verify-merged.result == 'success' || (needs.merge.outputs.verify_again != 'true' && needs.verify-merged.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      statuses: write
+    steps:
+      - name: 为已验证的合并提交登记 CI 并触发发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_SHA: ${{ needs.merge.outputs.merge_sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$MERGE_SHA" -f state=success -f context=daily-data/full-ci \
             -f description="精选新闻自动合入：已通过路径门禁、URL 核验与完整 CI" -f target_url="$RUN_URL" > /dev/null
           # 不在 pull_request 上下文中直接调用 deploy.yml（会被 github-pages 的 main 分支保护规则拒绝），
           # 而是通过 workflow_dispatch 触发 main 分支的 pages.yml（其已校验 daily-data/full-ci 状态并复用 site-deploy 队列）。
-          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
-          echo "merge_sha=$merge_sha" >> "$GITHUB_OUTPUT"
-          echo "精选新闻 PR #${PR_NUMBER} 已自动合并到 main：\`$merge_sha\`，并已触发 \`pages.yml\` 发布。" >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f sha="$MERGE_SHA"
+          echo "已为通过完整 CI 的提交 \`$MERGE_SHA\` 触发 main 发布。" >> "$GITHUB_STEP_SUMMARY"

@@ -1,8 +1,8 @@
 import { findPlanReference } from '../generated/catalog';
 import { rankVendorValues } from '../domain/rank';
 import { tableVendors } from '../domain/core';
-import { pickerState, personalState, tableState, metricsState, rankState, cmpState, calcState, PERSONAL_DEFAULT_LIMIT, APP_DEFAULTS, boundedSearch, MODEL_FILTER_VALUES, CMP_MAX } from '../state/app';
-import { validCalcValue, type CalcState } from '../domain/workload';
+import { pickerState, personalState, tableState, metricsState, rankState, cmpState, calcState, calcUiState, PERSONAL_DEFAULT_LIMIT, APP_DEFAULTS, boundedSearch, MODEL_FILTER_VALUES, CMP_MAX } from '../state/app';
+import { CALC_DEFAULT_MODEL, validCalcValue, type CalcState } from '../domain/workload';
 
 /** 对象中取值为字符串的字段名。 */
 type StringField<T> = { [K in keyof T]: T[K] extends string ? K : never }[keyof T];
@@ -52,6 +52,7 @@ export const URL_KEYS: Record<string, () => string> = {
     billing: () => pickerState.billing,
     priority: () => pickerState.priority,
     mainland: () => pickerState.mainland || "all",
+    proto: () => pickerState.protocol || "deepswe-v1-1",
     papply: () => personalState.fromPicker ? "1" : "0",
     tapply: () => tableState.fromPicker ? "1" : "0",
     mapply: () => metricsState.fromPicker ? "1" : "0",
@@ -90,6 +91,7 @@ export const URL_KEYS: Record<string, () => string> = {
     ccacheprice: () => calcState.cachePrice,
     cbudget: () => calcState.budget,
     cscenario: () => calcState.scenario,
+    cusage: () => calcUiState.usage,
 };
 
 export const URL_DEFAULTS: Record<string, string> = Object.fromEntries(Object.entries(URL_KEYS).map(([k, get]) => [k, get()]));
@@ -102,6 +104,7 @@ export const URL_VALID = {
     billing: new Set(["M", "A", "Y"]),
     priority: new Set(["quota", "ability", "price"]),
     mainland: new Set(["all", "usable"]),
+    proto: new Set(["deepswe-v1-1", "cursorbench-4-1"]),
     pcat: new Set(["all", "official", "tool", "cloud"]),
     pregion: new Set(["all", "cn", "intl"]),
     pbilling: new Set(["M", "Y"]),
@@ -130,11 +133,21 @@ export function applyUrlState(search: string = location.search) {
     Object.assign(calcState, APP_DEFAULTS.calc);
     cmpState.items = [];
     const p = new URLSearchParams(search);
+    const usage = p.get("cusage");
+    calcUiState.usage = usage === "input" || usage === "example" || usage === "mixed" || usage === "unknown" ? usage : "";
+    calcUiState.feedback = "";
     for (const key of Object.keys(calcState) as (keyof CalcState)[]) {
         const v = p.get("c" + key.toLowerCase());
         if (v != null && validCalcValue(key, v))
             calcState[key] = v;
     }
+    // 旧计算链接省略的模型是固定牌价。新链接用 auto 区分跟随推荐的工作量。
+    if (!p.has("cmodel") && (Object.keys(calcState) as (keyof CalcState)[]).some(key =>
+        p.has("c" + key.toLowerCase()) && validCalcValue(key, p.get("c" + key.toLowerCase())!))) {
+        calcState.model = CALC_DEFAULT_MODEL;
+    }
+    if (calcState.model && !p.has("cbudget")) calcState.budget = "200";
+    if (!calcState.model) calcState.cachePrice = "";
     const pick = <T extends object>(param: string, valid: Set<string>, target: T, key: StringField<T>) => {
         const v = p.get(param);
         if (v != null && valid.has(v))
@@ -149,6 +162,7 @@ export function applyUrlState(search: string = location.search) {
     const mainland = p.get("mainland");
     if (mainland != null && URL_VALID.mainland.has(mainland))
         pickerState.mainland = mainland;
+    pick("proto", URL_VALID.proto, pickerState, "protocol");
     personalState.fromPicker = p.get("papply") === "1";
     tableState.fromPicker = p.get("tapply") === "1";
     metricsState.fromPicker = p.get("mapply") === "1";
@@ -225,6 +239,9 @@ export function appQueryString() {
         if (v !== String(URL_DEFAULTS[k]) && v !== "")
             p.set(k, v);
     }
+    if (!calcState.model && (calcUiState.usage || (Object.keys(calcState) as (keyof CalcState)[]).some(key => p.has("c" + key.toLowerCase()))))
+        p.set("cmodel", "auto");
+    if (calcState.model && !calcState.budget) p.set("cbudget", "auto");
     return p.toString();
 }
 

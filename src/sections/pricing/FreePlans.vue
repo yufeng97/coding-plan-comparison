@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { isFreeCodingEntry, META, PLANS, priceCheckOf, resolvedField } from "@generated/catalog";
 import { freeKind, planBadges, planPriceLabel, planSearchBlob, planTitle, REGION_LABEL, safeLink, searchMatcher, trunc } from "@domain/core";
 import { boundedSearch } from "@state/app";
@@ -11,6 +11,11 @@ import CompareButton from "../../components/CompareButton.vue";
 import PlanBadges from "../../components/PlanBadges.vue";
 import WatchButton from "../../components/WatchButton.vue";
 const state = freeState;
+const search = ref<HTMLInputElement | null>(null);
+function resetFilters() {
+  Object.assign(state, { region: "all", kind: "all", q: "" });
+  search.value?.focus();
+}
 const regions = [["all", "全部地区"], ["cn", "国内"], ["intl", "国际"]] as const;
 const kinds = [["all", "全部类型"], ["included", "含免费推理"], ["byok", "平台免费，推理另计"]] as const;
 const all = computed(() => PLANS.filter(isFreeCodingEntry));
@@ -28,11 +33,11 @@ function showDetails(id: string, event: MouseEvent) {
   <div class="controls free-controls">
     <ChipRadioGroup id="chipFreeRegion" class="chip-group" label="免费入口地区" data-key="free-region" :options="regions" :model-value="state.region" @select="state.region = $event" />
     <ChipRadioGroup id="chipFreeKind" class="chip-group" label="免费类型" data-key="free-kind" :options="kinds" :model-value="state.kind" @select="state.kind = $event" />
-    <input type="search" class="search-input free-search" id="freeSearch" aria-label="搜索免费入口" placeholder="搜索厂商 / 模型 / 工具…" :value="state.q" @input="state.q = boundedSearch(targetValue($event))">
+    <input ref="search" type="search" class="search-input free-search" id="freeSearch" aria-label="搜索免费入口" placeholder="搜索厂商 / 模型 / 工具…" :value="state.q" @input="state.q = boundedSearch(targetValue($event))">
     <span class="table-count" id="freeCount" role="status" aria-live="polite">显示 {{ rows.length }} / {{ all.length }} 个免费入口</span>
   </div>
   <div class="free-grid" id="freeGrid">
-    <p v-if="!rows.length" class="chart-empty">没有符合条件的免费入口，可以切换地区、类型或清空搜索词。</p>
+    <p v-if="!rows.length" class="chart-empty">没有符合条件的免费入口。<button type="button" class="chip" @click="resetFilters">清除筛选，查看全部</button></p>
     <div v-for="plan in rows" :key="plan.id" class="free-card">
       <div class="fc-head"><span class="fc-vendor">{{ plan.vendor }}</span><span class="fc-region">{{ REGION_LABEL[plan.region] || "" }}</span></div>
       <div class="fc-plan">{{ plan.plan }}</div><div class="fc-cost">{{ planPriceLabel(plan) }}</div>

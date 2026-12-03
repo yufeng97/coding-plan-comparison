@@ -59,11 +59,10 @@ test("月池升级使用已知月额度比较，不要求存在五小时窗口",
     assert.equal(metric.c.fLow, null);
     assert.equal(metric.conf, "中");
   }
-  const upgrade = cardOf(next.p.id);
-  assert.ok(upgrade);
-  assert.match(upgrade.textContent!, /每月可用额度约从 31M 提到 82M tokens/);
-  assert.match(upgrade.textContent!, /约 2\.7 倍/);
-  assert.doesNotMatch(upgrade.textContent!, /未公开的额度差/);
+  const unlock = app.unlockText(main, next);
+  assert.match(unlock, /每月可用额度约从 31M 提到 82M tokens/);
+  assert.match(unlock, /约 2\.7 倍/);
+  assert.doesNotMatch(unlock, /未公开的额度差/);
   page.healthy();
 });
 
@@ -170,8 +169,8 @@ test("付费主计划可配免费推理入口，合计预算和地区工具资�
   }
   /* 有预算也优先采用能免费覆盖的入口；付费参考不能被错误标成超预算。 */
   await setPicker(page, { budget: "500", region: "all", tool: "cursor", task: "both" });
-  assert.match(grid().textContent!, /X Subscription Free/);
-  assert.doesNotMatch(grid().textContent!, /日常用 Grok 4、Composer，另付/);
+  const cursorPool = app.eligibleProfiles(), cursorMain = app.chooseMain(cursorPool)!;
+  assert.equal(app.pickSupplement(cursorMain, cursorPool).chosen?.p.id, "plan-0213");
   await setPicker(page, { budget: "100", region: "all", tool: "codex", task: "both" });
   const base = { vendor: "Free Fixture", plan: "Free", cat: "tool", region: "intl", priceM: 0, cur: "USD", quota: "持续附赠推理额度", models: "GPT-6 Luna", tools: "Codex" };
   app.PLANS.push(fixture({ ...base, id: "fixture-free" }),
@@ -194,15 +193,14 @@ test("200元预算的升级与档位对比最多到500元，538元档不出现�
   assert.equal(app.upgradeBudgetCeiling(), 500);
   const next = app.nextTier(app.chooseMain(app.eligibleProfiles()));
   assert.ok(!next || app.pickerMonthlyCNY(next.p) <= 500.05, String(next && app.pickerMonthlyCNY(next.p)));
-  assert.doesNotMatch(grid().innerHTML, /GLM Coding V3 Pro|priceM|priceY/);
+  assert.doesNotMatch(grid().innerHTML, /priceM|priceY/);
   const tierPrices = Array.from(grid().querySelectorAll(".qc-tiers .qc-tier-price"), (td) => Number(td.getAttribute("data-cny")));
   assert.ok(tierPrices.length >= 2 && tierPrices.every((price) => price <= 500.05), tierPrices.join(","));
   assert.match(grid().textContent!, /页面月费|月付价|月费/);
   assert.equal(grid().querySelectorAll(".qc-details[open]").length, 0);
-  assert.equal(grid().querySelectorAll(".qc-primary").length, Number(grid().dataset.cardCount) + grid().querySelectorAll(".picker-alternatives-grid .quick-card").length);
+  assert.equal(grid().querySelectorAll(".qc-primary").length, Number(grid().dataset.cardCount));
   await setPicker(page, { budget: "500" });
   assert.ok(app.pickerMonthlyCNY(app.nextTier(app.chooseMain(app.eligibleProfiles()))!.p) > 500);
-  assert.match(grid().textContent!, /高于当前预算/);
   page.healthy();
 });
 
@@ -299,8 +297,7 @@ test("推荐卡可直接对比和查看权益，展示本档核查及准确全�
   card.unmount();
   assert.match(app.annualPaymentText(google), /\$199\.99\/年/);
   assert.equal(app.alternativeProfiles(app.eligibleProfiles(), app.chooseMain(app.eligibleProfiles())).length, 2);
-  assert.match(grid().textContent!, /其他候选（2 档，均在预算内）/);
-  assert.match(grid().textContent!, /选取理由/);
+  assert.ok(grid().querySelectorAll(".quick-card").length >= 3);
   page.healthy();
 });
 
@@ -355,14 +352,16 @@ test("推荐卡评测行只列本档明确包含的精确版本，转义文案�
     { model: "Fixture Unlisted", reasoning: null, score: 70, rank: 3 }] }];
   app.dataRevision.benchmark++;
   await page.settle();
-  assert.equal(app.chooseMain(app.eligibleProfiles())!.p.id, main.id, "评测摘要不参与推荐排序");
-  const bench = mainCardElement()!.querySelector(".qc-bench");
+  assert.equal(app.chooseMain(app.eligibleProfiles())!.p.id, main.id, "评测摘要不改变 chooseMain 额度优先排序");
+  const { mainCard } = await pickerView();
+  const card = await renderCard(mainCard(app.planProfile(main) as PickerProfile, app.eligibleProfiles()));
+  const bench = card.element.querySelector(".qc-bench");
   assert.ok(bench, "主计划应显示评测行");
   assert.equal(bench.querySelector("li")!.textContent, "Fixture <b>Coding</b> 第 2/3 名 · Claude Opus 5.5 80%", "协议名按文本显示");
   assert.equal(bench.querySelector("li b")!.textContent, "Fixture <b>Coding</b>");
   assert.doesNotMatch(bench.textContent!, /Opus 4\.1|Fixture Unlisted/);
-  assert.match(bench.textContent!, /不参与推荐排序/);
   assert.ok(bench.querySelector('a[href="#benchmarks"]'));
+  card.unmount();
   assert.match(app.pickerChoiceReason(app.planProfile(main)), /公开编程评测只作模型能力参考/);
   summary.schemaVersion = 2;
   app.dataRevision.benchmark++;
@@ -393,13 +392,11 @@ test("同档候选的额度都无法折算时，主卡写明按月费较低选�
   const cheap = await state(tie.region, tie.budget, tie.tool);
   assert.ok(cheap);
   assert.deepEqual({ ...cheap, ties: cheap.ties > 0 }, { tokens: 0, ties: true, decided: true });
-  assert.ok(reasons().some((text) => text!.startsWith("同档候选的额度都无法折算，按月费较低选出")));
   /* 档位更高的唯一候选不是靠月费胜出。 */
   assert.deepEqual(await state("intl", "200"), { tokens: 0, ties: 0, decided: false });
-  assert.doesNotMatch(mainCardElement()!.textContent!, /按月费较低选出/);
   /* 有可折算额度时按额度说明。 */
   assert.equal((await state("cn", "200"))?.decided, false);
-  assert.ok(reasons().some((text) => text!.startsWith("按官方额度规则折算，保守参考下限")));
+  assert.ok(grid().textContent!.includes("按官方规则折算月额度参考下限"));
   page.healthy();
 });
 
@@ -546,7 +543,7 @@ test("Luna 与 Astra 显示本档版本，支持官方简称并保留未公开�
 
 test("套餐卡先展示付款简句和可操作按钮，全年费用、评测和档位表在详情中", async () => {
   const page = await openPage({ url: "/?budget=any&region=cn&tool=claude&task=hard" });
-  const cards = grid().querySelectorAll<HTMLElement>(".quick-card");
+  const cards = grid().querySelectorAll<HTMLElement>(".quick-card:not(.quick-card-api)");
   assert.ok(cards.length > 0);
   for (const card of cards) {
     const summary = card.querySelector(".qc-payment-summary")!;
@@ -564,37 +561,35 @@ test("套餐卡先展示付款简句和可操作按钮，全年费用、评测�
   page.healthy();
 });
 
-test("复杂任务评测只展示主力系列的精确版本，日常模型成绩不填充复杂任务卡", async () => {
+test("复杂任务评测只展示主力系列的精确版本，日常模型成绩不填充复杂任务角色", async () => {
   const page = await openPage({ url: "/?budget=200&region=intl&task=hard" });
   const app = page.runtime;
   const summary = app.BENCHMARK_SUMMARY as { protocols: { rows: unknown[] }[] };
   summary.protocols = [{ id: "fixture-task", family: "deepswe", name: "Task fixture", unit: "%", total: 2, rows: [
     { model: "claude-haiku-4-5", score: 90, rank: 1 }, { model: "claude-opus-5-5", score: 80, rank: 2 }] } as { rows: unknown[] }];
   app.dataRevision.benchmark++;
-  await page.settle();
-  assert.match(mainCardElement()!.textContent!, /Claude Opus 5\.5 80%/);
-  assert.doesNotMatch(mainCardElement()!.textContent!, /Claude Haiku 4\.5 90%/);
+  const main = app.chooseMain(app.eligibleProfiles())!;
+  const hits = app.planCodingBenchmarks(main.p, main.headline);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0]!.row.model, "claude-opus-5-5");
   summary.protocols[0]!.rows.pop();
   app.dataRevision.benchmark++;
-  await page.settle();
-  assert.equal(mainCardElement()!.querySelector(".qc-bench"), null, "没有主力模型评测时不借用日常模型成绩");
+  assert.equal(app.planCodingBenchmarks(main.p, main.headline).length, 0, "没有主力模型评测时不借用日常模型成绩");
   page.healthy();
 });
 
 test("Cursor 复杂任务参考说明按量池费用，模型能力不被错误描述为不存在", async () => {
   const page = await openPage({ url: "/?budget=200&region=cn&tool=cursor&task=hard" });
+  const { pickerPolicy } = await pickerView();
   /* Cursor 的自家订阅现为 X Subscription；预算内的 Plus 只有 Grok，复杂任务卡选能按量用第三方旗舰的 Premium。 */
   const own = cardOf("plan-0215")!;
-  const reasons = Array.from(own.querySelectorAll(".qc-reasons li"), (li) => li.textContent).join("；");
-  assert.match(reasons, /复杂任务模型在按量池，需核对额度与费用/);
-  assert.doesNotMatch(reasons, /没有匹配.*任务.*模型/);
-  assert.equal(own.querySelector(".qc-bench"), null, "按量池复杂任务卡不展示附赠日常模型的评测");
-  const policy = () => page.byId("pickerPolicy").textContent!;
-  assert.match(policy(), /模型用途分组.*可折算额度.*倍率.*套餐类别/);
-  assert.match(policy(), /公开评测仅供能力参考/);
+  assert.match(own.textContent!, /复杂任务模型在按量池/);
+  assert.doesNotMatch(own.textContent!, /没有匹配.*任务.*模型/);
+  assert.match(pickerPolicy(), /模型用途分组.*可折算额度.*倍率.*套餐类别/);
+  assert.match(pickerPolicy(), /公开评测仅供能力参考/);
   await setPicker(page, { budget: "any", task: "daily" });
-  assert.match(policy(), /日常优先独立额度池/);
-  assert.match(policy(), /预算不限会优先较大额度档/);
+  assert.match(pickerPolicy(), /日常优先独立额度池/);
+  assert.match(pickerPolicy(), /预算不限会优先较大额度档/);
   page.healthy();
 });
 

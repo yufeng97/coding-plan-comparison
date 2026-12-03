@@ -5,18 +5,21 @@ import { fmtTok } from "@domain/metrics";
 import { fmtCalcCNY } from "@domain/workload";
 import { calcState } from "@state/app";
 import { priceLine } from "@state/picker";
-import { usageCoverageRows } from "@app/calculator";
+import { usageCoverageRows, usageReferenceRows } from "@app/calculator";
 import { showPlanDetails } from "@app/plan-details";
 import CompareButton from "../../components/CompareButton.vue";
 const props = defineProps<{ monthlyM: number }>();
 const expanded = ref(false);
 const rows = computed(() => usageCoverageRows(props.monthlyM));
+const refRows = computed(() => usageReferenceRows(props.monthlyM));
 const visibleRows = computed(() => expanded.value ? rows.value : rows.value.slice(0, 5));
-const basis = computed(() => `Credits 月池按当前输入 ${calcState.input}%、缓存 ${calcState.cache}% 和该模型的官方单价折算；其他额度标为页面基准参考，仍按 80% 输入、95% 缓存，只作量级对照。`);
+const basis = computed(() => `Credits 月池按当前输入 ${calcState.input}%、缓存 ${calcState.cache}% 和官方单价重算；仅核对月总量，不保证不触发 5 小时/周窗口限流或共享池竞争。`);
 function saving(api: number | null, quote: number) {
-  return api == null ? "—" : api > quote
-    ? `约 ${fmtCalcCNY(api)}，订阅每月省约 ${fmtCalcCNY(api - quote)}`
-    : `约 ${fmtCalcCNY(api)}，按量更省`;
+  if (api == null) return "—";
+  const difference = api - quote;
+  const comparison = Math.abs(difference) < 0.005 ? "两者月费相当"
+    : `${difference > 0 ? "订阅" : "按量"}每月省约 ${fmtCalcCNY(Math.abs(difference))}`;
+  return `约 ${fmtCalcCNY(api)}，${comparison}`;
 }
 function showDetails(id: string, event: MouseEvent) {
   showPlanDetails(id, event.currentTarget as HTMLElement);
@@ -24,8 +27,8 @@ function showDetails(id: string, event: MouseEvent) {
 </script>
 <template>
   <div class="usage-coverage">
-    <h3>套餐额度对照<template v-if="rows.length">（{{ rows.length }} 档<template v-if="rows.length > 5 && !expanded">，列前 5</template>）</template></h3>
-    <p v-if="!rows.length">按当前地区与工具，没有套餐的月额度折算或基准参考下限不低于约 {{ fmtTok(monthlyM) }} tokens/月。可以减少用量假设，或按上方 API 按量费用估算。{{ basis }}</p>
+    <h3>套餐额度对照（含其他模型）<template v-if="rows.length"> · {{ rows.length }} 档<template v-if="rows.length > 5 && !expanded">，列前 5</template></template></h3>
+    <p v-if="!rows.length">按当前地区、工具与付款方式，没有找到参考月额度能覆盖 {{ fmtTok(monthlyM) }} tokens 的套餐。可查看上方 API 月费，或<a href="#quick">调整选购条件</a>。{{ basis }}</p>
     <template v-else>
       <div class="table-wrap" tabindex="0" role="region" aria-label="套餐额度对照，可横向滚动"><table class="mini-table usage-coverage-table">
         <caption class="sr-only">月额度折算或基准参考下限不低于约 {{ fmtTok(monthlyM) }} tokens/月的套餐</caption>
@@ -37,5 +40,15 @@ function showDetails(id: string, event: MouseEvent) {
       <button v-if="rows.length > 5" id="usageCoverageToggle" type="button" class="chip usage-coverage-toggle" :aria-expanded="expanded" @click="expanded = !expanded">{{ expanded ? "收起至前 5 档" : `展开全部 ${rows.length} 档` }}</button>
       <p class="maintenance-meta">沿用帮我选的地区、工具和付款方式；只统计套餐明确包含模型的官方或中置信折算额度，第三方、请求次数估算和模拟对照不列入。不同模型的 token 不等价，参考额度不保证可用量。「订阅回本点」指同模型按量费用追平月费所需的用量。{{ basis }}</p>
     </template>
+    <details v-if="refRows.length" class="method-box usage-reference-box">
+      <summary>页面固定基准参考（{{ refRows.length }} 档 · 与当前用量结构不同）</summary>
+      <p class="maintenance-meta">页面基准为 80% 输入、95% 缓存；按请求数折算的档位还假设每次 20K tokens。你当前为 {{ calcState.input }}% 输入、{{ calcState.cache }}% 缓存，每次 {{ calcState.tokens }} tokens。下列档位缺少按当前条件重算的依据。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="页面基准参考套餐，可横向滚动"><table class="mini-table usage-coverage-table">
+        <thead><tr><th scope="col">套餐</th><th scope="col">模型</th><th scope="col">所选付款月均</th><th scope="col">80%/95% 基准参考</th><th scope="col">同模型按量</th></tr></thead>
+        <tbody><tr v-for="row in refRows" :key="row.p.id">
+          <th scope="row" data-label="套餐">{{ planTitle(row.p) }}</th><td data-label="模型">{{ displayModelName(row.m.model) }}</td><td data-label="所选付款月均">{{ priceLine(row.p) }}</td><td data-label="80%/95% 基准参考">{{ fmtTok(row.c.moLow) }}（置信{{ row.conf }}）</td><td data-label="同模型按量">{{ saving(row.apiMonthlyCNY, row.quote.monthlyCNY) }}</td>
+        </tr></tbody>
+      </table></div>
+    </details>
   </div>
 </template>

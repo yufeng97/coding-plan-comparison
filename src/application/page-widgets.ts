@@ -50,7 +50,9 @@ export function bindBackToTop() {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
         const view = siteView();
-        const title = view === "compare" ? qs(".hero h1") : byId(view)?.querySelector<HTMLElement>(".section-head h1");
+        const title = view === "compare"
+            ? qs(".hero h1")
+            : qs<HTMLElement>("main .section:not([hidden]) .section-head :is(h1, h2)");
         if (title) {
             title.setAttribute("tabindex", "-1");
             title.focus({ preventScroll: true });

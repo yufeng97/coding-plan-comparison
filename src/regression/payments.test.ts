@@ -114,7 +114,6 @@ test("已记录连续包月金额参与预算，普通月订阅标价估算明�
   assert.equal(inferred.monthlyNative, 20);
   near(inferred.monthlyCNY, app.toCNY(20, "USD"));
   assert.match(await paymentText(plan(page, "plan-0010")), /未单列连续包月价，按月付标价计/);
-  assert.match(page.byId("pickerBillingNote").textContent!, /按标价计作为上限/);
   Object.assign(app.pickerState, { billing: "Y", region: "intl", tool: "codex", budget: "any" });
   await page.settle();
   assert.doesNotMatch(grid.textContent!, /价格符合预算/);

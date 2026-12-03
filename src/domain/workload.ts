@@ -58,7 +58,7 @@ export type CalcState = Required<WorkloadState>;
 
 export const CALC_MODELS = new Set(API_PRICES.filter((a) => isPriceConfirmed(a, "api")).map((a) => a.vendor + "|" + a.model));
 
-/* 默认模型按 data.js 的固定身份取；万一被移出已确认价格，才退回第一项（校验器会先报错）。 */
+/* 还原旧版分享链接省略的固定报价；新计算器的默认值随推荐卡。 */
 export const CALC_DEFAULT_MODEL = (() => {
     const pinned = CALC_DEFAULT_API.vendor + "|" + CALC_DEFAULT_API.model;
     return CALC_MODELS.has(pinned) ? pinned : [...CALC_MODELS][0] || "";
@@ -167,13 +167,18 @@ export function metricApiCNYPerM(m: MetricRow, plan: Plan, state: Pick<WorkloadS
 /* ---------- 从 ccusage 或会话日志导入用量 ---------- */
 export function usageModelKey(name: string | null | undefined) { return costModelKey(String(name || "").replace(/\s*[（(\[【].*$/, "")); }
 
+/** 使用目录中的报价型号。展示简称可能省略 Preview 或版本号，不能用作型号身份。 */
+export function apiModelId(api: Pick<ApiPrice, "model">) {
+    return api.model.replace(/^.*\//, "").replace(/\s*[（(\[【].*$/, "").trim();
+}
+
 /* 日志里的模型 ID 只接受与牌价完全一致或带日期 / latest 后缀，避免把新版本对到旧版本的牌价。
    有多个匹配时优先计算器当前模型（current 为「厂商|模型」）。 */
 export function apiForUsageModel(model: string, current = "") {
     const key = costModelKey(model);
     if (!key)
         return null;
-    const matches = API_PRICES.filter((api) => isPriceConfirmed(api, "api") && [api.model, api.label].some((name) => {
+    const matches = API_PRICES.filter((api) => isPriceConfirmed(api, "api") && [api.model, apiModelId(api)].some((name) => {
         const base = usageModelKey(name);
         if (!base || !key.startsWith(base))
             return false;

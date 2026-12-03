@@ -60,31 +60,10 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
 .topnav a[aria-current="location"], .primary-nav a[aria-current="page"] { color: var(--ink); background: var(--brand-soft); }
 .nav-badge { display: inline-block; min-width: 16px; margin-left: 4px; padding: 0 5px; border-radius: 8px; background: var(--red); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 16px; text-align: center; vertical-align: 1px; }
 .nav-badge[hidden] { display: none; }
-/* 页头的「章节」下拉：滚到任何位置都能跳到选套餐视图的其他章节。 */
-.section-jump { position: relative; }
-.section-jump > summary {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 10px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius-s);
-  color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; list-style: none; user-select: none;
-}
-.section-jump > summary::-webkit-details-marker { display: none; }
-.section-jump > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
-.section-jump[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
-.section-jump > summary:hover { color: var(--ink); border-color: var(--chip-hover-border); }
-.section-jump-current { color: var(--ink); font-weight: 700; }
-@media (max-width: 520px) { .section-jump-current { display: none; } }
-.section-jump-list {
-  position: absolute; top: calc(100% + 6px); right: 0; z-index: 120;
-  display: grid; min-width: 168px; max-height: min(70vh, 460px); overflow: auto; padding: 6px;
-  background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius);
-  box-shadow: 0 10px 28px rgba(16, 17, 15, .16);
-}
-.section-jump-list a { padding: 8px 10px; border-radius: var(--radius-s); color: var(--text); font-size: 13px; text-decoration: none; }
-.section-jump-list a:hover { background: var(--hover); color: var(--ink); text-decoration: none; }
-.section-jump-list a[aria-current="location"] { background: var(--brand-soft); color: var(--ink); font-weight: 700; }
-.section-menu { margin-top: 18px; }
-.section-menu > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
-.section-menu .topnav { margin-top: 10px; flex-wrap: wrap; overflow: visible; }
+/* 二级视角标签栏（价格与额度 / 动态与关注） */
+.subview-tabs-wrap { max-width: 1280px; margin: 0 auto; padding: 20px 24px 0; }
+.subview-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.subview-tab { font-size: 13px; padding: 7px 14px; }
 .footer .view-tabs { justify-content: center; padding: 0 0 14px; border: 0; }
 .theme-btn {
   display: inline-grid; place-items: center; width: 34px; height: 34px;
@@ -96,10 +75,6 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
 /* ---------- Hero ---------- */
 .hero { border-bottom: 1px solid var(--line); background: var(--paper); }
 .hero-inner { max-width: 1280px; margin: 0 auto; padding: 28px 24px 22px; }
-.prompt-mark {
-  display: block; margin-bottom: 10px;
-  color: var(--muted); font: 500 18px var(--mono); letter-spacing: .02em;
-}
 .hero h1 {
   max-width: 780px; margin: 0;
   font-size: 36px; line-height: 1.12; letter-spacing: 0; font-weight: 800;

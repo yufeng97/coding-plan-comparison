@@ -9,7 +9,7 @@ import { fitAxisLabel } from "../browser/charts/host";
 const rect = (top: number, width: number, height = 400) => ({ top, bottom: top + height, left: 0, right: width, width, height, x: 0, y: top }) as DOMRect;
 
 test("视口变窄后屏幕外的图表也按新宽度缩放，轴标签与布局等滚入阅读区再补齐", async () => {
-  const page = await openPage({ url: "/index.html#s4" });
+  const page = await openPage({ url: "/index.html#s2" });
   const app = page.runtime;
   const chart = page.charts.get("chartTeam")!;
   const host = page.byId("chartTeam");
@@ -76,20 +76,27 @@ test("完整权益窗口点遮罩关闭（与对比窗口一致），窗口内�
   page.healthy();
 });
 
-test("页头章节下拉列出选套餐视图的全部章节，只在该视图显示，选中后收起", async () => {
+test("页头五大主视图切换与子标签导航正常，旧锚点自动定位到对应视图与子标签", async () => {
   const page = await openPage();
-  const jump = page.byId<HTMLDetailsElement>("sectionJump");
-  const links = Array.from(jump.querySelectorAll<HTMLAnchorElement>(".section-jump-list a"));
-  assert.deepEqual(links.map((link) => link.getAttribute("href")), ["#quick", "#s1", "#free", "#table", "#rank", "#s3b", "#s3", "#s2", "#s4", "#dynamics"]);
-  assert.equal(jump.hidden, false);
-  jump.open = true;
-  page.fire(links.find((link) => link.getAttribute("href") === "#table")!, "click");
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".primary-nav a"));
+  assert.deepEqual(navLinks.map((link) => link.getAttribute("href")), ["#quick", "#s1", "#calculator", "#benchmarks", "#dynamics"]);
+  page.fire(navLinks[1]!, "click");
+  await page.settle();
+  assert.equal(location.hash, "#s1");
+  assert.ok(document.getElementById("exploreTabs"), "价格与额度视图显示子标签栏");
+  assert.equal(page.byId("s1").hidden, false);
+  assert.equal(page.byId("table").hidden, true);
+  page.fire(document.querySelector<HTMLButtonElement>('[data-explore-tab="table"]')!, "click");
   await page.settle();
   assert.equal(location.hash, "#table");
-  assert.equal(jump.open, false, "选中章节后收起下拉");
-  page.fire(document.querySelector('.primary-nav a[href="#benchmarks"]')!, "click");
+  assert.equal(page.byId("table").hidden, false);
+  page.fire(navLinks[2]!, "click");
   await page.settle();
-  assert.equal(jump.hidden, true, "其他视图隐藏章节下拉");
+  assert.equal(location.hash, "#calculator");
+  assert.equal(page.byId("calculator").hidden, false);
+  page.fire(navLinks[3]!, "click");
+  await page.settle();
+  assert.equal(page.byId("benchmarks").hidden, false);
   page.healthy();
 });
 
@@ -164,7 +171,7 @@ test("预渲染交接：挂载前展开的折叠、聚焦控件与改过的输�
   document.querySelector<HTMLInputElement>("#handoffCheck")!.checked = true;
   document.querySelector<HTMLSelectElement>("#handoffSelect")!.value = "b";
   const handoff = capturePrerenderState(app);
-  assert.deepEqual(handoff, { open: [1], total: 2, focusId: "handoffInput", values: [["handoffSearch", "Claude Pro"], ["handoffCheck", true], ["handoffSelect", "b"]] }, "未改动的输入不记");
+  assert.deepEqual(handoff, { open: [1], openIds: [], total: 2, focusId: "handoffInput", values: [["handoffSearch", "Claude Pro"], ["handoffCheck", true], ["handoffSelect", "b"]] }, "未改动的输入不记");
   app.innerHTML = markup;
   const events: string[] = [];
   app.addEventListener("input", (event) => events.push("input:" + (event.target as HTMLElement).id));

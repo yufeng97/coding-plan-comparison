@@ -81,7 +81,9 @@ jobs:
           fi
           if (( $(date +%s) - $(date -d "$started" +%s) > 172800 )); then echo "::error::最近的资讯采集超过 48 小时"; exit 1; fi
           gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "coding-plan-news-$run-$attempt" --dir "$RUNNER_TEMP/news-report"
-          node scripts/news/official-index.js "$RUNNER_TEMP/news-report/news/latest.json" "$started"
+          report="$RUNNER_TEMP/news-report/news/latest.json"
+          if [ ! -f "$report" ]; then report="$RUNNER_TEMP/news-report/latest.json"; fi
+          node scripts/news/official-index.js "$report" "$started"
 
       - name: 更新欧洲央行参考汇率（失败时一分钟后重试一次）
         id: rates

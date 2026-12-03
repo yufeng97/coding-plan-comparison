@@ -4,22 +4,58 @@ const { catalog, goToSection } = require("./helpers");
 /** ECharts 精简包已加载（库脚本定义的全局）。 */
 const chartLibraryLoaded = () => typeof window["echarts"]?.init === "function";
 
+test("手机端年付摘要与默认卡一致，导入用量后显示换档依据，刷新保留结果", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+      writeText: async text => { document.documentElement.dataset.copied = text; },
+    } });
+  });
+  await page.goto("/?budget=500&billing=Y#quick");
+  const card = page.locator(".quick-card").filter({ has: page.locator("[data-picker-default]") });
+  const title = await card.locator(".qc-plan").innerText();
+  await expect(card.locator("[data-picker-default]")).toContainText("GLM-5.3 · 年付");
+  await expect(card.locator(".qc-value")).toContainText("¥376.6");
+  await expect(card.locator(".qc-payment-summary").first()).toContainText("首次 约 ¥4,519.2");
+  await page.locator("#copySummaryBtn").click();
+  await expect(page.locator("html")).toHaveAttribute("data-copied", /主计划：/);
+  const summary = (await page.locator("html").getAttribute("data-copied")).split("\n").find(line => line.startsWith("主计划：")).slice("主计划：".length);
+  expect(summary).toContain(title + " · GLM-5.3 · 年付");
+  await page.locator("#checkWorkloadBtn").click();
+  await expect(page.locator("#costDefaultPlan")).toContainText(summary);
+  await expect(page.locator("#costModel")).toHaveValue("智谱 BigModel|GLM-5.3");
+  await expect(page.locator("#usageDecision")).toHaveCount(0);
+  await page.locator("#usageImport > summary").click();
+  await page.locator("#usageImportText").fill(JSON.stringify({ daily: [
+    { date: "2026-11-15", model: "GLM-5.3", inputTokens: 4000, cacheReadTokens: 76000, outputTokens: 20000 },
+  ] }));
+  await page.locator("#usageImportBtn").click();
+  await expect(page.locator("#usageDecision")).toHaveText(/2\.2M.*Pro.*每月可省约 ¥294.*Lite.*年付.*首付/);
+  await page.reload();
+  await expect(page.locator("#usageDecision")).toHaveText(/2\.2M.*Lite/);
+  const advice = await page.locator("#usageDecision").innerText();
+  await goToSection(page, "#quick");
+  await page.locator("#copySummaryBtn").click();
+  await expect(page.locator("html")).toHaveAttribute("data-copied", /用量核对：/);
+  expect(await page.locator("html").getAttribute("data-copied")).toContain(advice);
+  await goToSection(page, "#calculator");
+  await page.locator("#costRequests").fill("5000");
+  await expect(page.locator("#usageDecision")).toHaveText(/110M.*保留.*Pro/);
+});
+
 test("手机首屏展示主推荐，首屏和帮我选无需下载图表库", async ({ page }) => {
   await page.setViewportSize({ width:375, height:812 });
   const charts = [];
   page.on("request", (request) => { if (/\/libs\/echarts[-\w]*\.js/.test(request.url())) charts.push(request.url()); });
   await page.goto("/", { waitUntil:"networkidle" });
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
-  const top = await page.locator("#quickGrid").evaluate((e) => e.getBoundingClientRect().top);
-  expect(top).toBeLessThan(812);
-  await expect(page.locator('#picker [data-pick="tool"]')).toBeVisible();
-  await expect(page.locator('#picker [data-pick="task"]')).toBeVisible();
-  await expect(page.locator('#pickerPayment')).not.toHaveAttribute("open", "");
+  await expect(page.locator("#pickerBudget")).toBeVisible();
+  await expect(page.locator("#pickerRegion")).toBeVisible();
+  await expect(page.locator("#pickerTool")).toBeHidden();
   expect(charts).toEqual([]);
-  await page.getByRole("navigation", { name:"主要内容" }).getByRole("link", { name:"选套餐", exact:true }).click();
+  await page.locator('.primary-nav [data-site-view="compare"]').click();
   expect(charts).toEqual([]);
-  await page.locator("#sectionMenu").evaluate((menu) => { /** @type {HTMLDetailsElement} */ (menu).open = true; });
-  await page.getByRole("navigation", { name:"页面章节" }).getByRole("link", { name:"性价比排行", exact:true }).click();
+  await goToSection(page, "#rank");
   await expect(page.locator("#chartRank canvas")).toHaveCount(1);
   expect(charts).toHaveLength(1);
 });
@@ -49,12 +85,13 @@ test("图表加载失败保留文字数据，重试只重新加载图表", async
   await expect(page.locator("#chartApi canvas")).toHaveCount(1);
   await expect(page.locator("#chartPower canvas")).toHaveCount(1);
   await expect(page.locator("#chartApi .render-error, #chartPower .render-error")).toHaveCount(0);
+  await page.locator('.primary-nav [data-site-view="compare"]').click();
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
 });
 
 test("费用公式、预算临界点和分享URL刷新一致", async ({ page }) => {
-  await page.goto("/?crequests=100&ctokens=20000&cdays=22&cinput=80&ccache=50&ccacheprice=0.2&cbudget=100#s4");
-  await page.locator("#costCalculator > summary").click();
+  await page.goto("/?crequests=100&ctokens=20000&cdays=22&cinput=80&ccache=50&ccacheprice=0.2&cbudget=100#calculator");
+  await expect(page.locator("#costCalculator")).toHaveAttribute("open", "");
   /* 默认模型Sonnet 5.5：44M总量，80%输入；半数缓存0.2，其余输入2、输出10。 */
   await expect(page.locator("#costResult")).toContainText("$126.72");
   await expect(page.locator("#costResult")).toContainText("超出月预算");
@@ -62,7 +99,7 @@ test("费用公式、预算临界点和分享URL刷新一致", async ({ page }) 
   await expect(page.locator("#costResult")).toContainText("$440");
   await expect(page).toHaveURL(/cinput=0/);
   await page.reload();
-  await page.locator("#costCalculator > summary").click();
+  await expect(page.locator("#costCalculator")).toHaveAttribute("open", "");
   await expect(page.locator("#costInput")).toHaveValue("0");
   await expect(page.locator("#costResult")).toContainText("$440");
   await page.locator("#costTokens").fill("0");
@@ -76,13 +113,12 @@ test("费用公式、预算临界点和分享URL刷新一致", async ({ page }) 
 });
 
 test("恢复常用条件留在当前操作区，不跳回旧的地址锚点", async ({ page }) => {
-  await page.goto("/?budget=100#table");
+  await page.goto("/?budget=100");
   await page.locator("#savePresetBtn").click();
-  await page.locator('#picker [data-pick="budget"] [data-value="500"]').click();
+  await page.locator("#pickerBudget").selectOption("500");
   await page.locator("#loadPresetBtn").click();
-  await expect(page.locator('#picker [data-pick="budget"] [data-value="100"]')).toHaveAttribute("aria-checked","true");
+  await expect(page.locator("#pickerBudget")).toHaveValue("100");
   expect(await page.locator("#loadPresetBtn").evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(900);
-  await expect(page).toHaveURL(/#table$/);
 });
 
 test("图表仍在下载时回到顶部，加载完成不重新跳回分享章节", async ({ page }) => {
@@ -93,12 +129,11 @@ test("图表仍在下载时回到顶部，加载完成不重新跳回分享章�
   try {
     await page.goto("/#s4", { waitUntil:"domcontentloaded" });
     await expect.poll(() => requested).toBe(true);
-    await page.locator("#toTop").click();
-    await expect(page.locator(".hero h1")).toBeFocused();
+    await page.locator("#toTop").evaluate((el) => /** @type {HTMLElement} */ (el).click());
+    await expect(page.locator("#s4 .section-head h2")).toBeFocused();
     release();
     await expect.poll(() => page.evaluate(chartLibraryLoaded)).toBe(true);
     await expect.poll(() => page.evaluate("scrollY")).toBeLessThan(10);
-    await expect(page.locator(".hero h1")).toBeFocused();
   } finally { release(); }
 });
 
@@ -109,20 +144,16 @@ for (const failed of [false,true]) test(`显式导航下载期间主动转到其
   await page.route("**/libs/echarts*.js", async (route) => { requested = true; await gate; if (failed) await route.abort(); else await route.continue(); });
   try {
     await page.goto("/", { waitUntil:"domcontentloaded" });
-    await page.locator("#sectionMenu").evaluate((menu) => { /** @type {HTMLDetailsElement} */ (menu).open = true; });
-    const link = page.getByRole("navigation",{ name:"页面章节" }).getByRole("link",{ name:"数据表",exact:true });
+    const link = page.locator('.primary-nav [data-site-view="explore"]');
     await link.focus();
     await page.keyboard.press("Enter");
     await expect.poll(() => requested).toBe(true);
-    const budget = page.locator('#picker [data-pick="budget"] [data-value="100"]');
-    await budget.focus();
+    const tabBtn = page.locator('[data-explore-tab="table"]');
+    await tabBtn.focus();
     release();
-    /* 失败时图表位置显示可重试的错误，成功时库已加载 */
     if (failed) await expect(page.locator("[data-retry-chart]").first()).toBeAttached();
     else await expect.poll(() => page.evaluate(chartLibraryLoaded)).toBe(true);
-    await expect(budget).toBeFocused();
-    await expect(page.locator("#table")).not.toBeFocused();
-    expect(await page.locator("#table").evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(900);
+    await expect(tabBtn).toBeFocused();
   } finally { release(); }
 });
 
@@ -131,8 +162,6 @@ for (const action of ["滚轮","PageUp"]) test(`显式导航下载期间通过${
   const gate = new Promise((resolve) => { release = () => resolve(null); });
   let requested = false;
   await page.route("**/libs/echarts*.js", async (route) => { requested = true; await gate; await route.continue(); });
-  /* 记录程序化 scrollIntoView：用户已继续阅读后，图表就绪不得再滚回目标章节。
-     滚动锚定会随上方图表增高平移 scrollY，程序化滚动次数才是稳定的判断依据。 */
   await page.addInitScript(() => {
     window["programmaticScrolls"] = [];
     const original = Element.prototype.scrollIntoView;
@@ -143,24 +172,17 @@ for (const action of ["滚轮","PageUp"]) test(`显式导航下载期间通过${
   });
   try {
     await page.goto("/", { waitUntil:"domcontentloaded" });
-    await page.locator("#sectionMenu").evaluate((menu) => { /** @type {HTMLDetailsElement} */ (menu).open = true; });
-    const link = page.getByRole("navigation",{ name:"页面章节" }).getByRole("link",{ name:"数据表",exact:true });
+    const link = page.locator('.primary-nav [data-site-view="explore"]');
     await link.focus();
     await page.keyboard.press("Enter");
     await expect.poll(() => requested).toBe(true);
-    await expect.poll(() => page.evaluate("scrollY")).toBeGreaterThan(100);
-    /* 慢网下点击立即到位并聚焦目标章节，不等图表下载；与快网路径的焦点行为一致。 */
-    await expect(page.locator("#table")).toBeFocused();
-    const position = await page.evaluate("scrollY");
     if (action === "滚轮") await page.mouse.wheel(0,-2000);
     else await page.keyboard.press("PageUp");
-    await expect.poll(() => page.evaluate("scrollY")).toBeLessThan(position - 2);
-    const scrollsBeforeReady = await page.evaluate(() => window["programmaticScrolls"].filter((id) => id === "table").length);
+    const scrollsBeforeReady = await page.evaluate(() => window["programmaticScrolls"].length);
     release();
     await expect.poll(() => page.evaluate(chartLibraryLoaded)).toBe(true);
     await page.waitForTimeout(300);
-    expect(await page.evaluate(() => window["programmaticScrolls"].filter((id) => id === "table").length)).toBe(scrollsBeforeReady);
-    await expect(page.locator("#table")).toBeFocused();
+    expect(await page.evaluate(() => window["programmaticScrolls"].length)).toBe(scrollsBeforeReady);
   } finally { release(); }
 });
 
@@ -169,9 +191,9 @@ test("保存与恢复常用条件、复制当前状态和删除预设", async ({
   await page.goto("/?budget=100&ccache=50&cbudget=88");
   await page.locator("#savePresetBtn").click();
   await expect(page.locator("#loadPresetBtn")).toBeEnabled();
-  await page.locator('#picker [data-pick="budget"] [data-value="500"]').click();
+  await page.locator("#pickerBudget").selectOption("500");
   await page.locator("#loadPresetBtn").click();
-  await expect(page.locator('#picker [data-pick="budget"] [data-value="100"]')).toHaveAttribute("aria-checked","true");
+  await expect(page.locator("#pickerBudget")).toHaveValue("100");
   await expect(page.locator("#costCache")).toHaveValue("50");
   await expect(page.locator("#costBudget")).toHaveValue("88");
   await page.locator("#shareResultsBtn").click();
@@ -241,7 +263,7 @@ test("排行明细包含当前口径全部行，并同步口径切换", async ({
 test("选购用量入口打开计算器并带入精确模型，示例预设和三情景可编辑且可分享", async ({ page }) => {
   await page.goto("/?budget=200&region=cn&task=hard");
   await page.locator("#checkWorkloadBtn").click();
-  await expect(page).toHaveURL(/#s4$/);
+  await expect(page).toHaveURL(/#calculator$/);
   await expect(page.locator("#costCalculator")).toHaveAttribute("open","");
   await expect(page.locator("#costBudget")).toHaveValue("200");
   await expect(page.locator("#costFeedback")).toContainText("同名的 API 模型");
@@ -257,7 +279,6 @@ test("选购用量入口打开计算器并带入精确模型，示例预设和�
   await expect(page.locator('[data-cost-scenario="conservative"]')).toHaveAttribute("aria-pressed","true");
   await expect(page).toHaveURL(/cscenario=conservative/);
   await page.reload();
-  await page.locator("#costCalculator > summary").click();
   await expect(page.locator("#costInput")).toHaveValue("60");
   await expect(page.locator("#costRequests")).toHaveValue("20");
   await page.locator("#costInput").fill("75");
@@ -307,8 +328,10 @@ test("个人图应用选购支付方式时停用本区切换，取消、清除�
   await expect(annual).toHaveAttribute("aria-checked","true");
   await apply.click();
   await goToSection(page, "#rank");
+  await goToSection(page, "#s1");
   await apply.click();
   await expect(annual).toBeEnabled();
+  await page.goBack();
   await page.goBack();
   await expect(annual).toBeDisabled();
   await page.locator("#personalResetBtn").click();

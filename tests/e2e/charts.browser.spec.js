@@ -110,7 +110,7 @@ test("手机空结果分享链接首屏和空态不加载图表，清除搜索�
   const chartRequests = [];
   page.on("request", request => { if (/\/libs\/echarts(?:[.-]|\.js)/.test(request.url())) chartRequests.push(request.url()); });
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.goto("/?pq=__不匹配任何计划__");
+  await page.goto("/?pq=__不匹配任何计划__#s1");
   await expect(page.locator("#chartSearch")).toHaveValue("__不匹配任何计划__");
   await page.waitForTimeout(900); // Cover the first periodic lazy fallback, beyond initial startup.
   expect(chartRequests).toEqual([]);
@@ -127,7 +127,7 @@ test("手机空结果分享链接首屏和空态不加载图表，清除搜索�
   expect(errors).toEqual([]);
 });
 
-test("图表在其他视图中切换主题和屏宽后，返回套餐视图恢复实际尺寸", async ({ page }) => {
+test("图表在其他视图中切换主题和屏宽后，返回价格与额度视图恢复实际尺寸", async ({ page }) => {
   const errors = trackErrors(page);
   await openPersonal(page);
   const main = page.getByRole("navigation", { name:"主要内容" });
@@ -135,7 +135,7 @@ test("图表在其他视图中切换主题和屏宽后，返回套餐视图恢�
   await expect(page.locator("#s1")).toBeHidden();
   await page.locator("#themeBtn").click();
   await page.setViewportSize({ width:375, height:900 });
-  await main.getByRole("link", { name:"选套餐" }).click();
+  await main.getByRole("link", { name:"价格与额度" }).click();
   await page.locator("#chartPersonal").scrollIntoViewIfNeeded();
   await expect.poll(() => page.evaluate(`${chartOf("chartPersonal")}.getWidth() === document.getElementById('chartPersonal').clientWidth`)).toBe(true);
   expect(await page.evaluate(`${chartOf("chartPersonal")}.getWidth()`)).toBeGreaterThan(100);
@@ -160,8 +160,7 @@ test("回到顶部在页首不能取得隐形键盘焦点，滚动后恢复操�
   await expect(top).toBeHidden();
   await top.evaluate((element) => element.focus());
   await expect(top).not.toBeFocused();
-  await page.locator("#sectionMenu").evaluate((menu) => { /** @type {HTMLDetailsElement} */ (menu).open = true; });
-  await page.locator('.topnav a[href="#s1"]').click();
+  await page.evaluate(() => { document.getElementById("quick").style.minHeight = "1800px"; window.scrollTo(0, 700); });
   await expect(top).toBeVisible();
   await top.focus();
   await expect(top).toBeFocused();
@@ -171,12 +170,14 @@ test("回到顶部在页首不能取得隐形键盘焦点，滚动后恢复操�
   await expect(page.locator(".hero h1")).toBeFocused();
 });
 
-test("resize跳过同尺寸画布，离屏画布只同步尺寸，滚入后重排轴标签且图例保持选择", async ({ page }) => {
+test("resize跳过同尺寸画布，切子标签后同步窄屏尺寸且图例保持选择", async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto("/#s4");
+  await page.goto("/#s1");
+  await page.waitForFunction(() => !!window["echarts"]?.getInstanceByDom(document.getElementById("chartPersonal")));
+  await page.locator('[data-explore-tab="s4"]').click();
+  await page.waitForFunction(() => !!window["echarts"]?.getInstanceByDom(document.getElementById("chartApi")));
   await page.evaluate(() => {
     const counts = window["reviewResizeCounts"] = {};
-    /* ECharts 在已初始化的容器上标记 _echarts_instance_。 */
     for (const element of document.querySelectorAll("[_echarts_instance_]")) {
       const chart = window["echarts"].getInstanceByDom(element);
       const setOption = chart.setOption.bind(chart);
@@ -193,16 +194,10 @@ test("resize跳过同尺寸画布，离屏画布只同步尺寸，滚入后重�
   await page.setViewportSize({ width: 375, height: 900 });
   await page.locator("#chartApi").scrollIntoViewIfNeeded();
   await expect.poll(() => page.evaluate(`${chartOf("chartApi")}.getWidth() === document.getElementById('chartApi').clientWidth`)).toBe(true);
-  /* 屏幕外的画布立即按新宽度缩放，不让旧宽度撑出横向滚动；轴标签与窄屏布局（setOption）留到滚入阅读区再补齐。 */
-  await expect.poll(() => page.evaluate(`${chartOf("chartPersonal")}.getWidth() === document.getElementById('chartPersonal').clientWidth`)).toBe(true);
-  expect(await page.evaluate("window.reviewResizeCounts.chartPersonal || 0")).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-  await page.locator("#sectionMenu").evaluate((menu) => { /** @type {HTMLDetailsElement} */ (menu).open = true; });
-  await page.locator('.topnav a[href="#s1"]').click();
-  await expect.poll(() => page.evaluate("window.reviewResizeCounts.chartPersonal || 0")).toBeGreaterThan(0);
+  await page.locator('[data-explore-tab="s1"]').click();
   await expect.poll(() => page.evaluate(`${chartOf("chartPersonal")}.getWidth() === document.getElementById('chartPersonal').clientWidth`)).toBe(true);
-  await page.locator("#sectionMenu").evaluate((menu) => { /** @type {HTMLDetailsElement} */ (menu).open = true; });
-  await page.locator('.topnav a[href="#s4"]').click();
+  await page.locator('[data-explore-tab="s4"]').click();
   await expect(page.locator('#apiLegend [data-series="输入 / 1M tokens"]')).toHaveAttribute("aria-pressed", "false");
   expect(await page.evaluate(`${chartOf("chartApi")}.getModel().isSeriesFiltered(${chartOf("chartApi")}.getModel().getSeries()[0])`)).toBe(true);
   expect(errors).toEqual([]);
@@ -217,29 +212,29 @@ for (const width of [375, 768, 1280]) {
       await page.goto("/index.html#s4");
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await expect.poll(() => page.evaluate("echarts.version")).toBe("6.1.0");
-      /* API 行只增不减（2026-10-13 起 37 行）；逐行完整性由 Vitest 按 API_PRICES 校验。 */
       await expect.poll(() => page.locator("#apiDetailBody tr").count()).toBeGreaterThanOrEqual(36);
-      for (const id of ["chartPersonal", "chartTokens", "chartApi", "chartPower"]) {
-        // 库和画布节点出现后，异步锚点布局/resize 仍可能正在完成。
-        await expect.poll(() => page.locator("#" + id + " canvas").count()).toBeGreaterThan(0);
-        const readSize = () => page.evaluate((id) => {
-          const element = document.getElementById(id), chart = window["echarts"].getInstanceByDom(element);
-          return { width: chart.getWidth(), height: chart.getHeight(), containerWidth: element.clientWidth };
-        }, id);
-        await expect.poll(async () => {
-          const size = await readSize();
-          return size.width > 100 && size.height > 400 && Math.abs(size.width - size.containerWidth) <= 1;
-        }, { message: id + " 完成真实画布布局" }).toBe(true);
-        const size = await readSize();
-        expect(size.width).toBeGreaterThan(100);
-        expect(size.height).toBeGreaterThan(400);
-        expect(Math.abs(size.width - size.containerWidth)).toBeLessThanOrEqual(1);
+      for (const [tab, ids] of [["s4", ["chartApi", "chartPower"]], ["s1", ["chartPersonal"]], ["metrics", ["chartTokens"]]]) {
+        await page.locator(`[data-explore-tab="${tab}"]`).click();
+        for (const id of ids) {
+          await page.locator("#" + id).scrollIntoViewIfNeeded();
+          await expect.poll(() => page.locator("#" + id + " canvas").count()).toBeGreaterThan(0);
+          const readSize = () => page.evaluate((id) => {
+            const element = document.getElementById(id), chart = window["echarts"].getInstanceByDom(element);
+            return { width: chart.getWidth(), height: chart.getHeight(), containerWidth: element.clientWidth };
+          }, id);
+          await expect.poll(async () => {
+            const size = await readSize();
+            return size.width > 100 && size.height > 400 && Math.abs(size.width - size.containerWidth) <= 1;
+          }, { message: id + " 完成真实画布布局" }).toBe(true);
+        }
       }
       const viewport = await page.evaluate("({ document: document.documentElement.scrollWidth, body: document.body.scrollWidth, viewport: window.innerWidth })");
       expect(viewport.document).toBeLessThanOrEqual(viewport.viewport + 1);
       expect(viewport.body).toBeLessThanOrEqual(viewport.viewport + 1);
+      await page.locator('[data-explore-tab="s4"]').click();
       await page.locator("details:has(.api-detail-wrap) > summary").click();
-      for (const selector of [".api-detail-wrap", "#table .table-wrap", ".metrics-wrap"]) {
+      for (const [tab, selector] of [["s4", ".api-detail-wrap"], ["table", "#table .table-wrap"], ["metrics", ".metrics-wrap"]]) {
+        await page.locator(`[data-explore-tab="${tab}"]`).click();
         const wrapper = page.locator(selector);
         // 离屏表格使用 content-visibility，进入阅读区后才有真实滚动宽度。
         await wrapper.scrollIntoViewIfNeeded();

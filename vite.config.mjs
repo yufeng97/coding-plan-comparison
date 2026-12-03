@@ -5,8 +5,16 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { classicScripts, publicSourcesOnly, publicAssets } from "./scripts/build/vite-assets.mjs";
 import { watchCatalog } from "./scripts/build/catalog-types.mjs";
+import officialIndex from "./data/news/official.json" with { type: "json" };
+import curatedIndex from "./data/news/curated.json" with { type: "json" };
+import newsDecisions from "./data/news/decisions.json" with { type: "json" };
+import newsUrls from "./scripts/news/urls.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+// 账本只在构建时使用。拒绝、暂缓和已转入精选的线索不再通过官方索引重复露出。
+const reviewedUrls = new Set(newsDecisions.items.map(item => newsUrls.normalizeURL(item.url)));
+const officialNews = officialIndex.items.filter(item => !reviewedUrls.has(newsUrls.normalizeURL(item.url)));
+const latestCurated = curatedIndex.items[0] ? { date: curatedIndex.items[0].date, title: curatedIndex.items[0].title } : null;
 
 /* 产物沿用原来的目录：js/、css/、libs/fonts/，与本地服务器和部署白名单一致。 */
 function assetFileName(asset) {
@@ -18,6 +26,7 @@ function assetFileName(asset) {
 
 export default defineConfig({
   root,
+  define: { __OFFICIAL_NEWS__: JSON.stringify(officialNews), __LATEST_NEWS__: JSON.stringify(latestCurated) },
   /* 相对路径：同一份产物既能放在域名根（Vercel），也能放在项目子目录（GitHub Pages）。 */
   base: "./",
   /* public/ 通过受白名单保护的开发中间件与 build:site 发布，禁止 Vite 无差别复制文件。 */
@@ -69,7 +78,7 @@ export default defineConfig({
           groups: [
             {
               name: "app",
-              test: /(?:vite\/preload-helper|plugin-vue:export-helper|[\\/](?:node_modules[\\/]@?vue|src[\\/](?:App\.vue|components[\\/](?!SourceLink\.vue|PlanLinks)|layouts[\\/]|composables[\\/]|sections[\\/](?:picker[\\/](?!PickerTierGuidePanel)|pricing[\\/]|compare[\\/]|calculator[\\/]|follow[\\/](?:PlanHistory|ChangeCard)|site[\\/](?!SiteSources)|DeferredSection|deferred-sections)|generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/]guide-only-tier-advice)|state|browser|application[\\/](?!maintenance))))/,
+              test: /(?:vite\/preload-helper|plugin-vue:export-helper|[\\/](?:node_modules[\\/]@?vue|src[\\/](?:App\.vue|components[\\/](?!SourceLink\.vue|PlanLinks)|layouts[\\/]|composables[\\/]|sections[\\/](?:picker[\\/](?!PickerTierGuidePanel)|pricing[\\/](?!MetricsMethodology)|compare[\\/]|calculator[\\/](?!UsageCoverage)|follow[\\/](?:PlanHistory|ChangeCard)|site[\\/](?!SiteSources)|DeferredSection|deferred-sections)|generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/]guide-only-tier-advice)|state|browser|application[\\/](?!maintenance))))/,
               priority: 10,
             },
           ],

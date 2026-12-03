@@ -59,27 +59,31 @@ test("审查 P0/P1 修复：Antigravity 排除停服模型、Google 20x 仅限 G
   page.healthy();
 });
 
-test("排除不支持中国大陆开关、快捷场景预设、≤ ¥1000 预算与 URL 往返", async () => {
+test("排除不支持中国大陆筛选、快捷场景预设、≤ ¥1000 预算与 URL 往返", async () => {
   const page = await openPage({ url: "/?budget=1000&region=intl&mainland=usable&tool=claude" }), app = page.runtime;
   assert.equal(app.pickerState.budget, "1000");
   assert.equal(app.pickerState.mainland, "usable");
-  assert.equal(page.byId("pickerMainlandToggle").getAttribute("aria-pressed"), "true");
+  const region = page.byId<HTMLSelectElement>("pickerRegion");
+  const preset = page.byId<HTMLSelectElement>("pickerPreset");
+  assert.equal(region.value, "intl-usable");
   assert.match(app.pickerScopeText(), /排除不支持中国大陆/);
   assert.equal(app.withinBudget(plan(page, "plan-0002")), false, "Claude Pro 不支持中国大陆，应被排除");
   assert.equal(app.eligibleProfiles().some((x) => x.p.id === "plan-0002"), false);
   const own = app.ownVendorPlan("Anthropic");
   assert.ok(own && own.regionMiss, "自家订阅应作为限区参考返回");
-  assert.match(page.byId("quickGrid").textContent!, /限区参考|取消排除限区再看/);
+  assert.match(page.byId("quickGrid").textContent!, /工具原生官方|不在当前地区筛选内/);
 
-  document.querySelector<HTMLButtonElement>("[data-picker-preset='cn-100']")!.click();
+  preset.value = "cn-100";
+  page.fire(preset, "change");
   await page.settle();
   assert.equal(app.pickerState.budget, "100");
   assert.equal(app.pickerState.region, "cn");
   assert.equal(app.pickerState.mainland, "all");
-  assert.equal((page.byId("pickerMainlandToggle") as HTMLButtonElement).disabled, true);
+  assert.equal(region.value, "cn");
   assert.doesNotMatch(app.pickerScopeText(), /排除不支持中国大陆/);
 
-  document.querySelector<HTMLButtonElement>("[data-picker-preset='intl-usable']")!.click();
+  preset.value = "intl-usable";
+  page.fire(preset, "change");
   await page.settle();
   assert.equal(app.pickerState.region, "intl");
   assert.equal(app.pickerState.mainland, "usable");
@@ -146,14 +150,15 @@ test("免费入口支持搜索与操作闭环；费用计算器额度对照支�
   await page.settle();
 
   Object.assign(app.pickerState, { region: "all", tool: "any" });
+  app.navigateToSection("#calculator");
   Object.assign(app.calcState, { requests: "5", tokens: "5000", days: "10" });
   await page.settle();
   const toggle = document.getElementById("usageCoverageToggle");
   assert.ok(toggle, "超过 5 档覆盖套餐时应出现展开按钮");
-  assert.equal(document.querySelectorAll(".usage-coverage-table tbody tr").length, 5);
+  assert.equal(document.querySelectorAll(".usage-coverage > .table-wrap tbody tr").length, 5);
   toggle!.click();
   await page.settle();
-  assert.ok(document.querySelectorAll(".usage-coverage-table tbody tr").length > 5);
+  assert.ok(document.querySelectorAll(".usage-coverage > .table-wrap tbody tr").length > 5);
   assert.ok(document.querySelector(".usage-coverage-table [data-view-plan]"), "额度对照行应有完整权益入口");
 
   app.chartHooks.onPlanClick?.("plan-0002");

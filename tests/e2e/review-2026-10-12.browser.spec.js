@@ -32,6 +32,7 @@ for (const width of [375, 820, 1280]) {
     const adds = page.locator("#tableBody .cmp-add");
     await adds.nth(0).click();
     await adds.nth(1).click();
+    await page.evaluate(() => window.scrollTo(0, 600));
     const bar = page.locator("#cmpBar");
     const toTop = page.locator("#toTop");
     const toast = page.locator("#cmpToast");
@@ -46,94 +47,106 @@ for (const width of [375, 820, 1280]) {
 }
 
 test("视口变窄后屏幕外的图表按新宽度缩放，页面不出现横向滚动", async ({ page }) => {
-  await page.goto("/#s4");
+  await page.goto("/#s2");
   await waitForApp(page);
-  await page.waitForFunction(`!!${chartOf("chartTeam")}`);
+  await page.waitForFunction(() => !!window["echarts"]?.getInstanceByDom(document.getElementById("chartTeam")));
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.setViewportSize({ width: 375, height: 800 });
   await expect.poll(() => pageOverflow(page)).toBeLessThanOrEqual(0);
-  await expect.poll(() => page.evaluate(`${chartOf("chartTeam")}.getWidth() <= document.getElementById("chartTeam").clientWidth + 1`)).toBe(true);
-  /* 滚入阅读区后按窄屏重新布局，仍不超出容器。 */
+  await expect.poll(() => page.evaluate(() => window["echarts"].getInstanceByDom(document.getElementById("chartTeam")).getWidth() <= document.getElementById("chartTeam").clientWidth + 1)).toBe(true);
   await page.locator("#chartTeam").scrollIntoViewIfNeeded();
-  await expect.poll(() => page.evaluate(`${chartOf("chartTeam")}.getWidth() <= document.getElementById("chartTeam").clientWidth + 1`)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window["echarts"].getInstanceByDom(document.getElementById("chartTeam")).getWidth() <= document.getElementById("chartTeam").clientWidth + 1)).toBe(true);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
-test("页头章节下拉：跳转后收起，Esc 收起并回到按钮，其他视图不显示", async ({ page }) => {
+test("五大顶层导航与子标签切换：子标签只在对应视图显示", async ({ page }) => {
   await page.goto("/");
   await waitForApp(page);
-  const jump = page.locator("#sectionJump");
-  const summary = jump.locator("summary");
-  await expect(summary).toBeVisible();
-  await summary.click();
-  await expect(jump).toHaveAttribute("open", "");
-  await jump.locator('.section-jump-list a[href="#table"]').click();
+  await expect(page.locator("#exploreTabs")).toHaveCount(0);
+  await page.locator('.primary-nav [data-site-view="explore"]').click();
+  await expect(page.locator("#exploreTabs")).toBeVisible();
+  await page.locator('[data-explore-tab="table"]').click();
   await expect(page).toHaveURL(/#table$/);
-  await expect(jump).not.toHaveAttribute("open", "");
-  await summary.click();
-  await expect(jump).toHaveAttribute("open", "");
-  await page.keyboard.press("Escape");
-  await expect(jump).not.toHaveAttribute("open", "");
-  await expect(summary).toBeFocused();
-  await page.locator('.primary-nav a[href="#benchmarks"]').click();
-  await expect(jump).toBeHidden();
+  await expect(page.locator("#table")).toBeVisible();
+  await page.locator('.primary-nav [data-site-view="benchmarks"]').click();
+  await expect(page.locator("#exploreTabs")).toHaveCount(0);
 });
 
-test("375px 页头章节下拉不超出视口，展开后的列表可读", async ({ page }) => {
+test("375px 顶栏导航与子标签栏不超出视口", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/");
+  await page.goto("/#table");
   await waitForApp(page);
-  const summary = page.locator("#sectionJump summary");
-  const box = await summary.boundingBox();
+  const tabs = page.locator("#exploreTabs");
+  await expect(tabs).toBeVisible();
+  const box = await tabs.boundingBox();
   expect(box).not.toBeNull();
+  expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(375);
-  expect(box.height).toBeGreaterThanOrEqual(40);
-  await summary.click();
-  const list = page.locator("#sectionJump .section-jump-list");
-  await expect(list).toBeVisible();
-  const listBox = await list.boundingBox();
-  expect(listBox.x).toBeGreaterThanOrEqual(0);
-  expect(listBox.x + listBox.width).toBeLessThanOrEqual(375);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
-test("筛选芯片是单选组：只有选中项可用 Tab 进入，方向键移动并选中", async ({ page }) => {
+test("首屏预算和套餐范围支持键盘选择，更多条件支持键盘展开", async ({ page }) => {
   await page.goto("/");
   await waitForApp(page);
-  const group = page.getByRole("radiogroup", { name: "预算", exact: true });
-  await expect(group.getByRole("radio")).toHaveCount(6);
-  await expect(group.locator('[role="radio"][tabindex="0"]')).toHaveCount(1);
-  const checked = group.locator('[role="radio"][aria-checked="true"]');
-  await expect(checked).toHaveAttribute("tabindex", "0");
-  const before = await checked.getAttribute("data-value");
-  await checked.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(checked).not.toHaveAttribute("data-value", String(before));
-  await expect(checked).toBeFocused();
-  const after = await checked.getAttribute("data-value");
-  await expect(page).toHaveURL(new RegExp("budget=" + after));
-  await page.keyboard.press("Home");
-  await expect(checked).toHaveAttribute("data-value", "0");
-  await expect(checked).toBeFocused();
+  const budget = page.getByRole("combobox", { name: "每月预算" });
+  await expect(budget.locator("option")).toHaveCount(6);
+  await budget.focus();
+  await budget.press("End");
+  await expect(budget).toHaveValue("any");
+  await expect(page).toHaveURL(/budget=any/);
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel("套餐范围")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#pickerMoreSummary")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("常用工具", { exact: true })).toBeVisible();
 });
 
-test("375px 帮我选各行统一标签在左、选项对齐，主推荐露出在首屏", async ({ page }) => {
+test("375px 筛选首层仅显示两项，展开与收起后均可识别当前条件", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await waitForApp(page);
-  const rows = await page.locator('#picker .picker-row:not([data-pick="billing"])').evaluateAll((elements) => elements.map((row) => ({
-    label: row.querySelector(".picker-label").getBoundingClientRect(),
-    chip: row.querySelector(".chip").getBoundingClientRect(),
-  })).map(({ label, chip }) => ({ labelLeft: label.left, labelRight: label.right, labelTop: label.top, chipLeft: chip.left, chipTop: chip.top })));
-  expect(rows).toHaveLength(5);
-  for (const row of rows) {
-    expect(row.labelLeft).toBeCloseTo(rows[0].labelLeft, 0);
-    expect(row.chipLeft).toBeCloseTo(rows[0].chipLeft, 0);
-    expect(row.chipLeft).toBeGreaterThan(row.labelRight);
-    /* 标签与第一行选项同一行，不是上下排列。 */
-    expect(Math.abs(row.labelTop - row.chipTop)).toBeLessThan(16);
+  const fields = page.locator("#picker select:visible");
+  await expect(fields).toHaveCount(2);
+  const budget = await page.locator("#pickerBudget").boundingBox();
+  const region = await page.locator("#pickerRegion").boundingBox();
+  expect(region.y).toBeGreaterThanOrEqual(budget.y + budget.height);
+  await page.locator("#pickerMoreSummary").click();
+  await expect(fields).toHaveCount(5);
+  for (const field of await fields.all()) {
+    const box = await field.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(375);
   }
-  expect(await page.locator("#quickGrid").evaluate((grid) => grid.getBoundingClientRect().top)).toBeLessThan(812 - 60);
+  await page.locator("#pickerTool").selectOption("codex");
+  await page.locator("#pickerBilling").selectOption("Y");
+  await page.locator("#pickerMoreSummary").click();
+  await expect(fields).toHaveCount(2);
+  await expect(page.locator("#pickerMoreSummary")).toContainText("Codex · 年付折月");
+  await page.reload();
+  await expect(page.locator("#pickerMoreSummary")).toContainText("Codex · 年付折月");
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+});
+
+test("桌面两项筛选并排，切到无成绩协议后仍可在原焦点切回", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/?budget=0&region=cn#quick");
+  await waitForApp(page);
+  const budget = await page.getByLabel("每月预算").boundingBox();
+  const region = await page.getByLabel("套餐范围").boundingBox();
+  expect(budget.y).toBe(region.y);
+  expect(region.x).toBeGreaterThan(budget.x);
+  const protocol = page.getByRole("combobox", { name: "评测依据" });
+  await expect(page.locator("#quickGrid #pickerProtocol")).toBeVisible();
+  await protocol.focus();
+  await protocol.selectOption("cursorbench-4-1");
+  await expect(page.locator(".picker-status-bar #pickerProtocol")).toBeVisible();
+  await expect(protocol).toBeFocused();
+  await expect(page).toHaveURL(/proto=cursorbench-4-1/);
+  await protocol.selectOption("deepswe-v1-1");
+  await expect(page.locator("#quickGrid #pickerProtocol")).toBeVisible();
+  await expect(protocol).toBeFocused();
 });
 
 test("375px 公开评测成绩表显示为卡片，字段带列名且不撑宽页面", async ({ page }) => {
@@ -165,18 +178,11 @@ test("脚本接管前：预渲染控件暂不响应点按，渠道参数不隐�
   expect(await page.locator("#quickGrid .cmp-add").first().evaluate((button) => getComputedStyle(button).pointerEvents)).toBe("none");
   await page.locator("#pickerRules > summary").click();
   await expect(page.locator("#pickerRules")).toHaveAttribute("open", "");
-  await page.locator("#searchInput").focus();
-  await page.keyboard.type("OpenAI Plus");
   release();
   await waitForApp(page);
   await expect(page.locator("#app")).not.toHaveAttribute("data-prerendered", "");
   await expect(html).not.toHaveClass(/js-pending/);
   await expect(page.locator("#pickerRules")).toHaveAttribute("open", "");
-  await expect(page.locator("#searchInput")).toBeFocused();
-  /* 脚本到达前输入的搜索词写回并生效：表格按它筛选，分享链接带上它。 */
-  await expect(page.locator("#searchInput")).toHaveValue("OpenAI Plus");
-  await expect(page).toHaveURL(/[?&]q=OpenAI\+Plus/);
-  await expect(page.locator('#tableBody .cmp-add[data-plan-id="plan-0010"]')).toBeAttached();
   expect(await page.locator("#quickGrid .cmp-add").first().evaluate((button) => getComputedStyle(button).pointerEvents)).not.toBe("none");
 });
 

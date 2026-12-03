@@ -3,21 +3,13 @@
 const { test, expect } = require("@playwright/test");
 const { catalog, waitForApp } = require("./helpers");
 
-test("手机长表远离首屏时跳过行内容，滚入后可阅读价格并排序", async ({ page, browserName }) => {
+test("手机长表切入对应子标签后可阅读价格并排序", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.goto("/");
-  await waitForApp(page);
-  const tables = [["#planTable", "priceM"], ["#metricsTable", "cpm"]].map(([id, column]) => ({
-    value: page.locator(`${id} tbody tr:first-child td[data-column="${column}"]`),
-    header: page.locator(`${id} th[data-sort="${column}"]`),
-  }));
-  if (browserName === "chromium") {
-    // 原生检查区分「离开视口」与「浏览器确实跳过了内容」。先检查两张表，再执行任何滚动。
-    for (const { value } of tables) {
-      await expect.poll(() => value.evaluate(el => el.checkVisibility({ contentVisibilityAuto: true }))).toBe(false);
-    }
-  }
-  for (const { value, header } of tables) {
+  for (const [hash, id, column] of [["#table", "#planTable", "priceM"], ["#s3b", "#metricsTable", "cpm"]]) {
+    await page.goto("/" + hash);
+    await waitForApp(page);
+    const value = page.locator(`${id} tbody tr:first-child td[data-column="${column}"]`);
+    const header = page.locator(`${id} th[data-sort="${column}"]`);
     await value.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await expect(value).toBeInViewport();
     await expect(value).toBeVisible();

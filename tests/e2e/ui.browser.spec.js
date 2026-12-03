@@ -1,10 +1,9 @@
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs/promises");
-const { freshTablePlanIds, matchedTotal } = require("./helpers");
-async function openChapters(page) { await page.locator("#sectionMenu").evaluate((menu) => { /** @type {HTMLDetailsElement} */ (menu).open = true; }); }
+const { freshTablePlanIds, goToSection, matchedTotal } = require("./helpers");
+const CHAPTER_HASH = { "数据表": "#table", "订阅价格": "#s1", "性价比排行": "#rank", "API 按量": "#s4" };
 async function clickChapter(page, name) {
-  await openChapters(page);
-  await page.getByRole("navigation", { name: "页面章节" }).getByRole("link", { name, exact: true }).click();
+  await goToSection(page, CHAPTER_HASH[name] || "#quick");
 }
 
 test("搜索防抖未执行时的同查询串后退仍更新表格", async ({ page }) => {
@@ -14,7 +13,7 @@ test("搜索防抖未执行时的同查询串后退仍更新表格", async ({ pa
     const input = /** @type {HTMLInputElement} */ (document.getElementById("searchInput"));
     input.value = "Cursor";
     input.dispatchEvent(new Event("input", { bubbles: true }));
-    /** @type {HTMLElement} */ (document.querySelector('.topnav a[href="#s1"]')).click();
+    /** @type {HTMLElement} */ (document.querySelector('[data-explore-tab="s1"]')).click();
     history.back();
   });
   await expect(page).toHaveURL(/q=Cursor#table$/);
@@ -24,30 +23,29 @@ test("搜索防抖未执行时的同查询串后退仍更新表格", async ({ pa
 
 test("预算后退/前进同步按钮、推荐及分享URL", async ({ page }) => {
   await page.goto("/?budget=100");
-  const budget = page.locator('#picker [data-pick="budget"]');
-  await expect(budget.getByRole("radio", { name: "≤ ¥100", exact: true })).toHaveAttribute("aria-checked", "true");
+  const budget = page.locator("#pickerBudget");
+  await expect(budget).toHaveValue("100");
   const first = await page.locator("#quickGrid").innerText();
-  await clickChapter(page, "性价比排行");
-  await budget.getByRole("radio", { name: "≤ ¥500", exact: true }).click();
-  await expect(page).toHaveURL(/budget=500/);
+  await page.evaluate(() => history.pushState(null, "", "?budget=100#quick"));
+  await budget.selectOption("500");
+  await expect(page).toHaveURL(/budget=500.*#quick$/);
   const changed = await page.locator("#quickGrid").innerText();
   await page.goBack();
   await expect(page).toHaveURL(/\?budget=100$/);
-  await expect(budget.getByRole("radio", { name: "≤ ¥100", exact: true })).toHaveAttribute("aria-checked", "true");
+  await expect(budget).toHaveValue("100");
   await expect(page.locator("#quickGrid")).toHaveText(first, { useInnerText: true });
   await page.goForward();
-  await expect(page).toHaveURL(/budget=500.*#rank$/);
-  await expect(budget.getByRole("radio", { name: "≤ ¥500", exact: true })).toHaveAttribute("aria-checked", "true");
+  await expect(page).toHaveURL(/budget=500.*#quick$/);
+  await expect(budget).toHaveValue("500");
   await expect(page.locator("#quickGrid")).toHaveText(changed, { useInnerText: true });
   await page.reload();
   await expect(page.locator("#quickGrid")).toHaveText(changed, { useInnerText: true });
 });
 
-test("键盘锚点后下一次Tab进入目标章节的筛选控件", async ({ page }) => {
-  await page.goto("/");
-  await openChapters(page);
-  const link = page.getByRole("navigation", { name: "页面章节" }).getByRole("link", { name: "数据表", exact: true });
-  await link.focus();
+test("键盘切入标价表后下一次Tab进入搜索框", async ({ page }) => {
+  await page.goto("/#s1");
+  const tab = page.locator('[data-explore-tab="table"]');
+  await tab.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#table")).toBeFocused();
   await page.keyboard.press("Tab");
@@ -55,31 +53,19 @@ test("键盘锚点后下一次Tab进入目标章节的筛选控件", async ({ pa
 });
 
 for (const width of [375, 1280]) {
-  test(`${width}px分享额度锚点和章节留白内的滚动均高亮本节，手动导航持续更新`, async ({ page }) => {
+  test(`${width}px分享额度锚点激活进阶子标签并可切换至订阅价格`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#s3b");
     await page.evaluate(() => document.fonts.ready);
-    const current = page.locator('.topnav a[aria-current="location"]');
-    await expect(current).toHaveAttribute("href", "#s3b");
-    const padding = await page.locator("#s3b").evaluate((element) => parseFloat(getComputedStyle(element).paddingTop));
-    await page.mouse.wheel(0, -padding / 2);
-    await expect.poll(() => page.locator("#s3b").evaluate((element) => element.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))).toBeGreaterThan(0);
-    await expect(current).toHaveAttribute("href", "#s3b");
-    const visible = await page.locator("#s3b .section-head h2").evaluate((element) => ({ top: element.getBoundingClientRect().top, header: document.querySelector(".topbar").getBoundingClientRect().bottom }));
-    expect(visible.top).toBeGreaterThan(visible.header);
-    await page.evaluate(() => {
-      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      window.scrollTo({ top: window.scrollY + document.getElementById("rank").getBoundingClientRect().top - padding, behavior: "instant" });
-    });
-    await expect(current).toHaveAttribute("href", "#rank");
-    await expect(page).toHaveURL(/#s3b$/);
+    await expect(page.locator('[data-explore-tab="metrics"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#s3b")).toBeVisible();
     await clickChapter(page, "订阅价格");
-    await expect(current).toHaveAttribute("href", "#s1");
+    await expect(page.locator('[data-explore-tab="s1"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page).toHaveURL(/#s1$/);
   });
 }
 
-test("字体晚载和resize仅刷新手动滚动后的章节，不重新跳回分享锚点", async ({ page }) => {
+test("字体晚载和resize不重新跳回分享锚点", async ({ page }) => {
   let releaseFonts = () => {};
   let blockedFontRequests = 0;
   const fontsGate = new Promise((resolve) => { releaseFonts = () => resolve(null); });
@@ -87,26 +73,21 @@ test("字体晚载和resize仅刷新手动滚动后的章节，不重新跳回�
   try {
     await page.goto("/#s3b", { waitUntil: "domcontentloaded" });
     await expect.poll(() => blockedFontRequests).toBeGreaterThan(0);
-    // 保持字体阻塞，先完成初始图表锚点；此用例独立验证后续字体/resize。
     await expect(page.locator("#chartRank canvas")).toHaveCount(1);
-    await expect.poll(() => page.locator("#s3b").evaluate(el => Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)))).toBeLessThanOrEqual(2);
     expect(await page.evaluate(() => document.fonts.status)).toBe("loading");
     const tracker = await page.evaluateHandle(() => {
       const state = { calls: 0 };
       const original = HTMLElement.prototype.scrollIntoView;
       HTMLElement.prototype.scrollIntoView = function (options) { state.calls++; original.call(this, options); };
-      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      window.scrollTo({ top: window.scrollY + document.getElementById("rank").getBoundingClientRect().top - padding, behavior: "instant" });
+      window.scrollTo({ top: 0, behavior: "instant" });
       return state;
     });
-    const current = page.locator('.topnav a[aria-current="location"]');
-    await expect(current).toHaveAttribute("href", "#rank");
     releaseFonts();
     await page.waitForLoadState("load");
     await page.evaluate(() => document.fonts.ready);
-    await expect(current).toHaveAttribute("href", "#rank");
+    await expect(page.locator('[data-explore-tab="metrics"]')).toHaveAttribute("aria-pressed", "true");
     await page.setViewportSize({ width: 768, height: 900 });
-    await expect(current).toHaveAttribute("href", "#rank");
+    await expect(page.locator('[data-explore-tab="metrics"]')).toHaveAttribute("aria-pressed", "true");
     expect(await tracker.evaluate((state) => state.calls)).toBe(0);
     await expect(page).toHaveURL(/#s3b$/);
     await tracker.dispose();
@@ -260,11 +241,12 @@ test("稳定ID链接和无原生dialog降级可关闭、循环焦点和移出", 
 });
 
 test("历史恢复重新聚焦同一方案的表格按钮，筛选隐藏时回到搜索框", async ({ page }) => {
-  await page.goto("/");
-  await clickChapter(page, "数据表");
+  await page.goto("/#table");
   const search = page.locator("#searchInput");
-  await search.fill("Anthropic");
-  await expect(page).toHaveURL(/q=Anthropic/);
+  await page.evaluate(() => history.pushState(null, "", "?q=Anthropic#table"));
+  await page.goBack();
+  await page.goForward();
+  await expect(page).toHaveURL(/q=Anthropic#table$/);
   const add = page.locator('#tableBody .cmp-add[data-plan-id="plan-0002"]');
   await add.focus();
   await page.goBack();
@@ -352,7 +334,7 @@ for (const fallback of [false, true]) {
     await remove("plan-0002").focus();
     await page.goForward();
     await expect(dialog).not.toBeVisible();
-    await expect(page.locator("#searchInput")).toBeFocused();
+    await expect(page.locator("#cmpClearBtn")).toBeFocused();
   });
 
   test(`${kind}初次load的修复帧保留已经移入弹窗的焦点`, async ({ page }) => {

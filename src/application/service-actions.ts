@@ -1,7 +1,12 @@
-import { serviceUiState } from '../state/app';
+import { calcUiState, serviceUiState } from '../state/app';
 import { readPreset, writePreset, clearStoredPreset } from '../browser/presets';
 import { appQueryString, syncUrl, currentResultsUrl, pushQueryHistory } from '../browser/url-state';
-import { pickerSummaryText } from '../state/picker';
+import { currentPickerRoutes, pickerDefault, priceLine } from '../state/picker';
+import { META } from '../generated/catalog';
+import { planTitle } from '../domain/core';
+import { tierAdviceReasons } from '../domain/picker/text';
+import { pickerScopeText } from './picker';
+import { calculatorView } from './calculator';
 import { restoreHistoryState } from './navigation';
 import { canNativeShare, copyTextToClipboard } from '../browser/interaction';
 
@@ -16,10 +21,24 @@ export function syncPresetButtons() {
 }
 
 /* 推荐摘要是纯文本，方便贴到聊天或文档；链接带上当前条件并回到「帮我选」。 */
-export async function copyPickerSummary(alternatives: readonly Plan[] = []) {
+export async function copyPickerSummary() {
     const query = appQueryString();
     const url = currentResultsUrl(query, "#quick");
-    const ok = await copyTextToClipboard(pickerSummaryText(url, alternatives));
+    const result = currentPickerRoutes(), primary = pickerDefault.value;
+    const lines = [`Coding Plan 比价中心 · 推荐摘要（数据版本 ${META.updated}）`, `条件：${pickerScopeText()} · ${result.protocolName}`];
+    if (!primary) lines.push("当前条件没有匹配的套餐。");
+    for (const route of result.routes) {
+        const p = route.plan;
+        if (p.id === primary?.plan.id)
+            lines.push(`主计划：${planTitle(p)} · ${primary.modelLabel} · ${primary.terms}`);
+        else
+            lines.push(`${route.reference ? "仅供参考" : "候选"}：${planTitle(p)} · ${priceLine(p)}`);
+        lines.push(route.badge, ...route.points, ...(tierAdviceReasons(p, route.referenceContext) || []));
+    }
+    const advice = calculatorView.advice?.();
+    if (advice) lines.push(`${calcUiState.usage === "example" ? "示例用量" : "用量核对"}：${advice}`);
+    lines.push("价格、额度与购买资格以官网为准。", url);
+    const ok = await copyTextToClipboard(lines.join("\n"));
     serviceFeedback(ok ? "已复制推荐摘要，可直接粘贴到聊天或文档；价格以官网为准。" : "复制失败，请改用「复制当前方案链接」。");
 }
 

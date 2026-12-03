@@ -71,10 +71,9 @@ jobs:
           key: ${{ steps.cache-key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
       - name: 导出供外部自动化消费的增量候选队列
         id: export-feed
-        if: ${{ always() && hashFiles('data/audit/news/latest.json') != '' }}
-        continue-on-error: true
+        if: ${{ !cancelled() && contains(fromJSON('["ok","partial"]'), steps.collect.outputs.report-status) }}
         run: |
-          node scripts/news/export-feed.js --input data/audit/news/latest.json --output data/audit/news/pending-candidates.json
+          node scripts/news/export-feed.js --all --input data/audit/news/latest.json --inbox data/audit/news/inbox.json --output data/audit/news/pending-candidates.json
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: 下载待审队列、来源健康与报告
         if: always()

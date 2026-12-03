@@ -17,6 +17,11 @@ assert.deepEqual(first.items, [{ title: copy.title, url, publishedAt, source: so
 assert.deepEqual(apply(report, first), first);
 assert.deepEqual(apply({ ...report, candidates: [] }, first), first);
 assert.deepEqual(apply({ ...report, sources: [{ ...result, status: "error", cacheStale: true }] }), empty);
+const blog = { ...source, kind: "blog" };
+const partialBlog = { ...report, sources: [{ ...blog, status: "partial" }], candidates: [
+  { ...candidate, variants: [{ ...copy, dateMeaning: "article-published" }] },
+] };
+assert.deepEqual(updateIndex(empty, partialBlog, started, [blog]), first);
 for (const patch of [{ dateMeaning: "feed-update" }, { dateStatus: "missing" }, { authority: "discovery" },
   { sourceId: "unknown" }, { publishedAt: "2027-01-01" }, { title: "A new office" }]) {
   assert.deepEqual(apply({ ...report, candidates: [{ ...candidate, variants: [{ ...copy, ...patch }] }] }), empty);

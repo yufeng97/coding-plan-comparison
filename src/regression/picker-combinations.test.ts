@@ -31,19 +31,20 @@ test("225组四维推荐满足资格、预算、工具和地区；升级/补充�
   };
   const checkCards = () => {
     const grid = document.getElementById("quickGrid")!;
-    const cards = Array.from(grid.children).filter((el) => el.classList.contains("quick-card"));
+    const allCards = Array.from(grid.children).filter((el) => el.classList.contains("quick-card"));
+    const cards = allCards.filter((el) => !el.classList.contains("quick-card-api"));
     const ids: string[] = [];
     for (const card of cards) {
       const reasons = card.querySelector(".qc-reasons");
       check(reasons && reasons.children.length >= 1 && reasons.children.length <= 3, "卡片理由不在1–3条内");
       const details = card.querySelector<HTMLDetailsElement>(".qc-details");
       check(details && !details.open && !details.hasAttribute("open"), "购买详情未默认折叠");
-      check(card.querySelector(".qc-primary"), "缺少官网入口");
+      check(card.querySelector(".qc-primary"), "缺少主操作按钮");
       const id = card.querySelector<HTMLElement>("[data-view-plan]")?.dataset.viewPlan;
       check(id && !ids.includes(id), "卡片重复同套餐或缺少权益入口");
       if (id) ids.push(id);
     }
-    check(Number(grid.dataset.cardCount) === cards.length, "卡片列数与内容不一致");
+    check(Number(grid.dataset.cardCount) === allCards.length, "卡片列数与内容不一致");
     check(!/priceM|priceY|NaN|undefined/.test(grid.innerHTML), "内部字段/无效数字泄漏");
     return grid;
   };
@@ -64,7 +65,8 @@ test("225组四维推荐满足资格、预算、工具和地区；升级/补充�
       check(budget === "0" ? x.p.priceM === 0 : (x.p.priceM ?? 0) > 0, "候选免费/付费口径不符");
     }
     const grid = checkCards();
-    if (!main) { check(grid.querySelector(".picker-empty"), "无推荐时缺少原因"); continue; }
+    if (!pool.length) { check(grid.querySelector(".picker-empty"), "无候选时缺少原因"); continue; }
+    if (!main) continue;
     check(pool.includes(main), "主计划超出候选池");
     check(fitsTask(main, task), "主计划模型不符任务");
     const alternatives = app.alternativeProfiles(pool, main);

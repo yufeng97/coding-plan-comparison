@@ -3,7 +3,6 @@ import { computed, inject } from "vue";
 import { REGION_LABEL } from "@domain/core";
 import { API_LEGEND, apiChartLabel, apiPriceRows, POWER_LEGEND } from "@browser/charts/api";
 import ChartLegend from "../../components/ChartLegend.vue";
-import CostCalculator from "../calculator/CostCalculator.vue";
 import PriceCheck from "../../components/PriceCheck.vue";
 import { useChartLifecycle } from "../../composables/chart-lifecycle";
 useChartLifecycle("chartApi", "chartPower");
@@ -13,7 +12,6 @@ const prerender = inject("prerender", false);
 const regionLabel = (region: string) => REGION_LABEL[region as keyof typeof REGION_LABEL] || "—";
 </script>
 <template>
-  <CostCalculator />
   <div class="grid-2">
     <div class="chart-card"><ChartLegend id="apiLegend" chart="chartApi" label="API 价格图例" :items="API_LEGEND" /><div id="chartApi" class="chart chart-fixed"></div></div>
     <div class="chart-card"><ChartLegend id="powerLegend" chart="chartPower" label="输出购买力图例" :items="POWER_LEGEND" /><div id="chartPower" class="chart chart-fixed"></div></div>

@@ -4,11 +4,34 @@ const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const { normalizeURL } = require("./urls");
-const { stableId, contentHash } = require("./inbox");
+const { stableId, contentHash, validateInbox } = require("./inbox");
 const { loadRepoData } = require("../lib/load-data");
 
 const MAX_PENDING = 120;
 const MAX_DEFERRED = 40;
+
+/** 自动编辑只消费北京时间当天完成的可用报告，保留手动导出历史材料的能力。 */
+function requireToday(report, now = new Date()) {
+  const checked = Date.parse(report.checkedAt || report.reportCheckedAt);
+  const day = time => new Date(time + 8 * 3600000).toISOString().slice(0, 10);
+  if (!["ok", "partial"].includes(report.status || report.reportStatus) ||
+      !Number.isFinite(checked) || checked > now.getTime() || day(checked) !== day(now.getTime())) {
+    throw new Error("尚无北京时间今天的可用采集报告");
+  }
+}
+
+/** 报告只含本轮可见条目。保留窗口内新发现和新修订的旧文，以持久队列的稳定来源快照计算复审。 */
+function withInboxCandidates(report, inbox) {
+  const rows = new Map(report.candidates.map(item => [item.url, item]));
+  const start = report.window.start, end = report.checkedAt;
+  const inWindow = date => date >= start && date <= end;
+  for (const item of inbox.items) {
+    if (rows.has(item.url) || inWindow(item.firstSeen) || item.revisions.some(revision => inWindow(revision.changedAt))) {
+      rows.set(item.url, item);
+    }
+  }
+  return { ...report, candidates: [...rows.values()] };
+}
 
 /** @param {string} raw @returns {string} */
 function safeNormalize(raw) {
@@ -45,6 +68,7 @@ function compactCandidate(candidate, reviewHint = "new") {
     kind: String(candidate.kind || ""),
     authority,
     publishedAt: candidate.publishedAt || null,
+    ...(candidate.observedAt ? { observedAt: candidate.observedAt } : {}),
     dateStatus: String(candidate.dateStatus || "missing"),
     dateMeaning: candidate.dateMeaning || null,
     contentHash: hash,
@@ -109,15 +133,17 @@ function buildPendingFeed(report, decisions, curated, dynamicsUrls, options = {}
     if (seen.has(id)) continue;
     seen.add(id);
 
-    if (publishedUrls.has(url)) {
+    const hash = entry.contentHash || contentHash(entry);
+    const decision = decisionById.get(id);
+    const contentChanged = Boolean(decision && decision.contentHash !== hash);
+    const sourceRevised = entry.kind === "page-change" || entry.revisions?.length > 0 || entry.reviewHint === "source-revised";
+    // 同一份公告可以修订，长期维护的定价页也会多次产生变化。
+    if (publishedUrls.has(url) && !contentChanged && !(sourceRevised && !decision)) {
       alreadyPublished++;
       continue;
     }
 
-    const hash = entry.contentHash || contentHash(entry);
-    const decision = decisionById.get(id);
     if (decision) {
-      const contentChanged = Boolean(decision.contentHash && decision.contentHash !== hash);
       if (decision.status === "deferred") {
         deferred.push({
           ...compactCandidate(entry, contentChanged ? "deferred-content-changed" : "deferred"),
@@ -131,20 +157,20 @@ function buildPendingFeed(report, decisions, curated, dynamicsUrls, options = {}
       }
       pending.push({
         ...compactCandidate(entry, "content-changed"),
-        previousDecision: { status: decision.status, reviewedAt: decision.reviewedAt, reason: decision.reason },
+        previousDecision: { status: decision.status, reviewedAt: decision.reviewedAt, reason: decision.reason, curatedId: decision.curatedId },
       });
       continue;
     }
 
-    pending.push(compactCandidate(entry, "new"));
+    pending.push(compactCandidate(entry, sourceRevised ? "source-revised" : "new"));
   }
 
   pending.sort(sortCandidates);
-  deferred.sort(sortCandidates);
+  deferred.sort((a, b) => Number(b.reviewHint === "deferred-content-changed") - Number(a.reviewHint === "deferred-content-changed") || sortCandidates(a, b));
 
   const failedSources = Array.isArray(report?.sources)
     ? report.sources
-      .filter((s) => s && s.status === "error")
+      .filter((s) => s && ["error", "partial"].includes(s.status))
       .map((s) => ({ id: s.id, name: s.name, url: s.url, error: s.error || "unknown", consecutiveFailures: s.consecutiveFailures || 1 }))
     : (Array.isArray(report?.failedSources) ? report.failedSources : []);
 
@@ -161,6 +187,7 @@ function buildPendingFeed(report, decisions, curated, dynamicsUrls, options = {}
       pendingCount: pending.length,
       deferredCount: deferred.length,
       truncatedPending: Math.max(0, pending.length - maxPending),
+      truncatedDeferred: Math.max(0, deferred.length - maxDeferred),
       sourcesSucceeded: report?.stats?.sourcesSucceeded ?? null,
       sourcesFailed: report?.stats?.sourcesFailed ?? failedSources.length,
     },
@@ -174,17 +201,24 @@ function buildPendingFeed(report, decisions, curated, dynamicsUrls, options = {}
 function parseArgs(argv) {
   let input = "data/audit/news/latest.json";
   let output = "";
+  let inbox = "";
   let fromGit = false;
+  let all = false;
+  let today = false;
   let gitRef = "origin/automation/news-feed";
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--input" && argv[i + 1]) input = argv[++i];
+    else if (arg === "--inbox" && argv[i + 1]) inbox = argv[++i];
     else if (arg === "--output" && argv[i + 1]) output = argv[++i];
     else if (arg === "--from-git") fromGit = true;
+    else if (arg === "--all") all = true;
+    else if (arg === "--require-today") today = true;
     else if (arg === "--git-ref" && argv[i + 1]) gitRef = argv[++i];
     else throw new Error("未知参数：" + arg);
   }
-  return { input, output, fromGit, gitRef };
+  if (fromGit && inbox) throw new Error("--inbox 仅用于本地采集报告");
+  return { input, output, inbox, fromGit, gitRef, all, today };
 }
 
 function main() {
@@ -192,15 +226,23 @@ function main() {
   const args = parseArgs(process.argv.slice(2));
   let report;
   if (args.fromGit) {
-    const raw = execFileSync("git", ["show", `${args.gitRef}:pending-candidates.json`], { cwd: root, encoding: "utf8" });
+    const raw = execFileSync("git", ["show", `${args.gitRef}:pending-candidates.json`], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
     report = JSON.parse(raw);
   } else {
     report = JSON.parse(fs.readFileSync(path.resolve(root, args.input), "utf8"));
+    if (args.inbox) {
+      const inbox = validateInbox(JSON.parse(fs.readFileSync(path.resolve(root, args.inbox), "utf8")));
+      if (inbox.updatedAt !== (report.lastReviewAt || report.checkedAt) || (inbox.reportFile && inbox.reportFile !== path.basename(args.input))) {
+        throw new Error("持久队列与报告不属于同一次采集");
+      }
+      report = withInboxCandidates(report, inbox);
+    }
   }
+  if (args.today) requireToday(report);
   const decisions = JSON.parse(fs.readFileSync(path.join(root, "data/news/decisions.json"), "utf8"));
   const curated = JSON.parse(fs.readFileSync(path.join(root, "data/news/curated.json"), "utf8"));
   const dynamicsUrls = readPublishedDynamicsUrls(root);
-  const feed = buildPendingFeed(report, decisions, curated, dynamicsUrls);
+  const feed = buildPendingFeed(report, decisions, curated, dynamicsUrls, args.all ? { maxPending: Infinity, maxDeferred: Infinity } : {});
   const serialized = JSON.stringify(feed, null, 2) + "\n";
 
   if (args.output) {
@@ -222,4 +264,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { buildPendingFeed, parseArgs };
+module.exports = { buildPendingFeed, parseArgs, requireToday, withInboxCandidates };

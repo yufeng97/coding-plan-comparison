@@ -3,8 +3,8 @@
 const assert = require("node:assert/strict");
 const { stableId, contentHash } = require("../../scripts/news/inbox");
 const { normalizeURL } = require("../../scripts/news/urls");
-const { validateCuratedData, checkUrlsReachable } = require("../../scripts/news/validate-curated");
-const { buildPendingFeed } = require("../../scripts/news/export-feed");
+const { validateCuratedData, checkRetention, checkUrlsReachable } = require("../../scripts/news/validate-curated");
+const { buildPendingFeed, requireToday, withInboxCandidates } = require("../../scripts/news/export-feed");
 
 async function main() {
   const now = new Date("2026-12-02T12:00:00Z");
@@ -70,6 +70,10 @@ async function main() {
   assert.deepEqual(ok.errors, []);
   assert.equal(ok.curatedCount, 2);
   assert.equal(ok.decisionCount, 2);
+  const discoveryUrl = "http://example.org/legacy-release";
+  const decision = { ...validDecisions.items[1], url: discoveryUrl, id: stableId(discoveryUrl) };
+  assert.deepEqual(validateCuratedData(validCurated, { schemaVersion: 1, items: [decision] }, { now }).errors, []);
+  assert.ok(validateCuratedData({ schemaVersion: 1, items: [{ ...validCurated.items[0], url: discoveryUrl }] }, { schemaVersion: 1, items: [] }, { now }).errors.length);
 
   // 2. 拒绝 HTML 尖括号、未来日期、未倒序、非 HTTPS / 私有地址、未知字段
   const badHtml = structuredClone(validCurated);
@@ -115,6 +119,15 @@ async function main() {
   const reachBad = await checkUrlsReachable(["https://example.org/missing"], { fetcher: fakeFetcher, resolver: fakeResolver });
   assert.equal(reachBad.errors.length, 1);
   assert.match(reachBad.errors[0], /404/);
+  let attempts = 0;
+  const recovered = await checkUrlsReachable(["https://example.org/interrupted"], {
+    resolver: fakeResolver, fetcher: async () => {
+      if (++attempts === 1) throw Object.assign(new Error("reset"), { code: "ECONNRESET" });
+      return new Response("ok");
+    },
+  });
+  assert.deepEqual(recovered.errors, []);
+  assert.equal(attempts, 2);
 
   // 5. 增量候选导出：跳过已决未变项和已发布项，重新浮出内容变化项，分离 deferred，official 排在 discovery 前
   const c1 = { url: urlA, title: "Published in curated", summary: "already published", kind: "rss", dateStatus: "known", publishedAt: "2026-12-02T01:00:00.000Z", sources: [{ id: "openai-news", name: "OpenAI", authority: "official" }], vendorMatches: [] };
@@ -159,6 +172,42 @@ async function main() {
   const changedFeed = buildPendingFeed(changedReport, decisionsForFeed, validCurated, [], { now });
   assert.equal(changedFeed.pending.length, 1);
   assert.equal(changedFeed.pending[0].reviewHint, "content-changed");
+
+  const revised = buildPendingFeed({ ...report, candidates: [c1] }, validDecisions, validCurated, [], { now });
+  assert.equal(revised.pending[0].previousDecision.curatedId, validCurated.items[0].id);
+  assert.equal(buildPendingFeed(revised, validDecisions, validCurated, [], { now }).pending[0].reviewHint, "content-changed");
+  assert.equal(buildPendingFeed({ ...report, candidates: [{ ...c1, kind: "page-change" }] }, {}, validCurated, [], { now }).pending.length, 1);
+  const manualRevision = buildPendingFeed({ ...report, candidates: [{ ...c1, revisions: [{}] }] }, {}, {}, [urlA], { now });
+  assert.equal(buildPendingFeed(manualRevision, {}, {}, [urlA], { now }).pending[0].reviewHint, "source-revised");
+  const later = { ...c6, url: c3Url, publishedAt: "2026-12-02T07:00:00Z" };
+  const moreDecisions = { items: [...decisionsForFeed.items, { id: stableId(c3Url), contentHash: contentHash(later), status: "deferred" }] };
+  const partial = { ...report, candidates: [later, { ...c6, summary: "官方补充了资格说明" }], sources: [{ ...report.sources[0], status: "partial" }] };
+  const limited = buildPendingFeed(partial, moreDecisions, {}, [], { now, maxDeferred: 1 });
+  assert.equal(limited.deferred[0].reviewHint, "deferred-content-changed");
+  assert.equal(limited.stats.truncatedDeferred, 1);
+  assert.equal(limited.failedSources.length, 1);
+  requireToday(report, now);
+  requireToday(revised, now);
+  const recentTime = "2026-12-01T00:00:00.000Z", oldTime = "2026-08-01T00:00:00.000Z";
+  const fromInbox = withInboxCandidates({ ...report, window: { start: recentTime }, candidates: [c1] }, { items: [
+    { ...c1, title: "稳定来源标题", firstSeen: oldTime, revisions: [] },
+    { ...c2, firstSeen: oldTime, revisions: [{ changedAt: recentTime }] },
+    { ...c3, firstSeen: recentTime, revisions: [] },
+    { ...c4, firstSeen: oldTime, revisions: [] },
+  ] });
+  assert.deepEqual(fromInbox.candidates.map(item => item.url), [c1.url, c2.url, c3.url]);
+  assert.equal(fromInbox.candidates[0].title, "稳定来源标题");
+  assert.throws(() => requireToday(report, new Date("2026-12-02T16:00:00Z")));
+  assert.throws(() => requireToday({ ...report, status: "failed" }, now));
+  assert.throws(() => requireToday({ ...revised, reportCheckedAt: null }, now));
+  const older = { id: "old", date: "2026-11-01" }, recent = { id: "recent", date: "2026-12-01" };
+  assert.throws(() => checkRetention([older, recent], [], 2, "date", "curated"), /意外移除/);
+  assert.throws(() => checkRetention([recent], [older, { ...older, id: "other" }], 2, "date", "curated"), /意外移除/);
+  checkRetention([older, recent], [recent, { id: "new", date: "2026-12-02" }], 2, "date", "curated");
+  const midnight = structuredClone(validCurated);
+  midnight.items[0].date = midnight.items[0].checkedAt = "2026-12-03";
+  assert.ok(validateCuratedData(midnight, validDecisions, { now }).errors.length);
+  assert.deepEqual(validateCuratedData(midnight, validDecisions, { now: new Date("2026-12-02T16:00:00Z") }).errors, []);
 
   console.log("✅ 精选新闻校验、URL 核验与增量候选导出回归通过");
 }

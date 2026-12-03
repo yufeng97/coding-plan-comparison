@@ -139,6 +139,10 @@ async function main() {
       assert.deepEqual(parseNewsArgs(["--days", String(days)]), { days: expected });
     }
     assert.match(collect, /collect-news\.js --days "\$NEWS_WINDOW_DAYS"/);
+    const exportFeed = stepBlock(news, "export-feed");
+    assert.match(exportFeed, /steps\.collect\.outputs\.report-status/);
+    assert.match(exportFeed, /export-feed\.js --all/);
+    assert.doesNotMatch(exportFeed, /continue-on-error|hashFiles/);
     assert.doesNotMatch(news, /CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY|gh pr merge/, "基础采集不依赖 Claude，也不自动合并");
     const publishFeed = jobBlock(news, "publish-feed");
     assert.match(publishFeed, /HEAD:refs\/heads\/automation\/news-feed/, "增量候选只推到专用分支");
@@ -166,11 +170,18 @@ async function main() {
     assert.equal(autoNews.match(/grep -Ev "\$NEWS_ONLY_PATHS"/g)?.length, 2, "门禁与合并前各核对一次白名单");
     const merge = jobBlock(autoNews, "merge");
     assert.match(merge, /needs\.verify\.result == 'success'/);
-    assert.match(merge, /actions: write/);
+    assert.match(gate, /git diff --no-renames --name-only "\$BASE_SHA\.\.\.\$HEAD_SHA"/);
+    assert.match(jobBlock(autoNews, "verify"), /ref: \$\{\{ github\.sha \}\}/);
+    assert.match(merge, /\.previous_filename/);
     assert.match(merge, /--match-head-commit "\$HEAD_SHA"/);
-    assert.match(merge, /context=daily-data\/full-ci/);
-    assert.match(merge, /gh workflow run pages\.yml --repo "\$GITHUB_REPOSITORY" --ref main/);
-    assert.ok(merge.indexOf("context=daily-data/full-ci") < merge.indexOf("gh workflow run pages.yml"), "先写入完整 CI 状态再触发 pages.yml");
+    assert.match(merge, /"\$merged_tree" != "\$TESTED_TREE"/);
+    assert.match(jobBlock(autoNews, "verify-merged"), /ref: \$\{\{ needs\.merge\.outputs\.merge_sha \}\}/);
+    const publish = jobBlock(autoNews, "publish");
+    assert.match(publish, /needs\.verify-merged\.result == 'success'/);
+    assert.match(publish, /actions: write/);
+    assert.match(publish, /context=daily-data\/full-ci/);
+    assert.match(publish, /gh workflow run pages\.yml --repo "\$GITHUB_REPOSITORY" --ref main -f sha="\$MERGE_SHA"/);
+    assert.ok(publish.indexOf("context=daily-data/full-ci") < publish.indexOf("gh workflow run pages.yml"), "先写入完整 CI 状态再触发 pages.yml");
     assert.doesNotMatch(autoNews, /uses:\s*\.\/\.github\/workflows\/deploy\.yml/, "pull_request 上下文不得直接调用 deploy.yml，避免被 github-pages 环境保护规则拦截");
     assert.match(jobBlock(autoNews, "verify"), /uses: \.\/\.github\/workflows\/ci\.yml/);
     assert.match(workflows["ci.yml"], /npm run news:validate-curated/);

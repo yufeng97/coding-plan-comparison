@@ -9,10 +9,10 @@ try {
 /** 会改变首屏内容的地址参数：与 src/browser/url-state.ts 的 URL_KEYS 加关注同步 follow 一致（测试校验两边相同）。
  *  入口单独构建、不依赖应用模块，所以这里保留一份名单。微信等渠道追加的 from、utm_* 之类参数不在其中。 */
 export const PAGE_STATE_PARAMS = [
-  'budget', 'region', 'tool', 'task', 'billing', 'priority', 'mainland', 'papply', 'tapply', 'mapply', 'rapply',
+  'budget', 'region', 'tool', 'task', 'billing', 'priority', 'mainland', 'proto', 'papply', 'tapply', 'mapply', 'rapply',
   'pcat', 'pregion', 'pbilling', 'pq', 'plimit', 'rank', 'rscope', 'rvendor',
   'q', 'tcat', 'tregion', 'tvendor', 'tsort', 'tall', 'mmodel', 'mver', 'mtier', 'moffer', 'msort',
-  'cmp', 'cmodel', 'crequests', 'ctokens', 'cdays', 'cinput', 'ccache', 'ccacheprice', 'cbudget', 'cscenario', 'follow',
+  'cmp', 'cmodel', 'crequests', 'ctokens', 'cdays', 'cinput', 'ccache', 'ccacheprice', 'cbudget', 'cscenario', 'cusage', 'follow',
 ] as const;
 
 const root = document.documentElement;

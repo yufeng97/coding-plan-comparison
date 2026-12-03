@@ -111,11 +111,15 @@ GitHub Actions 负责确定性采集（每天 08:17 采集并把增量候选 JSO
 
 Cursor 云电脑按次启动，跑完即销毁，虚拟机里的 cron 不会留到下一次；审核记忆由 Git 中的 `data/news/decisions.json` 持久化，避免跨日重复审稿。
 
+候选分支保留本轮报告，以及近 14 天内新发现或有修订的持久队列条目。编辑端读取当天报告，按当前 `main` 的审核账本再次去重后，默认每批导出 120 条待审、40 条暂缓；内容有变化的暂缓项优先。报告里的 `reportCheckedAt` 是实际采集时间，`generatedAt` 是导出时间。来源部分失败可以继续审核已有材料，整轮失败会保留上一份候选分支。
+
+精选新闻 PR 的完整 CI 在预合并版本上运行。若最终合并内容与测试版本不同，工作流会对最终提交补跑 CI，再把该提交交给发布流程。仅在两个 JSON 达到各自容量时，自动更新才允许移除最旧记录。
+
 在 [cursor.com/automations](https://cursor.com/automations) 新建并保存对应规则后才会运行。Free 与 Plus 不含 Cloud Agents / Automations；需要当前文档所列的包含云代理的方案。本仓库没有代为打开这些开关。
 
 | 自动化 | 触发 | 提示文件 | 允许的结果 |
 |---|---|---|---|
-| 每日新闻筛选（轨道 A） | 定时，America/Los_Angeles 每天 17:00（排在 Actions 08:17 采集与推送 `automation/news-feed` 之后） | [.github/automation/cursor-news-curate.md](../.github/automation/cursor-news-curate.md) | 仅改 `data/news/curated.json` 与 `decisions.json`；经门禁与 CI 后自动合并上线 |
+| 每日新闻筛选（轨道 A） | 定时，America/Los_Angeles 每天 17:45（排在 Actions 08:17 采集与推送 `automation/news-feed` 之后） | [.github/automation/cursor-news-curate.md](../.github/automation/cursor-news-curate.md) | 仅改 `data/news/curated.json` 与 `decisions.json`；经门禁与 CI 后自动合并上线 |
 | 每日价格巡检（轨道 B） | 定时，America/Los_Angeles 每天 18:00 | [.github/automation/cursor-daily.md](../.github/automation/cursor-daily.md) | 仅开待复核 PR，不合并、不改价格逻辑 |
 | PR 审查 | Pull request opened 与 pushed | [.github/automation/cursor-pr-review.md](../.github/automation/cursor-pr-review.md) | 只评论。价格与额度变更不要自动 Approve |
 

@@ -84,9 +84,10 @@ test("来源列表只展示当前记录引用的核价来源，历史证据保�
   page.healthy();
 });
 
-test("默认费用模型按固定身份解析，校验器拒绝失效型号，标题年月错位给出警告", async () => {
+test("旧计算链接的费用模型按固定身份解析，校验器拒绝失效型号，标题年月错位给出警告", async () => {
   const page = await openPage(), app = page.runtime;
-  assert.equal(app.APP_DEFAULTS.calc.model, app.CALC_DEFAULT_API.vendor + "|" + app.CALC_DEFAULT_API.model);
+  assert.equal(page.byId<HTMLSelectElement>("costModel").value, app.pickerDefault.value?.apiKey);
+  assert.equal(app.CALC_DEFAULT_MODEL, app.CALC_DEFAULT_API.vendor + "|" + app.CALC_DEFAULT_API.model);
   const broken = dataSource.replace('const CALC_DEFAULT_API = { vendor: "Anthropic", model: "Claude Sonnet 5.5" };', 'const CALC_DEFAULT_API = { vendor: "Anthropic", model: "Claude Sonnet 4" };');
   assert.notEqual(broken, dataSource);
   assert.ok(validate(broken).errors.some((e) => /CALC_DEFAULT_API/.test(e)));
@@ -96,7 +97,7 @@ test("默认费用模型按固定身份解析，校验器拒绝失效型号，�
   page.healthy();
 });
 
-test("推荐偏好只改变排序，价格优先最低月费、能力按 DeepSWE v1.1，偏好可分享", async () => {
+test("推荐偏好与公开评测协议筛选可分享，非法参数回退默认", async () => {
   let page = await openPage({ url: "/?budget=200&region=cn&task=hard" });
   const app = page.runtime;
   assert.equal(app.chooseMain(app.eligibleProfiles())!.p.id, "plan-0168");
@@ -109,39 +110,34 @@ test("推荐偏好只改变排序，价格优先最低月费、能力按 DeepSWE
   const abilityPool = app.eligibleProfiles(), abilityMain = app.chooseMain(abilityPool)!;
   const score = app.abilityValue(abilityMain.p, abilityMain.headline);
   assert.ok(score > 0 && app.hardRepresentatives(abilityPool).every((x) => app.abilityValue(x.p, x.headline) <= score));
-  assert.match(page.byId("pickerPolicy").textContent!, /模型能力优先.*DeepSWE v1\.1.*不同评测不合成总分/);
-  assert.match(page.byId("quickGrid").textContent!, /本次按 DeepSWE v1\.1 参与排序/);
-  const chip = query('#picker .picker-row[data-pick="priority"] [data-value="price"]');
-  page.fire(chip, "click");
+  const protocol = page.byId<HTMLSelectElement>("pickerProtocol");
+  protocol.value = "cursorbench-4-1";
+  page.fire(protocol, "change");
   await page.settle();
-  assert.equal(new URLSearchParams(location.search).get("priority"), "price");
-  assert.equal(chip.getAttribute("aria-checked"), "true");
+  assert.equal(new URLSearchParams(location.search).get("proto"), "cursorbench-4-1");
+  assert.equal(page.byId<HTMLSelectElement>("pickerProtocol").value, "cursorbench-4-1");
   const url = location.href;
   page.healthy();
   page = await openPage({ url });
-  assert.equal(page.runtime.pickerState.priority, "price");
+  assert.equal(page.runtime.pickerState.protocol, "cursorbench-4-1");
   page.healthy();
-  page = await openPage({ url: "/?priority=hack" });
+  page = await openPage({ url: "/?priority=hack&proto=hack" });
   assert.equal(page.runtime.pickerState.priority, "quota");
+  assert.equal(page.runtime.pickerState.protocol, "deepswe-v1-1");
   page.healthy();
 });
 
-test("推荐前三档对比、手机字段标签与卡片对比按钮同步", async () => {
-  const page = await openPage({ url: "/?budget=200&region=cn&task=hard" });
-  const table = query("#quickGrid .qc-compare"), rows = Array.from(table.querySelectorAll("tbody tr"));
-  assert.equal(rows.length, 3);
-  assert.equal(rows[0]!.querySelector(".qc-compare-tag")!.textContent, "主计划");
-  assert.equal(rows[1]!.querySelector(".qc-compare-tag"), null);
-  assert.equal(rows[0]!.querySelector<HTMLButtonElement>(".cmp-add")!.dataset.planId, page.runtime.chooseMain(page.runtime.eligibleProfiles())!.p.id);
-  for (const td of table.querySelectorAll("tbody td")) assert.ok(td.getAttribute("data-label"));
-  assert.ok(Array.from(table.querySelectorAll('th[scope="col"]')).some((th) => th.textContent === "DeepSWE v1.1"));
-  assert.equal(new Set(rows.map((row) => row.querySelector<HTMLButtonElement>(".cmp-add")!.dataset.planId)).size, 3);
-  const control = rows[1]!.querySelector<HTMLButtonElement>(".cmp-add")!, id = control.dataset.planId!;
+test("多路线推荐卡、KPI 条与卡片对比按钮同步", async () => {
+  const page = await openPage({ url: "/?budget=200&region=cn" });
+  const cards = Array.from(document.querySelectorAll("#quickGrid .quick-card:not(.quick-card-api)"));
+  assert.ok(cards.length >= 2);
+  for (const card of cards) assert.ok(card.querySelector(".qc-kpis"));
+  const control = cards[0]!.querySelector<HTMLButtonElement>(".cmp-add")!, id = control.dataset.planId!;
   page.fire(control, "click");
   await page.settle();
   assert.deepEqual(page.runtime.cmpState.items.map((p: Plan) => p.id), [id]);
-  for (const control of page.byId("quickGrid").querySelectorAll(`.cmp-add[data-plan-id="${id}"]`)) assert.equal(control.getAttribute("aria-pressed"), "true");
-  assert.match(page.byId("pickerNote").textContent!, /^符合条件 \d+ 档 · 额度优先/);
+  for (const btn of page.byId("quickGrid").querySelectorAll(`.cmp-add[data-plan-id="${id}"]`)) assert.equal(btn.getAttribute("aria-pressed"), "true");
+  assert.match(page.byId("pickerNote").textContent!, /^符合条件共 \d+ 档/);
   assert.match(page.byId("pickerRulesNote").textContent!, /中转站与国家限定套餐不参与通用推荐/);
   page.healthy();
 });
@@ -152,9 +148,10 @@ test("复制推荐摘要为纯文本，含条件、主计划、候选与当前�
   await page.settle();
   const text = page.copied!;
   assert.match(text, /推荐摘要（数据版本 \d{4}-\d{2}-\d{2}）/);
-  assert.match(text, /条件：≤¥200 · 国内 · 不限工具 · 复杂为主 · 月付标价 · 模型能力优先/);
-  assert.match(text, /\n主计划：.+ — .+；.+；额度参考下限 .+；DeepSWE v1\.1 /);
-  assert.match(text, /\n候选 2：/);
+  const primary = page.runtime.pickerDefault.value!;
+  assert.ok(text.includes("条件：" + page.runtime.pickerScopeText() + " · DeepSWE v1.1"));
+  assert.ok(text.includes(`主计划：${page.runtime.planTitle(primary.plan)} · ${primary.modelLabel} · ${primary.terms}`));
+  assert.match(text, /\n候选：/);
   assert.match(text, /\?task=hard&priority=ability#quick$/);
   assert.doesNotMatch(text, /<|&lt;|undefined|NaN/);
   assert.match(page.byId("serviceFeedback").textContent!, /已复制推荐摘要/);
@@ -378,6 +375,8 @@ test("日志模型只匹配完全一致或带日期后缀的牌价，主要模�
   assert.equal(app.apiForUsageModel("claude-opus-5-5-latest")?.model, "Claude Opus 5.5");
   assert.equal(app.apiForUsageModel("claude-opus-5-5-20260901")?.model, "Claude Opus 5.5");
   assert.equal(app.apiForUsageModel("claude-opus-5-7"), null, "不把新版本对到旧版本");
+  assert.equal(app.apiForUsageModel("Gemini 3.1 Pro"), null, "正式版不能套用 Preview 单价");
+  assert.equal(app.apiForUsageModel("Gemini 3.1 Pro Preview")?.model, "Gemini 3.1 Pro Preview");
   assert.equal(app.apiForUsageModel(""), null);
 
   const text = page.byId<HTMLTextAreaElement>("usageImportText"), feedback = page.byId("usageImportFeedback");
@@ -416,7 +415,7 @@ test("日志模型只匹配完全一致或带日期后缀的牌价，主要模�
 });
 
 test("按用量反查可覆盖套餐，提供同模型按量费用与订阅回本点", async () => {
-  const page = await openPage({ url: "/?region=all&budget=any" }), app = page.runtime;
+  const page = await openPage({ url: "/?region=all&budget=any#calculator" }), app = page.runtime;
   const rows = app.usageCoverageRows(30);
   assert.ok(rows.length >= 3);
   for (const row of rows) {
@@ -430,7 +429,7 @@ test("按用量反查可覆盖套餐，提供同模型按量费用与订阅回�
   assert.equal(app.usageCoverageRows(1e9).length, 0);
   Object.assign(app.calcState, { requests: "100000", tokens: "10000000", days: "31" });
   await page.settle();
-  assert.match(page.byId("costResult").textContent!, /没有套餐的月额度折算或基准参考下限/);
+  assert.match(page.byId("costResult").textContent!, /没有找到参考月额度能覆盖/);
   page.healthy();
 });
 
@@ -449,7 +448,7 @@ test("大陆可用性只按官方登记展示，不从厂商名推测，校验�
   const csv = app.tableRowsCsv([app.findPlanReference("plan-0002")!]);
   assert.match(csv, /"中国大陆可用性"/);
   assert.match(csv, /官方支持地区不含中国大陆/);
-  assert.match(page.byId("quickGrid").textContent!, /官方支持地区不含中国大陆；需要外币或国际账号支付/);
+  assert.match(page.byId("quickGrid").textContent!, /官方支持地区不含中国大陆（\d{4}-\d{2}-\d{2} 核查）/);
   const invalidEntries: [string, string, RegExp][] = [
     ['status: "restricted", checkedAt: "2026-10-10", url: "https://cursor.com/docs/account/regions"', 'status: "blocked", checkedAt: "2026-10-10", url: "https://cursor.com/docs/account/regions"', /status 只能是/],
     ['planIds: ["plan-0016", "plan-0246"]', 'planIds: ["plan-0016", "plan-0098"]', /planIds 须为该厂商/],
@@ -464,7 +463,7 @@ test("大陆可用性只按官方登记展示，不从厂商名推测，校验�
 });
 
 test("排行图宽转窄整图重绘，标签移到柱上方且每行增高", async () => {
-  const page = await openPage({ url: "/#s4" });
+  const page = await openPage({ url: "/#rank" });
   const element = page.byId("chartRank"), chart = page.charts.get("chartRank")!;
   assert.equal(chart.option.yAxis.axisLabel.inside, undefined);
   const wideHeight = parseFloat(element.style.height);

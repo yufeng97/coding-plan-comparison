@@ -23,12 +23,16 @@ for (const width of [375, 1280]) {
     /* 智谱 GLM Coding V3 Lite：年付折月 ¥82.6、自动续费 ¥94.4、目录月付 ¥118；额度不随付款方式变化 */
     const annual = await rankRow(page, "plan-0157", "BigModel");
     expect(annual.price).toMatch(/^¥82\.6\/月/);
-    await page.locator('[data-pick="billing"] [data-value="A"]').click();
+    await page.locator('.primary-nav [data-site-view="compare"]').click();
+    await page.locator("#pickerMoreSummary").click();
+    await page.locator("#pickerBilling").selectOption("A");
+    await page.locator('.primary-nav [data-site-view="explore"]').click();
+    await page.locator('[data-explore-tab="metrics"]').click();
     await expect(page.locator("#rankScope")).toContainText("自动续费");
     const renewal = await rankRow(page, "plan-0157", "BigModel");
     expect(renewal.price).toMatch(/^¥94\.4\/月/);
     expect(renewal.tokens).toBe(annual.tokens);
-    await page.locator("#table").scrollIntoViewIfNeeded();
+    await page.locator('[data-explore-tab="table"]').click();
     const sort=page.locator("#tablePriceSort");
     await expect(sort).toHaveValue("selectedMonthly:1");
     await sort.selectOption("selectedMonthly:-1");
@@ -38,6 +42,7 @@ for (const width of [375, 1280]) {
     await page.locator('[data-apply-picker="table"]').click();
     await expect(sort).toHaveValue("priceM:1");
     await expect(sort.locator('option[value="selectedMonthly:1"]')).toBeDisabled();
+    await page.locator('[data-explore-tab="metrics"]').click();
     await page.locator('[data-apply-picker="rank"]').click();
     await expect(page.locator("#rankScope")).toContainText("尚未应用");
     expect((await rankRow(page, "plan-0157", "BigModel")).price).toMatch(/^¥118\/月/);

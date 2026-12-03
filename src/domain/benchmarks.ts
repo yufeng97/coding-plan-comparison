@@ -1,6 +1,6 @@
 import { isFreeCodingEntry, isRelay, resolvedField, PLANS, META, BENCHMARK_SUMMARY } from '../generated/catalog';
 import { displayModelName, escRe, planOfferOk, cnyOf } from './core';
-import { splitModelAccess } from './core';
+import { activeIncludedModelText } from './core';
 
 /** 只接受 https 来源链接；其他协议（含 javascript:）一律视为未公布。 */
 export function publicBenchmarkSourceUrl(url: unknown) {
@@ -136,7 +136,7 @@ export function publicModelIncluded(p: Plan, name: string) {
     /* 结构化排除优先于文本匹配。 */
     if (Array.isArray(p.modelExcludes) && p.modelExcludes.some((x) => names.some((label) => publicClauseIncludesVersion(String(x), label) || publicModelExactPattern(String(x)).test(label))))
         return false;
-    const included = splitModelAccess(resolvedField(p, "models")).included;
+    const included = activeIncludedModelText(p);
     const parts = included.split(/[、；;]/);
     /* Claude 的共享品牌前缀及官方 GPT 全系括号内的精确版本，均来自套餐明确列出的文本。 */
     if (names.some((label) => parts.some((part) => publicClauseIncludesVersion(part, label))))
@@ -203,7 +203,7 @@ export function publicNewerVersion(model: string, plans: Plan[]): { family: stri
     const re = new RegExp("(?:^|[^a-z0-9])" + family.split(/[\s-]+/).map(escRe).join("[\\s-]*") + "[\\s-]*(\\d+(?:\\.\\d+)?)" + suffixRe, "gi");
     const newer = PLANS.filter((p) => makers.includes(p.vendor) && publicPlanEligible(p)).map((p) => {
         /* 与精确匹配同一条款判断：被否定或「需 usage credits / 按量」的版本不算包含。 */
-        const versions = splitModelAccess(resolvedField(p, "models")).included.split(/[/、；;]/).flatMap((part) => [...part.matchAll(re)].map((x) => Number(x[1]))
+        const versions = activeIncludedModelText(p).split(/[/、；;]/).flatMap((part) => [...part.matchAll(re)].map((x) => Number(x[1]))
             .filter((v) => v > current && Math.floor(v) === Math.floor(current) && publicModelClauseIncludes(part, suffix ? `${family} ${v} ${suffix}` : `${family} ${v}`)));
         return versions.length ? { p, version: Math.max(...versions) } : null;
     }).filter((x): x is { p: Plan; version: number } => x !== null);

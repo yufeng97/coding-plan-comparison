@@ -107,7 +107,7 @@ test("评测排名图随版本、搜索和成本视图更新，主题和窄屏�
   const before = await page.evaluate(fill);
   await page.locator("#themeBtn").click();
   expect(await page.evaluate(fill)).not.toBe(before);
-  await page.getByRole("navigation", { name: "主要内容" }).getByRole("link", { name: "我的关注" }).click();
+  await page.getByRole("navigation", { name: "主要内容" }).getByRole("link", { name: /动态与关注/ }).click();
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByRole("navigation", { name: "主要内容" }).getByRole("link", { name: "模型评测" }).click();
   await chart.scrollIntoViewIfNeeded();
@@ -143,7 +143,7 @@ test("评测排名图随版本、搜索和成本视图更新，主题和窄屏�
   await expect(tooltip).toBeHidden();
   await page.evaluate(`${chartOf("chartPublicBenchmark")}.dispatchAction({type:'showTip',seriesIndex:0,dataIndex:0})`);
   await expect(tooltip).toBeVisible();
-  await page.getByRole("navigation", { name: "主要内容" }).getByRole("link", { name: "我的关注" }).click();
+  await page.getByRole("navigation", { name: "主要内容" }).getByRole("link", { name: /动态与关注/ }).click();
   await expect(tooltip).toBeHidden();
   await expectNoPageOverflow(page, "After hiding benchmark section");
   expect(errors).toEqual([]);

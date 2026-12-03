@@ -1,22 +1,26 @@
-import { isFreeCodingEntry, isPersonalMonthly, isOneTimePlan, isFourWeekPlan, mainlandAccessOf, PLANS, META, resolvedField } from '../../generated/catalog';
+import { isFreeCodingEntry, isPersonalMonthly, isOneTimePlan, isFourWeekPlan, mainlandAccessOf, PLANS, resolvedField } from '../../generated/catalog';
 import { publicScoreText, planCodingBenchmarks } from '../benchmarks';
 import { shortVendor, fmtCNY, planTitle, trunc, type MetricRow } from '../core';
 import { toCNY, fmtTok } from '../metrics';
 import { PICKER_PRIORITY_LABELS, abilityValue, abilityHit } from './ability';
 import { PICKER_BILLING_LABELS, renewsAtListPrice, pickerAnnualExact, pickerAnnualNative, PICKER_UNKNOWN_PRICE, pickerMoney, BUDGET_EPS, type PaymentQuote } from './payment';
 import { pickerPlanForMetric, TOOL_OWN_VENDOR, TOOL_NAMES, knownTokens, multiplier, recommendablePlan, matchesTool, planProfile, hasSeparateDaily, bandRank, catRank, tokenEvidence, metricForRole, dailyQuotaSignal, type PlanProfile, type RoleMetric } from './profile';
-import { claudeUsageLimits, codexUltrafastLimits, codexUsageLimits, tierAdviceReasons, roleDisplayName, tokSpan, roleUseText, tokenEvidenceText } from './text';
+import { claudeUsageLimits, codexUltrafastLimits, codexUsageLimits, roleDisplayName, tokSpan, roleUseText, tokenEvidenceText } from './text';
 
 /* ============ Coding Plan 比价中心 — 帮我选 ============ */
 /* 依赖选购条件的规则：预算与付款口径、候选池、主计划与替代、升级与补充、推荐理由。条件由调用方显式传入。 */
 
-/** 「帮我选」的选购条件：预算、地区、工具、任务、付款方式与排序偏好（取值经 URL 白名单校验）。 */
-export interface PickerCriteria { budget: string; region: string; tool: string; task: string; billing: string; priority: string; mainland?: string; }
+/** 「帮我选」的选购条件：预算、地区、工具、任务、付款方式、排序偏好与公开评测协议（取值经 URL 白名单校验）。 */
+export interface PickerCriteria { budget: string; region: string; tool: string; task: string; billing: string; priority: string; mainland?: string; protocol?: string; }
 
 /** 推荐规则只依赖调用方传入的选购条件与审计目录；state/picker.ts 把它绑定到共享条件。 */
 export function createPickerRules(pickerState: PickerCriteria) {
     function matchesMainland(p: Plan) {
         return pickerState.mainland !== "usable" || mainlandAccessOf(p)?.status !== "unsupported";
+    }
+
+    function matchesPickerRegion(p: Plan) {
+        return (pickerState.region === "all" || p.region === pickerState.region) && matchesMainland(p);
     }
 
     /* 付款方式是预算与展示的共同口径。缺少年价时保留未知，不挪用月价；一次性/每4周档不按标准月付折算。 */
@@ -117,12 +121,10 @@ export function createPickerRules(pickerState: PickerCriteria) {
     }
 
     function withinBudget(p: Plan) {
-        if (pickerState.region !== "all" && p.region !== pickerState.region)
-            return false;
-        if (!matchesMainland(p))
+        if (!matchesPickerRegion(p))
             return false;
         if (pickerState.budget === "0") {
-            if (!isFreeCodingEntry(p)) return false;
+            if (!isFreeCodingEntry(p) || p.seat || p.cat === "team") return false;
         } else {
             if (!isPersonalMonthly(p)) return false;
             const quote = pickerPaymentQuote(p);
@@ -292,59 +294,6 @@ export function createPickerRules(pickerState: PickerCriteria) {
         return evidence ? `约 ${fmtTok(evidence.tokens)}/月 · 置信${evidence.conf}` : "未公开";
     }
 
-    const SUMMARY_TOOLS: Record<string, string> = { any: "不限工具", ...TOOL_NAMES, own: "自家工具" };
-
-    const SUMMARY_TASKS: Record<string, string> = { hard: "复杂为主", both: "复杂和日常", daily: "日常为主" };
-
-    const SUMMARY_REGIONS: Record<string, string> = { cn: "国内", intl: "国际", all: "不限地区" };
-
-    /* 纯文本摘要便于转发到聊天工具；金额与额度沿用页面同一口径，链接带上当前条件。 */
-    function pickerSummaryText(url: string, alternatives: readonly Plan[] = []) {
-        const pool = eligibleProfiles();
-        const main = chooseMain(pool);
-        const tool = SUMMARY_TOOLS[pickerState.tool] || "不限工具";
-        const task = SUMMARY_TASKS[pickerState.task] || "";
-        const budget = pickerState.budget === "any" ? "不限预算" : pickerState.budget === "0" ? "免费" : "≤¥" + pickerState.budget;
-        const region = SUMMARY_REGIONS[pickerState.region] || "";
-        const mainland = pickerState.mainland === "usable" ? " · 排除不支持中国大陆" : "";
-        const lines = [`Coding Plan 比价中心 · 推荐摘要（数据版本 ${META.updated}）`,
-            `条件：${budget} · ${region}${mainland} · ${tool} · ${task} · ${PICKER_BILLING_LABELS[pickerState.billing]} · ${PICKER_PRIORITY_LABELS[pickerPriority()]}`];
-        const ranked = main ? rankedCandidates(pool, main) : [];
-        if (!main)
-            lines.push("当前条件没有匹配的套餐：" + pickerEmptyReason(pool));
-        else {
-            ranked.forEach((x, i) => {
-                const role = candidateRole(x);
-                lines.push(`${i === 0 ? "主计划" : "候选 " + (i + 1)}：${planTitle(x.p)} — ${priceLine(x.p)}；${role ? roleDisplayName(x.p, role) : "附赠模型"}；额度参考下限 ${quotaEvidenceText(x)}；DeepSWE v1.1 ${abilityText(x)}`);
-                const reasons = tierAdviceReasons(x.p);
-                if (reasons) lines.push(...reasons);
-            });
-            const upgrade = nextTier(main);
-            if (upgrade && !ranked.some((candidate) => candidate.p.id === upgrade.p.id)) {
-                const budgetNote = withinBudget(upgrade.p) ? "预算内" : "高于当前预算";
-                const reasons = tierAdviceReasons(upgrade.p);
-                const role = candidateRole(upgrade);
-                lines.push(`升级参考（${budgetNote}）：${planTitle(upgrade.p)} — ${priceLine(upgrade.p)}；${role ? roleDisplayName(upgrade.p, role) : "附赠模型"}`, ...(reasons || [unlockText(main, upgrade)]));
-            }
-        }
-        const vendor = TOOL_OWN_VENDOR[pickerState.tool];
-        const native = vendor && vendor !== main?.p.vendor ? ownVendorPlan(vendor) : null;
-        if (native && !ranked.some((candidate) => candidate.p.id === native.plan.id)) {
-            const reasons = tierAdviceReasons(native.plan, native.referenceContext);
-            lines.push(`原生订阅参考：${planTitle(native.plan)} — ${priceLine(native.plan)}`, ...(reasons || (native.referenceContext ? [native.referenceContext] : [])));
-        }
-        /* 视图已排除主卡、升级及原生参考；前三档对比表可能仍包含某个折叠候选。 */
-        for (const plan of alternatives) {
-            if (ranked.some((candidate) => candidate.p.id === plan.id)) continue;
-            const reasons = tierAdviceReasons(plan);
-            const prof = planProfile(plan);
-            const role = candidateRole(prof);
-            lines.push(`其他候选（预算内）：${planTitle(plan)} — ${priceLine(plan)}；${role ? roleDisplayName(plan, role) : "附赠模型"}`, ...(reasons || []));
-        }
-        lines.push("价格、额度与购买资格以官网为准。", url);
-        return lines.join("\n");
-    }
-
     /* 同厂商、同一主力模型、更便宜的个人档。主计划按「窗口最大」选档时会跳过中档（如不限预算直接选 Max），
        这里把被跳过的档（如 GLM Coding V3 Pro）补回可见，不然用户会以为厂商只有这一档。
        以日常模型为主的主计划（如 Cursor Ultra）按同一日常模型找省钱档，与 nextTier 的选角一致。 */
@@ -358,9 +307,7 @@ export function createPickerRules(pickerState: PickerCriteria) {
         PLANS.forEach((p) => {
             if (p.vendor !== main.p.vendor || !isPersonalMonthly(p) || !recommendablePlan(p))
                 return;
-            if (pickerState.region !== "all" && p.region !== pickerState.region)
-                return;
-            if (!matchesMainland(p))
+            if (!matchesPickerRegion(p))
                 return;
             if (!matchesTool(p, pickerState.tool))
                 return;
@@ -413,9 +360,7 @@ export function createPickerRules(pickerState: PickerCriteria) {
                 return;
             if (!pickerPaymentQuote(p).available)
                 return;
-            if (pickerState.region !== "all" && p.region !== pickerState.region)
-                return;
-            if (!matchesMainland(p))
+            if (!matchesPickerRegion(p))
                 return;
             if (!matchesTool(p, pickerState.tool))
                 return;
@@ -534,7 +479,7 @@ export function createPickerRules(pickerState: PickerCriteria) {
         const all = PLANS.filter((p) => p.vendor === vendor && (isPersonalMonthly(p) || (pickerState.budget === "0" && isFreeCodingEntry(p))) && recommendablePlan(p) && matchesTool(p, pickerState.tool));
         if (!all.length)
             return null;
-        const inRegion = all.filter((p) => (pickerState.region === "all" || p.region === pickerState.region) && matchesMainland(p));
+        const inRegion = all.filter(matchesPickerRegion);
         const cap = pickerState.budget === "any" ? Infinity : pickerState.budget === "0" ? 0 : Number(pickerState.budget);
         const profiles = (inRegion.length ? inRegion : all).map(planProfile);
         const suitable = profiles.filter((x) => pickerState.task === "daily" ? x.loose.length
@@ -561,7 +506,7 @@ export function createPickerRules(pickerState: PickerCriteria) {
         }
         const base = PLANS.filter((p) => recommendablePlan(p) &&
             (pickerState.budget === "0" ? isFreeCodingEntry(p) : isPersonalMonthly(p)));
-        const region = base.filter((p) => (pickerState.region === "all" || p.region === pickerState.region) && matchesMainland(p));
+        const region = base.filter(matchesPickerRegion);
         if (!region.length)
             return pickerState.mainland === "usable"
                 ? "当前地区与「排除不支持中国大陆」条件下没有包含编程推理额度的通用个人档。可以取消该筛选或调整地区。"
@@ -615,5 +560,5 @@ export function createPickerRules(pickerState: PickerCriteria) {
         return selected;
     }
 
-    return { pickerPaymentQuote, pickerMonthlyCNY, pickerFirstPaymentText, matchesPickerPurchase, pickerMetricInput, pickerToolRelationship, priceLine, windowStats, betterWindow, withinBudget, eligibleProfiles, representatives, betterDailyTier, pickerPriority, cheaperThen, hardMainOrder, hardRepresentatives, chooseHardMain, priceDecidedMain, dailyRepresentatives, dailyOrder, dailyMainOrder, chooseDailyMain, chooseMain, rankedCandidates, candidateRole, abilityText, quotaEvidenceText, pickerSummaryText, cheaperTiers, peerNote, upgradeBudgetCeiling, nextTier, unlockText, dailyEntries, pickSupplement, benchmarkRankingNote, ownVendorPlan, pickerEmptyReason, pickerChoiceReason, alternativeProfiles };
+    return { matchesPickerRegion, pickerPaymentQuote, pickerMonthlyCNY, pickerFirstPaymentText, matchesPickerPurchase, pickerMetricInput, pickerToolRelationship, priceLine, windowStats, betterWindow, withinBudget, eligibleProfiles, representatives, betterDailyTier, pickerPriority, cheaperThen, hardMainOrder, hardRepresentatives, chooseHardMain, priceDecidedMain, dailyRepresentatives, dailyOrder, dailyMainOrder, chooseDailyMain, chooseMain, rankedCandidates, candidateRole, abilityText, quotaEvidenceText, cheaperTiers, peerNote, upgradeBudgetCeiling, nextTier, unlockText, dailyEntries, pickSupplement, benchmarkRankingNote, ownVendorPlan, pickerEmptyReason, pickerChoiceReason, alternativeProfiles };
 }

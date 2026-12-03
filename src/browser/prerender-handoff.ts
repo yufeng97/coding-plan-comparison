@@ -1,7 +1,7 @@
 /* 挂载会清空预渲染的 #app 再重建。脚本到达前用户已展开的折叠、已聚焦的控件和已改动的输入，在挂载后找回。
  * 只处理默认首屏（没有页面状态参数）：此时客户端结构与预渲染一致，折叠按文档顺序的序号即可对应，数量对不上就放弃；
  * 输入按 id 对应，只记与预渲染默认值不同的项。 */
-export interface PrerenderHandoff { open: number[]; total: number; focusId: string; values: [id: string, value: string | boolean][] }
+export interface PrerenderHandoff { open: number[]; openIds: string[]; total: number; focusId: string; values: [id: string, value: string | boolean][] }
 
 type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 const SKIPPED_INPUTS = new Set(["file", "button", "submit", "reset", "hidden", "image"]);
@@ -31,6 +31,7 @@ export function capturePrerenderState(root: HTMLElement | null): PrerenderHandof
     });
     return {
         open: details.flatMap((element, index) => element.open ? [index] : []),
+        openIds: details.flatMap((element) => element.open && element.id ? [element.id] : []),
         total: details.length,
         focusId: active instanceof HTMLElement && root.contains(active) ? active.id : "",
         values,
@@ -39,11 +40,13 @@ export function capturePrerenderState(root: HTMLElement | null): PrerenderHandof
 
 /** 挂载后、启动前：找回折叠与焦点，章节导航据此计算位置。 */
 export function restorePrerenderState(handoff: PrerenderHandoff | null, root: HTMLElement | null = document.getElementById("app")) {
-    if (!handoff || !root || (!handoff.open.length && !handoff.focusId))
+    if (!handoff || !root || (!handoff.open.length && !handoff.openIds.length && !handoff.focusId))
         return;
     const details = Array.from(root.querySelectorAll("details"));
     if (details.length === handoff.total)
         handoff.open.forEach((index) => details[index]?.setAttribute("open", ""));
+    else
+        handoff.openIds.forEach((id) => document.getElementById(id)?.setAttribute("open", ""));
     if (handoff.focusId)
         document.getElementById(handoff.focusId)?.focus({ preventScroll: true });
 }

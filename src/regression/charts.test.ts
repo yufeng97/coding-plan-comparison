@@ -28,24 +28,26 @@ async function click(page: Page, element: Element) {
   await page.settle();
 }
 
-test("首次导航及分享锚点先渲染前方五组图表，再定位 API 区", async () => {
+async function bootAllCharts(page: Page) {
+  for (const hash of ["#s1", "#rank", "#s2", "#s4"]) {
+    page.runtime.navigateToSection(hash, false, false);
+    await page.settle();
+  }
+}
+
+test("首次导航及分享锚点按当前子标签按需渲染图表，再定位目标区", async () => {
   for (const fromHash of [false, true]) {
     const page = await openPage({ url: "/index.html" + (fromHash ? "#s4" : "") });
     if (!fromHash) {
       assert.equal(page.charts.size, 0);
-      const event = page.fire(page.anchor("#s4"), "click");
-      assert.equal(event.defaultPrevented, true);
+      page.runtime.navigateToSection("#s4");
       await page.settle();
     }
     page.healthy();
     assert.equal(location.hash, "#s4");
-    assert.deepEqual([...page.charts.keys()].filter((id) => LAZY.includes(id)).sort(), [...LAZY].sort());
-    const scrollIndex = page.timeline.indexOf("scroll:s4");
-    assert.ok(scrollIndex >= 0);
-    for (const id of [...LAZY, "chartPower"]) {
-      const renderIndex = page.timeline.indexOf("render:" + id);
-      assert.ok(renderIndex >= 0 && renderIndex < scrollIndex, id + " 应在定位前渲染");
-    }
+    assert.ok(page.charts.has("chartApi"), "API 区应渲染 chartApi");
+    assert.ok(page.charts.has("chartPower"), "API 区应渲染 chartPower");
+    assert.equal(page.charts.has("chartPersonal"), false, "未切换到个人图标签前不应预画 chartPersonal");
   }
 });
 
@@ -165,7 +167,7 @@ test("年付图表读屏摘要与人民币柱值一致，缺少年付价时排�
 });
 
 test("仅尺寸变化的可见图表响应缩放，离屏图表滚入后补齐", async () => {
-  const page = await openPage({ url: "/index.html#s4" });
+  const page = await openPage({ url: "/index.html#s1" });
   const personal = chart(page, "chartPersonal"), element = page.byId("chartPersonal");
   let width = 1208, renderedWidth = width, updates = 0, resizes = 0;
   const height = parseFloat(element.style.height);
@@ -182,12 +184,15 @@ test("仅尺寸变化的可见图表响应缩放，离屏图表滚入后补齐",
   await page.flushTimers();
   assert.equal(updates, 1);
   assert.equal(resizes, 1);
+  page.runtime.navigateToSection("#s3", false, false);
+  await page.settle();
   const tokens = chart(page, "chartTokens"), tokenElement = page.byId("chartTokens");
   let tokenUpdates = 0, tokenWidth = 1208;
   tokens.getWidth = () => tokenWidth;
   tokens.getHeight = () => parseFloat(tokenElement.style.height);
   tokens.setOption = () => { tokenUpdates++; };
   tokens.resize = () => { tokenWidth = 600; };
+  page.runtime.markChartsForResize(["chartTokens"]);
   assert.equal(tokenUpdates, 0, "离屏图表在resize时不重绘");
   const tokenHeight = parseFloat(tokenElement.style.height);
   tokenElement.getBoundingClientRect = () => ({ top: 50, bottom: 50 + tokenHeight, left: 0, right: 600, width: 600, height: tokenHeight }) as DOMRect;
@@ -199,7 +204,8 @@ test("仅尺寸变化的可见图表响应缩放，离屏图表滚入后补齐",
 });
 
 test("tokens图区间由两组DOM图例完整切换，重绘保留隐藏状态；API图例与明细完整", async () => {
-  const page = await openPage({ url: "/index.html#s4" });
+  const page = await openPage({ url: "/index.html#s3" });
+  await bootAllCharts(page);
   const app = page.runtime;
   const rerender = (id: string) => id === "chartTokens" ? app.renderTokensChart() : app.renderApiChart();
   const legendCases: [string, string, number][] = [["chartTokens", "tokensLegend", 2], ["chartApi", "apiLegend", 1], ["chartPower", "powerLegend", 1]];
@@ -299,7 +305,8 @@ test("tokens图使用稳定套餐引用取得价格，稳定ID与旧数组都能
 });
 
 test("极值图使用明确标注的对数轴，团队价格按席位/整包分组", async () => {
-  const page = await openPage({ url: "/index.html#s4" });
+  const page = await openPage({ url: "/index.html#s2" });
+  await bootAllCharts(page);
   for (const id of ["chartTeam", "chartTokens", "chartApi", "chartPower"]) {
     const option = chart(page, id).option;
     assert.equal(option.xAxis.type, "log", id);
@@ -325,7 +332,7 @@ test("极值图使用明确标注的对数轴，团队价格按席位/整包分�
 });
 
 test("周tokens图按真实区间端点叠画，定额仅显示一个值且图例颜色可辨", async () => {
-  const page = await openPage({ url: "/index.html#s4" });
+  const page = await openPage({ url: "/index.html#s3" });
   const option = chart(page, "chartTokens").option;
   for (const series of option.series) {
     assert.equal(series.stack, undefined, "对数区间不能把 high-low 差值作为堆叠段");
@@ -433,6 +440,7 @@ test("默认排行含估算，Claude/ChatGPT/Kimi可按厂商定位并分享，�
 
 test("亮暗主题的图表tooltip读取当前语义配色，切换后已加载图表同步", async () => {
   const page = await openPage({ url: "/index.html#s4" });
+  await bootAllCharts(page);
   const app = page.runtime;
   const renderedCount = page.charts.size;
   const tooltipHtml = () => {
@@ -452,9 +460,9 @@ test("亮暗主题的图表tooltip读取当前语义配色，切换后已加载�
       assert.ok(colors.length > 0);
       assert.ok(colors.every((color) => palette.includes(color!)), theme + " tooltip存在未随主题切换的颜色 " + colors.join(","));
     }
-    for (const current of page.charts.values() as Iterable<FakeChart>) if (current.option.tooltip) {
-      assert.equal(current.option.tooltip.backgroundColor, app.PAL.tipBg);
-      assert.equal(current.option.tooltip.textStyle.color, app.PAL.tipText);
+    for (const [id, current] of page.charts) if (current.option.tooltip && !page.byId(id).closest("[hidden]")) {
+      assert.equal(current.option.tooltip.backgroundColor, app.PAL.tipBg, id + " " + theme);
+      assert.equal(current.option.tooltip.textStyle.color, app.PAL.tipText, id + " " + theme);
     }
     if (theme === "light") await click(page, page.byId("themeBtn"));
   }
@@ -465,6 +473,7 @@ test("亮暗主题的图表tooltip读取当前语义配色，切换后已加载�
 
 test("390px 视口把类别名放在柱子上方整行显示，绘图区不再被标签挤占", async () => {
   const narrow = await openPage({ width: 390, url: "/index.html#s4" });
+  await bootAllCharts(narrow);
   narrow.healthy();
   assert.equal(narrow.charts.size, 6);
   /* 没有布局时图表宿主宽度按视口宽度 − 72 计算（与真实页面的边距一致）。 */
@@ -482,6 +491,7 @@ test("390px 视口把类别名放在柱子上方整行显示，绘图区不再�
   const rows = chart(narrow, "chartRank").option.yAxis.data.length;
   assert.ok(parseFloat(narrow.byId("chartRank").style.height) >= rows * 46, "窄屏排行图每行至少 46px");
   const wide = await openPage({ width: 1280, url: "/index.html#s4" });
+  await bootAllCharts(wide);
   for (const [id, current] of wide.charts) {
     const label = current.option.yAxis.axisLabel;
     assert.ok(!label.inside && label.width <= 260, id + " 宽屏保留左侧限宽标签");

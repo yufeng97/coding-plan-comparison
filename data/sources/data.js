@@ -87,6 +87,7 @@ function matchModelRoles(text) {
   const active = withoutItemSunsets
     .split(/(?<=[。；;])/)
     .filter((clause) => {
+      if (/已(?:从目录)?移除/.test(clause)) return false;
       const m = clause.match(/(?:的免费访问计划|访问计划|免费访问|免费额度|支持)?(?:已)?于\s*(\d{4}-\d{2}-\d{2})\s*(?:结束|停止|下线|终止|到期)/);
       return !(m && m[1] < META.updated);
     })

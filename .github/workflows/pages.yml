@@ -6,6 +6,11 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      sha:
+        description: 已通过完整 CI 的发布提交（默认 main 当前提交）
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -30,8 +35,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
-          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha || inputs.sha || github.sha }}
         run: |
+          [[ "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::无效的发布提交"; exit 1; }
           if [ "$EVENT_NAME" = workflow_dispatch ]; then
             passed=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" -f head_sha="$DEPLOY_SHA" -f event=push -f status=success --jq '.workflow_runs | length')
             daily=$(gh api "repos/$GITHUB_REPOSITORY/commits/$DEPLOY_SHA/statuses" --jq '[.[] | select(.context == "daily-data/full-ci" and .state == "success")] | length')

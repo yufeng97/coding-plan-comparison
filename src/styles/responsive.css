@@ -8,7 +8,7 @@
   .section-jump { order: 2; margin-left: auto; }
   .section-jump:not([hidden]) + .theme-btn { margin-left: 0; }
   .primary-nav { order: 3; flex-basis: 100%; margin-right: 0; }
-  .primary-nav a { flex: 1; text-align: center; white-space: nowrap; padding: 5px 9px; }
+  .primary-nav a { flex: 1; text-align: center; white-space: nowrap; padding: 5px 6px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -23,7 +23,6 @@
   .hero h1 { font-size: 24px; }
   .hero .hero-meta { margin-top: 8px; }
   .hero .hero-details { margin-top: 10px; }
-  .prompt-mark { margin-bottom: 8px; }
   .hero-meta { font-family: var(--sans); line-height: 1.8; }
   .controls { gap: 8px; }
   .controls-table { padding: 10px 12px; gap: 8px; }
@@ -37,17 +36,11 @@
   :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
   .table-count { flex: 1 1 100%; margin-left: 0; }
   .chip { min-height: 40px; }
-  .picker { padding: 10px 12px; gap: 7px; margin-bottom: 10px; }
-  .picker-advanced-grid { gap: 7px; }
-  .picker-preset-chip { min-height: 32px; padding: 4px 8px; }
-  /* 窄屏每行统一「标签在左、选项在右」：两字标签的列按内容收窄，选项左右内边距收紧，
-     不改成上下排列，免得把主推荐挤出手机首屏。 */
-  .picker-row { grid-template-columns: max-content minmax(0, 1fr); gap: 6px; }
-  .picker-row .picker-label { padding-top: 10px; }
-  .picker-options { gap: 5px; }
-  .picker-region-field { gap: 5px; }
-  .picker-label { color: var(--ink); }
-  .picker-row .chip { padding: 6px 5px; }
+  .picker { padding: 10px 12px; gap: 8px; margin-bottom: 10px; }
+  .subview-tabs-wrap { padding: 14px 16px 0; }
+  .subview-tabs { gap: 6px; }
+  .subview-tab { padding: 6px 10px; font-size: 12px; min-height: 36px; }
+  .hero-news-text { max-width: 24ch; }
   .legend-inline { margin-left: 0; gap: 8px 12px; }
   .chart-card { padding-left: 6px; padding-right: 6px; }
   .card-text { padding: 16px; }

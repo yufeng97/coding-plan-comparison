@@ -21,7 +21,8 @@ function updateIndex(previous, report, startedAt, sources = config.sources) {
   for (const source of sources) {
     if (source.authority !== "official" || !publication[source.kind]) continue;
     const result = report.sources.find(row => row.id === source.id && row.url === source.url &&
-      row.kind === source.kind && !row.cacheStale && ["ok", "not-modified"].includes(row.status));
+      row.kind === source.kind && !row.cacheStale && (["ok", "not-modified"].includes(row.status) ||
+        (source.kind === "blog" && row.status === "partial")));
     if (result) allowed.set(source.id, source);
   }
   for (const entry of report.candidates) {

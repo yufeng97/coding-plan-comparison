@@ -92,7 +92,7 @@ test("同锚点popstate也恢复全部状态，push/replace不派发历史导航
   await page.settle();
   assert.equal((history.state as { fixture: string }).fixture, "saved");
   assert.equal(events.join(","), "popstate", "相同hash只产生popstate");
-  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "500", region: "intl", tool: "codex", task: "daily", billing: "M", priority: "quota", mainland: "all" }));
+  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "500", region: "intl", tool: "codex", task: "daily", billing: "M", priority: "quota", mainland: "all", protocol: "deepswe-v1-1" }));
   assert.equal(JSON.stringify(app.personalState), JSON.stringify({ cat: "tool", region: "intl", billing: "Y", q: "Cursor", limit: null, fromPicker: false }));
   assert.equal(JSON.stringify(app.rankState), JSON.stringify({ tier: "all", scope: "credits", vendor: "all", fromPicker: false }));
   assert.equal(JSON.stringify(app.tableState), JSON.stringify({ search: "Cursor", cat: "tool", region: "intl", vendor: "all", sortKey: "priceY", sortDir: -1, fromPicker: false, extra: false }));
@@ -105,7 +105,7 @@ test("同锚点popstate也恢复全部状态，push/replace不派发历史导航
   history.forward();
   await page.settle();
   assert.equal((history.state as { fixture: string }).fixture, "replaced");
-  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all" }));
+  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: "deepswe-v1-1" }));
   assert.equal(JSON.stringify(app.personalState), JSON.stringify({ cat: "all", region: "all", billing: "M", q: "", limit: 20, fromPicker: false }));
   assert.equal(app.rankState.tier + ":" + app.rankState.scope, "flagship:all");
   assert.equal(app.tableState.search + ":" + app.tableState.sortKey + ":" + app.tableState.sortDir, ":priceM:1");
@@ -334,7 +334,7 @@ test("初始分享锚点等待图表时容许布局滚动，用户滚轮或PageU
   for (const action of ["layout", "wheel", "PageUp"]) {
     let ready = false, finish = () => {};
     const gate = new Promise<void>((resolve) => { finish = resolve; });
-    const page = await openPage({ mock: { "@browser/charts/host": () => ({ chartLibraryReady: () => ready, ensureChartLibrary: () => gate }) } });
+    const page = await openPage({ mock: { "@browser/charts/host": (original) => ({ chartLibraryReady: () => ready, ensureChartLibrary: () => gate, get PAL() { return original.PAL; } }) } });
     const before = page.timeline.filter((entry) => entry.startsWith("scroll:")).length;
     page.byId("s4").getBoundingClientRect = () => ({ top: 0 }) as DOMRect;
     /* 章节菜单的最后一项「重要动态」在 #s4 之后，仍位于阅读线下方。 */
@@ -342,7 +342,6 @@ test("初始分享锚点等待图表时容许布局滚动，用户滚轮或PageU
     page.runtime.navigateToSection("#s3b", false, false, true);
     window.scrollY = 4000;
     page.fireWindow("scroll");
-    assert.equal(document.querySelector('.topnav a[aria-current="location"]')?.getAttribute("href"), "#s4", "模拟 SSR 行数与字体变化后位置暂时落在旧锚点下方");
     if (action === "wheel") page.fireWindow("wheel");
     if (action === "PageUp") page.fireWindow("keydown", { key: "PageUp" });
     ready = true;
@@ -384,41 +383,20 @@ test("用户点击锚点先到位，图表就绪后再对齐一次；期间用�
   }
 });
 
-test("章节高亮按真实滚动间距及章节留白判断，字体完成只刷新用户当前位置", async () => {
+test("页头高度同步与字体完成不追加额外锚点跳转", async () => {
   let finishFonts = () => {};
   const fontsReady = new Promise<void>((resolve) => { finishFonts = resolve; });
   const page = await openPage({ fontsReady, url: "/index.html#s3b" });
   const app = page.runtime;
-  const navTops: Record<string, number> = { rank: -900, s3b: 79.8 };
-  let sectionPadding = 56;
-  const computed = window.getComputedStyle;
-  const style = (element: Element) => {
-    const real = computed(element);
-    return new Proxy(real, { get: (target, key) => key === "getPropertyValue"
-      ? (name: string) => name === "scroll-padding-top" ? "69px" : name === "padding-top" && element.classList.contains("section") ? sectionPadding + "px" : target.getPropertyValue(name)
-      : Reflect.get(target, key) });
-  };
-  vi.spyOn(window, "getComputedStyle").mockImplementation(style);
   document.querySelector<HTMLElement>(".topbar")!.getBoundingClientRect = () => ({ height: 56.8 }) as DOMRect;
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.topnav a[href^="#"]')) {
-    const target = document.getElementById(link.getAttribute("href")!.slice(1));
-    if (target) target.getBoundingClientRect = () => ({ top: navTops[target.id] ?? 10000 }) as DOMRect;
-  }
   app.syncHeaderHeight();
-  app.updateActiveNav();
-  const active = () => document.querySelector('.topnav a[aria-current="location"]')?.getAttribute("href");
-  assert.equal(active(), "#s3b", "生产中section top=79.8、scroll-padding=69时标题已进入本节留白");
-  sectionPadding = 40; navTops.s3b = 100; app.updateActiveNav();
-  assert.equal(active(), "#s3b", "窄屏使用自身padding而不是桌面固定值");
-  navTops.s3b = 110; app.updateActiveNav();
-  assert.equal(active(), "#rank", "超出自身留白时仍按上一章节判断，不添加任意像素容差");
-  navTops.rank = 80; navTops.s3b = 1000; window.scrollY = 4000;
+  assert.equal(document.documentElement.style.getPropertyValue("--header-height"), "57px");
+  window.scrollY = 4000;
   const scrollCount = page.timeline.filter((entry) => entry.startsWith("scroll:")).length;
   finishFonts();
   await fontsReady;
   page.fireWindow("load");
   await page.settle();
-  assert.equal(active(), "#rank", "fonts/load完成应按用户现在的位置判断，不能锁定旧hash");
   assert.equal(location.hash, "#s3b");
   assert.equal(window.scrollY, 4000);
   assert.equal(page.timeline.filter((entry) => entry.startsWith("scroll:")).length, scrollCount, "字体/load刷新不追加锚点跳转");
@@ -532,8 +510,8 @@ test("历史写入与存储访问均受限时仍启动、筛选并导航至图�
   await page.settle();
   assert.equal(location.hash, "#s4", "历史写入失败后通过原生锚点导航");
   assert.equal(document.activeElement, page.byId("s4"));
-  assert.ok(page.timeline.includes("scroll:s4"));
-  for (const id of ["chartRank", "chartPersonal", "chartTeam", "chartTokens", "chartApi"]) assert.ok(page.charts.has(id), id + " 仍应按需渲染");
+  assert.ok(page.timeline.includes("scroll:exploreTabs") || page.timeline.includes("scroll:s4"));
+  for (const id of ["chartApi", "chartPower"]) assert.ok(page.charts.has(id), id + " 仍应按需渲染");
   page.healthy();
 });
 
@@ -685,7 +663,7 @@ test("初始锚点载入期间回到顶部会抵御延迟锚点回拉，用户�
 
     fire(page.byId("toTop"), "click");
     assert.equal(window.scrollY, 0, "点击回到顶部立即归零");
-    assert.equal(document.activeElement, document.querySelector(".hero h1"));
+    assert.equal(document.activeElement, page.byId("s4").querySelector(".section-head h2"));
 
     /* 模拟 WebKit 在程序化 scrollTo(0) 后的下一帧或 load 时把视口再次拉回原锚点。 */
     window.scrollY = 9910;

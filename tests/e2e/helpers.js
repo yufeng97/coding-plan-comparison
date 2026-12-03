@@ -31,11 +31,25 @@ const chartOf = (id) => `echarts.getInstanceByDom(document.getElementById(${JSON
 /** 页面启动完成（启动代码最后设置的就绪标记，加载提示也依赖它）。 */
 const waitForApp = (page) => page.waitForFunction(() => window["codingPlanReady"] === true);
 
-/** 经「页面章节」菜单跳到某一章节，与用户点击同一入口。
+/** 经顶栏主导航与子标签跳到某一章节，与用户点击同一入口。
  * @param {import("@playwright/test").Page} page @param {string} hash 如 "#s1" */
 async function goToSection(page, hash) {
-  await page.locator("#sectionMenu").evaluate((menu) => { /** @type {HTMLDetailsElement} */ (menu).open = true; });
-  await page.locator(`.topnav a[href="${hash}"]`).click();
+  const id = hash.replace(/^#/, "");
+  const exploreTabs = { s1: "s1", free: "free", table: "table", rank: "metrics", s3b: "metrics", s3: "metrics", s2: "s2", s4: "s4" };
+  if (id in exploreTabs) {
+    await page.locator('.primary-nav [data-site-view="explore"]').click();
+    await page.locator(`[data-explore-tab="${exploreTabs[id]}"]`).click();
+    if (id === "s3b" || id === "s3") await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+    return;
+  }
+  if (id === "calculator") { await page.locator('.primary-nav [data-site-view="calculator"]').click(); return; }
+  if (id === "benchmarks") { await page.locator('.primary-nav [data-site-view="benchmarks"]').click(); return; }
+  if (id === "dynamics" || id === "updates") {
+    await page.locator('.primary-nav [data-site-view="updates"]').click();
+    await page.locator(`[data-news-tab="${id}"]`).click();
+    return;
+  }
+  await page.locator('.primary-nav [data-site-view="compare"]').click();
 }
 
 /** 在新标签打开同一条件的数据表，读取首批显示的套餐 ID：防抖或历史恢复后的结果应与直接打开该链接一致。

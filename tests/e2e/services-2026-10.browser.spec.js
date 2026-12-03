@@ -6,9 +6,8 @@ const { STORAGE_KEYS, waitForApp, waitForData } = require("./helpers");
 const noPageOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 
 test("同时选择 Claude Code 与 Codex 会话日志后合并填好计算器，并换成主要模型的 API 牌价", async ({ page }) => {
-  await page.goto("/#s4");
+  await page.goto("/#calculator");
   await waitForApp(page);
-  await page.locator("#costCalculator > summary").click();
   await page.locator("#usageImport > summary").click();
   const claude = [];
   for (let day = 1; day <= 7; day++) for (let i = 0; i < 20; i++) {
@@ -83,6 +82,7 @@ test("375px 关注套餐的未读变更显示在导航，价格表可按厂商�
   expect(vendors.every((text) => text.trim() === "Cursor")).toBe(true);
   expect(await noPageOverflow(page)).toBe(true);
   await page.locator('.primary-nav [data-site-view="updates"]').click();
+  await page.locator('[data-news-tab="updates"]').click();
   await waitForData(page, "maintenance");
   await page.locator("#markFollowReadBtn").click();
   await expect(badge).toBeHidden();

@@ -6,7 +6,7 @@ const crypto = require("node:crypto");
 const { plainText, parseFeed, parseHN } = require("./feed");
 const { stripElements } = require("./html-scan");
 const { parseBlogLinks, parseBlogArticle } = require("./blog");
-const { publicURL, fetchSource } = require("./network");
+const { publicURL, fetchNewsSource } = require("./network");
 const { normalizeURL } = require("./urls");
 const { validateInbox, updateInbox, validInstant, variantOf, mergeVariants } = require("./inbox");
 const { withFileLock } = require("../lib/file-lock");
@@ -185,17 +185,6 @@ function visiblePageText(text) {
   return visible;
 }
 
-/** Retry one timed-out GET with a fresh deadline before updating source health.
- * @param {string} url @param {Parameters<typeof fetchSource>[1]} options */
-async function fetchNewsSource(url, options) {
-  try {
-    return await fetchSource(url, options);
-  } catch (error) {
-    if (error?.code !== "ETIMEDOUT" && error?.cause?.code !== "ETIMEDOUT") throw error;
-    return fetchSource(url, options);
-  }
-}
-
 /** Collect source data without changing the repository, and return only review candidates.
  * @param {{config:any,state?:NewsState,inbox?:import('./inbox').Inbox,days?:number,knownVendors?:KnownVendor[],now?:Date,importItems?:any[],initialErrors?:Array<{sourceId:string,message:string}>} & NetworkOptions} options
  * @returns {Promise<{report:NewsReport,state:NewsState,inbox:import('./inbox').Inbox,health:{schemaVersion:number,checkedAt:string,status:string,sources:SourceHealth[],errors:Array<{sourceId:string,message:string}>}}>} */
@@ -273,14 +262,22 @@ async function collectNews(options) {
             if (first.nbPages !== undefined && (!Number.isInteger(first.nbPages) || first.nbPages < 0)) throw new Error("HN nbPages 无效");
             let totalPages = first.nbPages ?? 1;
             for (let page = 1; page < Math.min(3, totalPages); page++) {
-              const more = await fetchNewsSource(hnRequestURL(source.url, start, end, page), { ...options, headers });
-              if (more.response.status === 304) throw new Error("HN 分页返回 304，无法确认完整查询结果");
-              const data = JSON.parse(more.text), batch = parseHN(data);
-              if (data.nbPages !== undefined && (!Number.isInteger(data.nbPages) || data.nbPages < 0)) throw new Error("HN nbPages 无效");
-              totalPages = Math.max(totalPages, data.nbPages ?? 1);
-              items.push(...batch.items); result.pagesFetched++;
+              try {
+                const more = await fetchNewsSource(hnRequestURL(source.url, start, end, page), { ...options, headers });
+                if (more.response.status === 304) throw new Error("HN 分页返回 304，无法确认完整查询结果");
+                const data = JSON.parse(more.text), batch = parseHN(data);
+                if (data.nbPages !== undefined && (!Number.isInteger(data.nbPages) || data.nbPages < 0)) throw new Error("HN nbPages 无效");
+                totalPages = Math.max(totalPages, data.nbPages ?? 1);
+                items.push(...batch.items); result.pagesFetched++;
+              } catch (error) {
+                if (!items.length) throw error;
+                result.status = "partial";
+                result.error = `HN 第 ${page + 1} 页失败：${error.message}`;
+                errors.push({ sourceId: source.id, message: result.error });
+                break;
+              }
             }
-            truncated = totalPages > 3;
+            truncated = totalPages > result.pagesFetched;
           }
           else {
             const visible = visiblePageText(fetched.text);
@@ -291,9 +288,11 @@ async function collectNews(options) {
           }
           if (items.length > MAX_STATE_ITEMS) throw new Error("来源条目数量超过缓存上限");
           const baselineAt = pageHash ? compatibleCache?.pageHash === pageHash ? compatibleCache?.baselineAt || compatibleCache?.updatedAt || checkedAt : checkedAt : undefined;
-          nextState.sources[source.id] = { url: source.url, kind: source.kind, items, ...(pageHash ? { pageHash, baselineAt } : {}), truncated,
-            ...(fetched.response.headers.get("etag") ? { etag: fetched.response.headers.get("etag") } : {}),
-            ...(fetched.response.headers.get("last-modified") ? { lastModified: fetched.response.headers.get("last-modified") } : {}), updatedAt: checkedAt };
+          if (result.status !== "partial") {
+            nextState.sources[source.id] = { url: source.url, kind: source.kind, items, ...(pageHash ? { pageHash, baselineAt } : {}), truncated,
+              ...(fetched.response.headers.get("etag") ? { etag: fetched.response.headers.get("etag") } : {}),
+              ...(fetched.response.headers.get("last-modified") ? { lastModified: fetched.response.headers.get("last-modified") } : {}), updatedAt: checkedAt };
+          }
           result.status = ["baseline", "partial"].includes(result.status) ? result.status : "ok";
           result.truncated = truncated;
         }
@@ -302,7 +301,8 @@ async function collectNews(options) {
         result.error = error instanceof Error ? error.message : String(error);
         errors.push({ sourceId: result.id, message: result.error });
         // Failed requests never replace the previous cache; stale candidates remain visibly marked.
-        if (compatibleCache) { items = compatibleCache.items; result.cacheReused = true; result.cacheStale = true; result.truncated = compatibleCache.truncated || false; }
+        items = compatibleCache?.items || [];
+        if (compatibleCache) { result.cacheReused = true; result.cacheStale = true; result.truncated = compatibleCache.truncated || false; }
       }
       result.itemsFetched = items.length;
       const priorHealth = oldState.health?.[result.id], previousHealth = priorHealth?.url === result.url && priorHealth?.kind === result.kind ? priorHealth : undefined;
@@ -532,6 +532,7 @@ async function main(args = process.argv.slice(2), overrides = {}) {
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "cache-ready=" + cacheReady + "\n");
     overrides.onCommitted?.(cacheReady);
   } });
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "report-status=" + report.status + "\n");
   console.log("资讯候选 " + report.stats.candidates + " 条（已知厂商关联候选 " + report.stats.knownVendor + "，厂商待识别候选 " + report.stats.vendorReviewCandidates + "）；状态 " + report.status + "，来源成功 " + report.stats.sourcesSucceeded + "，错误 " + report.errors.length + "。");
   if (report.queue) console.log("持久队列 " + report.queue.total + " 条，待复核 " + report.queue.awaitingReview + "，过期积压 " + report.queue.agedBacklog + "。");
   for (const error of report.errors) console.error("  " + error.sourceId + ": " + error.message);

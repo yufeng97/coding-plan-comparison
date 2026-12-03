@@ -8,7 +8,7 @@
 
 - 类型：Scheduled
 - 时区：America/Los_Angeles
-- 建议：每天 17:00（太平洋时间，即北京时间 09:00，排在 GitHub Actions 08:17 采集并推送 `automation/news-feed` 分支之后）
+- 建议：每天 17:45（太平洋时间，对应北京时间次日 08:45 或 09:45）。Actions 计划在北京时间 08:17 开始，读取时仍要确认报告日期
 - 仓库：`https://github.com/yufeng97/coding-plan-comparison`，分支 `main`
 - 模型：推荐 `Grok 4.7 High Fast`（或其他快速推理模型）
 - 工具：打开 **Pull Request** 与网页读取/浏览工具（用于打开候选原文核对真实发布日期与事实）
@@ -22,16 +22,18 @@
 优先直接从 GitHub Actions 刚推送的 `automation/news-feed` 分支读取增量候选（脚本会自动扣除 `data/news/decisions.json` 已审条目与 `curated.json` / `DYNAMICS` 已发布 URL）：
 
 ```bash
-git fetch origin automation/news-feed
-npm run news:feed -- --from-git --output /tmp/pending-candidates.json
+git fetch --no-tags origin +refs/heads/automation/news-feed:refs/remotes/origin/automation/news-feed
+npm run news:feed -- --from-git --require-today --output /tmp/pending-candidates.json
 ```
 
-如果 `origin/automation/news-feed` 尚未存在（例如首次运行），退回执行：
+如果分支尚未创建或当天报告尚未就绪，可在本次云电脑工作区重新采集。部分来源失败会返回非零退出码，仍可用当天的部分成功报告继续编辑。
 
 ```bash
 npm run news:collect -- --days 14
-npm run news:feed -- --output /tmp/pending-candidates.json
+npm run news:feed -- --require-today --inbox data/audit/news/inbox.json --output /tmp/pending-candidates.json
 ```
+
+若本次本地采集也没有产出当天的可用报告，在总结中记录失败原因并结束。
 
 随后阅读：
 - `/tmp/pending-candidates.json`（只关注 `pending` 与有变化的 `deferred` 条目）
@@ -70,20 +72,22 @@ npm run news:feed -- --output /tmp/pending-candidates.json
    - `category`：`model-release` | `pricing-change` | `tool-update` | `deprecation` | `industry`
    - `vendor`：厂商名称（1–60 字符）
    - `source`：来源名称（1–80 字符，如 `OpenAI 官方博客`、`GitHub 官方更新日志`）
-   - `url`：规范化公网 HTTPS 官方链接（去 `utm_*` 等跟踪参数，与 `decisions.json` 及已有条目不重复）
+   - `url`：规范化公网 HTTPS 官方链接（去 `utm_*` 等跟踪参数，在精选列表内唯一。候选本身就是官方原文时，决策账本可以使用同一链接）
    - `evidenceUrls`（可选）：补充官方链接数组（最多 5 个）
    - `checkedAt`：今天的北京时间日期 `YYYY-MM-DD`
    - `needsPricingFollowUp`（可选布尔值）：若涉及套餐价格/额度/新产品需改 `data.js`，设为 `true`
 
 2. **`data/news/decisions.json`**（每处理完一条候选必须写入或更新，最多保留最近 2000 条）：
    - `id`：候选的 64 位小写 SHA-256（直接复用 `pending-candidates.json` 中的 `id`）
-   - `url`：规范化公网 HTTPS 链接（直接复用 `pending-candidates.json` 中的 `url`）
+   - `url`：直接复用候选的规范化公网 URL，保留 HTTP 或 HTTPS 协议以匹配原始 ID。收录时仍需单独核对 HTTPS 官方原文。
    - `contentHash`：复用 `pending-candidates.json` 中的 `contentHash`（内容后续变化时系统会自动重新推审）
    - `status`：`published` | `rejected` | `deferred`
    - `reviewedAt`：今天的北京时间日期 `YYYY-MM-DD`
    - `reason`：简明中文理由（2–300 字符）
    - `curatedId`（可选）：若本次已写入 `curated.json`，填写对应的 `curated.json` 条目 `id`
    - `needsPricingFollowUp`（可选布尔值）：与上同
+
+遇到 `content-changed` 时用原文和上次决策复核，已收录的同一事件直接更新原条目与决策哈希。达到容量时按发布日期或审核日淘汰最旧条目；精选归档后保留审核决策，只移除指向已归档条目的可选 `curatedId`。
 
 ### 4. 校验并开 PR
 

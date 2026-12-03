@@ -64,6 +64,28 @@ export function setPicker(rowKey: keyof PickerState, value: string) {
     }, refreshPickerScopes);
 }
 
+/** 合并地区与大陆可用性切换，完整保留 region × mainland 五种语义（含旧预设 intl + usable）。 */
+export function setPickerAccess(mode: "cn" | "intl-usable" | "usable" | "intl" | "all") {
+    updateAppState(() => {
+        if (mode === "cn") {
+            pickerState.region = "cn";
+            pickerState.mainland = "all";
+        } else if (mode === "intl-usable") {
+            pickerState.region = "intl";
+            pickerState.mainland = "usable";
+        } else if (mode === "usable") {
+            pickerState.region = "all";
+            pickerState.mainland = "usable";
+        } else if (mode === "intl") {
+            pickerState.region = "intl";
+            pickerState.mainland = "all";
+        } else {
+            pickerState.region = "all";
+            pickerState.mainland = "all";
+        }
+    }, refreshPickerScopes);
+}
+
 /** 一键应用常见选购场景组合。 */
 export function applyPickerPreset(values: Partial<PickerState>) {
     updateAppState(() => { Object.assign(pickerState, values); }, refreshPickerScopes);

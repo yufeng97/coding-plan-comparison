@@ -34,41 +34,64 @@ test("官方缓存价与未录入缓存价在费用结果、单位和占位提�
   page.healthy();
 });
 
-test("参考额度只在同模型与原折算假设下比较，积分额度不依赖请求 token 数", async () => {
-  const page = await openPage({ url: "/?budget=100&region=cn&task=hard" });
-  const app = page.runtime;
-  Object.assign(app.calcState, { model: "小米 MiMo|mimo-v2.6-pro", requests: "75", tokens: "20000", days: "10", input: "80", cache: "95", cachePrice: "0.025" });
-  assert.equal(app.chooseMain(app.eligibleProfiles())!.p.id, "plan-0168");
-  for (const changes of [{ cache: "0" }, { input: "60" }]) {
-    Object.assign(app.calcState, { input: "80", cache: "95", tokens: "20000" }, changes);
-    await page.settle();
-    const text = page.byId("costResult").textContent!;
-    assert.match(text, /参考月量/);
-    assert.match(text, /修改了折算假设，参考月量不能直接用于判断是否够用/);
-    assert.doesNotMatch(text, /按相同基准，你的总量|总量在公布或估算区间下限之内/);
-  }
-  Object.assign(app.calcState, { input: "80", cache: "95", tokens: "10000" });
+test("推荐、摘要与计算器共用年付方案，实际月量可导致降档、保留或证据不足", async () => {
+  const page = await openPage({ url: "/?budget=500&region=cn&billing=Y" });
+  const app = page.runtime, primary = app.pickerDefault.value!;
+  assert.equal(primary.plan.id, "plan-0158");
+  assert.equal(primary.model, "GLM-5.3");
+  const card = document.querySelector("[data-picker-default]")!;
+  assert.equal(card.closest(".quick-card")?.querySelector<HTMLElement>("[data-plan-id]")?.dataset.planId, primary.plan.id);
+  const fields = primary.modelLabel + " · " + primary.terms;
+  assert.ok(card.textContent!.includes(primary.modelLabel + " · 年付"));
+  assert.match(card.closest(".quick-card")!.querySelector(".qc-value")!.textContent!, /376.6.*年付折月/);
+  assert.match(card.closest(".quick-card")!.querySelector(".qc-payment-summary")!.textContent!, /首次 约 ¥4,519.2/);
+  assert.match(primary.terms, /年付.*376.6.*首付.*4,519.2/);
+  page.fire(page.byId("copySummaryBtn"), "click");
   await page.settle();
-  assert.match(page.byId("costResult").textContent!, /按相同基准，你的总量.*不能保证实际额度够用/);
-  assert.doesNotMatch(page.byId("costResult").textContent!, /修改了折算假设/);
+  assert.ok(page.copied!.includes(app.planTitle(primary.plan) + " · " + fields));
+  assert.ok(page.byId("costDefaultPlan").textContent!.includes(app.planTitle(primary.plan) + " · " + fields));
+  assert.equal(page.byId<HTMLSelectElement>("costModel").value, primary.apiKey);
+  assert.equal(document.getElementById("usageDecision"), null);
+  await input(page, "costRequests", "5");
+  assert.match(page.byId("usageDecision").textContent!, /2.2M.*Pro.*每月可省约 ¥294.*建议 .*Lite.*68M.*年付.*首付/);
+  page.fire(page.byId("copySummaryBtn"), "click");
+  await page.settle();
+  assert.ok(page.copied!.includes("用量核对：" + page.byId("usageDecision").textContent));
+  await input(page, "costRequests", "250");
+  assert.match(page.byId("usageDecision").textContent!, /110M.*可保留 .*Pro.*408M/);
+  await input(page, "costCache", "0");
+  assert.match(page.byId("usageDecision").textContent!, /缺少.*缓存命中 0%.*暂无可确认/);
+  await input(page, "costRequests", "0");
+  assert.match(page.byId("usageDecision").textContent!, /月用量为 0/);
   page.healthy();
 });
 
-test("同模型额度优先匹配，daily 回退使用日常角色且跨模型不判断够用", async () => {
+test("用量建议按实际选择的精确模型核对，不借用另一模型的额度", async () => {
   const page = await openPage({ url: "/?budget=100&region=cn&task=daily" });
   const app = page.runtime;
-  Object.assign(app.calcState, { model: "小米 MiMo|mimo-v2.6-flash", requests: "75", tokens: "20000", days: "30", input: "80", cache: "95", cachePrice: "0.02" });
+  Object.assign(app.calcState, { model: "小米 MiMo|mimo-v2.6-flash", requests: "75", tokens: "10000", days: "30", input: "80", cache: "95" });
   await page.settle();
-  const specific = page.byId("costResult").textContent!;
-  assert.match(specific, /MiMo Token Plan Standard · MiMo-V2\.6-Flash：参考月量 242M/);
-  assert.match(specific, /低于参考区间下限/);
-  assert.doesNotMatch(specific, /MiMo-V2\.6-Pro：|高于参考区间上限/);
-  Object.assign(app.calcState, { model: app.APP_DEFAULTS.calc.model, cachePrice: "" });
+  const advice = page.byId("usageDecision").textContent!;
+  assert.match(advice, /本次改按 mimo-v2.6-flash.*22.5M/);
+  assert.match(advice, /按用量建议 .*MiMo/);
+  assert.doesNotMatch(advice, /MiMo-V2.6-Pro/);
+  Object.assign(app.calcState, { model: app.CALC_DEFAULT_MODEL });
   await page.settle();
-  const fallback = page.byId("costResult").textContent!;
-  assert.match(fallback, /MiMo-V2\.6-Flash：参考月量 242M/);
-  assert.match(fallback, /所选 API 模型未匹配到该套餐的逐模型额度，无法判断是否够用/);
-  assert.doesNotMatch(fallback, /按相同基准，你的总量/);
+  assert.match(page.byId("usageDecision").textContent!, /Claude Sonnet 5.5.*缺少.*同模型额度依据.*暂无可确认/);
+  page.healthy();
+});
+
+test("零预算且没有匹配套餐时，摘要和计算器都保留空结果", async () => {
+  const page = await openPage({ url: "/?budget=0&region=cn&tool=cursor" });
+  assert.equal(document.querySelector("[data-picker-default]"), null);
+  page.fire(page.byId("copySummaryBtn"), "click");
+  await page.settle();
+  assert.match(page.copied!, /没有匹配的套餐/);
+  assert.doesNotMatch(page.copied!, /主计划：/);
+  page.fire(page.byId("checkWorkloadBtn"), "click");
+  await page.settle();
+  assert.equal(page.byId<HTMLSelectElement>("costModel").value, "");
+  assert.match(page.byId("costFeedback").textContent!, /没有匹配套餐/);
   page.healthy();
 });
 
@@ -174,25 +197,24 @@ test("三种费用情景展示工作量范围与示例口径，预设和手工�
 test("选购用量 CTA 带入预算与精确模型，模型改变清除缓存价，无匹配时明确保留", async () => {
   const page = await openPage({ url: "/?budget=200&region=cn&task=hard" });
   const app = page.runtime;
-  app.calcState.cachePrice = "0.2";
+  Object.assign(app.calcState, { model: app.CALC_DEFAULT_MODEL, cachePrice: "0.2" });
   page.fire(page.byId("checkWorkloadBtn"), "click");
   await page.settle();
   assert.equal(page.byId<HTMLDetailsElement>("costCalculator").open, true);
   assert.equal(page.byId<HTMLInputElement>("costBudget").value, "200");
-  assert.equal(page.byId<HTMLSelectElement>("costModel").value, "小米 MiMo|mimo-v2.6-pro");
+  assert.equal(page.byId<HTMLSelectElement>("costModel").value, "智谱 BigModel|GLM-5.3");
   assert.equal(page.byId<HTMLInputElement>("costCachePrice").value, "");
-  assert.equal(location.hash, "#s4");
-  /* 页面跳到计算器，带入说明显示在计算器顶部，不留在推荐区。 */
+  assert.equal(location.hash, "#calculator");
+  /* 页面跳到独立计算器视角，带入说明显示在计算器顶部，不留在推荐区。 */
   assert.match(page.byId("costFeedback").textContent!, /同名的 API 模型/);
   assert.equal(page.byId("serviceFeedback").textContent, "");
-  assert.equal(app.recommendedApi(app.planProfile(app.findPlanReference("plan-0002")!))!.model, "Claude Opus 5.5");
   Object.assign(app.pickerState, { budget: "any", region: "intl", tool: "cursor", task: "hard" });
   await input(page, "costBudget", "123.4");
   page.fire(page.byId("checkWorkloadBtn"), "click");
   await page.settle();
   assert.equal(page.byId<HTMLInputElement>("costBudget").value, "123.4");
   assert.match(page.byId("costFeedback").textContent!, /没有可精确匹配的 API 报价/);
-  assert.match(page.byId("costFeedback").textContent!, /预算不限/);
+  assert.equal(page.byId<HTMLSelectElement>("costModel").value, "");
   page.healthy();
 });
 
