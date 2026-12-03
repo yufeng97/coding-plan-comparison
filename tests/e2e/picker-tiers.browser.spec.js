@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-test("mobile picker can look up Claude, Ultrafast, Google and xAI without changing the active filters", async ({ page }) => {
+test("mobile picker can look up Anthropic, Ultrafast, Google and xAI without changing the active filters", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/?budget=200&region=cn&tool=codex&task=hard#quick");
   const original = page.url();
@@ -14,7 +14,7 @@ test("mobile picker can look up Claude, Ultrafast, Google and xAI without changi
   await expect(decision).toContainText("$300");
   await expect(decision).toContainText("订阅额度按标准模式的 8 倍消耗");
   await expect(decision).toContainText("高于当前月预算");
-  await vendor.selectOption({ label: "Claude（Anthropic）" });
+  await vendor.selectOption({ label: "Anthropic" });
   await plan.selectOption("plan-0007");
   await expect(decision).toContainText("年付折月");
   await expect(decision).toContainText("审计日志");

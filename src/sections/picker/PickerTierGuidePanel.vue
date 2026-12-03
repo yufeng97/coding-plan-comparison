@@ -72,7 +72,7 @@ function selectPlan(event: Event) {
     <div class="tier-guide-controls">
       <label for="tierGuideVendor">厂商</label>
       <select id="tierGuideVendor" v-model="vendor" class="select" @change="selectedId = ''">
-        <option v-for="name in vendors" :key="name" :value="name">{{ name === 'Anthropic' ? 'Claude（Anthropic）' : name }}</option>
+        <option v-for="name in vendors" :key="name" :value="name">{{ name }}</option>
       </select>
       <label for="tierGuidePlan">套餐</label>
       <select id="tierGuidePlan" class="select" :value="selected?.id" @change="selectPlan">
