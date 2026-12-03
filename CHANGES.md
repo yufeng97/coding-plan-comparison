@@ -2,6 +2,14 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-03 每日巡检
+
+- OpenCode Go 的 Gemini 4 Argon 模型接口月度上限改为 15、60 与 20 美元，依次对应三档。标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。文档仍写五折适用于 2026-11-30 之前，没有单列其后上限，数字按接口原文记录。三档月费仍为 $10、$40 与每成员 $20，四个示例模型上限未改。
+- Kimchi 模型价目不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 仍为 $0.30 / $0.006 / $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。价目新增 deepseek-v4-flash-0731、glm-5.3-flash、gemma-4-31b 与 ergo-1.0。Coder、席位档与 Code Review 月费未改，Workspaces 仍无公开金额。
+- AutoClaw 博客仍写 GLM Coding Plan 的 V2、V3 与团队版在 AutoClaw 中使用 GLM-5.4 为 1.5 倍额度。概览积分表未变，购买页未渲染月费，月费未改。
+- Mistral Cloud 于 2026-12-02 上线 GLM-5.4，按量价与 GLM-5.3 相同：输入 $1.4、缓存 $0.14、输出 $4.4。未改 Vibe 订阅月费。
+- Google 于 2026-12-02 发布 Gemini 4 Live。它已进入 Antigravity 的语音模式。公告没有新的编程订阅月费，未改 Antigravity 或 Gemini Enterprise 的标价。
+
 ## 2026-12-02 每日巡检
 
 - 官方公告（2026-11-30）确认 Cursor 桌面应用改称 Grok Build，原终端产品成为配套 TUI。核心 IDE、会话和第三方模型体验不变，个人订阅标价仍为每月 $0 / $8 / $30 / $100 / $200。订阅文档最后更新仍是 2026-10-11。2026-12-07 起，外部应用中的 @Cursor 改为 @Build。
