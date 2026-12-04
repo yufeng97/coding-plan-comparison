@@ -2,13 +2,13 @@
    On-demand data uses var: a late request from before a retry may still execute, and running twice only reassigns the same data. */
 var MAINTENANCE = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03",
-  "checkedThrough": "2026-12-02",
+  "generatedAt": "2026-12-04",
+  "checkedThrough": "2026-12-04",
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "065871b8966b5a0b111eafa765faf91028ae20b6bd89e6e61a8406ebb3a266fc",
-    "history": "01bbd87ef7a7b34839d5a228968cd96836b056fb10e00265211a5d78e4b6777d",
+    "data": "2db0cfadfed7767ff38bd5a5da023c351cb4921ccdceb84ece940433ceab5e5d",
+    "history": "542c63982417a616d238d7aaa723908660198df4d56c756c6eca018553c27eb5",
     "calendar": "0076d544c479cdb493c4b4dfb06c4beab008a26af524dc98088f88e677a648ff"
   },
   "summary": {
@@ -28,7 +28,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://claude.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -42,7 +42,7 @@ var MAINTENANCE = {
         "https://claude.com/pricing",
         "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -57,7 +57,7 @@ var MAINTENANCE = {
         "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
         "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -72,7 +72,7 @@ var MAINTENANCE = {
         "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan",
         "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -86,7 +86,7 @@ var MAINTENANCE = {
         "https://claude.com/pricing",
         "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -100,7 +100,7 @@ var MAINTENANCE = {
         "https://claude.com/pricing",
         "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -113,7 +113,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://claude.com/pricing"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -126,7 +126,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -139,7 +139,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -152,7 +152,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -165,7 +165,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -179,7 +179,7 @@ var MAINTENANCE = {
         "https://learn.chatgpt.com/docs/pricing.md",
         "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -194,7 +194,7 @@ var MAINTENANCE = {
         "https://learn.chatgpt.com/docs/pricing.md",
         "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -207,7 +207,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -220,7 +220,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/agent-configuration/speed.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -233,7 +233,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://one.google.com/about/google-ai-plans/?hl=en_US"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -246,7 +246,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -259,7 +259,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://one.google.com/about/google-ai-plans/?hl=en_US"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -272,7 +272,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://one.google.com/about/google-ai-plans/?hl=en_US"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -285,7 +285,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -298,7 +298,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -311,7 +311,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -326,7 +326,7 @@ var MAINTENANCE = {
         "https://antigravity.google/docs/plans/",
         "https://antigravity.google/pricing"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -342,7 +342,7 @@ var MAINTENANCE = {
         "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
         "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -358,7 +358,7 @@ var MAINTENANCE = {
         "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
         "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -375,7 +375,7 @@ var MAINTENANCE = {
         "https://one.google.com/about/plans?gl=US&hl=en",
         "https://support.google.com/googleone/answer/16882689?hl=en"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -390,7 +390,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/pricing",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -405,7 +405,7 @@ var MAINTENANCE = {
         "https://x.ai/news/grok-build-for-everyone",
         "https://x.ai/pricing"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -419,7 +419,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -433,7 +433,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -448,7 +448,7 @@ var MAINTENANCE = {
         "https://x.ai/news/grok-build-for-everyone",
         "https://x.ai/pricing"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -463,7 +463,7 @@ var MAINTENANCE = {
         "https://grok.com/news/cursor-is-now-grok-build",
         "https://grok.com/pricing"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -479,7 +479,7 @@ var MAINTENANCE = {
         "https://grok.com/pricing",
         "https://x.ai/pricing"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -495,7 +495,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/usage-limits",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -511,7 +511,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/usage-limits",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -527,7 +527,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/usage-limits",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -540,7 +540,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cursor.com/docs/account/teams/pricing"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -553,7 +553,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cursor.com/docs/account/teams/pricing"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -566,7 +566,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cursor.com/docs/account/teams/pricing"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -579,7 +579,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mistral.ai/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -592,7 +592,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mistral.ai/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -605,7 +605,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mistral.ai/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -618,7 +618,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -631,7 +631,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -644,7 +644,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -657,7 +657,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/transition"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -670,7 +670,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/transition"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -683,7 +683,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -696,7 +696,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -709,7 +709,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -722,7 +722,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://opencode.ai/v2/docs/console/models/"
       ],
-      "ageDays": 49,
+      "ageDays": 50,
       "stale": true
     },
     {
@@ -730,13 +730,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
         "https://opencode.ai/docs/console/go/",
         "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 1,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -749,7 +749,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://opencode.ai/docs/enterprise"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -762,7 +762,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://r4.codes/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -775,7 +775,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://r4.codes/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -788,7 +788,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://r4.codes/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -801,7 +801,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://r4.codes/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -814,7 +814,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -827,7 +827,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -840,7 +840,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -853,7 +853,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -866,7 +866,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/pay-as-you-go.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -880,7 +880,7 @@ var MAINTENANCE = {
         "https://codex.packycode.com/pricing",
         "https://packyapi.com/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -893,7 +893,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://codex.packycode.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -906,7 +906,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.aicodemirror.com/api/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -919,7 +919,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.aicodemirror.com/api/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -932,7 +932,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.aicodemirror.com/api/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -946,7 +946,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -960,7 +960,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -974,7 +974,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -988,7 +988,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1002,7 +1002,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1016,7 +1016,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1029,7 +1029,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.duckcoding.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1043,7 +1043,7 @@ var MAINTENANCE = {
         "https://www.aigocode.com/en",
         "https://www.aigocode.net/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1057,7 +1057,7 @@ var MAINTENANCE = {
         "https://www.aigocode.com/en",
         "https://www.aigocode.net/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1071,7 +1071,7 @@ var MAINTENANCE = {
         "https://www.aigocode.com/en",
         "https://www.aigocode.net/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1085,7 +1085,7 @@ var MAINTENANCE = {
         "https://devpass.llmgateway.io/",
         "https://devpass.llmgateway.io/legal/terms"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1100,7 +1100,7 @@ var MAINTENANCE = {
         "https://chutes.ai/news/community-announcement-february",
         "https://chutes.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1113,7 +1113,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1126,7 +1126,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1139,7 +1139,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1152,7 +1152,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1165,7 +1165,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1178,7 +1178,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1191,7 +1191,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1204,7 +1204,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -1217,7 +1217,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -1230,7 +1230,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -1243,7 +1243,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -1256,7 +1256,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -1269,7 +1269,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://factory.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1282,7 +1282,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://factory.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1295,7 +1295,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://factory.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1308,7 +1308,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.xfyun.cn/doc/spark/CodingPlan.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1321,7 +1321,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.xfyun.cn/doc/spark/CodingPlan.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1334,7 +1334,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.stepfun.com/docs/zh/step-plan/overview"
       ],
-      "ageDays": 55,
+      "ageDays": 56,
       "stale": true
     },
     {
@@ -1347,7 +1347,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.stepfun.com/docs/zh/step-plan/overview"
       ],
-      "ageDays": 55,
+      "ageDays": 56,
       "stale": true
     },
     {
@@ -1360,7 +1360,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.stepfun.com/docs/zh/step-plan/overview"
       ],
-      "ageDays": 55,
+      "ageDays": 56,
       "stale": true
     },
     {
@@ -1373,7 +1373,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.stepfun.com/docs/zh/step-plan/overview"
       ],
-      "ageDays": 55,
+      "ageDays": 56,
       "stale": true
     },
     {
@@ -1386,7 +1386,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://canopywave.com/codingplan"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1394,13 +1394,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go Plus",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
         "https://opencode.ai/docs/console/go/",
         "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 1,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -1408,13 +1408,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
       "name": "OpenCode Go Teams",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
         "https://opencode.ai/docs/console/go/",
         "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 1,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -1427,7 +1427,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.github.com/en/copilot/get-started/plans"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -1440,7 +1440,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1453,7 +1453,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -1466,7 +1466,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -1479,7 +1479,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -1492,7 +1492,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -1505,7 +1505,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1518,7 +1518,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1533,7 +1533,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -1546,7 +1546,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cursor.com/docs/account/pricing/legacy-cursor-plans"
       ],
-      "ageDays": 27,
+      "ageDays": 28,
       "stale": true
     },
     {
@@ -1561,7 +1561,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -1576,7 +1576,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -1591,7 +1591,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -1606,7 +1606,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -1621,7 +1621,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -1636,7 +1636,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -1650,7 +1650,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1665,7 +1665,7 @@ var MAINTENANCE = {
         "https://docs.devin.ai/admin/billing/self-serve",
         "https://docs.devin.ai/desktop/accounts/quota"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1679,7 +1679,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1693,7 +1693,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1707,7 +1707,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1721,7 +1721,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1735,7 +1735,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1749,7 +1749,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/enterprise"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1762,7 +1762,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zed.dev/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1775,7 +1775,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zed.dev/pricing"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1788,7 +1788,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zed.dev/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1801,7 +1801,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.augmentcode.com/models/token-based-pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1814,7 +1814,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.augmentcode.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1828,7 +1828,7 @@ var MAINTENANCE = {
         "https://docs.cline.bot/getting-started/cline-provider",
         "https://github.com/cline/cline"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1841,7 +1841,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.cline.bot/getting-started/clinepass.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1854,7 +1854,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.com/RooCodeInc/Roo-Code"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1867,7 +1867,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://roomote.dev/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1880,7 +1880,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://roomote.dev/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1893,7 +1893,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://roomote.dev/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1906,7 +1906,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://roomote.dev/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1919,7 +1919,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kilo.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1932,7 +1932,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kilo.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1945,7 +1945,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://ampcode.com/docs/model-selector"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1959,7 +1959,7 @@ var MAINTENANCE = {
         "https://ampcode.com/docs/model-selector",
         "https://ampcode.com/pricing"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -1973,7 +1973,7 @@ var MAINTENANCE = {
         "https://www.jetbrains.com/ai-ides/buy/",
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1987,7 +1987,7 @@ var MAINTENANCE = {
         "https://www.jetbrains.com/ai-ides/buy/",
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2001,7 +2001,7 @@ var MAINTENANCE = {
         "https://www.jetbrains.com/ai-ides/buy/",
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2015,7 +2015,7 @@ var MAINTENANCE = {
         "https://www.jetbrains.com/ai-ides/buy/",
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2028,7 +2028,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://openrouter.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2041,7 +2041,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.lovable.dev/introduction/subscription-plans"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2054,7 +2054,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.lovable.dev/introduction/subscription-plans"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2067,7 +2067,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.lovable.dev/introduction/subscription-plans"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2080,7 +2080,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.lovable.dev/introduction/subscription-plans"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2093,7 +2093,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2106,7 +2106,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2119,7 +2119,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2132,7 +2132,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2146,7 +2146,7 @@ var MAINTENANCE = {
         "https://replit.com/blog/pro-plan",
         "https://replit.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2160,7 +2160,7 @@ var MAINTENANCE = {
         "https://replit.com/blog/pro-plan",
         "https://replit.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2173,7 +2173,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://replit.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2186,7 +2186,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aws.amazon.com/q/developer/pricing/"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2199,7 +2199,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aws.amazon.com/q/developer/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2212,7 +2212,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2225,7 +2225,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2238,7 +2238,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2251,7 +2251,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2264,7 +2264,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.huaweicloud.com/product/codearts.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2277,7 +2277,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2290,7 +2290,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2303,7 +2303,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2316,7 +2316,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2329,7 +2329,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2342,7 +2342,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2355,7 +2355,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2368,7 +2368,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2381,7 +2381,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2394,7 +2394,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/team.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2407,7 +2407,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.kimi.com/membership/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2420,7 +2420,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.kimi.com/membership/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2433,7 +2433,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.kimi.com/membership/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2441,12 +2441,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "MiniMax",
       "name": "Token Plan Plus（老用户续费）",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
         "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 3,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -2454,12 +2455,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "MiniMax",
       "name": "Token Plan Max（老用户续费）",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
         "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 3,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -2467,12 +2469,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "MiniMax",
       "name": "Token Plan Ultra（老用户续费）",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
         "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 3,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -2485,7 +2488,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2498,7 +2501,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2511,7 +2514,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2524,7 +2527,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2537,7 +2540,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2550,7 +2553,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2563,7 +2566,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2576,7 +2579,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130060"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2589,7 +2592,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130060"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2602,7 +2605,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130060"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2615,7 +2618,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130060"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2628,7 +2631,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2641,7 +2644,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2654,7 +2657,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2667,7 +2670,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2680,7 +2683,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.qiniu.com/ai/plan"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2693,7 +2696,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.qiniu.com/ai/plan"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2706,7 +2709,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.qiniu.com/ai/plan"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2719,7 +2722,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2732,7 +2735,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2745,7 +2748,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2758,7 +2761,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2771,7 +2774,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2784,7 +2787,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2797,7 +2800,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2810,7 +2813,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2823,7 +2826,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2836,7 +2839,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2849,7 +2852,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2862,7 +2865,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2875,7 +2878,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.ai/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2888,7 +2891,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.dumate.cn/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2901,7 +2904,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.dumate.cn/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2914,7 +2917,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.dumate.cn/"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2927,7 +2930,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://comate.baidu.com/zh/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2940,7 +2943,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130092"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2953,7 +2956,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130092"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -2966,7 +2969,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/token-plan-overview"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2979,7 +2982,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/token-plan-overview"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -2992,7 +2995,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/token-plan-overview"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3005,7 +3008,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/token-plan-overview"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3018,7 +3021,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/token-plan-overview"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3032,7 +3035,7 @@ var MAINTENANCE = {
         "https://help.aliyun.com/zh/model-studio/coding-plan",
         "https://help.aliyun.com/zh/model-studio/token-plan-overview"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3046,7 +3049,7 @@ var MAINTENANCE = {
         "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
         "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3060,7 +3063,7 @@ var MAINTENANCE = {
         "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
         "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3074,7 +3077,7 @@ var MAINTENANCE = {
         "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
         "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3088,7 +3091,7 @@ var MAINTENANCE = {
         "https://freebuff.com/",
         "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -3101,7 +3104,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 49,
+      "ageDays": 50,
       "stale": true
     },
     {
@@ -3109,13 +3112,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Kimchi",
       "name": "Coder",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
         "https://docs.kimchi.dev/docs/model-apis-pricing",
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 3,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -3123,13 +3126,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Kimchi",
       "name": "Teams",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
         "https://docs.kimchi.dev/docs/model-apis-pricing",
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 3,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -3137,12 +3140,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Kimchi",
       "name": "Enterprise",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-04",
       "status": "changed",
       "sourceUrls": [
-        "https://docs.kimchi.dev/docs/model-apis-pricing"
+        "https://docs.kimchi.dev/docs/model-apis-pricing",
+        "https://kimchi.dev/pricing"
       ],
-      "ageDays": 3,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -3155,7 +3159,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3169,7 +3173,7 @@ var MAINTENANCE = {
         "https://docs.humanlayer.com/",
         "https://www.humanlayer.dev/"
       ],
-      "ageDays": 49,
+      "ageDays": 50,
       "stale": true
     },
     {
@@ -3183,7 +3187,7 @@ var MAINTENANCE = {
         "https://docs.humanlayer.com/",
         "https://www.humanlayer.dev/"
       ],
-      "ageDays": 49,
+      "ageDays": 50,
       "stale": true
     },
     {
@@ -3197,7 +3201,7 @@ var MAINTENANCE = {
         "https://docs.humanlayer.com/",
         "https://www.humanlayer.dev/"
       ],
-      "ageDays": 49,
+      "ageDays": 50,
       "stale": true
     },
     {
@@ -3210,7 +3214,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3223,7 +3227,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3236,7 +3240,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3249,7 +3253,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3262,7 +3266,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -3275,7 +3279,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3288,7 +3292,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3301,7 +3305,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -3314,7 +3318,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -3327,7 +3331,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing"
       ],
-      "ageDays": 51,
+      "ageDays": 52,
       "stale": true
     },
     {
@@ -3340,7 +3344,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/models/gpt-6-sol"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3353,7 +3357,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3366,7 +3370,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3379,7 +3383,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3392,7 +3396,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3406,7 +3410,7 @@ var MAINTENANCE = {
         "https://developers.openai.com/api/docs/deprecations",
         "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
       ],
-      "ageDays": 49,
+      "ageDays": 50,
       "stale": true
     },
     {
@@ -3419,7 +3423,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://ai.google.dev/gemini-api/docs/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3432,7 +3436,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -3445,7 +3449,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/guides/overview/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3458,7 +3462,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3471,7 +3475,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3484,7 +3488,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/guide/start/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3497,7 +3501,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3510,7 +3514,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3523,7 +3527,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/guides/pricing-paygo"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3536,7 +3540,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/guides/pricing-paygo"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3549,7 +3553,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-coder-next"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3562,7 +3566,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-coder-plus"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3575,7 +3579,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-coder-flash"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3588,7 +3592,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3601,7 +3605,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3614,7 +3618,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.stepfun.com/docs/zh/guides/pricing/details"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3627,7 +3631,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.stepfun.com/docs/zh/guides/pricing/details"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3640,7 +3644,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud-rd.siliconflow.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3653,7 +3657,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud-rd.siliconflow.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3666,7 +3670,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud-rd.siliconflow.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3679,7 +3683,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud-rd.siliconflow.cn/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3692,7 +3696,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3705,7 +3709,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130055"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3718,7 +3722,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130055"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3731,7 +3735,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3744,7 +3748,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3758,7 +3762,7 @@ var MAINTENANCE = {
         "https://dev.meta.ai/docs/models",
         "https://dev.meta.ai/docs/pricing-rate-limits"
       ],
-      "ageDays": 38,
+      "ageDays": 39,
       "stale": true
     },
     {
@@ -3772,7 +3776,7 @@ var MAINTENANCE = {
         "https://dev.meta.ai/docs/models",
         "https://dev.meta.ai/docs/pricing-rate-limits"
       ],
-      "ageDays": 38,
+      "ageDays": 39,
       "stale": true
     },
     {
@@ -3785,7 +3789,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3798,7 +3802,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3811,7 +3815,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -3824,7 +3828,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3837,7 +3841,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3850,7 +3854,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3863,7 +3867,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3876,7 +3880,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 3,
+      "ageDays": 4,
       "stale": false
     },
     {
@@ -3889,7 +3893,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3902,7 +3906,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3915,7 +3919,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/guides/overview/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3928,7 +3932,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/guides/overview/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3941,7 +3945,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/guide/start/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3954,7 +3958,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/guide/start/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3967,7 +3971,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3980,7 +3984,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3993,7 +3997,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/guides/pricing-paygo"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -4006,7 +4010,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-coder-plus"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     }
   ],
@@ -4023,7 +4027,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-10-19",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "note": "Kimchi 模型文档预告 Kimi K2.7 本日退役，仅指 Kimchi 托管入口，不推断 Moonshot API 或其他服务同步下线。",
-      "daysUntil": -45,
+      "daysUntil": -46,
       "overdue": true,
       "due": true
     },
@@ -4037,7 +4041,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-11-09",
       "source": "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
       "note": "2026-11-30 核对活动页：6 月 8 日至 11 月 8 日的首两月优惠已结束。公告常规价为 Lite 40 元、Pro 200 元。",
-      "daysUntil": -24,
+      "daysUntil": -25,
       "overdue": true,
       "due": true
     },
@@ -4051,7 +4055,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-11-12",
       "source": "https://freebuff.com/privacy-policy",
       "note": "10-13 更新页注明 11-12 生效，目前仅作未来政策预告；届时核对有效版本、广告与训练条件。",
-      "daysUntil": -21,
+      "daysUntil": -22,
       "overdue": true,
       "due": true
     },
@@ -4072,7 +4076,7 @@ var MAINTENANCE = {
         "plan-0014",
         "plan-0015"
       ],
-      "daysUntil": -11,
+      "daysUntil": -12,
       "overdue": true,
       "due": true
     },
@@ -4084,7 +4088,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-12-01",
       "source": "https://ai.google.dev/gemini-api/docs/pricing",
       "note": "2026-12-01 已核对官网：Standard 现价按该日起的 $4 / $20 / $0.20 写入，缓存 $0.20。页面仍并列写出 11 月 30 日前介绍价。Carbon 同一表格同样更新。",
-      "daysUntil": -2,
+      "daysUntil": -3,
       "overdue": true,
       "due": true
     },
@@ -4100,7 +4104,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-12-01",
       "source": "https://opencode.ai/inference/go/v1/models",
       "note": "2026-12-01 复核：文档仍写五折至 11 月 30 日，模型接口月度上限仍为 Go $30 / Plus $120 / Teams $35。未单列折扣结束后的上限，未改额度或月费。",
-      "daysUntil": -2,
+      "daysUntil": -3,
       "overdue": true,
       "due": true
     },
@@ -4116,7 +4120,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-12-02",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "note": "官网预告该日停服并推荐 deepseek-v4.1-flash-1017，届时复核模型目录。",
-      "daysUntil": -1,
+      "daysUntil": -2,
       "overdue": true,
       "due": true
     },
@@ -4132,7 +4136,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-12-17",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。",
-      "daysUntil": 14,
+      "daysUntil": 13,
       "overdue": false,
       "due": false
     },
@@ -4156,7 +4160,7 @@ var MAINTENANCE = {
         "plan-0245",
         "plan-0246"
       ],
-      "daysUntil": 29,
+      "daysUntil": 28,
       "overdue": false,
       "due": false
     },
@@ -4177,12 +4181,222 @@ var MAINTENANCE = {
         "plan-0014",
         "plan-0015"
       ],
-      "daysUntil": 119,
+      "daysUntil": 118,
       "overdue": false,
       "due": false
     }
   ],
   "changes": [
+    {
+      "changeId": "change-09ecf81f4bf7a5fb2ce90ca7",
+      "id": "plan-0165",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Max（老用户续费）",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。"
+      },
+      "after": {
+        "models": "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。"
+      },
+      "plan": "Token Plan Max（老用户续费）"
+    },
+    {
+      "changeId": "change-3f3b062c534255979ab38caa",
+      "id": "plan-0227",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Coder",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing",
+        "https://kimchi.dev/pricing"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Kimchi 托管模型含 GLM-5.3、DeepSeek V4.1 Flash、Kimi、MiniMax 与 Muse Spark。外部提供商的模型按其牌价另加转发费。",
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。"
+      },
+      "after": {
+        "models": "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。订阅月费未改。"
+      },
+      "plan": "Coder"
+    },
+    {
+      "changeId": "change-4ee90a7b3c934b32448c5c13",
+      "id": "plan-0228",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing",
+        "https://kimchi.dev/pricing"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Kimchi 托管模型含 GLM-5.3、DeepSeek V4.1 Flash、Kimi、MiniMax 与 Muse Spark。外部提供商的模型按其牌价另加转发费。",
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。"
+      },
+      "after": {
+        "models": "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。席位月费未改。"
+      },
+      "plan": "Teams"
+    },
+    {
+      "changeId": "change-666811d876198c9ea0365939",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "tools"
+      ],
+      "before": {
+        "models": "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 30 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+        "tools": "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1"
+      },
+      "after": {
+        "models": "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.4、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M4、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。数据保留期 55 天。Muse Spark Contributor 与 Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。",
+        "tools": "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes、MiMo Code 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1"
+      },
+      "plan": "OpenCode Go"
+    },
+    {
+      "changeId": "change-cfb4eb9e6fb00f75ca605ee5",
+      "id": "plan-0166",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Ultra（老用户续费）",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。"
+      },
+      "after": {
+        "models": "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。"
+      },
+      "plan": "Token Plan Ultra（老用户续费）"
+    },
+    {
+      "changeId": "change-d5796ec7a8f8aa49834cef6d",
+      "id": "plan-0164",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Plus（老用户续费）",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。"
+      },
+      "after": {
+        "models": "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。"
+      },
+      "plan": "Token Plan Plus（老用户续费）"
+    },
+    {
+      "changeId": "change-e429085c64db8bb6f155395f",
+      "id": "plan-0240",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Teams",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。Gemini 4 Argon 的 2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。"
+      },
+      "after": {
+        "note": "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。"
+      },
+      "plan": "OpenCode Go Teams"
+    },
+    {
+      "changeId": "change-f4787f2802b67e1cccecbf63",
+      "id": "plan-0089",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 120 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      },
+      "after": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。数据保留期 55 天。Muse Spark Contributor 与 Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。"
+      },
+      "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-ff81974329b4a63079260236",
+      "id": "plan-0229",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-04",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing",
+        "https://kimchi.dev/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。"
+      },
+      "after": {
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。Enterprise 仍为定制价。"
+      },
+      "plan": "Enterprise"
+    },
     {
       "changeId": "change-0ad8965f0f941bcdd20bafac",
       "id": "plan-0213",
@@ -11024,7 +11238,7 @@ var MAINTENANCE = {
     {
       "vendor": "Kimchi",
       "path": "feeds/kimchi-0d33637c.xml",
-      "changes": 8
+      "changes": 11
     },
     {
       "vendor": "Lovable",
@@ -11039,7 +11253,7 @@ var MAINTENANCE = {
     {
       "vendor": "MiniMax",
       "path": "feeds/minimax-b248f2e0.xml",
-      "changes": 3
+      "changes": 6
     },
     {
       "vendor": "Mistral",
@@ -11054,7 +11268,7 @@ var MAINTENANCE = {
     {
       "vendor": "OpenCode (Anomaly/SST)",
       "path": "feeds/opencode-anomaly-sst-b37c3c66.xml",
-      "changes": 15
+      "changes": 18
     },
     {
       "vendor": "OpenRouter",
