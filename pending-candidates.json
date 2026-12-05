@@ -1,0 +1,2348 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T07:56:53.460Z",
+  "reportCheckedAt": "2026-12-05T07:56:29.339Z",
+  "reportStatus": "ok",
+  "window": {
+    "days": 14,
+    "start": "2026-11-21T07:56:29.339Z",
+    "end": "2026-12-05T07:56:29.339Z"
+  },
+  "stats": {
+    "totalCandidates": 180,
+    "alreadyDecided": 85,
+    "alreadyPublished": 6,
+    "pendingCount": 80,
+    "deferredCount": 9,
+    "truncatedPending": 0,
+    "truncatedDeferred": 0,
+    "sourcesSucceeded": 37,
+    "sourcesFailed": 0
+  },
+  "failedSources": [],
+  "pending": [
+    {
+      "id": "7f08f357c5049ee74ec785fc00ac1daee3ded58658431eb2c17a422122097f69",
+      "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+      "title": "Copilot usage metrics API adds user pull request activity",
+      "summary": "The user-level 1-day and 28-day reports in the Copilot usage metrics API now include pull request activity for enterprises and organizations. Each user row includes a pull_requests object showing how… The post Copilot usage metrics API adds user pull request activity appeared first on The GitHub Blog .",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-04T22:38:42.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "846f9a9d7660cc2b7b4f71a83e6cbc19cda23f0b5bde5263fb8f068339deb1fd",
+      "sources": [
+        {
+          "id": "github-changelog",
+          "name": "GitHub 官方更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "ed6a9f1f59f67f23ac393f778bb276a301d8008966b7dcd1702b74bb30a3a750",
+      "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+      "title": "GitHub Copilot in VS Code, November 2026 releases",
+      "summary": "This changelog highlights key updates from VS Code v1.145, v1.146, v1.147, and v1.148, shipped throughout November 2026. The post GitHub Copilot in VS Code, November 2026 releases appeared first on The GitHub Blog .",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-04T20:53:47.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "6522a0147740024c89c8939480a46f1aa03b1507bbc80298075879e5cc48378b",
+      "sources": [
+        {
+          "id": "github-changelog",
+          "name": "GitHub 官方更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "GitHub Copilot",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "7dd96501f27b5a89d487bc23625d8032c3ca97f6a2d1010c2025a0a30e791721",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "title": "Expanding AI access for California’s public servants",
+      "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-04T16:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "0a0811024eda404846dce32c83c5aef8c7ff091490788bc34ba6139d3d2a62e4",
+      "sources": [
+        {
+          "id": "openai-news",
+          "name": "OpenAI 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "80cba603e0326f264f20dda2e5bc0a5740e5bc6207dfe3c113fbafb2efb8ce21",
+      "url": "https://www.minimax.io/blog/m4",
+      "title": "MiniMax M4: The Intelligence Frontier Under Compute Constraints",
+      "summary": "Allow us to introduce MiniMax M4. Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window, it is the most intelligent model we have ever trained.",
+      "kind": "blog-article",
+      "authority": "official",
+      "publishedAt": "2026-12-04T12:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "article-published",
+      "contentHash": "ab7b7631900c2c4e96f2c0b4ba4625db2bd71f9586657832d7da72a9bada4b5f",
+      "sources": [
+        {
+          "id": "minimax-research",
+          "name": "MiniMax 官方研究博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "MiniMax",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "59fa74f89a605db10b0798fbac5a4d94bbef3b3116521e1f0e47eb29d7721a5d",
+      "url": "https://www.minimax.io/blog/forge-v2",
+      "title": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4",
+      "summary": "We recently released MiniMax M4, setting a new state of the art among open-weight models across coding, long-horizon agentic tasks, and multimodal reasoning.",
+      "kind": "blog-article",
+      "authority": "official",
+      "publishedAt": "2026-12-04T10:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "article-published",
+      "contentHash": "42a6d7cbccddac4acd103c320e7091e0c9473f545c58cbaa7b4320db5a2f129f",
+      "sources": [
+        {
+          "id": "minimax-research",
+          "name": "MiniMax 官方研究博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "MiniMax",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "6a70b5a86725f9c6f13214c582867b5114d60bd1d071de608a2dedd3f801d977",
+      "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "title": "GitHub Copilot server-to-server authentication is now generally available",
+      "summary": "Server-to-server authentication for GitHub Copilot is now generally available. Introduced in public preview in October, this capability lets services and agents built with the Copilot SDK use short-l… The post GitHub Copilot server-to-server authentication is now generally available appeared first on The GitHub Blog .",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-04T01:29:34.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "ffcb514657473450205b7ce35d04f927e3f3a3b2b19642e7ca14cd400ee7c93d",
+      "sources": [
+        {
+          "id": "github-changelog",
+          "name": "GitHub 官方更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "GitHub Copilot",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "d5586bff1aad9fb6a4c5d0d16e50023b287288b574960f74080928f13381a3b8",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "title": "Sierra completes 3 months of work in 2 days with Codex",
+      "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "58b5f4d61f99a2511c3c2c26d7fe6e507ad51f58d71c11e843112874b105c862",
+      "sources": [
+        {
+          "id": "openai-news",
+          "name": "OpenAI 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "ffd7ee15e29c5e6136beec30e0ebafd9856d4a00df2bdf090b2fb5bc297003ce",
+      "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+      "title": "Copilot code review: Dependency vulnerability and license compliance scans",
+      "summary": "Copilot code review can now flag a risky dependency in the pull request that adds it, so you can fix it before you merge. Both scans are in public preview and subject to change. The post Copilot code review: Dependency vulnerability and license compliance scans appeared first on The GitHub Blog .",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-03T23:47:58.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "006e19e6a4fb54a0591d546ab60b0852419ddfa630a1c0f6a3d316113adfdba7",
+      "sources": [
+        {
+          "id": "github-changelog",
+          "name": "GitHub 官方更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "3a8c722919c513c8a9b4c0f4bd65f34bffd1bcc5ccb3cb6de9c1bf29c52fdac5",
+      "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+      "title": "Connect Azure DevOps, Trello, Cypress, and more to Copilot",
+      "summary": "You can now connect 17 more services to GitHub Copilot using connectors, which are GitHub-verified MCP servers. The new connectors are available in public preview and join more than 30 services you c… The post Connect Azure DevOps, Trello, Cypress, and more to Copilot appeared first on The GitHub Blog .",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-03T20:05:47.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "1dc53c116e537ab413df6fc9e96a715b4abea345e49d70d94363422fe7bd9232",
+      "sources": [
+        {
+          "id": "github-changelog",
+          "name": "GitHub 官方更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "GitHub Copilot",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "5594ecef1d45da41fe2365efc00624315b654b61a6b0463f3e34d1918b63b199",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "title": "Introducing Mistral Crash Dynamics.",
+      "summary": "Mistral Crash Dynamics, aka Crashtral, predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-03T12:00:09.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "bcd64c2d226b247d79ac2ac05eaf29bff003bffd805906a464eb7059d0820f6d",
+      "sources": [
+        {
+          "id": "mistral-news",
+          "name": "Mistral 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Mistral",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "b3e94d65e2d77e2efc39ac0bb0c93b079ab60657bbcd49dae93911aaa52ce594",
+      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
+      "title": "GLM-5.4 Is Live in AutoClaw: Z.ai's Flagship That Sees, Reads More and Thinks Deeper",
+      "summary": "GLM-5.4 is live in AutoClaw: the first Z.ai flagship that reads images, takes in a whole project at once and checks its own work.",
+      "kind": "blog-article",
+      "authority": "official",
+      "publishedAt": "2026-12-03T03:14:02.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "article-published",
+      "contentHash": "82c5f55c287f8b8b140890189b3cb4e76b2663bea3fdd82743df02d75a9b5bf7",
+      "sources": [
+        {
+          "id": "zai-model-news",
+          "name": "Z.ai 官方模型博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Z.ai",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "content-changed",
+      "previousDecision": {
+        "status": "published",
+        "reviewedAt": "2026-12-02",
+        "reason": "官网确认 GLM-5.4 在 AutoClaw 中对 V2、V3 与 Team 提供 1.5 倍额度，影响用量，需轨道 B 核价，本条不改套餐数据。",
+        "curatedId": "2026-11-23-glm-5-4-autoclaw-quota"
+      }
+    },
+    {
+      "id": "ce1a43a852ca2d4f753284cea2c7abc3fdeca47d4509aaabf768795dcd6c3a24",
+      "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "title": "Per-model token breakdown in the AI usage REST API",
+      "summary": "You can now get a per-model breakdown of the tokens behind your AI credits from the GitHub REST API. The following AI credit usage endpoints return token counts: The post Per-model token breakdown in the AI usage REST API appeared first on The GitHub Blog .",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-02T18:22:05.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "704421f417c6e8f71ab264973c3778ef2952387ad35789f46c2d0432d17b0f32",
+      "sources": [
+        {
+          "id": "github-changelog",
+          "name": "GitHub 官方更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "430f1452d0cb97f8e0f74692634d21669cfcf75d83efc8439eae1961f51bffa3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/",
+      "title": "See what 14 builders are making with Gemini 4 models",
+      "summary": "Collage of a neon skyline, pixel-art switch, red butterfly, basketball shot chart, sailboat, and stained-glass block tower.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-02T17:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "d83581c4a58675b88940fede21f4ecd306caa3e23fc38ef0892a9054a535e68e",
+      "sources": [
+        {
+          "id": "google-gemini-models",
+          "name": "Google Gemini 模型公告",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Google",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "7f006054e4be77694029060499b3efca6365f460b0364707aab8da56a7b459cb",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+      "summary": "Text reading: Introducing Gemini 4 Live & Gemini 4 Live Translate",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-02T17:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "7b8d19904043fd86b31a6bbc95e47d6e5d6866296bdf8fa6ba7aa1c7c812e53b",
+      "sources": [
+        {
+          "id": "google-gemini-models",
+          "name": "Google Gemini 模型公告",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Google",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "ed390ab3aafc0bd91c6bdb61c5e200a9a75ea588402f5454e121a5a4bb72c1c5",
+      "url": "https://mistral.ai/news/glm-5-4/",
+      "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+      "summary": "Mistral Cloud now offers GLM-5.4 featuring advanced reasoning, image input support, and a 1M-token context window.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-02T05:19:19.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "df6031443855a08843d15fe3ee28abfba31d5c77eb2c7152475ec1d22f114b7a",
+      "sources": [
+        {
+          "id": "mistral-news",
+          "name": "Mistral 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Mistral",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "1e64b36b869d8d72f4a236f7fb42e5a23aafe91926bf8e687db3eee8e069fa2d",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "summary": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-02T01:05:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "29ee341a60383a23ae53f22d4aa13271cd8a17625165844e4d03e03c4297bdd7",
+      "sources": [
+        {
+          "id": "openai-news",
+          "name": "OpenAI 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenAI",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "b0b0d8a03e09294cc39e6c1f7c5ee04a7579bbad3131b10ecbdb5ce99a6814ed",
+      "url": "https://openai.com/business/customer-stories/momentic",
+      "title": "Momentic builds software tests that adapt as products change",
+      "summary": "Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "b0cb17bca23773f9d186990741004203d00d1d0bb37f5da1a74b489a189bc874",
+      "sources": [
+        {
+          "id": "openai-news",
+          "name": "OpenAI 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "02aec8b53abe4b2322f6e84cf3beb16ab4a8484d81fea958fd4b652c70698d3b",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "title": "Bringing dots to more people in ChatGPT",
+      "summary": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "57a41acbfd22414f50758d10f36a233fc28541135e0dfae29c3f8b3faed2c9cd",
+      "sources": [
+        {
+          "id": "openai-news",
+          "name": "OpenAI 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "9692ca2049f59ddcffc29eeb5fa3fcc75428c6d2bcd7f8733ccf87f37aab6ef3",
+      "url": "https://autoclaw.z.ai/en/blog/model/fdbcf670-a0a2-4aed-8e9b-7f1ccca63027/",
+      "title": "Meet GLM-5.4 in AutoClaw.",
+      "summary": "GLM-5.4, the latest flagship model, is now integrated into AutoClaw and supports use via the GLM Coding Plan, with 1.5x quota.",
+      "kind": "blog-article",
+      "authority": "official",
+      "publishedAt": "2026-11-23T09:39:22.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "article-published",
+      "contentHash": "bf0d2a50e9f21a31397b9eeeff64fae7438ebe68bcd2f242437ad9b7cdf3548b",
+      "sources": [
+        {
+          "id": "zai-model-news",
+          "name": "Z.ai 官方模型博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Z.ai",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
+      "url": "https://openai.com/index/retell-ai",
+      "title": "Retell uses OpenAI models to help power 100M monthly calls",
+      "summary": "GPT-6 Astra tops Retell’s voice agent benchmark, while Codex helps it reach a $1.6M annual revenue run rate per employee.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2026-10-27T15:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
+      "sources": [
+        {
+          "id": "openai-news",
+          "name": "OpenAI 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "source-revised"
+    },
+    {
+      "id": "b28194f531afc39052f82079c3777b9e6427627169423a4286ccbaf6cc390c46",
+      "url": "https://cursor.com/changelog",
+      "title": "Cursor 更新日志 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-01T16:12:23.187Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "e53baee95d9c8f52c15649abab7faca13ed030cae1e4282bc3bca376ba2b11b9",
+      "sources": [
+        {
+          "id": "cursor-changelog",
+          "name": "Cursor 更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Cursor",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "source-revised"
+    },
+    {
+      "id": "30a2f70dbd33191a0c9510e6ca4b0f0ec7d707684303d3fbc9c5b4d188b09e15",
+      "url": "https://cursor.com/pricing",
+      "title": "Cursor 定价页 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-11-29T07:36:38.120Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "0b38b54617b4fa3427b698a89175144c29750778a1fa40798993c96d1d558852",
+      "sources": [
+        {
+          "id": "cursor-pricing",
+          "name": "Cursor 定价页",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Cursor",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "source-revised"
+    },
+    {
+      "id": "65d3a3117f935ac35735b1eef78f6ad75947434dba24be08f4f154572fbe6cae",
+      "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/",
+      "title": "Benchmarking MoE Training on Ironwood, Part 2: Pursuing peak performance",
+      "summary": "This blog post details how Google Cloud successfully benchmarked DeepSeek-V3 671B pretraining across up to 8,192 Ironwood (TPU7x) chips. It explains the introduction of batch-split scheduling to hide communication under compute and highlights optimizations for high-bandwidth memory (HBM) capacity, HBM bandwidth, and TensorCore efficiency to achieve peak perf",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": null,
+      "dateStatus": "missing",
+      "dateMeaning": "unknown",
+      "contentHash": "fb38e0f14a6c156a09599e8caa6a3bfef3185a121c82df750120abe4ba12cfb8",
+      "sources": [
+        {
+          "id": "google-developers",
+          "name": "Google Developers 官方博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Google",
+          "match": "name"
+        },
+        {
+          "vendor": "DeepSeek",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "9ca977638a0f3d3cdcb37c5e18c596c4c7f7c08465e60f427112b98207730fca",
+      "url": "https://docs.bigmodel.cn/cn/coding-plan/overview.md",
+      "title": "智谱 GLM Coding Plan 官方文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-11-25T08:43:41.240Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "8cf3b0f7b198c5aa71745c278d1b31d78cb8715dc3628d3067567dde13c28cac",
+      "sources": [
+        {
+          "id": "bigmodel-coding-plan",
+          "name": "智谱 GLM Coding Plan 官方文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "智谱 BigModel",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "source-revised"
+    },
+    {
+      "id": "425d99d13e69bc3faff84a6361179ba1aedb39f7299e0c79c2e5feac714373cb",
+      "url": "https://grok.com/pricing",
+      "title": "Cursor 定价页 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-01T16:12:23.187Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "e4d8547530a0f40bf81d445270c71771cd3df94b99e156c450b7b0e748479f32",
+      "sources": [
+        {
+          "id": "cursor-pricing",
+          "name": "Cursor 定价页",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Cursor",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "source-revised"
+    },
+    {
+      "id": "bdf75a42684be4bb6e71cbd28df925a562e614372b5cf0a59374b626703bc7c5",
+      "url": "https://grok.com/product/build/changelog",
+      "title": "Grok Build（原 Cursor）更新日志 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-04T01:09:42.765Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "bce225b2c45c78e8efae567366c0172cc44b98b09cfdd4953e110c84a13e26a8",
+      "sources": [
+        {
+          "id": "cursor-changelog",
+          "name": "Grok Build（原 Cursor）更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "xAI",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "Cursor",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "source-revised"
+    },
+    {
+      "id": "3172abaa2318745b67d29b0d53ebc8d271827c3e94f86c0e09d403947f27d1b4",
+      "url": "https://platform.minimax.cn/docs/m-plan/intro.md",
+      "title": "MiniMax Token Plan 官方文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-04T01:09:42.765Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "db2be1be3e74867b1a30a6b7b3190e532059250615d362ad2fd4e131e08334f4",
+      "sources": [
+        {
+          "id": "minimax-token-plan",
+          "name": "MiniMax Token Plan 官方文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "MiniMax",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "source-revised"
+    },
+    {
+      "id": "e19e28c6bc33cec9327717875bd0cea25cc753c03bbf6be8a1444216d1f683d0",
+      "url": "https://github.com/asakin/pi-tva-toolbox",
+      "title": "Show HN: Pi-tva-toolbox Session-tree tools for the Pi coding agent",
+      "summary": "The four tools (installable together as `pi-tva-toolbox` or individually): 1. pi-pluck - Hide matching turns, temporarilly, from the model's context window without rewriting or deleting the session file. 2. pi-fresh - Start a fresh branch at the root of the current session file instead of opening a new session. 3. pi-fork-off - Fork the current point into se",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-05T00:26:55.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "c3fa86e2c6ee5da0ae5ce9d694c2fbe33ba8f89ad335fb769580e7a42914ace8",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "37cf4b2a95b9240b0609ce6375f289f4c183339df14196b9d6c65d5da1b7c30b",
+      "url": "https://www.withbeaker.ai/blog/comparing-reflection-agents",
+      "title": "What kind of engineer is your coding agent?",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-04T17:34:15.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "23ada387c001d40865b083c633db88e476737ef463cee01aaa17d1beef5d3f34",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "246582ba961bd094c26505aafebeeb772abe1dddd4e7252319dfe9c0085e359b",
+      "url": "https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3",
+      "title": "谷歌发布 Agent Compute Engine，用于安全运行 AI 智能体",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-04T13:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "d5b6194903c7763036b28b86bf65cd5557ee3b6b0371b83d81f968520657c23d",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "210a28a6d6ce943d735b1ade02d593266335a3e226960bde3e9329f366e5e405",
+      "url": "https://www.oschina.net/news/504072",
+      "title": "QuotaPanel v0.4.0 支持自定义额度源，界面支持俄语",
+      "summary": "额度源从 17 个开到 28 个，你还能自己再接一个。 QuotaPanel 是个桌面小面板，把 Claude、Codex、Cursor、DeepSeek 这些分散在各家后台的额度收进一张卡片：用了多少、还剩多少、什么时候重置。这一版做了三件事：额度源补到 28 个并开放自定义接口，查询失败不再把上次的数据冲成红色「已超限」，界面多了俄语。 :arr...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-04T11:30:13.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "9e3e6a6820f1639a2686a4eaa791451cb46bbe822e7f8957a8a9ce1135565861",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "Cursor",
+          "match": "name"
+        },
+        {
+          "vendor": "DeepSeek",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "ea8f410f4558b8dca97fabe5e967150febfb94bca342033b7c608dd41034808d",
+      "url": "https://github.com/oliver-zehentleitner/maity",
+      "title": "Show HN: Maity – Control center and sandboxed runner for coding agent fleets",
+      "summary": "Maity is an open source software factory - a control center and sandboxed runner for coding agent fleets. You bring your own subscriptions and agents, connect them using one command and control via hierarchies, trust barriers and one central inbox. You can finally stop checking your tmux-windows. Since October 21st 2026, my own setup is running this way 24/7",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-04T11:08:25.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "54f83e12cade63c07ccf7ebd41a4d2b3d6b3b051db2d3934b57da9d53aa71bc2",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Factory (Droid)",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "270be5387a252c7833864e0beb985aeea0af0a854787d71d72da0fb769a6d06a",
+      "url": "https://aitakemymoney.vercel.app/",
+      "title": "Find the AI coding plan that gives you the most for your money",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-04T10:29:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "4dfb9cccdf09b9f0477b77fa6880b4cce5a7234df201c92de59ae4484275032d",
+      "sources": [
+        {
+          "id": "hn-coding-plan",
+          "name": "Hacker News：Coding Plan 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "4f28fd3d5cd90007d5f7d063a11b719435d8aa1d3f100bcf99d96b44f1e716e4",
+      "url": "https://www.oschina.net/news/504071",
+      "title": "phimint：Rust 写的终端 AI 编程 agent — v0.16.0 发布：doctor 探针裁决、模型降级链与发布签名校验",
+      "summary": "phimint v0.16.0 已发布（2026-12-04）。phimint 是一个用 Rust 写的终端 AI 编程 agent：一条命令装上，配好 API key，就能在终端里把需求变成跑通的代码。这一版讲三件事：给 agent 一条能进 CI 的体检裁决、模型降级不再静默、升级先验签再换二进制。 phimint doctor：一条 CI 能门禁的裁决 agent 干活前最怕的是「配...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-04T10:25:37.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "c8390237c9a9cf3f66feaea4c9902f35e56fbcdc8ba9fad63e4d76cc956e5132",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "66d540952f07b8b4c2fac471fe03613d874c748e57e229bec27593ea4567f597",
+      "url": "https://www.oschina.net/news/504062",
+      "title": "Qwen4-35B-A3B 开源发布：持百万上下文、可自托管部署",
+      "summary": "阿里通义千问团队今天开源发布 Qwen4-35B-A3B。参数 35B，但每次推理只激活 3B，原生多模态，支持百万上下文。 官方给的定位是“面向真实世界的生产力”——这句话放在开源公告里有点虚，但后面那些具体设计确实在说明同一件事：让它在普通硬件上跑得动。 先把参数说清楚，因为这个名字有点绕。 主模型参数量 35B，但它额...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-04T06:23:02.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "9dc60b585af958443eb2f66c44ec94b969cfc792e330176c0c78b5ac55ff9351",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "ccb579a538623e18cd3190ea925689fd3bfc7c56d37cba241a68ee38cd992747",
+      "url": "https://www.oschina.net/news/504057/minimax-m4",
+      "title": "MiniMax M4 发布，2.74 万亿参数的原生多模态模型",
+      "summary": "MiniMax 宣布推出最新多模态模型 M4：2.74 万亿参数、单 Token 激活 660 亿、百万 Token 上下文，原生多模态，并表示这是他们迄今训练过的最智能的模型。在大部分能观测的任务上，包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）以及 Computer Use 上，M4 都站在了国内模型和开源模型的...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-04T02:55:33.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "5143b87e2370e16852f26a63fdf96e7afa17ee6e6513a1501420699f3d40d6e4",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "MiniMax",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "fa30dd2565d40e373ed251cd1e7ce76d4969045bea8afd06b1a9e1be3ddb67d9",
+      "url": "https://ulvium.com/",
+      "title": "Show HN: Ulvium – a completely uncensored coding agent with no email sign-up",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T22:59:25.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "01e79ba72eda3cbfba8fb6e878bb058c09b27813f225cef65f31932611349839",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "28c70ceb9cedea3922ef9d42cf7eded7996759e135761c89f52c97fe76948fe6",
+      "url": "https://attentiontuning.ai/blog/asking-is-not-waiting",
+      "title": "Asking is not waiting: a coding agent shipped before user replied",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T22:28:02.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "d784512f774a00a8c1a30d4673b36a59fc329c4aeb7d6658ee94864862aa7009",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "105fe250e849ac208aec8889ae3c9d8d2c59487ea43d8f9aae8c974cba8caad4",
+      "url": "https://www.infoq.cn/article/h6bhTudo7gSSKDCXsqzA",
+      "title": "多智能体系统如何规模落地企业生产？拆解 openJiuwen 高可用多副本架构演进",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T21:47:44.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "2b7dbf3e2c2526163cfa80b984d5ab819469542021176f15fb80c1c083d097a7",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "782742a2c4b6893401f36749bc16173de890bacd44cc2757ea49ffa8a20694a3",
+      "url": "https://www.oschina.net/news/504046",
+      "title": "Verre 0.5.5 发布，升级语音输入与会话搜索",
+      "summary": "开源 AI 编程命令行客户端 Verre 于 12 月 3 日先后发布 0.5.4 和 0.5.5。本次更新涵盖语音输入、局域网远程、时间线和会话搜索。Verre 基于 Rust 和系统原生 WebView（Tauri 2），可在同一窗口使用本机已安装并登录的 Claude Code、Codex 等 22 种内置编程代理，也支持自定义 ACP 工具。它不注入系统提示词或 MCP，可通...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T20:35:55.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "f9f513ed692bd22f1e9b32f0ad62377f371e9fde4755d32fe175bb650a468812",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "18978e80a4babeef11b35b2eb0263db7fc59dd712d3a871bc25e80f8b16aa0ec",
+      "url": "https://fariszr.com/benchmarks/",
+      "title": "What's the best coding agent harness? I built a benchmark to find out",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T17:19:17.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "fdbf9376eb73fa8d34d28286aa288a49b92a01cb290c2c2aae9a3c39ebd85c2e",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "61117b22d3f8f455b69da3ba3ed06cc1b16bef085f7520d7ac756a18c2510dd3",
+      "url": "https://github.com/codeyam-ai/codespaces-starter",
+      "title": "Show HN: CodeYam, a free software factory for the coding agent you use",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T17:08:12.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "2e625e5404e2810645559f6487cce51938b33f7fe7ad34d1fa97b1bb4abcf0c7",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Factory (Droid)",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "6b8bc0dbd7fe966a3b2f44b0e73806c5e71e4c8cfe267cb7e755a6003d5d0e87",
+      "url": "https://getfloo.com/blog/introducing-hybrid-sandboxes",
+      "title": "We cut coding agent compute costs by 65% with hybrid sandboxes",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T16:55:04.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "bbae8656f4ca2a426b55e8a45ac0ab606b7d5d825bfafcd850c4fd2f2783998e",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "34db84aa2f72e719b13592a947607f97fb2b7dedd0b53e6ad5e7a5b1ed980108",
+      "url": "https://github.com/getagni/agni",
+      "title": "Show HN: I built a coding agent to learn Harness Engineering",
+      "summary": "Hi HN! I'm Annanay, a staff swe by day, and building fun OSS tools by night :) I wanted to learn the internals of a coding agent, all the design decisions and tradeoffs they make and so I built Agni ( https://github.com/getagni/agni ), and I made it open source today! Agni works with one of the many open weights models and is packaged into a beautiful deskto",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T15:01:30.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "5c8cec3df35f3e50fe4f34195eaf159a1cdc4d3bc73b88391d98c849a231e19b",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "0eb420ec7eb53b2351fff7ae71f5f566f7186a26bed43a9b9285c580b4a1dfb5",
+      "url": "https://www.infoq.cn/article/7KBTOH5BoUymFbTDxA0a",
+      "title": "谷歌向 CNCF 捐赠 Agent Substrate 与 gVisor，为大规模 AI 智能体提供安全保障",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T13:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "68031c7fe2497f2b3949705b5d73f83dd0672a6923c1808643498ccd49c2be89",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "2a765eb0df6ebd8cc63b371be68f227f7962f4364f62e0a4d32be1e62e989102",
+      "url": "https://www.oschina.net/news/504039/amazon-ergo",
+      "title": "亚马逊发布开放权重模型“Amazon Ergo”：专为长时程任务设计、拥有 1.1 万亿参数",
+      "summary": "亚马逊发布其首个开放权重模型“Amazon Ergo”——拥有 1.1 万亿参数，专为长时程任务设计。主打两个数字：每百万 token 输入 1 美元、输出 3 美元，以及每秒 400 个以上输出 token。 Amazon Ergo 由亚马逊前沿模型研究团队（FMR）开发，定位很明确——\"为真实工作而生的智能体推理模型\"，专攻企业智能体和软件开发场景。...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T09:27:54.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "138b87ea0035ca97641ae71d4a21c05e800b9b1cf852c7d7a3174a9b96d224a1",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "4259180270f637cd58e03f62511ba23936fc361707679c4b880f6cb30bd7b1ed",
+      "url": "https://heyatom.ai/",
+      "title": "Show HN: HeyAtom turning coding agent into a voice AI Assistant",
+      "summary": "I chained a bunch of tools together to turn Claude/Codex/Gemini, etc., into a voice AI assistant. Started by creating a dictation tool with open-source tools because who types? Added voice because the amount of content the AI outputs is insane. Then came the AI assistant rabbit hole - Call it Jarvis, call it a Star Trek computer, sure. My major frustration w",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-03T01:53:54.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "31dfdc3a3059efef10781c8914a4a99950392af46e60287b4136fd09076f76a2",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "Google",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "8e56f34475beaa58d78976fb4c67ae3a32e21ba92e312161fac5d59f85e214ca",
+      "url": "https://sspai.com/post/119930",
+      "title": "派早报：PICO 发布旗舰 MR 头显 Space Pro、富士推出 X-T6 相机等",
+      "summary": "OpenAI 推出 GPT-6.2 Cyber 网络安全模型、Wine 原生支持 Apple Silicon 等。 查看全文",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-02T23:35:33.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "d9546a966d173169f658fe901bc504742071fc0b3d61e7bbb6312611faa36098",
+      "sources": [
+        {
+          "id": "sspai-discovery",
+          "name": "少数派：中文工具与产品发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "673b5ff2bf1f5b380a240a3bd8374ab6359b18cdf1ff3aad56d4245dd02388b6",
+      "url": "https://www.oschina.net/news/504004",
+      "title": "Verre 0.5.3 发布，新增额度总览与会话选项记忆",
+      "summary": "开源轻量级 AI 编程命令行统一客户端 Verre 已发布 0.5.3 版本。Verre（法语“玻璃”）基于 Rust 与系统原生 WebView（Tauri 2）构建，主程序约 14 MB，无需 Electron 或 Node 运行时。它能在同一个窗口中使用本机已安装并登录的 Claude Code、Codex、Cursor、Antigravity、Gemini CLI、DeepSeek Harness、CodeBuddy、Q...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-02T22:54:25.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "9757b99c8eeaf9a3a62e9c21941f8ace0c4e1a2e3f6fd6aa8701dbfcd82be357",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "Google",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "Cursor",
+          "match": "name"
+        },
+        {
+          "vendor": "DeepSeek",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "73d2b806e6320a1f4674e49ede6098d2aa0a066438c6921e4df44e55cfefad5d",
+      "url": "https://www.infoq.cn/article/aQa7Yav6GZICg5KhihtW",
+      "title": "Quick BI 数据分析智能体的可靠工程实践",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-02T19:47:37.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "a757fd6ffaed852ce3654f50ff48017933d5ef29974d70ab588a614b3dee9668",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "bf8986a94fc0b9b6377541d34724d87d71e298ab112ce9762a346e5aeed64a68",
+      "url": "https://codefloe.com/yeikoff/pipiti",
+      "title": "Show HN: PiPiTi. Pi coding agent in your PowerPoint task-pane",
+      "summary": "Under the heavy push to adopt generative A.I, I saw my colleagues using their personal Claude subscription to edit PowerPoint presentations. This is not an allowed tool in our company and a clear risk: we use PowerPoint to write most documentation, including contracts and reports with confidential information. So in the spirit of good fun and internal A.I. p",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-02T18:42:39.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "472ce6cad018450d5a40eb028c36881a477836dcd379778cfb571f6f321481cf",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "e644e0aea22be85cf735abcaf5f181fb3e230a1bf265e94916c1713b57ea65d0",
+      "url": "https://www.oschina.net/news/504002",
+      "title": "这款编程 Agent 为了优化体验，专门开发“定制”字体 OpenMono",
+      "summary": "一个等宽字体，90 种样式、9 个字重、5 种宽度、55 个代码连字，免费开源。 OpenMono 由 Anomaly 出品，SIL Open Font License 1.1 协议。它基于 Iosevka 构建。Iosevka 是 Belleve Invis 做的著名等宽字体，Anomaly 用自家做的等宽字体编辑器 Punch 来生成 OpenMono。 Anomaly 做它是为了 OpenCode——那个覆盖终端、桌...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-02T09:59:41.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "b3038c582b88861e3164ddd2b4fd19e351581b4754b33e039b4c644146864aa9",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenCode (Anomaly/SST)",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "5543a8b9fd3c548a1c39bb3f41cf7e6c1027e07e780af5ec13d023bf18590992",
+      "url": "https://www.oschina.net/news/503991/astral-ty-1-0",
+      "title": "ty 1.0 正式发布：Rust 编写的 Python 类型检查器、已被 OpenAI 广泛部署使用",
+      "summary": "知名开源企业 Astral 宣布推出 ty 1.0 正式版，ty 是采用 Rust 写的 Python 类型检查器兼语言服务器，定位是 mypy、Pyright、Pyrefly 的替代品。和 uv、Ruff 出自同一家公司。 今年 3 月，OpenAI 收购 Astral，将其开源 Python 工具生态整合进 Codex。交易完成后，Astral 团队将加入 OpenAI 的 Codex 团队。 公告里说，t...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-02T07:03:23.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "62e2ff6cf9716742bcd4e15ab0cef538c46f1f5700ebe7991124a5176f3a8edc",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "content-changed",
+      "previousDecision": {
+        "status": "rejected",
+        "reviewedAt": "2026-12-02",
+        "reason": "中文媒体发现线索，不是厂商官网原文，也未核实为新的编程订阅或编程模型发布。"
+      }
+    },
+    {
+      "id": "e202fa4116a5c0d146908fa4337d6e231090a2443ce021b27861f71a2488422b",
+      "url": "https://www.infoq.cn/article/1t8iBPzjiZ2yAixeRQt7",
+      "title": "智能体系统的风险归因与防御｜AICon北京",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-01T10:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "c90cce355390ac47d90a66ced1914229f0ceb32f7be6349b365943c1c478800a",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "98ed979bd97967ca310b88914081b310d3640a1f42fd4c68ef382ac2bb874d96",
+      "url": "https://www.infoq.cn/article/vVGey0MX14ae87Yev4Pk",
+      "title": "封号靠大 V 捞人、涨价靠用户抓包，Google 把 AI 编程用户惹毛了",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-30T18:10:11.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "610705645cf18092c1d4b6559d327f8e57a5fef064c130f776eb468827fe210b",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Google",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "787974c351e52f1280e2008d35c193e034cda7063aadf563324dc992ac2dc639",
+      "url": "https://www.infoq.cn/article/et5NTZgD7ZSiBz6p3I59",
+      "title": "从微服务到智能体：分布式系统的下一次演进",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-30T10:12:33.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "5d3a220c94d4a39bb4f2ae160f423584c7c151be097994a6110e23f3bb33e927",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "72a3e0acb7b2a3da6e88be0980187509cb5350dfe006b2b97bbe14ee463f078f",
+      "url": "https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7",
+      "title": "Datadog 将生产环境实验能力引入 AI 智能体可观测性",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-29T10:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "b05cd1ba7242e100bb1a07c2555429f78429c872e9c0cbf77f83ceec1f4965ba",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "35b847121391b4917ae86fccb4803bf4362a606c33e9d1b811bb7fcda0a61fa6",
+      "url": "https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA",
+      "title": "微软给 AI 编码智能体配上“权威命令行”，但本地运行也可能改动云端",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-29T08:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "3608dd1eac6fa71981df00dd1619343780feb6ebc52e6385ba8dceeacd836d53",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "15e5230f1504d2d58ea518d5f0fcc4731b3afd65a178c6863b44625b4877fb10",
+      "url": "https://www.infoq.cn/article/Ql4GGMIEqA3bI2W2lh7h",
+      "title": "给 AI 编码智能体装上知识库，反而更费 Token？JioHotstar 测完六种方案，文件搜索依然能打",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-27T15:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "7dc409808c4c97258274a58fcab33c9e0d9572fca45e848e93ba85f300192e16",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "758140072abf228e859382d632a3b67d2a0e2bc47946afe2a3f8e71b27c8a671",
+      "url": "https://www.infoq.cn/article/2uDBVKjk3kJXRb6CqQfu",
+      "title": "DoorDash利用AI智能体将生鲜杂货复购延迟从16秒降至2秒",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-27T13:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "88ce97ba1445be9dd97e5e7c700efe84324b2f339602ae5be34bf2ed5abaa683",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "364daa9b240c8e7653899ab0712769f1116a9a64594cc3a584bdd6adb737d2e3",
+      "url": "https://www.oschina.net/news/503868",
+      "title": "【AI 智能运维平台】本周更新：编排中心支持将智能体生成的文件发送IM群webhook",
+      "summary": "Blueking Lite 是一个 AI First 的轻量版运维产品，具有部署资源要求低、使用成本低、渐进式体验等特点，为运维管理员提供日常运维中的必备工具。 :hammer_and_wrench: 系统管理 • 新增腾讯云、阿里云短信和语音通知渠道，支持使用已审核的云厂商模板发送 • 新增模块管理员和模块审计员，可按应用授予管理或只读审计权...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-27T09:41:59.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "f3f2952f258bd2f4a65cb32e7cb3ba2f2ad07fec84437f04ea0cd9ed7e92ce0d",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "腾讯云（LKEAP 知识引擎）",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "fa20c5d49144ace77c44e4cdfe19ad0eb0bdc750ef16adcaf5894a54144d0123",
+      "url": "https://www.oschina.net/news/503847",
+      "title": "蚂蚁百灵 Ling-3.2-air 开源发布，提升编程、智能体与多模态能力",
+      "summary": "蚂蚁百灵发布并开源了新一代大模型：Ling-3.2-air，1240 亿总参数，每个 token 只激活 55 亿。 先看这个稀疏度：124B 里只激活 5.5B，约 4.4%。也就是说，它的推理成本对标的是一个 5.5B 的小模型，但参数池有 124B。这个比例比很多 MoE 模型都要激进。 架构细节在模型卡里写得很全：属于 Hybrid-linear MoE，35 层 KDA ...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-27T02:54:52.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "57a591e31e38e18e99fecfcfb0f71a7a42134a3c9a77addd15fd5c7158187899",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "64dacc2949af3c95f203f7e6540181c6e798ff6d18bfa55a138e31e61a256693",
+      "url": "https://www.infoq.cn/article/NbtPgaZdwwaZ5uBiWWCM",
+      "title": "把 MiniMax H3Image 塞进 1L 盒子：ThinkStation PGX 单机与双机原生 4K 生图实测",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-27T00:21:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "f8b6114bff502cd413581ba55af2bf6bfe284116c271c787285a5829b0ff70df",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "MiniMax",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "fce1207df4ffa26be7bc4797796db6a0ec98049d6d05134e5c5725ed4c05b146",
+      "url": "https://www.infoq.cn/article/z9IwzAY8hP15oDa2VKi6",
+      "title": "破发不算最疼，Claude Code核心班底被OpenAI疯狂收割才是：Anthropic的编程王座悬了？",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-26T15:35:51.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "c9578de2141a979041339002f3907b1b771e6e78e73f7384657ea42eb475093b",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "OpenAI",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "af394e80c1844761eb1e034d8d605daa1b35ebb2b859adf76c22c9c4b42d2def",
+      "url": "https://www.infoq.cn/article/xA3g2i0VtTZIOVePMedY",
+      "title": "Uber 推出安全 AI 框架：对 AI 智能体进行全生命周期治理",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-26T14:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "6b85ee3686a957b2f099fdb7cfcc7c5d498020c20ee7e5eb8ea96ed048289eda",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "41acfd65671044a780f100fb494020ceded7d3fc6eff7aaf1dcb1fc8679580e7",
+      "url": "https://www.oschina.net/news/503823",
+      "title": "污染 0.1% 的预训练数据，就能给 AI 智能体埋下洗不掉的后门",
+      "summary": "只污染 0.1% 的预训练数据，就能给一个 AI 智能体埋下后门。而且用完全干净的数据做微调和强化学习，也清不掉。 这是一篇论文的结论，标题叫《Agentic Backdoors via Pretraining Poisoning》，作者来自加州大学伯克利分校、伊利诺伊大学厄巴纳-香槟分校和 Anthropic，其中包括 Nicholas Carlini 和 Javier Rando。论文 ...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-26T03:58:54.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "f4d3fcf6a114e3f9763ea30a7350dabaa52f331b0bc6ce66df6c49d1729b5263",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "new"
+    },
+    {
+      "id": "09a0dd2a32741fb93416706e28072b029c6c33578fc7a4d69fc652efd491d482",
+      "url": "https://www.oschina.net/news/503822/agents-are-very-harsh-customers",
+      "title": "微软 Copilot 负责人：很多软件的主要客户以后不再是人类",
+      "summary": "“很多软件的主要客户，以后可能不再是人类了。” 说这话的是 Charles Lamanna，微软负责 Copilot、智能体与平台业务的执行副总裁。他在接受 Peter Yang 采访时给出的原话是：「我认为，随着时间推移，很多软件和技术的主要客户端，将不可避免地变成智能体。」 这不是他在讲远景。他自己已经在用 Copilot Cowork 智能体审...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-26T03:28:47.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "c5297002e78252d734a674a53f09b1e995d4e3f44ee791611a290e769730f1a9",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "cb0bbd4db2a367b935ddedbbcb91b93573996430f84509a1dc6723bb24b93006",
+      "url": "https://www.oschina.net/event/8598428",
+      "title": "AICon 北京 2026 全日程揭晓｜探索 AI 应用边界，构建持续创造价值的生产体系",
+      "summary": "12 月 18 日—19 日，AICon 全球人工智能开发与应用大会·北京站将在北京新云南皇冠假日酒店举办。本届大会以「探索 AI 应用边界」为主题，设置 13 大技术专题，全日程共计 58 场演讲，覆盖大模型后训练、推理优化、Agent 工程、知识工程、智能体评测与安全、自进化系统、AI 软件交付、原生架构及组织变革等核心方向。来...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-26T02:59:37.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "f2d1924465174e95c56641b3af3edd6770354ec5c223642c67e029a82c05f399",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "e0ee3cfc6a8e8d9f0f45e344cbf3e5f988a39d3dec19f50fe01d326ce8c8954c",
+      "url": "https://www.oschina.net/news/503813",
+      "title": "2240 亿参数的 Hy4 flash 模型，现在能跑在 64GB 的 Mac mini 上",
+      "summary": "腾讯混元在 11 月 25 日开源了 Hy4 flash 的 GGUF 量化权重和配套推理代码，工具是他们自己的压缩加速工具箱 AngelSlim。最小的版本权重约为原始的三成，官方实测在 48GB 显存设备上生成速度最高到每秒 89 个 token。 先把数字摊开。 原始权重 410.27 GiB。这个体积普通人的电脑装不下，所以官方给了几个量化版本：通用的...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-25T09:03:51.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "bfc29081156aefbb04d459afab3c20113b7896f7d0e410e70278f41e997dd419",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "d33aee7164de0bb015a082727390bb635345d7c70673628e211f26185e71c73e",
+      "url": "https://www.oschina.net/news/503805",
+      "title": "开源 AI 编程工具 T3 Code 被扒出“偷数据”",
+      "summary": "T3 Code 近日这场风波，起点不是隐私，是商标。 11 月 20 日，中文开发者「开源小新」（账号 DDdxx666）发布了他第一个公开开源项目「T3 星尘版」，基于 MIT 协议的 T3 Code 魔改。仓库名、软件名、图标都还挂着 T3。 11 月 23 日下午，博主「夙愿学长」把这个魔改版当成官方版发推吐槽，说同一屏挤着两个 Ask 输入框、待...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-25T07:40:59.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "a9198cb0ded9ba51ffa94e3a00bb46f9163f507e1f9d2306da0a1e60c489731d",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "f0a1766f5cb4ea7c48d71a9be2e894dd71ef2c521abc4bba353699c261a34363",
+      "url": "https://www.oschina.net/news/503801",
+      "title": "phimint：Rust 写的终端 AI 编程 agent — 获旋武社区「Rust 开源项目推荐」栏目刊文推荐",
+      "summary": "2026-11-24，旋武社区（开放原子开源基金会旗下的 Rust 中国社区）「Rust 开源项目推荐」栏目刊文推荐了 phimint，原文见：phimint，Rust 写的轻量 AI 编码 Agent。 phimint 是一个用 Rust 写的终端 AI 编程 agent：单文件装完就跑，不装 Node.js、不配 Python 环境，1 核 1G 的轻量服务器跑得动完整编程会话。 轻，是刻...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-25T06:09:16.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "6e812cc39a7a8d9027a5030cfc3194f41bafb7f0947b068aa7cf2e56b7688a93",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "9afae9cd18b90dba9900e2e7f859f66beb057447b9314500de1101e083cd7dde",
+      "url": "https://www.infoq.cn/article/sFmubmDWkulIOTBLX0Dr",
+      "title": "谷歌发现，技术债务会通过“智能体分心”导致编码智能体偏离正轨",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-24T13:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "e1613b40e045d4ee427ef03822430b4686e7e91d72c6ff6f6eef95b19019af35",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "0747f8087cc806d0e385cee9ce0e9052dbcf8de26dd8ad551dd614a336fecdbb",
+      "url": "https://www.oschina.net/news/503756",
+      "title": "智谱官宣 GLM-5.4：采用 Loop Transformer 架构、开启“泛 Coding”能力",
+      "summary": "智谱官方刚刚发布了 GLM-5.4 的技术公告，把架构、数据、能力提升，以及限制都摆出来了。 先说最硬的一个数字：GLM-5.4 是在 750B 的基座上，对其中 28 层做两轮循环。官方的说法是\"智能水平达到 2-3T 级模型\"。 官方把改造路径讲得很清楚：权重共享虽然提高参数效率，但在同等预训练计算量下，效果仍然不如不共享的模型...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-23T10:30:11.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "c6a73d8ef40bd6450629560a81b17dbb783e0f949f3a548b105ba0a234487d82",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "4cadb310ec2eb3240be69080a9e93eec340c1bb5a6def68aaf8eb6a50219d629",
+      "url": "https://www.oschina.net/news/503746",
+      "title": "一条命令就能让 Mac 用本地模型跑编程 Agent",
+      "summary": "一条命令就能在 Mac 上跑起 agentic coding，模型全在本地。 uv pip install localcode cd your-project localcode 这是 mjwsolo 做的 localcode。它的定位写在仓库描述里：Agentic coding. Local models. On your Mac. 它会做什么 读到权限范围这一句就大概明白它的取舍了：在项目里读文件、改文件、跑测试、执行...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-23T07:58:34.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "e1f016f3982afafc0039258294f5648ff6d867826807ba08a97719677f7b038a",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "cd37bdb678024c7ad73801d83e0fb404383fc007dcdc6aeab9331e10d200bee6",
+      "url": "https://www.oschina.net/news/503741",
+      "title": "SJF4J - 面向JSON的Java编程",
+      "summary": "SJF4J - 面向 JSON 的 Java 编程 Java 对象也能直接使用 JSONPath、JSON Schema 和 JSON Patch？ 开源项目 SJF4J（Simple JSON Facade for Java）1.5.2 正式发布。 SJF4J 将 JSON 的结构化处理能力直接引入 Java 对象模型，让普通 POJO、Map、List 等对象都能使用统一的 JSON API，无需序列化，也无需转换为中间 JSON 树...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-23T05:20:59.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "efec5ab89546a50322f35a3ced5df2cabe14dc58a56bf1c4cb411aa9cb41b033",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "df2675053d7a1bac213a8900aeb3c666c28944fbc29051fb5af43efaa59f3a89",
+      "url": "https://www.infoq.cn/video/Ly5HbhY4pNMCF04abkFo",
+      "title": "智能体企业新前沿：驱动高效智能",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-22T17:38:28.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "8ddba035ecef10bf4f4794dbf9c08a80f7f76a31d5f099dc2b485597ced74d3b",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "a729b50598368f4a285c616e4e9482f23a8856aa1d36543147829a0ec47d18fc",
+      "url": "https://www.infoq.cn/article/721YPdyIZ1D8xz20D22C",
+      "title": "智能体身份国际标准化：体系布局与研制实践｜AICon北京",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-22T10:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "236c97e5dfb9c3895f64d5ef5330fbf901f38800acb6ac5ab6347e8152b70fe5",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "ca48907d6ac7533732ccd5730540e9653c94d0846bc3560738b1e9593f72e7b0",
+      "url": "https://www.oschina.net/news/503719",
+      "title": "v2.4.4：增强 AI 智能体、修复数据同步问题、优化前端资源等",
+      "summary": "本版概要 v2.4.4 以数据正确性与日常运维体验为主：修复跨库时间主键导致的同步删除误判、CDC 位点 / 租约与 ClickHouse 时区绑定等数据问题；新增变更 / 审计 / 系统日志的按日期清理与三档保留期；看板资源环与底部双卡重做，AI 智能体补充日志保留期查询与更清晰的诊断边界。建议所有 2.4.x 用户升级。 新增 变更日志...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-22T04:14:29.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "41e824558356b3e28c0c0741c87380b2f911a75555c4797932144590668e565d",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "03e36868411e0ea7e1ac836df85aa8a76df1467602146c3684cb9a0d38695fb7",
+      "url": "https://www.infoq.cn/article/TrWuo2vEZRl2xB2XXZNX",
+      "title": "智能体 AI 架构：当前挑战与未来机遇",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-21T11:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "7f6f6a022a94e7da8397fd7fbde1c9909e1b63ddb303c754eba9ba0565da65dc",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "ebd4ecab5831dca3de5f3c82c93aa7193d227754cab5e8494c3aec2e4cead8fc",
+      "url": "https://www.infoq.cn/article/6swrOq5xUXwVqrREwJwc",
+      "title": "Entire Git Forge：面向编码智能体重构 Git 协作方式",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-11-21T10:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "28e4750967e0f4526b621fb5fe7e228ff779d235967857974a12dcbf07de6526",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    }
+  ],
+  "deferred": [
+    {
+      "id": "81c069aa56b54b7dadb4ffc917ec3c14a040326cbfd55843bdc88ee2ae902f9d",
+      "url": "https://freebuff.com/",
+      "title": "Freebuff 官方免费编程入口 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": "2026-10-02T00:56:34.000Z",
+      "observedAt": "2026-12-05T07:56:29.339Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "4eb77772bdd48d46654afb275aa652dd988ab11315cbc798a646377f4e9c54b5",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        },
+        {
+          "id": "freebuff-pricing",
+          "name": "Freebuff 官方免费编程入口",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Freebuff",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "327d78a30021d242749db3f7ba8d86fca7e6809a9c828aa74179236619480a50",
+      "url": "https://ampcode.com/docs/model-selector",
+      "title": "Amp 官方模式与模型资格 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-05T07:56:29.339Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "5ff891706cc73d175b3e590fe10214bd19608eacc16841def1567e46a6db872e",
+      "sources": [
+        {
+          "id": "amp-dial",
+          "name": "Amp 官方模式与模型资格",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Sourcegraph Amp",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "title": "Kimchi 官方模型计费文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-05T07:56:29.339Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "32a3fbbb93c310994ccda16ca344e8e30a37ec88014b3e62f758e1ad27f8e79c",
+      "sources": [
+        {
+          "id": "kimchi-model-pricing",
+          "name": "Kimchi 官方模型计费文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Kimchi",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "44ec1a92172772305c35da5b198ef3f77d369dcc17c96607cf160ce194c35bf1",
+      "url": "https://kimchi.dev/pricing",
+      "title": "Kimchi 官方定价 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-02T21:39:45.509Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "4b6cf1dc05b4e092371feeb27ad7c043adcf43080944767a7bb121f5a0ab2e47",
+      "sources": [
+        {
+          "id": "kimchi-pricing",
+          "name": "Kimchi 官方定价",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Kimchi",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
+      "url": "https://opencode.ai/docs/console/go/",
+      "title": "OpenCode Go 官方权益 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-05T07:56:29.339Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "8efcce875fb1b5e90891720d70491ed817866458808a9d4e19de2df336e22110",
+      "sources": [
+        {
+          "id": "opencode-go-pricing",
+          "name": "OpenCode Go 官方权益",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenCode (Anomaly/SST)",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
+      "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
+      "title": "Freebuff 官方仓库模型与额度规则 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-05T07:56:29.339Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "29202e4bc346170b76f057f87b5fea3634083bce17998046f32b3d17e2f0d62b",
+      "sources": [
+        {
+          "id": "freebuff-model-policy",
+          "name": "Freebuff 官方仓库模型与额度规则",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Freebuff",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "a5efe0e45e17764d8a9b89e69df1532f8a4b8802686eb99e89eec1ae028038aa",
+      "url": "https://docs.grok.com/x-subscription/pricing",
+      "title": "xAI The X Subscription 定价文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-01T16:12:23.187Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "2e6b608d43faa21ab04e65baaf7bed9a80e891e0f22679356d377c9f0e792623",
+      "sources": [
+        {
+          "id": "xai-x-subscription-pricing",
+          "name": "xAI The X Subscription 定价文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "xAI",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "b5af30060a74c89db44aa5766e9ee163bf381ef8d661e7647e7c57c587a0b8d6",
+      "url": "https://docs.z.ai/devpack/overview.md",
+      "title": "Z.ai GLM Coding Plan 官方文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-11-25T08:43:41.240Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "b81fdce988b8385d92543687715ef9a33c026672124946b56596f3fffa7c1b7c",
+      "sources": [
+        {
+          "id": "zai-coding-plan",
+          "name": "Z.ai GLM Coding Plan 官方文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Z.ai",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "1abd9fb9f121682698280bac8ea2ee213278b0d8e2ffa2338804971e3e274647",
+      "url": "https://kiro.dev/pricing/",
+      "title": "Kiro 官方定价页 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-01T16:12:23.187Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "54580faf42dc47e21c9f78a96ebe163cd3dfb0425dabb7c4948017a4ce92cbdf",
+      "sources": [
+        {
+          "id": "kiro-pricing",
+          "name": "Kiro 官方定价页",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "AWS Kiro",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    }
+  ]
+}
