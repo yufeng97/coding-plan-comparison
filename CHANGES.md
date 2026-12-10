@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-10 每日巡检
+
+- OpenCode Go 与 Go Plus 的月费仍为 10 美元和 40 美元。官网新增 3、6、12 个月预付：Go 为 28.50 / 55.50 / 108 美元，Go Plus 为 114 / 222 / 432 美元。12 个月分别折合每月 9 美元和 36 美元，额度仍按月重置。印度的 6 个月或 12 个月 Go Plus 在含税超过 UPI AutoPay 15000 印度卢比时一次付清且不自动续费。[OpenCode Go 文档](https://opencode.ai/docs/console/go/)
+- OpenCode Go Teams 月费仍为每名成员 20 美元，但现从 1 名成员起售。中途加入的成员收取 20 美元并获得完整月度额度。文档已不再写至少 2 人，也不再写 2 席最低 40 美元已含下一位。
+- Google 宣布自 2026-12-09 至 2027-01-09，个人 Google AI Ultra 可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite。额度数字未公布，且不占用 Antigravity、Gemini 应用和 AI Studio 的原有限额。Pro 与 Plus 不在本次范围内。各档月费未改。[Google 官方博客](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
+
 ## 2026-12-03 全站视觉与选购体验、CI 校验
 
 - 亮色采用暖灰绿底、近白面板与松绿主操作，深色采用炭绿表面与薄荷绿强调。站点图标、分享卡、焦点与图表提示框同步配色，价格与风险提示分别用色。正文、按钮和图表使用 Manrope 与中文系统字体，金额、数值和代码使用 IBM Plex Mono。

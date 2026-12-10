@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.67;
 const RATE_INR_CNY = 6.6706 / 92.98;
 
 const META = {
-  updated: "2026-12-02",
+  updated: "2026-12-10",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-04",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-04?base=USD&symbols=CNY,INR",
@@ -389,25 +389,25 @@ const PLANS = [
     quota: "2× Gemini 访问；计算量计费（5 小时重置 + 每周上限）",
     models: "Gemini 应用内可用 Gemini 4 Hydrogen 和 Deep Research。",
     tools: "Gemini 应用、Search AI 功能",
-    note: "当前美国官网 $4.99/月；400GB 存储；地区实付以结账页为准",
+    note: "当前美国官网 $4.99/月；400GB 存储；地区实付以结账页为准。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。",
     url: "https://one.google.com/about/google-ai-plans/" },
   { id: "plan-0017", vendor: "Google", plan: "Google AI Pro", cat: "official", region: "intl", priceM: 19.99, priceY: 16.67, annualTotal: 199.99, cur: "USD", seat: false,
     quota: "4× Gemini 访问；AI Studio / Antigravity / Jules 扩展限额；超额可购 credits",
     models: "Gemini 应用、Google Antigravity 和 Google AI Studio 可用 Gemini 4 Neon。",
     tools: "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules",
-    note: "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；Gemini 4 Argon 只在 Gemini 应用与搜索 AI 模式中提供，Antigravity 与 API 不含",
+    note: "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；Gemini 4 Argon 只在 Gemini 应用与搜索 AI 模式中提供，Antigravity 与 API 不含。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。",
     url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
   { id: "plan-0018", fieldRefs: {"tools":"plan-0017"}, vendor: "Google", plan: "Google AI Ultra（5x）", cat: "official", region: "intl", priceM: 99.99, priceY: null, cur: "USD", seat: false,
     quota: "约 5× Pro 限额；更高 AI Studio / Antigravity / Jules 限额",
     models: "Gemini 4 Carbon（Gemini 应用与 Search AI Mode）；Google AI Studio 与 Antigravity 可用 Gemini 4 Neon。",
     tools: "同 Pro 档且限额更高",
-    note: "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数",
+    note: "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。",
     url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
   { id: "plan-0019", fieldRefs: {"models":"plan-0018","tools":"plan-0018"}, vendor: "Google", plan: "Google AI Ultra（20x）", cat: "official", region: "intl", priceM: 199.99, priceY: null, cur: "USD", seat: false,
     quota: "最高 20× 限额",
     models: "同 Google AI Ultra（5x）；Project Genie（受支持地区与账户条件限制）。",
     tools: "同 Ultra 5x",
-    note: "30TB 存储、$100/月 GCP credits",
+    note: "30TB 存储、$100/月 GCP credits。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。",
     url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
   { id: "plan-0020", vendor: "Google", plan: "Gemini CLI / Code Assist 个人免费版（已下架）", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
     quota: "历史个人免费额度已停止用于 Code Assist IDE 扩展和 Gemini CLI 的个人订阅登录。",
@@ -454,7 +454,7 @@ const PLANS = [
     quota: "Gemini 应用用量是免费版的 2 倍。Antigravity 沿用个人免费版的基础周额度",
     models: "Gemini 应用与 Deep Research。Antigravity 的模型与个人免费版相同",
     tools: "Gemini 应用、Search AI 功能。Antigravity 可使用免费档的编程入口",
-    note: "美国 $9.99/月，含 2 TB 云存储。额外空间和其他 Google 服务福利适合需要扩容的用户，提高 Antigravity 限额需选 Pro 或 Ultra",
+    note: "美国 $9.99/月，含 2 TB 云存储。额外空间和其他 Google 服务福利适合需要扩容的用户，提高 Antigravity 限额需选 Pro 或 Ultra。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。",
     url: "https://one.google.com/about/plans?gl=US&hl=en" },
 
   { id: "plan-0023", vendor: "xAI", plan: "Grok Free", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false, freeCodingEntry: false,
@@ -635,13 +635,13 @@ const PLANS = [
     tools: "OpenCode 或其他编程 agent；V2 Console 提供 opencode.ai/inference/v1 下的 Anthropic/OpenAI/Google 等兼容端点",
     note: "原 Zen 文档已重定向到 V2 Console 模型目录；无固定订阅档位；免费模型有独立条件，不表示全部模型免费",
     url: "https://opencode.ai/v2/docs/console/models/" },
-  { id: "plan-0040", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go", cat: "tool", region: "intl", priceM: 10, priceY: null, cur: "USD", seat: false,
+  { id: "plan-0040", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go", cat: "tool", region: "intl", priceM: 10, priceY: 9, cur: "USD", seat: false,
     windowPeriod: "5h",
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
     models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
     tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 30 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
-    url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-10 文档已不再出现 Gemini 4 Argon 五折在 2026 年 11 月 30 日之前的句子，没有据此改月度上限。2026-12-02 模型接口月度上限为 30 美元，标价为每百万 tokens 输入 4 美元、输出 20 美元、缓存 0.20 美元；当时文档写五折适用于 2026-11-30 之前且未单列其后上限，因此没有把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared", annualTotal: 108 },
   { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "私有化/自有 LLM 网关场景不按 token 收费",
     models: "任意（可强制仅用内部 AI 网关）",
@@ -967,19 +967,19 @@ const PLANS = [
     tools: "OpenAI 兼容端点；适配 Kilo Code、OpenCode、Cline、Roo Code、Dify、Cherry Studio",
     note: "第三方聚合商，营销称较 Claude 按量省 91%；用户反馈稀少，谨慎选择",
     url: "https://canopywave.com/codingplan" },
-  { id: "plan-0089", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Plus", cat: "tool", region: "intl", priceM: 40, priceY: null, cur: "USD", seat: false,
+  { id: "plan-0089", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Plus", cat: "tool", region: "intl", priceM: 40, priceY: 36, cur: "USD", seat: false,
     windowPeriod: "5h",
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 120 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
-    url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-10 文档已不再出现 Gemini 4 Argon 五折在 2026 年 11 月 30 日之前的句子，没有据此改月度上限。2026-12-02 模型接口月度上限为 120 美元，标价为每百万 tokens 输入 4 美元、输出 20 美元、缓存 0.20 美元；当时文档写五折适用于 2026-11-30 之前且未单列其后上限，因此没有把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared", annualTotal: 432 },
   { id: "plan-0240", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Teams", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
     windowPeriod: "5h", quotaSharing: "separate", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
-    quota: "至少 2 席，每名成员的付费模型共享该成员的月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $205、GLM-5.3 Flash $65、DeepSeek V4.1 Flash $105、Kimi K3 $20。各模型不可相加。",
+    quota: "从 1 名成员起售，每名成员的付费模型共享该成员的月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $205、GLM-5.3 Flash $65、DeepSeek V4.1 Flash $105、Kimi K3 $20。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。Gemini 4 Argon 的 2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。",
+    note: "2026-12-10 文档写 Go Teams 仅按月计费，从 1 名成员起，每人 20 美元。中途加入的成员收取 20 美元并获得完整月度额度。服务账号不包含在内。文档已不再写至少 2 人，也不再写 2 席最低 40 美元已含下一位。购买者可在工作区管理额外用量。Gemini 4 Argon 的 2026-12-02 模型接口标价为每百万 tokens 输入 4 美元、输出 20 美元、缓存 0.20 美元。2026-12-10 文档已不再出现五折在 2026 年 11 月 30 日之前的句子，没有据此改月度上限。",
     url: "https://opencode.ai/docs/console/go/" },
 
   /* ---------- 第三方工具订阅 · 国际 ---------- */
@@ -1246,13 +1246,13 @@ const PLANS = [
     quota: "免费工具；自建 runner 免费，orbs 按量；推理使用自有 Key 或外部订阅额度，不新增模型用量",
     models: "可通过模型选择器选择可用模型和推理强度。Staff Pick 当前为 Claude Opus 5.5。",
     tools: "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
-    note: "ChatGPT 用量与 Codex/Work 共享；仅连接不自动改模型路由，可应用 ChatGPT Only 预设。orbs、图像/网页/搜索/语音等工具另计；不能把原订阅权限扩张为任意模型免费使用。",
+    note: "ChatGPT 用量与 Codex/Work 共享；仅连接不自动改模型路由，可应用 ChatGPT Only 预设。orbs、图像/网页/搜索/语音等工具另计；不能把原订阅权限扩张为任意模型免费使用。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Google 博文写明这是到 2027-01-09 的试点，额度数字未公布，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。这些请求适用 Gemini API 未付费服务条款。",
     url: "https://ampcode.com/pricing", modelAccess: "byok", includedModelQuota: false },
   { id: "plan-0127", vendor: "Sourcegraph Amp", plan: "Individual（Megawatt）", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
     quota: "45,000 分钟托管 orb/月；自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。",
     models: "可通过模型选择器选择可用模型和推理强度。Staff Pick 当前为 Claude Opus 5.5。",
     tools: "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
-    note: "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。",
+    note: "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Google 博文写明这是到 2027-01-09 的试点，额度数字未公布，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。这些请求适用 Gemini API 未付费服务条款。",
     url: "https://ampcode.com/pricing" },
 
   { id: "plan-0128", vendor: "JetBrains AI", plan: "AI Pro（个人）", cat: "tool", region: "intl", priceM: 10, priceY: 8.33, annualTotal: 100, cur: "USD", seat: false,
@@ -2788,6 +2788,8 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-10","checked":true,"text":"核对 OpenCode Go 文档：月费仍为 Go 每月 10 美元、Go Plus 每月 40 美元、Go Teams 每名成员每月 20 美元。Go 与 Go Plus 新增 3、6、12 个月预付，Go 为 28.50、55.50、108 美元，Go Plus 为 114、222、432 美元；12 个月分别折合每月 9 美元和 36 美元。额度仍按月重置。Go Teams 只按月计费，现从 1 名成员起售，中途加入的成员收取 20 美元并获得完整月度额度。文档已不再写至少 2 人，也不再写 2 席最低 40 美元已含下一位。四个示例模型的月度美元上限未变。文档已不再出现 Gemini 4 Argon 五折在 2026 年 11 月 30 日之前的句子，没有据此改上限。","source":"OpenCode Go 官方文档","url":"https://opencode.ai/docs/console/go/"},
+  {"date":"2026-12-09","text":"Google 宣布个人 Google AI Ultra 可在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，试点到 2027-01-09。另有独立月度额度，数字未公布，且不减少 Antigravity、Gemini 应用和 AI Studio 的原有限额。个人订阅者与家庭方案管理者可用；家庭组其他成员、Pro、Plus、Workspace、Education 和 Ultra for Business 不在范围内。Google 不另收费，应用自己的托管功能可能另计。Amp 文档确认可在模型路由中连接该套餐，这些请求适用 Gemini API 未付费服务条款。","source":"Google 官方博客 / Amp 模型选择器文档","url":"https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"},
   {"date":"2026-11-30","text":"官方公告 Cursor 桌面应用改称 Grok Build，原 Grok Build 终端成为配套 TUI，并换上 Cursor 的 agent harness 与第三方模型。公告写核心 IDE、会话和第三方模型体验不变，没有宣布订阅调价。cursor.com/pricing 现跳转到 grok.com/pricing，个人档仍为每月 $0 / $8 / $30 / $100 / $200。订阅文档最后更新仍是 2026-10-11，正文仍写 Cursor。2026-12-07 起，Slack、GitHub、Linear、Jira 等处的 @Cursor 改为 @Build；调用 agent 的命令行和 API 自动化继续有效。","source":"Grok 官方公告 / 定价页 / 订阅文档","url":"https://grok.com/news/cursor-is-now-grok-build"},
   {"date":"2026-11-30","text":"GitHub Copilot 的 JetBrains 插件不再支持 IDE 2025.2，需 2025.3 或以上才能继续收到更新。同一次更新加入可定时运行的自动化任务预览，并可以在 Copilot agent 中配置 Microsoft Foundry 与 Azure OpenAI 模型。各档月费未改。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains"},
   {"date":"2026-12-02","checked":true,"text":"核对 OpenCode Go：月费仍为 Go $10、Go Plus $40、Go Teams $20/成员（至少 2 人，最低 $40/月已含第二位成员）。Gemini 4 Argon 的模型接口标价现为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度上限仍是 $30 / $120 / $35。文档仍写五折适用于 2026-11-30 之前，没有写出其后的新上限，因此没有把上限翻倍。新增 Beam Contributor（免费，需允许训练，中国大陆及港澳等多个地区不可用）和 Iceman Contributor Free（限时免费，需允许用于改进模型）。","source":"OpenCode Go 文档与模型接口","url":"https://opencode.ai/docs/console/go/"},
@@ -3186,7 +3188,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-10",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4658,6 +4660,21 @@ const PRICE_CHECKS = {
       "url": "https://kiro.dev/pricing/",
       "evidence": "2026-12-02 定价页写明订阅可用于 Kiro IDE、CLI、Web、iOS 与 Android、Crew、ACP IDE，以及软件开发自动化。把请求转到 Kiro 原生界面之外的第三方 harness（例如 OpenClaw）不被允许。Kiro Web 对 Pro 及以上使用同一套 credits，不另收费。",
       "checkedAt": "2026-12-02"
+    },
+    "official-opencode-go-20261210": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "2026-12-10 读取官方 Go 文档。月费表仍为 Go $10/month、Go Plus $40/month、Go Teams $20/member/month，价格格不再附带 2-member minimum。正文写 Go Teams covers every member at $20 per member per month, starting from one member；中途加入收取 $20 并获得完整月度额度；服务账号不包含。Go Teams is monthly only。Go 与 Go Plus 另有 3、6、12 个月：Go 为 $28.50（$9.50/mo）、$55.50（$9.25/mo）、$108（$9/mo）；Go Plus 为 $114（$38/mo）、$222（$37/mo）、$432（$36/mo）。额度仍每月重置。印度 6 或 12 个月 Go Plus 含税超过 UPI AutoPay ₹15,000 时一次付清且不自动续费；巴西 Pix 按周期续费。5 小时仍为月额度的 20%，每周仍为 50%。页面已不再出现 November 30 或 Argon 五折句子。",
+      "checkedAt": "2026-12-10"
+    },
+    "official-google-ultra-agents-20261210": {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "evidence": "2026-12-09 官方博客：自当日起至 2027-01-09，Google AI Ultra 个人订阅者可在 Amp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite。另有独立月度额度，数字未公布，不影响 Antigravity、Gemini 应用和 AI Studio 的原有限额。个人订阅者与家庭方案管理者可用；家庭组其他成员、Pro、Plus、Workspace、Education 与 Google AI Ultra for Business 不可用。Google 不另收费，应用自身托管功能可能另计。",
+      "checkedAt": "2026-12-10"
+    },
+    "official-amp-model-selector-20261210": {
+      "url": "https://ampcode.com/docs/model-selector",
+      "evidence": "2026-12-10 读取 Amp 模型选择器文档。Staff Pick 仍是 Claude Opus 5.5。新增 Use Your Google AI Ultra plan：可在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。文档称 Google 提供约 30 天试点并希望延长。月度额度数字未公布，缓存前缀按较低比例计入，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。请求适用 Gemini API Unpaid Services Terms。页面没有新的 Amp 月费。",
+      "checkedAt": "2026-12-10"
     }
   },
   "rows": {
@@ -4798,38 +4815,35 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0016": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "review-073e64b16f601bbe99"
+        "official-google-ultra-agents-20261210"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "官方博客写明 Plus 不在 2026-12-09 至 2027-01-09 的第三方编程代理试点内。月费未改。"
     },
     "plan:plan-0017": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "google-consumer-code-assist-retirement-20261130"
+        "official-google-ultra-agents-20261210"
       ],
-      "reason": "根据 Google 官方终止服务时间表复核订阅资格、工具和适用范围。"
+      "reason": "官方博客写明 Pro 不在 2026-12-09 至 2027-01-09 的第三方编程代理试点内。月费未改。"
     },
     "plan:plan-0018": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "review-4fa62952336e3829b1",
-        "review-233601abf142b200f1"
+        "official-google-ultra-agents-20261210"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "官方博客确认个人 Ultra 可在列出的编程代理中使用四款 Gemini 模型，额度数字未公布。月费未改。"
     },
     "plan:plan-0019": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "review-4fa62952336e3829b1",
-        "review-233601abf142b200f1",
-        "review-aa12eeb2bbc0b9d30c"
+        "official-google-ultra-agents-20261210"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "官方博客的试点覆盖个人 Ultra，不区分 5 倍与 20 倍档。月费未改。"
     },
     "plan:plan-0020": {
       "status": "retired",
@@ -5160,12 +5174,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0040": {
       "status": "changed",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "official-opencode-go-20261202",
-        "official-opencode-models-20261202"
+        "official-opencode-go-20261210"
       ],
-      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
+      "reason": "去掉备注里日期改写后多出的空格，价格与额度不变。"
     },
     "plan:plan-0041": {
       "status": "custom",
@@ -5519,12 +5532,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0089": {
       "status": "changed",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "official-opencode-go-20261202",
-        "official-opencode-models-20261202"
+        "official-opencode-go-20261210"
       ],
-      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
+      "reason": "去掉备注里日期改写后多出的空格，价格与额度不变。"
     },
     "plan:plan-0090": {
       "status": "verified",
@@ -5841,21 +5853,21 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0126": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "review-0829a8934d969179ba"
+        "official-amp-model-selector-20261210",
+        "official-google-ultra-agents-20261210"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "Amp 文档与 Google 博客确认可连接个人 Google AI Ultra。Amp 月费未改。"
     },
     "plan:plan-0127": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "official-35668c37399c2b082f94",
-        "review-0829a8934d969179ba",
-        "review-e4dca4e101c8257dc3"
+        "official-amp-model-selector-20261210",
+        "official-google-ultra-agents-20261210"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "Amp 文档与 Google 博客确认可连接个人 Google AI Ultra。月费仍为 20 美元。"
     },
     "plan:plan-0128": {
       "status": "unverified",
@@ -7079,12 +7091,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0240": {
       "status": "changed",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "official-opencode-go-20261202",
-        "official-opencode-models-20261202"
+        "official-opencode-go-20261210"
       ],
-      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
+      "reason": "去掉备注里日期改写后多出的空格，价格与额度不变。"
     },
     "plan:plan-0243": {
       "status": "verified",
@@ -7119,16 +7130,12 @@ const PRICE_CHECKS = {
       "reason": "新收录当前可采购的企业开发工具订阅。官方只报 Standard/Plus 整体起价，逐版席位价留待询价。"
     },
     "plan:plan-0246": {
-      "status": "verified",
-      "checkedAt": "2026-11-06",
+      "status": "changed",
+      "checkedAt": "2026-12-10",
       "sourceIds": [
-        "google-picker-storage-20261106",
-        "google-picker-plus-20261106",
-        "google-picker-one-20261106",
-        "google-picker-antiplans-20261106",
-        "google-picker-models-20261106"
+        "official-google-ultra-agents-20261210"
       ],
-      "reason": "新收录美国独立销售的 2 TB 档，编程用量与 400 GB Plus 相同。"
+      "reason": "官方博客写明 Plus 不在本次第三方编程代理试点内。月费未改。"
     },
     "api:Anthropic|Claude Fable 5.2": {
       "status": "verified",
