@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.67;
 const RATE_INR_CNY = 6.6706 / 92.98;
 
 const META = {
-  updated: "2026-12-02",
+  updated: "2026-12-11",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-04",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-04?base=USD&symbols=CNY,INR",
@@ -560,7 +560,7 @@ const PLANS = [
     quota: "Vibe 全天编码（CLI/IDE/Web）；含 $30/月 API credits",
     models: "Mistral Medium 3.5、Devstral",
     tools: "Vibe CLI、Vibe for IDE（VS Code/JetBrains）、Vibe on web、远程编码 agent",
-    note: "学生价 $5.99/月",
+    note: "2026-12-11 定价页可见价仍为 $14.99/月，不含税，价格组件没有折扣。结构化报价另列 Vibe Education：已验证学生 $0，最长 12 个月。页面不再出现学生价 $5.99/月。",
     url: "https://mistral.ai/pricing" },
   { id: "plan-0030", fieldRefs: {"models":"plan-0029","tools":"plan-0029"}, vendor: "Mistral", plan: "Mistral Vibe Team", cat: "team", region: "intl", priceM: 24.99, priceY: null, cur: "USD", seat: true,
     quota: "每用户 $50/月 credits；30GB 存储/用户",
@@ -2788,6 +2788,8 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-11","checked":true,"text":"核对 Mistral 定价页：Vibe Pro 仍为 $14.99/月，Team 仍为 $24.99/用户/月，均不含税。结构化报价中的 Vibe Education 为已验证学生 $0，最长 12 个月。页面不再列出学生价 $5.99/月。","source":"Mistral 官方定价页","url":"https://mistral.ai/pricing/"},
+  {"date":"2026-12-11","checked":true,"text":"核对 MiniMax M Plan 概览：页面没有逐档人民币月费。Scale 的全部模型只受周额度限制，不受 5 小时额度限制。Go、Explore 与 Build 上，M4、图片和视频只消耗周额度，其他模型同时消耗 5 小时额度与周额度。","source":"MiniMax 官方 M Plan 概览","url":"https://platform.minimax.cn/docs/guides/pricing-token-plan.md"},
   {"date":"2026-11-30","text":"官方公告 Cursor 桌面应用改称 Grok Build，原 Grok Build 终端成为配套 TUI，并换上 Cursor 的 agent harness 与第三方模型。公告写核心 IDE、会话和第三方模型体验不变，没有宣布订阅调价。cursor.com/pricing 现跳转到 grok.com/pricing，个人档仍为每月 $0 / $8 / $30 / $100 / $200。订阅文档最后更新仍是 2026-10-11，正文仍写 Cursor。2026-12-07 起，Slack、GitHub、Linear、Jira 等处的 @Cursor 改为 @Build；调用 agent 的命令行和 API 自动化继续有效。","source":"Grok 官方公告 / 定价页 / 订阅文档","url":"https://grok.com/news/cursor-is-now-grok-build"},
   {"date":"2026-11-30","text":"GitHub Copilot 的 JetBrains 插件不再支持 IDE 2025.2，需 2025.3 或以上才能继续收到更新。同一次更新加入可定时运行的自动化任务预览，并可以在 Copilot agent 中配置 Microsoft Foundry 与 Azure OpenAI 模型。各档月费未改。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains"},
   {"date":"2026-12-02","checked":true,"text":"核对 OpenCode Go：月费仍为 Go $10、Go Plus $40、Go Teams $20/成员（至少 2 人，最低 $40/月已含第二位成员）。Gemini 4 Argon 的模型接口标价现为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度上限仍是 $30 / $120 / $35。文档仍写五折适用于 2026-11-30 之前，没有写出其后的新上限，因此没有把上限翻倍。新增 Beam Contributor（免费，需允许训练，中国大陆及港澳等多个地区不可用）和 Iceman Contributor Free（限时免费，需允许用于改进模型）。","source":"OpenCode Go 文档与模型接口","url":"https://opencode.ai/docs/console/go/"},
@@ -3186,7 +3188,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-11",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4658,6 +4660,11 @@ const PRICE_CHECKS = {
       "url": "https://kiro.dev/pricing/",
       "evidence": "2026-12-02 定价页写明订阅可用于 Kiro IDE、CLI、Web、iOS 与 Android、Crew、ACP IDE，以及软件开发自动化。把请求转到 Kiro 原生界面之外的第三方 harness（例如 OpenClaw）不被允许。Kiro Web 对 Pro 及以上使用同一套 credits，不另收费。",
       "checkedAt": "2026-12-02"
+    },
+    "official-mistral-pricing-20261211": {
+      "url": "https://mistral.ai/pricing/",
+      "evidence": "2026-12-11 定价页可见卡片：Free $0；Pro $14.99/月，不含税，价格组件折扣列表为空；Team $24.99/用户/月，不含税。页面结构化报价另列 Vibe Education，价格为 $0，说明为已验证学生、最长 12 个月。全文不再出现学生价 $5.99，也不再出现「normally」折扣句。未见年付总额。",
+      "checkedAt": "2026-12-11"
     }
   },
   "rows": {
@@ -4913,11 +4920,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0029": {
       "status": "changed",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-11",
       "sourceIds": [
-        "mistral-plans"
+        "official-mistral-pricing-20261211"
       ],
-      "reason": "与官方原币种标价核对；税费及地区实付以结账页为准。"
+      "reason": "Pro 月费仍为 $14.99。学生价不再是 $5.99/月；官网结构化报价改为 Vibe Education $0，仅限已验证学生，最长 12 个月。"
     },
     "plan:plan-0030": {
       "status": "changed",

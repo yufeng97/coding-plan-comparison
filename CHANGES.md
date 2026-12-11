@@ -2,6 +2,11 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-11 每日巡检
+
+- Mistral Vibe Pro 月费仍为 $14.99，Team 仍为 $24.99/用户，均不含税。定价页不再列出学生价 $5.99/月。结构化报价中的 Vibe Education 为已验证学生 $0，最长 12 个月。[Mistral 定价页](https://mistral.ai/pricing/)
+- MiniMax M Plan 概览仍未给出逐档人民币月费。Scale 只受周额度限制；Go、Explore、Build 上的 M4、图片和视频只消耗周额度，其他模型同时消耗 5 小时额度与周额度。停售说明写订阅价格与语言模型额度保持不变，既有 Token Plan 月费未改。[M Plan 概览](https://platform.minimax.cn/docs/guides/pricing-token-plan.md)、[Token Plan 老用户说明](https://platform.minimax.cn/docs/m-plan/token-plan-notice.md)
+
 ## 2026-12-03 全站视觉与选购体验、CI 校验
 
 - 亮色采用暖灰绿底、近白面板与松绿主操作，深色采用炭绿表面与薄荷绿强调。站点图标、分享卡、焦点与图表提示框同步配色，价格与风险提示分别用色。正文、按钮和图表使用 Manrope 与中文系统字体，金额、数值和代码使用 IBM Plex Mono。
