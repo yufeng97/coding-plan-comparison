@@ -147,17 +147,16 @@ async function importUsage(texts: string | string[], run = ++importRun) {
   if (run !== importRun) return;
   const list = typeof texts === "string" ? [texts] : texts;
   usageFeedback.value = `正在解析 ${list.length} 份记录…`;
-  let usage: UsageSummary;
   try {
     const { parseUsageInBackground } = await import("@browser/usage-parser");
     if (run !== importRun) return;
-    usage = await parseUsageInBackground(list);
+    const usage = await parseUsageInBackground(list);
+    if (run === importRun) applyUsage(usage);
   }
   catch (error) {
     if (run === importRun) usageFeedback.value = error instanceof Error ? error.message : String(error);
     return;
   }
-  if (run === importRun) applyUsage(usage);
 }
 /* 文件与文件夹两种入口共用：文件夹里只读 .json / .jsonl（Claude Code 按项目、Codex 按日期分子目录保存日志）。 */
 async function importFile(event: Event) {

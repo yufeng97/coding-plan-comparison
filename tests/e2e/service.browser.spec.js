@@ -4,6 +4,22 @@ const { catalog, goToSection } = require("./helpers");
 /** ECharts 精简包已加载（库脚本定义的全局）。 */
 const chartLibraryLoaded = () => typeof window["echarts"]?.init === "function";
 
+test("计算器按导入月总量换算，小额记录不放大，超限保留上一次输入", async ({ page }) => {
+  await page.goto("/#calculator");
+  await page.waitForFunction(() => window["codingPlanReady"] === true);
+  await page.locator("#costRequests").fill("100000");
+  await page.locator("#usageImport > summary").click();
+  const importMonthly = async inputTokens => {
+    await page.locator("#usageImportText").fill(JSON.stringify({monthly:[{month:"2026-10",inputTokens}]}));
+    await page.getByRole("button", {name:"导入并计算"}).click();
+  };
+  await importMonthly(105);
+  await expect(page.locator("#usageImportFeedback")).toContainText("每天 1 次 × 105 tokens × 1 天");
+  await importMonthly(1e14);
+  await expect(page.locator("#usageImportFeedback")).toContainText("超过计算器范围");
+  await expect(page.locator("#costRequests")).toHaveValue("1");
+});
+
 test("手机端年付摘要与默认卡一致，导入用量后显示换档依据，刷新保留结果", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {

@@ -1,6 +1,25 @@
 import { expect, test } from "vitest";
 import { parseUsageExport } from "./usage-import";
 
+test("Codex 重叠文件中同一累计快照的字段顺序不影响去重", () => {
+  const session = JSON.stringify({type:"session_meta", payload:{id:"session-1"}});
+  const last = {input_tokens:120, cached_input_tokens:90, output_tokens:10};
+  const file = (total: object) => session + "\n" + JSON.stringify({type:"event_msg", payload:{
+    type:"token_count", info:{last_token_usage:last, total_token_usage:total},
+  }});
+  const first = file({...last, total_tokens:130});
+  const second = file({total_tokens:130, ...last});
+  expect(parseUsageExport([first, second])).toMatchObject({total:130, cacheRead:90});
+});
+
+test("空白日期、无用量行和无效月份不会改变活跃天数、日月粒度或平均值", () => {
+  const json = JSON.stringify({ daily: [
+    {date:"2026-09-01", inputTokens:0}, {date:"2026-09-28",inputTokens:40}, {date:"2026-09-29"},
+  ] });
+  expect(parseUsageExport(json)).toMatchObject({activeDays:1, spanDays:1, total:40});
+  expect(parseUsageExport(JSON.stringify([{month:"2026-13",inputTokens:20}])).months).toBe(0);
+});
+
 function claudeRecord(output: number, message = "msg-1", request = "req-1") {
   return JSON.stringify({
     type: "assistant", timestamp: "2026-10-01T10:00:00Z", requestId: request,

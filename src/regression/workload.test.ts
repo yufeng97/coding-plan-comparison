@@ -6,6 +6,16 @@ import * as app from "../test/runtime";
 const near = (actual: number | null | undefined, expected: number) => expect(Math.abs((actual ?? NaN) - expected)).toBeLessThan(1e-8);
 const usdApi = { cur: "USD", inUSD: 2, outUSD: 10, cacheUSD: 0.2 };
 const formulaInputs = { ...app.APP_DEFAULTS.calc, model: app.CALC_DEFAULT_MODEL, budget: "200" };
+
+test("导入小额用量不被原请求数和使用天数放大", () => {
+  const usage = app.parseUsageExport(JSON.stringify({monthly:[{month:"2026-10",inputTokens:84,outputTokens:21}]}));
+  const values = app.usageToCalculator(usage, {...formulaInputs, requests:"100000", days:"22"});
+  expect(Number(values.requests) * Number(values.tokens) * Number(values.days)).toBe(105);
+  const day = app.parseUsageExport(JSON.stringify({daily:[{date:"2026-10-02",inputTokens:30}]}));
+  const daily = app.usageToCalculator(day, {...formulaInputs, requests:"100000", days:"22"});
+  expect(Number(daily.requests) * Number(daily.tokens)).toBe(30);
+  expect(daily.days).toBe("22");
+});
 function workload(changes: Partial<typeof app.APP_DEFAULTS.calc> = {}, api: app.WorkloadApi = usdApi) {
   return app.calculateWorkload({ ...formulaInputs, ...changes }, api);
 }

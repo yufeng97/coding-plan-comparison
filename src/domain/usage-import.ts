@@ -94,13 +94,15 @@ function usageRowsFromLog(text: string, seen: Set<string>, claudeRows: Map<strin
         const info = payload.type === "token_count" ? objectOrNull(payload.info) : null;
         if (!info || !info.last_token_usage)
             continue;
-        const total = JSON.stringify(info.total_token_usage || null);
-        if (info.total_token_usage && total === codexTotal)
+        // 重叠备份可能由不同 JSON 序列化器写出，同一快照的字段顺序没有意义。
+        const cumulative = objectOrNull(info.total_token_usage);
+        const total = cumulative ? JSON.stringify(cumulative, Object.keys(cumulative).sort()) : "";
+        if (total && total === codexTotal)
             continue;
         codexTotal = total;
         /* 同一会话的累计快照可在备份/重叠文件中再次出现；不同会话的相同计数不能合并。
            缺少会话身份时只作文件内去重，不猜测两份日志是否属于同一次会话。 */
-        if (codexSession && info.total_token_usage) {
+        if (codexSession && total) {
             const id = JSON.stringify(["codex", codexSession, total]);
             if (seen.has(id))
                 continue;
@@ -175,6 +177,8 @@ export function parseUsageExport(texts: string | readonly string[]): UsageSummar
         /* Codex 的 cachedInputTokens 是输入的子集；Claude 的缓存读写不含在 inputTokens 里。 */
         const codexCached = !row.cacheReadTokens && cached > 0 && cached <= rowInput;
         const rowAll = (codexCached ? rowInput : rowInput + read + write + (cached > rowInput ? cached : 0)) + rowOutput;
+        if (rowAll === 0)
+            continue;
         input += rowAll - rowOutput;
         cacheRead += codexCached ? cached : read + (cached > rowInput ? cached : 0);
         cacheWrite += write;
@@ -189,7 +193,7 @@ export function parseUsageExport(texts: string | readonly string[]): UsageSummar
         if (validDate)
             days.add(date);
         const month = typeof row.month === "string" ? row.month.slice(0, 7) : "";
-        if (!validDate && /^\d{4}-\d{2}$/.test(month))
+        if (!validDate && /^\d{4}-(?:0[1-9]|1[0-2])$/.test(month))
             months.add(month);
     }
     if (days.size && months.size)

@@ -188,7 +188,7 @@ export function apiForUsageModel(model: string, current = "") {
     return matches.find((api) => api.vendor + "|" + api.model === current) || matches[0] || null;
 }
 
-/* 把导入结果折成计算器的「每天请求数 × 每次 tokens × 每月天数」：保留当前请求数，只换算每次 tokens。
+/* 把导入结果折成计算器的「每天请求数 × 每次 tokens × 每月天数」：尽量保留当前请求数。
    按日记录用有用量的天数占比推算每月使用天数（不足一周的记录沿用当前天数）；按月记录取月均。 */
 export function usageToCalculator(usage: UsageSummary, state: WorkloadState): UsageCalculatorValues {
     const round1 = (n: number) => String(Math.round(n * 10) / 10);
@@ -199,12 +199,22 @@ export function usageToCalculator(usage: UsageSummary, state: WorkloadState): Us
             days = Math.max(1, Math.min(31, Math.round(usage.activeDays / usage.spanDays * 30.44)));
         daily = usage.total / usage.activeDays;
     }
-    else
-        daily = usage.total / Math.max(1, usage.months) / days;
+    else {
+        const monthly = usage.total / Math.max(1, usage.months);
+        daily = monthly / days;
+        // 小额月汇总没有活跃天数证据。整数控件无法准确表达时用 1 天表示月总量。
+        if (Math.abs(Math.round(daily) * days - monthly) > monthly * 0.01) {
+            days = 1;
+            daily = monthly;
+        }
+    }
     let requests = Math.max(1, Number(state.requests) || 100);
-    if (daily / requests > 10000000)
-        requests = Math.min(100000, Math.ceil(daily / 10000000));
-    const tokens = Math.max(1, Math.min(10000000, Math.round(daily / requests)));
+    const maxTokens = CALC_LIMITS.tokens[1];
+    if (daily > CALC_LIMITS.requests[1] * maxTokens)
+        throw new Error("导入用量超过计算器范围，请分段导入。");
+    if (daily / requests > maxTokens || Math.abs(Math.round(daily / requests) * requests - daily) > daily * 0.01)
+        requests = Math.max(1, Math.ceil(daily / maxTokens));
+    const tokens = Math.max(1, Math.round(daily / requests));
     return { requests: String(requests), tokens: String(tokens), days: String(days),
         input: round1(Math.min(100, usage.inputShare)), cache: round1(Math.min(100, usage.cacheRate)) };
 }
