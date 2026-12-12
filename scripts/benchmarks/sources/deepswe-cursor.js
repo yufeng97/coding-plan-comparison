@@ -39,8 +39,36 @@ function date(value, field) {
 }
 
 // Only inspect literal syntax. Never execute a downloaded script, even in a VM.
-/** @param {import('typescript').Node} node @returns {unknown} */
-function readLiteral(node) {
+/** CursorBench uses a literal visibility table and a filtered spread for some models.
+ * Accept only the published projection. Do not run the callbacks or discard hidden rows.
+ * @param {import('typescript').SpreadElement} spread
+ * @param {import('typescript').VariableDeclaration} declaration
+ * @returns {unknown[]} */
+function cursorModels(spread, declaration) {
+  const map = spread.expression;
+  if (!ts.isCallExpression(map) || !ts.isPropertyAccessExpression(map.expression)) throw Error('Expected CursorBench projection');
+  const filter = map.expression.expression;
+  if (!ts.isCallExpression(filter) || !ts.isPropertyAccessExpression(filter.expression) ||
+      !ts.isArrayLiteralExpression(filter.expression.expression)) throw Error('Expected CursorBench model list');
+  const list = filter.expression.expression;
+  const suffix = map.getSourceFile().text.slice(list.end, map.end).replace(/\s+/g, '');
+  const match = /^\.filter\((\w+)=>(\w+)\[\1\.key\]\.enabled\)\.map\((\w+)=>\(\{\.\.\.\3,defaultVisible:\2\[\3\.key\]\.defaultVisible\}\)\)$/.exec(suffix);
+  const parent = declaration.parent;
+  if (!match || !ts.isVariableDeclarationList(parent)) throw Error('Unsupported CursorBench model projection');
+  const tables = parent.declarations.filter(d => d.end < declaration.pos && ts.isIdentifier(d.name) && d.name.text === match[2]);
+  if (tables.length !== 1 || !tables[0].initializer) throw Error('Missing CursorBench model flags');
+  const flags = readLiteral(tables[0].initializer);
+  if (!record(flags)) throw Error('Invalid CursorBench flags');
+  return list.elements.map(element => readLiteral(element)).filter(model => {
+    if (!record(model) || typeof model.key !== 'string' || !Object.hasOwn(flags, model.key)) throw Error('Missing CursorBench model flag');
+    const flag = flags[model.key];
+    if (!record(flag) || typeof flag.enabled !== 'boolean' || typeof flag.defaultVisible !== 'boolean') throw Error('Invalid CursorBench flag');
+    return flag.enabled;
+  });
+}
+
+/** @param {import('typescript').Node} node @param {import('typescript').VariableDeclaration} [cursor] @returns {unknown} */
+function readLiteral(node, cursor) {
   if (ts.isStringLiteral(node)) return node.text;
   if (ts.isNumericLiteral(node)) return Number(node.text);
   if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
@@ -51,21 +79,23 @@ function readLiteral(node) {
     if (node.operator === ts.SyntaxKind.ExclamationToken) return !value;
     if (node.operator === ts.SyntaxKind.MinusToken && typeof value === 'number') return -value;
   }
-  if (ts.isArrayLiteralExpression(node)) return node.elements.map(readLiteral);
+  if (ts.isArrayLiteralExpression(node)) return node.elements.flatMap(element =>
+    cursor && ts.isSpreadElement(element) ? cursorModels(element, cursor) : [readLiteral(element, cursor)]);
   if (ts.isObjectLiteralExpression(node)) {
     /** @type {RecordValue} */
     const value = {};
     for (const prop of node.properties) {
       if (!ts.isPropertyAssignment(prop) || !(ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name))) throw new Error('Non-literal property');
       if (['__proto__', 'prototype', 'constructor'].includes(prop.name.text)) throw new Error('Unsafe literal property');
-      value[prop.name.text] = readLiteral(prop.initializer);
+      if (Object.hasOwn(value, prop.name.text)) throw new Error('Duplicate literal property');
+      value[prop.name.text] = readLiteral(prop.initializer, cursor);
     }
     return value;
   }
   throw new Error('Non-literal syntax');
 }
 /** @param {string} source @param {(value:unknown)=>boolean} matches */
-function findLiteral(source, matches) {
+function findLiteral(source, matches, cursor = false) {
   const ast = ts.createSourceFile('official-source.js', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
   /** @type {unknown[]} */
   const found = [];
@@ -73,7 +103,7 @@ function findLiteral(source, matches) {
   function visit(node) {
     if (ts.isVariableDeclaration(node) && node.initializer) {
       try {
-        const value = readLiteral(node.initializer);
+        const value = readLiteral(node.initializer, cursor ? node : undefined);
         if (matches(value)) found.push(value);
       } catch { /* Other module declarations are deliberately not interpreted. */ }
     }
@@ -195,7 +225,7 @@ async function collectCursorBench(get) {
   /** @type {unknown[]} */
   const matches = [];
   for (const script of scripts) {
-    try { matches.push(findLiteral(script.text, value => Array.isArray(value) && value.length > 0 && value.every(family => record(family) && typeof family.name === 'string' && Array.isArray(family.children) && family.children.length && family.children.every(model => record(model) && typeof model.label === 'string' && Array.isArray(model.runs) && model.runs.length)))); }
+    try { matches.push(findLiteral(script.text, value => Array.isArray(value) && value.length > 0 && value.every(family => record(family) && typeof family.name === 'string' && Array.isArray(family.children) && family.children.length && family.children.every(model => record(model) && typeof model.label === 'string' && Array.isArray(model.runs) && model.runs.length)), true)); }
     catch (error) { if (!(error instanceof Error) || !error.message.endsWith('found 0')) throw error; }
   }
   if (matches.length !== 1 || !Array.isArray(matches[0])) throw new Error(`Expected one CursorBench score dataset; found ${matches.length}`);

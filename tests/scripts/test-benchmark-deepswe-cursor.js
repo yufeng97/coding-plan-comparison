@@ -84,6 +84,21 @@ async function test(label, run) {
   await run(); passed++; console.log('✓ ' + label);
 }
 async function main() {
+  await test('CursorBench 仅收录已启用模型，保留默认隐藏的成绩并拒绝不明过滤逻辑', async () => {
+    const models = ['visible', 'hidden', 'disabled'].map((key, i) => ({key, label:key, runs:[{score:50 + i}]}));
+    const source = 'let flags={visible:{enabled:!0,defaultVisible:!0},hidden:{enabled:!0,defaultVisible:!1},disabled:{enabled:!1,defaultVisible:!1}},' +
+      'families=[{name:"Test",children:[...' + JSON.stringify(models) +
+      '.filter(x=>flags[x.key].enabled).map(y=>({...y,defaultVisible:flags[y.key].defaultVisible})),{key:"fixed",label:"Fixed",runs:[{score:10}]}]}];';
+    const load = (js) => collect(getter((url,text) => url === cursorModule ? js : text).get);
+    const data = await load(source);
+    assert.deepEqual(data.scores.filter(r => r.benchmarkId === "cursorbench-4-0").map(r => [r.model,r.score]),
+      [["visible",50],["hidden",51],["Fixed",10]]);
+    for (const js of [source.replace("x.key", "x.label"), source.replace("hidden:{", "missing:{"),
+      source.replace("...y,", "...y,score:99,"), source.replace("enabled:!1", "enabled:1"),
+      source.replace("flags[x.key].enabled", "unknown()")]) {
+      await assert.rejects(load(js), /score dataset/);
+    }
+  });
   await test('公开字面量保持全部推理档位、隐藏模型、原始步数和来源日期', async () => {
     const fixture = getter();
     const data = await collect(fixture.get);
