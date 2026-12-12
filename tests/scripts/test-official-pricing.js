@@ -11,26 +11,33 @@ const {
   zenmux,
 } = require("../../scripts/build/official-pricing/catalog-plans");
 const {
-  freebuff,
+  freebuff, amp, minimax,
 } = require("../../scripts/build/official-pricing/subscriptions");
+const { mistral } = require("../../scripts/build/official-pricing/more-subscriptions");
 
 const now = new Date("2026-11-30T23:00:00Z");
 const feed = {
   vendor: "Freebuff",
-  url: "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
+  url: "https://freebuff.com/plans",
   parse: freebuff,
 };
 const source =
-  "The free limited-access allowance is 5 hours a day, or 4 on a VPN or proxy. 1 hour = 5 Freebucks; free experimental models use none.";
+  "Free $0 / month No card required 30 hours refilled daily Unlimited messages per session Per day DeepSeek V4.1 Flash 15 hrs or DeepSeek V4.1 Flash Fast 10 hrs Start for free " +
+  "Starter $ 8 / month 50 hours refilled daily 30 hours monthly bonus Plus $ 25 / month 80 hours refilled daily 50 hours monthly bonus Pro $ 60 / month 130 hours refilled daily 100 hours monthly bonus " +
+  "Starter ($8 a month or $75 a year), Plus ($25 a month or $235 a year) and Pro ($60 a month or $560 a year). Your daily hours reset at midnight in your local timezone.";
 const item = {
   id: "plan-0225",
   vendor: feed.vendor,
   plan: "Free（广告支持）",
   cur: "USD",
   seat: false,
-  quota: "旧值",
+  priceM: 0,
+  quota: "定价页免费档写每日补充 10 小时，本地时区午夜重置。只用一种模型时，卡片列出 DeepSeek V4.1 Flash 5 小时或 Flash Fast 3 小时。保留地区说明。",
 };
-const data = { PLANS: [item], API_PRICES: [] };
+const paid = ["Starter", "Plus", "Pro"].map((plan,i) => ({
+  ...item, id:"plan-024" + (7+i), plan, priceM:[8,25,60][i], priceY:[6.25,19.58,46.67][i], annualTotal:[75,235,560][i],
+}));
+const data = { PLANS: [item, ...paid], API_PRICES: [] };
 // Older catalog rows may be retired only by their audit status.
 assert.throws(() =>
   auditFeed(
@@ -42,12 +49,14 @@ assert.throws(() =>
 );
 const audited = auditFeed(feed, source, data, now);
 assert.equal(audited.records.length, 1);
-assert.deepEqual(audited.records[0].old, { quota: "旧值" });
-assert.match(audited.records[0].patch.quota, /每日 5 小时.*每日 4 小时/);
+assert.deepEqual(audited.records[0].old, { quota: item.quota });
+assert.match(audited.records[0].patch.quota, /每日补充 30 小时.*Flash 15 小时.*Fast 10 小时。保留地区说明。/);
+assert.equal(audited.count, 4);
+assert.deepEqual(auditFeed(feed, source.replace("$235", "$230"), data, now).records[1].patch, {annualTotal:230,priceY:19.17});
 assert.equal(audited.sources[0].url, feed.url);
 const current = { ...item, ...audited.records[0].patch };
 assert.deepEqual(
-  auditFeed(feed, source, { PLANS: [current] }, now).records,
+  auditFeed(feed, source, { PLANS: [current, ...paid] }, now).records,
   [],
 );
 for (const changed of [
@@ -58,14 +67,31 @@ for (const changed of [
   { id: "plan-0230" },
 ])
   assert.throws(() =>
-    auditFeed(feed, source, { PLANS: [{ ...item, ...changed }] }, now),
+    auditFeed(feed, source, { PLANS: [{ ...item, ...changed }, ...paid] }, now),
   );
 for (const ambiguous of [
   source + source,
-  source.replace("on a VPN", "outside a VPN"),
+  source.replace("$8 a month", "$6 a month"),
+  source.replace("midnight", "noon"),
   "",
 ])
   assert.throws(() => auditFeed(feed, ambiguous, data, now));
+const ampCard = "Unlimited self-hosted Orbs & runners, free Individual $21 ∕ mo. Megawatt Gigawatt Everything in Hobby, plus: Use tokens from anywhere Use your ChatGPT, Claude & other subs Bring your own keys (BYOK) $18 of Amp credits each month 45,000 Orb minutes each month Get Megawatt";
+assert.equal(amp(ampCard)[0].patch.priceM, 21);
+assert.match(amp(ampCard)[0].patch.quota, /\$18 Amp credits.*45,000 分钟/);
+assert.throws(() => amp(ampCard.replace("each month", "each year")));
+const vibe = "USD ($) Pro Full access to Vibe for all-day coding and long-running tasks. $14.99 /mo Excluding taxes Team Secure, collaborative workspace for teams building with AI. $24.99 /user/mo Excluding taxes";
+assert.deepEqual(mistral(vibe).map(f => f.patch.priceM), [14.99,24.99]);
+assert.throws(() => mistral(vibe.replace("USD", "CAD")));
+assert.throws(() => mistral(vibe + vibe));
+const oldPlan = "Token Plan 停止售卖。按原价格和原有权益持续续费。iOS 端购买的订阅，受 App Store 订阅规则限制，当前周期结束后将无法续费。已关闭的自动续费无法重新开启。无法切回 Token Plan。\n" +
+  "| 当前 Token Plan 档位 | 可升级的 M Plan 档位 |\n| - | - |\n| Plus | Go、Explore、Build、Scale |\n| Max | Explore、Build、Scale |\n| Ultra | Build、Scale |";
+const legacy = minimax(oldPlan);
+assert.throws(() => minimax(oldPlan.replace("Scale", "Unknown")));
+const renewals = legacy.map(f => ({ ...item, vendor:"MiniMax", id:f.id, plan:f.name, cur:"CNY", renewalOnly:true, note:f.patch.note.replace(" 或 Scale", "") + "其他说明。" }));
+const notices = auditFeed({vendor:"MiniMax",cur:"CNY",url:"https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",parse:minimax,renewalOnly:true}, oldPlan, {PLANS:renewals}, now);
+assert.equal(notices.records.length, 3);
+assert.ok(notices.records.every(r => r.entitlementsOnly && r.patch.note.endsWith("或 Scale，升级后不能切回。其他说明。")));
 const columns = ["Feature", "Free Tier", "Paid Tier, per 1M tokens in USD"];
 function priceDoc(rate) {
   const rows = [
@@ -112,7 +138,7 @@ collect(data, now, async (url) => {
   throw Error("fixture source unavailable");
 })
   .then((result) => {
-    assert.equal(result.count, 1);
+    assert.equal(result.count, 4);
     assert.equal(result.records.length, 1);
     assert.equal(result.coverage.filter((s) => s.ok).length, 1);
     assert.equal(result.failures.length, result.coverage.length - 1);

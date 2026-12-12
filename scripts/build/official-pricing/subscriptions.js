@@ -357,38 +357,33 @@ function meta(raw) {
     );
   });
 }
-function freebuff(md) {
-  const r = one(
-    md,
-    /The free limited-access allowance is (\d+) hours a day, or (\d+) on a VPN or proxy/,
-  );
-  const units = one(md, /1 hour = (\d+) Freebucks/);
-  one(md, /free experimental models use none/);
-  return [
-    plan(
-      "plan-0225",
-      "Free（广告支持）",
-      {
-        quota:
-          "有限访问地区每日 " +
-          r[1] +
-          " 小时，VPN 或代理每日 " +
-          r[2] +
-          " 小时；实验模型不扣小时。1 小时 = " +
-          units[1] +
-          " Freebucks。",
-      },
-      r[0] + "; " + units[0],
-    ),
-  ];
+function freebuff(raw) {
+  const text = visible(raw);
+  const free = one(text, /\bFree \$0 \/ month No card required (\d+) hours refilled daily Unlimited messages per session Per day DeepSeek V4\.1 Flash (\d+) hrs or DeepSeek V4\.1 Flash Fast (\d+) hrs Start for free/);
+  one(text, /Your daily hours reset at midnight in your local timezone\./);
+  const entry = plan("plan-0225", "Free（广告支持）", {
+    priceM: 0,
+    quota: "定价页免费档写每日补充 " + free[1] + " 小时，本地时区午夜重置。只用一种模型时，卡片列出 DeepSeek V4.1 Flash " + free[2] + " 小时或 Flash Fast " + free[3] + " 小时。",
+  }, free[0]);
+  const quotaPrefix = /^定价页免费档写每日补充 \d+ 小时，本地时区午夜重置。只用一种模型时，卡片列出 DeepSeek V4\.1 Flash \d+ 小时或 Flash Fast \d+ 小时。/;
+  // 付费卡片与 FAQ 的月费须一致。年费只取明确的年度总额，分模型小时表不跨档套用。
+  const paid = ["Starter", "Plus", "Pro"].map((name, index) => {
+    const card = one(text, new RegExp("\\b" + name + " \\$\\s*([\\d.]+) / month \\d+ hours refilled daily \\d+ hours monthly bonus"));
+    const faq = one(text, new RegExp("\\b" + name + " \\(\\$([\\d.]+) a month or \\$([\\d.]+) a year\\)"));
+    const priceM = amount(card[1]), annualTotal = amount(faq[2]);
+    if (!priceM || !annualTotal || priceM !== amount(faq[1])) throw Error("Freebuff 月付与年付报价不一致：" + name);
+    return plan("plan-024" + (7 + index), name, { priceM, annualTotal, priceY: Number((annualTotal / 12).toFixed(2)) }, card[0] + " / " + faq[0]);
+  });
+  return [{ ...entry, quotaPrefix }, ...paid];
 }
 function amp(raw) {
   const text = visible(raw);
   const m = one(
     text,
-    /Individual \$([\d.]+) ∕ mo\. Megawatt Gigawatt All product features, and: ([\d,]+) minutes of Amp-hosted orbs/,
+    /Individual \$([\d.]+) ∕ mo\. Megawatt Gigawatt Everything in Hobby, plus: Use tokens from anywhere Use your ChatGPT, Claude & other subs Bring your own keys \(BYOK\) \$([\d.]+) of Amp credits each month ([\d,]+) Orb minutes each month\b/,
   );
-  amount(m[2]);
+  amount(m[3]);
+  one(text, /Unlimited self-hosted Orbs & runners, free/);
   one(text, /Get Megawatt/);
   return [
     plan(
@@ -397,8 +392,8 @@ function amp(raw) {
       {
         priceM: amount(m[1]),
         quota:
-          m[2] +
-          " 分钟托管 orb/月；自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。",
+          "每月含 $" + amount(m[2]) + " Amp credits，以及 " + m[3] +
+          " 分钟托管 orb。自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。",
       },
       m[0],
     ),
@@ -452,7 +447,7 @@ function minimax(md) {
   const migration = table(md, ["当前 Token Plan 档位", "可升级的 M Plan 档位"]);
   return ["Plus", "Max", "Ultra"].map((name, i) => {
     const target = row(migration, name)[1];
-    if (!/^(?:Go、)?(?:Explore、)?Build$/.test(target))
+    if (!/^(?:Go、)?(?:Explore、)?Build(?:、Scale)?$/.test(target))
       throw new Error("MiniMax 升级目标不明确");
     const note =
       "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 " +
@@ -460,12 +455,13 @@ function minimax(md) {
       "，升级后不能切回。";
     one(md, /已关闭的自动续费无法重新开启/);
     one(md, /无法切回 Token Plan/);
-    return plan(
+    const fact = plan(
       "plan-016" + (4 + i),
       "Token Plan " + name + "（老用户续费）",
       { note },
       name + " → " + target + "；原价续订及 iOS 例外",
     );
+    return { ...fact, notePrefix: /^停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 [^。]+，升级后不能切回。/ };
   });
 }
 module.exports = {

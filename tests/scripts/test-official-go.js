@@ -34,4 +34,15 @@ for (const data of [catalog.data.slice(1), [...catalog.data, catalog.data[0]],
   catalog.data.map((m) => ({ ...m, go: { monthly_usage: null } }))]) assert.throws(() => buildAudit(plans, docs, { ...catalog, data }, now));
 assert.throws(() => buildAudit(plans.map((p) => ({ ...p, seat: true })), docs, catalog, now));
 assert.throws(() => buildAudit(plans.map((p) => ({ ...p, billingUnit: "four-weeks" })), docs, catalog, now));
+const withTeam = [...plans, {...plans[0], id:"plan-0240", plan:"OpenCode Go Teams", seat:true, cat:"team"}];
+const teamPage = docs.replace("</table>", '<tr><td>Go Teams</td><td>$20/member/month</td><td>Every member gets their own limits, $5/month higher than Go on every model</td></tr></table>' +
+  "Go Teams covers every member of the workspace at $20 per member per month, starting from one member.")
+  .replace("when a new paid period starts", "every month of your billing cycle");
+const team = buildAudit(withTeam, teamPage, catalog, now, true);
+assert.equal(team.records[2].patch.priceM, 20);
+assert.match(team.records[2].patch.quota, /^从 1 名成员起售/);
+assert.match(team.sources[0].evidence, /starting from one member/);
+for (const modified of [teamPage.replace("one member", "two members"), teamPage.replace("$20 per", "$30 per"),
+  teamPage.replace("every month", "at the end"), teamPage.replace("/member/month", "/member/month, 2-member minimum")])
+  assert.throws(() => buildAudit(withTeam, modified, catalog, now, true));
 console.log("OpenCode 官方核价：字段范围、窗口、失败保护与跨日幂等通过");

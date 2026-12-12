@@ -31,10 +31,14 @@ function readTerms(html, activeTiers) {
   const prices = activeTiers.map(({ name, usage }) => {
     const rows = pricing[0].filter(([label]) => label === name);
     if (rows.length !== 1 || rows[0].length !== 3 || (name === "Go Teams" ? !/^Every member gets their own limits, \$[\d.]+\/month higher than Go on every model$/.test(rows[0][2]) : rows[0][2] !== usage)) throw new Error("套餐行或适用范围发生变化：" + name);
-    const pattern = name === "Go Teams" ? /^\$(0|[1-9]\d*)(?:\.(\d{1,2}))?\/member\/month\s*, 2-member minimum$/ : /^\$(0|[1-9]\d*)(?:\.(\d{1,2}))?\/month$/;
+    const pattern = name === "Go Teams" ? /^\$(0|[1-9]\d*)(?:\.(\d{1,2}))?\/member\/month$/ : /^\$(0|[1-9]\d*)(?:\.(\d{1,2}))?\/month$/;
     const match = pattern.exec(rows[0][1]);
     const value = match && Number(match[1] + "." + (match[2] || "0"));
     if (!value || !Number.isFinite(value) || value > Number.MAX_SAFE_INTEGER / 100) throw new Error("无法核实常规美元月费：" + name);
+    if (name === "Go Teams") {
+      const seats = [...plainText(markup).matchAll(/Go Teams covers every member of the workspace at \$([\d.]+) per member per month, starting from one member\./g)];
+      if (seats.length !== 1 || Number(seats[0][1]) !== value) throw new Error("无法核实 Go Teams 最低席位或席位单价");
+    }
     return value;
   });
   const headings = [...elements(markup, ["h2"])];
@@ -45,7 +49,7 @@ function readTerms(html, activeTiers) {
   const terms = plainText(markup.slice(section.end, next?.index));
   if (!terms.includes("The paid models you use on Go share one allowance.") ||
       !terms.includes("if you use only that model over the month.") ||
-      !terms.includes("monthly allowance resets when a new paid period starts.")) throw new Error("官方共享额度或月度周期规则发生变化");
+      !/monthly allowance resets (?:every month of your billing cycle|when a new paid period starts)\./.test(terms)) throw new Error("官方共享额度或月度周期规则发生变化");
   function percent(window) {
     const values = [...terms.matchAll(new RegExp("The " + window + " limit is (\\d{1,3})% of your monthly allowance\\.", "g"))];
     const value = values.length === 1 ? Number(values[0][1]) : 0;
@@ -71,7 +75,7 @@ function buildAudit(plans, html, catalog, now, includeTeam = false) {
     const hash = crypto.createHash("sha256").update(evidence).digest("hex").slice(0, 16);
     return { id: "opencode-official-" + hash, url, evidence, checkedAt, retrievedAt: now.toISOString() };
   }
-  const terms = source(DOCS, activeTiers.map((t, i) => t.name + " $" + prices[i] + (t.key === "go-teams" ? "/member/month, 2-member minimum" : "/month")).join("；") +
+  const terms = source(DOCS, activeTiers.map((t, i) => t.name + " $" + prices[i] + (t.key === "go-teams" ? "/member/month, starting from one member" : "/month")).join("；") +
     "。付费模型共享每个付费周期的额度，5 小时 " + rolling + "%，每周 " + weekly + "%。");
   const amounts = activeTiers.map((tier) => examples.map(([id, label], i) => {
     const value = models[i]?.[tier.key];
@@ -86,7 +90,7 @@ function buildAudit(plans, html, catalog, now, includeTeam = false) {
         p.cat !== (tier.key === "go-teams" ? "team" : "tool") || p.region !== "intl" || p.url !== DOCS || p.cur !== "USD" || p.seat !== (tier.key === "go-teams") ||
         p.windowPeriod !== "5h" || p.billingUnit || p.renewalOnly || p.availability || p.sameAs ||
         p.autoRenewMonthly != null || p.singleMonthPrice != null) throw new Error("正式套餐的身份、单位或窗口发生变化：" + tier.id);
-    const candidate = { priceM: prices[i], quota: (tier.key === "go-teams" ? "至少 2 席，每名成员的付费模型共享该成员的月度额度。" : "付费模型共享月度额度。") + "5 小时为月额度的 " + rolling + "%，每周为 " + weekly +
+    const candidate = { priceM: prices[i], quota: (tier.key === "go-teams" ? "从 1 名成员起售，每名成员的付费模型共享该成员的月度额度。" : "付费模型共享月度额度。") + "5 小时为月额度的 " + rolling + "%，每周为 " + weekly +
       "%。整月只用一种模型时的美元上限示例：" + amounts[i] + "。各模型不可相加。" };
     const changes = Object.entries(candidate).filter(([field, value]) => p[field] !== value);
     if (!changes.length) return [];

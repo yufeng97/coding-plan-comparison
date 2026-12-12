@@ -88,6 +88,16 @@ assert.equal(facts("<template>" + wrap(base) + "</template>").length, 0);
 assert.equal(facts(wrap(base) + wrap(base)).length, 0);
 const ids = registry.flatMap((v) => v.sources.flatMap((s) => s.ids));
 assert.equal(ids.length, new Set(ids).size);
+const { PLANS } = require("../../scripts/lib/load-data").loadRepoData(require("node:path").resolve(__dirname, "../.."), ["PLANS"]);
+for (const {vendor, sources} of registry) {
+  for (const {url, ids} of sources) {
+    for (const id of ids) {
+      const p = PLANS.find(plan => plan.id === id);
+      assert.equal(p?.vendor, vendor, id);
+      assert.equal(p?.url, url, id + " 必须匹配目录 URL，跳转后的官网另记 canonical");
+    }
+  }
+}
 function grid(rows) {
   return (
     "<table>" +

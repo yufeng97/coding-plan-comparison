@@ -67,7 +67,8 @@
         ]
       },
       {
-        "url": "https://docs.grok.com/x-subscription/pricing",
+        "url": "https://docs.x.ai/x-subscription/pricing",
+        "canonical": "https://docs.grok.com/x-subscription/pricing",
         "ids": [
           "plan-0218",
           "plan-0219",
@@ -302,9 +303,16 @@
         ]
       },
       {
-        "url": "https://cursor.com/docs/models-and-pricing",
+        "url": "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+        "canonical": "https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans",
         "ids": [
-          "plan-0097",
+          "plan-0097"
+        ]
+      },
+      {
+        "url": "https://cursor.com/docs/models-and-pricing",
+        "canonical": "https://docs.grok.com/build/agents-window/models-and-pricing",
+        "ids": [
           "plan-0098"
         ]
       },

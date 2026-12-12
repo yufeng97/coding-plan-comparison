@@ -211,15 +211,11 @@ function canopy(raw) {
 }
 function mistral(raw) {
   const t = visible(raw);
-  const pro = one(
-    t,
-    /Verified students can get Mistral Pro for \$[\d.]+ \/ month \(normally \$([\d.]+)\)/,
-  );
+  one(t, /USD \(\$\)/);
   const monthly = one(
     t,
-    /Full access to Vibe for all-day coding and long-running tasks\. \$([\d.]+) \/mo Excluding taxes/,
+    /Pro Full access to Vibe for all-day coding and long-running tasks\. \$([\d.]+) \/mo Excluding taxes/,
   );
-  if (monthly[1] !== pro[1]) throw Error("教育价与常规定价口径发生变化");
   const team = one(
     t,
     /Team Secure, collaborative workspace for teams building with AI\. \$([\d.]+) \/user\/mo Excluding taxes/,
@@ -229,7 +225,7 @@ function mistral(raw) {
       "plan-0029",
       "Mistral Vibe Pro",
       { priceM: amount(monthly[1]) },
-      monthly[0] + "; " + pro[0],
+      monthly[0],
     ),
     plan(
       "plan-0030",

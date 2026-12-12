@@ -139,7 +139,7 @@ const feeds = [
   },
   {
     vendor: "Freebuff",
-    url: "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
+    url: "https://freebuff.com/plans",
     parse: s.freebuff,
   },
   {
@@ -266,11 +266,13 @@ function auditFeed(feed, raw, data, now) {
       item.priceM !== fact.patch.priceM
     )
       throw new Error("关联价格或特殊续费需要另行核对：" + key);
-    if (fact.quotaPrefix) {
-      const prefix = fact.quotaPrefix.exec(item.quota || "");
+    for (const field of ["quota", "note"]) {
+      const pattern = fact[field + "Prefix"];
+      if (!pattern) continue;
+      const prefix = pattern.exec(item[field] || "");
       if (!prefix || prefix.index !== 0)
-        throw Error("现有额度不能独立替换，须复核：" + key);
-      fact.patch.quota += item.quota.slice(prefix[0].length);
+        throw Error("现有字段不能独立替换，须复核：" + key + "/" + field);
+      fact.patch[field] += item[field].slice(prefix[0].length);
     }
     const changes = Object.entries(fact.patch).filter(
       ([k, v]) => item[k] !== v,
