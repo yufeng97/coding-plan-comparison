@@ -1,0 +1,140 @@
+{
+  "sources": [
+    {
+      "id": "official-opencode-models-20261203",
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "2026-12-03 模型接口：gemini-4-argon 的 cost 仍为输入 $4、缓存读取 $0.20、输出 $20；go.monthly_usage 为 go 15、go-plus 60、go-teams 20。glm-5.3 仍为 200/400/205，glm-5.3-flash 仍为 60/180/65，deepseek-v4.1-flash 仍为 100/200/105，kimi-k3 仍为 15/60/20。"
+    },
+    {
+      "id": "official-opencode-go-20261203",
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "2026-12-03 Go 文档价格表仍为 Go $10/月、Go Plus $40/月、Go Teams $20/成员/月且至少 2 人。Gemini 4 Argon 仍写五折适用于 2026-11-30 之前，没有写出其后的月度上限。"
+    },
+    {
+      "id": "official-kimchi-models-20261203",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "evidence": "2026-12-03 价目表不再列出 deepseek-v4.1-flash，也没有它的停服提示。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 deepseek-v4-flash-0731 $0.14/$0.07/$0.28、glm-5.3-flash $0.15/$0.03/$0.50、gemma-4-31b $0.09/$0.05/$0.34、ergo-1.0 $1.00/$0.03/$3.00。外部转发费仍为 $0.20/$0.02/$0.30。"
+    },
+    {
+      "id": "official-kimchi-pricing-20261203",
+      "url": "https://kimchi.dev/pricing",
+      "evidence": "2026-12-03 定价页：Coder $20/月含 $25 credits，Teams $35/席/月，Code Review $25/用户/月。Workspaces 附加项没有公开金额。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0040",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "status": "changed",
+      "checkedAt": "2026-12-03",
+      "sourceIds": [
+        "official-opencode-models-20261203",
+        "official-opencode-go-20261203"
+      ],
+      "reason": "2026-12-03 模型接口把 Gemini 4 Argon 的 Go 月度上限报为 15 美元。月费与四个示例模型上限未改。",
+      "old": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 30 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      },
+      "patch": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-03 复核：模型接口里 Gemini 4 Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。文档仍写五折适用于 2026-11-30 之前，且没有写出其后的上限。接口现报的月度美元上限依次为 15、60 与 20 美元，按接口原文记录，不按五折推算。本档为 15 美元。数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0089",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "status": "changed",
+      "checkedAt": "2026-12-03",
+      "sourceIds": [
+        "official-opencode-models-20261203",
+        "official-opencode-go-20261203"
+      ],
+      "reason": "2026-12-03 模型接口把 Gemini 4 Argon 的 Go Plus 月度上限报为 60 美元。月费与四个示例模型上限未改。",
+      "old": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 120 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      },
+      "patch": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-03 复核：模型接口里 Gemini 4 Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。文档仍写五折适用于 2026-11-30 之前，且没有写出其后的上限。接口现报的月度美元上限依次为 15、60 与 20 美元，按接口原文记录，不按五折推算。本档为 60 美元。数据保留期 55 天。Muse Spark Contributor 要求允许训练。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0240",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Teams",
+      "status": "changed",
+      "checkedAt": "2026-12-03",
+      "sourceIds": [
+        "official-opencode-models-20261203",
+        "official-opencode-go-20261203"
+      ],
+      "reason": "2026-12-03 模型接口把 Gemini 4 Argon 的 Go Teams 月度上限报为 20 美元。月费与四个示例模型上限未改。",
+      "old": {
+        "note": "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。Gemini 4 Argon 的 2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。"
+      },
+      "patch": {
+        "note": "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。2026-12-03 复核：模型接口里 Gemini 4 Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。文档仍写五折适用于 2026-11-30 之前，且没有写出其后的上限。接口现报的月度美元上限依次为 15、60 与 20 美元，按接口原文记录，不按五折推算。本档为 20 美元。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0227",
+      "vendor": "Kimchi",
+      "name": "Coder",
+      "status": "changed",
+      "checkedAt": "2026-12-03",
+      "sourceIds": [
+        "official-kimchi-models-20261203",
+        "official-kimchi-pricing-20261203"
+      ],
+      "reason": "2026-12-03 价目表已移除 deepseek-v4.1-flash。订阅月费未改。",
+      "old": {
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。"
+      },
+      "patch": {
+        "note": "2026-12-03 模型价目表已不再列出 deepseek-v4.1-flash，也没有它的停服提示；替代型号 deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写将于 2026-12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。同页另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）和 ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为输入 $0.20、缓存 $0.02、输出 $0.30。Coder 仍为 $20/月含 $25 credits，Teams 仍为 $35/席/月，Code Review 仍为 $25/用户/月。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0228",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "status": "changed",
+      "checkedAt": "2026-12-03",
+      "sourceIds": [
+        "official-kimchi-models-20261203",
+        "official-kimchi-pricing-20261203"
+      ],
+      "reason": "2026-12-03 价目表已移除 deepseek-v4.1-flash。订阅月费未改。",
+      "old": {
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。"
+      },
+      "patch": {
+        "note": "2026-12-03 模型价目表已不再列出 deepseek-v4.1-flash，也没有它的停服提示；替代型号 deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写将于 2026-12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。同页另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）和 ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为输入 $0.20、缓存 $0.02、输出 $0.30。Coder 仍为 $20/月含 $25 credits，Teams 仍为 $35/席/月，Code Review 仍为 $25/用户/月。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0229",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "status": "changed",
+      "checkedAt": "2026-12-03",
+      "sourceIds": [
+        "official-kimchi-models-20261203",
+        "official-kimchi-pricing-20261203"
+      ],
+      "reason": "2026-12-03 价目表已移除 deepseek-v4.1-flash。订阅月费未改。",
+      "old": {
+        "note": "Kimchi 托管的 deepseek-v4.1-flash 将于 2026-12-02 停止服务，替代为 deepseek-v4.1-flash-1017。kimi-k3 与 minimax-m3 将于 12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。"
+      },
+      "patch": {
+        "note": "2026-12-03 模型价目表已不再列出 deepseek-v4.1-flash，也没有它的停服提示；替代型号 deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写将于 2026-12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。同页另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）和 ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为输入 $0.20、缓存 $0.02、输出 $0.30。Coder 仍为 $20/月含 $25 credits，Teams 仍为 $35/席/月，Code Review 仍为 $25/用户/月。"
+      }
+    }
+  ]
+}
