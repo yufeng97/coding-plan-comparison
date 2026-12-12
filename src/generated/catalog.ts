@@ -10,7 +10,7 @@ const RATE_USD_CNY = 6.68;
 /* 同一汇率日期：Frankfurter USD/INR=92.42、USD/CNY=6.6806；保留印度原价。 */
 const RATE_INR_CNY = 6.6806 / 92.42;
 const META = {
-    updated: "2026-12-06",
+    updated: "2026-12-09",
     rate: RATE_USD_CNY,
     rateAsOf: "2026-12-11",
     rateSource: "https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=CNY,INR",

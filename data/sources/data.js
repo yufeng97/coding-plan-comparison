@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.68;
 const RATE_INR_CNY = 6.6806 / 92.42;
 
 const META = {
-  updated: "2026-12-06",
+  updated: "2026-12-09",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-11",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=CNY,INR",
@@ -2809,6 +2809,7 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-08","text":"Meta Model API 的 Muse Ember 1.1（muse-ember-1.1）自该日起至太平洋时间 2026-12-15 23:59 免费，期间限额 150 RPM、3,000,000 TPM。免费结束后 Standard 价为每百万 tokens 输入 $0.07、缓存 $0.002、输出 $0.35，任意上下文同价。Muse Ember 1.0 在不超过 200K 输入时为输入 $0.10、缓存 $0.004、输出 $0.50；超过则整段按输入 $0.30、缓存 $0.012、输出 $1.50。Muse Code 四档月费仍为 Everyday $5、High $15、Power $50、Maximum $200。","source":"Meta Model API 定价文档","url":"https://dev.meta.ai/docs/pricing-rate-limits"},
   {"date":"2026-12-06","checked":true,"text":"核对 Amp 定价页：Individual（Megawatt）仍为每月 20 美元，卡片写明每月含 20 美元 Amp credits 和 45,000 分钟托管 orb。学生与教师仍可按每月 10 美元订阅 Megawatt。Gigawatt 要切换标签才出现，静态正文只在问答里写它每月含 200 美元 credits，没有写出月费和 orb 分钟，因此不新增该档。","source":"Amp 官方定价页","url":"https://ampcode.com/pricing"},
   {"date":"2026-12-06","checked":true,"text":"核对 Kimchi 托管价目：新增 kimi-k3.1-pro 每百万 tokens 输入 2.00 美元、缓存 0.20 美元、输出 10.00 美元，minimax-m3.1-flash 为 0.15 / 0.015 / 0.60 美元，muse-spark-open-fp4 为 1.25 / 0.15 / 4.25 美元。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。Coder 仍为每月 20 美元含 25 美元 credits，Teams 仍为每席 35 美元。","source":"Kimchi 官方模型计费文档","url":"https://docs.kimchi.dev/docs/model-apis-pricing"},
   {"date":"2026-12-05","checked":true,"text":"核对 Freebuff 定价页：免费档仍为 $0，页面写每日补充 30 小时。新列出 Starter 每月 $8 或每年 $75、Plus 每月 $25 或每年 $235、Pro 每月 $60 或每年 $560。首页和 README 仍写无限使用、没有月度上限。有限访问的每日小时数未在静态页公布。页面写促销价是临时的，价格可能变化。","source":"Freebuff 定价页 / README / 首页","url":"https://freebuff.com/plans"},

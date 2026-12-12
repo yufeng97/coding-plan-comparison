@@ -2,6 +2,10 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-09 每日巡检
+
+- Meta Model API 公布 Muse Ember 1.1（muse-ember-1.1）自 2026-12-08 起至太平洋时间 2026-12-15 23:59 免费，限额 150 RPM 与 3,000,000 TPM。其后 Standard 价为每百万 tokens 输入 $0.07、缓存 $0.002、输出 $0.35。Muse Ember 1.0 不超过 200K 输入时为 $0.10 / $0.004 / $0.50，超过则整段按 $0.30 / $0.012 / $1.50。Muse Code 四档月费仍为 $5 / $15 / $50 / $200。增量同步不能新增 API 行，牌价写在动态。[定价文档](https://dev.meta.ai/docs/pricing-rate-limits)
+
 ## 2026-12-06 每日巡检
 
 - Amp Individual（Megawatt）月费仍为 20 美元。定价卡片写明每月含 20 美元 Amp credits 和 45,000 分钟托管 orb。学生与教师仍为每月 10 美元。Gigawatt 的月费和 orb 分钟没有出现在静态正文里。
