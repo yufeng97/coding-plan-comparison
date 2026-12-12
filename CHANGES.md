@@ -2,6 +2,11 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-11 每日巡检
+
+- Mistral Vibe Pro 月费仍为 $14.99，Team 仍为 $24.99/用户，均不含税。定价页不再列出学生价 $5.99/月。结构化报价中的 Vibe Education 为已验证学生 $0，最长 12 个月。[Mistral 定价页](https://mistral.ai/pricing/)
+- MiniMax M Plan 概览仍未给出逐档人民币月费。Scale 只受周额度限制；Go、Explore、Build 上的 M4、图片和视频只消耗周额度，其他模型同时消耗 5 小时额度与周额度。停售说明写订阅价格与语言模型额度保持不变，既有 Token Plan 月费未改。[M Plan 概览](https://platform.minimax.cn/docs/guides/pricing-token-plan.md)、[Token Plan 老用户说明](https://platform.minimax.cn/docs/m-plan/token-plan-notice.md)
+
 ## 2026-12-10 每日巡检
 
 - OpenCode Go 与 Go Plus 的月费仍为 10 美元和 40 美元。官网新增 3、6、12 个月预付：Go 为 28.50 / 55.50 / 108 美元，Go Plus 为 114 / 222 / 432 美元。12 个月分别折合每月 9 美元和 36 美元，额度仍按月重置。印度的 6 个月或 12 个月 Go Plus 在含税超过 UPI AutoPay 15000 印度卢比时一次付清且不自动续费。[OpenCode Go 文档](https://opencode.ai/docs/console/go/)

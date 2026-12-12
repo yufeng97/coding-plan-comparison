@@ -2,6 +2,27 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "changeId": "change-773ff6b039719c2e7040980d",
+      "id": "plan-0029",
+      "kind": "plan",
+      "vendor": "Mistral",
+      "name": "Mistral Vibe Pro",
+      "checkedAt": "2026-12-11",
+      "sourceUrls": [
+        "https://mistral.ai/pricing/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "学生价 $5.99/月"
+      },
+      "after": {
+        "note": "2026-12-11 定价页可见价仍为 $14.99/月，不含税，价格组件没有折扣。结构化报价另列 Vibe Education：已验证学生 $0，最长 12 个月。页面不再出现学生价 $5.99/月。"
+      },
+      "plan": "Mistral Vibe Pro"
+    },
+    {
       "changeId": "change-0096963295387d4e7062031f",
       "id": "plan-0126",
       "kind": "plan",

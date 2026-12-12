@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.68;
 const RATE_INR_CNY = 6.6806 / 92.42;
 
 const META = {
-  updated: "2026-12-10",
+  updated: "2026-12-11",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-11",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=CNY,INR",
@@ -560,7 +560,7 @@ const PLANS = [
     quota: "Vibe 全天编码（CLI/IDE/Web）；含 $30/月 API credits",
     models: "Mistral Medium 3.5、Devstral",
     tools: "Vibe CLI、Vibe for IDE（VS Code/JetBrains）、Vibe on web、远程编码 agent",
-    note: "学生价 $5.99/月",
+    note: "2026-12-11 定价页可见价仍为 $14.99/月，不含税，价格组件没有折扣。结构化报价另列 Vibe Education：已验证学生 $0，最长 12 个月。页面不再出现学生价 $5.99/月。",
     url: "https://mistral.ai/pricing" },
   { id: "plan-0030", fieldRefs: {"models":"plan-0029","tools":"plan-0029"}, vendor: "Mistral", plan: "Mistral Vibe Team", cat: "team", region: "intl", priceM: 24.99, priceY: null, cur: "USD", seat: true,
     quota: "每用户 $50/月 credits；30GB 存储/用户",
@@ -2809,6 +2809,8 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-11","checked":true,"text":"核对 Mistral 定价页：Vibe Pro 仍为 $14.99/月，Team 仍为 $24.99/用户/月，均不含税。结构化报价中的 Vibe Education 为已验证学生 $0，最长 12 个月。页面不再列出学生价 $5.99/月。","source":"Mistral 官方定价页","url":"https://mistral.ai/pricing/"},
+  {"date":"2026-12-11","checked":true,"text":"核对 MiniMax M Plan 概览：页面没有逐档人民币月费。Scale 的全部模型只受周额度限制，不受 5 小时额度限制。Go、Explore 与 Build 上，M4、图片和视频只消耗周额度，其他模型同时消耗 5 小时额度与周额度。","source":"MiniMax 官方 M Plan 概览","url":"https://platform.minimax.cn/docs/guides/pricing-token-plan.md"},
   {"date":"2026-12-10","checked":true,"text":"核对 OpenCode Go 文档：月费仍为 Go 每月 10 美元、Go Plus 每月 40 美元、Go Teams 每名成员每月 20 美元。Go 与 Go Plus 新增 3、6、12 个月预付，Go 为 28.50、55.50、108 美元，Go Plus 为 114、222、432 美元；12 个月分别折合每月 9 美元和 36 美元。额度仍按月重置。Go Teams 只按月计费，现从 1 名成员起售，中途加入的成员收取 20 美元并获得完整月度额度。文档已不再写至少 2 人，也不再写 2 席最低 40 美元已含下一位。四个示例模型的月度美元上限未变。文档已不再出现 Gemini 4 Argon 五折在 2026 年 11 月 30 日之前的句子，没有据此改上限。","source":"OpenCode Go 官方文档","url":"https://opencode.ai/docs/console/go/"},
   {"date":"2026-12-09","text":"Google 宣布个人 Google AI Ultra 可在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，试点到 2027-01-09。另有独立月度额度，数字未公布，且不减少 Antigravity、Gemini 应用和 AI Studio 的原有限额。个人订阅者与家庭方案管理者可用；家庭组其他成员、Pro、Plus、Workspace、Education 和 Ultra for Business 不在范围内。Google 不另收费，应用自己的托管功能可能另计。Amp 文档确认可在模型路由中连接该套餐，这些请求适用 Gemini API 未付费服务条款。","source":"Google 官方博客 / Amp 模型选择器文档","url":"https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"},
   {"date":"2026-12-08","text":"Meta Model API 的 Muse Ember 1.1（muse-ember-1.1）自该日起至太平洋时间 2026-12-15 23:59 免费，期间限额 150 RPM、3,000,000 TPM。免费结束后 Standard 价为每百万 tokens 输入 $0.07、缓存 $0.002、输出 $0.35，任意上下文同价。Muse Ember 1.0 在不超过 200K 输入时为输入 $0.10、缓存 $0.004、输出 $0.50；超过则整段按输入 $0.30、缓存 $0.012、输出 $1.50。Muse Code 四档月费仍为 Everyday $5、High $15、Power $50、Maximum $200。","source":"Meta Model API 定价文档","url":"https://dev.meta.ai/docs/pricing-rate-limits"},
@@ -3224,7 +3226,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-10",
+  "checkedAt": "2026-12-11",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4796,6 +4798,11 @@ const PRICE_CHECKS = {
       "url": "https://ampcode.com/docs/model-selector",
       "evidence": "2026-12-10 读取 Amp 模型选择器文档。Staff Pick 仍是 Claude Opus 5.5。新增 Use Your Google AI Ultra plan：可在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。文档称 Google 提供约 30 天试点并希望延长。月度额度数字未公布，缓存前缀按较低比例计入，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。请求适用 Gemini API Unpaid Services Terms。页面没有新的 Amp 月费。",
       "checkedAt": "2026-12-10"
+    },
+    "official-mistral-pricing-20261211": {
+      "url": "https://mistral.ai/pricing/",
+      "evidence": "2026-12-11 定价页可见卡片：Free $0；Pro $14.99/月，不含税，价格组件折扣列表为空；Team $24.99/用户/月，不含税。页面结构化报价另列 Vibe Education，价格为 $0，说明为已验证学生、最长 12 个月。全文不再出现学生价 $5.99，也不再出现「normally」折扣句。未见年付总额。",
+      "checkedAt": "2026-12-11"
     }
   },
   "rows": {
@@ -5051,11 +5058,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0029": {
       "status": "changed",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-11",
       "sourceIds": [
-        "mistral-plans"
+        "official-mistral-pricing-20261211"
       ],
-      "reason": "与官方原币种标价核对；税费及地区实付以结账页为准。"
+      "reason": "Pro 月费仍为 $14.99。学生价不再是 $5.99/月；官网结构化报价改为 Vibe Education $0，仅限已验证学生，最长 12 个月。"
     },
     "plan:plan-0030": {
       "status": "changed",
