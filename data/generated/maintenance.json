@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-12",
-  "checkedThrough": "2026-12-11",
+  "checkedThrough": "2026-12-12",
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "4792600f7b2721cd24bc80238dfa2d3873b145731d810863b7b99a3c374ff700",
-    "history": "897268969600dc033a3df26ef784aa93e4bfb27304d3ace14d827a15db075c65",
+    "data": "a6399be758292a853f38f7b81ec7ee2e7e67807e15405ef93c5f47220e665380",
+    "history": "16f4df5ca915094dbb807db38791c57ea971fe6a077bcc0563979d91b22b3207",
     "calendar": "0076d544c479cdb493c4b4dfb06c4beab008a26af524dc98088f88e677a648ff"
   },
   "summary": {
@@ -145,12 +145,12 @@
       "kind": "plan",
       "vendor": "OpenAI",
       "name": "ChatGPT Plus",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -200,12 +200,12 @@
       "kind": "plan",
       "vendor": "OpenAI",
       "name": "ChatGPT Business",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -3094,12 +3094,12 @@
       "kind": "plan",
       "vendor": "Freebuff",
       "name": "Starter",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://freebuff.com/plans"
       ],
-      "ageDays": 7,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -3107,12 +3107,12 @@
       "kind": "plan",
       "vendor": "Freebuff",
       "name": "Plus",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://freebuff.com/plans"
       ],
-      "ageDays": 7,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -3120,12 +3120,12 @@
       "kind": "plan",
       "vendor": "Freebuff",
       "name": "Pro",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://freebuff.com/plans"
       ],
-      "ageDays": 7,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -4243,6 +4243,72 @@
       "plan": "ChatGPT Pro（$200）"
     },
     {
+      "changeId": "change-042fd0ed9ca3628206620b98",
+      "id": "plan-0010",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Plus",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://learn.chatgpt.com/docs/pricing.md"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "超额可购 credits top-up 或转 API 按量；无年付；ChatGPT Work 与 Codex 用量共享。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
+        "quota": "本地消息/5 小时（官方估算）：GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。"
+      },
+      "after": {
+        "note": "超额可购 credits top-up 或转 API 按量；无年付；ChatGPT Work 与 Codex 用量共享。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍。本档本地消息估算见额度栏，实际消耗随任务变化。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
+        "quota": "本地消息/5 小时（官方估算）：GPT-6.3 Astra 18-150、GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。"
+      },
+      "plan": "ChatGPT Plus"
+    },
+    {
+      "changeId": "change-05047dd0b25d7824c49a5dbf",
+      "id": "plan-0249",
+      "kind": "plan",
+      "vendor": "Freebuff",
+      "name": "Pro",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://freebuff.com/plans"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "年付总额 $560，折月 $46.67。页面写促销价是临时的，价格可能变化。常见问题写有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要本档。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "after": {
+        "note": "页面写促销价是临时的，价格可能变化。常见问题写有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要本档。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-1a4e018e22736900d900db8f",
+      "id": "plan-0248",
+      "kind": "plan",
+      "vendor": "Freebuff",
+      "name": "Plus",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://freebuff.com/plans"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。年付总额 $235，折月 $19.58。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "after": {
+        "note": "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "plan": "Plus"
+    },
+    {
       "changeId": "change-54392f8eb954a23d96f0ab45",
       "id": "plan-0095",
       "kind": "plan",
@@ -4265,6 +4331,27 @@
         "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。"
       },
       "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-560b1a8db6414517188b098b",
+      "id": "plan-0247",
+      "kind": "plan",
+      "vendor": "Freebuff",
+      "name": "Starter",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://freebuff.com/plans"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。年付总额 $75，折月 $6.25。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "after": {
+        "note": "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "plan": "Starter"
     },
     {
       "changeId": "change-839608c42f4c45f059af68ad",
@@ -4667,6 +4754,30 @@
         "note": "符合条件的 Enterprise 工作区可用 Astra 和 Sol Ultrafast；管理员须启用相应模型和速度权限。2026-12-11 起含 GPT-6.3 Astra。公告没有给出 Enterprise 相对 GPT-6.2 Astra 的用量倍数。"
       },
       "plan": "ChatGPT Enterprise"
+    },
+    {
+      "changeId": "change-eb49cddfa7b0488c6a4c72e7",
+      "id": "plan-0014",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Business",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://learn.chatgpt.com/docs/pricing.md"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "原 ChatGPT Team 计划已并入 Business；2+ 用户。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
+        "quota": "标准席位：本地消息/5 小时（官方估算）：GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。"
+      },
+      "after": {
+        "note": "原 ChatGPT Team 计划已并入 Business；2+ 用户。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍。本档本地消息估算见额度栏，实际消耗随任务变化。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
+        "quota": "标准席位：本地消息/5 小时（官方估算）：GPT-6.3 Astra 18-150、GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。"
+      },
+      "plan": "ChatGPT Business"
     },
     {
       "changeId": "change-773ff6b039719c2e7040980d",
@@ -12611,7 +12722,7 @@
     {
       "vendor": "Freebuff",
       "path": "feeds/freebuff-daa47b1f.xml",
-      "changes": 7
+      "changes": 10
     },
     {
       "vendor": "GitHub Copilot",
@@ -12666,7 +12777,7 @@
     {
       "vendor": "OpenAI",
       "path": "feeds/openai-8b7d1a31.xml",
-      "changes": 20
+      "changes": 22
     },
     {
       "vendor": "OpenCode (Anomaly/SST)",

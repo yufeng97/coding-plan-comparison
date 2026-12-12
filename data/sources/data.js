@@ -345,10 +345,10 @@ const PLANS = [
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0010", vendor: "OpenAI", plan: "ChatGPT Plus", cat: "official", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
-    quota: "本地消息/5 小时（官方估算）：GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。",
+    quota: "本地消息/5 小时（官方估算）：GPT-6.3 Astra 18-150、GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。",
     models: "GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
     tools: "Codex（Web/CLI/IDE/iOS）、云任务",
-    note: "超额可购 credits top-up 或转 API 按量；无年付；ChatGPT Work 与 Codex 用量共享。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
+    note: "超额可购 credits top-up 或转 API 按量；无年付；ChatGPT Work 与 Codex 用量共享。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍。本档本地消息估算见额度栏，实际消耗随任务变化。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0011", vendor: "OpenAI", plan: "ChatGPT Pro（$100）", cat: "official", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
     windowPeriod: "none",
@@ -372,10 +372,10 @@ const PLANS = [
     note: "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0014", vendor: "OpenAI", plan: "ChatGPT Business", cat: "team", region: "intl", priceM: 25, priceY: 20, cur: "USD", seat: true,
-    quota: "标准席位：本地消息/5 小时（官方估算）：GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。",
+    quota: "标准席位：本地消息/5 小时（官方估算）：GPT-6.3 Astra 18-150、GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。",
     models: "GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
     tools: "Codex（含 CLI/IDE）、SAML SSO、MFA",
-    note: "原 ChatGPT Team 计划已并入 Business；2+ 用户。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
+    note: "原 ChatGPT Team 计划已并入 Business；2+ 用户。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍。本档本地消息估算见额度栏，实际消耗随任务变化。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0015", vendor: "OpenAI", plan: "ChatGPT Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "flexible pricing：credits 按量，无固定限额",
@@ -1865,21 +1865,21 @@ const PLANS = [
     quota: "每日补充 50 小时，另有 30 小时月度赠送。未用完的每日小时不结转，未用完的月度赠送会在下次赠送时被替换。本地时区午夜重置。卡片在只用一种模型时写 DeepSeek V4.1 Flash 25 小时或 Flash Fast 16 小时。静态页默认展开的小时表写 Flash Fast 17 小时、Flash 25 小时、GPT-6 Luna 12 小时、Muse Spark 1.3 17 小时、Claude Haiku 5.5 8 小时、Muse Ember 8 小时；Promotional 分组为 GPT-6.1 Terra 1 小时、Flash Efficient 51 小时，Solar Pro 4、Solar Mini 4.5、Beam 1.0、Nemotron 3.5 Lightning、Glyph Cluster 为 Unlimited。Fast 的 16 小时与 17 小时是同一页两处原文。",
     models: "解锁 GPT-6 Luna、Muse Ember、Claude Haiku 5.5（100K 上下文）、以及免费目录中的 DeepSeek V4.1 Flash、Flash Fast、Flash Efficient、Solar Pro 4、Solar Mini 4.5、Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。",
     tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
-    note: "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。年付总额 $75，折月 $6.25。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
+    note: "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
     url: "https://freebuff.com/plans" },
   { id: "plan-0248", vendor: "Freebuff", plan: "Plus", cat: "tool", region: "intl", priceM: 25, priceY: 19.58, annualTotal: 235, cur: "USD", seat: false,
     windowPeriod: "unknown", quotaSharing: "unknown", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
     quota: "每日补充 80 小时，另有 50 小时月度赠送。未用完的每日小时不结转，未用完的月度赠送会在下次赠送时被替换。本地时区午夜重置。卡片在只用一种模型时写 DeepSeek V4.1 Flash 40 小时或 Flash Fast 26 小时。Plus 的逐模型小时表要切换按钮后才出现，静态页未展开。",
     models: "解锁 GPT-6 Luna、Muse Ember、Claude Haiku 5.5（100K 上下文）、以及免费目录中的 DeepSeek V4.1 Flash、Flash Fast、Flash Efficient、Solar Pro 4、Solar Mini 4.5、Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。",
     tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
-    note: "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。年付总额 $235，折月 $19.58。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
+    note: "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
     url: "https://freebuff.com/plans" },
   { id: "plan-0249", vendor: "Freebuff", plan: "Pro", cat: "tool", region: "intl", priceM: 60, priceY: 46.67, annualTotal: 560, cur: "USD", seat: false,
     windowPeriod: "unknown", quotaSharing: "unknown", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
     quota: "每日补充 130 小时，另有 100 小时月度赠送。未用完的每日小时不结转，未用完的月度赠送会在下次赠送时被替换。本地时区午夜重置。卡片在只用一种模型时写 DeepSeek V4.1 Flash 65 小时或 Flash Fast 43 小时。Pro 的逐模型小时表要切换按钮后才出现，静态页未展开。",
     models: "解锁 GPT-6 Luna、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5（100K 上下文）、GPT-6.1 Terra，以及免费目录中的 DeepSeek V4.1 Flash、Flash Fast、Flash Efficient、Solar Pro 4、Solar Mini 4.5、Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。",
     tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
-    note: "年付总额 $560，折月 $46.67。页面写促销价是临时的，价格可能变化。常见问题写有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要本档。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
+    note: "页面写促销价是临时的，价格可能变化。常见问题写有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要本档。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
     url: "https://freebuff.com/plans" },
   { id: "plan-0226", vendor: "Kimchi", plan: "Open source（BYOK）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, includedModelQuota: false, modelAccess: "byok", windowPeriod: "unknown", quotaSharing: "unknown",
@@ -2809,9 +2809,9 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
-  {"date":"2026-12-12","checked":true,"text":"核对火山引擎方舟 Coding Plan 概览：本次仅核对模型与额度规则。模型表现为 ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro/Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash 与 Economy、DeepSeek-V4 Flash/Pro、Kimi-K3.1-Pro、标注即将下线但未写日期的 Kimi-K3、Kimi-K2.8-Preview、Doubao-Embedding-Vision。概览不再列出 Doubao-Seed-Code 与 MiniMax。工具为 Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi。5 小时、每周一 00:00:00 与每订阅月第 1 日的窗口句子各出现两次，没有改窗口。指定模型活动不改刷新规则；可用量按活动页与 Agent Plan 的对应折扣期间比较，不把比较句写成新的套餐标价。","source":"火山引擎方舟 Coding Plan 概览与抵扣活动","url":"https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"},
+  {"date":"2026-12-12","checked":true,"text":"核对火山引擎方舟 Coding Plan 概览：本次仅核对模型与额度规则。模型表现为 ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro/Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash 与 Economy、DeepSeek-V4 Flash/Pro、Kimi-K3.1-Pro、标注即将下线但未写日期的 Kimi-K3、Kimi-K2.8-Preview、Doubao-Embedding-Vision。概览不再列出 Doubao-Seed-Code 与 MiniMax。工具为 Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi。额度按 5 小时、周一零点和订阅月首日零点刷新。指定模型活动只影响用量抵扣。","source":"火山引擎方舟 Coding Plan 概览与抵扣活动","url":"https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"},
   {"date":"2026-12-12","checked":true,"text":"核对 OpenCode Go 文档：月费仍为 Go $10、Go Plus $40、Go Teams 每成员 $20。新增 Gift Go，可一次性赠送 1、3、6 或 12 个月 Go，价格为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放。领取方不能处于 Go Plus、Go Teams 或发票账单。","source":"OpenCode Go 文档","url":"https://opencode.ai/v2/docs/console/go/"},
-  {"date":"2026-12-11","text":"OpenAI 发布 GPT-6.3 Astra，向 ChatGPT 与 Codex 的 Plus、Pro、Business、Edu 和 Enterprise 开放。Plus、Pro 与 Business 的用量为 GPT-6.2 Astra 的 3 倍，公告没有公布新的消息条数。API 模型 gpt-6.3-astra 每百万 tokens 为输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。Free 与 Go 未列入。Plus 与 Pro $100 的模型列表仍写 GPT-6.2 Astra，本次把新模型写在备注。","source":"OpenAI 官方发布","url":"https://openai.com/index/introducing-gpt-6-3-astra"},
+  {"date":"2026-12-11","text":"OpenAI 发布 GPT-6.3 Astra，向 ChatGPT 与 Codex 的 Plus、Pro、Business、Edu 和 Enterprise 开放。Plus、Pro 与 Business 的用量为 GPT-6.2 Astra 的 3 倍，公告没有公布新的消息条数。API 模型 gpt-6.3-astra 每百万 tokens 为输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。Free 与 Go 未列入。","source":"OpenAI 官方发布","url":"https://openai.com/index/introducing-gpt-6-3-astra"},
   {"date":"2026-12-11","text":"GitHub Copilot 一般可用 GPT-6.3 Astra，面向 Pro+、Max、Business 和 Enterprise，按提供方刊例价做按量计费，并逐步开放。更新日志没有把 Free 与 Pro 列入。各档月费未改。","source":"GitHub 官方更新日志","url":"https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/"},
   {"date":"2026-12-10","text":"GitHub Copilot 图像生成一般可用。Copilot Pro、Pro+、Business 与 Enterprise 可在 Visual Studio Code、Copilot app、CLI 和 github.com 的云端会话里描述并保存图片，模型为 GPT Image 2.5 Flare。费用与当次会话的对话模型分开计算，并计入 AI credits。更新日志没有写出单张图片消耗的 credits，也没有把 Free 或 Max 写入这句适用范围。各档月费未改。","source":"GitHub 官方更新日志","url":"https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/"},
   {"date":"2026-12-11","checked":true,"text":"核对 Mistral 定价页：Vibe Pro 仍为 $14.99/月，Team 仍为 $24.99/用户/月，均不含税。结构化报价中的 Vibe Education 为已验证学生 $0，最长 12 个月。页面不再列出学生价 $5.99/月。","source":"Mistral 官方定价页","url":"https://mistral.ai/pricing/"},
@@ -3231,7 +3231,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-11",
+  "checkedAt": "2026-12-12",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4833,6 +4833,21 @@ const PRICE_CHECKS = {
       "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-discount?lang=zh",
       "evidence": "活动只调整指定模型抵扣，不改变其他模型、Harness、额度刷新与使用限制。进行中：Auto 至 2027-03-31；glm-5.4 2026-11-25 至 2027-01-31，可用量与 Agent Plan 8 折活动期间相当；deepseek-v4.1-flash 2026-11-07 至 2027-01-31，11 月 25 日起与 3 折活动期间相当、此前与 3.5 折相当；deepseek-v4.1-flash-economy 长期与 5 折活动期间相当；kimi-k2.8-preview 长期与 6 折活动期间相当；kimi-k3.1-pro 2026-10-24 至 2027-01-31 与 5 折活动期间相当。另有一行长期、与 5 折活动期间相当，静态正文没有模型名。页面最近更新 2026.12.10 09:10:01。",
       "checkedAt": "2026-12-12"
+    },
+    "official-freebuff-plans-20261212": {
+      "url": "https://freebuff.com/plans",
+      "evidence": "定价页月付卡片与 FAQ 对应 Starter $8/月或 $75/年、Plus $25/月或 $235/年、Pro $60/月或 $560/年，有限访问时 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。",
+      "checkedAt": "2026-12-12"
+    },
+    "official-9282ec36a080b5645cbc": {
+      "url": "https://learn.chatgpt.com/docs/pricing.md",
+      "evidence": "name=\"Plus\"\n        subtitle=\"Power a few focused coding sessions each week.\"\n        price=\"$20\"\n        interval=\"/month\"; GPT-6.3 Astra 18-150, GPT-6.2 Astra 6-50, GPT-6.2 Sol 17-180, GPT-6 Astra 5-45, GPT-6.1 Sol 15-160, GPT-6.1 Terra 35-285, GPT-6 Sol 15-150, GPT-6 Luna 350-3,000",
+      "checkedAt": "2026-12-12"
+    },
+    "official-869d06a964d9d79dd35f": {
+      "url": "https://learn.chatgpt.com/docs/pricing.md",
+      "evidence": "USD 25/user/month billed monthly; GPT-6.3 Astra 18-150, GPT-6.2 Astra 6-50, GPT-6.2 Sol 17-180, GPT-6 Astra 5-45, GPT-6.1 Sol 15-160, GPT-6.1 Terra 35-285, GPT-6 Sol 15-150, GPT-6 Luna 350-3,000",
+      "checkedAt": "2026-12-12"
     }
   },
   "rows": {
@@ -4917,12 +4932,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0010": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-5eea70979042a26f71af",
-        "review-05acf220c53fc58a99"
+        "official-9282ec36a080b5645cbc"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "定价页同时列明月付金额和 GPT-6.3 Astra 的本地消息估算，补充每 5 小时 18–150 条的范围。仅适用于 Plus 与 Business 标准席位。"
     },
     "plan:plan-0011": {
       "status": "changed",
@@ -4956,12 +4970,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0014": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-7ad2bf86f5b40a384db3",
-        "review-05acf220c53fc58a99"
+        "official-869d06a964d9d79dd35f"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "定价页同时列明月付金额和 GPT-6.3 Astra 的本地消息估算，补充每 5 小时 18–150 条的范围。仅适用于 Plus 与 Business 标准席位。"
     },
     "plan:plan-0015": {
       "status": "changed",
@@ -7369,27 +7382,27 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0247": {
       "status": "changed",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-freebuff-plans-20261205"
+        "official-freebuff-plans-20261212"
       ],
-      "reason": "定价页新列出的 Starter。月费 $8，年付总额 $75。"
+      "reason": "复核常规月付卡片与年度总额，移除备注中的重复标价。金额以结构化的月费、年付总额和折月价为准。"
     },
     "plan:plan-0248": {
       "status": "changed",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-freebuff-plans-20261205"
+        "official-freebuff-plans-20261212"
       ],
-      "reason": "定价页新列出的 Plus。月费 $25，年付总额 $235。"
+      "reason": "复核常规月付卡片与年度总额，移除备注中的重复标价。金额以结构化的月费、年付总额和折月价为准。"
     },
     "plan:plan-0249": {
       "status": "changed",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-freebuff-plans-20261205"
+        "official-freebuff-plans-20261212"
       ],
-      "reason": "定价页新列出的 Pro。月费 $60，年付总额 $560。"
+      "reason": "复核常规月付卡片与年度总额，移除备注中的重复标价。金额以结构化的月费、年付总额和折月价为准。"
     }
   }
 };

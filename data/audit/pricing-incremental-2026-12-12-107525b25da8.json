@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-12-12",
+  "incremental": true,
+  "totals": {
+    "plans": 244,
+    "api": 48,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "official-freebuff-plans-20261212",
+      "url": "https://freebuff.com/plans",
+      "evidence": "定价页月付卡片与 FAQ 对应 Starter $8/月或 $75/年、Plus $25/月或 $235/年、Pro $60/月或 $560/年，有限访问时 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0247",
+      "vendor": "Freebuff",
+      "name": "Starter",
+      "status": "changed",
+      "checkedAt": "2026-12-12",
+      "sourceIds": [
+        "official-freebuff-plans-20261212"
+      ],
+      "reason": "复核常规月付卡片与年度总额，移除备注中的重复标价。金额以结构化的月费、年付总额和折月价为准。",
+      "old": {
+        "note": "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。年付总额 $75，折月 $6.25。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "patch": {
+        "note": "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "current": {
+        "vendor": "Freebuff",
+        "plan": "Starter",
+        "priceM": 8,
+        "priceY": 6.25,
+        "annualTotal": 75,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0248",
+      "vendor": "Freebuff",
+      "name": "Plus",
+      "status": "changed",
+      "checkedAt": "2026-12-12",
+      "sourceIds": [
+        "official-freebuff-plans-20261212"
+      ],
+      "reason": "复核常规月付卡片与年度总额，移除备注中的重复标价。金额以结构化的月费、年付总额和折月价为准。",
+      "old": {
+        "note": "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。年付总额 $235，折月 $19.58。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "patch": {
+        "note": "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "current": {
+        "vendor": "Freebuff",
+        "plan": "Plus",
+        "priceM": 25,
+        "priceY": 19.58,
+        "annualTotal": 235,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0249",
+      "vendor": "Freebuff",
+      "name": "Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-12",
+      "sourceIds": [
+        "official-freebuff-plans-20261212"
+      ],
+      "reason": "复核常规月付卡片与年度总额，移除备注中的重复标价。金额以结构化的月费、年付总额和折月价为准。",
+      "old": {
+        "note": "年付总额 $560，折月 $46.67。页面写促销价是临时的，价格可能变化。常见问题写有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要本档。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "patch": {
+        "note": "页面写促销价是临时的，价格可能变化。常见问题写有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要本档。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。"
+      },
+      "current": {
+        "vendor": "Freebuff",
+        "plan": "Pro",
+        "priceM": 60,
+        "priceY": 46.67,
+        "annualTotal": 560,
+        "cur": "USD",
+        "seat": false
+      }
+    }
+  ]
+}
