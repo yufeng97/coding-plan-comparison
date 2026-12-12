@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-10 每日巡检
+
+- OpenCode Go 与 Go Plus 的月费仍为 10 美元和 40 美元。官网新增 3、6、12 个月预付：Go 为 28.50 / 55.50 / 108 美元，Go Plus 为 114 / 222 / 432 美元。12 个月分别折合每月 9 美元和 36 美元，额度仍按月重置。印度的 6 个月或 12 个月 Go Plus 在含税超过 UPI AutoPay 15000 印度卢比时一次付清且不自动续费。[OpenCode Go 文档](https://opencode.ai/docs/console/go/)
+- OpenCode Go Teams 月费仍为每名成员 20 美元，但现从 1 名成员起售。中途加入的成员收取 20 美元并获得完整月度额度。文档已不再写至少 2 人，也不再写 2 席最低 40 美元已含下一位。
+- Google 宣布自 2026-12-09 至 2027-01-09，个人 Google AI Ultra 可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite。额度数字未公布，且不占用 Antigravity、Gemini 应用和 AI Studio 的原有限额。Pro 与 Plus 不在本次范围内。各档月费未改。[Google 官方博客](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
+
 ## 2026-12-09 每日巡检
 
 - Meta Model API 公布 Muse Ember 1.1（muse-ember-1.1）自 2026-12-08 起至太平洋时间 2026-12-15 23:59 免费，限额 150 RPM 与 3,000,000 TPM。其后 Standard 价为每百万 tokens 输入 $0.07、缓存 $0.002、输出 $0.35。Muse Ember 1.0 不超过 200K 输入时为 $0.10 / $0.004 / $0.50，超过则整段按 $0.30 / $0.012 / $1.50。Muse Code 四档月费仍为 $5 / $15 / $50 / $200。增量同步不能新增 API 行，牌价写在动态。[定价文档](https://dev.meta.ai/docs/pricing-rate-limits)
