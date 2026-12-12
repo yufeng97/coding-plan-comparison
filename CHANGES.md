@@ -2,6 +2,11 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-05 每日巡检
+
+- Freebuff 定价页公开三档可选付费方案：Starter 每月 $8 或每年 $75，Plus 每月 $25 或每年 $235，Pro 每月 $60 或每年 $560。免费档仍为 $0，页面写每日补充 30 小时。首页和 README 仍写无限使用、没有月度上限。有限访问的小时数未在静态页公布。[定价页](https://freebuff.com/plans)
+- MiniMax Token Plan 停售说明写明旧档支持 M4，升级路径加入 Scale。月费仍为 ¥49 / ¥119 / ¥469。M Plan 各档人民币月费未逐档标出，未新增套餐。[停售说明](https://platform.minimax.cn/docs/m-plan/token-plan-notice.md)
+
 ## 2026-12-04 每日巡检
 
 - OpenCode Go 模型接口新增 GLM-5.4 与 MiniMax M4。二者与 Gemini 4 Argon 的月度美元上限现为 Go 15、Go Plus 60、Go Teams 20。月费仍为 $10 / $40 / 每成员 $20。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。四个既有示例模型的上限未改。

@@ -297,6 +297,13 @@
       "authority": "official"
     },
     {
+      "id": "freebuff-plans",
+      "name": "Freebuff 官方定价页",
+      "kind": "page",
+      "url": "https://freebuff.com/plans",
+      "authority": "official"
+    },
+    {
       "id": "kimchi-pricing",
       "name": "Kimchi 官方定价",
       "kind": "page",

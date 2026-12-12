@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.68;
 const RATE_INR_CNY = 6.6806 / 92.42;
 
 const META = {
-  updated: "2026-12-04",
+  updated: "2026-12-05",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-11",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=CNY,INR",
@@ -1512,23 +1512,23 @@ const PLANS = [
   { id: "plan-0164", vendor: "MiniMax", plan: "Token Plan Plus（老用户续费）", cat: "official", region: "cn", priceM: 49, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "5 小时固定窗口 + 周窗口（Token 计量，具体数值以控制台为准；第三方估算约 6 亿+ tokens/月，按 MiniMax-M3 计）",
-    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。",
+    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
     tools: "OpenClaw、Claude Code、Cursor、TRAE、Roo Code、Kilo Code、Cline、Codex CLI、OpenCode 等",
-    note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Go、Explore 或 Build，升级后不能切回。",
+    note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Go、Explore、Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。",
     url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
   { id: "plan-0165", fieldRefs: {"tools":"plan-0164"}, vendor: "MiniMax", plan: "Token Plan Max（老用户续费）", cat: "official", region: "cn", priceM: 119, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "5 小时固定窗口 + 周窗口（约 4–5 个并发 Agent；第三方估算约 18 亿+ tokens/月，按 MiniMax-M3 计）",
-    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。",
+    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
     tools: "同 Plus 档",
-    note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Explore 或 Build，升级后不能切回。",
+    note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Explore、Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。",
     url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
   { id: "plan-0166", fieldRefs: {"tools":"plan-0164"}, vendor: "MiniMax", plan: "Token Plan Ultra（老用户续费）", cat: "official", region: "cn", priceM: 469, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "5 小时固定窗口 + 周窗口（约 6–7 个并发 Agent；第三方估算约 71 亿+ tokens/月，按 MiniMax-M3 计）",
-    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。",
+    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
     tools: "同 Plus 档",
-    note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Build，升级后不能切回。",
+    note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。",
     url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
 
   /* ---- 小米 MiMo Token Plan（官方产品名是 Token Plan，不是 Coding Plan） ---- */
@@ -1855,11 +1855,32 @@ const PLANS = [
 
   { id: "plan-0225", vendor: "Freebuff", plan: "Free（广告支持）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "unknown", quotaSharing: "unknown",
-    quota: "有限访问地区每日 5 小时，VPN 或代理每日 4 小时；实验模型不扣小时。1 小时 = 5 Freebucks。",
-    models: "有限与完整访问均含 DeepSeek V4.1 Flash、Flash Slow、Flash Fast，Solar Mini 4、Solar Pro 4，以及不扣小时的 Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。付费档另含 GPT-6 Luna（较新账户可能需要付费）、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5（100K 上下文）和 GPT-6.1 Terra（每天两场）。README 写明已从目录移除 GLM 5.3 Flash、MiMo 2.6 Pro、GPT-6.1 Sol、Gemini 4 Argon、Gemini 3.8 Flash 与 MiMo v2.6 Flash Fast。付费档金额未公布。",
+    quota: "定价页免费档写每日补充 30 小时，本地时区午夜重置。只用一种模型时，卡片列出 DeepSeek V4.1 Flash 15 小时或 Flash Fast 10 小时。首页仍写 Unlimited usage，README 写没有月度上限。有限访问或 VPN 的每日小时数未在静态页面公布。",
+    models: "完整访问与有限访问的主目录含 DeepSeek V4.1 Flash、Flash Fast、Flash Efficient，Solar Pro 4、Solar Mini 4.5，以及 Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。付费档另含 GPT-6 Luna、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5（100K 上下文）和 GPT-6.1 Terra。",
     tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
-    note: "含模型费用，无需 API key；连接外部 Claude Code/Codex 账户的模型另由原订阅承担。官方 README 说明消息/轨迹/文件可能用于广告个性化，带训练标记模型另有内容使用条件。隐私页 10-13 更新版本原定于 11-12 生效，最新条款与额度以实际地区/客户端为准。2026-12-02 核对 README：首页仍写 100% free 与 Unlimited usage，有限访问额度仍以每日 5 小时、VPN 或代理 4 小时为准。",
-    url: "https://freebuff.com/" },
+    note: "含模型费用，无需 API key。2026-12-05 定价页公开可选付费档，免费档仍为 $0。页面写促销价是临时的，价格和额度可能变化，并有公平使用限制。展示小时数针对完整访问，登录后以账户为准。首页和 README 仍写无限使用、没有月度上限，与定价页的每日小时数并存。连接外部 Claude Code、Codex 或自备 Key 的模型另由原账户承担。2026-11-03 前创建的账户在所列模型下线前保留其他模型。消息、轨迹与文件可能用于广告个性化，使用前请核对隐私条款。",
+    url: "https://freebuff.com/plans" },
+  { id: "plan-0247", vendor: "Freebuff", plan: "Starter", cat: "tool", region: "intl", priceM: 8, priceY: 6.25, annualTotal: 75, cur: "USD", seat: false,
+    windowPeriod: "unknown", quotaSharing: "unknown", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
+    quota: "每日补充 50 小时，另有 30 小时月度赠送。未用完的每日小时不结转，未用完的月度赠送会在下次赠送时被替换。本地时区午夜重置。卡片在只用一种模型时写 DeepSeek V4.1 Flash 25 小时或 Flash Fast 16 小时。静态页默认展开的小时表写 Flash Fast 17 小时、Flash 25 小时、GPT-6 Luna 12 小时、Muse Spark 1.3 17 小时、Claude Haiku 5.5 8 小时、Muse Ember 8 小时；Promotional 分组为 GPT-6.1 Terra 1 小时、Flash Efficient 51 小时，Solar Pro 4、Solar Mini 4.5、Beam 1.0、Nemotron 3.5 Lightning、Glyph Cluster 为 Unlimited。Fast 的 16 小时与 17 小时是同一页两处原文。",
+    models: "解锁 GPT-6 Luna、Muse Ember、Claude Haiku 5.5（100K 上下文）、以及免费目录中的 DeepSeek V4.1 Flash、Flash Fast、Flash Efficient、Solar Pro 4、Solar Mini 4.5、Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。",
+    tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
+    note: "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。年付总额 $75，折月 $6.25。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
+    url: "https://freebuff.com/plans" },
+  { id: "plan-0248", vendor: "Freebuff", plan: "Plus", cat: "tool", region: "intl", priceM: 25, priceY: 19.58, annualTotal: 235, cur: "USD", seat: false,
+    windowPeriod: "unknown", quotaSharing: "unknown", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
+    quota: "每日补充 80 小时，另有 50 小时月度赠送。未用完的每日小时不结转，未用完的月度赠送会在下次赠送时被替换。本地时区午夜重置。卡片在只用一种模型时写 DeepSeek V4.1 Flash 40 小时或 Flash Fast 26 小时。Plus 的逐模型小时表要切换按钮后才出现，静态页未展开。",
+    models: "解锁 GPT-6 Luna、Muse Ember、Claude Haiku 5.5（100K 上下文）、以及免费目录中的 DeepSeek V4.1 Flash、Flash Fast、Flash Efficient、Solar Pro 4、Solar Mini 4.5、Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。",
+    tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
+    note: "完整访问时还可使用 Muse Spark 1.3 与 GPT-6.1 Terra。年付总额 $235，折月 $19.58。页面写促销价是临时的，价格可能变化。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
+    url: "https://freebuff.com/plans" },
+  { id: "plan-0249", vendor: "Freebuff", plan: "Pro", cat: "tool", region: "intl", priceM: 60, priceY: 46.67, annualTotal: 560, cur: "USD", seat: false,
+    windowPeriod: "unknown", quotaSharing: "unknown", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
+    quota: "每日补充 130 小时，另有 100 小时月度赠送。未用完的每日小时不结转，未用完的月度赠送会在下次赠送时被替换。本地时区午夜重置。卡片在只用一种模型时写 DeepSeek V4.1 Flash 65 小时或 Flash Fast 43 小时。Pro 的逐模型小时表要切换按钮后才出现，静态页未展开。",
+    models: "解锁 GPT-6 Luna、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5（100K 上下文）、GPT-6.1 Terra，以及免费目录中的 DeepSeek V4.1 Flash、Flash Fast、Flash Efficient、Solar Pro 4、Solar Mini 4.5、Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。",
+    tools: "Freebuff CLI、桌面（macOS/Windows/Linux）、Cloud GitHub 仓库编程",
+    note: "年付总额 $560，折月 $46.67。页面写促销价是临时的，价格可能变化。常见问题写有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要本档。2026-11-08 23:59（太平洋时间）前购买并持续订阅的账户保留当时的每日小时和月度赠送。月付取消立即结束且不按比例退款；年付取消后可用到已付年度结束。",
+    url: "https://freebuff.com/plans" },
   { id: "plan-0226", vendor: "Kimchi", plan: "Open source（BYOK）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, includedModelQuota: false, modelAccess: "byok", windowPeriod: "unknown", quotaSharing: "unknown",
     quota: "开源 CLI 软件免费；不包含托管推理，模型/API 与运行环境费用另计",
@@ -2788,6 +2809,8 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-05","checked":true,"text":"核对 Freebuff 定价页：免费档仍为 $0，页面写每日补充 30 小时。新列出 Starter 每月 $8 或每年 $75、Plus 每月 $25 或每年 $235、Pro 每月 $60 或每年 $560。首页和 README 仍写无限使用、没有月度上限。有限访问的每日小时数未在静态页公布。页面写促销价是临时的，价格可能变化。","source":"Freebuff 定价页 / README / 首页","url":"https://freebuff.com/plans"},
+  {"date":"2026-12-05","checked":true,"text":"核对 MiniMax Token Plan 停售说明：旧档支持 M4 与 M3.1 Flash，不含 H3 视频。Plus 可升级到 Go、Explore、Build 或 Scale，Max 可升级到 Explore、Build 或 Scale，Ultra 可升级到 Build 或 Scale。月费仍为 ¥49 / ¥119 / ¥469。M Plan 各档人民币月费仍未逐档标出，未新增套餐。","source":"MiniMax Token Plan 停售说明","url":"https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"},
   {"date":"2026-12-04","checked":true,"text":"核对 OpenCode Go 模型接口：新增 GLM-5.4 与 MiniMax M4（接口发布日 2026-12-03）。二者与 Gemini 4 Argon 的月度美元上限均为 Go 15、Go Plus 60、Go Teams 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。月费仍为 $10 / $40 / 每成员 $20。已验证客户端新增 MiMo Code。","source":"OpenCode Go 文档与模型接口","url":"https://opencode.ai/inference/go/v1/models"},
   {"date":"2026-12-04","checked":true,"text":"核对 Kimchi 价目表：deepseek-v4.1-flash 已不在列表。deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。Coder 仍为 $20/月含 $25 credits，Teams 仍为 $35/席/月。外部转发费仍为 $0.20 / $0.02 / $0.30。Workspaces 没有公开金额。","source":"Kimchi 模型价目与定价页","url":"https://docs.kimchi.dev/docs/model-apis-pricing"},
   {"date":"2026-12-04","checked":true,"text":"核对 MiniMax：停售通知的对照表写明 Token Plan 支持语言模型 M4，已购套餐可继续使用最新模型。M Plan 概览列出 Go、Explore、Build、Scale，语言模型为 M4 与 M3.1 Flash，相对用量约为 Go 的 3 倍、12 倍、33 倍。通知写订阅价格与语言模型额度保持不变，但没有逐档人民币月费，因此不新增套餐，Token Plan 月费仍为 ¥49 / ¥119 / ¥469。","source":"MiniMax Token Plan 停售通知 / M Plan 概览","url":"https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"},
@@ -2919,6 +2942,7 @@ const DYNAMICS = [
 const SOURCES = [
   { group: "Freebuff", urls: [
     "https://freebuff.com/",
+    "https://freebuff.com/plans",
     "https://github.com/CodebuffAI/freebuff",
     "https://freebuff.com/privacy-policy",
   ]},
@@ -3155,7 +3179,7 @@ const SOURCES = [
 /* 未能完全核实 / 存在不确定性的项（页脚展示） */
 /** @type {string[]} */
 const UNCERTAIN = [
-  "Freebuff 的模型池与 Freebucks 因地区和客户端而异；旧发布文章、生成式 FAQ 与当前官方 README 的额度不同，不承诺全地区无限量，也未确认中国大陆属于 full access。数据使用说明据当前 README；隐私页 10-13 更新版本将于 11-12 生效，不能作为当前已生效政策。",
+  "Freebuff 定价页列出免费档每日 30 小时和三档付费月费，首页与 README 仍写无限使用、没有月度上限。有限访问或 VPN 的每日小时数要登录后确认。页面写价格可能变化，促销价是临时的。未确认中国大陆属于完整访问。",
   "Kimchi Teams 的 $45 月 credits 是否按席位累计未说明，不能乘席位折算；企业档模型费按合同。HumanLayer 软件 sessions 不等于模型推理额度，三档均需自备账户/API。新收录三家的年付价及中国大陆购买资格未核实。",
   "Amp Megawatt 正文的 agent 用量与定价卡片的自备模型文案存在差异，未推算固定 tokens；连接外部 ChatGPT/Claude 不会新增原订阅额度，Claude 仅覆盖 Claude Code 模式。OpenCode 的可用模型取决于工作区地区与隐私设置，具体训练及保留条款见各模型的官方说明。",
   "价格逐条核查状态、核查日期与官网链接见来源栏；待核实历史价不参与推荐和排行，未列年付价不等于厂商不存在年付方案。",
@@ -3195,7 +3219,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-05",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4722,6 +4746,26 @@ const PRICE_CHECKS = {
       "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
       "evidence": "12 月 3 日更新的博文限定在 AutoClaw 中使用有每周额度的 GLM Coding Plan，GLM-5.4 额度为 GLM-5.3 的 1.5 倍。未公布新月费。",
       "checkedAt": "2026-12-04"
+    },
+    "official-freebuff-plans-20261205": {
+      "url": "https://freebuff.com/plans",
+      "evidence": "2026-12-05 静态定价页：Free $0，每日补充 30 小时，卡片写只用 DeepSeek V4.1 Flash 为 15 小时或 Flash Fast 为 10 小时。Starter 每月 $8 或每年 $75，每日 50 小时加 30 小时月度赠送；卡片写 Flash 25 小时或 Fast 16 小时，默认展开的模型表写 Fast 17 小时。Plus 每月 $25 或每年 $235，每日 80 小时加 50 小时月度赠送，卡片写 Flash 40 小时或 Fast 26 小时。Pro 每月 $60 或每年 $560，每日 130 小时加 100 小时月度赠送，卡片写 Flash 65 小时或 Fast 43 小时。页内写促销价是临时的、价格可能变化，展示额度针对完整访问。有限访问下 Muse Spark 1.3 与 GPT-6.1 Terra 需要 Pro。Plus 与 Pro 的逐模型小时表要切换按钮，静态页未展开。",
+      "checkedAt": "2026-12-05"
+    },
+    "official-freebuff-readme-20261205": {
+      "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
+      "evidence": "2026-12-05 README 不再写每日 5 小时、VPN 4 小时或 1 小时 = 5 Freebucks。主目录为 DeepSeek V4.1 Flash、Flash Fast、Flash Efficient，Solar Pro 4、Solar Mini 4.5，以及 Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning。GPT-6 Luna、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5 与 GPT-6.1 Terra 写成可选付费档。正文写完全免费、没有月度上限，其他地区或 VPN 为有限模式，但没有写出有限模式的小时数。",
+      "checkedAt": "2026-12-05"
+    },
+    "official-freebuff-home-20261205": {
+      "url": "https://freebuff.com/",
+      "evidence": "2026-12-05 首页仍写 Unlimited usage, funded by ads，没有列出付费档金额。",
+      "checkedAt": "2026-12-05"
+    },
+    "official-minimax-token-notice-20261205": {
+      "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
+      "evidence": "2026-12-05 停售说明：Token Plan 支持语言模型 M4 与 M3.1 Flash、图片 H3 Image，不含 H3 视频。升级目标为 Plus → Go、Explore、Build、Scale；Max → Explore、Build、Scale；Ultra → Build、Scale。月费未在该页改写。M Plan 各档人民币月费仍未逐档标出。",
+      "checkedAt": "2026-12-05"
     }
   },
   "rows": {
@@ -6985,12 +7029,13 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0225": {
       "status": "changed",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-05",
       "sourceIds": [
-        "official-freebuff-readme-20261202",
-        "official-freebuff-home-20261202"
+        "official-freebuff-plans-20261205",
+        "official-freebuff-readme-20261205",
+        "official-freebuff-home-20261205"
       ],
-      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
+      "reason": "定价页写出免费档每日 30 小时，README 不再写 5 小时与 4 小时。月费仍为 $0。首页仍写无限使用。"
     },
     "plan:plan-0226": {
       "status": "verified",
@@ -7256,6 +7301,30 @@ const PRICE_CHECKS = {
         "review-51fce98b871891c8fd"
       ],
       "reason": "官网逐项核对。"
+    },
+    "plan:plan-0247": {
+      "status": "changed",
+      "checkedAt": "2026-12-05",
+      "sourceIds": [
+        "official-freebuff-plans-20261205"
+      ],
+      "reason": "定价页新列出的 Starter。月费 $8，年付总额 $75。"
+    },
+    "plan:plan-0248": {
+      "status": "changed",
+      "checkedAt": "2026-12-05",
+      "sourceIds": [
+        "official-freebuff-plans-20261205"
+      ],
+      "reason": "定价页新列出的 Plus。月费 $25，年付总额 $235。"
+    },
+    "plan:plan-0249": {
+      "status": "changed",
+      "checkedAt": "2026-12-05",
+      "sourceIds": [
+        "official-freebuff-plans-20261205"
+      ],
+      "reason": "定价页新列出的 Pro。月费 $60，年付总额 $560。"
     }
   }
 };
