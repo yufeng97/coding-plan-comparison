@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.68;
 const RATE_INR_CNY = 6.6806 / 92.42;
 
 const META = {
-  updated: "2026-12-03",
+  updated: "2026-12-04",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-11",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=CNY,INR",
@@ -574,21 +574,21 @@ const PLANS = [
     quota: "2,000 credits/5 小时，10,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 72–146 百万 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "Claude Code、Cline、OpenCode、Goose（Anthropic 兼容端点）",
-    note: "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+    note: "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://z.ai/subscribe" },
   { id: "plan-0032", vendor: "Z.ai", plan: "GLM Coding V3 Pro", cat: "official", region: "intl", priceM: 80, priceY: 56, annualTotal: 672, cur: "USD", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "12,000 credits/5 小时，60,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 440–870 百万 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "Claude Code、Cline、OpenCode、Goose",
-    note: "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+    note: "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://z.ai/subscribe" },
   { id: "plan-0033", vendor: "Z.ai", plan: "GLM Coding V3 Max", cat: "official", region: "intl", priceM: 168, priceY: 117.6, annualTotal: 1411.2, cur: "USD", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "28,000 credits/5 小时，140,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 1,014–2,028 百万 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "Claude Code、Cline、OpenCode、Goose",
-    note: "当前月付 $168，季付 $403.2，年付 $1411.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+    note: "当前月付 $168，季付 $403.2，年付 $1411.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://z.ai/subscribe" },
 
   /* ---- Z.ai V1/V2（历史版本） ---- */
@@ -611,21 +611,21 @@ const PLANS = [
     quota: "约 80 prompts/5h + 约 400 prompts/周；高峰 3x/非高峰 2x 抵扣",
     models: "GLM-5 系列",
     tools: "Claude Code",
-    note: "2026-02-12 上线（2-4 月间从 $3→$10→$18 多次调价）；V2 老用户可续订/升档",
+    note: "2026-02-12 上线（2-4 月间从 $3→$10→$18 多次调价）；V2 老用户可续订/升档。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://docs.z.ai/devpack/notice/usage-revision.md" },
   { id: "plan-0037", vendor: "Z.ai", plan: "GLM Coding V2 Pro（老用户续费）", cat: "official", region: "intl", priceM: 72, priceY: null, cur: "USD", seat: false, renewalOnly: true,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "约 400 prompts/5h + 约 2,000 prompts/周",
     models: "GLM-5 系列",
     tools: "Claude Code",
-    note: "同上",
+    note: "同上。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://docs.z.ai/devpack/notice/usage-revision.md" },
   { id: "plan-0038", vendor: "Z.ai", plan: "GLM Coding V2 Max（老用户续费）", cat: "official", region: "intl", priceM: 160, priceY: null, cur: "USD", seat: false, renewalOnly: true,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "约 1,600 prompts/5h + 约 8,000 prompts/周",
     models: "GLM-5 系列",
     tools: "Claude Code",
-    note: "同上",
+    note: "同上。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://docs.z.ai/devpack/notice/usage-revision.md" },
 
   /* ---- OpenCode（开源终端 AI 编程 agent） ---- */
@@ -638,9 +638,9 @@ const PLANS = [
   { id: "plan-0040", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go", cat: "tool", region: "intl", priceM: 10, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
-    models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
-    tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-03 复核：模型接口里 Gemini 4 Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。文档仍写五折适用于 2026-11-30 之前，且没有写出其后的上限。接口现报的月度美元上限依次为 15、60 与 20 美元，按接口原文记录，不按五折推算。本档为 15 美元。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.4、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M4、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
+    tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes、MiMo Code 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。数据保留期 55 天。Muse Spark Contributor 与 Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
   { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "私有化/自有 LLM 网关场景不按 token 收费",
@@ -972,14 +972,14 @@ const PLANS = [
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-03 复核：模型接口里 Gemini 4 Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。文档仍写五折适用于 2026-11-30 之前，且没有写出其后的上限。接口现报的月度美元上限依次为 15、60 与 20 美元，按接口原文记录，不按五折推算。本档为 60 美元。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。数据保留期 55 天。Muse Spark Contributor 与 Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
   { id: "plan-0240", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Teams", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
     windowPeriod: "5h", quotaSharing: "separate", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
     quota: "至少 2 席，每名成员的付费模型共享该成员的月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $205、GLM-5.3 Flash $65、DeepSeek V4.1 Flash $105、Kimi K3 $20。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。2026-12-03 复核：模型接口里 Gemini 4 Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。文档仍写五折适用于 2026-11-30 之前，且没有写出其后的上限。接口现报的月度美元上限依次为 15、60 与 20 美元，按接口原文记录，不按五折推算。本档为 20 美元。",
+    note: "至少 2 席，为每名成员单独计算使用上限。购买者可在工作区管理额外用量。 2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入的成员收取 $20 并获得完整月度额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。",
     url: "https://opencode.ai/docs/console/go/" },
 
   /* ---------- 第三方工具订阅 · 国际 ---------- */
@@ -1512,21 +1512,21 @@ const PLANS = [
   { id: "plan-0164", vendor: "MiniMax", plan: "Token Plan Plus（老用户续费）", cat: "official", region: "cn", priceM: 49, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "5 小时固定窗口 + 周窗口（Token 计量，具体数值以控制台为准；第三方估算约 6 亿+ tokens/月，按 MiniMax-M3 计）",
-    models: "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。",
+    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。",
     tools: "OpenClaw、Claude Code、Cursor、TRAE、Roo Code、Kilo Code、Cline、Codex CLI、OpenCode 等",
     note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Go、Explore 或 Build，升级后不能切回。",
     url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
   { id: "plan-0165", fieldRefs: {"tools":"plan-0164"}, vendor: "MiniMax", plan: "Token Plan Max（老用户续费）", cat: "official", region: "cn", priceM: 119, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "5 小时固定窗口 + 周窗口（约 4–5 个并发 Agent；第三方估算约 18 亿+ tokens/月，按 MiniMax-M3 计）",
-    models: "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。",
+    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。",
     tools: "同 Plus 档",
     note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Explore 或 Build，升级后不能切回。",
     url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
   { id: "plan-0166", fieldRefs: {"tools":"plan-0164"}, vendor: "MiniMax", plan: "Token Plan Ultra（老用户续费）", cat: "official", region: "cn", priceM: 469, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "5 小时固定窗口 + 周窗口（约 6–7 个并发 Agent；第三方估算约 71 亿+ tokens/月，按 MiniMax-M3 计）",
-    models: "文本 M3.1 Flash、图片 H3 Image；旧 Token Plan 不含 H3 视频生成。",
+    models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频。停售通知写明已购 Token Plan 可继续使用最新模型。",
     tools: "同 Plus 档",
     note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Build，升级后不能切回。",
     url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
@@ -1870,23 +1870,23 @@ const PLANS = [
   { id: "plan-0227", vendor: "Kimchi", plan: "Coder", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "month", quotaSharing: "unknown",
     quota: "每月含 $25 模型 credits；最多 3 席位、1 个团队。",
-    models: "Kimchi 托管模型含 GLM-5.3、DeepSeek V4.1 Flash、Kimi、MiniMax 与 Muse Spark。外部提供商的模型按其牌价另加转发费。",
+    models: "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
     tools: "Kimchi CLI coding agent、Inference API",
-    note: "2026-12-03 模型价目表已不再列出 deepseek-v4.1-flash，也没有它的停服提示；替代型号 deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写将于 2026-12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。同页另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）和 ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为输入 $0.20、缓存 $0.02、输出 $0.30。Coder 仍为 $20/月含 $25 credits，Teams 仍为 $35/席/月，Code Review 仍为 $25/用户/月。",
+    note: "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。订阅月费未改。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0228", vendor: "Kimchi", plan: "Teams", cat: "team", region: "intl", priceM: 35, priceY: null, cur: "USD", seat: true,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "month", quotaSharing: "unknown",
     quota: "包含 Coder 权益；官网未单列 Teams 的月度 credits 或逐席发放规则。最多 25 席位，团队数不限。",
-    models: "Kimchi 托管模型含 GLM-5.3、DeepSeek V4.1 Flash、Kimi、MiniMax 与 Muse Spark。外部提供商的模型按其牌价另加转发费。",
+    models: "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
     tools: "Kimchi CLI、Studio、Inference API、团队预算与 RBAC",
-    note: "2026-12-03 模型价目表已不再列出 deepseek-v4.1-flash，也没有它的停服提示；替代型号 deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写将于 2026-12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。同页另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）和 ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为输入 $0.20、缓存 $0.02、输出 $0.30。Coder 仍为 $20/月含 $25 credits，Teams 仍为 $35/席/月，Code Review 仍为 $25/用户/月。",
+    note: "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。席位月费未改。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0229", vendor: "Kimchi", plan: "Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, windowPeriod: "unknown", quotaSharing: "unknown",
     quota: "定制用量价格与批量折扣；不限席位和队；实际模型额度按合同",
     models: "Kimchi 托管或企业自托管模型，实际型号和额度按合同",
     tools: "Kimchi 企业编码平台、VPC 自托管选项、专属支持",
-    note: "2026-12-03 模型价目表已不再列出 deepseek-v4.1-flash，也没有它的停服提示；替代型号 deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写将于 2026-12-17 停止服务，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。同页另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）和 ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为输入 $0.20、缓存 $0.02、输出 $0.30。Coder 仍为 $20/月含 $25 credits，Teams 仍为 $35/席/月，Code Review 仍为 $25/用户/月。",
+    note: "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。Enterprise 仍为定制价。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0242", vendor: "Kimchi", plan: "Code Review（附加项）", cat: "tool", region: "intl", priceM: 25, priceY: null, cur: "USD", seat: true,
     codingSurface: true, ownClient: false, includedModelQuota: false, windowPeriod: "month",
@@ -2788,6 +2788,11 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-04","checked":true,"text":"核对 OpenCode Go 模型接口：新增 GLM-5.4 与 MiniMax M4（接口发布日 2026-12-03）。二者与 Gemini 4 Argon 的月度美元上限均为 Go 15、Go Plus 60、Go Teams 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。月费仍为 $10 / $40 / 每成员 $20。已验证客户端新增 MiMo Code。","source":"OpenCode Go 文档与模型接口","url":"https://opencode.ai/inference/go/v1/models"},
+  {"date":"2026-12-04","checked":true,"text":"核对 Kimchi 价目表：deepseek-v4.1-flash 已不在列表。deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。Coder 仍为 $20/月含 $25 credits，Teams 仍为 $35/席/月。外部转发费仍为 $0.20 / $0.02 / $0.30。Workspaces 没有公开金额。","source":"Kimchi 模型价目与定价页","url":"https://docs.kimchi.dev/docs/model-apis-pricing"},
+  {"date":"2026-12-04","checked":true,"text":"核对 MiniMax：停售通知的对照表写明 Token Plan 支持语言模型 M4，已购套餐可继续使用最新模型。M Plan 概览列出 Go、Explore、Build、Scale，语言模型为 M4 与 M3.1 Flash，相对用量约为 Go 的 3 倍、12 倍、33 倍。通知写订阅价格与语言模型额度保持不变，但没有逐档人民币月费，因此不新增套餐，Token Plan 月费仍为 ¥49 / ¥119 / ¥469。","source":"MiniMax Token Plan 停售通知 / M Plan 概览","url":"https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"},
+  {"date":"2026-12-03","text":"AutoClaw 更新 GLM-5.4 说明：有每周额度的套餐使用 GLM-5.4 时，额度为 GLM-5.3 的 1.5 倍。概览积分系数仍为 GLM-5.4 输入 4.6、缓存 1.1、输出 16，GLM-5.3 为 6.9 / 1.7 / 24。月费未改。","source":"AutoClaw 官方模型博客","url":"https://autoclaw.z.ai/en/blog/model/GLM-5.4/"},
+  {"date":"2026-12-03","text":"GitHub Copilot 代码审查新增依赖漏洞与许可证合规扫描，处于公开预览。Pro、Pro+、Max、Business 与 Enterprise 可用，默认关闭，并会计入该次审查消耗的 AI credits。页面没有写出增加的数量。各档月费未改。","source":"GitHub 官方更新日志","url":"https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/"},
   {"date":"2026-12-03","checked":true,"text":"核对 OpenCode Go 模型接口：Gemini 4 Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20。月度美元上限现为 15、60 与 20 美元，依次对应三档（12 月 2 日接口仍为 30、120 与 35 美元）。文档仍写五折适用于 2026-11-30 之前，没有写出其后的上限，因此按接口原文记录，不另行推算。三档月费仍为 $10、$40 与每成员 $20。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的月度上限未改。","source":"OpenCode Go 文档与模型接口","url":"https://opencode.ai/inference/go/v1/models"},
   {"date":"2026-12-03","checked":true,"text":"核对 Kimchi 模型价目：deepseek-v4.1-flash 已不在表中，页面也不再写它的停服提示；deepseek-v4.1-flash-1017 仍为每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）和 ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为 $0.20 / $0.02 / $0.30。Coder 仍为 $20/月含 $25 credits，席位档仍为 $35/席/月，Code Review 仍为 $25/用户/月。Workspaces 没有公开金额。","source":"Kimchi 官方定价与模型价目","url":"https://docs.kimchi.dev/docs/model-apis-pricing"},
   {"date":"2026-12-02","text":"Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，面向实时语音和同声翻译。Gemini 4 Live 已进入 Antigravity 的语音模式，并在 Gemini Live API 与 AI Studio 提供。公告没有新的编程订阅月费。","source":"Google 官方博客","url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"},
@@ -3190,7 +3195,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-03",
+  "checkedAt": "2026-12-04",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4682,6 +4687,41 @@ const PRICE_CHECKS = {
       "url": "https://kimchi.dev/pricing",
       "evidence": "2026-12-03 定价页：Coder $20/月含 $25 credits，Teams $35/席/月，Code Review $25/用户/月。Workspaces 附加项没有公开金额。",
       "checkedAt": "2026-12-03"
+    },
+    "official-opencode-go-20261204": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "2026-12-04 打开 Go 文档：Go $10/月、Go Plus $40/月、Go Teams $20/成员/月且至少 2 人。2 席最低 $40/月已包含下一位成员。Gemini 4 Argon 仍写五折适用于 2026-11-30 之前，没有写出其后上限。文档举例提到 $15 与 $60 的月度上限，但没有点名型号。已验证客户端新增 MiMo Code（v0.1.16 起发送会话标识）。",
+      "checkedAt": "2026-12-04"
+    },
+    "official-opencode-models-20261204": {
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "2026-12-04 模型接口：gemini-4-argon 的 cost 仍为输入 $4、缓存读取 $0.20、输出 $20，monthly_usage 为 go 15、go-plus 60、go-teams 20。同日新增 glm-5.4（发布日 2026-12-03，输入 $1.40、缓存 $0.26、输出 $4.40，月度上限 15/60/20）与 minimax-m4（发布日 2026-12-03，输入 $0.80、缓存 $0.05、输出 $3.10，月度上限 15/60/20）。GLM-5.3 仍为 200/400/205，GLM-5.3 Flash 仍为 60/180/65，DeepSeek V4.1 Flash 仍为 100/200/105，Kimi K3 仍为 15/60/20。",
+      "checkedAt": "2026-12-04"
+    },
+    "official-kimchi-models-20261204": {
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "evidence": "2026-12-04 价目表不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。价目另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3（$1.40 / $0.14 / $4.40）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为输入 $0.20、缓存 $0.02、输出 $0.30。",
+      "checkedAt": "2026-12-04"
+    },
+    "official-kimchi-pricing-20261204": {
+      "url": "https://kimchi.dev/pricing",
+      "evidence": "2026-12-04 定价页：Coder $20/月且含 $25 monthly credits，Teams $35/席/月、最多 25 席。Enterprise 为 Custom。",
+      "checkedAt": "2026-12-04"
+    },
+    "official-minimax-notice-20261204": {
+      "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
+      "evidence": "2026-12-04 停售通知：M Plan 的订阅价格与语言模型使用额度保持不变，但没有逐档写出人民币月费。对照表写 Token Plan 支持语言模型 M4 与 M3.1 Flash、图片 H3 Image，不含 H3 视频。M Plan 栏写 M4 在所有档位可用且不消耗 5 小时额度。已购 Token Plan 可继续使用最新模型。Plus 可升级到 Go、Explore、Build、Scale，页面没有把某一档写成与 ¥49、¥119 或 ¥469 一一对应。",
+      "checkedAt": "2026-12-04"
+    },
+    "official-minimax-mplan-20261204": {
+      "url": "https://platform.minimax.cn/docs/m-plan/intro.md",
+      "evidence": "2026-12-04 M Plan 概览：Go、Explore、Build、Scale 的语言模型均为 M4 与 M3.1 Flash。相对用量约为 Go 的 3 倍、12 倍、33 倍。Scale 只受周额度限制。Go、Explore、Build 中 M4、图片和视频只消耗周额度。页面没有人民币或美元月费。",
+      "checkedAt": "2026-12-04"
+    },
+    "official-autoclaw-weekly-20261204": {
+      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
+      "evidence": "12 月 3 日更新的博文限定在 AutoClaw 中使用有每周额度的 GLM Coding Plan，GLM-5.4 额度为 GLM-5.3 的 1.5 倍。未公布新月费。",
+      "checkedAt": "2026-12-04"
     }
   },
   "rows": {
@@ -5184,12 +5224,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0040": {
       "status": "changed",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "sourceIds": [
-        "official-opencode-models-20261203",
-        "official-opencode-go-20261203"
+        "official-opencode-go-20261204",
+        "official-opencode-models-20261204"
       ],
-      "reason": "2026-12-03 模型接口把 Gemini 4 Argon 的 Go 月度上限报为 15 美元。月费与四个示例模型上限未改。"
+      "reason": "2026-12-04 模型接口新增 GLM-5.4 与 MiniMax M4，Gemini 4 Argon 的本档月度上限改为 15 美元。月费未改。文档仍未单列五折结束后的上限，不按五折推算。"
     },
     "plan:plan-0041": {
       "status": "custom",
@@ -5543,12 +5583,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0089": {
       "status": "changed",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "sourceIds": [
-        "official-opencode-models-20261203",
-        "official-opencode-go-20261203"
+        "official-opencode-go-20261204",
+        "official-opencode-models-20261204"
       ],
-      "reason": "2026-12-03 模型接口把 Gemini 4 Argon 的 Go Plus 月度上限报为 60 美元。月费与四个示例模型上限未改。"
+      "reason": "2026-12-04 模型接口中，本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度上限均为 60 美元。月费未改。"
     },
     "plan:plan-0090": {
       "status": "verified",
@@ -6962,21 +7002,21 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0227": {
       "status": "changed",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "sourceIds": [
-        "official-kimchi-models-20261203",
-        "official-kimchi-pricing-20261203"
+        "official-kimchi-models-20261204",
+        "official-kimchi-pricing-20261204"
       ],
-      "reason": "2026-12-03 价目表已移除 deepseek-v4.1-flash。订阅月费未改。"
+      "reason": "2026-12-04 价目表已无 deepseek-v4.1-flash。订阅月费仍为 $20，含 $25 credits。"
     },
     "plan:plan-0228": {
       "status": "changed",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "sourceIds": [
-        "official-kimchi-models-20261203",
-        "official-kimchi-pricing-20261203"
+        "official-kimchi-models-20261204",
+        "official-kimchi-pricing-20261204"
       ],
-      "reason": "2026-12-03 价目表已移除 deepseek-v4.1-flash。订阅月费未改。"
+      "reason": "2026-12-04 价目表已无 deepseek-v4.1-flash。席位月费仍为 $35。"
     },
     "plan:plan-0229": {
       "status": "changed",
@@ -7102,12 +7142,12 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0240": {
       "status": "changed",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "sourceIds": [
-        "official-opencode-models-20261203",
-        "official-opencode-go-20261203"
+        "official-opencode-go-20261204",
+        "official-opencode-models-20261204"
       ],
-      "reason": "2026-12-03 模型接口把 Gemini 4 Argon 的 Go Teams 月度上限报为 20 美元。月费与四个示例模型上限未改。"
+      "reason": "2026-12-04 模型接口中，本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度上限均为 20 美元。每席月费未改。"
     },
     "plan:plan-0243": {
       "status": "verified",
