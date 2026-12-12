@@ -527,9 +527,9 @@ test("Luna 与 Astra 显示本档版本，支持官方简称并保留未公开�
   assert.equal(name("plan-0040", "luna"), "GPT-6 Luna", "OpenCode Go 显示当前官方模型权益");
   assert.equal(name("plan-0008", "luna"), "GPT-6 Luna");
   assert.equal(name("plan-0010", "luna"), "GPT-6 Luna", "Luna 简称继承前一个明确 GPT 模型版本");
-  assert.equal(name("plan-0010", "gpt-astra"), "GPT-6.2 Astra");
+  assert.equal(name("plan-0010", "gpt-astra"), "GPT-6.3 Astra");
   assert.equal(name("plan-0011", "luna"), "GPT-6 Luna", "GPT 全系括号内的 Luna 版本可显示");
-  assert.equal(name("plan-0011", "gpt-astra"), "GPT-6.2 Astra");
+  assert.equal(name("plan-0011", "gpt-astra"), "GPT-6.3 Astra");
   const denied = { ...plan(app, "plan-0010"), models: "GPT-5.6 Astra / GPT-5.6 Luna；不含 GPT-6 Astra / GPT-6 Luna", modelExcludes: ["GPT-6 Astra", "GPT-6 Luna"] };
   assert.deepEqual(["gpt-astra", "luna"].map((id) => app.roleDisplayName(denied, role(id))), ["GPT-5.6 Astra", "GPT-5.6 Luna"]);
   const unknown = { ...plan(app, "plan-0010"), models: "GPT 系列" };
