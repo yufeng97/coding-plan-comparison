@@ -165,6 +165,12 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
   }
   const seen = new Set();
   const rows = options.incremental ? structuredClone(data.PRICE_CHECKS.rows) : {};
+  const entitlementFields = new Set(["quota", "models", "tools", "note", "windowPeriod", "quotaSharing", "modelIncludes", "modelExcludes"]);
+  const latestChange = new Map();
+  for (const change of priorHistory.changes) {
+    const key = change.kind + ":" + change.id;
+    if (change.checkedAt > (latestChange.get(key) || "")) latestChange.set(key, change.checkedAt);
+  }
   for (const record of records) {
     record.patch = record.patch || {};
     if (typeof record.patch !== "object" || Array.isArray(record.patch)) throw new Error("patch 必须为对象");
@@ -203,6 +209,12 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
     if (index >= 0 && item.vendor !== record.vendor) throw new Error("审计厂商与永久 ID 不一致：" + key);
     const originalKey = record.kind + ":" + (record.kind === "plan" ? record.id : item.vendor + "|" + item.model);
     const previous = data.PRICE_CHECKS.rows[originalKey];
+    if (record.entitlementsOnly !== undefined && typeof record.entitlementsOnly !== "boolean") throw new Error("entitlementsOnly 必须是布尔值");
+    if (record.entitlementsOnly && (!options.incremental || record.kind !== "plan" || !previous || record.new ||
+        record.status !== "changed" || !Object.keys(record.patch).length || Object.keys(record.patch).some(field => !entitlementFields.has(field)))) {
+      throw new Error("仅复核权益时只能增量修改已有套餐的权益字段：" + key);
+    }
+    if (options.incremental && rowDate < latestChange.get(originalKey)) throw new Error("变更日期倒退，拒绝旧审计重放：" + originalKey);
     if (previous && rowDate < previous.checkedAt) throw new Error("核查日期倒退，拒绝旧审计重放：" + originalKey);
     for (const id of record.sourceIds) if (sourceMap[id].checkedAt && sourceMap[id].checkedAt > rowDate) throw new Error("来源核查日期不能晚于记录日期：" + key);
     for (const [field, value] of Object.entries(record.patch)) {
@@ -220,7 +232,8 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
     const after = record.new || { ...item, ...record.patch };
     if (index < 0) newPlans.push(after); else patchObject(declaration.initializer.elements[index], record.patch);
     if (originalKey !== key) delete rows[originalKey];
-    rows[key] = { status: record.status, checkedAt: rowDate, sourceIds: record.sourceIds, reason: record.reason };
+    // 权益公告进入变更历史，不能用它替换原币月费的来源、状态及复核日期。
+    if (!record.entitlementsOnly) rows[key] = { status: record.status, checkedAt: rowDate, sourceIds: record.sourceIds, reason: record.reason };
     identity.set(record, { key, name, id: record.kind === "plan" ? record.id : originalKey.slice(record.kind.length + 1) });
     /* 任何状态只要改变事实都要进入真实变更历史（custom 也可能把价格改为询价）；无差异时 changeOf 返回 null。
      * unverified 已在上方禁止修改事实。 */
@@ -252,7 +265,8 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
   const expected = data.PLANS.length + data.API_PRICES.length + data.PAYG_REFERENCES.length + newPlans.length;
   if (!options.incremental && records.length !== expected) throw new Error(`审计覆盖不完整：${records.length}/${expected}`);
   const batchDate = options.incremental ? records.map((record) => record.checkedAt).sort().at(-1) : checkedAt;
-  checkedAt = data.PRICE_CHECKS.checkedAt > batchDate ? data.PRICE_CHECKS.checkedAt : batchDate;
+  const priceDate = options.incremental ? records.filter(r => !r.entitlementsOnly).map(r => r.checkedAt).sort().at(-1) : batchDate;
+  checkedAt = priceDate && priceDate > data.PRICE_CHECKS.checkedAt ? priceDate : data.PRICE_CHECKS.checkedAt;
   const priceDeclaration = declarations.get("PRICE_CHECKS");
   if (!priceDeclaration || !priceDeclaration.initializer) throw new Error("缺 PRICE_CHECKS");
   edits.push({ start: priceDeclaration.initializer.getStart(ast), end: priceDeclaration.initializer.end,
@@ -262,7 +276,7 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
   const updatedProperty = metaDeclaration.initializer.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(ast) === "updated");
   if (!updatedProperty || !ts.isPropertyAssignment(updatedProperty)) throw new Error("缺 META.updated");
   /* 整份数据版本包括核价之后的巡检；审计日期只推进版本，不能使它倒退。 */
-  const updated = data.META.updated > checkedAt ? data.META.updated : checkedAt;
+  const updated = data.META.updated > batchDate ? data.META.updated : batchDate;
   edits.push({ start: updatedProperty.initializer.getStart(ast), end: updatedProperty.initializer.end, text: JSON.stringify(updated) });
   edits.sort((a, b) => b.start - a.start);
   for (const edit of edits) source = source.slice(0, edit.start) + edit.text + source.slice(edit.end);

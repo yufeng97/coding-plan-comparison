@@ -295,6 +295,7 @@ function auditFeed(feed, raw, data, now) {
       vendor: feed.vendor,
       name: fact.name,
       status: "changed",
+      ...(isPlan && !("priceM" in fact.patch) && !("priceY" in fact.patch) && !("annualTotal" in fact.patch) ? { entitlementsOnly: true } : {}),
       checkedAt,
       sourceIds: [source.id],
       reason: "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。",

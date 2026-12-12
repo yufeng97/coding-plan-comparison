@@ -61,6 +61,29 @@ function fixture(run) {
 let passed = 0;
 function test(name, run) { fixture(run); passed++; console.log("  ✓ " + name); }
 
+test("单独核实权益时保留原核价日期和证据，并防止混入调价或倒退", ({ root, incremental, writeIncremental }) => {
+  const read = () => dataOf(fs.readFileSync(path.join(root, "data/sources/data.js"), "utf8"));
+  const before = read();
+  const key = "plan:plan-0002";
+  const note = before.PLANS.find(p => p.id === "plan-0002").note ?? null;
+  const audit = incremental({ note: "已核实客户端权益。" }, "2026-10-08", { note });
+  audit.records[0].entitlementsOnly = true;
+  syncPricingAudit(root, writeIncremental(audit));
+  const after = read();
+  assert.equal(after.PLANS.find(p => p.id === "plan-0002").note, "已核实客户端权益。");
+  assert.equal(JSON.stringify(after.PRICE_CHECKS.rows[key]), JSON.stringify(before.PRICE_CHECKS.rows[key]));
+  assert.equal(after.PRICE_CHECKS.checkedAt, before.PRICE_CHECKS.checkedAt);
+  const history = JSON.parse(fs.readFileSync(path.join(root, "data/audit/change-history.json"), "utf8"));
+  assert.ok(history.changes.some(c => c.id === "plan-0002" && c.checkedAt === "2026-10-08" && c.fields.includes("note")));
+  const price = incremental();
+  price.records[0].entitlementsOnly = true;
+  price.records[0].checkedAt = "2026-10-09";
+  assert.throws(() => syncPricingAudit(root, writeIncremental(price)), /权益/);
+  const stale = incremental({ note: "更早的信息" }, "2026-10-07", { note: "已核实客户端权益。" });
+  stale.sources[0].id = stale.records[0].sourceIds[0] = "earlier-review";
+  assert.throws(() => syncPricingAudit(root, writeIncremental(stale)), /倒退/);
+});
+
 test("同步保留较新的整站版本与原价格，重复执行不写入", ({ root, checkedAt, snapshot }) => {
   const before = dataOf(fs.readFileSync(path.join(root, "data/sources/data.js"), "utf8"));
   const result = syncPricingAudit(root);
