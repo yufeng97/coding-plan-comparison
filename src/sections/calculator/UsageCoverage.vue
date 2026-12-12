@@ -17,7 +17,7 @@ const rows = computed(() => onlySame.value ? split.value.same : [...split.value.
 const refRows = computed(() => usageReferenceRows(monthlyM.value, props.state));
 watch([onlySame, () => props.model], () => { expanded.value = false; });
 const visibleRows = computed(() => expanded.value ? rows.value : rows.value.slice(0, 5));
-const basis = computed(() => `Credits 月池按当前输入 ${props.state.input}%、缓存 ${props.state.cache}% 和官方单价重算。仅核对月总量，仍可能触发 5 小时或每周限流。`);
+const basis = computed(() => `Credits 月池按当前输入 ${props.state.input}%、缓存 ${props.state.cache}% 和官方扣减系数或积分面值与单价重算。仅核对月总量，仍可能触发 5 小时或每周限流。`);
 function saving(api: number | null, quote: number) {
   if (api == null) return "—";
   const difference = api - quote;

@@ -14,6 +14,7 @@ import { navigateToSection } from './navigation';
 import { computeMetrics, fromCNY, isFlagshipModelName, toCNY, TOKENS_PER_REQ, WEEKS_PER_MONTH, type MetricsResult } from '../domain/metrics';
 import { provenance } from '../domain/provenance';
 import { publicModelIncluded } from '../domain/benchmarks';
+import { mimoCreditPool, mimoCredits } from '../domain/mimo-credits';
 
 /* 费用计算器与用量导入由 CostCalculator.vue 实现；挂载时登记重算与导入入口，供推荐卡、导航与历史恢复调用。 */
 export const calculatorView: { render?: () => void; advice?: () => string } = {};
@@ -125,20 +126,23 @@ function collectCoverageRows(monthlyM: number, state: UsageMix, mode: "confirmed
         if (!quote.available || !baseline || baseline.moLow == null || !(conf === "高" || conf === "中"))
             continue;
         const credits = m.creditCNY != null || m.creditUSD != null;
-        const isConfirmed = credits || (isBaseline && (!quotaUsesRequestTokenAssumption(m) || Number(state.tokens ?? TOKENS_PER_REQ) === TOKENS_PER_REQ));
+        const pool = mimoCreditPool(p);
+        const input = Number(state.input) / 100;
+        const perM = pool && mimoCredits(m.model, input * 1e6, input * Number(state.cache) * 1e4, (1 - input) * 1e6);
+        const isConfirmed = credits || !!perM || (isBaseline && (!quotaUsesRequestTokenAssumption(m) || Number(state.tokens ?? TOKENS_PER_REQ) === TOKENS_PER_REQ));
         if (mode === "confirmed" ? !isConfirmed : isConfirmed)
             continue;
         const apiPerM = metricApiCNYPerM(m, p, state);
         const creditCNY = m.creditCNY ?? (m.creditUSD != null ? toCNY(m.creditUSD, "USD") : null);
-        const moLow = credits ? creditCNY != null && apiPerM != null ? creditCNY / apiPerM : null : baseline.moLow;
+        const moLow = pool && perM ? pool / perM : credits ? creditCNY != null && apiPerM != null ? creditCNY / apiPerM : null : baseline.moLow;
         if (moLow == null || moLow < monthlyM)
             continue;
-        const c = credits ? { ...baseline, moLow, moHigh: moLow, moMidM: moLow,
+        const c = credits || perM ? { ...baseline, moLow, moHigh: moLow, moMidM: moLow,
             fLow: null, fHigh: null,
             wkLowM: moLow / WEEKS_PER_MONTH, wkHighM: moLow / WEEKS_PER_MONTH,
-            blend: fromCNY(apiPerM!, p.cur), costPerM: baseline.priceCNY / moLow,
+            blend: apiPerM == null ? baseline.blend : fromCNY(apiPerM, p.cur), costPerM: baseline.priceCNY / moLow,
         } : { ...baseline, moLow };
-        const row = { p, m, c, conf, quote, flagship: isFlagshipModelName(m.model), quotaBasis: credits ? "workload" as const : "reference" as const };
+        const row = { p, m, c, conf, quote, flagship: isFlagshipModelName(m.model), quotaBasis: credits || perM ? "workload" as const : "reference" as const };
         const previous = byPlan.get(p.id);
         if (!previous || (row.flagship && !previous.flagship) || (row.flagship === previous.flagship && row.c.moLow > previous.c.moLow))
             byPlan.set(p.id, row);

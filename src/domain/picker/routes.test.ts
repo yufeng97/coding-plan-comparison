@@ -94,12 +94,14 @@ describe("evidence-based multi-route picker (Codex #1-#10 acceptance)", () => {
     expect(families).toContain("DeepSeek");
   });
 
-  test("#2 [P1]: MiMo Pro (82.15M baseline) is excluded from confirmed 40M coverage at 0% cache and moved to reference", () => {
+  test("MiMo Pro 按官方系数重算，零缓存时 Standard 无法覆盖 40M，不能借用 Flash 额度", () => {
     Object.assign(pickerState, APP_DEFAULTS.picker, { region: "cn", tool: "any", billing: "M" });
-    const confirmed = usageCoverageRows(40, { input: "80", cache: "0" });
+    const confirmed = usageCoverageRows(40, { input: "80", cache: "0" }, "mimo-v2.6-pro");
     expect(confirmed.some((r) => r.p.id === "plan-0168")).toBe(false);
     const reference = usageReferenceRows(40, { input: "80", cache: "0" });
-    expect(reference.some((r) => r.p.id === "plan-0168")).toBe(true);
+    expect(reference.some((r) => r.p.id === "plan-0168")).toBe(false);
+    const standard = usageCoverageRows(0, { input: "80", cache: "0" }, "mimo-v2.6-pro").find(r => r.p.id === "plan-0168");
+    expect(standard!.c.moLow).toBeCloseTo(11000 / 360, 5);
   });
 
   test("#6 [P1]: team seat (plan-0171) and India renewal-only (plan-0097) are excluded from all generic pools", () => {

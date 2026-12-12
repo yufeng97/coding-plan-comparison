@@ -4,29 +4,64 @@
 import { USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE } from "./usage-limits";
 export { USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE } from "./usage-limits";
 
-export interface UsageSummary {
+export interface UsageAmounts {
   input: number;
   output: number;
   cacheRead: number;
   cacheWrite: number;
   total: number;
+}
+export interface ModelUsage extends UsageAmounts {
+  model: string;
+}
+export interface UsageSummary extends ModelUsage {
+  /** 只有汇总和分项一致才拆分。空型号是未归属的量，不能按主要型号计费。 */
+  byModel: ModelUsage[];
+  /** 按月导入时用于复核最高消耗月份，不保留原始日期和会话内容。 */
+  monthlyGroups: ModelUsage[][];
   activeDays: number;
   spanDays: number;
   months: number;
   inputShare: number;
   cacheRate: number;
-  /** 用量最多的模型（日志的模型 ID 或 ccusage 只含一个模型的记录）；没有模型名时为空。 */
-  model: string;
-  /** 该模型占全部 tokens 的比例（0–1）。 */
+  /** 用量最多的已知模型占全部 tokens 的比例（0–1）。 */
   modelShare: number;
 }
 
 /** ccusage 记录与会话日志折出的逐条记录中读取的字段（各版本字段不全）。 */
-type UsageRecord = { inputTokens?: unknown; outputTokens?: unknown; cacheReadTokens?: unknown; cacheCreationTokens?: unknown; cachedInputTokens?: unknown; date?: unknown; month?: unknown; model?: unknown; modelsUsed?: unknown };
+type UsageRecord = { inputTokens?: unknown; outputTokens?: unknown; cacheReadTokens?: unknown; cacheCreationTokens?: unknown; cachedInputTokens?: unknown; date?: unknown; month?: unknown; model?: unknown; modelsUsed?: unknown; modelName?: unknown; modelBreakdowns?: unknown };
 
 const objectOrNull = (value: unknown) => value && typeof value === "object" ? value as Record<string, unknown> : null;
 const count = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0;
 const claudeTokenTotal = (row: UsageRecord) => count(row.inputTokens) + count(row.outputTokens) + count(row.cacheReadTokens) + count(row.cacheCreationTokens);
+
+function usageAmounts(row: UsageRecord): ModelUsage {
+    const raw = count(row.inputTokens), output = count(row.outputTokens);
+    const read = count(row.cacheReadTokens), cacheWrite = count(row.cacheCreationTokens), cached = count(row.cachedInputTokens);
+    // Codex 的 cachedInputTokens 已包含在 inputTokens 中。Claude 分别报告普通输入、缓存读写。
+    const cacheRead = read || cached;
+    const input = raw + cacheWrite + (read || cached > raw ? cacheRead : 0);
+    const models = Array.isArray(row.modelsUsed) ? row.modelsUsed : [];
+    const name = row.model || row.modelName || (models.length === 1 ? models[0] : "");
+    const model = typeof name === "string" && models.length <= 1 ? name.trim() : "";
+    return { model, input, output, cacheRead, cacheWrite, total: input + output };
+}
+
+const counters = ["input", "output", "cacheRead", "cacheWrite", "total"] as const;
+function splitUsage(row: UsageRecord) {
+    const parent = usageAmounts(row);
+    if (!Array.isArray(row.modelBreakdowns) || !row.modelBreakdowns.length) return [parent];
+    const parts = row.modelBreakdowns.map(item => usageAmounts(objectOrNull(item) ?? {})).filter(part => part.total);
+    if (counters.every(key => parts.reduce((n, part) => n + part[key], 0) === parent[key])) return parts;
+    // 部分版本的明细缺缓存字段。保留整行总量，避免重复相加或把差额转嫁给任一型号。
+    return [{ ...parent, model: "" }];
+}
+
+function accumulate(group: Map<string, ModelUsage>, part: ModelUsage) {
+    const entry = group.get(part.model);
+    if (!entry) group.set(part.model, { ...part });
+    else for (const key of counters) entry[key] += part[key];
+}
 
 /* 新版 ccusage unified 输出以 period 表示日/月；保留容器粒度，避免把会话 ID 当日期。
    旧版 date/month 优先，直接数组和 projects 则只接受完整的日/月格式。 */
@@ -167,34 +202,32 @@ export function parseUsageExport(texts: string | readonly string[]): UsageSummar
         return [];
     });
     let input = 0, output = 0, cacheRead = 0, cacheWrite = 0;
-    const days = new Set<string>(), months = new Set<string>(), byModel = new Map<string, number>();
+    const days = new Set<string>(), months = new Map<string, Map<string, ModelUsage>>(), byModel = new Map<string, ModelUsage>();
+    let undated = false;
     for (const item of rows) {
         if (!item || typeof item !== "object")
             continue;
         const row = item as UsageRecord;
-        const rowInput = count(row.inputTokens), rowOutput = count(row.outputTokens);
-        const read = count(row.cacheReadTokens), write = count(row.cacheCreationTokens), cached = count(row.cachedInputTokens);
-        /* Codex 的 cachedInputTokens 是输入的子集；Claude 的缓存读写不含在 inputTokens 里。 */
-        const codexCached = !row.cacheReadTokens && cached > 0 && cached <= rowInput;
-        const rowAll = (codexCached ? rowInput : rowInput + read + write + (cached > rowInput ? cached : 0)) + rowOutput;
-        if (rowAll === 0)
-            continue;
-        input += rowAll - rowOutput;
-        cacheRead += codexCached ? cached : read + (cached > rowInput ? cached : 0);
-        cacheWrite += write;
-        output += rowOutput;
-        /* ccusage 的 modelsUsed 只有一项时才能归到单一模型。 */
-        const models = Array.isArray(row.modelsUsed) ? row.modelsUsed : [];
-        const model = typeof row.model === "string" && row.model ? row.model : models.length === 1 && typeof models[0] === "string" ? models[0] : "";
-        if (model && rowAll > 0)
-            byModel.set(model, (byModel.get(model) || 0) + rowAll);
+        const parts = splitUsage(row);
+        if (!parts.some(part => part.total > 0)) continue;
         const date = typeof row.date === "string" ? row.date.slice(0, 10) : "";
         const validDate = isCalendarDate(date);
         if (validDate)
             days.add(date);
         const month = typeof row.month === "string" ? row.month.slice(0, 7) : "";
-        if (!validDate && /^\d{4}-(?:0[1-9]|1[0-2])$/.test(month))
-            months.add(month);
+        let group: Map<string, ModelUsage> | undefined;
+        if (!validDate && /^\d{4}-(?:0[1-9]|1[0-2])$/.test(month)) {
+            group = months.get(month) ?? new Map<string, ModelUsage>();
+            months.set(month, group);
+        } else if (!validDate) undated = true;
+        for (const part of parts) {
+            input += part.input;
+            output += part.output;
+            cacheRead += part.cacheRead;
+            cacheWrite += part.cacheWrite;
+            accumulate(byModel, part);
+            if (group) accumulate(group, part);
+        }
     }
     if (days.size && months.size)
         throw new Error("不能混合按日记录与按月记录：请分别导入，或将所有文件统一导出为 ccusage daily --json 后再合并。");
@@ -203,8 +236,10 @@ export function parseUsageExport(texts: string | readonly string[]): UsageSummar
         throw new Error("没有读到 token 用量；请确认粘贴的是 ccusage daily 或 monthly 的 --json 输出，或含 token 记录的会话日志。");
     const sortedDays = [...days].sort();
     const spanDays = sortedDays.length ? Math.round((Date.parse(sortedDays[sortedDays.length - 1] + "T00:00:00Z") - Date.parse(sortedDays[0] + "T00:00:00Z")) / 86400000) + 1 : 0;
-    const top = [...byModel].sort((a, b) => b[1] - a[1])[0];
+    const grouped = [...byModel.values()].sort((a, b) => b.total - a.total);
+    const top = grouped.find(item => item.model);
     return { input, output, cacheRead, cacheWrite, total, activeDays: days.size, spanDays, months: months.size,
+        byModel: grouped, monthlyGroups: undated ? [] : [...months.values()].map(group => [...group.values()]),
         inputShare: input / total * 100, cacheRate: input > 0 ? cacheRead / input * 100 : 0,
-        model: top ? top[0] : "", modelShare: top ? top[1] / total : 0 };
+        model: top?.model ?? "", modelShare: top ? top.total / total : 0 };
 }

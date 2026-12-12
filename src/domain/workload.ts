@@ -123,21 +123,25 @@ const isPrice = (v: number) => Number.isFinite(v) && v >= 0;
 export function calculateWorkload(state: WorkloadState, api?: WorkloadApi | null): WorkloadResult | null {
     if (!api || !WORKLOAD_FIELDS.every((key) => validCalcValue(key, state[key])))
         return null;
+    const monthlyM = Number(state.requests) * Number(state.tokens) * Number(state.days) / 1e6;
+    return priceTokenVolume(api, monthlyM, Number(state.input) / 100, Number(state.cache) / 100, state.cachePrice, Number(state.budget));
+}
+
+/** 导入明细直接按原始 token 数计费，无须经过整数控件或对命中率取整。 */
+export function priceTokenVolume(api: WorkloadApi, monthlyM: number, inputShare: number, cacheShare: number, override = "", budget = 0): WorkloadResult | null {
     const inputPrice = api.cur === "CNY" ? api.inCNY : api.inUSD;
     const outputPrice = api.cur === "CNY" ? api.outCNY : api.outUSD;
     if (inputPrice == null || outputPrice == null)
         return null;
     const official = officialCachePrice(api);
-    const cacheBasis = state.cachePrice !== "" ? "custom" : official != null ? "official" : "none";
-    const cachePrice = cacheBasis === "custom" ? Number(state.cachePrice) : official ?? inputPrice;
+    const cacheBasis = override !== "" ? "custom" : official != null ? "official" : "none";
+    const cachePrice = cacheBasis === "custom" ? Number(override) : official ?? inputPrice;
     if (![inputPrice, outputPrice, cachePrice].every(isPrice) || cachePrice > inputPrice)
         return null;
-    const inputShare = Number(state.input) / 100, cacheShare = Number(state.cache) / 100;
     const blended = inputShare * (cacheShare * cachePrice + (1 - cacheShare) * inputPrice) + (1 - inputShare) * outputPrice;
-    const monthlyM = Number(state.requests) * Number(state.tokens) * Number(state.days) / 1e6;
     const costNative = monthlyM * blended, costCNY = toCNY(costNative, api.cur);
     const noCacheCNY = toCNY(monthlyM * (inputShare * inputPrice + (1 - inputShare) * outputPrice), api.cur);
-    const monthlyBudgetM = blended > 0 ? Number(state.budget) / toCNY(blended, api.cur) : null;
+    const monthlyBudgetM = blended > 0 ? budget / toCNY(blended, api.cur) : null;
     return { monthlyM, blended, costNative, costCNY, noCacheCNY, monthlyBudgetM, cachePrice, cacheBasis };
 }
 

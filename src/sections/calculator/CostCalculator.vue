@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, inject, onMounted, onBeforeUnmount, reactive, ref, watch } from "vue";
+import { computed, defineAsyncComponent, inject, nextTick, onMounted, onBeforeUnmount, reactive, ref, shallowRef, watch } from "vue";
 import { API_PRICES, isPriceConfirmed, priceCheckOf } from "@generated/catalog";
 import { currencySymbol, displayModelName, planTitle, REGION_LABEL, safeLink } from "@domain/core";
 import { fmtTok } from "@domain/metrics";
@@ -16,6 +16,8 @@ import { targetValue } from "@browser/dom";
 import { COST_CONTROLS, workloadAdvice } from "./cost-models";
 withDefaults(defineProps<{ showCoverage?: boolean }>(), { showCoverage: true });
 const UsageCoverage = defineAsyncComponent(() => import("./UsageCoverage.vue"));
+const UsageStatement = defineAsyncComponent(() => import("./UsageStatement.vue"));
+const statement = shallowRef<{ usage: UsageSummary; days: number; model: string } | "sample" | null>(null);
 type CostKey = keyof typeof COST_CONTROLS;
 type NumberKey = Exclude<CostKey, "model">;
 const prerender = inject("prerender", false);
@@ -26,6 +28,10 @@ const usageText = ref(""), usageFeedback = ref("");
 let importRun = 0;
 /* 文件读取和后台解析共用同一序号；更新条件、重置或卸载后，旧导入不能再覆盖当前输入。 */
 function cancelUsageImport() { importRun++; usageFeedback.value = ""; }
+function closeStatement() {
+  statement.value = null;
+  void nextTick(() => document.querySelector<HTMLButtonElement>(".statement-example")?.focus());
+}
 const regionLabel = computed(() => REGION_LABEL[pickerState.region as keyof typeof REGION_LABEL] || "不限地区");
 /* 字段范围只来自 CALC_LIMITS（URL 校验同一份）；整数字段步长为 1。缓存单价单独渲染，因为标签与占位要写明币种。 */
 const field = (key: NumberKey, label: string) => {
@@ -78,7 +84,7 @@ watch(effective, (current, previous) => {
     if (current[key] !== previous[key]) draft[key] = current[key];
   }
 });
-function syncDraft() { cancelUsageImport(); Object.assign(draft, effective.value); }
+function syncDraft() { cancelUsageImport(); statement.value = null; Object.assign(draft, effective.value); }
 onMounted(() => {
   calculatorView.render = syncDraft;
   calculatorView.advice = () => advice.value;
@@ -115,21 +121,30 @@ function chooseScenario(id: string) {
   updateAppState(() => { if (!calcUiState.usage) calcUiState.usage = "example"; Object.assign(state, values); Object.assign(draft, values); });
 }
 function scenarioActive(id: string) { const scenario = COST_SCENARIOS[id]; return state.scenario === id && draft.input === scenario.input && draft.cache === scenario.cache; }
-function reset() { calcUiState.feedback = ""; updateAppState(() => { calcUiState.usage = ""; Object.assign(state, APP_DEFAULTS.calc); syncDraft(); }); }
-function applyUsage(usage: UsageSummary) {
-  const values = usageToCalculator(usage);
+function reset() { calcUiState.feedback = ""; usageText.value = ""; updateAppState(() => { calcUiState.usage = ""; Object.assign(state, APP_DEFAULTS.calc); syncDraft(); }); }
+function applyUsage(usage: UsageSummary, single = false) {
+  const snapshot = single && statement.value !== "sample" ? statement.value : null;
+  const days = snapshot ? String(snapshot.days) : state.days;
+  const values = usageToCalculator(usage, { ...state, days });
   /* 主要模型占七成以上才换成对应的 API 牌价；混用多个模型时保留计算器当前模型。 */
-  const api = usage.modelShare >= 0.7 ? apiForUsageModel(usage.model, draft.model) : null;
+  const api = usage.modelShare >= 0.7 ? apiForUsageModel(usage.model, snapshot?.model ?? draft.model) : null;
   const model = api ? api.vendor + "|" + api.model : "";
   updateAppState(() => {
-    calcUiState.usage = !usage.model ? "unknown" : usage.modelShare < 1 ? "mixed" : !api ? "unknown" : "input";
+    calcUiState.usage = single && statement.value === "sample" ? "example" : !usage.model ? "unknown" : usage.modelShare < 1 ? "mixed" : !api ? "unknown" : "input";
     Object.assign(state, values); Object.assign(draft, values);
     if (model) {
-      if (draft.model !== model) state.cachePrice = draft.cachePrice = "";
+      if (single || draft.model !== model) state.cachePrice = draft.cachePrice = "";
       state.model = draft.model = model;
     }
     syncScenario();
   });
+  if (single) {
+    calcUiState.feedback = `已单独带入 ${usage.model}，其余型号不计入本次试算。`;
+    void nextTick(() => document.getElementById("costModel")?.focus());
+    return;
+  }
+  calcUiState.feedback = "";
+  statement.value = { usage, days: Number(values.days), model: draft.model };
   const period = usage.activeDays ? `${usage.activeDays} 个有用量的日子` : usage.months ? `${usage.months} 个月` : "导入的记录";
   const modelNote = !usage.model ? ""
     : api ? `主要模型 ${usage.model} 已对应 ${api.vendor} · ${displayModelName(apiModelId(api))} 的 API 牌价。`
@@ -182,10 +197,9 @@ async function importFile(event: Event) {
     <p id="costFeedback" class="table-feedback" role="status" aria-live="polite">{{ calcUiState.feedback }}</p>
     <p id="costDefaultPlan" v-if="pickerDefault">选购默认方案 · {{ planTitle(pickerDefault.plan) }} · {{ pickerDefault.modelLabel }} · {{ pickerDefault.terms }}</p>
     <p v-else id="costDefaultPlan">当前选购条件没有默认套餐，可选择 API 模型单独算账。</p>
-    <MonthlyComparison v-if="!prerender && !invalidKeys.size && !cacheTooHigh" :state="draft" />
     <details class="usage-import" id="usageImport">
       <summary>从 ccusage 或会话日志导入真实用量（可选）</summary>
-      <p class="maintenance-meta">在终端运行 <code>npx ccusage@latest daily --json</code>（Codex 用 <code>npx @ccusage/codex@latest daily --json</code>），把输出粘贴到下面或选择保存的 JSON 文件；也可以直接选择 Claude Code（<code>~/.claude/projects</code>）或 Codex（<code>~/.codex/sessions</code>）的 <code>.jsonl</code> 会话日志，可多选，或整个选择日志文件夹。只读取 token 计数、日期和模型名，数据在本页解析，不会上传。</p>
+      <p class="maintenance-meta">核对整月用量请运行 <code>npx ccusage@latest monthly --json</code>（Codex 用 <code>npx @ccusage/codex@latest monthly --json</code>），粘贴结果或选择 JSON 文件。按日估算可将 <code>monthly</code> 改为 <code>daily</code>，也可以直接选择 Claude Code（<code>~/.claude/projects</code>）或 Codex（<code>~/.codex/sessions</code>）的 <code>.jsonl</code> 会话日志，可多选，或整个选择日志文件夹。只读取 token 计数、日期和模型名，数据在本页解析，不会上传。</p>
       <label class="usage-import-field">ccusage JSON 或会话日志<textarea id="usageImportText" rows="5" spellcheck="false" placeholder='{"daily":[{"date":"2026-10-01","inputTokens":…}]}' v-model="usageText" @input="cancelUsageImport"></textarea></label>
       <div class="service-actions">
         <label class="chip usage-import-file">选择文件（可多选）<input type="file" id="usageImportFile" accept=".json,.jsonl,application/json" multiple @change="importFile"></label>
@@ -194,6 +208,10 @@ async function importFile(event: Event) {
       </div>
       <p id="usageImportFeedback" class="table-feedback" role="status" aria-live="polite">{{ usageFeedback }}</p>
     </details>
+    <button v-if="!statement" type="button" class="linkish statement-example" @click="statement = 'sample'">试看一份双模型账单与降档建议 →</button>
+    <UsageStatement v-else :source="statement" @close="closeStatement" @choose="applyUsage($event, true)" />
+    <h3 class="single-trial" v-if="statement">单型号试算 · {{ draft.model.split('|').at(-1) || "请选择型号" }}</h3>
+    <MonthlyComparison v-if="!prerender && !invalidKeys.size && !cacheTooHigh" :state="draft" />
     <div class="cost-choices">
       <fieldset id="costPresets">
         <legend>工作量预设</legend>
@@ -224,7 +242,7 @@ async function importFile(event: Event) {
         <h3 id="usageDecisionTitle">{{ calcUiState.usage === "example" ? "按示例用量选套餐" : "按当前用量选套餐" }}</h3>
         <p id="usageDecision" role="status">{{ advice }}</p>
         <button v-if="selected && (calcUiState.usage === 'unknown' || calcUiState.usage === 'mixed')" type="button" class="chip" @click="input('model', draft.model)">按当前模型试算全部用量</button>
-        <p v-if="calcUiState.usage === 'mixed' || calcUiState.usage === 'unknown'" class="maintenance-meta">套餐额度对照已暂停。请按型号分别导入，或选择一个型号试算。</p>
+        <p v-if="calcUiState.usage === 'mixed' || calcUiState.usage === 'unknown'" class="maintenance-meta">单型号套餐额度对照已暂停。下方金额仅模拟全部用量由当前型号承担，不代表分项账单。</p>
         <p v-else class="maintenance-meta">是否更省还要对照 API 账单，滚动窗口和共享额度需单独确认。</p>
       </section>
       <template v-if="!prerender && result && selected">
