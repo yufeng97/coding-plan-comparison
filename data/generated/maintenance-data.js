@@ -7,15 +7,15 @@ var MAINTENANCE = {
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "a6399be758292a853f38f7b81ec7ee2e7e67807e15405ef93c5f47220e665380",
-    "history": "16f4df5ca915094dbb807db38791c57ea971fe6a077bcc0563979d91b22b3207",
+    "data": "1247f2baf2456a690b7745dcf3ba6d8ca61567361cc92e4ff16f5672fcfdcaa6",
+    "history": "d6e9c41a90b3b80632bfa573627e9b320f3cbf792c0301f0dd63d8703c884771",
     "calendar": "0076d544c479cdb493c4b4dfb06c4beab008a26af524dc98088f88e677a648ff"
   },
   "summary": {
     "total": 302,
     "verified": 260,
     "unverified": 24,
-    "stale": 212
+    "stale": 210
   },
   "records": [
     {
@@ -2479,12 +2479,12 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan Lite",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -2492,12 +2492,12 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan Standard",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -2505,12 +2505,12 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan Pro",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -2518,12 +2518,12 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "小米 MiMo",
       "name": "Token Plan Max",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "status": "changed",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -3766,26 +3766,26 @@ var MAINTENANCE = {
       "kind": "api",
       "vendor": "小米 MiMo",
       "name": "mimo-v2.6-flash",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-12",
       "status": "verified",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "小米 MiMo|mimo-v2.6-pro",
       "kind": "api",
       "vendor": "小米 MiMo",
       "name": "mimo-v2.6-pro",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-12",
       "status": "verified",
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "Meta|Muse Wonder",
@@ -4569,6 +4569,33 @@ var MAINTENANCE = {
       "plan": "ChatGPT Business"
     },
     {
+      "changeId": "change-b90527b1d37a74866a5ee8ff",
+      "id": "plan-0168",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Standard",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "annualTotal",
+        "note",
+        "priceY"
+      ],
+      "before": {
+        "annualTotal": 1045.44,
+        "note": "年付 ¥1,045.44（折合 ¥87.12/月）；海外 $16/月",
+        "priceY": 87.12
+      },
+      "after": {
+        "annualTotal": 1044,
+        "note": "个人版首购 88 折，每账号一次，不与年付叠加。北京时间 0–8 时按 0.8 倍扣减。共享额度用尽后暂停服务，切换普通 API 另付费。",
+        "priceY": 87
+      },
+      "plan": "Token Plan Standard"
+    },
+    {
       "changeId": "change-c7574648f04e73e966558cae",
       "id": "plan-0092",
       "kind": "plan",
@@ -4665,6 +4692,78 @@ var MAINTENANCE = {
       "plan": "Pro+"
     },
     {
+      "changeId": "change-ccc2f803a77362942adba2c8",
+      "id": "plan-0167",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Lite",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "annualTotal",
+        "models",
+        "note",
+        "priceY"
+      ],
+      "before": {
+        "annualTotal": 411.84,
+        "models": "mimo-v2.6-pro、mimo-v2.6-flash；个人版另含 v2.5-pro / v2.5（2026-10-21 10:00 下线）",
+        "note": "官方文档 2026-09-21。首购 88 折（每账号 1 次，不与包年同享）；年付 ¥411.84（折合 ¥34.32/月）。海外同档 $6/月",
+        "priceY": 34.32
+      },
+      "after": {
+        "annualTotal": 408,
+        "models": "mimo-v2.6-pro、mimo-v2.6-flash、ASR、TTS",
+        "note": "个人版首购 88 折，每账号一次，不与年付叠加。北京时间 0–8 时按 0.8 倍扣减。共享额度用尽后暂停服务，切换普通 API 另付费。",
+        "priceY": 34
+      },
+      "plan": "Token Plan Lite"
+    },
+    {
+      "changeId": "change-cf537200f41ee6d7004f8b5a",
+      "id": "小米 MiMo|mimo-v2.6-flash",
+      "kind": "api",
+      "vendor": "小米 MiMo",
+      "name": "mimo-v2.6-flash",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "缓存命中 ¥0.02，缓存写入免费。美元挂牌 $0.14/$0.28，缓存 $0.0028。v2.5 同价，2026-10-21 10:00 下线"
+      },
+      "after": {
+        "note": "缓存命中 ¥0.02，缓存写入限时免费，联网搜索按调用另收费。美元挂牌 $0.14/$0.28，缓存 $0.0028。"
+      },
+      "model": "mimo-v2.6-flash"
+    },
+    {
+      "changeId": "change-cf999b72cea61620a5a80a02",
+      "id": "小米 MiMo|mimo-v2.6-pro",
+      "kind": "api",
+      "vendor": "小米 MiMo",
+      "name": "mimo-v2.6-pro",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "缓存命中 ¥0.025，缓存写入免费。美元挂牌 $0.435/$0.87，缓存 $0.0036。极速档约为实时的 10 倍"
+      },
+      "after": {
+        "note": "缓存命中 ¥0.025，缓存写入限时免费，联网搜索按调用另收费。美元挂牌 $0.435/$0.87，缓存 $0.0036。"
+      },
+      "model": "mimo-v2.6-pro"
+    },
+    {
       "changeId": "change-d07d583fd12c0ea69b39e5ee",
       "id": "plan-0094",
       "kind": "plan",
@@ -4687,6 +4786,36 @@ var MAINTENANCE = {
         "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。"
       },
       "plan": "Business"
+    },
+    {
+      "changeId": "change-e68227bab66b88592c374593",
+      "id": "plan-0169",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Pro",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "annualTotal",
+        "models",
+        "note",
+        "priceY"
+      ],
+      "before": {
+        "annualTotal": 3474.24,
+        "models": "同 Lite 档",
+        "note": "年付 ¥3,474.24（折合 ¥289.52/月）；海外 $50/月",
+        "priceY": 289.52
+      },
+      "after": {
+        "annualTotal": 3468,
+        "models": "mimo-v2.6-pro、mimo-v2.6-flash、ASR、TTS、mimo-v2.6-pro-ultraspeed",
+        "note": "个人版首购 88 折，每账号一次，不与年付叠加。北京时间 0–8 时按 0.8 倍扣减。共享额度用尽后暂停服务，切换普通 API 另付费。",
+        "priceY": 289
+      },
+      "plan": "Token Plan Pro"
     },
     {
       "changeId": "change-e7242d7180f7c7c0225373de",
@@ -4780,6 +4909,36 @@ var MAINTENANCE = {
         "quota": "标准席位：本地消息/5 小时（官方估算）：GPT-6.3 Astra 18-150、GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。"
       },
       "plan": "ChatGPT Business"
+    },
+    {
+      "changeId": "change-fd083081357daea67d2d5fbd",
+      "id": "plan-0170",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Max",
+      "checkedAt": "2026-12-12",
+      "sourceUrls": [
+        "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+      ],
+      "fields": [
+        "annualTotal",
+        "models",
+        "note",
+        "priceY"
+      ],
+      "before": {
+        "annualTotal": 6959.04,
+        "models": "同 Lite 档",
+        "note": "年付 ¥6,959.04（折合 ¥579.92/月）；海外 $100/月。不支持从 Max 再升级",
+        "priceY": 579.92
+      },
+      "after": {
+        "annualTotal": 6948,
+        "models": "mimo-v2.6-pro、mimo-v2.6-flash、ASR、TTS、mimo-v2.6-pro-ultraspeed",
+        "note": "个人版首购 88 折，每账号一次，不与年付叠加。北京时间 0–8 时按 0.8 倍扣减。共享额度用尽后暂停服务，切换普通 API 另付费。",
+        "priceY": 579
+      },
+      "plan": "Token Plan Max"
     },
     {
       "changeId": "change-773ff6b039719c2e7040980d",
@@ -12869,7 +13028,7 @@ var MAINTENANCE = {
     {
       "vendor": "小米 MiMo",
       "path": "feeds/mimo-8a7b0bfc.xml",
-      "changes": 7
+      "changes": 13
     },
     {
       "vendor": "智谱 BigModel",

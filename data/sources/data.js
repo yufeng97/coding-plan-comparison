@@ -1532,33 +1532,33 @@ const PLANS = [
     url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
 
   /* ---- 小米 MiMo Token Plan（官方产品名是 Token Plan，不是 Coding Plan） ---- */
-  { id: "plan-0167", vendor: "小米 MiMo", plan: "Token Plan Lite", cat: "official", region: "cn", priceM: 39, priceY: 34.32, annualTotal: 411.84, cur: "CNY", seat: false,
+  { id: "plan-0167", vendor: "小米 MiMo", plan: "Token Plan Lite", cat: "official", region: "cn", priceM: 39, priceY: 34, annualTotal: 408, cur: "CNY", seat: false,
     windowPeriod: "month", quotaSharing: "shared",
     quota: "每月 41 亿 Credits。",
-    models: "mimo-v2.6-pro、mimo-v2.6-flash；个人版另含 v2.5-pro / v2.5（2026-10-21 10:00 下线）",
+    models: "mimo-v2.6-pro、mimo-v2.6-flash、ASR、TTS",
     tools: "OpenCode、OpenClaw、Claude Code 等；订阅 Key 与按量 Key 不互通",
-    note: "官方文档 2026-09-21。首购 88 折（每账号 1 次，不与包年同享）；年付 ¥411.84（折合 ¥34.32/月）。海外同档 $6/月",
+    note: "个人版首购 88 折，每账号一次，不与年付叠加。北京时间 0–8 时按 0.8 倍扣减。共享额度用尽后暂停服务，切换普通 API 另付费。",
     url: "https://mimo.mi.com/docs/zh-CN/price/token-plan" },
-  { id: "plan-0168", fieldRefs: {"models":"plan-0167","tools":"plan-0167"}, vendor: "小米 MiMo", plan: "Token Plan Standard", cat: "official", region: "cn", priceM: 99, priceY: 87.12, annualTotal: 1045.44, cur: "CNY", seat: false,
+  { id: "plan-0168", fieldRefs: {"models":"plan-0167","tools":"plan-0167"}, vendor: "小米 MiMo", plan: "Token Plan Standard", cat: "official", region: "cn", priceM: 99, priceY: 87, annualTotal: 1044, cur: "CNY", seat: false,
     windowPeriod: "month", quotaSharing: "shared",
     quota: "每月 110 亿 Credits。",
     models: "同 Lite 档",
     tools: "同 Lite 档",
-    note: "年付 ¥1,045.44（折合 ¥87.12/月）；海外 $16/月",
+    note: "个人版首购 88 折，每账号一次，不与年付叠加。北京时间 0–8 时按 0.8 倍扣减。共享额度用尽后暂停服务，切换普通 API 另付费。",
     url: "https://mimo.mi.com/docs/zh-CN/price/token-plan" },
-  { id: "plan-0169", fieldRefs: {"models":"plan-0167","tools":"plan-0167"}, vendor: "小米 MiMo", plan: "Token Plan Pro", cat: "official", region: "cn", priceM: 329, priceY: 289.52, annualTotal: 3474.24, cur: "CNY", seat: false,
+  { id: "plan-0169", fieldRefs: {"models":"plan-0167","tools":"plan-0167"}, vendor: "小米 MiMo", plan: "Token Plan Pro", cat: "official", region: "cn", priceM: 329, priceY: 289, annualTotal: 3468, cur: "CNY", seat: false,
     windowPeriod: "month", quotaSharing: "shared",
     quota: "每月 380 亿 Credits。",
-    models: "同 Lite 档",
+    models: "mimo-v2.6-pro、mimo-v2.6-flash、ASR、TTS、mimo-v2.6-pro-ultraspeed",
     tools: "同 Lite 档",
-    note: "年付 ¥3,474.24（折合 ¥289.52/月）；海外 $50/月",
+    note: "个人版首购 88 折，每账号一次，不与年付叠加。北京时间 0–8 时按 0.8 倍扣减。共享额度用尽后暂停服务，切换普通 API 另付费。",
     url: "https://mimo.mi.com/docs/zh-CN/price/token-plan" },
-  { id: "plan-0170", fieldRefs: {"models":"plan-0167","tools":"plan-0167"}, vendor: "小米 MiMo", plan: "Token Plan Max", cat: "official", region: "cn", priceM: 659, priceY: 579.92, annualTotal: 6959.04, cur: "CNY", seat: false,
+  { id: "plan-0170", fieldRefs: {"models":"plan-0167","tools":"plan-0167"}, vendor: "小米 MiMo", plan: "Token Plan Max", cat: "official", region: "cn", priceM: 659, priceY: 579, annualTotal: 6948, cur: "CNY", seat: false,
     windowPeriod: "month", quotaSharing: "shared",
     quota: "每月 820 亿 Credits。",
-    models: "同 Lite 档",
+    models: "mimo-v2.6-pro、mimo-v2.6-flash、ASR、TTS、mimo-v2.6-pro-ultraspeed",
     tools: "同 Lite 档",
-    note: "年付 ¥6,959.04（折合 ¥579.92/月）；海外 $100/月。不支持从 Max 再升级",
+    note: "个人版首购 88 折，每账号一次，不与年付叠加。北京时间 0–8 时按 0.8 倍扣减。共享额度用尽后暂停服务，切换普通 API 另付费。",
     url: "https://mimo.mi.com/docs/zh-CN/price/token-plan" },
   { id: "plan-0171", fieldRefs: {"tools":"plan-0169"}, vendor: "小米 MiMo", plan: "Token Plan 团队 Standard", cat: "team", region: "cn", priceM: 99, priceY: 87, cur: "CNY", seat: true,
     windowPeriod: "month", quotaSharing: "shared",
@@ -2115,10 +2115,10 @@ const API_PRICES = [
     note: "缓存命中 ¥0.3。OpenRouter tencent/hy4-preview 挂牌 $0.834/$2.501，缓存 $0.042",
     url: "https://cloud.tencent.com/document/product/1823/130055" },
   { vendor: "小米 MiMo", model: "mimo-v2.6-flash", label: "mimo-v2.6-flash", region: "cn", cur: "CNY", inCNY: 1, outCNY: 2, apiCache: 0.02,
-    note: "缓存命中 ¥0.02，缓存写入免费。美元挂牌 $0.14/$0.28，缓存 $0.0028。v2.5 同价，2026-10-21 10:00 下线",
+    note: "缓存命中 ¥0.02，缓存写入限时免费，联网搜索按调用另收费。美元挂牌 $0.14/$0.28，缓存 $0.0028。",
     url: "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go" },
   { vendor: "小米 MiMo", model: "mimo-v2.6-pro", label: "mimo-v2.6-pro", region: "cn", cur: "CNY", inCNY: 3, outCNY: 6, apiCache: 0.025,
-    note: "缓存命中 ¥0.025，缓存写入免费。美元挂牌 $0.435/$0.87，缓存 $0.0036。极速档约为实时的 10 倍",
+    note: "缓存命中 ¥0.025，缓存写入限时免费，联网搜索按调用另收费。美元挂牌 $0.435/$0.87，缓存 $0.0036。",
     url: "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go" },
   { vendor: "Meta", model: "Muse Wonder", label: "Muse Wonder", region: "intl", cur: "USD", inUSD: 4, outUSD: 20, apiCache: 0.2,
     note: "1M 上下文，无长上下文加价；API 仅 Standard，无 Contributor 折扣；网页搜索 $2.50/千次另计；韩国目前不可用",
@@ -2195,6 +2195,15 @@ const PAYG_REFERENCES = [
  * 价格与币种（priceM/cur）经 ref 字段引用 PLANS 中对应计划（单一数据源）：
  * 改价只改 PLANS；ref 无法解析时页面告警并跳过该行，不中断其余区块。
  * ============================================================ */
+/* 个人订阅白天每 token 消耗的 Credits。独立于普通 API 的人民币单价，按官网系数复算共享池。 */
+const MIMO_TOKEN_RATES = {
+  sourceId: "official-mimo-credits-20261212",
+  rates: [
+    { model: "mimo-v2.6-pro", cached: 2.5, input: 300, output: 600 },
+    { model: "mimo-v2.6-flash", cached: 2, input: 100, output: 200 },
+    { model: "mimo-v2.6-pro-ultraspeed", cached: 25, input: 3000, output: 6000 },
+  ],
+};
 /** @type {QuotaRow[]} */
 const METRICS_RAW = [
   /* ---- 智谱 BigModel V3（2026-07-30 新版积分制） ----
@@ -4848,6 +4857,16 @@ const PRICE_CHECKS = {
       "url": "https://learn.chatgpt.com/docs/pricing.md",
       "evidence": "USD 25/user/month billed monthly; GPT-6.3 Astra 18-150, GPT-6.2 Astra 6-50, GPT-6.2 Sol 17-180, GPT-6 Astra 5-45, GPT-6.1 Sol 15-160, GPT-6.1 Terra 35-285, GPT-6 Sol 15-150, GPT-6 Luna 350-3,000",
       "checkedAt": "2026-12-12"
+    },
+    "official-mimo-credits-20261212": {
+      "url": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
+      "evidence": "个人四档按 Lite、Standard、Pro、Max 对应月费 39/99/329/659 元，年费 408/1044/3468/6948 元，月池 41/110/380/820 亿 Credits，年额度为月池的 12 倍。普通时段每 token 按缓存命中、未命中、输出分别计，2.6 Pro 为 2.5/300/600、Flash 为 2/100/200、极速版为 25/3000/6000。夜间另有优惠。",
+      "checkedAt": "2026-12-12"
+    },
+    "official-mimo-api-20261212": {
+      "url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
+      "evidence": "国内实时推理每百万 tokens，Pro 缓存命中 0.025 元、普通输入 3 元、输出 6 元。Flash 分别 0.02、1、2 元。缓存写入限时免费，联网搜索另计。排除批量和极速价。",
+      "checkedAt": "2026-12-12"
     }
   },
   "rows": {
@@ -6425,35 +6444,35 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0167": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-1db050cb5fecc52ca3f8"
+        "official-mimo-credits-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "按个人年度定价表核对全年应付和折月价，月费与月额度不变。同步版本范围和共享池限制。"
     },
     "plan:plan-0168": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-5afd56bb8e04f212dc4d"
+        "official-mimo-credits-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "按个人年度定价表核对全年应付和折月价，月费与月额度不变。同步版本范围和共享池限制。"
     },
     "plan:plan-0169": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-92e70fd16dff2970fa40"
+        "official-mimo-credits-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "按个人年度定价表核对全年应付和折月价，月费与月额度不变。同步版本范围和共享池限制。"
     },
     "plan:plan-0170": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-11651c73589ac06d3652"
+        "official-mimo-credits-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "按个人年度定价表核对全年应付和折月价，月费与月额度不变。同步版本范围和共享池限制。"
     },
     "plan:plan-0171": {
       "status": "changed",
@@ -6949,19 +6968,19 @@ const PRICE_CHECKS = {
     },
     "api:小米 MiMo|mimo-v2.6-flash": {
       "status": "verified",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "cn-mimo-api"
+        "official-mimo-api-20261212"
       ],
-      "reason": "国内实时标准价；缓存写入仅限时免费，批量推理另有半价。"
+      "reason": "核对国内实时推理的缓存命中、普通输入与输出价。补充缓存写入优惠时限和搜索费用说明。"
     },
     "api:小米 MiMo|mimo-v2.6-pro": {
       "status": "verified",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "cn-mimo-api"
+        "official-mimo-api-20261212"
       ],
-      "reason": "国内实时标准价；非ultraspeed或批量档。"
+      "reason": "核对国内实时推理的缓存命中、普通输入与输出价。补充缓存写入优惠时限和搜索费用说明。"
     },
     "payg:智谱 BigModel|GLM-5.3": {
       "status": "verified",

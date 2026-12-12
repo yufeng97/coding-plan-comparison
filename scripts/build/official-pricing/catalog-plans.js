@@ -29,12 +29,19 @@ function mimo(raw) {
     ["Lite", "Standard", "Pro", "Max"],
     ["Standard", "Pro", "Max"],
   ];
+  const annual = unique(tables, ["", ...groups[0]], (t) =>
+    t.some((r) => r[0] === "每年额度"),
+  );
+  const yearlyPrices = row(annual, "定价");
+  const yearlyCredits = row(annual, "每年额度");
   return groups.flatMap((names, g) => {
     const t = unique(tables, ["", ...names], (t) =>
         t.some((r) => r[0] === "每月额度"),
       ),
       rates = row(t, "定价"),
       quotas = row(t, "每月额度");
+    if ([rates, quotas, ...(!g ? [yearlyPrices, yearlyCredits] : [])].some(r => r.length !== names.length + 1))
+      throw Error("MiMo 价格或额度列数与档位不符");
     return names.map((n, i) => {
       const cell = rates[i + 1],
         quota = quotas[i + 1];
@@ -44,15 +51,24 @@ function mimo(raw) {
           ? /^\$[\d.]+\/席\/月，¥([\d,.]+)\/席\/月$/
           : /^\$[\d.]+\/月，¥([\d,.]+)\/月$/,
       );
-      one(quota, /^[\d,.]+ 亿 Credits$/);
+      const credits = (value) => amount(one(value, /^([\d,.]+) 亿 Credits$/)[1]);
+      const monthly = credits(quota);
+      let yearly = {};
+      if (!g) {
+        const annualTotal = amount(one(yearlyPrices[i + 1], /^\$[\d.]+\/年，¥([\d,.]+)\/年$/)[1]);
+        if (!monthly || credits(yearlyCredits[i + 1]) !== monthly * 12 || !annualTotal)
+          throw Error("MiMo 年度价格或额度口径需要复核");
+        yearly = { annualTotal, priceY: Math.round(annualTotal / 12 * 100) / 100 };
+      }
       return plan(
         id((g ? 171 : 167) + i),
         g ? "Token Plan 团队 " + n : "Token Plan " + n,
         {
           priceM: amount(price[1]),
+          ...yearly,
           quota: (g ? "每席每月 " : "每月 ") + quota + "。",
         },
-        n + " | " + cell + " | 每月额度 " + quota,
+        n + " | " + cell + " | 每月额度 " + quota + (g ? "" : " | " + yearlyPrices[i + 1] + " | 每年额度 " + yearlyCredits[i + 1]),
         !!g,
       );
     });

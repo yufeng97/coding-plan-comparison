@@ -236,6 +236,10 @@ test("注释与无关辅助常量改动不使维护产物过期，结构化核�
   const before = snapshot();
   assert.equal(buildMaintenance(root, { check: true }).checked, true);
   assert.deepEqual(snapshot(), before);
+  const original = fs.readFileSync(dataFile, "utf8");
+  fs.appendFileSync(dataFile, '\nMIMO_TOKEN_RATES.rates[0].cached += 1;\n');
+  assert.throws(() => buildMaintenance(root, { check: true }), /产物过期/);
+  fs.writeFileSync(dataFile, original);
   fs.appendFileSync(dataFile, '\nPLANS.find(p=>p.id==="plan-0002").note+="；真实核价字段变化。";\n');
   assert.throws(() => buildMaintenance(root, { check: true }), /产物过期/);
   assert.deepEqual(snapshot(), before);

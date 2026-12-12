@@ -7,7 +7,7 @@ const { loadData: loadGlobals } = require("../lib/load-data");
 
 /** 台账只需要纯数据：JSON 往返去掉函数与正则，与沙箱取值口径一致。 @param {string} source */
 function loadData(source) {
-  return JSON.parse(JSON.stringify(loadGlobals(source, ["META", "PRICE_CHECKS", "PLANS", "API_PRICES", "PAYG_REFERENCES"])));
+  return JSON.parse(JSON.stringify(loadGlobals(source, ["META", "PRICE_CHECKS", "PLANS", "API_PRICES", "PAYG_REFERENCES", "MIMO_TOKEN_RATES"], { optional: ["MIMO_TOKEN_RATES"] })));
 }
 
 /** Stable key order makes IDs independent of JSON formatting and object order. @param {any} value */

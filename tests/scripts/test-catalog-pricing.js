@@ -9,6 +9,25 @@ const {
   xfyun,
 } = require("../../scripts/build/official-pricing/more-subscriptions");
 const { auditFeed } = require("../../scripts/build/update-official-pricing");
+const { mimo } = require("../../scripts/build/official-pricing/catalog-plans");
+
+// 包年按年度表取实付。相同名称的团队档只有席位单价，不能借用个人年价。
+{
+  const table = (names, period, prices, credits) =>
+    "<table>" + [["", ...names], ["定价", ...prices], ["每" + period + "额度", ...credits.map(n => n + " 亿 Credits")]]
+      .map(values => "<tr>" + values.map(v => "<td>" + v + "</td>").join("") + "</tr>").join("") + "</table>";
+  const names = ["Lite", "Standard", "Pro", "Max"];
+  const month = table(names, "月", names.map(() => "$6/月，¥39/月"), [1, 2, 3, 4]);
+  const year = table(names, "年", names.map(() => "$63.36/年，¥408/年"), [12, 24, 36, 48]);
+  const team = table(names.slice(1), "月", names.slice(1).map(() => "$16/席/月，¥99/席/月"), [2, 3, 4]);
+  const facts = mimo(month + year + team);
+  assert.equal(facts[0].patch.annualTotal, 408);
+  assert.equal(facts[0].patch.priceY, 34);
+  assert.equal(facts[4].patch.annualTotal, undefined);
+  assert.throws(() => mimo(month + team), /无法唯一/);
+  assert.throws(() => mimo(month + year.replace("12 亿", "15 亿") + team), /额度口径/);
+  assert.throws(() => mimo(month + year + year.replace("408", "388") + team), /无法唯一/);
+}
 const item = {
   vendor: "Fixture",
   id: "plan-1000",

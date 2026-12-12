@@ -362,8 +362,8 @@ test("所选付款的全年首笔、续费与月均差额同步到对比窗口�
   await page.settle();
   const payment = page.byId("cmpTable").querySelector('[data-cmp-row="payment"]')!.textContent!;
   for (const text of [payment, app.tableRowsCsv(app.cmpState.items, true), app.tableRowsMarkdown(app.cmpState.items, true)]) {
-    assert.match(text, /首次 ¥1,045.44，续期 ¥1,045.44\/年/);
-    assert.match(text, /比最低档每月多约 ¥52.8/);
+    assert.match(text, /首次 ¥1,044，续期 ¥1,044\/年/);
+    assert.match(text, /比最低档每月多约 ¥53/);
   }
   page.healthy();
 });

@@ -37,6 +37,8 @@ OpenCode Go、Go Plus、Go Teams 同时核对订阅表和模型额度接口，Te
 
 候选提交通过 Linux、Windows 和三种浏览器的完整 CI 后，工作流快进合入 main 并发布。Cursor 可提供线索，自动核价和合并直接在 GitHub Actions 完成。事后可打开当次运行的来源摘要、[增量核价台账](../data/audit/)和[变更历史](../data/audit/change-history.json)，按永久 ID 查看字段前后值、来源和核查日期。11 月 17 日至 29 日的历史提案见 [13 个 PR 的逐条核对记录](../data/audit/pr-review-2026-11-30.json)。
 
+小米 MiMo 的[套餐表](https://mimo.mi.com/docs/zh-CN/price/token-plan)分个人和团队。解析器按表头和额度周期识别，核对个人四档年额度是否等于月额度的 12 倍。个人年费读取人民币全年总额，折月价用总额除以 12，折扣文案不参与推算。缺表、重复或额度不符时需人工复核。变更扣减系数时同步维护 `MIMO_TOKEN_RATES` 和来源证据，它们参与维护摘要校验。普通 [API 牌价](https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go)单独核对，区分实时、批量、缓存和极速版。[增量输入示例](../data/audit/input-mimo-2026-12-12.json)
+
 ### 汇率
 
 `npm run rates:update -- --stale-days 7` 只在下面两种情况写入，避免每天只改日期的提交：
