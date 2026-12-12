@@ -2,6 +2,11 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-06 每日巡检
+
+- Amp Individual（Megawatt）月费仍为 20 美元。定价卡片写明每月含 20 美元 Amp credits 和 45,000 分钟托管 orb。学生与教师仍为每月 10 美元。Gigawatt 的月费和 orb 分钟没有出现在静态正文里。
+- Kimchi 托管价目新增 kimi-k3.1-pro、minimax-m3.1-flash 与 muse-spark-open-fp4 的每百万 token 价格。Coder 仍为每月 20 美元，Teams 仍为每席 35 美元。
+
 ## 2026-12-05 每日巡检
 
 - Freebuff 定价页公开三档可选付费方案：Starter 每月 $8 或每年 $75，Plus 每月 $25 或每年 $235，Pro 每月 $60 或每年 $560。免费档仍为 $0，页面写每日补充 30 小时。首页和 README 仍写无限使用、没有月度上限。有限访问的小时数未在静态页公布。[定价页](https://freebuff.com/plans)

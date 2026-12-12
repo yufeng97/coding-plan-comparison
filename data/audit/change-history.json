@@ -2,6 +2,90 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "changeId": "change-093caf50f775ae4918912d7d",
+      "id": "plan-0227",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Coder",
+      "checkedAt": "2026-12-06",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。订阅月费未改。"
+      },
+      "after": {
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。订阅月费未改。"
+      },
+      "plan": "Coder"
+    },
+    {
+      "changeId": "change-683b3f0af6461ad741dcda3d",
+      "id": "plan-0229",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-06",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。Enterprise 仍为定制价。"
+      },
+      "after": {
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。Enterprise 仍为定制价。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-93cfb0c8f980fe000409f9f9",
+      "id": "plan-0228",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "checkedAt": "2026-12-06",
+      "sourceUrls": [
+        "https://docs.kimchi.dev/docs/model-apis-pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。席位月费未改。"
+      },
+      "after": {
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。席位月费未改。"
+      },
+      "plan": "Teams"
+    },
+    {
+      "changeId": "change-e1edfb3d36ded4b41a30a438",
+      "id": "plan-0127",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt）",
+      "checkedAt": "2026-12-06",
+      "sourceUrls": [
+        "https://ampcode.com/pricing"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "45,000 分钟托管 orb/月；自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。"
+      },
+      "after": {
+        "quota": "每月含 $20 Amp credits，以及 45,000 分钟托管 orb。自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。"
+      },
+      "plan": "Individual（Megawatt）"
+    },
+    {
       "changeId": "change-1d7d98bf49cdcfc563e9f753",
       "id": "plan-0248",
       "kind": "plan",

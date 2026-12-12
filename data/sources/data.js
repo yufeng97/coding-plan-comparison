@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.68;
 const RATE_INR_CNY = 6.6806 / 92.42;
 
 const META = {
-  updated: "2026-12-05",
+  updated: "2026-12-06",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-11",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=CNY,INR",
@@ -1249,7 +1249,7 @@ const PLANS = [
     note: "ChatGPT 用量与 Codex/Work 共享；仅连接不自动改模型路由，可应用 ChatGPT Only 预设。orbs、图像/网页/搜索/语音等工具另计；不能把原订阅权限扩张为任意模型免费使用。",
     url: "https://ampcode.com/pricing", modelAccess: "byok", includedModelQuota: false },
   { id: "plan-0127", vendor: "Sourcegraph Amp", plan: "Individual（Megawatt）", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
-    quota: "45,000 分钟托管 orb/月；自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。",
+    quota: "每月含 $20 Amp credits，以及 45,000 分钟托管 orb。自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。",
     models: "可通过模型选择器选择可用模型和推理强度。Staff Pick 当前为 Claude Opus 5.5。",
     tools: "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
     note: "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。",
@@ -1893,21 +1893,21 @@ const PLANS = [
     quota: "每月含 $25 模型 credits；最多 3 席位、1 个团队。",
     models: "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
     tools: "Kimchi CLI coding agent、Inference API",
-    note: "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。订阅月费未改。",
+    note: "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。订阅月费未改。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0228", vendor: "Kimchi", plan: "Teams", cat: "team", region: "intl", priceM: 35, priceY: null, cur: "USD", seat: true,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "month", quotaSharing: "unknown",
     quota: "包含 Coder 权益；官网未单列 Teams 的月度 credits 或逐席发放规则。最多 25 席位，团队数不限。",
     models: "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
     tools: "Kimchi CLI、Studio、Inference API、团队预算与 RBAC",
-    note: "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。席位月费未改。",
+    note: "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。席位月费未改。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0229", vendor: "Kimchi", plan: "Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, windowPeriod: "unknown", quotaSharing: "unknown",
     quota: "定制用量价格与批量折扣；不限席位和队；实际模型额度按合同",
     models: "Kimchi 托管或企业自托管模型，实际型号和额度按合同",
     tools: "Kimchi 企业编码平台、VPC 自托管选项、专属支持",
-    note: "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。Enterprise 仍为定制价。",
+    note: "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。Enterprise 仍为定制价。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0242", vendor: "Kimchi", plan: "Code Review（附加项）", cat: "tool", region: "intl", priceM: 25, priceY: null, cur: "USD", seat: true,
     codingSurface: true, ownClient: false, includedModelQuota: false, windowPeriod: "month",
@@ -2809,6 +2809,8 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-06","checked":true,"text":"核对 Amp 定价页：Individual（Megawatt）仍为每月 20 美元，卡片写明每月含 20 美元 Amp credits 和 45,000 分钟托管 orb。学生与教师仍可按每月 10 美元订阅 Megawatt。Gigawatt 要切换标签才出现，静态正文只在问答里写它每月含 200 美元 credits，没有写出月费和 orb 分钟，因此不新增该档。","source":"Amp 官方定价页","url":"https://ampcode.com/pricing"},
+  {"date":"2026-12-06","checked":true,"text":"核对 Kimchi 托管价目：新增 kimi-k3.1-pro 每百万 tokens 输入 2.00 美元、缓存 0.20 美元、输出 10.00 美元，minimax-m3.1-flash 为 0.15 / 0.015 / 0.60 美元，muse-spark-open-fp4 为 1.25 / 0.15 / 4.25 美元。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。Coder 仍为每月 20 美元含 25 美元 credits，Teams 仍为每席 35 美元。","source":"Kimchi 官方模型计费文档","url":"https://docs.kimchi.dev/docs/model-apis-pricing"},
   {"date":"2026-12-05","checked":true,"text":"核对 Freebuff 定价页：免费档仍为 $0，页面写每日补充 30 小时。新列出 Starter 每月 $8 或每年 $75、Plus 每月 $25 或每年 $235、Pro 每月 $60 或每年 $560。首页和 README 仍写无限使用、没有月度上限。有限访问的每日小时数未在静态页公布。页面写促销价是临时的，价格可能变化。","source":"Freebuff 定价页 / README / 首页","url":"https://freebuff.com/plans"},
   {"date":"2026-12-05","checked":true,"text":"核对 MiniMax Token Plan 停售说明：旧档支持 M4 与 M3.1 Flash，不含 H3 视频。Plus 可升级到 Go、Explore、Build 或 Scale，Max 可升级到 Explore、Build 或 Scale，Ultra 可升级到 Build 或 Scale。月费仍为 ¥49 / ¥119 / ¥469。M Plan 各档人民币月费仍未逐档标出，未新增套餐。","source":"MiniMax Token Plan 停售说明","url":"https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"},
   {"date":"2026-12-04","checked":true,"text":"核对 OpenCode Go 模型接口：新增 GLM-5.4 与 MiniMax M4（接口发布日 2026-12-03）。二者与 Gemini 4 Argon 的月度美元上限均为 Go 15、Go Plus 60、Go Teams 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。文档仍写 Argon 五折适用于 2026-11-30 之前，没有单列其后上限，因此不按五折推算。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。月费仍为 $10 / $40 / 每成员 $20。已验证客户端新增 MiMo Code。","source":"OpenCode Go 文档与模型接口","url":"https://opencode.ai/inference/go/v1/models"},
@@ -3219,7 +3221,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-06",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4766,6 +4768,16 @@ const PRICE_CHECKS = {
       "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
       "evidence": "2026-12-05 停售说明：Token Plan 支持语言模型 M4 与 M3.1 Flash、图片 H3 Image，不含 H3 视频。升级目标为 Plus → Go、Explore、Build、Scale；Max → Explore、Build、Scale；Ultra → Build、Scale。月费未在该页改写。M Plan 各档人民币月费仍未逐档标出。",
       "checkedAt": "2026-12-05"
+    },
+    "official-amp-pricing-20261206": {
+      "url": "https://ampcode.com/pricing",
+      "evidence": "2026-12-06 静态定价页：Individual 为 $20/月，默认展开的 Megawatt 卡片写 $20 of Amp credits each month 与 45,000 Orb minutes each month。学生与教师仍为 Megawatt $10/月。问答写 Megawatt includes $20 of credits each month and Gigawatt includes $200；Gigawatt 标签未展开，静态正文没有月费和 orb 分钟。",
+      "checkedAt": "2026-12-06"
+    },
+    "official-kimchi-models-20261206": {
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "evidence": "2026-12-06 价目表新增 kimi-k3.1-pro 输入 $2.00、缓存 $0.20、输出 $10.00；minimax-m3.1-flash 输入 $0.15、缓存 $0.015、输出 $0.60；muse-spark-open-fp4 输入 $1.25、缓存 $0.15、输出 $4.25（每百万 tokens）。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。deepseek-v4.1-flash 不在表内。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。",
+      "checkedAt": "2026-12-06"
     }
   },
   "rows": {
@@ -5957,13 +5969,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0127": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-06",
       "sourceIds": [
-        "official-35668c37399c2b082f94",
-        "review-0829a8934d969179ba",
-        "review-e4dca4e101c8257dc3"
+        "official-amp-pricing-20261206"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "月费仍为 20 美元。定价卡片现同时写明每月 20 美元 Amp credits 与 45,000 分钟托管 orb。"
     },
     "plan:plan-0128": {
       "status": "unverified",

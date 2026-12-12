@@ -1,0 +1,91 @@
+{
+  "sources": [
+    {
+      "id": "official-amp-pricing-20261206",
+      "url": "https://ampcode.com/pricing",
+      "evidence": "2026-12-06 静态定价页：Individual 为 $20/月，默认展开的 Megawatt 卡片写 $20 of Amp credits each month 与 45,000 Orb minutes each month。学生与教师仍为 Megawatt $10/月。问答写 Megawatt includes $20 of credits each month and Gigawatt includes $200；Gigawatt 标签未展开，静态正文没有月费和 orb 分钟。"
+    },
+    {
+      "id": "official-kimchi-models-20261206",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "evidence": "2026-12-06 价目表新增 kimi-k3.1-pro 输入 $2.00、缓存 $0.20、输出 $10.00；minimax-m3.1-flash 输入 $0.15、缓存 $0.015、输出 $0.60；muse-spark-open-fp4 输入 $1.25、缓存 $0.15、输出 $4.25（每百万 tokens）。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。deepseek-v4.1-flash 不在表内。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0127",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt）",
+      "status": "changed",
+      "checkedAt": "2026-12-06",
+      "sourceIds": [
+        "official-amp-pricing-20261206"
+      ],
+      "reason": "月费仍为 20 美元。定价卡片现同时写明每月 20 美元 Amp credits 与 45,000 分钟托管 orb。",
+      "old": {
+        "quota": "45,000 分钟托管 orb/月；自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。"
+      },
+      "patch": {
+        "quota": "每月含 $20 Amp credits，以及 45,000 分钟托管 orb。自建 orb 和 runner 免费。自带 API key 或外部订阅时，推理用量按对应账户计。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0227",
+      "vendor": "Kimchi",
+      "name": "Coder",
+      "status": "changed",
+      "checkedAt": "2026-12-06",
+      "sourceIds": [
+        "official-kimchi-models-20261206"
+      ],
+      "reason": "订阅月费仍为 20 美元、含 25 美元 credits。价目表新增三个托管模型的每百万 token 价格。",
+      "old": {
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。订阅月费未改。"
+      },
+      "patch": {
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。订阅月费未改。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0228",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "status": "changed",
+      "checkedAt": "2026-12-06",
+      "sourceIds": [
+        "official-kimchi-models-20261206"
+      ],
+      "reason": "席位月费仍为 35 美元。价目表新增三个托管模型的每百万 token 价格。",
+      "old": {
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。席位月费未改。"
+      },
+      "patch": {
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。席位月费未改。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0229",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "status": "changed",
+      "checkedAt": "2026-12-06",
+      "sourceIds": [
+        "official-kimchi-models-20261206"
+      ],
+      "reason": "Enterprise 仍无公开月费。价目表新增三个托管模型的每百万 token 价格。",
+      "old": {
+        "note": "2026-12-04 价目表已不再列出 deepseek-v4.1-flash。deepseek-v4.1-flash-1017 为输入 $0.30、缓存 $0.006、输出 $1.20。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服，替代为 kimi-k3.1-pro 与 minimax-m3.1-flash。另有 deepseek-v4-flash-0731（$0.14 / $0.07 / $0.28）、glm-5.3-flash（$0.15 / $0.03 / $0.50）、gemma-4-31b（$0.09 / $0.05 / $0.34）、ergo-1.0（$1.00 / $0.03 / $3.00）。外部转发费仍为每百万 tokens 输入 $0.20、缓存 $0.02、输出 $0.30。Enterprise 仍为定制价。"
+      },
+      "patch": {
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。Enterprise 仍为定制价。"
+      },
+      "entitlementsOnly": true
+    }
+  ]
+}
