@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { validatePublic, rowId, officialURL, collect, publish, digest, compareScores, readPublic, diffSummary } = require("../../scripts/benchmarks/public-scores");
+const { validatePublic, rowId, officialURL, collect, publish, digest, compareScores, compareProtocols, readPublic, diffSummary } = require("../../scripts/benchmarks/public-scores");
 const { fetchSource, MAX_BYTES } = require("../../scripts/news/network");
 const { realTempRoot } = require("../../scripts/lib/temp-dir");
 const now = new Date().toISOString(), url = "https://deepswe.datacurve.ai/";
@@ -47,6 +47,19 @@ async function main() {
     assert.throws(() => parse(html.replace(row, row + row)), /不唯一/);
     assert.throws(() => parse(html.replace("<th>Fixture", "<th>Other")), /评测表/);
   });
+  await test("仅切换 HLE 等价域名不产生变更，真实来源、分数和协议变更仍保留", () => {
+    const sample = sourceUrl => ({ scores: [{ ...row, sourceUrl }], benchmarks: [{ ...board, sourceUrl }] });
+    const before = sample("https://lastexam.ai/blog/hle-diamond");
+    const after = sample("https://www.lastexam.ai/blog/hle-diamond");
+    assert.equal(compareScores(before, after).changed.length, 0);
+    assert.equal(compareProtocols(before, after).changed.length, 0);
+    assert.equal(after.scores[0].sourceUrl, "https://www.lastexam.ai/blog/hle-diamond");
+    after.scores[0].score++;
+    after.benchmarks[0].version = "2";
+    assert.equal(compareScores(before, after).changed.length, 1);
+    assert.equal(compareProtocols(before, after).changed.length, 1);
+    assert.equal(compareScores(before, sample("https://www.lastexam.ai/")).changed.length, 1);
+  });
   await test("Grok 按列名提取成绩，区分脚注推理档位、百分比和千分位分数", () => {
     const { parse } = require("../../scripts/benchmarks/sources/release-model-reports").releases.find(r => r.id === "xai");
     const row = cells => '<div class="grid grid-cols-test">' + cells.map(cell => "<div>" + cell + "</div>").join("") + "</div>";
@@ -55,6 +68,11 @@ async function main() {
       measures.map((m, i) => row([m, "-", i === 4 ? "955" : "24%", i === 4 ? "1,103" : i === 1 ? "73%*" : "48%"])).join("") +
       "<p>* high effort</p><figcaption>Token prices and benchmark scores for Grok 4.7, Grok 4.6, and other models.</figcaption></figure>";
     const report = parse({ text: html, checkedAt: now })[0];
+    const withLinks = html.replace("<time ", "<header><time ").replace("</time>", "</time><h1>Introducing Grok 4.7</h1></header>") +
+      '<section><time dateTime="2026-10-22">Oct 22, 2026</time></section>';
+    assert.equal(parse({ text: withLinks, checkedAt: now })[0].publishedAt, "2026-09-21");
+    assert.throws(() => parse({ text: withLinks.replace("<header>", '<header><time datetime="2026-10-23"></time>'), checkedAt: now }), /发布日期/);
+    assert.throws(() => parse({ text: withLinks.replace(/<time .*?<\/time>/, ""), checkedAt: now }), /发布日期/);
     assert.deepEqual(report.metrics.slice(0, 2).map(m => [m.value, m.note]), [[48, "推理档位 xHigh"], [73, "推理档位 High（原表脚注）"]]);
     assert.equal(report.metrics.find(m => m.unit === "分").value, 1103);
     assert.throws(() => parse({ text: html.replace("73%*", "73"), checkedAt: now }), /单位/);

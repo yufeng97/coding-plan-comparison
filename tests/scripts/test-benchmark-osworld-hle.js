@@ -63,6 +63,21 @@ async function rejects(change, pattern) { const map = fixtures(); change(map); a
 function v2Change(map, change) { const url = v2 + "static/data/leaderboard/official-results.json?v=leaderboard-sai-v4", data = JSON.parse(map.get(url)); change(data); map.set(url, JSON.stringify(data)); }
 async function main() {
   const data = await collect(getter(fixtures()));
+  await test("HLE 连接中断后重新读取官方 www 站点整组页面，保留真实 URL 和成绩，拒绝访问不重试", async () => {
+    const mirror = "https://www.lastexam.ai/", map = fixtures();
+    for (const [key, value] of [...map]) if (key.startsWith(hle)) map.set(key.replace(hle, mirror), value);
+    const read = getter(map);
+    const next = await collect(async url => {
+      if (url === hle + "blog/hle-diamond") throw Object.assign(Error("reset"), { code: "ECONNRESET" });
+      return read(url);
+    });
+    assert.deepEqual(next.scores.map(s => s.score), data.scores.map(s => s.score));
+    assert.ok(next.scores.filter(s => s.benchmarkId.startsWith("hle-")).every(s => s.sourceUrl.startsWith(mirror)));
+    await assert.rejects(collect(async url => {
+      if (url === hle) throw Object.assign(Error("refused"), { status: 403 });
+      return read(url);
+    }), /refused/);
+  });
   await test("OSWorld 已核实 E2E 与投稿分开，Diamond 工具成绩保留未披露的 Harness", async () => {
     const map = fixtures(true);
     v2Change(map, source => source.results.push({ ...source.results[0], model: "Submitted E2E", official: undefined }));

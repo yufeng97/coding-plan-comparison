@@ -2,8 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { setTimeout: sleep } = require("node:timers/promises");
-const { fetchSource } = require("../news/network");
+const { fetchOfficialSource } = require("../news/network");
 const { loadRepoData } = require("../lib/load-data");
 const { syncPricingAudit } = require("./sync-pricing-audit");
 const { buildAudit: openCode } = require("./update-official-go");
@@ -169,31 +168,24 @@ const feeds = [
   },
 ];
 async function download(url) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const r = await fetchSource(url, {
-        timeoutMs: 25000,
-        maxBytes: 8 * 1024 * 1024,
-        headers: {
-          "User-Agent":
-            "CodingPlanComparison/1.0 (+https://github.com/yufeng97/coding-plan-comparison)",
-        },
-      });
-      if (r.response.status !== 200)
-        throw new Error(`官方响应状态异常（HTTP ${r.response.status}）`);
-      if (r.finalURL !== url)
-        throw new Error(`官方地址已跳转至 ${r.finalURL}`);
-      if (!r.text.trim())
-        throw new Error("官方响应正文为空");
-      return r.text;
-    } catch (error) {
-      if (attempt === 2) throw error;
-      await sleep(1500);
-    }
-  }
+  const r = await fetchOfficialSource(url, {
+    timeoutMs: 25000,
+    maxBytes: 8 * 1024 * 1024,
+    headers: {
+      "User-Agent":
+        "CodingPlanComparison/1.0 (+https://github.com/yufeng97/coding-plan-comparison)",
+    },
+  });
+  if (r.response.status !== 200)
+    throw new Error(`官方响应状态异常（HTTP ${r.response.status}）`);
+  if (r.finalURL !== url)
+    throw new Error(`官方地址已跳转至 ${r.finalURL}`);
+  if (!r.text.trim())
+    throw new Error("官方响应正文为空");
+  return r.text;
 }
 async function downloadCatalog(url) {
-  const result = await fetchSource(url, {
+  const result = await fetchOfficialSource(url, {
     timeoutMs: 15000,
     maxBytes: 4 * 1024 * 1024,
     headers: {
@@ -203,7 +195,8 @@ async function downloadCatalog(url) {
     },
   });
   if (result.response.status !== 200 || result.finalURL !== url)
-    throw Error("官方页面重定向或访问受限");
+    throw Error("官方页面重定向或访问受限：" + result.finalURL);
+  if (!result.text.trim()) throw Error("官方响应正文为空");
   return result.text;
 }
 function auditFeed(feed, raw, data, now) {
@@ -317,11 +310,13 @@ async function collect(
   const jobs = feeds.map((feed) => ({
     name: feed.vendor + " " + feed.url,
     optional: false,
+    planCount: 0,
     run: async () => auditFeed(feed, await read(feed.url), data, now),
   }));
   jobs.push({
     name: "OpenCode Go",
     optional: false,
+    planCount: 0,
     run: async () => {
       const [html, models] = await Promise.all(
         [
@@ -358,7 +353,7 @@ async function collect(
       try {
         results[i] = await job.run();
       } catch (error) {
-        results[i] = { error: job.name + " — " + error.message };
+        results[i] = { error: job.name + " — " + error.message, pending: job.planCount || 0 };
       }
     }
   }
@@ -411,19 +406,21 @@ async function main() {
       result.count +
       " 项，变更 " +
       result.records.length +
-      " 项，来源失败 " +
+      " 项，主来源失败 " +
       result.failures.length +
+      " 个，可选目录访问或解析失败 " +
+      result.coverage.filter(s => s.optional && !s.ok).length +
       " 个。",
   );
   for (const source of result.coverage)
     console.log(
-      (source.ok ? "已核实 " : "待重试 ") +
+      (!source.ok ? "待重试 " : source.count ? "已核实 " : "无可核实报价 ") +
         source.name +
         "，核实 " +
         source.count +
         " 项，变更 " +
         source.changed +
-        " 项",
+        " 项" + (source.pending ? "，待复核 " + source.pending + " 项" : ""),
     );
   for (const error of result.failures) console.error(error);
   for (const entry of result.coverage.filter((s) => s.optional && !s.ok))
@@ -446,7 +443,7 @@ async function main() {
                 (s.pending
                   ? "；缺少可唯一核实的结构化字段 " + s.pending + " 项"
                   : "")
-              : "未核实，保留原值" + (s.optional ? "（官网目录巡检）" : "")),
+              : "未核实，保留原值" + (s.optional ? "（官网目录巡检，待复核 " + s.pending + " 项）" : "")),
         )
         .join("\n") + "\n",
     );

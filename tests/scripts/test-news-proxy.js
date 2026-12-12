@@ -1,6 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
-const { resolveHost, validateSourceURL } = require("../../scripts/news/network");
+const { EventEmitter } = require("node:events");
+const { resolveHost, validateSourceURL, fetchOfficialSource } = require("../../scripts/news/network");
 
 async function testProxyDNS() {
   const fakeLookup = async () => [{ address: "198.18.0.5", family: 4 }];
@@ -27,7 +28,47 @@ async function testProxyDNS() {
   await assert.rejects(resolveHost("example.com", { lookup: fakeLookup, fetcher: failedFetcher }), /未成功/);
   const oversizedFetcher = /** @type {typeof fetch} */ (async () => new Response("x".repeat(65537)));
   await assert.rejects(resolveHost("example.com", { lookup: fakeLookup, fetcher: oversizedFetcher }), /响应过大/);
+  await testOfficialRoute(fakeLookup);
   console.log("代理 DNS 回归：Fake-IP 复核、公网结果、私有地址、失败与响应上限通过");
+}
+
+async function testOfficialRoute(lookup) {
+  const seen = [];
+  const url = "https://example.com/pricing";
+  const dns = { lookup, fetcher: async () => Response.json({ Status: 0, Answer: [{ type: 1, data: "1.1.1.1" }] }) };
+  let replies = [302, 200];
+  const transport = (options, callback) => {
+    assert.equal(options.agent, false);
+    assert.equal(options.servername, options.hostname);
+    assert.notEqual(options.rejectUnauthorized, false);
+    const request = new EventEmitter();
+    return Object.assign(request, { end() {
+      options.lookup(options.hostname, {}, (err, ip) => {
+        assert.ifError(err);
+        seen.push([options.hostname, ip]);
+        const status = replies.shift();
+        if (!status) return request.emit("error", Object.assign(Error("TLS reset"), { code: "ECONNRESET" }));
+        const res = Object.assign(new EventEmitter(), { statusCode: status, headers: { location: "https://cdn.example.com/file" } });
+        callback(res);
+        res.emit("data", Buffer.from("ok"));
+        res.emit("end");
+      });
+    } });
+  };
+  assert.equal((await fetchOfficialSource(url, { dns, transport })).text, "ok");
+  assert.deepEqual(seen.splice(0), [["example.com", "198.18.0.5"], ["cdn.example.com", "1.1.1.1"]]);
+  replies = [0, 0, 0, 200];
+  const cdn = { lookup, fetcher: async () => Response.json({ Status: 0, Answer: [{ type: 1, data: "1.1.1.1" }, { type: 1, data: "8.8.8.8" }] }) };
+  assert.equal((await fetchOfficialSource(url, { dns: cdn, transport })).text, "ok");
+  assert.deepEqual(seen.splice(0).map(call => call[1]), ["198.18.0.5", "198.18.0.5", "1.1.1.1", "8.8.8.8"]);
+  replies = [403, 200];
+  await assert.rejects(fetchOfficialSource(url, { dns, transport }), /HTTP 403/);
+  assert.equal(seen.splice(0).length, 1);
+  const unsafe = { lookup, fetcher: async () => Response.json({ Status: 0, Answer: [{ type: 1, data: "10.0.0.1" }] }) };
+  await assert.rejects(fetchOfficialSource(url, { dns: unsafe, transport }), /非公开/);
+  await assert.rejects(fetchOfficialSource(url, { dns: { lookup: async () => [{ address: "198.18.0.4" }, { address: "10.0.0.1" }] }, transport }), /非公开/);
+  await assert.rejects(fetchOfficialSource("https://198.18.0.1/", { dns, transport }), /私有/);
+  assert.equal(seen.length, 0);
 }
 
 if (require.main === module) testProxyDNS().catch((error) => { console.error(error); process.exitCode = 1; });

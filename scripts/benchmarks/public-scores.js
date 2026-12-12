@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { fetchSource, publicURL } = require("../news/network");
+const { fetchOfficialSource, publicURL } = require("../news/network");
 const { withFileLock, withFileLockSync } = require("../lib/file-lock");
 const googleReports = require("./sources/google-model-reports");
 const publisherReports = require("./sources/publisher-model-reports");
@@ -126,10 +126,16 @@ function atomicWrite(file, content) {
 }
 const lockFile = workspace => path.join(workspace, "data/audit/benchmark-sources/.benchmark.lock");
 const lockOptions = { busyMessage: "公开评测正在采集或审核，或存在遗留锁" };
+// The HLE mirrors publish the same tables. Ignore only the host alias when
+// comparing facts; the evidence and published links keep their actual URL.
+function comparisonURL(url) {
+  return url === "https://www.lastexam.ai/" || url === "https://www.lastexam.ai/blog/hle-diamond"
+    ? url.replace("https://www.", "https://") : url;
+}
 function compareScores(previous, next) {
   const old = new Map(previous.scores.map(row => [row.id, row]));
   const current = new Map(next.scores.map(row => [row.id, row]));
-  const facts = ({ checkedAt, ...row }) => canonical(row);
+  const facts = ({ checkedAt, ...row }) => canonical({ ...row, sourceUrl: comparisonURL(row.sourceUrl) });
   return {
     added: next.scores.filter(row => !old.has(row.id)).map(row => row.id),
     changed: next.scores.filter(row => old.has(row.id) && facts(old.get(row.id)) !== facts(row)).map(row => ({ id: row.id, before: old.get(row.id), after: row })),
@@ -139,7 +145,7 @@ function compareScores(previous, next) {
 function compareProtocols(previous, next) {
   const old = new Map(previous.benchmarks.map(board => [board.id, board]));
   const current = new Map(next.benchmarks.map(board => [board.id, board]));
-  const facts = ({ checkedAt, sourceUpdatedAt, ...board }) => canonical(board);
+  const facts = ({ checkedAt, sourceUpdatedAt, ...board }) => canonical({ ...board, sourceUrl: comparisonURL(board.sourceUrl) });
   return {
     added: next.benchmarks.filter(board => !old.has(board.id)).map(board => board.id),
     changed: next.benchmarks.filter(board => old.has(board.id) && facts(old.get(board.id)) !== facts(board)).map(board => ({ id: board.id, before: old.get(board.id), after: board })),
@@ -169,7 +175,7 @@ async function collect(workspace = root, options = {}) {
   const reportsOnly = options.reportsOnly ?? false;
   const audit = auditDir(workspace, reportsOnly);
   const artifacts = new Map(), cache = new Map();
-  const getter = options.fetchSource || fetchSource;
+  const getter = options.fetchSource || fetchOfficialSource;
   const get = raw => {
     const url = officialURL(raw);
     if (!cache.has(url)) cache.set(url, (async () => {
@@ -203,7 +209,9 @@ async function collect(workspace = root, options = {}) {
   const checkedAt = new Date().toISOString();
   const sources = adapters.map((adapter, i) => {
     const result = outcomes[i], last = previous.sources.find(source => source.id === adapter.id);
-    return { id: adapter.id, ok: result.status === "fulfilled", checkedAt, consecutiveFailures: result.status === "fulfilled" ? 0 : (last?.consecutiveFailures || 0) + 1, error: result.status === "rejected" ? String(result.reason?.message || result.reason).slice(0, 1000) : null };
+    const reason = result.status === "rejected" ? result.reason : null;
+    const prefix = reason?.sourceURL ? reason.sourceURL + " — " : "";
+    return { id: adapter.id, ok: result.status === "fulfilled", checkedAt, consecutiveFailures: result.status === "fulfilled" ? 0 : (last?.consecutiveFailures || 0) + 1, error: result.status === "rejected" ? (prefix + String(reason?.message || reason)).slice(0, 1000) : null };
   });
   atomicWrite(healthFile, JSON.stringify({ schemaVersion: 1, checkedAt, sources }, null, 2) + "\n");
   const failures = sources.filter(source => !source.ok);

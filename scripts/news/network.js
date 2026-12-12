@@ -3,6 +3,7 @@ const dns = require("node:dns/promises");
 const https = require("node:https");
 const net = require("node:net");
 const zlib = require("node:zlib");
+const { setTimeout: sleep } = require("node:timers/promises");
 const MAX_BYTES = 2 * 1024 * 1024;
 
 function publicIPv4(address) {
@@ -39,10 +40,11 @@ function publicURL(raw, httpsOnly = false) {
 }
 function proxyAddress(address) { return net.isIP(address) === 4 && /^198\.(?:18|19)\./.test(address); }
 
-/** System proxies can return synthetic 198.18/15 addresses. Verify the public DNS answer
- * through a fixed HTTPS resolver, while leaving the actual source request on the user's network.
+/** @typedef {{lookup?:(hostname:string,options:{all:true,verbatim:true})=>Promise<Array<{address:string}>>,fetcher?:typeof fetch}} DNSOptions */
+/** System proxies can return synthetic 198.18/15 addresses. A synthetic route can only be
+ * used for the original registered host after both public DNS lookups have succeeded.
  * @param {string} hostname
- * @param {{signal?:AbortSignal,lookup?:(hostname:string,options:{all:true,verbatim:true})=>Promise<Array<{address:string}>>,fetcher?:typeof fetch}} options
+ * @param {DNSOptions & {signal?:AbortSignal,onVerifiedProxy?:(entries:Array<{address:string}>)=>void}} options
  * @returns {Promise<Array<{address:string}>>} */
 async function resolveHost(hostname, options = {}) {
   const entries = options.lookup
@@ -80,7 +82,9 @@ async function resolveHost(hostname, options = {}) {
     });
   }));
   const addresses = answers.flat();
-  if (!addresses.length || addresses.some((entry) => !publicAddress(entry.address))) throw new Error("代理 DNS 复核指向私有或非公开地址");
+  if (!addresses.length) throw new Error("代理 DNS 复核未返回 A 或 AAAA 地址");
+  if (addresses.some((entry) => !publicAddress(entry.address))) throw new Error("代理 DNS 复核指向私有或非公开地址");
+  options.onVerifiedProxy?.(entries);
   return addresses;
 }
 
@@ -172,7 +176,8 @@ function pinnedRequest(url, addresses, options) {
     const succeed = (value) => { if (settled) return; settled = true; resolve(value); };
     const request = transport({
       hostname: url.hostname, port: url.port || 443, path: url.pathname + url.search, method: "GET",
-      headers: options.headers || {}, servername: url.hostname, signal,
+      // A pooled socket could predate this lookup or belong to a different route.
+      headers: options.headers || {}, servername: url.hostname, signal, agent: false,
       lookup: pinnedLookup(url.hostname, addresses),
     }, (response) => {
       const declared = Number(response.headers["content-length"]);
@@ -219,13 +224,12 @@ function pinnedRequest(url, addresses, options) {
 }
 
 /** @param {string} raw
- * @param {{fetcher?:typeof fetch,resolver?:(hostname:string)=>Promise<Array<{address:string}>>,headers?:Record<string,string>,timeoutMs?:number,maxBytes?:number,transport?:any}} options */
+ * @param {{fetcher?:typeof fetch,resolver?:(hostname:string)=>Promise<Array<{address:string}>>,headers?:Record<string,string>,timeoutMs?:number,maxBytes?:number,transport?:any,dns?:DNSOptions,officialProxy?:boolean,triedAddresses?:Set<string>}} options */
 async function fetchSource(raw, options = {}) {
   const maxBytes = options.maxBytes ?? MAX_BYTES;
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > 16 * 1024 * 1024) throw new Error("来源响应限额无效");
   const sizeLabel = maxBytes === MAX_BYTES ? "2 MiB" : maxBytes + " bytes";
   const controller = new AbortController(), signal = controller.signal;
-  const resolver = options.resolver || ((hostname) => resolveHost(hostname, { signal }));
   const timer = setTimeout(() => controller.abort(Object.assign(new Error("来源请求超时"), { code: "ETIMEDOUT" })), options.timeoutMs || 15000);
   /** Include DNS and streaming bodies in the same deadline, including injected fetch implementations. */
   function bounded(promise) {
@@ -238,11 +242,24 @@ async function fetchSource(raw, options = {}) {
   }
   let current = raw;
   try { for (let redirects = 0; redirects <= 5; redirects++) {
+    let route;
+    const resolver = options.resolver || ((hostname) => resolveHost(hostname, {
+      ...options.dns, signal,
+      onVerifiedProxy: options.officialProxy && redirects === 0 ? entries => { route = entries; } : undefined,
+    }));
     const checked = await bounded(inspectSourceURL(current, resolver));
     const url = checked.url;
+    let addresses = route || checked.addresses;
+    if (options.triedAddresses && redirects === 0) {
+      // Retry a different DNS answer if a CDN edge reset TLS after TCP connected.
+      // Previous attempts only influence order; never reuse an address absent from the new lookup.
+      const tried = options.triedAddresses;
+      addresses = [...addresses].sort((a, b) => Number(tried.has(a.address)) - Number(tried.has(b.address)));
+      tried.add(addresses[0].address);
+    }
     const response = await bounded(options.fetcher
       ? options.fetcher(url.href, { redirect: "manual", headers: options.headers || {}, signal })
-      : pinnedRequest(url, checked.addresses, { headers: options.headers || {}, signal, maxBytes, sizeLabel, transport: options.transport }));
+      : pinnedRequest(url, addresses, { headers: options.headers || {}, signal, maxBytes, sizeLabel, transport: options.transport }));
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       const location = response.headers.get("location");
       if (response.body) await bounded(response.body.cancel());
@@ -251,7 +268,7 @@ async function fetchSource(raw, options = {}) {
       continue;
     }
     if (response.status === 304) return { response, text: "", finalURL: url.href };
-    if (!response.ok) { if (response.body) await bounded(response.body.cancel()); throw new Error("来源 HTTP " + response.status); }
+    if (!response.ok) { if (response.body) await bounded(response.body.cancel()); throw Object.assign(new Error("来源 HTTP " + response.status), { status: response.status }); }
     if (Number(response.headers.get("content-length")) > maxBytes) { if (response.body) await bounded(response.body.cancel()); throw new Error("来源响应超过 " + sizeLabel); }
     const chunks = [], reader = response.body?.getReader();
     let size = 0;
@@ -278,6 +295,33 @@ async function fetchSource(raw, options = {}) {
   } finally { clearTimeout(timer); }
 }
 
+function transientSourceError(error) {
+  return ["ETIMEDOUT", "ECONNRESET", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"].includes(error.cause?.code || error.code)
+    || [502, 503, 504].includes(error.status);
+}
+
+/** Only for fixed publisher URLs registered by the pricing and benchmark adapters.
+ * Retry transport failures with fresh DNS, never a refusal, certificate error or parse error.
+ * @param {string} url @param {Parameters<typeof fetchSource>[1]} options */
+async function fetchOfficialSource(url, options = {}) {
+  const failures = [];
+  const triedAddresses = new Set();
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetchSource(url, { ...options, triedAddresses, officialProxy: attempt < 2 });
+    } catch (error) {
+      failures.push(error.message);
+      const code = error.cause?.code || error.code;
+      if (attempt >= (code === "ECONNRESET" ? 3 : 2) || !transientSourceError(error)) {
+        throw Object.assign(new Error(failures.join(" → "), { cause: error }), {
+          code, status: error.status, sourceURL: url,
+        });
+      }
+      await sleep(250 * (attempt + 1));
+    }
+  }
+}
+
 /** Retry a transient GET failure once. Each attempt repeats the destination checks with a fresh deadline.
  * @param {string} url @param {Parameters<typeof fetchSource>[1]} options */
 async function fetchNewsSource(url, options) {
@@ -289,4 +333,4 @@ async function fetchNewsSource(url, options) {
     return fetchSource(url, options);
   }
 }
-module.exports = { publicURL, publicAddress, validateSourceURL, fetchSource, fetchNewsSource, resolveHost, pinnedLookup, MAX_BYTES };
+module.exports = { publicURL, publicAddress, validateSourceURL, fetchSource, fetchOfficialSource, transientSourceError, fetchNewsSource, resolveHost, pinnedLookup, MAX_BYTES };

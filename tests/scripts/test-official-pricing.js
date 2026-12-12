@@ -133,7 +133,11 @@ assert.throws(() =>
   googleApi(dated.replace('title="Standard"', 'title="Batch"'), now),
 );
 assert.throws(() => zenmux("<html><h1>Temporarily unavailable</h1></html>"));
-collect(data, now, async (url) => {
+const withCatalog = {
+  ...data,
+  PLANS: [...data.PLANS, { ...item, vendor: "Replit", id: "plan-0141", plan: "Core", url: "https://replit.com/pricing" }],
+};
+collect(withCatalog, now, async (url) => {
   if (url === feed.url) return source;
   throw Error("fixture source unavailable");
 })
@@ -141,7 +145,12 @@ collect(data, now, async (url) => {
     assert.equal(result.count, 4);
     assert.equal(result.records.length, 1);
     assert.equal(result.coverage.filter((s) => s.ok).length, 1);
-    assert.equal(result.failures.length, result.coverage.length - 1);
+    assert.equal(result.failures.length, result.coverage.length - 2);
+    const missing = result.coverage.find(s => s.optional);
+    assert.equal(missing.ok, false);
+    assert.equal(missing.count, 0);
+    assert.equal(missing.pending, 1);
+    assert.match(missing.error, /fixture source unavailable/);
     console.log(
       "多厂商核价：身份、币种、窗口、日期边界、重复运行及单来源失败隔离通过",
     );

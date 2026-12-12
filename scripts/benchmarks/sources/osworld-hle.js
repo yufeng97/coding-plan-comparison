@@ -1,6 +1,7 @@
 "use strict";
 const { inflateRawSync } = require("node:zlib");
 const { createHash } = require("node:crypto");
+const { transientSourceError } = require("../../news/network");
 
 /** @typedef {{text:string,url:string,hash:string,checkedAt:string,bytes?:Buffer}} Source */
 /** @typedef {(url:string)=>Promise<Source>} Getter */
@@ -8,7 +9,7 @@ const { createHash } = require("node:crypto");
 const V1 = "https://osworld-v1.xlang.ai/";
 const V2 = "https://osworld-v2.xlang.ai/";
 const HLE = "https://lastexam.ai/";
-const DIAMOND = HLE + "blog/hle-diamond";
+const WWW = "https://www.lastexam.ai/";
 const GUIDE = "https://api.github.com/repos/centerforaisafety/hle/contents/docs/evaluation-with-tools.md";
 const fail = message => { throw new Error("OSWorld / HLE 官方格式校验失败：" + message); };
 const hash = value => createHash("sha256").update(value).digest("hex").slice(0, 16);
@@ -302,7 +303,7 @@ function harnesses(source) {
 async function diamond(get, source) {
   const scripts = [...source.text.matchAll(/<script\b[^>]*src="([^\"]+)"/g)].map(match => match[1]).filter(url => /^\/_next\/static\/chunks\/app\/blog\/hle-diamond\/page-[\w-]+\.js$/.test(url));
   if (scripts.length !== 1 || !plain(source.text).includes("1,000 questions")) fail("Diamond 官方页面版本或数据块");
-  const client = await get(new URL(scripts[0], HLE).href);
+  const client = await get(new URL(scripts[0], source.url).href);
   const literals = [...client.text.matchAll(/JSON\.parse\('((?:\\.|[^'\\])*)'\)/g)].map(match => JSON.parse(jsString(match[1])));
   const highSets = literals.filter(value => value && !Array.isArray(value) && Object.values(value).length && Object.values(value).every(row => Array.isArray(row) && row.length === 3 && row.every(score => typeof score === "number")));
   const metadataSets = literals.filter(value => value && !Array.isArray(value) && Object.values(value).length && Object.values(value).every(row => row && typeof row === "object" && typeof row.logo === "string"));
@@ -335,12 +336,28 @@ async function diamond(get, source) {
   return { benchmarks: [...boards.values()], scores };
 }
 
+/** @param {Getter} get */
+async function hleBoards(get) {
+  const read = async base => {
+    const original = originalHLE(await get(base));
+    const release = await diamond(get, await get(base + "blog/hle-diamond"));
+    return [original, release];
+  };
+  try {
+    return await read(HLE);
+  } catch (error) {
+    if (!transientSourceError(error) || (error.sourceURL && !error.sourceURL.startsWith(HLE))) throw error;
+    // Re-read the complete set from the other official host. Keep its actual evidence URLs.
+    try { return await read(WWW); }
+    catch (second) { throw new Error(HLE + " " + error.message + " → " + WWW + " " + second.message, { cause: second }); }
+  }
+}
+
 /** Official publisher sources only. Malformed / unavailable required sources abort the refresh. @param {Getter} get */
 async function collect(get) {
   const v1Page = await get(V1), v1Data = await get(V1 + "static/data/osworld_verified_results.xlsx");
   const v2 = await get(V2 + "static/data/leaderboard/official-results.json?v=leaderboard-sai-v4");
-  const hle = await get(HLE), diamondPage = await get(DIAMOND);
-  const batches = [verified(v1Data, v1Page), osworld2(v2), originalHLE(hle), await diamond(get, diamondPage)];
+  const batches = [verified(v1Data, v1Page), osworld2(v2), ...await hleBoards(get)];
   const benchmarks = batches.flatMap(batch => batch.benchmarks), scores = batches.flatMap(batch => batch.scores);
   const ids = new Set();
   for (const row of scores) {

@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { loadRepoData } = require("../lib/load-data");
 const { syncPricingAudit } = require("./sync-pricing-audit");
-const { fetchSource } = require("../news/network");
+const { fetchOfficialSource } = require("../news/network");
 const { elements, replaceDelimited, stripElements } = require("../news/html-scan");
 const { plainText } = require("../news/feed");
 
@@ -102,7 +102,7 @@ function buildAudit(plans, html, catalog, now, includeTeam = false) {
 }
 
 async function readOfficial(url, mime) {
-  const { response, text, finalURL } = await fetchSource(url, { headers: { Accept: mime }, timeoutMs: 30000 });
+  const { response, text, finalURL } = await fetchOfficialSource(url, { headers: { Accept: mime }, timeoutMs: 30000 });
   if (finalURL !== url || response.status !== 200 || response.headers.get("content-type")?.split(";")[0].trim() !== mime) throw new Error("官方来源的地址、状态或内容类型发生变化：" + url);
   return text;
 }

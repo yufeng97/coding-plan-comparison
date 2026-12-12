@@ -58,6 +58,7 @@
     "sources": [
       {
         "url": "https://x.ai/pricing",
+        "canonical": "https://grok.com/pricing",
         "ids": [
           "plan-0023",
           "plan-0024",
@@ -179,6 +180,7 @@
     "sources": [
       {
         "url": "https://www.aicodemirror.com/api/pricing",
+        "canonical": "https://www.aicodemirror.net/api/pricing",
         "ids": [
           "plan-0053",
           "plan-0054",
@@ -243,6 +245,7 @@
     "sources": [
       {
         "url": "https://chutes.ai/pricing",
+        "canonical": "https://chutes.ai/pricing/",
         "ids": [
           "plan-0067"
         ]
@@ -295,6 +298,7 @@
     "sources": [
       {
         "url": "https://cursor.com/pricing",
+        "canonical": "https://grok.com/pricing",
         "ids": [
           "plan-0096",
           "plan-0099",
@@ -318,12 +322,14 @@
       },
       {
         "url": "https://cursor.com/docs/account/teams/pricing.md",
+        "canonical": "https://docs.grok.com/build/agents-window/account/teams/pricing.md",
         "ids": [
           "plan-0101"
         ]
       },
       {
         "url": "https://cursor.com/docs/models-and-pricing.md",
+        "canonical": "https://docs.grok.com/build/agents-window/models-and-pricing.md",
         "ids": [
           "plan-0102"
         ]

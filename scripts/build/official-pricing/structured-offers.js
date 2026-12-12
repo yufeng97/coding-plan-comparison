@@ -9,6 +9,21 @@ const registry = require("./structured-sources.json");
 
 // Only explicit recurring list prices from the publisher may change a directory entry.
 const schema = /^https?:\/\/schema\.org\/?$/;
+// CodeArts omits a comma in a breadcrumb. Recognize only a flat navigation list
+// so that malformed, ambiguous or nested offers still stop the whole price check.
+function navigationOnly(raw) {
+  const fixed = raw.replace(/("@type"\s*:\s*"ListItem")\s+(?="position"\s*:)/g, "$1,");
+  if (fixed === raw) return false;
+  try {
+    const nav = JSON.parse(fixed);
+    return nav?.["@type"] === "BreadcrumbList" && schema.test(nav["@context"]) &&
+      Object.keys(nav).length === 3 && Array.isArray(nav.itemListElement) &&
+      nav.itemListElement.every(item =>
+        item?.["@type"] === "ListItem" && Object.keys(item).length === 4 &&
+        Number.isInteger(item.position) && typeof item.name === "string" && typeof item.item === "string");
+  } catch { return false; }
+}
+
 function products(html) {
   const result = [];
   const page = stripElements(
@@ -25,6 +40,7 @@ function products(html) {
     try {
       parsed = JSON.parse(tag.inner);
     } catch {
+      if (navigationOnly(tag.inner)) continue;
       throw Error("官网商品结构化数据不是有效 JSON");
     }
     for (const root of [].concat(parsed)) {
@@ -195,6 +211,7 @@ function catalogJobs(data, now, read, audit) {
         return {
           name: vendor + " " + target,
           optional: true,
+          planCount: items.length,
           run: async () => {
             const facts = structuredFacts(
               await readOnce(target),

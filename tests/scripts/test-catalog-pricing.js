@@ -86,6 +86,12 @@ for (const change of [
 assert.equal(facts("<!--" + wrap(base) + "-->").length, 0);
 assert.equal(facts("<template>" + wrap(base) + "</template>").length, 0);
 assert.equal(facts(wrap(base) + wrap(base)).length, 0);
+const brokenNav = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem" "position":1,"name":"Home","item":"https://example.org/"}]}</script>';
+assert.deepEqual(facts(brokenNav), []);
+assert.equal(facts(brokenNav + wrap(base))[0].patch.priceM, 14);
+assert.throws(() => facts(brokenNav.replace("BreadcrumbList", "Product") + wrap(base)), /JSON/);
+assert.throws(() => facts(brokenNav.replace('"position":1', '"position":1,"offers":{}') + wrap(base)), /JSON/);
+assert.throws(() => facts(wrap(base) + '<script type="application/ld+json">{"@type":"Product"</script>'), /JSON/);
 const ids = registry.flatMap((v) => v.sources.flatMap((s) => s.ids));
 assert.equal(ids.length, new Set(ids).size);
 const { PLANS } = require("../../scripts/lib/load-data").loadRepoData(require("node:path").resolve(__dirname, "../.."), ["PLANS"]);

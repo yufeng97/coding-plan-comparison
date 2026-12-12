@@ -18,7 +18,12 @@ function grokReports(source) {
     texts(f.inner, "figcaption").some(c => c.startsWith("Token prices and benchmark scores for Grok 4.7, Grok 4.6,"))), "Grok 评测图表");
   const [header, ...rows] = figure.inner.split(/<div\b[^>]*class="grid grid-cols-[^"]*"[^>]*>/g).slice(1).map(row => texts(row, "div"));
   if (!header || !texts(figure.inner, "p").includes("* high effort")) throw new Error("Grok 评测表头或档位脚注改变");
-  const day = only([...elements(source.text, ["time"])], "Grok 发布日期").attrs.match(/datetime="(\d{4}-\d{2}-\d{2})"/i)?.[1];
+  // Related stories have independent dates. Never substitute one for a missing article date.
+  const headers = [...elements(source.text, ["header"])];
+  const byline = headers.length
+    ? only(headers.filter(h => texts(h.inner, "h1").includes("Introducing Grok 4.7")), "Grok 发布日期所在标题").inner
+    : source.text;
+  const day = only([...elements(byline, ["time"])], "Grok 发布日期").attrs.match(/\bdatetime="(\d{4}-\d{2}-\d{2})"/i)?.[1];
   if (!day) throw new Error("Grok 发布日期格式改变");
   return [["Grok 4.7", "xHigh"], ["Grok 4.6", "High"]].map(([model, effort]) => {
     const column = model + " " + effort;
