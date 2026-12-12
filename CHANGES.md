@@ -2,6 +2,14 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-12 每日巡检
+
+- OpenAI 于 2026-12-11 发布 GPT-6.3 Astra。ChatGPT 与 Codex 的 Plus、Pro、Business、Edu 和 Enterprise 可用；Plus、Pro 与 Business 的用量为 GPT-6.2 Astra 的 3 倍，公告没有公布新的消息条数。API `gpt-6.3-astra` 每百万 tokens 为输入 $8、缓存输入 $0.40、输出 $40。Free 与 Go 未列入。Plus 与 Pro $100 的模型列表仍写 GPT-6.2 Astra，新模型写在备注，Business 的模型列表已列入。各档月费未改。[发布公告](https://openai.com/index/introducing-gpt-6-3-astra)
+- GitHub Copilot 同日向 Pro+、Max、Business 和 Enterprise 开放 GPT-6.3 Astra，按提供方刊例价做按量计费，逐步开放。Free 与 Pro 不在名单中。月费未改。[更新日志](https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/)
+- 2026-12-10 起 Copilot 图像生成一般可用，使用 GPT Image 2.5 Flare，费用与会话对话模型分开并计入 AI credits。适用范围写的是 Pro、Pro+、Business 和 Enterprise。单张 credits 未公布，月费未改。[更新日志](https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/)
+- OpenCode 文档新增 Gift Go：一次性赠送 1、3、6 或 12 个月，价格 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费，正在小范围开放。Go、Go Plus、Go Teams 月费仍为 $10 / $40 / $20。[Go 文档](https://opencode.ai/v2/docs/console/go/)
+- 火山引擎方舟 Coding Plan 概览更新模型与工具。Lite / Pro 月费仍为 ¥40 / ¥200，5 小时、每周一与订阅月窗口未改。指定模型活动只比较可用量与 Agent Plan 折扣期间，不改套餐标价。概览不再列出 Doubao-Seed-Code 与 MiniMax。[套餐概览](https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh)
+
 ## 2026-12-03 全站视觉与选购体验、CI 校验
 
 - 亮色采用暖灰绿底、近白面板与松绿主操作，深色采用炭绿表面与薄荷绿强调。站点图标、分享卡、焦点与图表提示框同步配色，价格与风险提示分别用色。正文、按钮和图表使用 Manrope 与中文系统字体，金额、数值和代码使用 IBM Plex Mono。

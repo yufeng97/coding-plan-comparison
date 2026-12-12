@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.68;
 const RATE_INR_CNY = 6.6806 / 92.42;
 
 const META = {
-  updated: "2026-12-02",
+  updated: "2026-12-12",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-11",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=CNY,INR",
@@ -348,40 +348,40 @@ const PLANS = [
     quota: "本地消息/5 小时（官方估算）：GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。",
     models: "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
     tools: "Codex（Web/CLI/IDE/iOS）、云任务",
-    note: "超额可购 credits top-up 或转 API 按量；无年付；ChatGPT Work 与 Codex 用量共享",
+    note: "超额可购 credits top-up 或转 API 按量；无年付；ChatGPT Work 与 Codex 用量共享。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0011", vendor: "OpenAI", plan: "ChatGPT Pro（$100）", cat: "official", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
     windowPeriod: "none",
     quota: "目前没有五小时上限；具体用量与重置时间见账户用量页。",
     models: "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
     tools: "Codex 全端 + 云 VM 任务",
-    note: "Codex 定价页未列 $100 与 $200 两档的固定用量倍率。偶尔用尽订阅额度时可加购 ChatGPT credits",
+    note: "Codex 定价页未列 $100 与 $200 两档的固定用量倍率。偶尔用尽订阅额度时可加购 ChatGPT credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0012", fieldRefs: {"models":"plan-0011","quota":"plan-0011"}, vendor: "OpenAI", plan: "ChatGPT Pro（$200）", cat: "official", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: false,
     windowPeriod: "none",
     quota: "目前没有五小时上限；具体用量与重置时间见账户用量页。",
     models: "同 Pro $100；Ultrafast（GPT-6.2 Sol）。",
     tools: "Codex 全端 + 云 VM 任务",
-    note: "Codex 定价页未列本档相对 $100 档的固定用量倍率。可结合账户列出的权益与实际加购费用判断是否升级",
+    note: "Codex 定价页未列本档相对 $100 档的固定用量倍率。可结合账户列出的权益与实际加购费用判断是否升级。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0013", fieldRefs: {"models":"plan-0011","quota":"plan-0012"}, vendor: "OpenAI", plan: "ChatGPT Pro（$500）", cat: "official", region: "intl", priceM: 500, priceY: null, cur: "USD", seat: false,
     windowPeriod: "none",
     quota: "目前没有五小时上限；具体用量与重置时间见账户用量页。",
     models: "同 Pro $100；Ultrafast（GPT-6.2 Astra / GPT-6.2 Sol）。",
     tools: "Codex 全端 + 云 VM 任务",
-    note: "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。",
+    note: "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0014", vendor: "OpenAI", plan: "ChatGPT Business", cat: "team", region: "intl", priceM: 25, priceY: 20, cur: "USD", seat: true,
     quota: "标准席位：本地消息/5 小时（官方估算）：GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。",
-    models: "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
+    models: "GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
     tools: "Codex（含 CLI/IDE）、SAML SSO、MFA",
-    note: "原 ChatGPT Team 计划已并入 Business；2+ 用户",
+    note: "原 ChatGPT Team 计划已并入 Business；2+ 用户。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0015", vendor: "OpenAI", plan: "ChatGPT Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "flexible pricing：credits 按量，无固定限额",
     models: "全模型",
     tools: "Codex 全端、SCIM、EKM、审计 API",
-    note: "符合条件的 Enterprise 工作区可用 Astra 和 Sol Ultrafast；管理员须启用相应模型和速度权限。",
+    note: "符合条件的 Enterprise 工作区可用 Astra 和 Sol Ultrafast；管理员须启用相应模型和速度权限。2026-12-11 起含 GPT-6.3 Astra。公告没有给出 Enterprise 相对 GPT-6.2 Astra 的用量倍数。",
     url: "https://learn.chatgpt.com/docs/pricing" },
 
   { id: "plan-0016", vendor: "Google", plan: "Google AI Plus", cat: "official", region: "intl", priceM: 4.99, priceY: null, cur: "USD", seat: false,
@@ -640,7 +640,7 @@ const PLANS = [
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
     models: "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
     tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 30 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。官网仍写 Gemini 4 Argon 五折适用于 2026 年 11 月 30 日之前。2026-12-02 模型接口月度上限仍为 30 美元。2026-12-02 模型接口标价为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度美元上限未改，文档仍写五折适用于 2026-11-30 之前且未单列其后上限，因此不把上限翻倍。数据保留期 55 天。Muse Spark Contributor 要求允许训练。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared" },
   { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "私有化/自有 LLM 网关场景不按 token 收费",
@@ -999,34 +999,34 @@ const PLANS = [
     url: "https://docs.github.com/en/copilot/get-started/plans" },
   { id: "plan-0092", fieldRefs: {"tools":"plan-0091"}, vendor: "GitHub Copilot", plan: "Pro+", cat: "tool", region: "intl", priceM: 39, priceY: null, cur: "USD", seat: false,
     modelBaseRef: null,
-    modelIncludes: ["Claude Haiku 4.5","Claude Haiku 5.5","Claude Opus 4.8（保留资格的个人年付订阅）","Claude Opus 5.5","Claude Fable 5","Claude Fable 5.1","Claude Fable 5.2","Claude Sonnet 4.6","Claude Sonnet 5","Claude Sonnet 5.5","Gemini 3.8 Flash","Gemini 4 Argon","Gemini 4 Carbon","Gemini 4 Hydrogen","Gemini 4 Neon","GPT-5.3-Codex","GPT-5.4 nano","GPT-5.6 Luna","GPT-5.6 Sol","GPT-6 Astra","GPT-6 Luna","GPT-6 Sol","GPT-6.1 Sol","GPT-6.1 Terra","GPT-6.2 Astra","GPT-6.2 Sol","Grok 4.5","Grok 4.6","Grok 4.7","Kimi K3","MAI-Code-1.1-Flash","MAI Code 2","MAI Code 2 Flash"],
+    modelIncludes: ["Claude Haiku 4.5","Claude Haiku 5.5","Claude Opus 4.8（保留资格的个人年付订阅）","Claude Opus 5.5","Claude Fable 5","Claude Fable 5.1","Claude Fable 5.2","Claude Sonnet 4.6","Claude Sonnet 5","Claude Sonnet 5.5","Gemini 3.8 Flash","Gemini 4 Argon","Gemini 4 Carbon","Gemini 4 Hydrogen","Gemini 4 Neon","GPT-5.3-Codex","GPT-5.4 nano","GPT-5.6 Luna","GPT-5.6 Sol","GPT-6 Astra","GPT-6 Luna","GPT-6 Sol","GPT-6.1 Sol","GPT-6.1 Terra","GPT-6.2 Astra","GPT-6.2 Sol","GPT-6.3 Astra","Grok 4.5","Grok 4.6","Grok 4.7","Kimi K3","MAI-Code-1.1-Flash","MAI Code 2","MAI Code 2 Flash"],
     windowPeriod: "month",
     quota: "7,000 AI credits/月（基础 3,900 + 弹性 3,100）。",
-    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
     tools: "同 Pro",
-    note: "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。",
+    note: "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。",
     url: "https://docs.github.com/en/copilot/get-started/plans" },
   { id: "plan-0093", fieldRefs: {"tools":"plan-0091"}, vendor: "GitHub Copilot", plan: "Max", cat: "tool", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
-    modelBaseRef: null, modelIncludes: ["Claude Haiku 4.5","Claude Haiku 5.5","Claude Opus 4.8（fast 已于 2026-11-30 下线）","Claude Opus 5.5","Claude Fable 5","Claude Fable 5.1","Claude Fable 5.2","Claude Sonnet 5","Claude Sonnet 5.5","Gemini 3.8 Flash","Gemini 4 Argon","Gemini 4 Carbon","Gemini 4 Hydrogen","Gemini 4 Neon","GPT-5.3-Codex","GPT-5.4 nano","GPT-5.6 Luna","GPT-5.6 Sol","GPT-6 Astra","GPT-6 Luna","GPT-6 Sol","GPT-6.1 Sol","GPT-6.1 Terra","GPT-6.2 Astra","GPT-6.2 Sol","Grok 4.5","Grok 4.6","Grok 4.7","Kimi K3","MAI-Code-1.1-Flash","MAI Code 2","MAI Code 2 Flash"],
+    modelBaseRef: null, modelIncludes: ["Claude Haiku 4.5","Claude Haiku 5.5","Claude Opus 4.8（fast 已于 2026-11-30 下线）","Claude Opus 5.5","Claude Fable 5","Claude Fable 5.1","Claude Fable 5.2","Claude Sonnet 5","Claude Sonnet 5.5","Gemini 3.8 Flash","Gemini 4 Argon","Gemini 4 Carbon","Gemini 4 Hydrogen","Gemini 4 Neon","GPT-5.3-Codex","GPT-5.4 nano","GPT-5.6 Luna","GPT-5.6 Sol","GPT-6 Astra","GPT-6 Luna","GPT-6 Sol","GPT-6.1 Sol","GPT-6.1 Terra","GPT-6.2 Astra","GPT-6.2 Sol","GPT-6.3 Astra","Grok 4.5","Grok 4.6","Grok 4.7","Kimi K3","MAI-Code-1.1-Flash","MAI Code 2","MAI Code 2 Flash"],
     windowPeriod: "month",
     quota: "20,000 AI credits/月（基础 10,000 + 弹性 10,000）。",
-    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
     tools: "同 Pro",
-    note: "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。",
+    note: "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。",
     url: "https://github.com/features/copilot/plans" },
   { id: "plan-0094", vendor: "GitHub Copilot", plan: "Business", cat: "team", region: "intl", priceM: 19, priceY: null, cur: "USD", seat: true,
     windowPeriod: "month",
     quota: "1,900 AI credits/席/月，汇入共享额度池。",
-    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
     tools: "IDE 插件、组织管理；HydraFusion / Max（VS Code、CLI、App 预览）",
-    note: "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。",
+    note: "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。",
     url: "https://docs.github.com/en/copilot/get-started/plans" },
   { id: "plan-0095", vendor: "GitHub Copilot", plan: "Enterprise", cat: "team", region: "intl", priceM: 39, priceY: null, cur: "USD", seat: true,
     windowPeriod: "month",
     quota: "3,900 AI credits/席/月，汇入共享额度池。",
-    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+    models: "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
     tools: "codebase 索引、GitHub.com 集成、IP 赔偿、SSO；HydraFusion / Max（VS Code、CLI、App 预览）",
-    note: "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。",
+    note: "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。",
     url: "https://docs.github.com/en/copilot/get-started/plans" },
   { id: "plan-0233", fieldRefs: {"models":"plan-0095","tools":"plan-0095"}, vendor: "GitHub Copilot", plan: "Copilot access（Cloud 许可席位）", cat: "team", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: true,
     codingSurface: true, includedModelQuota: false, modelAccess: "metered",
@@ -1833,16 +1833,16 @@ const PLANS = [
   { id: "plan-0210", vendor: "火山引擎方舟（字节）", plan: "方舟 Coding Plan Lite", cat: "cloud", region: "cn", priceM: 40, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h",
     quota: "5 小时窗口从首次请求起算；每周一 00:00:00 重置周限额；每订阅月第 1 日 00:00:00 重置月限额。具体额度见开通管理页。",
-    models: "Doubao-Seed-Code、Doubao-Seed-Evolving、DeepSeek-V4、GLM-5.3、MiniMax-M3、Kimi-K2.8-Preview",
-    tools: "Claude Code、Cursor、Cline、Codex CLI、Kilo Code、Roo Code、OpenClaw、TRAE",
-    note: "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。",
+    models: "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Flash、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Kimi-K3（即将下线，页面未写日期）、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不同区域以控制台为准。",
+    tools: "Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi",
+    note: "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-12 概览模型表不再列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00；同一句在页面出现两次，自动核价无法唯一匹配，因此没有改窗口或月费。指定模型活动只改抵扣、不改刷新规则：Auto 至 2027-03-31；glm-5.4 自 2026-11-25 至 2027-01-31，可用量与 Agent Plan 8 折活动期间相当；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起与 3 折活动期间相当，此前与 3.5 折活动期间相当；deepseek-v4.1-flash-economy 长期与 5 折活动期间相当；kimi-k2.8-preview 长期与 6 折活动期间相当；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31，与 5 折活动期间相当。活动表另有一行长期且与 5 折活动期间相当，静态正文没有模型名，不记到具体型号。",
     url: "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh" },
   { id: "plan-0211", fieldRefs: {"models":"plan-0210","tools":"plan-0210"}, vendor: "火山引擎方舟（字节）", plan: "方舟 Coding Plan Pro", cat: "cloud", region: "cn", priceM: 200, priceY: null, cur: "CNY", seat: false,
     windowPeriod: "5h",
     quota: "5 小时窗口从首次请求起算；每周一 00:00:00 重置周限额；每订阅月第 1 日 00:00:00 重置月限额。具体额度见开通管理页。",
     models: "同 Lite 档",
     tools: "同 Lite 档",
-    note: "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。",
+    note: "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-12 的模型表和指定模型抵扣活动见 Lite 备注。月费仍为 ¥200。",
     url: "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh" },
   { id: "plan-0212", vendor: "火山引擎方舟（字节）", plan: "方舟 Agent Plan（Small）", cat: "cloud", region: "cn", priceM: 40, priceY: null, cur: "CNY", seat: false,
     modelIncludes: ["Doubao-Seed", "GLM-5.3", "Flash", "DeepSeek-V4", "MiniMax-M3", "Kimi-K2.7-Code", "Kimi-K2.8-Preview"],
@@ -2788,6 +2788,11 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-12","checked":true,"text":"核对火山引擎方舟 Coding Plan 概览：Lite 与 Pro 月费仍为 ¥40 / ¥200。模型表现为 ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro/Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash 与 Economy、DeepSeek-V4 Flash/Pro、Kimi-K3.1-Pro、标注即将下线但未写日期的 Kimi-K3、Kimi-K2.8-Preview、Doubao-Embedding-Vision。概览不再列出 Doubao-Seed-Code 与 MiniMax。工具为 Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi。5 小时、每周一 00:00:00 与每订阅月第 1 日的窗口句子各出现两次，没有改窗口。指定模型活动不改刷新规则；可用量按活动页与 Agent Plan 的对应折扣期间比较，不把比较句写成新的套餐标价。","source":"火山引擎方舟 Coding Plan 概览与抵扣活动","url":"https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"},
+  {"date":"2026-12-12","checked":true,"text":"核对 OpenCode Go 文档：月费仍为 Go $10、Go Plus $40、Go Teams 每成员 $20。新增 Gift Go，可一次性赠送 1、3、6 或 12 个月 Go，价格为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放。领取方不能处于 Go Plus、Go Teams 或发票账单。","source":"OpenCode Go 文档","url":"https://opencode.ai/v2/docs/console/go/"},
+  {"date":"2026-12-11","text":"OpenAI 发布 GPT-6.3 Astra，向 ChatGPT 与 Codex 的 Plus、Pro、Business、Edu 和 Enterprise 开放。Plus、Pro 与 Business 的用量为 GPT-6.2 Astra 的 3 倍，公告没有公布新的消息条数。API 模型 gpt-6.3-astra 每百万 tokens 为输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。Free 与 Go 未列入。Plus 与 Pro $100 的模型列表仍写 GPT-6.2 Astra，本次把新模型写在备注。","source":"OpenAI 官方发布","url":"https://openai.com/index/introducing-gpt-6-3-astra"},
+  {"date":"2026-12-11","text":"GitHub Copilot 一般可用 GPT-6.3 Astra，面向 Pro+、Max、Business 和 Enterprise，按提供方刊例价做按量计费，并逐步开放。更新日志没有把 Free 与 Pro 列入。各档月费未改。","source":"GitHub 官方更新日志","url":"https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/"},
+  {"date":"2026-12-10","text":"GitHub Copilot 图像生成一般可用。Copilot Pro、Pro+、Business 与 Enterprise 可在 Visual Studio Code、Copilot app、CLI 和 github.com 的云端会话里描述并保存图片，模型为 GPT Image 2.5 Flare。费用与当次会话的对话模型分开计算，并计入 AI credits。更新日志没有写出单张图片消耗的 credits，也没有把 Free 或 Max 写入这句适用范围。各档月费未改。","source":"GitHub 官方更新日志","url":"https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/"},
   {"date":"2026-11-30","text":"官方公告 Cursor 桌面应用改称 Grok Build，原 Grok Build 终端成为配套 TUI，并换上 Cursor 的 agent harness 与第三方模型。公告写核心 IDE、会话和第三方模型体验不变，没有宣布订阅调价。cursor.com/pricing 现跳转到 grok.com/pricing，个人档仍为每月 $0 / $8 / $30 / $100 / $200。订阅文档最后更新仍是 2026-10-11，正文仍写 Cursor。2026-12-07 起，Slack、GitHub、Linear、Jira 等处的 @Cursor 改为 @Build；调用 agent 的命令行和 API 自动化继续有效。","source":"Grok 官方公告 / 定价页 / 订阅文档","url":"https://grok.com/news/cursor-is-now-grok-build"},
   {"date":"2026-11-30","text":"GitHub Copilot 的 JetBrains 插件不再支持 IDE 2025.2，需 2025.3 或以上才能继续收到更新。同一次更新加入可定时运行的自动化任务预览，并可以在 Copilot agent 中配置 Microsoft Foundry 与 Azure OpenAI 模型。各档月费未改。","source":"GitHub 官方更新日志","url":"https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains"},
   {"date":"2026-12-02","checked":true,"text":"核对 OpenCode Go：月费仍为 Go $10、Go Plus $40、Go Teams $20/成员（至少 2 人，最低 $40/月已含第二位成员）。Gemini 4 Argon 的模型接口标价现为每百万 tokens 输入 $4、输出 $20、缓存 $0.20，月度上限仍是 $30 / $120 / $35。文档仍写五折适用于 2026-11-30 之前，没有写出其后的新上限，因此没有把上限翻倍。新增 Beam Contributor（免费，需允许训练，中国大陆及港澳等多个地区不可用）和 Iceman Contributor Free（限时免费，需允许用于改进模型）。","source":"OpenCode Go 文档与模型接口","url":"https://opencode.ai/docs/console/go/"},
@@ -3186,7 +3191,7 @@ const UNCERTAIN = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS = {
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-12",
   "sources": {
     "claude-plans": {
       "url": "https://claude.com/pricing",
@@ -4658,6 +4663,31 @@ const PRICE_CHECKS = {
       "url": "https://kiro.dev/pricing/",
       "evidence": "2026-12-02 定价页写明订阅可用于 Kiro IDE、CLI、Web、iOS 与 Android、Crew、ACP IDE，以及软件开发自动化。把请求转到 Kiro 原生界面之外的第三方 harness（例如 OpenClaw）不被允许。Kiro Web 对 Pro 及以上使用同一套 credits，不另收费。",
       "checkedAt": "2026-12-02"
+    },
+    "official-openai-20261212": {
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "evidence": "2026-12-11 公告：GPT-6.3 Astra 向 ChatGPT 与 Codex 的 Plus、Pro、Business、Edu、Enterprise 开放。Plus、Pro、Business 的用量为 GPT-6.2 Astra 的 3 倍。API 模型 gpt-6.3-astra 每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。公告没有公布新的消息条数，也没有把 Free 或 Go 列入。",
+      "checkedAt": "2026-12-12"
+    },
+    "official-copilot-20261212": {
+      "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+      "evidence": "2026-12-11 更新日志：GPT-6.3 Astra 在 Copilot 一般可用，面向 Pro+、Max、Business、Enterprise，按提供方刊例价做按量计费，逐步开放。名单没有 Free 与 Pro。",
+      "checkedAt": "2026-12-12"
+    },
+    "official-opencode-20261212": {
+      "url": "https://opencode.ai/v2/docs/console/go/",
+      "evidence": "2026-12-12 文档 Gift Go：一次性赠送 1、3、6 或 12 个月 Go，价格为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。小范围开放。领取方不能是 Go Plus、Go Teams 或发票账单。Go / Go Plus / Go Teams 月费仍为 $10 / $40 / $20。",
+      "checkedAt": "2026-12-12"
+    },
+    "official-ark-20261212": {
+      "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
+      "evidence": "2026-12-12 概览模型表列出 ark-code-latest、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro/Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash 与 Economy、DeepSeek-V4 Flash/Pro、Kimi-K3.1-Pro、标注即将下线的 Kimi-K3、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不再出现 Doubao-Seed-Code 与 MiniMax。工具句列出 Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code，工具卡片另有 Codex CLI 与 Pi。每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00 的句子各出现两次。页面没有月费。",
+      "checkedAt": "2026-12-12"
+    },
+    "official-ark-discount-20261212": {
+      "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-discount?lang=zh",
+      "evidence": "活动只调整指定模型抵扣，不改变其他模型、Harness、额度刷新与使用限制。进行中：Auto 至 2027-03-31；glm-5.4 2026-11-25 至 2027-01-31，可用量与 Agent Plan 8 折活动期间相当；deepseek-v4.1-flash 2026-11-07 至 2027-01-31，11 月 25 日起与 3 折活动期间相当、此前与 3.5 折相当；deepseek-v4.1-flash-economy 长期与 5 折活动期间相当；kimi-k2.8-preview 长期与 6 折活动期间相当；kimi-k3.1-pro 2026-10-24 至 2027-01-31 与 5 折活动期间相当。另有一行长期、与 5 折活动期间相当，静态正文没有模型名。页面最近更新 2026.12.10 09:10:01。",
+      "checkedAt": "2026-12-12"
     }
   },
   "rows": {
@@ -4742,59 +4772,51 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0010": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-5eea70979042a26f71af",
-        "review-05acf220c53fc58a99"
+        "official-openai-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "公告确认该档可用 GPT-6.3 Astra，用量为 GPT-6.2 Astra 的 3 倍，没有公布新的消息条数。模型列表仍写 GPT-6.2 Astra，页面上的 Astra 角色名继续显示这一版。月费未改。"
     },
     "plan:plan-0011": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-aca443ad290c7503c99a",
-        "review-05acf220c53fc58a99"
+        "official-openai-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "公告确认该档可用 GPT-6.3 Astra，用量为 GPT-6.2 Astra 的 3 倍，没有公布新的消息条数。模型列表仍写 GPT-6.2 Astra，页面上的 Astra 角色名继续显示这一版。月费未改。"
     },
     "plan:plan-0012": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-12ed40273cfa7bc7144c",
-        "review-05acf220c53fc58a99",
-        "review-c53c0e8d0f5a013643"
+        "official-openai-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "Pro 档包含 $200。公告的 3 倍用量适用于 Pro，模型列表仍写同 $100 档。月费仍为 $200。"
     },
     "plan:plan-0013": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-579980245348ebf82530",
-        "review-05acf220c53fc58a99",
-        "review-70c20e7fe066e0602f",
-        "review-c53c0e8d0f5a013643"
+        "official-openai-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "Pro 档包含 $500。公告的 3 倍用量适用于 Pro。月费仍为 $500。"
     },
     "plan:plan-0014": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-7ad2bf86f5b40a384db3",
-        "review-05acf220c53fc58a99"
+        "official-openai-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "公告确认 Business 可用 GPT-6.3 Astra，用量为 GPT-6.2 Astra 的 3 倍。月费仍为 $25。"
     },
     "plan:plan-0015": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "review-b18899b8337e31d67f"
+        "official-openai-20261212"
       ],
-      "reason": "官网逐项核对。"
+      "reason": "公告确认 Enterprise 可用 GPT-6.3 Astra，但没有给出相对 GPT-6.2 Astra 的用量倍数。模型栏原为全模型。月费仍未公布。"
     },
     "plan:plan-0016": {
       "status": "changed",
@@ -5160,12 +5182,11 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0040": {
       "status": "changed",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-opencode-go-20261202",
-        "official-opencode-models-20261202"
+        "official-opencode-20261212"
       ],
-      "reason": "2026-12-02 对照官网原文更新权益说明。月费数字没有变化。"
+      "reason": "文档新增 Go 赠送，价格与同长度 Go 周期相同。月费仍为 $10。没有把已在其他未合并 PR 中的预付折月价再写进 priceY。"
     },
     "plan:plan-0041": {
       "status": "custom",
@@ -5545,35 +5566,35 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0092": {
       "status": "changed",
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "github-copilot-opus48-fast-20261130"
+        "official-copilot-20261212"
       ],
-      "reason": "GitHub 更新日志写明 2026-11-30 起 Claude Opus 4.8 (fast) 在全部 Copilot 体验下线，模型选择器不再提供。月费未改。"
+      "reason": "更新日志把 GPT-6.3 Astra 列入 Pro+，按提供方刊例价按量计费，逐步开放。月费仍为 $39。"
     },
     "plan:plan-0093": {
       "status": "changed",
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "github-copilot-opus48-fast-20261130"
+        "official-copilot-20261212"
       ],
-      "reason": "GitHub 更新日志写明 2026-11-30 起 Claude Opus 4.8 (fast) 在全部 Copilot 体验下线，模型选择器不再提供。月费未改。"
+      "reason": "更新日志把 GPT-6.3 Astra 列入 Max。月费仍为 $100。保留 Opus 4.8 的既有表述。"
     },
     "plan:plan-0094": {
       "status": "changed",
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "github-copilot-opus48-fast-20261130"
+        "official-copilot-20261212"
       ],
-      "reason": "GitHub 更新日志写明 2026-11-30 起 Claude Opus 4.8 (fast) 在全部 Copilot 体验下线，模型选择器不再提供。月费未改。"
+      "reason": "更新日志把 GPT-6.3 Astra 列入 Business。月费仍为每席 $19。"
     },
     "plan:plan-0095": {
       "status": "changed",
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "github-copilot-opus48-fast-20261130"
+        "official-copilot-20261212"
       ],
-      "reason": "GitHub 更新日志写明 2026-11-30 起 Claude Opus 4.8 (fast) 在全部 Copilot 体验下线，模型选择器不再提供。月费未改。"
+      "reason": "更新日志把 GPT-6.3 Astra 列入 Enterprise。月费仍为每席 $39。"
     },
     "plan:plan-0096": {
       "status": "changed",
@@ -6584,21 +6605,21 @@ const PRICE_CHECKS = {
     },
     "plan:plan-0210": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-3267ed5516b1450cfc44",
-        "review-f5f6d0b4f21f5cbdb6"
+        "official-ark-20261212",
+        "official-ark-discount-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "概览模型表与工具列表已变，月费与 5 小时/周/月窗口未变。折扣页只比较可用量与 Agent Plan 活动，不改套餐标价。"
     },
     "plan:plan-0211": {
       "status": "changed",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
-        "official-d8279fda4ba0a7c88fb2",
-        "review-f5f6d0b4f21f5cbdb6"
+        "official-ark-20261212",
+        "official-ark-discount-20261212"
       ],
-      "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
+      "reason": "Pro 的模型与工具仍写同 Lite。月费仍为 ¥200，窗口未改。"
     },
     "plan:plan-0212": {
       "status": "verified",
