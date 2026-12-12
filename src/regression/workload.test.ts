@@ -7,6 +7,22 @@ const near = (actual: number | null | undefined, expected: number) => expect(Mat
 const usdApi = { cur: "USD", inUSD: 2, outUSD: 10, cacheUSD: 0.2 };
 const formulaInputs = { ...app.APP_DEFAULTS.calc, model: app.CALC_DEFAULT_MODEL, budget: "200" };
 
+test("追平月费和额度覆盖独立，不能把超出参考下限的价差算成节省", () => {
+  const result = workload({}, { cur: "CNY", inCNY: 2, outCNY: 2 })!;
+  const cheaperApi = app.compareMonthlyCost(result, 100, 45);
+  near(cheaperApi.threshold, 50);
+  expect(cheaperApi.title).toContain("按量每月少付约 ¥12");
+  expect(cheaperApi.noCache).toBe("");
+  const cached = workload({ cache: "95" }, { cur: "CNY", inCNY: 2, outCNY: 2, apiCache: 0.2 })!;
+  expect(app.compareMonthlyCost(cached, 100, 45).noCache).toContain("若无缓存命中，API 约 ¥88/月");
+  expect(cheaperApi.crossover).toContain("已超参考下限");
+  expect(app.compareMonthlyCost(result, 60, 44).title).toContain("订阅每月少付约 ¥28");
+  for (const quota of [null, 43]) expect(app.compareMonthlyCost(result, 60, quota).title).toContain("额度还需确认");
+  const zero = app.compareMonthlyCost(workload({ requests: "0" })!, 60, null);
+  expect(zero.title).toContain("用量为零");
+  expect(zero.threshold).toBeNull();
+});
+
 test("导入小额用量不被原请求数和使用天数放大", () => {
   const usage = app.parseUsageExport(JSON.stringify({monthly:[{month:"2026-10",inputTokens:84,outputTokens:21}]}));
   const values = app.usageToCalculator(usage, {...formulaInputs, requests:"100000", days:"22"});

@@ -29,6 +29,22 @@ function runRoutes(overrides: Partial<Parameters<typeof createPickerRules>[0]> =
 }
 
 describe("evidence-based multi-route picker (Codex #1-#10 acceptance)", () => {
+  test.each(["M", "A", "Y"])("低价优先按整个可购买池的 %s 报价排序，其他偏好不改变资格", billing => {
+    const criteria = { budget: "500", region: "cn", tool: "any", task: "both", billing, priority: "price" };
+    const rules = createPickerRules(criteria);
+    const pool = rules.eligibleProfiles();
+    const price = runRoutes(criteria);
+    expect(price.poolCount).toBe(pool.length);
+    expect(price.routes[0]?.kind).toBe("value");
+    expect(rules.pickerMonthlyCNY(price.routes[0]!.plan)).toBe(Math.min(...pool.map(x => rules.pickerMonthlyCNY(x.p))));
+    for (const priority of ["quota", "ability"]) {
+      const result = runRoutes({ ...criteria, priority });
+      expect(result.poolCount).toBe(pool.length);
+      expect(result.routes[0]?.kind).toBe(priority === "quota" ? "quota" : "benchmark");
+      expect(result.routes.filter(r => [r.badge, ...r.extraBadges].includes("公开额度最大"))).toHaveLength(1);
+    }
+  });
+
   test("#3 & #10: cn / ≤¥200 shows distinct evidence routes with flagship quota model and real candidates", () => {
     const res = runRoutes();
     expect(res.poolCount).toBeGreaterThan(10);
@@ -97,6 +113,14 @@ describe("evidence-based multi-route picker (Codex #1-#10 acceptance)", () => {
       expect(poolIds).not.toContain("plan-0171");
       expect(poolIds).not.toContain("plan-0097");
     }
+  });
+
+  test.each(["M", "A", "Y"])("免费 Codex 档即使也是原生对照，也保留首选资格（%s）", billing => {
+    const result = runRoutes({ budget: "0", region: "intl", tool: "codex", billing, protocol: "cursorbench-4-1" });
+    expect(result.poolCount).toBeGreaterThan(0);
+    expect(result.routes[0]!.reference).toBeFalsy();
+    expect(result.routes[0]!.plan.priceM).toBe(0);
+    expect(new Set(result.routes.map(r => r.plan.id)).size).toBe(result.routes.length);
   });
 
   test("#7 [P1]: free BYOK tools exclude team/seat entries and flag international fallback under cn", () => {

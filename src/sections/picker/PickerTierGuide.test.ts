@@ -2,7 +2,7 @@ import { useMount } from "../../test/setup";
 import { beforeEach, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
 import { findPlanReference } from "@generated/catalog";
-import { tierAdviceReasons } from "@domain/picker/text";
+import { tierAdviceReasons } from "@domain/picker/tier-advice";
 import { guideAdviceReasons } from "@domain/picker/guide-only-tier-advice";
 import { APP_DEFAULTS, pickerState } from "@state/app";
 import PickerTierGuide from "./PickerTierGuide.vue";

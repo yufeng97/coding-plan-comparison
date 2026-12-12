@@ -164,6 +164,8 @@ export function applyUrlState(search: string = location.search) {
     if (mainland != null && URL_VALID.mainland.has(mainland))
         pickerState.mainland = mainland;
     pick("proto", URL_VALID.proto, pickerState, "protocol");
+    // 旧分享链接单独指定了榜单，原先总是先展示该榜单领先档。
+    if (!p.has("priority") && URL_VALID.proto.has(p.get("proto") || "")) pickerState.priority = "ability";
     personalState.fromPicker = p.get("papply") === "1";
     tableState.fromPicker = p.get("tapply") === "1";
     metricsState.fromPicker = p.get("mapply") === "1";
@@ -240,6 +242,7 @@ export function appQueryString() {
         if (v !== String(URL_DEFAULTS[k]) && v !== "")
             p.set(k, v);
     }
+    if (p.has("proto")) p.set("priority", pickerState.priority);
     if (!calcState.model && (calcUiState.usage || (Object.keys(calcState) as (keyof CalcState)[]).some(key => p.has("c" + key.toLowerCase()))))
         p.set("cmodel", "auto");
     if (calcState.model && !calcState.budget) p.set("cbudget", "auto");

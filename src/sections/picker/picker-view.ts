@@ -1,5 +1,5 @@
 import { matchModelRoles, isPersonalMonthly, isFreeCodingEntry, resolvedField, PLANS, mainlandAccessOf } from '@generated/catalog';
-import { fmtCNY, mainlandAccessText, shortVendor, trunc } from "@domain/core";
+import { displayModelName, fmtCNY, mainlandAccessText, shortVendor, trunc } from "@domain/core";
 import { protocolDisplayName } from "@domain/benchmark-protocols";
 import { publicModelDisplayName, publicScoreText } from "@domain/benchmarks";
 import { fmtTok } from "@domain/metrics";
@@ -7,9 +7,10 @@ import { PICKER_PRIORITY_LABELS } from "@domain/picker/ability";
 import { BUDGET_EPS, pickerMoney } from "@domain/picker/payment";
 import { matchesTool, planProfile, recommendablePlan, tokenEvidence, TOOL_NAMES, TOOL_OWN_VENDOR } from "@domain/picker/profile";
 import type { RouteCardData } from "@domain/picker/routes";
-import { tierAdviceReasons, meteredText, quotaLabel, roleDisplayName, roleUseText, sameWindowText, windowNoteShort, windowSentence } from "@domain/picker/text";
+import { tierAdviceReasons } from "@domain/picker/tier-advice";
+import { meteredText, quotaLabel, roleDisplayName, roleUseText, sameWindowText, windowNoteShort, windowSentence } from "@domain/picker/text";
 import { pickerState } from "@state/app";
-import { alternativeProfiles, cheaperTiers, currentPickerRoutes, currentPickerSelection, matchesPickerRegion, nextTier, ownVendorPlan, peerNote, pickerChoiceReason, pickerEmptyReason, pickerMonthlyCNY, pickerPaymentQuote, pickerPriority, pickerToolRelationship, pickSupplement, priceDecidedMain, priceLine, rankedCandidates, unlockText, upgradeBudgetCeiling } from "@state/picker";
+import { pickerGuidance, cheaperTiers, currentPickerRoutes, currentPickerSelection, matchesPickerRegion, ownVendorPlan, pickerEmptyReason, pickerMonthlyCNY, pickerPaymentQuote, pickerPriority, pickerToolRelationship, priceDecidedMain, priceLine, upgradeBudgetCeiling } from "@state/picker";
 
 /* 推荐卡片的视图模型只含文字与数据，卡片 DOM 由 Vue 组件渲染。 */
 
@@ -21,7 +22,7 @@ export type PickerProfile = {
 };
 export type PickerLine = { label: string; text: string };
 export type PickerNotice = { kind: "miss" | "avoid"; text: string; action?: { key: keyof typeof pickerState; value: string; text: string } };
-export type PickerCardKpis = { bench: string; benchMuted?: boolean; quota: string; quotaMuted?: boolean; models: string };
+export type PickerCardKpis = { bench: string; quota: string; tools: string; estimate: string };
 export type PickerCardModel = {
   accent: string; title: string; extraBadges?: string[]; plan: Plan; reasons: string[]; lines: PickerLine[];
   kpis?: PickerCardKpis; role?: PickerRole; tiers?: PickerProfile; reference?: boolean; ignoreRegion?: boolean; notices: PickerNotice[];
@@ -60,7 +61,7 @@ export function mainCard(main: PickerProfile, pool: PickerProfile[]) {
   else if (state.task === "both" && !main.headline) reasons.push("当前条件仅匹配日常模型，复杂任务需另找方案");
   else if (state.task === "both" && !main.loose.length) reasons.push("本档未匹配日常模型，日常入口需单独确认");
   else reasons.push("满足当前预算、地区与工具条件");
-  const lines = [line("选取理由", pickerChoiceReason(main))];
+  const lines = [line("选取理由", pickerGuidance.pickerChoiceReason(main))];
   const relationship = pickerToolRelationship(p);
   if (relationship) lines.push(line("工具与模型", relationship));
   if (daily) {
@@ -76,7 +77,7 @@ export function mainCard(main: PickerProfile, pool: PickerProfile[]) {
   const meter = meteredText(main);
   if (meter) lines.push(line("另一池", meter));
   else if (!daily && !main.headline) lines.push(line("复杂任务", "这组条件里没有能单独拿来做复杂任务的模型，这档先覆盖日常。"));
-  const peer = !daily && main.headline ? peerNote(main, pool) : "";
+  const peer = !daily && main.headline ? pickerGuidance.peerNote(main, pool) : "";
   if (peer) lines.push(line("同预算", peer));
   const cheaper = cheaperTiers(main);
   if (cheaper.length) lines.push(line("省钱档", `同一模型系列还有更便宜的 ${cheaper.slice(0, 2).map((x) => `${x.p.plan}（${priceLine(x.p)}）`).join("、")}，具体版本与额度差请核对官网。`));
@@ -87,7 +88,7 @@ export function mainCard(main: PickerProfile, pool: PickerProfile[]) {
 }
 export function dailyCard(main: PickerProfile, pool: PickerProfile[]) {
   if (state.task !== "both" || main.internalDaily.length || (main.loose.length && !main.shared)) return null;
-  const supplement = pickSupplement(main, pool);
+  const supplement = pickerGuidance.pickSupplement(main, pool);
   if (!supplement.chosen) return null;
   const p = supplement.chosen.p;
   const roles = supplement.chosen.internalDaily.length ? supplement.chosen.internalDaily : supplement.chosen.loose;
@@ -100,13 +101,13 @@ export function dailyCard(main: PickerProfile, pool: PickerProfile[]) {
   return card(1, "可选日常补充", p, [`日常可用 ${names(p, roles)}`, isFreeCodingEntry(p) ? "独立免费入口，无需额外月费" : "可选的另一份订阅，用量不占主计划额度", combinedPrice], lines, combinedPrice);
 }
 export function upgradeCard(main: PickerProfile) {
-  const next = nextTier(main) as PickerProfile | null;
+  const next = pickerGuidance.nextTier(main) as PickerProfile | null;
   if (!next) return null;
   const cap = upgradeBudgetCeiling();
   const over = state.budget !== "any" && pickerMonthlyCNY(next.p) > Number(state.budget) + BUDGET_EPS;
   const role = state.task === "daily" || !main.headline ? next.loose[0] : next.headline;
   const budgetNote = over ? `高于当前预算${Number.isFinite(cap) ? `，在下一档 ≤${fmtCNY(cap)} 内` : ""}` : "月费仍在当前预算内";
-  return card(2, "同厂商升级参考", next.p, [budgetNote, role ? `可使用 ${roleDisplayName(next.p, role)}，主要比较额度差异` : "同厂商更高档位，可对照额度规则", "这是升级替代方案，无需与主计划同时购买"], [line("多出来的是", unlockText(main, next))], budgetNote);
+  return card(2, "同厂商升级参考", next.p, [budgetNote, role ? `可使用 ${roleDisplayName(next.p, role)}，主要比较额度差异` : "同厂商更高档位，可对照额度规则", "这是升级替代方案，无需与主计划同时购买"], [line("多出来的是", pickerGuidance.unlockText(main, next))], budgetNote);
 }
 export function ownCard(main: PickerProfile | null) {
   const vendor = TOOL_OWN_VENDOR[state.tool];
@@ -148,7 +149,7 @@ export function pickerView() {
   const own = ownCard(main);
   const cards = main ? [mainCard(main, pool), dailyCard(main, pool), upgradeCard(main), own].filter((value): value is PickerCardModel => value !== null) : own ? [own] : [];
   const shown = new Set(cards.map((x) => x.plan.id));
-  const alternatives = main ? (alternativeProfiles(pool, main, shown) as PickerProfile[]).map((x) => {
+  const alternatives = main ? (pickerGuidance.alternativeProfiles(pool, main, shown) as PickerProfile[]).map((x) => {
     const difference = pickerMonthlyCNY(main.p) - pickerMonthlyCNY(x.p);
     const saving = difference > BUDGET_EPS ? `每月比主计划少 ${fmtCNY(difference)}` : "";
     const tradeoff = saving ? `${saving}；请同时比较模型与额度。` : x.p.vendor !== main.p.vendor ? "来自另一厂商，可以比较模型、服务权益与额度规则。" : "同厂商另一档位，可比较月费和额度规则。";
@@ -157,7 +158,7 @@ export function pickerView() {
     result.role = role;
     return result;
   }) : [];
-  return { pool, main, cards, alternatives, ranked: main ? rankedCandidates(pool, main) as PickerProfile[] : [], empty: main ? "" : pickerEmptyReason(pool), note: main ? `符合条件 ${pool.length} 档 · ${priorityLabel()}。规则与口径见下方「推荐规则与口径」。` : own ? "上面是所选工具的自家订阅，供参考；请结合预算、地区和所选任务查看，参考卡不等于当前条件下的推荐。中转站不参与。" : "平台免费但推理另付费的工具不作为免费模型套餐推荐；国家限定套餐保留在完整数据表，不参与通用推荐。中转站不参与。" };
+  return { pool, main, cards, alternatives, ranked: main ? pickerGuidance.rankedCandidates(pool, main) as PickerProfile[] : [], empty: main ? "" : pickerEmptyReason(pool), note: main ? `符合条件 ${pool.length} 档 · ${priorityLabel()}。规则与口径见下方「推荐规则与口径」。` : own ? "上面是所选工具的自家订阅，供参考；请结合预算、地区和所选任务查看，参考卡不等于当前条件下的推荐。中转站不参与。" : "平台免费但推理另付费的工具不作为免费模型套餐推荐；国家限定套餐保留在完整数据表，不参与通用推荐。中转站不参与。" };
 }
 export function priorityLabel() { return PICKER_PRIORITY_LABELS[pickerPriority() as keyof typeof PICKER_PRIORITY_LABELS]; }
 export function pickerPolicy() {
@@ -166,6 +167,7 @@ export function pickerPolicy() {
   return basis + (state.budget === "any" ? "预算不限会优先较大额度档；省钱档与公开评测见详情。" : "公开评测仅供能力参考；额度未知时结合套餐类别与月费选择。") + priority;
 }
 export function paymentSummary(p: Plan, compact = false) {
+  if (p.priceM === 0) return [];
   const q = pickerPaymentQuote(p);
   if (!q.available) return [`未列公开${q.label}价格；此卡仅供对照。`];
   if (q.monthlyNative === 0) return [];
@@ -205,17 +207,10 @@ function routeToCard(route: RouteCardData, protocolName: string): PickerCardMode
   const role = prof.headline || prof.loose[0] || undefined;
   const bench = route.benchmarkHit
     ? `${publicModelDisplayName(route.benchmarkHit.row.model)} · #${route.benchmarkHit.row.rank}/${route.benchmarkHit.protocol.total} (${publicScoreText(route.benchmarkHit.row.score, route.benchmarkHit.protocol.unit)})`
-    : `${protocolName} 未上榜`;
-  const quota = route.quotaEvidence
-    ? `${route.quotaEvidence.model} · 约 ${fmtTok(route.quotaEvidence.tokens)}/月（置信${route.quotaEvidence.conf}）`
-    : "未公开公式";
-  const models = route.families.length >= 3
-    ? `${route.families.slice(0, 2).join(" / ")} 等 ${route.families.length} 家`
-    : route.benchmarkHit
-      ? publicModelDisplayName(route.benchmarkHit.row.model)
-      : role
-        ? roleDisplayName(p, role)
-        : trunc(resolvedField(p, "models"), 24);
+    : "";
+  const estimate = route.quotaEvidence && route.kind !== "quota"
+    ? `${displayModelName(route.quotaEvidence.model)} · 约 ${fmtTok(route.quotaEvidence.tokens)} tokens/月（置信${route.quotaEvidence.conf}）`
+    : "";
 
   const lines: PickerLine[] = [];
   const relationship = pickerToolRelationship(p);
@@ -244,7 +239,12 @@ function routeToCard(route: RouteCardData, protocolName: string): PickerCardMode
     plan: p,
     reasons: route.points,
     lines,
-    kpis: { bench, benchMuted: !route.benchmarkHit, quota, quotaMuted: !route.quotaEvidence, models },
+    kpis: {
+      quota: trunc(resolvedField(p, "quota"), 86) || "未公布",
+      tools: relationship || trunc(resolvedField(p, "tools"), 72) || "未核实",
+      bench: route.kind !== "benchmark" && bench ? `${protocolName} · ${bench}` : "",
+      estimate,
+    },
     role,
     tiers: prof,
     reference: route.reference,
@@ -258,17 +258,17 @@ export function pickerRouteView() {
   const result = currentPickerRoutes();
   const cards = result.routes.map((route) => routeToCard(route, result.protocolName));
   const empty = result.poolCount === 0 ? pickerEmptyReason([]) : "";
-  const coverage = result.routes.some(route => route.kind === "benchmark")
-    ? `可比较 ${result.protocolName} 成绩、公开额度与模型覆盖。`
-    : `这些套餐在 ${result.protocolName} 暂无匹配成绩，可切换评测依据。`;
-  const note = result.poolCount > 0 ? `符合条件共 ${result.poolCount} 档 · ${coverage}`
-    : "当前条件无在售套餐，可放宽预算或地区，或参考下方按量 API 路线。";
+  const score = result.scoreCount ? `${result.scoreCount} 档有 ${result.protocolName} 成绩` : `${result.protocolName} 暂无匹配成绩`;
+  const fallback = (state.priority === "ability" && !result.scoreCount) || (state.priority === "quota" && !result.quotaCount);
+  const note = result.poolCount > 0 ? `符合条件共 ${result.poolCount} 档 · ${result.quotaCount} 档可折算额度 · ${score}`
+    + (fallback ? `。改看「${cards[0]?.title}」。` : "") : "当前条件下没有匹配的套餐。";
   return {
     cards,
     apiRef: result.apiRef,
     protocolId: result.protocolId,
     protocolName: result.protocolName,
     poolCount: result.poolCount,
+    alternativeProtocol: result.alternativeProtocol,
     empty,
     note,
   };

@@ -26,11 +26,43 @@ test("官方缓存价与未录入缓存价在费用结果、单位和占位提�
   assert.ok(official > 0);
   assert.ok(page.byId("costResult").textContent!.includes(`缓存命中按官方单价 $${official}/1M 计费`));
   assert.equal(page.byId("costCacheUnit").textContent, "美元");
+  assert.match(page.byId("costCalculator").textContent!, /超出套餐地区范围/);
+  assert.equal(document.querySelector(".usage-coverage"), null);
+  assert.equal(document.querySelector(".quick-card-api .bill-title"), null);
   assert.ok(page.byId<HTMLInputElement>("costCachePrice").placeholder.includes(`留空采用官方 $${official}`));
   Object.assign(app.calcState, { model: "阿里云百炼|qwen3-coder-next", cache: "100", cachePrice: "" });
   await page.settle();
   assert.match(page.byId("costResult").textContent!, /未录入官方缓存单价，缓存命中率暂不生效/);
   assert.equal(page.byId("costCacheUnit").textContent, "人民币");
+  page.healthy();
+});
+
+test("旧协议链接保留评测优先，显式切换优先级后，卡片、复制、计算器与重载一致", async () => {
+  const page = await openPage({ url: "/?proto=deepswe-v1-1" });
+  const app = page.runtime;
+  assert.equal(app.pickerState.priority, "ability");
+  for (const priority of ["price", "quota", "ability"]) {
+    app.setPicker("priority", priority);
+    await page.settle();
+    const primary = app.pickerDefault.value!;
+    const card = document.querySelector(".quick-card.is-primary")!;
+    assert.equal(card.querySelector<HTMLElement>("[data-plan-id]")!.dataset.planId, primary.plan.id);
+    assert.equal(page.byId<HTMLSelectElement>("costModel").value, primary.apiKey);
+    await app.copyPickerSummary();
+    assert.ok(page.copied!.includes("主计划：" + app.planTitle(primary.plan)));
+    assert.ok(page.copied!.includes("工具接入：" + (app.resolvedField(primary.plan, "tools") || "未核实")));
+    const bill = card.nextElementSibling!.querySelector(".bill-title")?.textContent;
+    if (bill) {
+      assert.ok(page.copied!.includes(bill));
+      assert.match(page.copied!, /套餐核价 \d{4}-\d{2}-\d{2}/);
+      assert.match(page.copied!, /API 核价 \d{4}-\d{2}-\d{2}/);
+      assert.equal(page.byId("costCalculator").querySelector(".bill-title")?.textContent, bill);
+    }
+    const query = app.appQueryString();
+    app.applyUrlState("?" + query);
+    assert.equal(app.pickerState.priority, priority);
+    assert.equal(app.pickerDefault.value?.plan.id, primary.plan.id);
+  }
   page.healthy();
 });
 

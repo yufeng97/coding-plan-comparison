@@ -1,12 +1,15 @@
-import { calcUiState, serviceUiState } from '../state/app';
+import { calcUiState, pickerState, serviceUiState } from '../state/app';
 import { readPreset, writePreset, clearStoredPreset } from '../browser/presets';
 import { appQueryString, syncUrl, currentResultsUrl, pushQueryHistory } from '../browser/url-state';
-import { currentPickerRoutes, pickerDefault, priceLine } from '../state/picker';
-import { META } from '../generated/catalog';
-import { planTitle } from '../domain/core';
-import { tierAdviceReasons } from '../domain/picker/text';
+import { currentPickerRoutes, pickerDefault, pickerPaymentTerms, pickerToolRelationship } from '../state/picker';
+import { META, priceCheckOf, resolvedField } from '../generated/catalog';
+import { checkIsStale } from '../domain/table-format';
+import { mainlandAccessText, planTitle } from '../domain/core';
+import { fmtCalcCNY } from '../domain/workload';
+import { fmtTok } from '../domain/metrics';
+import { PICKER_PRIORITY_LABELS } from '../domain/picker/ability';
 import { pickerScopeText } from './picker';
-import { calculatorView } from './calculator';
+import { calculatorView, workloadComparison } from './calculator';
 import { restoreHistoryState } from './navigation';
 import { canNativeShare, copyTextToClipboard } from '../browser/interaction';
 
@@ -20,20 +23,37 @@ export function syncPresetButtons() {
     serviceUiState.presetSaved = !!readPreset();
 }
 
+function checked(date?: string | null) {
+    return date ? date + (checkIsStale(date) ? "（待复查）" : "") : "未核实";
+}
+
 /* 推荐摘要是纯文本，方便贴到聊天或文档；链接带上当前条件并回到「帮我选」。 */
 export async function copyPickerSummary() {
     const query = appQueryString();
     const url = currentResultsUrl(query, "#quick");
     const result = currentPickerRoutes(), primary = pickerDefault.value;
-    const lines = [`Coding Plan 比价中心 · 推荐摘要（数据版本 ${META.updated}）`, `条件：${pickerScopeText()} · ${result.protocolName}`];
+    const lines = [`Coding Plan 比价中心 · 推荐摘要（数据版本 ${META.updated}）`, `条件：${pickerScopeText()} · ${result.protocolName} · ${PICKER_PRIORITY_LABELS[pickerState.priority]}`];
     if (!primary) lines.push("当前条件没有匹配的套餐。");
     for (const route of result.routes) {
         const p = route.plan;
         if (p.id === primary?.plan.id)
             lines.push(`主计划：${planTitle(p)} · ${primary.modelLabel} · ${primary.terms}`);
         else
-            lines.push(`${route.reference ? "仅供参考" : "候选"}：${planTitle(p)} · ${priceLine(p)}`);
-        lines.push(route.badge, ...route.points, ...(tierAdviceReasons(p, route.referenceContext) || []));
+            lines.push(`${route.reference ? "仅供参考" : "候选"}：${planTitle(p)} · ${pickerPaymentTerms(p)}`);
+        lines.push(route.badge + " · 套餐核价 " + checked(priceCheckOf(p)?.checkedAt), ...route.points, resolvedField(p, "quota") || "额度未公布");
+        const tool = pickerToolRelationship(p);
+        if (tool) lines.push(tool);
+        if (p.region === "intl") lines.push(mainlandAccessText(p));
+        if (p.id === primary?.plan.id) {
+            lines.push("工具接入：" + (resolvedField(p, "tools") || "未核实"));
+            const bill = workloadComparison();
+            if (bill && "api" in bill) lines.push(
+                `${bill.usage} ${fmtTok(bill.monthlyM)} tokens/月 · ${bill.basis} · API 约 ${fmtCalcCNY(bill.api)}/月，${bill.title}。`,
+                `${bill.noCache}${bill.crossover}${bill.limit}未计工具和附加费。`,
+                `${bill.source.vendor} API 核价 ${checked(priceCheckOf(bill.source, "api")?.checkedAt)}`,
+            );
+            else if (bill) lines.push(bill.unavailable);
+        }
     }
     const advice = calculatorView.advice?.();
     if (advice) lines.push(`${calcUiState.usage === "example" ? "示例用量" : "用量核对"}：${advice}`);

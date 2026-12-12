@@ -21,6 +21,7 @@
   .section-head :is(h1, h2) { font-size: 19px; }
   .hero-inner { padding-top: 12px; padding-bottom: 12px; }
   .hero h1 { font-size: 24px; }
+  .hero-intro { display: none; }
   .hero .hero-meta { margin-top: 8px; }
   .hero .hero-details { margin-top: 10px; }
   .hero-meta { line-height: 1.8; }

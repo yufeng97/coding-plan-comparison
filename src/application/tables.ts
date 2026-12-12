@@ -1,7 +1,7 @@
 import { RATE_INR_CNY, META, isOnSalePlan, isRelay, findPlanReference, resolvedField, PLANS, PAYG_REFERENCES, priceCheckOf, isPriceConfirmed, displayPriceReason } from '../generated/catalog';
 import { CAT_LABEL, REGION_LABEL, esc, planPriceLabel, planTitle, priceUnit, priceCheckLabel, priceCheckSources, mainlandAccessText, RATE, searchMatcher, planSearchBlob, METRICS_ALL, metricOfferOk, safeLink } from '../domain/core';
-import { annualPaymentText } from '../domain/picker/payment';
-import { priceLine, pickerFirstPaymentText, matchesPickerPurchase, pickerMonthlyCNY, pickerMetricInput } from '../state/picker';
+import { annualPaymentText, paymentComparison } from '../domain/picker/payment';
+import { priceLine, pickerFirstPaymentText, matchesPickerPurchase, pickerMonthlyCNY, pickerMetricInput, pickerPaymentQuote } from '../state/picker';
 import { tableState, cmpState, CMP_MAX, metricsState } from '../state/app';
 import type { TableState } from '../state/app';
 import { toCNY, blendPrice, isFlagshipModelName, computeMetrics } from '../domain/metrics';
@@ -171,9 +171,16 @@ export function tableExportName(ext: string, description: string | null = null) 
     return `coding-plans-${safe}-${day}.${ext}`;
 }
 
-export function tableRowsCsv(rows: Plan[]) {
-    const lines = [PLAN_COLUMNS.map((c) => csvCell(c.label)).join(",")]
-        .concat(rows.map((p) => PLAN_COLUMNS.map((c) => csvCell(c.value(p))).join(",")));
+function exportColumns(rows: Plan[], compare: boolean): PlanColumn[] {
+    if (!compare) return PLAN_COLUMNS;
+    const payments = paymentComparison(rows, pickerPaymentQuote);
+    return [...PLAN_COLUMNS.filter(column => !column.pickerOnly),
+        { id: "payment", label: "所选付款方式（标价，不含附加费用）", value: plan => payments[rows.indexOf(plan)]! }];
+}
+export function tableRowsCsv(rows: Plan[], compare = false) {
+    const columns = exportColumns(rows, compare);
+    const lines = [columns.map((c) => csvCell(c.label)).join(",")]
+        .concat(rows.map((p) => columns.map((c) => csvCell(c.value(p))).join(",")));
     return lines.join("\r\n");
 }
 
@@ -187,9 +194,9 @@ export function exportTableCsv(rows = computeTableRows()) {
     tableFeedback(`已生成包含 ${rows.length} 档方案的 CSV，计价单位、数据日期和汇率已保留。`);
 }
 
-export function tableRowsMarkdown(rows: Plan[]) {
+export function tableRowsMarkdown(rows: Plan[], compare = false) {
     const escMd = (v: unknown) => String(v ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
-    const columns = PLAN_COLUMNS.filter((c) => c.markdown !== false);
+    const columns = exportColumns(rows, compare).filter((c) => c.markdown !== false);
     const head = "| " + columns.map((c) => c.label).join(" | ") + " |";
     const sep = "|" + columns.map(() => "---").join("|") + "|";
     const body = rows.map((p) => "| " + columns.map((c) => escMd(c.markdownValue ? c.markdownValue(p) : c.value(p))).join(" | ") + " |");
@@ -271,7 +278,7 @@ export function exportCmpCsv() {
         cmpFeedback("请至少选择 2 档方案后导出对比。");
         return;
     }
-    downloadCsvText(tableRowsCsv(rows), tableExportName("csv", "compare"));
+    downloadCsvText(tableRowsCsv(rows, true), tableExportName("csv", "compare"));
     flashBtn("exportCmpCsvBtn", `✓ 已导出 ${rows.length} 档`);
     cmpFeedback(`已导出 ${rows.length} 档对比方案，完整权益、计价单位、核价来源、数据日期和汇率已保留。`);
 }
@@ -282,7 +289,7 @@ export async function copyCmpMarkdown() {
         cmpFeedback("请至少选择 2 档方案后复制对比。");
         return;
     }
-    const ok = await copyTextToClipboard(`并排对比（${rows.length} 档方案）\n\n` + tableRowsMarkdown(rows));
+    const ok = await copyTextToClipboard(`并排对比（${rows.length} 档方案）\n\n` + tableRowsMarkdown(rows, true));
     flashBtn("copyCmpMdBtn", ok ? `✓ 已复制 ${rows.length} 档` : "复制失败");
     cmpFeedback(ok ? `已复制 ${rows.length} 档方案的完整对比与核价元数据。` : "浏览器限制了剪贴板访问，可以导出对比 CSV。");
 }

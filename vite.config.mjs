@@ -63,6 +63,12 @@ export default defineConfig({
   build: {
     outDir: ".site-build",
     emptyOutDir: true,
+    // 入口已由 module script 请求。重复预加载同一 URL 会让 WebKit 在重载时复用失败的请求。
+    modulePreload: {
+      resolveDependencies(filename, deps, { hostType }) {
+        return hostType === "html" ? deps.filter(dep => dep !== filename) : deps;
+      },
+    },
     /* CSP 的 font-src 'self' 不允许 data: 字体；小文件也按独立文件输出。 */
     assetsInlineLimit: 0,
     /* 核心价格数据供首屏筛选与表格共用；首屏 JS 总量由 size:check 按 Brotli 校验。 */
@@ -78,7 +84,7 @@ export default defineConfig({
           groups: [
             {
               name: "app",
-              test: /(?:vite\/preload-helper|plugin-vue:export-helper|[\\/](?:node_modules[\\/]@?vue|src[\\/](?:App\.vue|components[\\/](?!SourceLink\.vue|PlanLinks)|layouts[\\/]|composables[\\/]|sections[\\/](?:picker[\\/](?!PickerTierGuidePanel)|pricing[\\/](?!MetricsMethodology)|compare[\\/]|calculator[\\/](?!UsageCoverage)|follow[\\/](?:PlanHistory|ChangeCard)|site[\\/](?!SiteSources)|DeferredSection|deferred-sections)|generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/]guide-only-tier-advice)|state|browser[\\/](?!usage-parser)|application[\\/](?!maintenance))))/,
+              test: /(?:vite\/preload-helper|plugin-vue:export-helper|[\\/](?:node_modules[\\/]@?vue|src[\\/](?:App\.vue|components[\\/](?!SourceLink\.vue|PlanLinks)|layouts[\\/]|composables[\\/]|sections[\\/](?:picker[\\/](?!PickerTierGuidePanel)|pricing[\\/](?!MetricsMethodology)|compare[\\/]|calculator[\\/](?!UsageCoverage)|follow[\\/](?:PlanHistory|ChangeCard)|site[\\/](?!SiteSources)|DeferredSection|deferred-sections)|generated[\\/]catalog|domain[\\/](?!usage-import|picker[\\/](?:guide-only-|google-|xai-)?tier-advice)|state|browser[\\/](?!usage-parser)|application[\\/](?!maintenance))))/,
               priority: 10,
             },
           ],

@@ -1,7 +1,7 @@
 import { API_PRICES, CALC_DEFAULT_API, isPriceConfirmed } from '../generated/catalog';
 import type { MetricRow } from './core';
 import { provenance } from './provenance';
-import { toCNY } from './metrics';
+import { fmtTok, toCNY } from './metrics';
 import { fmtCNY } from './core';
 import type { UsageSummary } from './usage-import';
 
@@ -90,6 +90,13 @@ export const COST_PRESETS: Record<string, { requests: string; tokens: string; da
     heavy: { requests: "300", tokens: "40000", days: "26" },
 };
 
+export const WORKLOAD_OPTIONS = [["light", "轻度使用"], ["daily", "日常开发"], ["heavy", "高强度使用"]] as const;
+
+export function matchesWorkloadPreset(state: WorkloadState, id: string) {
+    const preset = COST_PRESETS[id];
+    return !!preset && preset.requests === state.requests && preset.tokens === state.tokens && preset.days === state.days;
+}
+
 /* 示例情景只改变可见的计费假设；没有缓存单价时仍按普通输入价收费。 */
 export const COST_SCENARIOS: Record<string, { label: string; input: string; cache: string }> = {
     conservative: { label: "保守", input: "60", cache: "50" },
@@ -146,6 +153,27 @@ export function fmtCalcCNY(n: number) {
     if (!Number.isFinite(n))
         return "—";
     return n > 0 && n < 1 ? "¥" + Number(n.toPrecision(2)) : fmtCNY(n);
+}
+
+/** 仅比较同一型号的两张账单。订阅是否装得下用量需另有证据，追平月费不代表能达到此用量。 */
+export function compareMonthlyCost(result: WorkloadResult, subscription: number, quotaM: number | null) {
+    const api = result.costCNY;
+    const delta = api - subscription;
+    const enough = quotaM != null && quotaM >= result.monthlyM;
+    const threshold = api > 0 ? subscription * result.monthlyM / api : null;
+    const title = result.monthlyM === 0 ? "用量为零，暂不需要付费"
+        : Math.abs(delta) < 0.005 ? "两者月费相近"
+        : delta < 0 ? `按量每月少付约 ${fmtCalcCNY(-delta)}`
+        : !enough ? "订阅标价更低，额度还需确认"
+        : `按月总量估算，订阅每月少付约 ${fmtCalcCNY(delta)}`;
+    const limit = quotaM == null ? "当前用量结构缺少同型号额度依据。"
+        : !enough ? `用量超过参考下限 ${fmtTok(quotaM)}，需核对超额费用。`
+        : `参考下限 ${fmtTok(quotaM)}，仍需核对短时限额与共享池。`;
+    const crossover = threshold == null ? ""
+        : `每月约 ${fmtTok(threshold)} tokens 时两者同价${quotaM != null && threshold > quotaM ? "，已超参考下限" : ""}。`;
+    const noCache = result.noCacheCNY - api >= 0.005
+        ? `若无缓存命中，API 约 ${fmtCalcCNY(result.noCacheCNY)}/月。` : "";
+    return { api, subscription, title, limit, crossover, threshold, noCache };
 }
 
 /* 输出占比 = 100 - 输入占比；输入可带小数，避免 100 - 97.9 显示成 2.0999999999999943。 */

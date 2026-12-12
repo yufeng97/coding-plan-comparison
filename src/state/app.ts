@@ -2,7 +2,7 @@ import { PAYG_REFERENCES, METRICS_RAW, ESTIMATES } from '../generated/catalog';
 import { reactive, shallowReactive } from 'vue';
 import type { PickerCriteria } from '../domain/picker/rules';
 import { DEFAULT_PROTOCOL_ID } from '../domain/benchmark-protocols';
-import type { CalcState } from '../domain/workload';
+import { COST_PRESETS, COST_SCENARIOS, type CalcState } from '../domain/workload';
 
 /* 各区块的可分享筛选状态。取值都是经 URL_VALID 白名单校验的字符串，与表单控件直接绑定。 */
 export interface PersonalState { cat: string; region: string; billing: string; q: string; limit: number | null; fromPicker: boolean; }
@@ -50,7 +50,8 @@ export const siteViewState = reactive<{
 
 export const metricsState = reactive<MetricsState>({ model: "all", ver: "all", tier: "flagship", offer: "current", sortKey: "cpm", sortDir: 1, fromPicker: false });
 
-export const calcState = reactive<CalcState>({ model: "", requests: "100", tokens: "20000", days: "22", input: "80", cache: "95", cachePrice: "", budget: "", scenario: "typical" });
+const typical = COST_SCENARIOS.typical!;
+export const calcState = reactive<CalcState>({ model: "", ...COST_PRESETS.daily!, input: typical.input, cache: typical.cache, cachePrice: "", budget: "", scenario: "typical" });
 
 export const APP_DEFAULTS = { personal: { ...personalState }, rank: { ...rankState }, picker: { ...pickerState }, table: { ...tableState }, metrics: { ...metricsState }, calc: { ...calcState } };
 

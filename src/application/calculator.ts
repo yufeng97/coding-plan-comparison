@@ -1,12 +1,13 @@
-import { usageToCalculator as calculateUsageInputs, usageModelKey, metricApiCNYPerM, quotaUsesRequestTokenAssumption } from '../domain/workload';
-import type { CalcState, UsageSummary, UsageCalculatorValues, WorkloadState } from '../domain/workload';
-import { isPersonalMonthly, findPlanReference } from '../generated/catalog';
+import { usageToCalculator as calculateUsageInputs, apiModelId, calculateWorkload, compareMonthlyCost, COST_PRESETS, usageModelKey, metricApiCNYPerM, quotaUsesRequestTokenAssumption } from '../domain/workload';
+import type { CalcState, UsageSummary, UsageCalculatorValues, WorkloadState, WorkloadResult } from '../domain/workload';
+import { API_PRICES, isPersonalMonthly, findPlanReference } from '../generated/catalog';
 import { pickerState, calcState, calcUiState } from '../state/app';
 import { METRICS_ALL, metricOfferOk } from '../domain/core';
 import type { MetricRow } from '../domain/core';
 import { updateAppState } from '../browser/url-state';
 import type { PaymentQuote } from '../domain/picker/payment';
 import { recommendablePlan, matchesTool } from '../domain/picker/profile';
+import { matchesApiRegion } from '../domain/picker/routes';
 import { pickerDefault, matchesPickerRegion, pickerPaymentQuote } from '../state/picker';
 import { byId } from '../browser/dom';
 import { navigateToSection } from './navigation';
@@ -31,6 +32,45 @@ export function setCostInputs(values: Partial<CalcState>) {
     Object.assign(calcState, values);
 }
 
+/** 未指定的型号和预算跟随选购条件，明确选择的报价保留到用户主动重置。 */
+export function effectiveWorkload() {
+    return { ...calcState, model: calcState.model || pickerDefault.value?.apiKey || "",
+        budget: calcState.budget || (pickerState.budget === "any" ? "200" : pickerState.budget) };
+}
+
+export function setWorkloadPreset(id: string) {
+    updateAppState(() => {
+        calcUiState.usage = "example";
+        calcUiState.feedback = "";
+        Object.assign(calcState, COST_PRESETS[id]);
+    });
+}
+
+/** 首页、摘要与计算器都拿实际选中的牌价与首选档对照，不能把跨型号、混合用量当成节省。 */
+export function workloadComparison(state: WorkloadState = effectiveWorkload()) {
+    const primary = pickerDefault.value;
+    if (!primary || primary.plan.priceM === 0) return null;
+    if (calcUiState.usage === "mixed" || calcUiState.usage === "unknown")
+        return { unavailable: "导入的用量尚未归到单一型号，请先在计算器中确认。" };
+    const api = API_PRICES.find(row => row.vendor + "|" + row.model === state.model);
+    if (api && !matchesApiRegion(api, pickerState))
+        return { unavailable: "所选 API 报价超出套餐地区范围，仅展示独立试算结果。" };
+    if (!api || !primary.model) return { unavailable: "当前范围没有匹配首选档的同型号 API 报价，暂时无法比较差价。" };
+    const model = apiModelId(api);
+    if (usageModelKey(model) !== usageModelKey(primary.model))
+        return { unavailable: "计算器选用的型号与首选档不同，暂不比较差价。" };
+    const quote = pickerPaymentQuote(primary.plan);
+    const result = calculateWorkload(state, api);
+    if (!result || !quote.available) return null;
+    const row = usageCoverageRows(0, state, model).find(item => item.p.id === primary.plan.id);
+    const cost = compareMonthlyCost(result, quote.monthlyCNY, row?.c.moLow ?? null);
+    const cache = result.cacheBasis === "none" ? "未录入缓存价，按普通输入计" :
+        `缓存命中 ${state.cache}%${result.cacheBasis === "custom" ? "（自填价）" : ""}`;
+    return { ...cost, model: primary.modelLabel, source: api,
+        monthlyM: result.monthlyM, basis: `输入 ${state.input}% · ${cache}`,
+        usage: calcUiState.usage === "input" ? "当前用量" : "示例用量" };
+}
+
 export function openWorkloadCalculator() {
     const primary = pickerDefault.value;
     updateAppState(() => {
@@ -42,10 +82,14 @@ export function openWorkloadCalculator() {
         if (calcState.model !== primary?.apiKey || (!calcState.cachePrice && calcUiState.usage !== "input")) calcState.model = "";
         if (pickerState.budget !== "any") calcState.budget = "";
     }, renderCostCalculator);
-    byId("costCalculator")?.setAttribute("open", "");
     calcUiState.feedback = !primary ? "当前条件没有匹配套餐，可选择 API 模型单独算账。"
         : primary.apiKey ? "已带入默认套餐与同名的 API 模型。"
         : "当前默认方案没有可精确匹配的 API 报价，可手动选择对照模型。";
+    resumeWorkloadCalculator();
+}
+
+export function resumeWorkloadCalculator() {
+    byId("costCalculator")?.setAttribute("open", "");
     navigateToSection("#calculator");
 }
 
@@ -107,6 +151,17 @@ function collectCoverageRows(monthlyM: number, state: UsageMix, mode: "confirmed
 
 export function usageCoverageRows(monthlyM: number, state: UsageMix = calcState, model?: string): UsageCoverageRow[] {
     return collectCoverageRows(monthlyM, state, "confirmed", model);
+}
+
+/** 同档有多个型号时先取正在试算的型号，API 费用与回本点沿用用户选择的供应商和缓存价。 */
+export function coverageForQuote(model: string, result: WorkloadResult, state: WorkloadState) {
+    const same = usageCoverageRows(result.monthlyM, state, model).map(row => ({
+        ...row, apiMonthlyCNY: result.costCNY,
+        breakEvenM: result.costCNY > 0 ? row.quote.monthlyCNY * result.monthlyM / result.costCNY : null,
+    }));
+    const seen = new Set(same.map(row => row.p.id));
+    const others = usageCoverageRows(result.monthlyM, state).filter(row => !seen.has(row.p.id));
+    return { same, others };
 }
 
 /** 仅按 80% 输入、95% 缓存页面基准折算的参考行（用户修改比例后无法按当前结构重算，单独列出、不作够用保证）。 */

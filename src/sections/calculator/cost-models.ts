@@ -23,7 +23,7 @@ export function workloadAdvice(model: string, monthlyM: number, state: WorkloadS
     const costLimit = pickerState.budget === "any" && !calcState.budget ? Infinity : Number(state.budget) + BUDGET_EPS;
     const best = rows.find(row => row.c.moLow >= monthlyM && row.quote.monthlyCNY <= costLimit && matchesPickerPurchase(row.p));
     const switchedModel = primary.model && usageModelKey(primary.model) !== usageModelKey(model);
-    const volume = (switchedModel ? `默认模型为 ${primary.model}，本次改按 ${model}` : `按 ${model}`) + ` 承担每月 ${monthlyM.toLocaleString("zh-CN", { maximumFractionDigits: 6 })}M tokens 测算`;
+    const volume = "只比较订阅档位，" + (switchedModel ? `默认模型为 ${primary.model}，本次改按 ${model}` : `按 ${model}`) + ` 承担每月 ${monthlyM.toLocaleString("zh-CN", { maximumFractionDigits: 6 })}M tokens 测算`;
     const original = planTitle(primary.plan);
     let reason: string;
     if (!base) {

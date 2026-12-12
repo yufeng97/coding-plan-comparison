@@ -83,8 +83,13 @@ test("页面脚本（含主数据）加载失败可见提示，重试可恢复�
   await page.goto("/", { waitUntil:"domcontentloaded" });
   await expect(page.locator("#loadFailure")).toBeVisible();
   await expect(page.locator("#loadFailureText")).not.toBeEmpty();
+  const entry = await page.locator('script[type="module"][src]').first().getAttribute("src");
+  const preloads = await page.locator('link[rel="modulepreload"]').evaluateAll(links => links.map(link => link.getAttribute("href")));
+  expect(preloads).not.toContain(entry);
   fail = false;
   await page.locator("#reloadPageBtn").click();
+  // 预渲染本身就有推荐卡，必须确认重试后应用已启动。
+  await page.waitForFunction(() => window["codingPlanReady"] === true);
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
   await expect(page.locator("#loadFailure")).not.toBeVisible();
 });

@@ -15,7 +15,7 @@ const latestNews = typeof __LATEST_NEWS__ !== 'undefined' ? __LATEST_NEWS__ : nu
       <div class="hero-top">
         <div>
           <h1>Coding Plan 比价中心</h1>
-          <p class="hero-intro">按预算和工具比较订阅价格、额度与公开评测。</p>
+          <p class="hero-intro">按预算选套餐，再看用 API 每月能差多少钱。</p>
         </div>
         <a v-if="latestNews" class="hero-news-pill" href="#dynamics">
           <span class="hero-news-tag">最新动态</span>

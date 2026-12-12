@@ -355,6 +355,19 @@ test("推荐和数据表同步同一方案的选择、上限与重绘焦点", as
   page.healthy();
 });
 
+test("所选付款的全年首笔、续费与月均差额同步到对比窗口和两种导出", async () => {
+  const page = await openPage({ url: "/?billing=Y&cmp=plan-0167;plan-0168" });
+  const app = page.runtime;
+  app.openCmpModal();
+  await page.settle();
+  const payment = page.byId("cmpTable").querySelector('[data-cmp-row="payment"]')!.textContent!;
+  for (const text of [payment, app.tableRowsCsv(app.cmpState.items, true), app.tableRowsMarkdown(app.cmpState.items, true)]) {
+    assert.match(text, /首次 ¥1,045.44，续期 ¥1,045.44\/年/);
+    assert.match(text, /比最低档每月多约 ¥52.8/);
+  }
+  page.healthy();
+});
+
 test("独立对比导出仅包含已选方案并保留完整元数据，窗口内复制降级可恢复焦点", async () => {
   const page = await openPage();
   const app = page.runtime;
@@ -370,9 +383,11 @@ test("独立对比导出仅包含已选方案并保留完整元数据，窗口�
   await click(page, page.byId("exportCmpCsvBtn"));
   assert.equal(page.downloads.length, 1);
   assert.match(page.downloads[0]!.filename, /^coding-plans-compare-\d{8}\.csv$/);
-  assert.equal(Buffer.from(await page.downloads[0]!.blob.arrayBuffer()).toString("utf8"), "﻿" + app.tableRowsCsv(app.cmpState.items));
+  assert.equal(Buffer.from(await page.downloads[0]!.blob.arrayBuffer()).toString("utf8"), "﻿" + app.tableRowsCsv(app.cmpState.items, true));
   await app.copyCmpMarkdown();
-  assert.equal(page.copied, "并排对比（2 档方案）\n\n" + app.tableRowsMarkdown(app.cmpState.items));
+  assert.equal(page.copied, "并排对比（2 档方案）\n\n" + app.tableRowsMarkdown(app.cmpState.items, true));
+  assert.match(page.copied!, /不参与个人订阅差价计算/);
+  assert.doesNotMatch(page.copied!, /比最低档每月多/);
   for (const value of ["一次性", "席位/月", "价格核查来源", app.META.updated, app.META.rateAsOf]) assert.ok(page.copied!.includes(value), "对比副本缺少 " + value);
   const copyButton = page.byId("copyCmpMdBtn");
   copyButton.focus();

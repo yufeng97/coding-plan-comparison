@@ -1,4 +1,4 @@
-import { tierAdviceReasons, type TierAdvice } from "./text";
+import { tierAdviceReasons, type TierAdvice } from "./tier-advice";
 
 /* 手动查档才会用到的非编程升级、组织席位和存量套餐。 */
 const guideOnlyAdvice: Partial<Record<string, TierAdvice>> = {

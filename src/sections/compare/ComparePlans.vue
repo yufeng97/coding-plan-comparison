@@ -4,7 +4,8 @@ import { findPlanReference, isOneTimePlan, isPriceConfirmed, resolvedField } fro
 import { CAT_LABEL, cnyOf, displayModelName, mainlandAccessText, METRICS_ALL, planBadges, planPriceLabel, planTitle, priceUnit, REGION_LABEL, safeLink } from "@domain/core";
 import { planCodingBenchmarks, publicModelDisplayName, publicScoreText } from "@domain/benchmarks";
 import { computeMetrics, fmtTok } from "@domain/metrics";
-import { annualPaymentText } from "@domain/picker/payment";
+import { annualPaymentText, paymentComparison } from "@domain/picker/payment";
+import { pickerPaymentQuote } from "@state/picker";
 import MoneyText from "../../components/MoneyText.vue";
 import { provenance } from "@domain/provenance";
 import { fmtCpm } from "@domain/table-format";
@@ -45,6 +46,7 @@ function notify(message: string) {
 const labels = ref<Record<string, string>>({});
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 const items = computed(() => cmpState.items as Plan[]);
+const payments = computed(() => paymentComparison(items.value, pickerPaymentQuote));
 const count = computed(() => items.value.length);
 const names = computed(() => items.value.map(planTitle).join("、"));
 const barText = computed(() => `已选 ${count.value}/${CMP_MAX} 档${count.value === 1 ? '，再选 1 档可对比' : count.value >= CMP_MAX ? '，已满' : ''}${count.value ? '：' + names.value : ''}`);
@@ -54,7 +56,7 @@ const lowestPrice = computed(() => {
   return sameUnit && items.value.every((plan) => isPriceConfirmed(plan)) && prices.every((price: number | null) => price != null && Number.isFinite(price) && price > 0) && new Set(prices).size > 1 ? Math.min(...prices as number[]) : null;
 });
 const compareRows = [
-  { id: "position", label: "定位" }, { id: "price", label: "价格" }, { id: "annualTotal", label: "年付全年金额" },
+  { id: "payment", label: "所选付款方式" }, { id: "position", label: "定位" }, { id: "price", label: "目录价格" }, { id: "annualTotal", label: "年付全年金额" },
   { id: "quota", label: "额度（官方口径）" }, { id: "metrics", label: "参考月额度与每 M 成本" },
   { id: "models", label: "模型" }, { id: "benchmarks", label: "公开编程评测" },
   { id: "tools", label: "支持工具" }, { id: "mainland", label: "中国大陆可用性" },
@@ -83,6 +85,7 @@ function planBenchmarksSummary(plan: Plan) {
 }
 /* 定位与价格核查行由模板渲染组件，不参与文字比较。 */
 function rowValue(id: CompareRowId, plan: Plan) {
+  if (id === "payment") return payments.value[items.value.indexOf(plan)]!;
   if (id === "price") return planPriceLabel(plan) + "|" + (plan.priceY == null ? "" : planPriceLabel(plan, "Y"));
   if (id === "annualTotal") return annualPaymentText(plan);
   if (id === "metrics") return planMetricsSummary(plan);
@@ -91,7 +94,7 @@ function rowValue(id: CompareRowId, plan: Plan) {
   if (id === "position" || id === "check") return "";
   return resolvedField(plan, id) || (id === "note" ? "—" : "");
 }
-const DIFF_ROW_IDS = new Set<CompareRowId>(["price", "annualTotal", "quota", "metrics", "models", "benchmarks", "tools", "mainland"]);
+const DIFF_ROW_IDS = new Set<CompareRowId>(["payment", "price", "annualTotal", "quota", "metrics", "models", "benchmarks", "tools", "mainland"]);
 function differs(id: CompareRowId) { return DIFF_ROW_IDS.has(id) && count.value > 1 && new Set(items.value.map((plan) => rowValue(id, plan))).size > 1; }
 const visibleRows = computed(() => onlyDiff.value ? compareRows.filter((row) => differs(row.id)) : compareRows);
 function flash(id: string, text: string) {
@@ -174,7 +177,7 @@ onBeforeUnmount(() => { release(); timers.forEach(clearTimeout); clearTimeout(to
         <button id="cmpClearInModal" type="button" class="chip" @click.stop="updateAppState(clear)">清空对比</button>
         <button id="cmpCloseBtn" ref="closeButton" type="button" class="chip" @click.stop="closeModal">关闭 <span aria-hidden="true">✕</span></button>
       </div></div>
-      <p class="cmp-tip">各家「额度」口径不同（5 小时窗口 / 每周 tokens / credits），不能直接互比；此处保留官方口径原文对照，折算额度与公开评测仅供辅助参考。</p>
+      <p class="cmp-tip">首行按「怎么选」的付款方式比较月均标价，不含手续费、税费与另计用量。不同模型、窗口和积分规则下的额度不能直接互比。</p>
       <p id="cmpFeedback" class="table-feedback" role="status" aria-live="polite">{{ feedback }}</p>
       <div class="table-wrap cmp-wrap" tabindex="0" role="region" aria-label="套餐并排对比，可横向滚动"><table id="cmpTable">
         <thead><tr><th scope="col">厂商 · 计划</th><th v-for="plan in items" :key="plan.id" scope="col"><b>{{ plan.vendor }}</b><br>{{ plan.plan }}<div class="cmp-col-actions"><button type="button" class="chip cmp-remove" :data-plan-id="plan.id" :data-vendor="plan.vendor" :data-plan="plan.plan" data-cmp-scope="cmpTable" :aria-label="`移出 ${planTitle(plan)}`" @click.stop="updateAppState(() => { void remove(plan.id); })">移出对比</button><a v-if="safeLink(plan.url)" class="chip cmp-col-link" :href="safeLink(plan.url)" target="_blank" rel="noopener" :aria-label="`打开 ${planTitle(plan)} 官网`">去官网 ↗</a></div></th></tr></thead>
@@ -182,7 +185,7 @@ onBeforeUnmount(() => { release(); timers.forEach(clearTimeout); clearTimeout(to
           <tr v-if="!visibleRows.length"><td :colspan="items.length + 1" class="cmp-no-diff">已选方案在可比较字段上没有差异，可关闭「仅看差异行」查看全部明细。</td></tr>
           <tr v-for="row in visibleRows" :key="row.id" :data-cmp-row="row.id" :class="{ 'cmp-diff-row': differs(row.id) }"><th scope="row">{{ row.label }}<span v-if="differs(row.id)" class="cmp-diff-label">有差异</span></th><td v-for="plan in items" :key="plan.id" :class="{ 'cmp-best-price': row.id === 'price' && lowestPrice != null && cnyOf(plan, 'M') === lowestPrice }">
           <template v-if="row.id === 'position'"><span class="tag" :class="`tag-${plan.cat}`">{{ CAT_LABEL[plan.cat] || plan.cat }}</span> {{ REGION_LABEL[plan.region] || "" }}<div v-if="planBadges(plan).length" class="badge-row"><PlanBadges :plan="plan" /></div></template>
-          <template v-else-if="row.id === 'price'"><PlanPrice :plan="plan" compare /><span v-if="lowestPrice != null && cnyOf(plan, 'M') === lowestPrice" class="cmp-price-label">同周期最低价</span></template>
+          <template v-else-if="row.id === 'price'"><PlanPrice :plan="plan" compare /><span v-if="lowestPrice != null && cnyOf(plan, 'M') === lowestPrice" class="cmp-price-label">同周期目录最低价</span></template>
           <PriceCheck v-else-if="row.id === 'check'" :plan="plan" />
           <MoneyText v-else :text="rowValue(row.id, plan)" />
         </td></tr></tbody>

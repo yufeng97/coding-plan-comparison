@@ -1,7 +1,7 @@
 import { computed, watch } from 'vue';
 import { pickerAbilityCache } from '../domain/picker/ability';
-import { buildPickerRoutes } from '../domain/picker/routes';
-import { createPickerRules } from '../domain/picker/rules';
+import { buildPickerRoutes, matchesApiRegion } from '../domain/picker/routes';
+import { createPickerGuidance, createPickerRules } from '../domain/picker/rules';
 import { pickerState } from './app';
 import { dataRevision } from './maintenance';
 import { API_PRICES, isPriceConfirmed } from '../generated/catalog';
@@ -14,9 +14,12 @@ import { apiModelId, usageModelKey } from '../domain/workload';
 watch(() => dataRevision.benchmark, () => pickerAbilityCache.clear(), { flush: "sync" });
 
 /** 把依赖选购条件的推荐规则绑定到共享的「帮我选」条件；不依赖条件的套餐画像与付款口径直接从 domain/picker 导入。 */
+const rules = createPickerRules(pickerState);
 export const {
-    matchesPickerRegion, pickerPaymentQuote, pickerMonthlyCNY, pickerFirstPaymentText, matchesPickerPurchase, pickerMetricInput, pickerToolRelationship, priceLine, windowStats, betterWindow, withinBudget, eligibleProfiles, representatives, betterDailyTier, pickerPriority, cheaperThen, hardMainOrder, hardRepresentatives, chooseHardMain, priceDecidedMain, dailyRepresentatives, dailyOrder, dailyMainOrder, chooseDailyMain, chooseMain, rankedCandidates, candidateRole, abilityText, quotaEvidenceText, cheaperTiers, peerNote, upgradeBudgetCeiling, nextTier, unlockText, dailyEntries, pickSupplement, benchmarkRankingNote, ownVendorPlan, pickerEmptyReason, pickerChoiceReason, alternativeProfiles,
-} = createPickerRules(pickerState);
+    matchesPickerRegion, pickerPaymentQuote, pickerMonthlyCNY, pickerFirstPaymentText, matchesPickerPurchase, pickerMetricInput, pickerToolRelationship, priceLine, windowStats, betterWindow, withinBudget, eligibleProfiles, representatives, betterDailyTier, pickerPriority, cheaperThen, hardMainOrder, hardRepresentatives, chooseHardMain, priceDecidedMain, dailyRepresentatives, dailyOrder, dailyMainOrder, chooseDailyMain, chooseMain, cheaperTiers, upgradeBudgetCeiling, ownVendorPlan, pickerEmptyReason,
+} = rules;
+
+export const pickerGuidance = /* @__PURE__ */ createPickerGuidance(pickerState, rules);
 
 const eligible = computed(eligibleProfiles);
 const selection = computed(() => {
@@ -61,7 +64,7 @@ export const pickerDefault = computed(() => {
     const quota = quotaModel && publicModelIncluded(plan, quotaModel) ? displayModelName(quotaModel) : "";
     const scored = route.benchmarkHit ? publicModelDisplayName(route.benchmarkHit.row.model) : "";
     let model = route.kind === "quota" ? quota || scored : scored || quota;
-    const prices = API_PRICES.filter(api => isPriceConfirmed(api, "api") && (model
+    const prices = API_PRICES.filter(api => matchesApiRegion(api, pickerState) && isPriceConfirmed(api, "api") && (model
         ? usageModelKey(apiModelId(api)) === usageModelKey(model)
         : publicModelIncluded(plan, apiModelId(api))));
     const api = prices.find(row => row.vendor === plan.vendor) ?? prices.find(row => row.region === plan.region) ?? prices[0];

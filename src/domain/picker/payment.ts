@@ -1,4 +1,4 @@
-import { isOneTimePlan, isFourWeekPlan, isRenewalOnly } from '../../generated/catalog';
+import { isOneTimePlan, isFourWeekPlan, isRenewalOnly, isPersonalMonthly, isPriceConfirmed, offerable } from '../../generated/catalog';
 import { priceText } from '../core';
 
 /* 「帮我选」的付款口径：月付、自动续费与年付的标价、首次付款与全年金额，金额保留套餐原币。 */
@@ -62,6 +62,21 @@ export function pickerMoney(amount: number | null | undefined, cur: string) {
         return "未列公开金额";
     const symbol = CURRENCY_SYMBOLS[cur] || cur + " ";
     return symbol + moneyFormatter.format(Number(amount.toFixed(2)));
+}
+
+/** 对比只给同为可新购、已核价的个人月订阅算差价，保留所选周期首次实付和续期。 */
+export function paymentComparison(plans: Plan[], quoteFor: (plan: Plan) => PaymentQuote) {
+    const quotes = plans.map(plan => isPersonalMonthly(plan) && offerable(plan) && isPriceConfirmed(plan) ? quoteFor(plan) : null);
+    const prices = quotes.flatMap(q => q?.available ? [q.monthlyCNY] : []);
+    const min = prices.length === plans.length && new Set(prices).size > 1 ? Math.min(...prices) : null;
+    return plans.map((plan, index) => {
+        const q = quotes[index];
+        if (!q) return "不参与个人订阅差价计算";
+        if (!q.available) return `未列公开${q.label}价`;
+        const amount = (value: number | null) => (q.annualApprox ? "约 " : "") + pickerMoney(value, q.cur);
+        const difference = min == null ? "" : q.monthlyCNY === min ? " · 本组最低" : ` · 比最低档每月多约 ${pickerMoney(q.monthlyCNY - min, "CNY")}`;
+        return `${q.label}${q.inferred ? "（按标价估算）" : ""} · 首次 ${amount(q.firstNative)}，续期 ${amount(q.renewalNative)}/${q.mode === "Y" ? "年" : "月"} · 月均约 ${pickerMoney(q.monthlyCNY, "CNY")}${difference}`;
+    });
 }
 
 /* 年付折月价可能已四舍五入；优先结构化全年金额，避免 $200 被算成 $200.04。 */

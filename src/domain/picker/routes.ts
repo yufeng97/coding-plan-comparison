@@ -1,13 +1,14 @@
-import { API_PRICES, BENCHMARK_SUMMARY, isFreeCodingEntry, isPriceConfirmed, isPurchaseCountryAllowed, isRelay, offerable, PLANS, mainlandAccessOf } from '../../generated/catalog';
+import { API_PRICES, BENCHMARK_SUMMARY, isFreeCodingEntry, isPriceConfirmed, isPurchaseCountryAllowed, isRelay, offerable, PLANS, mainlandAccessOf, priceCheckOf } from '../../generated/catalog';
 import { planProtocolScore, publicModelDisplayName, publicModelIncluded, publicScoreText, type PlanBenchmarkHit } from '../benchmarks';
-import { validRouteProtocol, protocolDisplayName, type RouteProtocolId } from '../benchmark-protocols';
-import { activeIncludedModelText, fmtCNY, METRICS_ALL, metricOfferOk } from '../core';
+import { validRouteProtocol, protocolDisplayName, ROUTE_PROTOCOLS, type RouteProtocolId } from '../benchmark-protocols';
+import { activeIncludedModelText, displayModelName, fmtCNY, METRICS_ALL, metricOfferOk } from '../core';
 import { computeMetrics, fmtTok, isFlagshipModelName } from '../metrics';
 import { provenance } from '../provenance';
-import { calculateWorkload } from '../workload';
+import { calculateWorkload, COST_PRESETS, COST_SCENARIOS } from '../workload';
 import { BUDGET_EPS, type PaymentQuote } from './payment';
 import { hasCodingSurface, matchesTool, metricMatchesPlan, planProfile, TOOL_NAMES, TOOL_OWN_VENDOR, type PlanProfile } from './profile';
 import type { PickerCriteria } from './rules';
+import { meteredText } from './text';
 
 /* ============ 证据驱动的多路线推荐器 ============ */
 /* 所有路线结论均来自可核查字段（公开评测协议成绩、高/中置信月额度下限、明确列出的模型家族数、已核价月费与 API 单价），
@@ -104,7 +105,7 @@ export interface ApiRefItem {
 }
 
 export interface ApiRouteReference {
-    lightMonthlyM: number;
+    sampleMonthlyM: number;
     items: ApiRefItem[];
     freeByokTools: Plan[];
     freeByokIntlFallback: boolean;
@@ -124,6 +125,9 @@ export interface PickerRoutesResult {
     protocolId: RouteProtocolId;
     protocolName: string;
     poolCount: number;
+    scoreCount: number;
+    quotaCount: number;
+    alternativeProtocol?: (typeof ROUTE_PROTOCOLS)[number];
 }
 
 const ROUTE_ACCENTS: Record<RouteKind, string> = {
@@ -155,14 +159,16 @@ function apiScoreText(api: ApiPrice, protocolId: RouteProtocolId): string | null
     return hit ? `#${hit.rank} (${publicScoreText(hit.score, protocol.unit)})` : null;
 }
 
+export function matchesApiRegion(api: ApiPrice, criteria: PickerCriteria) {
+    return criteria.region === "all" || api.region === criteria.region;
+}
+
 function buildApiReference(criteria: PickerCriteria, protocolId: RouteProtocolId): ApiRouteReference {
     const isFreeBudget = criteria.budget === "0";
-    /* 轻度编码参考：每天 30 次 × 20K tokens × 22 天 = 13.2M tokens/月（80% 输入、95% 缓存命中）。 */
-    const sampleState = { model: "", requests: "30", tokens: "20000", days: "22", input: "80", cache: "95", cachePrice: "", budget: "200" };
-    const lightMonthlyM = 13.2;
-    const regionOk = (api: ApiPrice) => criteria.region === "all" || api.region === criteria.region;
-    const confirmed = API_PRICES.filter((api) => isPriceConfirmed(api, "api") && regionOk(api));
-    const candidates = (confirmed.length ? confirmed : API_PRICES.filter((api) => isPriceConfirmed(api, "api")))
+    const sampleState = { ...COST_PRESETS.daily!, ...COST_SCENARIOS.typical!, model: "", cachePrice: "", budget: criteria.budget === "any" ? "200" : criteria.budget };
+    const sampleMonthlyM = Number(sampleState.requests) * Number(sampleState.tokens) * Number(sampleState.days) / 1e6;
+    const confirmed = API_PRICES.filter((api) => isPriceConfirmed(api, "api") && matchesApiRegion(api, criteria));
+    const candidates = confirmed
         .map((api) => {
             const calc = calculateWorkload({ ...sampleState, model: api.vendor + "|" + api.model }, api);
             return calc ? { api, monthlyCNY: calc.costCNY, scoreText: apiScoreText(api, protocolId) } : null;
@@ -190,7 +196,7 @@ function buildApiReference(criteria: PickerCriteria, protocolId: RouteProtocolId
     const regionMatchedByok = eligibleByok.filter((p) => criteria.region === "all" || p.region === criteria.region);
     const freeByokIntlFallback = isFreeBudget && criteria.region === "cn" && regionMatchedByok.length === 0 && eligibleByok.length > 0;
     const freeByokTools = (regionMatchedByok.length ? regionMatchedByok : eligibleByok).slice(0, 4);
-    return { lightMonthlyM, items: picked, freeByokTools, freeByokIntlFallback, isFreeBudget };
+    return { sampleMonthlyM, items: picked, freeByokTools, freeByokIntlFallback, isFreeBudget };
 }
 
 function makeRoutePoints(
@@ -201,16 +207,13 @@ function makeRoutePoints(
     families: string[],
     protocolName: string,
     criteria: PickerCriteria,
-    helpers: PickerRouteHelpers,
     referenceContext?: string,
 ): string[] {
     const points: string[] = [];
     if (kind === "benchmark" && hit) {
         points.push(`${publicModelDisplayName(hit.row.model)} 在 ${protocolName} 排第 ${hit.row.rank}/${hit.protocol.total} 名（${publicScoreText(hit.row.score, hit.protocol.unit)}）`);
     } else if (kind === "quota" && quota) {
-        points.push(`按官方规则折算月额度参考下限约 ${fmtTok(quota.tokens)}（${quota.model}，置信${quota.conf}）`);
-        if (!hit)
-            points.push(`所含模型在 ${protocolName} 暂无公开成绩，建议结合自身任务核对模型表现`);
+        points.push(`${displayModelName(quota.model)} 按官方规则折算月额度参考下限约 ${fmtTok(quota.tokens)} tokens（置信${quota.conf}）`);
     } else if (kind === "multi") {
         points.push(`单一订阅覆盖 ${families.slice(0, 5).join(" / ")}${families.length > 5 ? ` 等 ${families.length} 家` : " "}模型家族，按需切换`);
     } else if (kind === "native") {
@@ -219,27 +222,15 @@ function makeRoutePoints(
         if (referenceContext)
             points.push(referenceContext);
     } else if (kind === "value") {
-        points.push(p.priceM === 0 ? "免费附赠模型推理额度，零成本上手" : `当前条件内较低月费入口（${helpers.priceLine(p)}）`);
+        points.push(p.priceM === 0 ? "含免费推理额度，可先试用" : "符合当前条件的付费档中，所选付款方式的折月价最低");
     }
 
-    if (kind !== "quota") {
-        if (quota)
-            points.push(`公开月额度参考下限约 ${fmtTok(quota.tokens)}（置信${quota.conf}）`);
-        else
-            points.push("可用 token 总量未公开公式，购买前请核对官网窗口与积分规则");
-    }
-
-    if (kind !== "benchmark" && kind !== "quota" && hit) {
-        points.push(`含 ${publicModelDisplayName(hit.row.model)}（${protocolName} 第 ${hit.row.rank}/${hit.protocol.total} 名 · ${publicScoreText(hit.row.score, hit.protocol.unit)}）`);
-    } else if (kind === "benchmark" && families.length >= 2) {
-        points.push(`同档覆盖 ${families.slice(0, 4).join(" / ")} 系列模型`);
-    }
-
-    const q = helpers.quote(p);
-    if (q.available && (q.monthlyNative ?? 0) > 0 && points.length < 3) {
-        points.push(q.mode === "Y" ? `年付一次支付全年，折合 ${helpers.priceLine(p)}` : `按当前公开价续期 ${helpers.priceLine(p)}`);
-    }
-    return points.slice(0, 3);
+    if (/processing fee/i.test([priceCheckOf(p)?.reason, p.note].join(" ")))
+        points.push("另收支付手续费，未计入标价。");
+    const extra = meteredText(planProfile(p));
+    if (extra) points.push(extra);
+    if (p.quotaSharing === "shared" && points.length < 3) points.push("多个模型共用额度，不能叠加计算。");
+    return points;
 }
 
 /** 根据当前条件与合格候选池，生成纯证据驱动的多路线推荐卡（自动去重并合并多冠徽标）。 */
@@ -286,7 +277,7 @@ export function buildPickerRoutes(
             benchmarkHit: entry.hit,
             quotaEvidence: entry.quota,
             families: entry.families,
-            points: makeRoutePoints(kind, entry.plan, entry.hit, entry.quota, entry.families, protocolName, criteria, helpers, extra?.referenceContext),
+            points: makeRoutePoints(kind, entry.plan, entry.hit, entry.quota, entry.families, protocolName, criteria, extra?.referenceContext),
             reference: extra?.reference,
             ignoreRegion: extra?.ignoreRegion,
             referenceContext: extra?.referenceContext,
@@ -303,10 +294,8 @@ export function buildPickerRoutes(
             (b.hit!.row.score - a.hit!.row.score)
             || ((b.quota?.tokens ?? 0) - (a.quota?.tokens ?? 0))
             || (a.price - b.price)
+            || a.plan.id.localeCompare(b.plan.id)
         );
-    if (benchmarkRanked[0])
-        addOrMerge("benchmark", benchmarkRanked[0]);
-
     /* 路线 2：公开额度最大（严格要求有高/中置信度可折算月额度） */
     const quotaRanked = enriched
         .filter((x) => x.quota !== null)
@@ -314,21 +303,22 @@ export function buildPickerRoutes(
             (b.quota!.tokens - a.quota!.tokens)
             || ((b.hit?.row.score ?? -1) - (a.hit?.row.score ?? -1))
             || (a.price - b.price)
+            || a.plan.id.localeCompare(b.plan.id)
         );
-    if (quotaRanked[0]) {
-        const distinct = quotaRanked.find((x) => !byPlanId.has(x.plan.id));
-        if (quotaRanked[0] && byPlanId.has(quotaRanked[0].plan.id)) {
-            addOrMerge("quota", quotaRanked[0]);
-            if (distinct && distinct.quota!.tokens >= quotaRanked[0].quota!.tokens * 0.5)
-                addOrMerge("quota", distinct);
-        } else {
-            addOrMerge("quota", quotaRanked[0]);
-        }
-    }
+    // 每种偏好只取一名胜者。相同套餐合并依据，第一条依据决定计算器使用的型号。
+    const cheapest = [...enriched].sort((a, b) =>
+        a.price - b.price || (b.hit?.row.score ?? -1) - (a.hit?.row.score ?? -1)
+        || (b.quota?.tokens ?? 0) - (a.quota?.tokens ?? 0) || a.plan.id.localeCompare(b.plan.id))[0];
+    if (criteria.priority === "price" && cheapest) addOrMerge("value", cheapest);
+    if (criteria.priority === "quota" && quotaRanked[0]) addOrMerge("quota", quotaRanked[0]);
+    if (benchmarkRanked[0]) addOrMerge("benchmark", benchmarkRanked[0]);
+    if (quotaRanked[0]) addOrMerge("quota", quotaRanked[0]);
 
     /* 路线 3：指定工具时优先给原生官方对照；否则给多模型一站式（≥3 个模型家族） */
     const ownVendor = TOOL_OWN_VENDOR[criteria.tool];
     if (ownVendor) {
+        // 唯一合格项也可能恰好就是原生档。先保留可选资格，不能因去重只剩参考卡。
+        if (!routes.length && cheapest) addOrMerge("value", cheapest);
         const native = helpers.ownVendorPlan(ownVendor);
         if (native && !byPlanId.has(native.plan.id)) {
             const prof = planProfile(native.plan);
@@ -354,20 +344,12 @@ export function buildPickerRoutes(
             addOrMerge("multi", multiRanked[0]);
     }
 
-    /* 路线 4（补位）：若当前路线卡片少于 3 张，从不同厂商补一张低门槛/高分对照，避免首屏过空 */
-    if (routes.length < 3) {
-        const usedVendors = new Set(routes.map((r) => r.plan.vendor));
-        const fallback = enriched
-            .filter((x) => !byPlanId.has(x.plan.id))
-            .sort((a, b) =>
-                Number(usedVendors.has(a.plan.vendor)) - Number(usedVendors.has(b.plan.vendor))
-                || (criteria.budget === "0" ? ((b.hit?.row.score ?? -1) - (a.hit?.row.score ?? -1)) : (a.price - b.price))
-                || ((b.hit?.row.score ?? -1) - (a.hit?.row.score ?? -1))
-            );
-        const pick = fallback[0];
-        if (pick)
-            addOrMerge("value", pick);
+    if (cheapest && routes.length < 3) {
+        const lowCost = criteria.budget === "0" ? enriched.find(entry => !byPlanId.has(entry.plan.id)) : cheapest;
+        if (lowCost) addOrMerge("value", lowCost);
     }
+    // 原生工具仅作对照，即使没有额度和成绩，也不能排在可购买项之前。
+    routes.sort((a, b) => Number(!!a.reference) - Number(!!b.reference));
 
     /* 确保若某套餐预算略超参考（仅 native 参考卡）给出清晰差价文案 */
     for (const r of routes) {
@@ -378,5 +360,8 @@ export function buildPickerRoutes(
         }
     }
 
-    return { routes, apiRef, protocolId, protocolName, poolCount: pool.length };
+    const alternativeProtocol = criteria.priority === "ability" && !benchmarkRanked.length
+        ? ROUTE_PROTOCOLS.find(([id]) => id !== protocolId && pool.some(({ p }) => bestScoreForPlan(p, id))) : undefined;
+    return { routes, apiRef, protocolId, protocolName, poolCount: pool.length, alternativeProtocol,
+        scoreCount: benchmarkRanked.length, quotaCount: quotaRanked.length };
 }

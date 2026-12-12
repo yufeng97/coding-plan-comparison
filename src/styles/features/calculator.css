@@ -1,3 +1,28 @@
+/* 同型号的账单对照，两条柱使用同一零点和人民币刻度。 */
+.monthly-comparison { min-width: 0; margin: 12px 0 16px; overflow-wrap: anywhere; }
+.bill-context { color: var(--muted); font: 600 13px/1.6 var(--sans); }
+.bill-title { margin: 4px 0 10px; color: var(--accent); font: 800 21px/1.35 var(--sans); }
+.bill-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.bill-presets .chip { margin: 0; padding: 5px 12px; font-size: 13px; }
+.bill-presets [aria-pressed="true"] { background: var(--selected-button-bg); color: var(--selected-button-ink); border-color: var(--accent); }
+.bill-chart { display: grid; gap: 10px; margin: 16px 0 12px; }
+.bill-row { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) minmax(5em, auto); align-items: center; gap: 12px; font: 600 13px var(--sans); }
+.bill-track { display: block; height: 10px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.bill-track span { display: block; height: 100%; border-radius: inherit; background: var(--chart-cn); }
+.bill-row + .bill-row .bill-track span { background: var(--card-upgrade); }
+.bill-row strong { font: 600 15px var(--mono); color: var(--ink); text-align: end; }
+.bill-basis { font-size: 12px; color: var(--muted); }
+.bill-limit { margin: 10px 0; font-size: 13px; line-height: 1.65; color: var(--text); }
+.cost-calculator .monthly-comparison { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+.cost-calculator .bill-chart { grid-column: 2; grid-row: 1 / span 3; }
+.cost-calculator .bill-limit { grid-column: 1 / -1; margin-bottom: 0; }
+.cost-calculator .bill-source { grid-column: 1 / -1; margin-top: 6px; }
+@media (max-width: 760px) {
+  .cost-calculator .monthly-comparison { display: block; padding: 12px; }
+  .bill-presets .chip { flex: 1; padding: 5px; white-space: nowrap; }
+  .bill-title { font-size: 19px; }
+}
+
 /* 计算器：ccusage 导入与「能覆盖这个用量的套餐」。文件选择框藏在按钮式标签里，键盘聚焦时显示外框。 */
 .usage-import { margin: 12px 0 4px; }
 .usage-import > summary { cursor: pointer; color: var(--muted); font-weight: 600; }

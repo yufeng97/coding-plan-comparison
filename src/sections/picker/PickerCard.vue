@@ -5,7 +5,7 @@ import { planCodingBenchmarks, publicModelDisplayName, publicScoreText } from "@
 import { fmtCNY, planTitle, priceCheckLabel, priceText, safeLink, shortVendor } from "@domain/core";
 import { annualPaymentText, pickerMoney } from "@domain/picker/payment";
 import { roleDisplayName } from "@domain/picker/text";
-import { checkAgeText } from "@domain/table-format";
+import { checkAgeText, checkIsStale } from "@domain/table-format";
 import { dataRevision } from "@state/maintenance";
 import { pickerState } from "@state/app";
 import { pickerDefault, pickerPaymentQuote, priceLine } from "@state/picker";
@@ -19,6 +19,7 @@ import { internationalNotice, paymentSummary, tierRole as cardTierRole, tierRows
 
 const props = defineProps<{ model: PickerCardModel }>();
 const plan = computed(() => props.model.plan);
+const primary = computed(() => pickerDefault.value?.plan.id === plan.value.id);
 const quote = computed(() => pickerPaymentQuote(plan.value));
 const check = computed(() => priceCheckOf(plan.value));
 const sources = computed(() => check.value?.sourceIds.map((id) => PRICE_CHECKS.sources[id as keyof typeof PRICE_CHECKS.sources]).filter(Boolean) ?? []);
@@ -46,10 +47,10 @@ function showDetails(event: MouseEvent) {
 </script>
 
 <template>
-  <div class="quick-card" :style="{ '--qc-accent': model.accent }">
+  <div class="quick-card" :class="{ 'is-primary': primary }" :style="{ '--qc-accent': model.accent }">
     <div class="qc-title">
       <span class="qc-title-label">
-        {{ model.title }}
+        <strong v-if="primary">首选</strong><strong v-else-if="model.reference">仅供参考</strong>{{ model.title }}
         <span v-for="extra in model.extraBadges" :key="extra" class="qc-extra-badge">{{ extra }}</span>
       </span>
       <WatchButton :plan="plan" class="qc-watch" />
@@ -64,19 +65,19 @@ function showDetails(event: MouseEvent) {
 
     <ul v-if="model.reasons.length" class="qc-reasons"><li>{{ model.reasons[0] }}</li></ul>
 
-    <p v-if="pickerDefault?.plan.id === plan.id" class="qc-default-plan" data-picker-default>默认方案 · {{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</p>
+    <p v-if="primary && pickerDefault" class="qc-default-plan" data-picker-default>算账型号 · {{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</p>
     <dl v-if="model.kpis" class="qc-kpis">
       <div class="qc-kpi">
-        <dt class="qc-kpi-label">公开评测</dt>
-        <dd class="qc-kpi-val" :class="{ 'is-muted': model.kpis.benchMuted }">{{ model.kpis.bench }}</dd>
+        <dt class="qc-kpi-label">原始额度</dt><dd class="qc-kpi-val">{{ model.kpis.quota }}</dd>
       </div>
       <div class="qc-kpi">
-        <dt class="qc-kpi-label">月额度下限</dt>
-        <dd class="qc-kpi-val" :class="{ 'is-muted': model.kpis.quotaMuted }">{{ model.kpis.quota }}</dd>
+        <dt class="qc-kpi-label">工具接入</dt><dd class="qc-kpi-val">{{ model.kpis.tools }}</dd>
       </div>
-      <div class="qc-kpi">
-        <dt class="qc-kpi-label">模型覆盖</dt>
-        <dd class="qc-kpi-val">{{ model.kpis.models }}</dd>
+      <div v-if="model.kpis.estimate" class="qc-kpi">
+        <dt class="qc-kpi-label">参考下限</dt><dd class="qc-kpi-val">{{ model.kpis.estimate }}</dd>
+      </div>
+      <div v-if="model.kpis.bench" class="qc-kpi">
+        <dt class="qc-kpi-label">公开评测</dt><dd class="qc-kpi-val">{{ model.kpis.bench }}</dd>
       </div>
     </dl>
 
@@ -88,7 +89,10 @@ function showDetails(event: MouseEvent) {
       <CompareButton :plan="plan" scope="quickGrid" class="qc-action qc-primary" />
       <button type="button" class="qc-action" :data-view-plan="plan.id" :aria-label="`查看 ${planTitle(plan)} 完整权益`" @click.stop="showDetails">完整权益</button>
     </div>
-    <a v-if="safeLink(plan.url)" class="qc-ext-link" :href="safeLink(plan.url)" target="_blank" rel="noopener">去官网查看详情 <span class="qc-action-icon" aria-hidden="true">↗</span></a>
+    <div class="qc-source">
+      <span v-if="check" :class="{ 'is-stale': checkIsStale(check.checkedAt) }">{{ check.checkedAt }} 核价{{ checkIsStale(check.checkedAt) ? ' · 待复查' : '' }}</span>
+      <a v-if="safeLink(plan.url)" class="qc-ext-link" :href="safeLink(plan.url)" target="_blank" rel="noopener">去官网查看详情 <span class="qc-action-icon" aria-hidden="true">↗</span></a>
+    </div>
     <details class="qc-details">
       <summary>价格、额度{{ hasExtra ? '、评测' : '' }}与核查详情</summary>
       <div class="qc-sub">
