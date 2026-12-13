@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, inject, nextTick, onMounted, onBeforeUnmount, reactive, ref, shallowRef, watch } from "vue";
+import { computed, inject, nextTick, onMounted, onBeforeUnmount, reactive, ref, shallowRef, watch } from "vue";
+import { asyncPanel } from "../../components/async-panel";
+import { USAGE_PARSER_UNAVAILABLE } from "@domain/usage-limits";
 import { API_PRICES, isPriceConfirmed, priceCheckOf } from "@generated/catalog";
 import { currencySymbol, displayModelName, planTitle, REGION_LABEL, safeLink } from "@domain/core";
 import { fmtTok } from "@domain/metrics";
@@ -15,8 +17,10 @@ import { PICKER_TOOL_LABELS } from "@app/picker";
 import { targetValue } from "@browser/dom";
 import { COST_CONTROLS, workloadAdvice } from "./cost-models";
 withDefaults(defineProps<{ showCoverage?: boolean }>(), { showCoverage: true });
-const UsageCoverage = defineAsyncComponent(() => import("./UsageCoverage.vue"));
-const UsageStatement = defineAsyncComponent(() => import("./UsageStatement.vue"));
+const UsageCoverage = asyncPanel("套餐额度对照", () => import("./UsageCoverage.vue"));
+const UsageStatement = asyncPanel("账单明细", () => import("./UsageStatement.vue"), {
+  refreshHint: "刷新后请重新打开示例或重新导入用量。",
+});
 const statement = shallowRef<{ usage: UsageSummary; days: number; model: string } | "sample" | null>(null);
 type CostKey = keyof typeof COST_CONTROLS;
 type NumberKey = Exclude<CostKey, "model">;
@@ -160,7 +164,9 @@ async function importUsage(texts: string | string[], run = ++importRun) {
   const list = typeof texts === "string" ? [texts] : texts;
   usageFeedback.value = `正在解析 ${list.length} 份记录…`;
   try {
-    const { parseUsageInBackground } = await import("@browser/usage-parser");
+    const { parseUsageInBackground } = await import("@browser/usage-parser").catch(() => {
+      throw new Error(USAGE_PARSER_UNAVAILABLE);
+    });
     if (run !== importRun) return;
     const usage = await parseUsageInBackground(list);
     if (run === importRun) applyUsage(usage);

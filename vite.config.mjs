@@ -63,11 +63,11 @@ export default defineConfig({
   build: {
     outDir: ".site-build",
     emptyOutDir: true,
-    // 入口和公开评测脚本已由 script 或 import() 请求。重复预加载同一 URL 会让 WebKit 在刷新时复用失败的请求。
+    // script / import() 已请求入口。WebKit 在刷新时可能复用失败的预加载，面板共用的三个模块也由 import 链加载。
     modulePreload: {
       resolveDependencies(filename, deps, { hostType }) {
-        return hostType === "html" || /^js\/PublicBenchmarks-[\w-]+\.js$/.test(filename)
-          ? deps.filter(dep => dep !== filename) : deps;
+        return deps.filter(dep => dep !== filename &&
+          !(hostType === "js" && /^js\/(?:maintenance|SourceLink|usage-import)-[\w-]+\.js$/.test(dep)));
       },
     },
     /* CSP 的 font-src 'self' 不允许 data: 字体；小文件也按独立文件输出。 */

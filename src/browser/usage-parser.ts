@@ -1,5 +1,5 @@
 import type { UsageSummary } from "../domain/usage-import";
-import { USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE } from "../domain/usage-limits";
+import { USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE, USAGE_PARSER_UNAVAILABLE } from "../domain/usage-limits";
 
 /* 会话日志可达数十 MB，在主线程逐行 JSON.parse 会卡住页面：超过 1MB 的内容交给 Worker 解析。
  * 不支持 Worker、Worker 启动或运行失败时退回主线程解析，结果与错误说明相同。 */
@@ -13,7 +13,7 @@ export function parseUsageInBackground(texts: readonly string[]): Promise<UsageS
         return Promise.reject(new Error(USAGE_IMPORT_TOO_LARGE));
     const inline = async () => {
         const parser = await import("../domain/usage-import").catch(() => {
-            throw new Error("用量解析器未能加载，请检查连接并刷新页面后重新导入。");
+            throw new Error(USAGE_PARSER_UNAVAILABLE);
         });
         return parser.parseUsageExport(texts);
     };
