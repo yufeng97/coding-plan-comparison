@@ -8,7 +8,7 @@ const text = computed(() => state.value.fromPicker
   ? "已应用选购条件：" + pickerScopeText() + "。" + (props.name === "personal"
     ? "图中金额为所选支付方式的月均价。本区月付/年付暂不可切换；取消选购条件后恢复原支付选择。"
     : "按所选支付方式月均价重算满额成本，额度不因折扣放大；继续按参考月量区间中点计算。") + "继续叠加本区筛选。"
-  : "当前仅使用本区筛选，尚未应用选购条件。应用后会叠加预算、地区、工具与支付方式。");
+  : "尚未应用选购条件（预算、地区、工具和付款方式）。");
 const disabled = computed(() => pickerState.budget === "0" && !state.value.fromPicker);
 </script>
 <template>

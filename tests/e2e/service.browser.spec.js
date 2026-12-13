@@ -151,7 +151,7 @@ test("图表仍在下载时回到顶部，加载完成不重新跳回分享章�
     await page.goto("/#s4", { waitUntil:"domcontentloaded" });
     await expect.poll(() => requested).toBe(true);
     await page.locator("#toTop").evaluate((el) => /** @type {HTMLElement} */ (el).click());
-    await expect(page.locator("#s4 .section-head h2")).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: /API 按量计费/ })).toBeFocused();
     release();
     await expect.poll(() => page.evaluate(chartLibraryLoaded)).toBe(true);
     await expect.poll(() => page.evaluate("scrollY")).toBeLessThan(10);

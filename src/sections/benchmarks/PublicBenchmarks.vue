@@ -196,7 +196,7 @@ function downloadJson() {
       <option value="best">每模型最佳配置</option>
       <option value="all">全部配置</option>
     </select></label>
-    <label class="maintenance-select" for="publicModelSearch">模型或配置关键词<input id="publicModelSearch" ref="searchInput" type="search" class="search-input" maxlength="200" placeholder="例如模型名、推理档位或 Agent" :value="searchText" @input="onSearchInput(targetValue($event))"></label>
+    <label class="maintenance-select" for="publicModelSearch">模型或配置关键词<input id="publicModelSearch" ref="searchInput" type="search" class="search-input" maxlength="200" placeholder="模型、推理档位或 Agent" :value="searchText" @input="onSearchInput(targetValue($event))"></label>
     <button id="publicModelClearBtn" type="button" class="chip" :disabled="!state.search" @click="clearSearch">清除搜索</button>
   </div>
 
@@ -207,42 +207,46 @@ function downloadJson() {
     </select>
   </label>
   <PublishedModelReports v-if="publishedModels" :reports="publishedModels.modelReports" :search="state.search" />
-  <div id="publicBenchmarkMeta">
-    <template v-if="selected">
-      <h2>{{ selected.name }}</h2>
-      <p class="maintenance-meta">{{ selected.metric }}（{{ selected.unit }}） · {{ selected.scope }}</p>
-      <!-- 按协议区分：换协议时收起，同一协议内筛选或搜索保持展开 -->
-      <details :key="selected.id" class="public-protocol-details" :data-benchmark-id="selected.id">
-        <summary>协议配置、范围与来源</summary>
-        <p>{{ selected.description }}</p>
-        <dl class="public-benchmark-meta">
-          <div><dt>版本与协议</dt><dd>{{ selected.version }} · <code>{{ selected.id }}</code></dd></div>
-          <div><dt>评测配置</dt><dd>{{ selected.configuration }}</dd></div>
-          <div><dt>官方标注日期与核查</dt><dd>官方标注 {{ publicBenchmarkDate(selected.sourceUpdatedAt) }} · 本站核查 {{ publicBenchmarkDate(selected.checkedAt) }} · <SourceLink :url="selected.sourceUrl" label="原始评测" /></dd></div>
-        </dl>
-      </details>
-    </template>
-    <p v-else>{{ loaded ? "公开评测数据暂不可用。" : optionalPendingText("公开评测协议与成绩") }}</p>
-  </div>
-  <p id="publicBenchmarkModeNote" class="maintenance-meta">{{ modeNote }}</p>
-  <p id="publicBenchmarkCount" class="maintenance-meta" role="status" aria-live="polite">{{ countText }}</p>
+  <div class="public-results">
+    <div class="public-summary">
+      <div id="publicBenchmarkMeta">
+        <template v-if="selected">
+          <h2>{{ selected.name }}</h2>
+          <p class="maintenance-meta">{{ selected.metric }}（{{ selected.unit }}） · {{ selected.scope }}</p>
+          <!-- 按协议区分：换协议时收起，同一协议内筛选或搜索保持展开 -->
+          <details :key="selected.id" class="public-protocol-details" :data-benchmark-id="selected.id">
+            <summary>协议配置、范围与来源</summary>
+            <p>{{ selected.description }}</p>
+            <dl class="public-benchmark-meta">
+              <div><dt>版本与协议</dt><dd>{{ selected.version }} · <code>{{ selected.id }}</code></dd></div>
+              <div><dt>评测配置</dt><dd>{{ selected.configuration }}</dd></div>
+              <div><dt>官方标注日期与核查</dt><dd>官方标注 {{ publicBenchmarkDate(selected.sourceUpdatedAt) }} · 本站核查 {{ publicBenchmarkDate(selected.checkedAt) }} · <SourceLink :url="selected.sourceUrl" label="原始评测" /></dd></div>
+            </dl>
+          </details>
+        </template>
+        <p v-else>{{ loaded ? "公开评测数据暂不可用。" : optionalPendingText("公开评测协议与成绩") }}</p>
+      </div>
+      <p id="publicBenchmarkModeNote" class="maintenance-meta">{{ modeNote }}</p>
+      <p id="publicBenchmarkCount" class="maintenance-meta" role="status" aria-live="polite">{{ countText }}</p>
+    </div>
 
-  <div id="publicBenchmarkChartWrap" class="public-benchmark-chart" :hidden="!selected || !rows.length">
-    <div class="public-chart-toolbar">
-      <ChipRadioGroup class="chip-group" label="评测图表指标" data-key="public-chart" :options="CHART_METRICS" :model-value="chartState.metric" :disabled-options="hasCost ? [] : ['cost']" @select="chartState.metric = $event" />
-      <label class="public-chart-limit" for="publicBenchmarkChartLimit">图表条数<select id="publicBenchmarkChartLimit" class="select" :value="chartState.limit" @change="chooseChartLimit(targetValue($event))">
-        <option value="10">前 10 条</option>
-        <option value="20">前 20 条</option>
-        <option value="all">全部匹配</option>
-      </select></label>
-    </div>
-    <p id="publicBenchmarkChartNote" class="maintenance-meta">{{ chartNote }}</p>
-    <div id="publicBenchmarkChartLegend" class="public-chart-legend" role="group" aria-label="模型厂商与系列配色">
-      <span v-for="family in legendFamilies" :key="family.id"><i aria-hidden="true" :style="{ background: familyColors[family.id] }"></i>{{ family.label }}</span>
-    </div>
-    <div class="public-chart-plot" role="region" aria-label="当前评测协议的模型排名图表">
-      <!-- 画布由 ECharts 管理，Vue 只维护尺寸与文字摘要 -->
-      <div id="chartPublicBenchmark" ref="chartHost" class="chart" role="img" :aria-label="chartDescription" :style="{ height: chartHeight + 'px' }"></div>
+    <div id="publicBenchmarkChartWrap" class="public-benchmark-chart" :hidden="!selected || !rows.length">
+      <div class="public-chart-toolbar">
+        <ChipRadioGroup class="chip-group" label="评测图表指标" data-key="public-chart" :options="CHART_METRICS" :model-value="chartState.metric" :disabled-options="hasCost ? [] : ['cost']" @select="chartState.metric = $event" />
+        <label class="public-chart-limit" for="publicBenchmarkChartLimit">图表条数<select id="publicBenchmarkChartLimit" class="select" :value="chartState.limit" @change="chooseChartLimit(targetValue($event))">
+          <option value="10">前 10 条</option>
+          <option value="20">前 20 条</option>
+          <option value="all">全部匹配</option>
+        </select></label>
+      </div>
+      <p id="publicBenchmarkChartNote" class="maintenance-meta">{{ chartNote }}</p>
+      <div id="publicBenchmarkChartLegend" class="public-chart-legend" role="group" aria-label="模型厂商与系列配色">
+        <span v-for="family in legendFamilies" :key="family.id"><i aria-hidden="true" :style="{ background: familyColors[family.id] }"></i>{{ family.label }}</span>
+      </div>
+      <div class="public-chart-plot" role="region" aria-label="当前评测协议的模型排名图表">
+        <!-- 画布由 ECharts 管理，Vue 只维护尺寸与文字摘要 -->
+        <div id="chartPublicBenchmark" ref="chartHost" class="chart" role="img" :aria-label="chartDescription" :style="{ height: chartHeight + 'px' }"></div>
+      </div>
     </div>
   </div>
 

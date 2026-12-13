@@ -114,9 +114,17 @@ for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await waitForApp(page);
-    const size = await page.locator("#s1 .section-head h2").evaluate(element => getComputedStyle(element).fontSize);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Coding Plan 比价中心");
+    await page.getByRole("link", { name: "价格与额度", exact: true }).click();
+    const heading = page.getByRole("heading", { level: 1 });
+    await expect(heading).toHaveText("个人订阅价格全景");
+    const size = await heading.evaluate(element => getComputedStyle(element).fontSize);
+    for (const id of ["free", "table", "metrics", "s2", "s4"]) {
+      await page.locator(`[data-explore-tab="${id}"]`).click();
+      await expect(heading).toHaveCount(1);
+      await expect(page.locator(`#${id === "metrics" ? "rank" : id}`).getByRole("heading", { level: 1 })).toBeVisible();
+    }
     for (const [id, targetId, title] of [["calculator", "calculator", "用量算账"], ["benchmarks", "benchmarks", "模型公开评测"], ["updates", "dynamics", "每日精选与官方动态"], ["sources", "sources", "数据来源与说明"], ["contribute", "contribute", "帮助补全与纠错"]]) {
       await page.locator(`[data-site-view="${id}"]`).click();
       if (id === "benchmarks") await waitForData(page, "benchmark");

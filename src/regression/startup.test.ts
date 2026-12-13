@@ -663,7 +663,7 @@ test("初始锚点载入期间回到顶部会抵御延迟锚点回拉，用户�
 
     fire(page.byId("toTop"), "click");
     assert.equal(window.scrollY, 0, "点击回到顶部立即归零");
-    assert.equal(document.activeElement, page.byId("s4").querySelector(".section-head h2"));
+    assert.equal(document.activeElement, page.byId("s4").querySelector(".section-head h1"));
 
     /* 模拟 WebKit 在程序化 scrollTo(0) 后的下一帧或 load 时把视口再次拉回原锚点。 */
     window.scrollY = 9910;

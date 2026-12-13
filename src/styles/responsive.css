@@ -2,13 +2,10 @@
 /* 中等屏幕也将品牌/主题和导航分为两行，避免主题按钮单独落在第三行。 */
 @media (max-width: 960px) {
   :root { --header-height: 88px; }
-  .topbar-inner { gap: 8px; padding: 8px 14px; }
+  .topbar-inner { flex-wrap: wrap; gap: 4px; padding: 8px 24px 0; }
   .header-actions { order: 2; margin-left: auto; }
-  /* 章节下拉与主题按钮同在第一行右侧；切到其他视图时下拉隐藏，主题按钮仍靠右。 */
-  .section-jump { order: 2; margin-left: auto; }
-  .section-jump:not([hidden]) + .theme-btn { margin-left: 0; }
-  .primary-nav { order: 3; flex-basis: 100%; margin-right: 0; }
-  .primary-nav a { flex: 1; text-align: center; white-space: nowrap; padding: 5px 6px; font-size: 12px; }
+  .primary-nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 2px; margin-right: 0; }
+  .primary-nav a { min-height: 40px; font-size: clamp(12px, 3.4vw, 14px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -16,38 +13,38 @@
   html.js-pending [data-prerendered] :is(button, input, select, textarea) { animation: none; }
 }
 @media (max-width: 700px) {
-  .hero-inner, .section { padding-left: 16px; padding-right: 16px; }
-  .section { padding-top: 40px; }
-  .section-head :is(h1, h2) { font-size: 19px; }
-  .hero-inner { padding-top: 12px; padding-bottom: 12px; }
-  .hero h1 { font-size: 24px; }
+  .topbar-inner, .hero-inner, .section { padding-left: 16px; padding-right: 16px; }
+  .section { padding-top: 24px; }
+  .section-head :is(h1, h2) { font-size: 23px; }
+  .section-head { margin-bottom: 16px; }
+  .section-head p { font-size: 14px; }
+  .hero-inner { padding-top: 18px; padding-bottom: 12px; }
+  .brand { font-size: 16px; }
+  .brand-mark { width: 28px; height: 28px; font-size: 12px; }
+  .hero h1 { font-size: 26px; }
   .hero-intro { display: none; }
   .hero .hero-meta { margin-top: 8px; }
-  .hero .hero-details { margin-top: 10px; }
   .hero-meta { line-height: 1.8; }
   .controls { gap: 8px; }
-  .controls-table { padding: 10px 12px; gap: 8px; }
+  .controls-table { padding: 12px; gap: 8px; }
   .controls-table > .control-filters { padding-bottom: 8px; }
   .controls .search-input { width: 100%; flex: 1 1 100%; }
   .controls .select { flex: 1 1 140px; }
-  .control-filters .select { flex: 1 1 calc(33.333% - 6px); min-width: 88px; padding: 6px 8px; }
+  .method-box { padding: 12px 14px; }
+  .cost-calculator > summary { font-size: 16px; }
+  .control-filters .select { flex: 1 1 calc(33.333% - 6px); min-width: 88px; padding-block: 6px; padding-inline-start: 8px; }
   .controls-table > .control-group[aria-label^="导出"] { margin-left: 0; }
   .control-group { flex: 1 1 100%; }
   /* iOS Safari 聚焦字号小于 16px 的输入框会自动放大页面；窄屏统一用 16px。 */
-  :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
+  :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; min-height: 44px; }
   .table-count { flex: 1 1 100%; margin-left: 0; }
   .chip { min-height: 40px; }
-  .picker { padding: 10px 12px; gap: 8px; margin-bottom: 10px; }
-  .subview-tabs-wrap { padding: 14px 16px 0; }
-  .subview-tabs { gap: 6px; }
-  .subview-tab { padding: 6px 10px; font-size: 12px; min-height: 36px; }
-  .hero-news-text { max-width: 24ch; }
+  .subview-tabs-wrap { padding: 12px 16px 0; }
+  .subview-tabs .chip { padding: 5px 8px; font-size: 12px; min-height: 36px; }
   .legend-inline { margin-left: 0; gap: 8px 12px; }
   .chart-card { padding-left: 6px; padding-right: 6px; }
   .card-text { padding: 16px; }
-  .quick-card { padding: 18px; }
   .theme-btn, .github-link { width: 40px; height: 40px; }
-  .section-jump > summary { min-height: 40px; }
   .cmp-modal { padding: 12px; max-height: 92dvh; }
   .cmp-head { flex-wrap: wrap; }
   .cmp-head-actions { margin-left: auto; }

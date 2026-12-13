@@ -199,12 +199,12 @@ async function importFile(event: Event) {
 </script>
 <template>
   <details class="method-box cost-calculator" id="costCalculator" open>
-    <summary>按我的工作量计算 API 月费与套餐用量</summary>
+    <summary>按用量估算月费</summary>
     <p id="costFeedback" class="table-feedback" role="status" aria-live="polite">{{ calcUiState.feedback }}</p>
     <p id="costDefaultPlan" v-if="pickerDefault">选购默认方案 · {{ planTitle(pickerDefault.plan) }} · {{ pickerDefault.modelLabel }} · {{ pickerDefault.terms }}</p>
     <p v-else id="costDefaultPlan">当前选购条件没有默认套餐，可选择 API 模型单独算账。</p>
     <details class="usage-import" id="usageImport">
-      <summary>从 ccusage 或会话日志导入真实用量（可选）</summary>
+      <summary>导入 ccusage 或会话日志（可选）</summary>
       <p class="maintenance-meta">核对整月用量请运行 <code>npx ccusage@latest monthly --json</code>（Codex 用 <code>npx @ccusage/codex@latest monthly --json</code>），粘贴结果或选择 JSON 文件。按日估算可将 <code>monthly</code> 改为 <code>daily</code>，也可以直接选择 Claude Code（<code>~/.claude/projects</code>）或 Codex（<code>~/.codex/sessions</code>）的 <code>.jsonl</code> 会话日志，可多选，或整个选择日志文件夹。只读取 token 计数、日期和模型名，数据在本页解析，不会上传。</p>
       <label class="usage-import-field">ccusage JSON 或会话日志<textarea id="usageImportText" rows="5" spellcheck="false" placeholder='{"daily":[{"date":"2026-10-01","inputTokens":…}]}' v-model="usageText" @input="cancelUsageImport"></textarea></label>
       <div class="service-actions">

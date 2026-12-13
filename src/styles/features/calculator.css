@@ -1,26 +1,30 @@
 /* 同型号的账单对照，两条柱使用同一零点和人民币刻度。 */
-.monthly-comparison { min-width: 0; margin: 12px 0 16px; overflow-wrap: anywhere; }
-.bill-context { color: var(--muted); font: 600 13px/1.6 var(--sans); }
-.bill-title { margin: 4px 0 10px; color: var(--accent); font: 800 21px/1.35 var(--sans); }
-.bill-presets { display: flex; flex-wrap: wrap; gap: 6px; }
-.bill-presets .chip { margin: 0; padding: 5px 12px; font-size: 13px; }
-.bill-presets [aria-pressed="true"] { background: var(--selected-button-bg); color: var(--selected-button-ink); border-color: var(--accent); }
-.bill-chart { display: grid; gap: 10px; margin: 16px 0 12px; }
-.bill-row { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) minmax(5em, auto); align-items: center; gap: 12px; font: 600 13px var(--sans); }
-.bill-track { display: block; height: 10px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.monthly-comparison { min-width: 0; overflow-wrap: anywhere; }
+.bill-title { color: var(--accent); font: 700 20px/1.5 var(--sans); text-wrap: balance; }
+.bill-title .money-value { color: inherit; font-size: 36px; line-height: 1.33; letter-spacing: -.04em; white-space: nowrap; }
+.bill-context { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.bill-presets { margin: 16px 0; flex-wrap: wrap; }
+.bill-presets [aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 700; }
+.bill-chart { display: grid; gap: 12px; margin: 16px 0; }
+.bill-row { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) minmax(5em, auto); align-items: center; gap: 12px; font: 600 14px var(--sans); }
+.bill-track { display: block; height: 12px; background: var(--row-border); border-radius: 4px; overflow: hidden; }
 .bill-track span { display: block; height: 100%; border-radius: inherit; background: var(--chart-cn); }
 .bill-row + .bill-row .bill-track span { background: var(--card-upgrade); }
-.bill-row strong { font: 600 15px var(--mono); color: var(--ink); text-align: end; }
-.bill-basis { font-size: 12px; color: var(--muted); }
-.bill-limit { margin: 10px 0; font-size: 13px; line-height: 1.65; color: var(--text); }
-.cost-calculator .monthly-comparison { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+.bill-row strong { font: 600 16px var(--mono); color: var(--ink); text-align: end; }
+.bill-basis { font-size: 13px; color: var(--muted); }
+.bill-limit { margin: 8px 0; font-size: 14px; line-height: 1.65; color: var(--text); }
+.bill-source { font-size: 12px; }
+.cost-calculator > summary { font-size: 17px; }
+.cost-calculator .monthly-comparison { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4px 36px; margin: 20px 0; padding: 20px 24px; background: var(--panel-2); border-radius: var(--radius); }
 .cost-calculator .bill-chart { grid-column: 2; grid-row: 1 / span 3; }
-.cost-calculator .bill-limit { grid-column: 1 / -1; margin-bottom: 0; }
-.cost-calculator .bill-source { grid-column: 1 / -1; margin-top: 6px; }
+.cost-calculator .bill-track { background: var(--panel); }
+.cost-calculator .bill-limit, .cost-calculator .bill-source { grid-column: 1 / -1; }
 @media (max-width: 760px) {
-  .cost-calculator .monthly-comparison { display: block; padding: 12px; }
-  .bill-presets .chip { flex: 1; padding: 5px; white-space: nowrap; }
-  .bill-title { font-size: 19px; }
+  .cost-calculator .monthly-comparison { display: block; padding: 14px; }
+  .bill-title { font-size: 17px; }
+  .bill-title .money-value { font-size: 28px; }
+  .bill-row { gap: 6px; font-size: 13px; }
+  .bill-row strong { font-size: 14px; }
 }
 
 /* 计算器：ccusage 导入与「能覆盖这个用量的套餐」。文件选择框藏在按钮式标签里，键盘聚焦时显示外框。 */
@@ -76,22 +80,21 @@
 @media (max-width: 700px) {
   .cost-choices { flex-direction: column; }
 }
-.cost-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-.cost-form label { display: flex; flex-direction: column; gap: 6px; color: var(--text); font-size: 12.5px; }
+.cost-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.cost-form label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
 .cost-model { grid-column: span 2; }
-.cost-form input, .cost-form select { width: 100%; min-width: 0; min-height: 38px; padding: 8px 10px; font: inherit; }
+.cost-form input, .cost-form select { width: 100%; min-width: 0; min-height: 40px; padding: 8px 12px; font-size: 14px; }
 .cost-form button { align-self: end; }
-.cost-result { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); overflow-wrap: anywhere; }
+.cost-result { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .cost-result p + p { margin-top: 8px; }
 .cost-result strong { color: var(--ink); font-size: 15px; }
 .cost-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .cost-kpi {
-  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-s);
-  padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
-  box-shadow: var(--shadow-card);
+  background: var(--panel-2); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
 }
 .cost-kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
-.cost-kpi-val { font-size: 16px; font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; font-synthesis-weight: none; color: var(--ink); line-height: 1.3; }
+.cost-kpi .cost-kpi-val { font-size: 20px; font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; font-synthesis-weight: none; color: var(--ink); line-height: 1.3; }
 .cost-kpi-val small { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--muted); }
 .cost-kpi.is-over .cost-kpi-val { color: var(--red); font-family: var(--sans); font-size: 14.5px; }
 .cost-kpi.is-ok .cost-kpi-val { color: var(--green); font-family: var(--sans); font-size: 14.5px; }

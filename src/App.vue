@@ -82,25 +82,25 @@ const newsTabs: readonly [NewsTabId, string][] = [
 
   <section class="section" id="s1" hidden>
     <div class="section-head">
-      <h2>个人订阅价格全景</h2>
-      <p>已核实价格的个人月付档，按统一折算人民币从低到高排列；免费档见「免费入口」，一次性预付、每 4 周收费和仅老用户续费在「完整标价表」。悬停查看原币价格、额度口径与模型。</p>
+      <h1>个人订阅价格全景</h1>
+      <p>已核价的月付套餐按人民币月费升序排列。点按价格柱查看原价与额度。预付、每 4 周计费和仅限续费的套餐见「完整标价表」。</p>
     </div><personal-prices></personal-prices></section>
 
   <section class="section" id="free" hidden>
     <div class="section-head">
-      <h2>免费 Coding 入口</h2>
-      <p>官方免费模型额度与编程工具免费档。卡片会区分免费推理和平台免费；需要自备 API Key（BYOK）或按量付费的工具，使用模型仍会产生费用。</p>
+      <h1>免费 Coding 入口</h1>
+      <p>区分含免费推理的套餐与仅工具免费的方案。自备 API Key 或按量调用模型可能另行收费。</p>
     </div><free-plans></free-plans></section>
 
   <section class="section" id="table" hidden>
     <div class="section-head">
-      <h2>公开标价记录</h2>
-      <p>有公开标价的记录（含一次性预付、仅老用户续费及待核实历史价），来源栏逐条标注核查状态与依据；免费档在「免费入口」。计划名下点「＋对比」可并排比较 2–4 档。</p>
+      <h1>公开标价记录</h1>
+      <p>选 2–4 档并排比较价格与额度。含预付、仅续费和待核实历史价，核查依据见来源栏。</p>
     </div><plan-table></plan-table></section>
 
   <section class="section" id="rank" hidden>
     <div class="section-head">
-      <h2 id="rankTitle">每百万 tokens 满额使用折算成本（<span id="rankTitleBasis">{{ rankPaymentLabel() }}</span>）<span class="sec-tag">进阶</span></h2>
+      <h1 id="rankTitle">每百万 tokens 满额使用折算成本（<span id="rankTitleBasis">{{ rankPaymentLabel() }}</span>）<span class="sec-tag">进阶</span></h1>
       <p>按参考额度全部用满折算每百万 tokens 成本；用量较少时实际成本更高。实心柱依据官方额度规则，斜纹柱为第三方、请求次数估算或模拟对照，不代表模型质量或保证可用额度。</p>
     </div><rank-chart></rank-chart></section>
 
@@ -118,28 +118,28 @@ const newsTabs: readonly [NewsTabId, string][] = [
 
   <section class="section" id="s2" hidden>
     <div class="section-head">
-      <h2>团队 / 企业档（席位 / 整包价格）</h2>
+      <h1>团队 / 企业档（席位 / 整包价格）</h1>
       <p>整包价按团队或账户计费。悬停可查看原币报价与额度。</p>
     </div><team-prices></team-prices></section>
 
   <section class="section" id="s4" hidden>
     <div class="section-head">
-      <h2>API 按量计费：token 的单价</h2>
-      <p>订阅之外另一条路线：直接按 token 付费。左图为各厂商主流编程模型每百万 tokens 的输入/输出单价（统一折算美元，悬停可看原币）；右图为同等 $10 预算按<strong>输出价</strong>能买到的 token 量。</p>
+      <h1>API 按量计费</h1>
+      <p>比较每百万 tokens 的输入与输出单价（美元），以及 $10 按<strong>输出价</strong>能买到的 token 量。</p>
     </div><api-prices></api-prices></section>
 
   <!-- ======== 视图 3：用量算账（独立高频工具） ======== -->
   <section class="section" id="calculator" hidden>
     <div class="section-head">
-      <h1>用量算账：买订阅还是按量用 API？</h1>
-      <p>支持导入 <code>ccusage</code> 或 Claude Code / Codex 会话日志（纯本地浏览器解析，不上传），对比同模型按量月费、能覆盖你用量的在售订阅以及回本点。</p>
+      <h1>用量算账</h1>
+      <p>比较订阅和 API 月费，看看用到多少才回本。导入的 <code>ccusage</code> 或会话日志仅在本机解析。</p>
     </div>
     <cost-calculator :show-coverage="siteViewState.current === 'calculator'"></cost-calculator>
   </section>
 
   <!-- ======== 视图 4：模型评测 ======== -->
   <section class="section" id="benchmarks" hidden>
-    <div class="section-head"><h1>模型公开评测</h1><p>查看公开来源的模型分数、评测配置与范围。每个版本和协议独立展示，不合成跨榜总分。</p></div>
+    <div class="section-head"><h1>模型公开评测</h1><p>按同一协议比较模型分数、配置与成本。不同榜单独立排名。</p></div>
     <OptionalDataStatus id="benchmarkDataStatus" kind="benchmark" />
     <div class="maintenance-panel public-benchmark-panel">
       <div id="publicBenchmarkApp"><public-benchmarks v-if="!prerender && siteViewState.visited.benchmarks"></public-benchmarks></div>
@@ -171,7 +171,7 @@ const newsTabs: readonly [NewsTabId, string][] = [
   <section class="section" id="dynamics" hidden>
     <div class="section-head">
       <h1>每日精选与官方动态</h1>
-      <p>查看影响订阅价格、额度和工具使用的每日最新变化。公告按来源日期排列，只有核对日期的资料收在「本站核对记录」。</p>
+      <p>按发布日期查看模型、价格和额度变化。仅有核对日期的资料见「本站核对记录」。</p>
     </div>
     <DeferredSection name="dynamics" :initial="initialSections?.dynamics" />
   </section>

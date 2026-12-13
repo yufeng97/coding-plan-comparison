@@ -41,55 +41,55 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {
-  max-width: 1280px; margin: 0 auto; padding: 11px 24px;
-  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  max-width: 1280px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: clamp(28px, 5vw, 80px);
 }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.035em; text-decoration: none; }
 .brand:hover { text-decoration: none; }
-.brand em { font-style: normal; font-weight: 600; color: var(--ink); }
 .brand-mark {
-  display: inline-grid; place-items: center; width: 26px; height: 26px;
+  display: inline-grid; place-items: center; width: 32px; height: 32px;
   background: var(--brand-button); color: var(--on-brand-button);
-  border-radius: var(--radius-s); font-family: var(--mono); font-size: 11px; font-weight: 600;
-  font-synthesis-weight: none;
+  border-radius: 9px; font: 600 13px var(--mono); letter-spacing: -.06em;
 }
-.header-actions { display: flex; align-items: center; gap: 6px; }
+.header-actions { display: flex; align-items: center; gap: 4px; }
 .github-mark { width: 20px; height: 20px; background: currentColor; mask: url("../assets/mark-github.svg") center / contain no-repeat; }
 @media (forced-colors: active) {
   .github-mark { forced-color-adjust: none; background: LinkText; }
 }
-.topnav, .primary-nav { display: flex; gap: 2px; flex-wrap: wrap; margin-right: auto; }
-.topnav a, .primary-nav a {
-  color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: var(--radius-s);
-  text-decoration: none; transition: color .15s, background-color .15s;
+.primary-nav { display: flex; align-items: stretch; gap: clamp(18px, 2.4vw, 38px); margin-right: auto; }
+.primary-nav a {
+  display: flex; position: relative; align-items: center; min-height: 64px;
+  color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none;
 }
-.topnav a:hover, .primary-nav a:hover { color: var(--ink); background: var(--hover); text-decoration: none; }
-.topnav a[aria-current="location"], .primary-nav a[aria-current="page"] { color: var(--accent); background: var(--brand-soft); font-weight: 700; }
+.primary-nav a:hover, .primary-nav a[aria-current] { color: var(--ink); text-decoration: none; }
+.primary-nav a[aria-current] { font-weight: 700; }
+.primary-nav a[aria-current]::after {
+  content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--brand-button);
+}
 .nav-badge { display: inline-block; min-width: 16px; margin-left: 4px; padding: 0 5px; border-radius: 8px; background: var(--red); color: var(--panel); font-size: 12px; font-weight: 700; line-height: 16px; text-align: center; vertical-align: 1px; }
 .nav-badge[hidden] { display: none; }
 /* 二级视角标签栏（价格与额度 / 动态与关注） */
-.subview-tabs-wrap { max-width: 1280px; margin: 0 auto; padding: 20px 24px 0; }
-.subview-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.subview-tab { font-size: 13px; padding: 7px 14px; }
+.subview-tabs-wrap { max-width: 1280px; margin: 0 auto; padding: 16px 24px 0; }
+.subview-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.subview-tabs .chip { font-size: 14px; padding: 8px 14px; border-color: transparent; }
+.subview-tabs .chip.active { color: var(--selected-button-ink); background: var(--selected-button-bg); border-color: transparent; }
 .footer .view-tabs { justify-content: center; padding: 0 0 14px; border: 0; }
 .theme-btn, .github-link {
-  display: inline-grid; place-items: center; width: 34px; height: 34px;
-  background: transparent; border: 1px solid var(--line-strong); color: var(--muted);
-  border-radius: var(--radius-s); font-size: 15px; cursor: pointer; transition: color .18s, background-color .18s, border-color .18s;
+  display: inline-grid; place-items: center; width: 38px; height: 38px;
+  background: transparent; border: 0; color: var(--muted);
+  border-radius: var(--radius-s); font-size: 19px; cursor: pointer;
 }
-.theme-btn:hover, .github-link:hover { color: var(--ink); border-color: var(--chip-hover-border); background: var(--hover); }
+.theme-btn:hover, .github-link:hover { color: var(--ink); background: var(--hover); }
 
 /* ---------- Hero ---------- */
-.hero { border-bottom: 1px solid var(--line); background: var(--paper); }
-.hero-inner { max-width: 1280px; margin: 0 auto; padding: 28px 24px 22px; }
+.hero-inner { max-width: 1280px; margin: 0 auto; padding: 38px 24px 28px; }
 .hero h1 {
-  max-width: 780px; margin: 0;
-  font-size: 36px; line-height: 1.12; letter-spacing: 0; font-weight: 800;
+  font-size: clamp(32px, 3vw, 42px); line-height: 1.2; letter-spacing: -.032em; font-weight: 800;
   color: var(--ink);
 }
-.hero h1 span { display: inline-block; margin-right: .16em; }
-.hero-intro { margin-top: 6px; font-size: 15px; color: var(--muted); }
-.hero-meta { margin: 14px 0 0; color: var(--faint); font: 500 12.5px var(--sans); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.hero h1 span { letter-spacing: -.015em; }
+.hero-intro { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.hero-meta { margin: 14px 0 0; color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
 .hero-meta strong { color: var(--muted); font-weight: 600; }
 
 /* ---------- Hero stats（裸排，等宽） ---------- */
@@ -122,11 +122,11 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
 }
 
 /* ---------- Section ---------- */
-.section { max-width: 1280px; margin: 0 auto; padding: 56px 24px 6px; }
+.section { max-width: 1280px; margin: 0 auto; padding: 36px 24px 6px; }
 .section:focus-visible { outline: none; }
 .section:focus-visible .section-head :is(h1, h2) { text-decoration: underline; text-decoration-color: var(--accent-2); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .section-head { margin-bottom: 20px; }
-.section-head :is(h1, h2) { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.section-head :is(h1, h2) { font-size: 30px; line-height: 1.35; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; color: var(--ink); }
 /* 构建期预渲染的默认内容：带页面状态参数的链接在脚本按链接条件重绘前隐藏正文（页头照常显示），避免先闪出默认推荐。 */
 html.has-query [data-prerendered] main { visibility: hidden; }
 /* 脚本接管前，预渲染的按钮与输入框不能响应：挡住无效点击；超过 1 秒仍未接管时淡化，提示还在加载。链接与折叠不受影响。 */
@@ -135,11 +135,11 @@ html.js-pending [data-prerendered] :is(button, input, select, textarea) { pointe
 
 /* 进阶分析章节的小标记：提示这些口径需要先读计算假设。 */
 .sec-tag { display: inline-block; margin-left: 10px; padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--muted); font: 600 11px var(--sans); letter-spacing: 0; vertical-align: 4px; }
-.section-head p { margin-top: 7px; color: var(--muted); font-size: 14px; max-width: 1000px; }
+.section-head p { margin-top: 10px; color: var(--muted); font-size: 15px; max-width: 62em; text-wrap: pretty; }
 .section-head p strong { color: var(--ink); font-weight: 700; }
 
 /* ---------- 页脚 ---------- */
-.footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 26px 24px 40px; text-align: center; color: var(--faint); font-size: 12.5px; }
+.footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 20px 40px; text-align: center; color: var(--faint); font-size: 13px; text-wrap: pretty; line-height: 1.85; }
 .footer-mirror { margin-top: 8px; }
 .footer-mirror a { color: var(--muted); }
 

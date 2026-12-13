@@ -101,7 +101,8 @@ for (const width of [375, 1280]) {
     await expect(reasons.filter({ hasText: "没有匹配" })).toHaveCount(0);
     await expect(own.locator(".qc-actions")).toBeVisible();
     await expect(own.locator(".qc-primary")).toBeVisible();
-    const payment = own.locator(":scope > .qc-payment-summary");
+    const payment = own.locator(".qc-payment-summary:not(details *)");
+    await expect(payment).toBeVisible();
     await expect(payment).toContainText("首次 $30");
     await expect(payment).not.toContainText("12 个月");
     await expect(own.locator(".qc-details .qc-payment-summary")).toBeHidden();

@@ -56,7 +56,7 @@ watch(view, async () => {
 
 <template>
   <div class="picker-status-bar">
-    <ChipRadioGroup class="picker-priority" label="选购偏好" :options="priorities" :model-value="pickerState.priority" @select="setPicker('priority', $event)" />
+    <ChipRadioGroup class="picker-priority" label="选购偏好" show-label :options="priorities" :model-value="pickerState.priority" @select="setPicker('priority', $event)" />
     <PickerProtocolSelect />
     <p id="pickerNote" class="chart-note" role="status" aria-live="polite" aria-atomic="true">{{ view.note }}
       <button v-if="view.alternativeProtocol" type="button" class="linkish" @click="switchProtocol(view.alternativeProtocol[0])">改用 {{ view.alternativeProtocol[1] }}</button>

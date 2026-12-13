@@ -6,10 +6,11 @@
 .follow-feeds { margin-top: 10px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 
 .maintenance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
-.maintenance-panel { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); min-width: 0; overflow-wrap: anywhere; box-shadow: var(--shadow-card); }
-.maintenance-panel :is(h2, h3) { margin: 0 0 12px; font-size: 17px; }
-.maintenance-panel p { font-size: 13px; line-height: 1.75; }
-.maintenance-meta { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.maintenance-panel { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--panel); min-width: 0; overflow-wrap: anywhere; box-shadow: var(--shadow-card); }
+.maintenance-panel :is(h2, h3) { margin: 0 0 12px; font-size: 19px; }
+.maintenance-panel p { font-size: 14px; line-height: 1.75; }
+.maintenance-meta { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.section > .maintenance-meta { margin-bottom: 12px; }
 .trust-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 0; }
 .trust-counts div { min-width: 0; }
 .trust-counts dt { font-size: 12px; color: var(--muted); }
@@ -18,8 +19,8 @@
 .maintenance-toolbar strong { font-size: 13px; margin-right: auto; }
 .maintenance-plan-actions .cmp-add, .maintenance-plan-actions .watch-plan { margin: 0; }
 /* 下拉的边框、底色与焦点样式与全站控件一致（components.css），这里只定排版。 */
-.maintenance-select { display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: var(--muted); min-width: 0; margin: 10px 0; }
-.maintenance-select select { width: 100%; max-width: 100%; min-width: 0; min-height: 38px; padding: 8px 12px; font: inherit; font-size: 13px; }
+.maintenance-select { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--muted); min-width: 0; margin: 10px 0; }
+.maintenance-select select { width: 100%; max-width: 100%; min-width: 0; min-height: 40px; padding: 8px 12px; font-size: 14px; }
 .change-list, .benchmark-runs, .maintenance-records, .review-list { list-style: none; padding: 0; margin: 12px 0; }
 .change-card, .benchmark-run { border-top: 1px solid var(--line); padding: 14px 0; overflow-wrap: anywhere; }
 .change-fields { padding-left: 18px; font-size: 12px; line-height: 1.8; }

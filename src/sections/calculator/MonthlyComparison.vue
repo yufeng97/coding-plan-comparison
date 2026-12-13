@@ -7,6 +7,7 @@ import { checkIsStale } from "@domain/table-format";
 import { fmtCalcCNY, matchesWorkloadPreset, WORKLOAD_OPTIONS, type WorkloadState } from "@domain/workload";
 import { calcUiState } from "@state/app";
 import { renderCostCalculator, setWorkloadPreset, workloadComparison } from "@app/calculator";
+import MoneyText from "../../components/MoneyText.vue";
 
 const props = defineProps<{ state: WorkloadState; interactive?: boolean }>();
 const comparison = computed(() => workloadComparison(props.state));
@@ -25,8 +26,8 @@ const rows = computed(() => {
 
 <template>
   <div v-if="bill" class="monthly-comparison">
+    <h3 class="bill-title" role="status"><MoneyText :text="bill.title" /></h3>
     <div class="bill-context">{{ bill.model }} · {{ bill.usage }} {{ fmtTok(bill.monthlyM) }} tokens/月</div>
-    <h3 class="bill-title" role="status">{{ bill.title }}</h3>
     <div v-if="interactive && (!calcUiState.usage || calcUiState.usage === 'example')" class="bill-presets" role="group" aria-label="试算每月用量">
       <button v-for="[id, label] in WORKLOAD_OPTIONS" :key="id" class="chip" type="button"
         :aria-pressed="matchesWorkloadPreset(state, id)" @click="setWorkloadPreset(id); renderCostCalculator()">{{ label }}</button>

@@ -77,6 +77,27 @@ for (const width of [375, 1440]) {
   }
 }
 
+for (const width of [768, 1440]) {
+  test(`${width}px 首选与按量卡的报价、操作对齐，展开核查不推走另一侧操作`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await waitForApp(page);
+    await page.evaluate(() => document.fonts.ready);
+    const pair = page.locator(".quick-card.is-primary, .quick-card-api");
+    await expect(pair).toHaveCount(2);
+    const positions = () => pair.evaluateAll(cards => cards.map(card =>
+      [".qc-plan", ".qc-body", ".qc-actions", ".qc-source"].map(selector =>
+        card.querySelector(selector).getBoundingClientRect().top + window.scrollY)));
+    const [plan, api] = await positions();
+    for (let i = 0; i < plan.length; i++) expect(Math.abs(plan[i] - api[i])).toBeLessThanOrEqual(1);
+    await page.locator(".quick-card.is-primary .qc-details > summary").click();
+    await expect(page.locator(".quick-card.is-primary .qc-sub")).toBeVisible();
+    const [, expanded] = await positions();
+    expect(Math.abs(expanded[2] - api[2])).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
 test("375px 首页无需滚动即可读到推荐档位、实付与选择理由", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");

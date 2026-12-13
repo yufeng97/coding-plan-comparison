@@ -56,68 +56,74 @@ function showDetails(event: MouseEvent) {
       <WatchButton :plan="plan" class="qc-watch" />
     </div>
     <h2 class="qc-plan">{{ planTitle(plan) }}</h2>
-    <div class="qc-value">
-      <em v-if="plan.priceM === 0">免费</em>
-      <em v-else-if="!quote.available">未列公开{{ quote.label }}价</em>
-      <template v-else><em>{{ pickerMoney(quote.monthlyNative, plan.cur) }}</em>/月<template v-if="quote.mode === 'Y'">（年付折月）</template><small v-if="plan.cur !== 'CNY'" class="qc-converted">约 {{ fmtCNY(quote.monthlyCNY) }}/月</small></template>
-    </div>
-    <p v-if="compactPayment.length" class="qc-payment-summary">{{ compactPayment[0] }}</p>
+    <div class="qc-body">
+      <div class="qc-value">
+        <em v-if="plan.priceM === 0">免费</em>
+        <em v-else-if="!quote.available">未列公开{{ quote.label }}价</em>
+        <template v-else><em>{{ pickerMoney(quote.monthlyNative, plan.cur) }}</em>/月<template v-if="quote.mode === 'Y'">（年付折月）</template><small v-if="plan.cur !== 'CNY'" class="qc-converted">约 {{ fmtCNY(quote.monthlyCNY) }}/月</small></template>
+      </div>
+      <p v-if="compactPayment.length" class="qc-payment-summary">{{ compactPayment[0] }}</p>
 
-    <ul v-if="model.reasons.length" class="qc-reasons"><li>{{ model.reasons[0] }}</li></ul>
+      <ul v-if="model.reasons.length" class="qc-reasons"><li>{{ model.reasons[0] }}</li></ul>
 
-    <p v-if="primary && pickerDefault" class="qc-default-plan" data-picker-default>算账型号 · {{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</p>
-    <dl v-if="model.kpis" class="qc-kpis">
-      <div class="qc-kpi">
-        <dt class="qc-kpi-label">原始额度</dt><dd class="qc-kpi-val">{{ model.kpis.quota }}</dd>
-      </div>
-      <div class="qc-kpi">
-        <dt class="qc-kpi-label">工具接入</dt><dd class="qc-kpi-val">{{ model.kpis.tools }}</dd>
-      </div>
-      <div v-if="model.kpis.estimate" class="qc-kpi">
-        <dt class="qc-kpi-label">参考下限</dt><dd class="qc-kpi-val">{{ model.kpis.estimate }}</dd>
-      </div>
-      <div v-if="model.kpis.bench" class="qc-kpi">
-        <dt class="qc-kpi-label">公开评测</dt><dd class="qc-kpi-val">{{ model.kpis.bench }}</dd>
-      </div>
-    </dl>
+      <dl v-if="model.kpis" class="qc-kpis">
+        <div v-if="primary && pickerDefault" class="qc-kpi" data-picker-default>
+          <dt class="qc-kpi-label">算账型号</dt><dd class="qc-kpi-val">{{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</dd>
+        </div>
+        <div class="qc-kpi">
+          <dt class="qc-kpi-label">原始额度</dt><dd class="qc-kpi-val">{{ model.kpis.quota }}</dd>
+        </div>
+        <div class="qc-kpi">
+          <dt class="qc-kpi-label">工具接入</dt><dd class="qc-kpi-val">{{ model.kpis.tools }}</dd>
+        </div>
+        <div v-if="model.kpis.estimate" class="qc-kpi">
+          <dt class="qc-kpi-label">参考下限</dt><dd class="qc-kpi-val">{{ model.kpis.estimate }}</dd>
+        </div>
+        <div v-if="model.kpis.bench" class="qc-kpi">
+          <dt class="qc-kpi-label">公开评测</dt><dd class="qc-kpi-val">{{ model.kpis.bench }}</dd>
+        </div>
+      </dl>
 
-    <ul v-if="model.reasons.length > 1" class="qc-more-reasons"><li v-for="reason in model.reasons.slice(1, 3)" :key="reason">{{ reason }}</li></ul>
-    <div v-if="notices.length" class="qc-conditions">
-      <p v-for="notice in notices" :key="notice.text" :class="`qc-${notice.kind}`">{{ notice.text }} <button v-if="notice.action" type="button" class="linkish" :data-set-picker="`${notice.action.key}=${notice.action.value}`" @click.stop="setPicker(notice.action.key, notice.action.value)">{{ notice.action.text }}</button></p>
+      <ul v-if="model.reasons.length > 1" class="qc-more-reasons"><li v-for="reason in model.reasons.slice(1, 3)" :key="reason">{{ reason }}</li></ul>
+      <div v-if="notices.length" class="qc-conditions">
+        <p v-for="notice in notices" :key="notice.text" :class="`qc-${notice.kind}`">{{ notice.text }} <button v-if="notice.action" type="button" class="linkish" :data-set-picker="`${notice.action.key}=${notice.action.value}`" @click.stop="setPicker(notice.action.key, notice.action.value)">{{ notice.action.text }}</button></p>
+      </div>
     </div>
     <div class="qc-actions">
       <CompareButton :plan="plan" scope="quickGrid" class="qc-action qc-primary" />
       <button type="button" class="qc-action" :data-view-plan="plan.id" :aria-label="`查看 ${planTitle(plan)} 完整权益`" @click.stop="showDetails">完整权益</button>
     </div>
-    <div class="qc-source">
-      <span v-if="check" :class="{ 'is-stale': checkIsStale(check.checkedAt) }">{{ check.checkedAt }} 核价{{ checkIsStale(check.checkedAt) ? ' · 待复查' : '' }}</span>
-      <a v-if="safeLink(plan.url)" class="qc-ext-link" :href="safeLink(plan.url)" target="_blank" rel="noopener">去官网查看详情 <span class="qc-action-icon" aria-hidden="true">↗</span></a>
-    </div>
-    <details class="qc-details">
-      <summary>价格、额度{{ hasExtra ? '、评测' : '' }}与核查详情</summary>
-      <div class="qc-sub">
-        <div v-for="(item, index) in model.lines" :key="index" class="qc-line"><span class="k">{{ item.label }}</span>{{ item.text }}</div>
-        <div class="qc-line"><span class="k">本档核查</span>{{ verified }}</div>
-        <details v-if="sources.length" class="qc-verification"><summary>查看核查依据（{{ sources.length }} 项）</summary><ul><li v-for="(source, index) in sources" :key="index">{{ displayPriceReason(source!.evidence) || '来源页面记录' }} <a v-if="safeLink(source!.url)" :href="safeLink(source!.url)" target="_blank" rel="noopener">核查来源 ↗</a></li></ul></details>
-        <details class="qc-usage-guide"><summary>模型、工具与额度用完后的做法</summary><div v-for="item in usage" :key="item.label" class="qc-line"><span class="k">{{ item.label }}</span>{{ item.text }}</div></details>
-        <div v-if="hits.length" class="qc-bench">
-          <p class="qc-bench-title">公开编程评测<span>本档明确包含的已测型号在各协议中的最佳名次（不跨榜合成总分）</span></p>
-          <ul><li v-for="hit in hits" :key="hit.protocol.id"><b>{{ hit.protocol.name }}</b> 第 {{ hit.row.rank }}/{{ hit.protocol.total }} 名 · {{ publicModelDisplayName(hit.row.model) }} {{ publicScoreText(hit.row.score, hit.protocol.unit) }}</li></ul>
-          <p class="qc-bench-note">只对应成绩行标明的具体型号、推理与 Agent 配置，套餐内未必能用同样配置。<a href="#benchmarks">查看完整评测</a></p>
-        </div>
-        <table v-if="tiers.length" class="qc-tiers">
-          <caption>{{ shortVendor(plan.vendor) }} 各档{{ role && tierRole ? `（${roleDisplayName(plan, tierRole)} 所在系列）` : '' }}</caption>
-          <thead><tr><th scope="col">档位</th><th scope="col">月费</th><th scope="col">额度依据</th><th scope="col">条件</th></tr></thead>
-          <tbody><tr v-for="tier in tiers" :key="tier.plan.id" :class="{ 'is-current': tier.current }"><th scope="row">{{ tier.plan.plan }}</th><td class="qc-tier-price" :data-cny="tier.price.toFixed(2)"><MoneyText :text="priceLine(tier.plan)" /></td><td>{{ tier.quota }}</td><td>{{ tier.status }}</td></tr></tbody>
-        </table>
-        <p v-if="fullPayment.length" class="qc-payment-summary"><template v-for="(part, index) in fullPayment" :key="index"><br v-if="index">{{ part }}</template></p>
-        <div class="badge-row"><PlanBadges :plan="plan" /></div>
-        <template v-if="plan.priceM != null && plan.priceM > 0">
-          <div class="qc-line"><span class="k">月付原价</span>{{ priceText(plan, 'priceM') }}/月{{ plan.seat ? '，每席位' : '' }}；按原币支付。</div>
-          <div v-if="plan.priceY && plan.priceY > 0" class="qc-line"><span class="k">年付全年</span>{{ annualPaymentText(plan) }}</div>
-          <details v-if="showNote" class="qc-payment-note"><summary>优惠与续费原文</summary><p>{{ plan.note }}</p></details>
-        </template>
+    <div class="qc-foot">
+      <div class="qc-source">
+        <span v-if="check" :class="{ 'is-stale': checkIsStale(check.checkedAt) }">{{ check.checkedAt }} 核价{{ checkIsStale(check.checkedAt) ? ' · 待复查' : '' }}</span>
+        <a v-if="safeLink(plan.url)" class="qc-ext-link" :href="safeLink(plan.url)" target="_blank" rel="noopener">去官网查看详情 <span class="qc-action-icon" aria-hidden="true">↗</span></a>
       </div>
-    </details>
+      <details class="qc-details">
+        <summary>价格、额度{{ hasExtra ? '、评测' : '' }}与核查详情</summary>
+        <div class="qc-sub">
+          <div v-for="(item, index) in model.lines" :key="index" class="qc-line"><span class="k">{{ item.label }}</span>{{ item.text }}</div>
+          <div class="qc-line"><span class="k">本档核查</span>{{ verified }}</div>
+          <details v-if="sources.length" class="qc-verification"><summary>查看核查依据（{{ sources.length }} 项）</summary><ul><li v-for="(source, index) in sources" :key="index">{{ displayPriceReason(source!.evidence) || '来源页面记录' }} <a v-if="safeLink(source!.url)" :href="safeLink(source!.url)" target="_blank" rel="noopener">核查来源 ↗</a></li></ul></details>
+          <details class="qc-usage-guide"><summary>模型、工具与额度用完后的做法</summary><div v-for="item in usage" :key="item.label" class="qc-line"><span class="k">{{ item.label }}</span>{{ item.text }}</div></details>
+          <div v-if="hits.length" class="qc-bench">
+            <p class="qc-bench-title">公开编程评测<span>本档明确包含的已测型号在各协议中的最佳名次（不跨榜合成总分）</span></p>
+            <ul><li v-for="hit in hits" :key="hit.protocol.id"><b>{{ hit.protocol.name }}</b> 第 {{ hit.row.rank }}/{{ hit.protocol.total }} 名 · {{ publicModelDisplayName(hit.row.model) }} {{ publicScoreText(hit.row.score, hit.protocol.unit) }}</li></ul>
+            <p class="qc-bench-note">只对应成绩行标明的具体型号、推理与 Agent 配置，套餐内未必能用同样配置。<a href="#benchmarks">查看完整评测</a></p>
+          </div>
+          <table v-if="tiers.length" class="qc-tiers">
+            <caption>{{ shortVendor(plan.vendor) }} 各档{{ role && tierRole ? `（${roleDisplayName(plan, tierRole)} 所在系列）` : '' }}</caption>
+            <thead><tr><th scope="col">档位</th><th scope="col">月费</th><th scope="col">额度依据</th><th scope="col">条件</th></tr></thead>
+            <tbody><tr v-for="tier in tiers" :key="tier.plan.id" :class="{ 'is-current': tier.current }"><th scope="row">{{ tier.plan.plan }}</th><td class="qc-tier-price" :data-cny="tier.price.toFixed(2)"><MoneyText :text="priceLine(tier.plan)" /></td><td>{{ tier.quota }}</td><td>{{ tier.status }}</td></tr></tbody>
+          </table>
+          <p v-if="fullPayment.length" class="qc-payment-summary"><template v-for="(part, index) in fullPayment" :key="index"><br v-if="index">{{ part }}</template></p>
+          <div class="badge-row"><PlanBadges :plan="plan" /></div>
+          <template v-if="plan.priceM != null && plan.priceM > 0">
+            <div class="qc-line"><span class="k">月付原价</span>{{ priceText(plan, 'priceM') }}/月{{ plan.seat ? '，每席位' : '' }}；按原币支付。</div>
+            <div v-if="plan.priceY && plan.priceY > 0" class="qc-line"><span class="k">年付全年</span>{{ annualPaymentText(plan) }}</div>
+            <details v-if="showNote" class="qc-payment-note"><summary>优惠与续费原文</summary><p>{{ plan.note }}</p></details>
+          </template>
+        </div>
+      </details>
+    </div>
   </div>
 </template>

@@ -4,7 +4,7 @@
 .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
 .chip-group { display: flex; gap: 7px; flex-wrap: wrap; }
 .chip {
-  padding: 6px 13px; min-height: 34px; border-radius: var(--radius-s); font-family: var(--sans); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  padding: 7px 13px; min-height: 36px; border-radius: var(--radius-s); font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer;
   background: var(--chip-bg); color: var(--muted);
   border: 1px solid var(--line-strong); transition: color .15s, background-color .15s, border-color .15s;
   text-decoration: none;
@@ -16,7 +16,7 @@ a.chip:hover { text-decoration: none; }
   background: var(--brand-soft); border-color: var(--accent); color: var(--accent); font-weight: 700;
 }
 .controls-table {
-  align-items: center; padding: 12px 14px; gap: 10px 12px;
+  align-items: center; padding: 18px 20px; gap: 14px;
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-card);
 }
 .controls-table > .control-filters { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
@@ -41,10 +41,28 @@ html[data-theme="dark"] :is(.search-input, .select, .maintenance-select select, 
 :is(.search-input, .select, .maintenance-select select, .cost-form input, .cost-form select, .usage-import-field textarea, .contribution-preview textarea):focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
 :is(.select, .maintenance-select select, .cost-form select) option { background: var(--panel); color: var(--ink); }
 .search-input, .select {
-  padding: 8px 12px; font-size: 13px; font-family: var(--sans);
-  min-width: 0; max-width: 100%; min-height: 36px;
+  padding: 8px 12px; font-size: 14px; font-family: var(--sans);
+  min-width: 0; max-width: 100%; min-height: 40px;
 }
 .search-input { width: 250px; }
+@media (forced-colors: none) {
+  select:is(.select, .maintenance-select select, .cost-form select) {
+    appearance: none; padding-inline-end: 30px;
+    background-image: linear-gradient(45deg, transparent 48%, currentColor 50% 68%, transparent 70%),
+      linear-gradient(-45deg, transparent 48%, currentColor 50% 68%, transparent 70%);
+    background-repeat: no-repeat; background-size: 6px 6px;
+    background-position: right 16px center, right 11px center;
+  }
+}
+:is(.hero-details, #pickerMore, .qc-details, .method-box, .source-group, .usage-import, .public-protocol-details) > summary {
+  display: flex; align-items: center; gap: 8px; list-style: none;
+}
+:is(.hero-details, #pickerMore, .qc-details, .method-box, .source-group, .usage-import, .public-protocol-details) > summary::-webkit-details-marker { display: none; }
+:is(.hero-details, #pickerMore, .qc-details, .method-box, .source-group, .usage-import, .public-protocol-details) > summary::after {
+  content: ""; flex: none; width: 6px; height: 6px; margin: -3px 3px 0 2px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+:is(.hero-details, #pickerMore, .qc-details, .method-box, .source-group, .usage-import, .public-protocol-details)[open] > summary::after { transform: rotate(225deg); margin-top: 3px; }
 /* 计算器里不合法的输入：边框与说明同时提示，aria-invalid 供读屏识别。 */
 :is(.cost-form input, .search-input)[aria-invalid="true"] { border-color: var(--red); }
 .table-count { color: var(--faint); font-size: 12px; font-family: var(--sans); font-variant-numeric: tabular-nums; margin-left: auto; }
@@ -58,13 +76,13 @@ table { width: 100%; border-collapse: collapse; font-size: 13px; }
 thead th {
   position: sticky; top: 0; z-index: 5;
   background: var(--panel-2); color: var(--muted); text-align: left;
-  padding: 9px 12px; font-weight: 700; font-size: 12px; white-space: nowrap;
+  padding: 11px 12px; font-weight: 700; font-size: 12px; white-space: nowrap;
   border-bottom: 1px solid var(--line-strong);
 }
 /* 可排序表头：th 只承载列名与 aria-sort，点击与键盘操作交给整格大小的按钮。 */
 thead th.sortable { padding: 0; }
 .sort-btn {
-  display: block; width: 100%; padding: 9px 12px; border: 0; background: none;
+  display: block; width: 100%; padding: 11px 12px; border: 0; background: none;
   color: inherit; font: inherit; text-align: inherit; white-space: inherit; cursor: pointer; user-select: none;
 }
 .sort-btn:hover { color: var(--ink); }
@@ -72,7 +90,7 @@ thead th.sortable { padding: 0; }
 thead th.sort-active { color: var(--brand-button); }
 html[data-theme="dark"] thead th.sort-active { color: var(--brand); }
 tbody td {
-  padding: 9px 12px; border-bottom: 1px solid var(--row-border);
+  padding: 11px 12px; border-bottom: 1px solid var(--row-border);
   vertical-align: top; color: var(--text);
 }
 tbody tr:hover td { background: var(--row-hover); }
@@ -87,11 +105,11 @@ tbody tr:hover td { background: var(--row-hover); }
 
 /* ---------- 方法论折叠 ---------- */
 .method-box {
-  margin-top: 14px; margin-bottom: 10px;
+  margin-top: 12px; margin-bottom: 10px;
   border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 14px 20px; background: var(--panel); box-shadow: var(--shadow-card);
+  padding: 16px 20px; background: var(--panel); box-shadow: var(--shadow-card);
 }
-.method-box summary { cursor: pointer; color: var(--ink); font-size: 13.5px; font-weight: 700; user-select: none; }
+.method-box summary { justify-content: space-between; cursor: pointer; color: var(--ink); font-size: 14px; font-weight: 700; user-select: none; }
 .method-box summary:hover { color: var(--brand-button); }
 html[data-theme="dark"] .method-box summary:hover { color: var(--brand); }
 .method-box ol { margin: 14px 0 8px 22px; display: grid; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.7; }
@@ -101,17 +119,17 @@ html[data-theme="dark"] .method-box summary:hover { color: var(--brand); }
 
 /* ---------- 对比与关注按钮（CompareButton / WatchButton） ---------- */
 .cmp-add {
-  display: inline-block; margin-top: 6px; padding: 2px 8px;
-  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 30px; margin-top: 6px; padding: 4px 9px;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px;
   color: var(--accent-2); font: 600 12px var(--sans); cursor: pointer;
 }
 .cmp-add:hover { border-color: var(--accent-2); color: var(--ink); }
 .cmp-add.on { color: var(--green); border-color: var(--green); font-weight: 700; }
 .cmp-add:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .watch-plan {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 34px;
-  padding: 5px 10px; margin-left: 5px; border: 1px solid var(--line); border-radius: 6px;
-  background: var(--paper); color: var(--muted); font: inherit; font-size: 12px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 30px;
+  padding: 4px 9px; margin-left: 5px; border: 1px solid var(--line-strong); border-radius: 6px;
+  background: transparent; color: var(--muted); font: 500 12px var(--sans); cursor: pointer;
   white-space: nowrap; flex-shrink: 0;
 }
 .watch-plan.on { color: var(--accent); border-color: var(--accent); }
@@ -121,11 +139,11 @@ html[data-theme="dark"] .method-box summary:hover { color: var(--brand); }
 /* ---------- 套餐徽章（PlanBadges）：推荐卡、数据表、对比窗口共用 ---------- */
 .badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; max-width: 280px; }
 .badge {
-  display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--badge-bg);
-  border: 1px solid var(--line); font: 600 12px var(--sans); color: var(--muted); white-space: nowrap;
+  display: inline-block; padding: 2px 6px; border-radius: 4px; background: var(--badge-bg);
+  font: 500 12px var(--sans); color: var(--muted); white-space: nowrap;
 }
 .badge-agent { color: var(--ink); }
-.badge-risk { color: var(--gold); border-color: var(--risk-border); }
+.badge-risk { color: var(--gold); background: var(--cat-cloud-soft); }
 
 /* ---------- 次要文字与价格核查（PriceCheck / PlanPrice） ---------- */
 /* .sub 是全站通用的次要说明：各表格只调整排版，不再各自定义颜色与字重。 */

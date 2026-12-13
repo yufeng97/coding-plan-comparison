@@ -44,7 +44,7 @@ const filterText = computed(() => [displayedSearch.value.trim() ? `关键词「$
 const vendors = tableVendors();
 const scopeText = computed(() => state.fromPicker
   ? `已应用选购条件：${pickerScopeText()}。保留目录月付/年付价，并另标选购口径；可按所选支付月均排序。继续叠加本区筛选。`
-  : "当前仅使用本区筛选，尚未应用选购条件。应用后会叠加预算、地区、工具与支付方式。");
+  : "尚未应用选购条件（预算、地区、工具和付款方式）。");
 const priceSort = computed(() => `${state.sortKey}:${state.sortDir}`);
 const ROW_CONTROLS = "a[href], button, input, select, textarea, summary, [tabindex]";
 
@@ -146,13 +146,13 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
           <select id="selectVendor" class="select" aria-label="按厂商筛选数据表" :value="state.vendor" @change.stop="change(() => { state.vendor = targetValue($event); })"><option value="all">全部厂商</option><option v-for="vendor in vendors" :key="vendor" :value="vendor">{{ vendor }}</option></select>
         </label>
       </div>
-      <button id="tableExtraToggle" type="button" class="chip" :class="{ active: state.extra }" :aria-pressed="state.extra" :title="state.extra ? '隐藏中转站和价格待核实的历史记录' : `显示中转站和价格待核实的历史记录${hiddenExtra ? `（当前筛选下 ${hiddenExtra} 档）` : ''}`" @click.stop="change(() => { state.extra = !state.extra; })">含中转站与待核价格</button>
+      <button id="tableExtraToggle" type="button" class="chip" :class="{ active: state.extra }" :aria-pressed="state.extra" :title="state.extra ? '隐藏中转站和价格待核实的历史记录' : `显示中转站和价格待核实的历史记录${hiddenExtra ? `（当前筛选下 ${hiddenExtra} 档）` : ''}`" @click.stop="change(() => { state.extra = !state.extra; })">含中转与待核价</button>
       <button type="button" class="chip" data-apply-picker="table" :class="{ active: state.fromPicker }" :aria-pressed="state.fromPicker" :disabled="freePickerBudget && !state.fromPicker" :title="freePickerBudget && !state.fromPicker ? '选购预算为「免费」：这里只列付费档，免费档见「免费 Coding 入口」' : ''" @click.stop="applyPickerScope('table')">{{ state.fromPicker ? "取消选购条件" : "应用当前选购条件" }}</button>
       <button id="tableResetBtn" type="button" class="chip" :disabled="isDefault" @click.stop="change(reset)">清除筛选</button>
     </div>
     <div class="control-group" role="group" aria-label="排序与显示">
       <select id="tablePriceSort" class="select" aria-label="价格表排序口径与方向" :value="priceSort" @change.stop="choosePriceSort(targetValue($event))">
-      <option value="priceM:1">目录价格 / 周期：从低到高</option><option value="priceM:-1">目录价格 / 周期：从高到低</option><option value="priceY:1">目录年付折月：从低到高</option><option value="priceY:-1">目录年付折月：从高到低</option><option value="selectedMonthly:1" :disabled="!state.fromPicker">所选支付月均：从低到高</option><option value="selectedMonthly:-1" :disabled="!state.fromPicker">所选支付月均：从高到低</option>
+      <option value="priceM:1">周期标价从低到高</option><option value="priceM:-1">周期标价从高到低</option><option value="priceY:1">年付折月从低到高</option><option value="priceY:-1">年付折月从高到低</option><option value="selectedMonthly:1" :disabled="!state.fromPicker">所选月均价从低到高</option><option value="selectedMonthly:-1" :disabled="!state.fromPicker">所选月均价从高到低</option>
       </select>
       <button id="tableColsToggle" type="button" class="chip" :class="{ active: showColumns }" :aria-expanded="showColumns" aria-controls="planTable" :title="showColumns ? '隐藏模型、支持工具和备注列' : '显示模型、支持工具和备注列'" @click.stop="showColumns = !showColumns">{{ showColumns ? "收起详细列" : "展开详细列" }}</button>
     </div>

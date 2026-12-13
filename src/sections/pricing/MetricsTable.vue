@@ -29,7 +29,7 @@ const sortColumn = computed(() => columns.find((column: { sortKey?: string }) =>
 const sortDescription = computed(() => `${sortColumn.value?.label || '当前列'}${state.sortDir === 1 ? '从低到高' : '从高到低'}`);
 const sortHint = computed(() => `排序：${sortDescription.value}${compact.value && sortColumn.value?.cls?.split(' ').includes('col-more') ? '（明细列，展开查看）' : ''}`);
 const isDefault = computed(() => !state.fromPicker && state.model === "all" && state.ver === "all" && state.tier === "flagship" && state.offer === "current" && state.sortKey === "cpm" && state.sortDir === 1);
-const scopeText = computed(() => state.fromPicker ? `已应用选购条件：${pickerScopeText()}。套餐按所选支付方式重算；取消选购条件可查看 API 参照。继续叠加本区筛选。` : "当前仅使用本区筛选，尚未应用选购条件。应用后会叠加预算、地区、工具与支付方式。");
+const scopeText = computed(() => state.fromPicker ? `已应用选购条件：${pickerScopeText()}。套餐按所选支付方式重算；取消选购条件可查看 API 参照。继续叠加本区筛选。` : "尚未应用选购条件（预算、地区、工具和付款方式）。");
 watch(() => JSON.stringify([state, pageSize.value, state.fromPicker ? pickerState : null]), () => { visibleLimit.value = pageSize.value; }, { flush: "sync" });
 function change(action: () => void) { updateAppState(action); }
 function sort(key: string, direction = 1) { change(() => { state.sortDir = state.sortKey === key ? -state.sortDir : direction; state.sortKey = key; }); }

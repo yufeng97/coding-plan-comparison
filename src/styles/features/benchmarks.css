@@ -8,19 +8,37 @@
 .public-benchmark-controls label[for="publicBenchmarkSelect"] { overflow: hidden; }
 .public-benchmark-controls #publicBenchmarkSelect:focus-visible { outline-offset: -2px; }
 .public-benchmark-controls .search-input { width: 100%; }
-.public-benchmark-controls .chip { min-height: 38px; }
+.public-benchmark-controls .chip { min-height: 40px; }
+.public-results { margin-top: 20px; border-block: 1px solid var(--line); padding: 20px 0; }
+@media (min-width: 1080px) {
+  .public-results:has(.public-benchmark-chart:not([hidden])) {
+    display: grid; grid-template-columns: minmax(240px, 24%) minmax(0, 1fr); gap: 28px;
+  }
+  .public-summary { padding-right: 24px; border-right: 1px solid var(--line); }
+  .public-summary:only-child, .public-summary:has(+ [hidden]) { padding: 0; border: 0; }
+  .public-summary .public-benchmark-meta { grid-template-columns: minmax(0, 1fr); }
+  #publicBenchmarkModeNote { margin: 18px 0 10px; }
+}
+#publicBenchmarkMeta h2 { font-size: 22px; margin-bottom: 4px; }
+#publicBenchmarkCount { font-weight: 600; color: var(--ink); }
+#publicBenchmarkChartNote { margin-top: 10px; }
+.public-benchmark-panel .maintenance-meta { font-size: 13px; }
+.public-benchmark-panel .model-report > label { flex-direction: row; align-items: center; gap: 12px; max-width: none; }
+.public-benchmark-panel .model-report select { width: min(22rem, 60%); }
 .public-benchmark-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; font-size: 12px; line-height: 1.75; }
 .public-benchmark-meta div { min-width: 0; }
 .public-benchmark-meta dt { color: var(--muted); font-weight: 600; }
 .public-benchmark-meta dd { margin: 3px 0 0; overflow-wrap: anywhere; }
 .public-benchmark-wrap { margin: 14px 0; max-height: 640px; }
 .public-benchmark-wrap[hidden] { display: none; }
-.public-benchmark-chart { margin: 18px 0 24px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+@media (max-width: 1079px) {
+  .public-benchmark-chart { margin-top: 16px; }
+}
 .public-chart-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .public-chart-limit { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
 .public-chart-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0; font-size: 12px; color: var(--muted); }
 .public-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.public-chart-legend i { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+.public-chart-legend i { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
 .public-protocol-details { margin: 8px 0 12px; font-size: 12px; color: var(--muted); }
 .public-protocol-details summary { cursor: pointer; }
 .public-protocol-details > p { margin-top: 10px; }
@@ -56,8 +74,12 @@
 }
 
 @media (max-width: 700px) {
-  /* 窄屏单列：长协议名与「每模型最佳配置」不再被截断。 */
-  .public-benchmark-controls { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* 长协议占整行，搜索和清除放在一起。 */
+  .public-benchmark-controls { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 8px; }
+  .public-benchmark-controls .maintenance-select:not([for="publicModelSearch"]) { grid-column: 1 / -1; }
+  .public-benchmark-controls .chip { min-height: 44px; padding-inline: 9px; }
+  .public-benchmark-panel .model-report > label { flex-direction: column; align-items: stretch; gap: 6px; }
+  .public-benchmark-panel .model-report select { width: 100%; }
   .public-benchmark-meta { grid-template-columns: 1fr; gap: 12px; }
   .public-benchmark-panel .maintenance-toolbar { align-items: flex-start; }
   .public-benchmark-panel .maintenance-toolbar strong { width: 100%; margin-bottom: 4px; }

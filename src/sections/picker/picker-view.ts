@@ -260,7 +260,7 @@ export function pickerRouteView() {
   const empty = result.poolCount === 0 ? pickerEmptyReason([]) : "";
   const score = result.scoreCount ? `${result.scoreCount} 档有 ${result.protocolName} 成绩` : `${result.protocolName} 暂无匹配成绩`;
   const fallback = (state.priority === "ability" && !result.scoreCount) || (state.priority === "quota" && !result.quotaCount);
-  const note = result.poolCount > 0 ? `符合条件共 ${result.poolCount} 档 · ${result.quotaCount} 档可折算额度 · ${score}`
+  const note = result.poolCount > 0 ? `符合条件共 ${result.poolCount} 档，${result.quotaCount} 档可折算额度。${score}`
     + (fallback ? `。改看「${cards[0]?.title}」。` : "") : "当前条件下没有匹配的套餐。";
   return {
     cards,

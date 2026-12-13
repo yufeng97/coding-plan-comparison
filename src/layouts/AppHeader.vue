@@ -11,7 +11,7 @@ const unread = fromData("maintenance", followUnreadCount);
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span> Coding Plan <em>比价中心</em></a>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> Coding Plan <span class="sr-only">比价中心</span></a>
     <nav class="primary-nav" aria-label="主要内容">
       <a href="#quick" data-site-view="compare" aria-current="page">怎么选</a>
       <a href="#s1" data-site-view="explore">价格与额度</a>
