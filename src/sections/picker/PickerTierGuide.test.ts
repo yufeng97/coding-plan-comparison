@@ -1,7 +1,9 @@
 import { useMount } from "../../test/setup";
 import { beforeEach, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
-import { findPlanReference } from "@generated/catalog";
+import { findPlanReference, isDuplicateListing, isRetiredPlan, PLANS } from "@generated/catalog";
+import { guideSection, groupsForVendor, vendorGroups } from "@domain/picker/vendor-guide";
+import { pickerDefault } from "@state/picker";
 import { tierAdviceReasons } from "@domain/picker/tier-advice";
 import { guideAdviceReasons } from "@domain/picker/guide-only-tier-advice";
 import { APP_DEFAULTS, pickerState } from "@state/app";
@@ -10,7 +12,7 @@ import PickerTierGuide from "./PickerTierGuide.vue";
 const guide = useMount(PickerTierGuide);
 beforeEach(() => { Object.assign(pickerState, APP_DEFAULTS.picker); });
 
-async function openGuide() {
+async function openGuide(initialVendor = "OpenAI") {
   const wrapper = await guide.render();
   const details = wrapper.get<HTMLDetailsElement>("details");
   expect(details.element.open).toBe(false);
@@ -19,8 +21,60 @@ async function openGuide() {
   details.element.open = true;
   await details.trigger("toggle");
   await vi.dynamicImportSettled();
+  if (initialVendor) await wrapper.get("#tierGuideVendor").setValue(initialVendor);
   return wrapper;
 }
+
+test("厂商选项与目录一一对应，缺少手写文案也有三项说明", () => {
+  const actual = vendorGroups.flatMap(group => group.names.flatMap(vendor =>
+    groupsForVendor(vendor).flatMap(section => section.plans)));
+  const expected = PLANS.filter(p => !isRetiredPlan(p) && !isDuplicateListing(p));
+  expect(actual.map(p => p.id).sort()).toEqual(expected.map(p => p.id).sort());
+  for (const p of actual) {
+    const reasons = guideAdviceReasons(p);
+    expect(reasons, p.id).toHaveLength(3);
+    expect(reasons.every(reason => !!reason.trim()), p.id).toBe(true);
+  }
+  const added = { ...findPlanReference("plan-0250")!, id: "plan-9999", vendor: "新服务商", quota: "每周 50 次" };
+  expect(guideAdviceReasons(added)).toEqual([expect.stringContaining("新服务商"), "每周 50 次", expect.any(String)]);
+  for (const [id, label] of [["0087", "存量套餐"], ["0051", "价格待核实"], ["0039", "按量与预付"], ["0208", "组织席位"]]) {
+    expect(guideSection(findPlanReference("plan-" + id)!)).toBe(label);
+  }
+});
+
+test("首选随工具更新，手动查档不改条件，支持回到首选", async () => {
+  const wrapper = await openGuide("");
+  const vendor = wrapper.get("#tierGuideVendor");
+  const select = wrapper.get<HTMLSelectElement>("#tierGuidePlan");
+  expect(select.element.value).toBe(pickerDefault.value!.plan.id);
+  Object.assign(pickerState, { tool: "kimi", region: "cn", budget: "200" });
+  await nextTick();
+  expect(select.element.value).toBe(pickerDefault.value!.plan.id);
+  expect(select.element.value).toMatch(/plan-016[12]/);
+  await vendor.setValue("MiniMax");
+  await select.setValue("plan-0253");
+  expect(wrapper.text()).toContain("周额度");
+  expect(wrapper.text()).toContain("未确认支持当前所选工具");
+  expect(wrapper.text()).toContain("高于当前月预算");
+  expect(pickerState.tool).toBe("kimi");
+  pickerState.billing = "Y";
+  await nextTick();
+  expect(select.element.value).toBe("plan-0253");
+  expect(wrapper.text()).toContain("按年支付");
+  await wrapper.get(".tier-guide-intro button").trigger("click");
+  expect(select.element.value).toBe(pickerDefault.value!.plan.id);
+});
+
+test("查档保留续费、推理另计与超额账单提示", async () => {
+  pickerState.billing = "A";
+  const wrapper = await openGuide("智谱 BigModel");
+  expect(wrapper.get("output").text()).toBe("¥94.4/月");
+  await wrapper.get("#tierGuideVendor").setValue("Zed");
+  expect(wrapper.text()).toContain("模型推理另计");
+  await wrapper.get("#tierGuideVendor").setValue("火山引擎方舟（字节）");
+  await wrapper.get("#tierGuidePlan").setValue("plan-0212");
+  expect(wrapper.get(".tier-guide-notes").text()).toContain("超额后付费");
+});
 
 test("shows the $500 and $200 Codex decisions even outside the active region and budget", async () => {
   Object.assign(pickerState, { region: "cn", budget: "200", billing: "M" });
@@ -102,6 +156,6 @@ test.each([
   }
   for (const id of excluded) expect(planSelect.find('option[value="' + id + '"]').exists()).toBe(false);
   await vendorSelect.setValue("OpenAI");
-  expect(planSelect.element.value).toBe("plan-0010");
+  expect(planSelect.element.value).toBe("plan-0008");
   expect(decision.text()).toContain("Codex");
 });

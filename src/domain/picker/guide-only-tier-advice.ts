@@ -1,4 +1,5 @@
 import { tierAdviceReasons, type TierAdvice } from "./tier-advice";
+import { catalogGuideReasons } from "./vendor-guide";
 
 /* 手动查档才会用到的非编程升级、组织席位和存量套餐。 */
 const guideOnlyAdvice: Partial<Record<string, TierAdvice>> = {
@@ -121,5 +122,5 @@ const guideOnlyAdvice: Partial<Record<string, TierAdvice>> = {
 };
 
 export function guideAdviceReasons(plan: Plan) {
-  return tierAdviceReasons(plan, undefined, guideOnlyAdvice[plan.id]);
+  return tierAdviceReasons(plan, undefined, guideOnlyAdvice[plan.id]) ?? catalogGuideReasons(plan);
 }

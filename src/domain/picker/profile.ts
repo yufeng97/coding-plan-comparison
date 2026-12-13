@@ -1,4 +1,5 @@
-import { findPlanReference, PLANS, resolvedField, hasOwnClient, isPriceConfirmed, isRelay, isRetiredPlan, isRenewalOnly, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, matchModelRoles } from '../../generated/catalog';
+import { findPlanReference, PLANS, resolvedField, isPriceConfirmed, isRelay, isRetiredPlan, isRenewalOnly, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, matchModelRoles } from '../../generated/catalog';
+import { hasCodingSurface } from "./tools";
 import { activeIncludedModelText, splitModelAccess, METRICS_ALL, escRe, type MetricRow } from '../core';
 import { computeMetrics, TOKENS_PER_REQ, type MetricsResult } from '../metrics';
 import { provenance } from '../provenance';
@@ -32,13 +33,7 @@ export function pickerPlanForMetric(m: Pick<QuotaRow, "ref" | "vendor" | "plan">
     return m.ref != null ? findPlanReference(m.ref) : PLANS.find((p) => p.vendor === m.vendor && p.plan === m.plan) || null;
 }
 
-/* 选了具体工具时，该工具自家厂商的订阅单独出一张对照卡（如点 Claude Code 给 Claude Pro）。
-   自家订阅不一定赢下主计划（比如 Cursor 的第三方旗舰走按量），但不该从推荐里消失。
-   2026-10-12 起 Cursor 的新订阅由 xAI 的 The X Subscription 承载，旧 Cursor 档仅老用户续费。 */
-export const TOOL_OWN_VENDOR: Record<string, string> = { claude: "Anthropic", codex: "OpenAI", cursor: "xAI", antigravity: "Google" };
-
-/** 「帮我选」工具选项的产品名；规则文字、推荐卡与自家订阅卡共用。 */
-export const TOOL_NAMES: Record<string, string> = { claude: "Claude Code", codex: "Codex", cursor: "Cursor", antigravity: "Antigravity", dsh: "DeepSeek Harness" };
+export { TOOL_NAMES, TOOL_OWN_VENDOR, matchesTool, hasCodingSurface } from "./tools";
 
 export function metricMatchesPlan(m: Pick<QuotaRow, "ref" | "vendor" | "plan">, p: Plan) {
     if (typeof m.ref === "string" && m.ref !== p.id)
@@ -48,43 +43,10 @@ export function metricMatchesPlan(m: Pick<QuotaRow, "ref" | "vendor" | "plan">, 
     return m.vendor === p.vendor && m.plan === p.plan;
 }
 
-export function hasCodingSurface(p: Plan) {
-    if (typeof p.codingSurface === "boolean")
-        return p.codingSurface;
-    const tools = resolvedField(p, "tools");
-    if (/Claude Code/i.test(tools) || /\b(Codex|Antigravity|DeepSeek Harness|DSH)\b/i.test(tools) || p.vendor === "Cursor" || /\bCursor\b/i.test(tools))
-        return true;
-    return hasOwnClient(p);
-}
-
 /* 通用推荐排除国家限定套餐；工具免费不等于模型推理免费。 */
 export function recommendablePlan(p: Plan) {
     return isPriceConfirmed(p) && !isRelay(p) && !isRetiredPlan(p) && !isRenewalOnly(p) && offerable(p) && hasCodingSurface(p) &&
         hasIncludedModelQuota(p) && isPurchaseCountryAllowed(p, "");
-}
-
-export function matchesTool(p: Plan, tool: string) {
-    if (tool === "any")
-        return true;
-    const tools = resolvedField(p, "tools");
-    if (tool === "claude")
-        return /Claude Code/i.test(tools);
-    if (tool === "codex")
-        return /Codex/i.test(tools);
-    if (tool === "cursor")
-        return p.vendor === "Cursor" || /\bCursor\b/i.test(tools);
-    if (tool === "antigravity")
-        return /\bAntigravity\b/i.test(tools);
-    if (tool === "dsh")
-        return /\b(?:DeepSeek Harness|DSH)\b/i.test(tools);
-    if (tool === "own") {
-        if (typeof p.ownClient === "boolean")
-            return p.ownClient;
-        if (/Claude Code/i.test(tools) || /Codex/i.test(tools) || p.vendor === "Cursor" || /\bCursor\b/i.test(tools))
-            return false;
-        return hasOwnClient(p);
-    }
-    return true;
 }
 
 export function bandRank(band: string | undefined) { return band === "A" ? 3 : band === "B" ? 2 : 1; }

@@ -1,11 +1,11 @@
-import { API_PRICES, BENCHMARK_SUMMARY, isFreeCodingEntry, isPriceConfirmed, isPurchaseCountryAllowed, isRelay, offerable, PLANS, mainlandAccessOf, priceCheckOf } from '../../generated/catalog';
+import { API_PRICES, BENCHMARK_SUMMARY, isFreeCodingEntry, isPriceConfirmed, isPurchaseCountryAllowed, isRelay, offerable, PLANS, mainlandAccessOf } from '../../generated/catalog';
 import { planProtocolScore, publicModelDisplayName, publicModelIncluded, publicScoreText, type PlanBenchmarkHit } from '../benchmarks';
 import { validRouteProtocol, protocolDisplayName, ROUTE_PROTOCOLS, type RouteProtocolId } from '../benchmark-protocols';
 import { activeIncludedModelText, displayModelName, fmtCNY, METRICS_ALL, metricOfferOk } from '../core';
 import { computeMetrics, fmtTok, isFlagshipModelName } from '../metrics';
 import { provenance } from '../provenance';
 import { calculateWorkload, COST_PRESETS, COST_SCENARIOS } from '../workload';
-import { BUDGET_EPS, type PaymentQuote } from './payment';
+import { additionalFeeNotes, BUDGET_EPS, type PaymentQuote } from './payment';
 import { hasCodingSurface, matchesTool, metricMatchesPlan, planProfile, TOOL_NAMES, TOOL_OWN_VENDOR, type PlanProfile } from './profile';
 import type { PickerCriteria } from './rules';
 import { meteredText } from './text';
@@ -259,8 +259,7 @@ function makeRoutePoints(
         points.push(p.priceM === 0 ? "含免费推理额度，可先试用" : "符合当前条件的付费档中，所选付款方式的折月价最低");
     }
 
-    if (/processing fee/i.test([priceCheckOf(p)?.reason, p.note].join(" ")))
-        points.push("另收支付手续费，未计入标价。");
+    points.push(...additionalFeeNotes(p));
     const extra = meteredText(planProfile(p));
     if (extra) points.push(extra);
     if (p.quotaSharing === "shared" && points.length < 3) points.push("多个模型共用额度，不能叠加计算。");

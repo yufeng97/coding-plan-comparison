@@ -31,6 +31,48 @@
       "plan": "Step Plan Flash Max（老用户续费）"
     },
     {
+      "changeId": "change-03782951330613b820a6fd88",
+      "id": "plan-0032",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Pro",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、Cline、OpenCode、Goose"
+      },
+      "after": {
+        "tools": "Claude Code、Cline、OpenCode、Goose；Pi（使用订阅 Key）"
+      },
+      "plan": "GLM Coding V3 Pro"
+    },
+    {
+      "changeId": "change-0439725fe52d0fea47d87f52",
+      "id": "plan-0157",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Lite",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、Codex、ZCode、Kilo Code、OpenCode、Roo Code、Cline、TRAE、Cursor 等 20+ 工具"
+      },
+      "after": {
+        "tools": "Claude Code、Codex、ZCode、Kilo Code、OpenCode、Roo Code、Cline、TRAE、Cursor 等 20+ 工具；Pi（使用订阅 Key）"
+      },
+      "plan": "GLM Coding V3 Lite"
+    },
+    {
       "changeId": "change-08737b6b0599948938e6c962",
       "id": "plan-0252",
       "kind": "plan",
@@ -214,6 +256,48 @@
       "plan": "Kimi Code Plan Max"
     },
     {
+      "changeId": "change-1c1b2b8295db715fdf3cabe7",
+      "id": "plan-0224",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Maximum Usage",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Muse Code（终端与 CI 编程 Agent，macOS / Linux / Windows）；网页搜索、语音输入（Windows 不支持）"
+      },
+      "after": {
+        "tools": "Muse Code（终端与 CI 编程 Agent，macOS / Linux / Windows）；网页搜索、语音输入（Windows 不支持）；Pi（账号登录，权限以提供方为准）"
+      },
+      "plan": "Muse Code Maximum Usage"
+    },
+    {
+      "changeId": "change-1e93451926cb035a8e1d68e2",
+      "id": "plan-0013",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$500）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Codex 全端 + 云 VM 任务"
+      },
+      "after": {
+        "tools": "Codex 全端 + 云 VM 任务；Pi（账号登录，权限以提供方为准）"
+      },
+      "plan": "ChatGPT Pro（$500）"
+    },
+    {
       "changeId": "change-1ea4c95ce58412e83b0ea063",
       "id": "plan-0263",
       "kind": "plan",
@@ -298,6 +382,27 @@
       "plan": "Code Pro 预付包"
     },
     {
+      "changeId": "change-31606077d235cb1d3f7825e2",
+      "id": "plan-0254",
+      "kind": "plan",
+      "vendor": "月之暗面 Kimi",
+      "name": "Kimi Code Plan Ultra",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Kimi Desktop、Kimi CLI、Kimi Code for VS Code、Claude Code、OpenCode、Codex、Hermes Agent"
+      },
+      "after": {
+        "tools": "Kimi Desktop、Kimi CLI、Kimi Code for VS Code、Claude Code、OpenCode、Codex、Hermes Agent；Pi（使用订阅 Key）"
+      },
+      "plan": "Kimi Code Plan Ultra"
+    },
+    {
       "changeId": "change-33193988d56f265caca433ac",
       "id": "plan-0260",
       "kind": "plan",
@@ -353,6 +458,27 @@
         "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
       },
       "plan": "个人旗舰版"
+    },
+    {
+      "changeId": "change-3682d81bf80952e3cb4f6f2c",
+      "id": "plan-0204",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Lite",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、Cursor、Qwen Code、Codex、Qoder、Qoder CN、OpenClaw、OpenCode、DeepSeek Harness（DSH）、WorkBuddy"
+      },
+      "after": {
+        "tools": "Claude Code、Cursor、Qwen Code、Codex、Qoder、Qoder CN、OpenClaw、OpenCode、DeepSeek Harness（DSH）、WorkBuddy；Pi（使用订阅 Key）"
+      },
+      "plan": "Token Plan 个人版 Lite"
     },
     {
       "changeId": "change-390fd0bae6b4c7a899afe87b",
@@ -592,6 +718,48 @@
       "plan": "方舟 Agent Plan（Small）"
     },
     {
+      "changeId": "change-46f1f3e0f5751e80bd44b986",
+      "id": "plan-0161",
+      "kind": "plan",
+      "vendor": "月之暗面 Kimi",
+      "name": "Kimi Code Plan Plus",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Kimi Desktop、Kimi CLI、Kimi Code for VS Code、Claude Code、OpenCode、Codex、Hermes Agent"
+      },
+      "after": {
+        "tools": "Kimi Desktop、Kimi CLI、Kimi Code for VS Code、Claude Code、OpenCode、Codex、Hermes Agent；Pi（使用订阅 Key）"
+      },
+      "plan": "Kimi Code Plan Plus"
+    },
+    {
+      "changeId": "change-4d60fab9548a2b3db25f3d3f",
+      "id": "plan-0012",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$200）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Codex 全端 + 云 VM 任务"
+      },
+      "after": {
+        "tools": "Codex 全端 + 云 VM 任务；Pi（账号登录，权限以提供方为准）"
+      },
+      "plan": "ChatGPT Pro（$200）"
+    },
+    {
       "changeId": "change-4dc261d48b8ca3bd201ae437",
       "id": "plan-0206",
       "kind": "plan",
@@ -640,6 +808,27 @@
         "note": "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；普通 Pro 试用的模型和额度可能受限。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。"
       },
       "plan": "Google AI Pro"
+    },
+    {
+      "changeId": "change-4ed960f00196963de5b903d9",
+      "id": "plan-0223",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Power Usage",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Muse Code（终端与 CI 编程 Agent，macOS / Linux / Windows）；网页搜索、语音输入（Windows 不支持）"
+      },
+      "after": {
+        "tools": "Muse Code（终端与 CI 编程 Agent，macOS / Linux / Windows）；网页搜索、语音输入（Windows 不支持）；Pi（账号登录，权限以提供方为准）"
+      },
+      "plan": "Muse Code Power Usage"
     },
     {
       "changeId": "change-4f26bab813c0f404ce29b725",
@@ -844,6 +1033,48 @@
       "plan": "企业 Token Plan S"
     },
     {
+      "changeId": "change-5550e0e9506364f31b92479c",
+      "id": "plan-0255",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-other-tools?lang=zh"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等"
+      },
+      "after": {
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等"
+      },
+      "plan": "方舟 Agent Plan（Medium）"
+    },
+    {
+      "changeId": "change-59d4d8545dc533ac2fdf8bab",
+      "id": "plan-0256",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-other-tools?lang=zh"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等"
+      },
+      "after": {
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等"
+      },
+      "plan": "方舟 Agent Plan（Large）"
+    },
+    {
       "changeId": "change-5cb949b62b57eac762a38521",
       "id": "plan-0212",
       "kind": "plan",
@@ -978,6 +1209,69 @@
         "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
       },
       "plan": "企业专业版"
+    },
+    {
+      "changeId": "change-672f97963d9a24f0cd5488c1",
+      "id": "plan-0031",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Lite",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、Cline、OpenCode、Goose（Anthropic 兼容端点）"
+      },
+      "after": {
+        "tools": "Claude Code、Cline、OpenCode、Goose（Anthropic 兼容端点）；Pi（使用订阅 Key）"
+      },
+      "plan": "GLM Coding V3 Lite"
+    },
+    {
+      "changeId": "change-67f016caaf748454b82acee8",
+      "id": "plan-0167",
+      "kind": "plan",
+      "vendor": "小米 MiMo",
+      "name": "Token Plan Lite",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "OpenCode、OpenClaw、Claude Code 等；订阅 Key 与按量 Key 不互通"
+      },
+      "after": {
+        "tools": "OpenCode、OpenClaw、Claude Code 等；订阅 Key 与按量 Key 不互通；Pi（使用订阅 Key）"
+      },
+      "plan": "Token Plan Lite"
+    },
+    {
+      "changeId": "change-69d2290a2363383a1b39cf47",
+      "id": "plan-0222",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code High Usage",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Muse Code（终端与 CI 编程 Agent，macOS / Linux / Windows）；网页搜索、语音输入（Windows 不支持）"
+      },
+      "after": {
+        "tools": "Muse Code（终端与 CI 编程 Agent，macOS / Linux / Windows）；网页搜索、语音输入（Windows 不支持）；Pi（账号登录，权限以提供方为准）"
+      },
+      "plan": "Muse Code High Usage"
     },
     {
       "changeId": "change-6c102ddd13b3f23ef2ee3bc3",
@@ -1228,6 +1522,27 @@
       "plan": "Google AI Ultra（5x）"
     },
     {
+      "changeId": "change-8068d54f9633ba5e8f8ddd09",
+      "id": "plan-0257",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-other-tools?lang=zh"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等"
+      },
+      "after": {
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等"
+      },
+      "plan": "方舟 Agent Plan（Max）"
+    },
+    {
       "changeId": "change-8ae7dc9d31ed6da29d601d54",
       "id": "plan-0018",
       "kind": "plan",
@@ -1307,6 +1622,69 @@
       "plan": "企业旗舰版"
     },
     {
+      "changeId": "change-8e250facd67b645cd1a70856",
+      "id": "plan-0011",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$100）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Codex 全端 + 云 VM 任务"
+      },
+      "after": {
+        "tools": "Codex 全端 + 云 VM 任务；Pi（账号登录，权限以提供方为准）"
+      },
+      "plan": "ChatGPT Pro（$100）"
+    },
+    {
+      "changeId": "change-90cb7c0e789b5b1ae0b6d8b7",
+      "id": "plan-0221",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Everyday Usage",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Muse Code（终端与 CI 编程 Agent，macOS / Linux / Windows）；网页搜索、语音输入（Windows 不支持）"
+      },
+      "after": {
+        "tools": "Muse Code（终端与 CI 编程 Agent，macOS / Linux / Windows）；网页搜索、语音输入（Windows 不支持）；Pi（账号登录，权限以提供方为准）"
+      },
+      "plan": "Muse Code Everyday Usage"
+    },
+    {
+      "changeId": "change-93a93ae7bbe44de5301a7147",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-other-tools?lang=zh"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等"
+      },
+      "after": {
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等"
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
       "changeId": "change-9692a9442a5483a9f8523dce",
       "id": "月之暗面 Kimi|kimi-k3.1-pro",
       "kind": "api",
@@ -1350,6 +1728,27 @@
         "url": "https://www.kimi.com/resources/kimi-k3-1-pro-pricing"
       },
       "model": "kimi-k3.1-pro"
+    },
+    {
+      "changeId": "change-9db6c8bf42b60b0f6e7ebc97",
+      "id": "plan-0010",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Plus",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Codex（Web/CLI/IDE/iOS）、云任务"
+      },
+      "after": {
+        "tools": "Codex（Web/CLI/IDE/iOS）、云任务；Pi（账号登录，权限以提供方为准）"
+      },
+      "plan": "ChatGPT Plus"
     },
     {
       "changeId": "change-9e1d797eadc83cf6cae4b732",
@@ -1847,6 +2246,27 @@
         "windowPeriod": "5h"
       },
       "plan": "方舟 Agent Plan（Large）"
+    },
+    {
+      "changeId": "change-e22c30d8e6d89902bbaa2d98",
+      "id": "plan-0033",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Max",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.pi.dev/latest/subscriptions"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、Cline、OpenCode、Goose"
+      },
+      "after": {
+        "tools": "Claude Code、Cline、OpenCode、Goose；Pi（使用订阅 Key）"
+      },
+      "plan": "GLM Coding V3 Max"
     },
     {
       "changeId": "change-f2aad85f93d2d2119512852c",

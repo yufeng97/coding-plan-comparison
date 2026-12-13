@@ -1,4 +1,4 @@
-import { isOneTimePlan, isFourWeekPlan, isRenewalOnly, isPersonalMonthly, isPriceConfirmed, offerable } from '../../generated/catalog';
+import { isOneTimePlan, isFourWeekPlan, isRenewalOnly, isPersonalMonthly, isPriceConfirmed, offerable, priceCheckOf } from '../../generated/catalog';
 import { priceText } from '../core';
 
 /* 「帮我选」的付款口径：月付、自动续费与年付的标价、首次付款与全年金额，金额保留套餐原币。 */
@@ -34,6 +34,15 @@ export type PaymentQuote = {
 export const BUDGET_EPS = 0.05;
 
 export const PICKER_BILLING_LABELS: Record<string, string> = { M: "月付标价", A: "自动续费", Y: "年付" };
+
+export function additionalFeeNotes(p: Plan) {
+    const notes: string[] = [];
+    if (/processing fee/i.test([priceCheckOf(p)?.reason, p.note].join(" ")))
+        notes.push("另收支付手续费，未计入标价。");
+    if (p.note?.includes("开启超额后付费"))
+        notes.push("开启超额后付费后，超限会自动产生额外账单。");
+    return notes;
+}
 
 /* 普通月订阅本身按标价自动续费；已核价的连续包月价从不高于标价，所以未单列时按标价计，作为预算上限并在卡片注明。
    一次性、预付、每 4 周收费和仅老用户续费不属于此类。 */

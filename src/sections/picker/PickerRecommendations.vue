@@ -64,6 +64,8 @@ watch(view, async () => {
     <button v-if="view.poolCount > 0" type="button" class="linkish picker-all-link" @click="openAllMatchingPlans">{{ pickerState.budget === "0" ? "浏览免费入口" : `查看全部 ${view.poolCount} 档` }} →</button>
   </div>
 
+  <PickerTierGuide />
+
   <div id="quickGrid" ref="grid" class="quick-grid" :data-card-count="view.cards.length + 1" @focusin="rememberFocus">
     <div v-if="view.empty" class="picker-empty">{{ view.empty }}
       <p><a href="#free" @click.prevent="navigateToSection('#free')">浏览免费入口</a> · <a href="#table" @click.prevent="navigateToSection('#table')">查看完整价格表</a></p>
@@ -81,7 +83,6 @@ watch(view, async () => {
   </div>
 
   <div class="picker-secondary-panels">
-    <PickerTierGuide />
     <details id="pickerRules" class="method-box">
       <summary>推荐依据与口径说明</summary>
       <div class="picker-disclosure-body">

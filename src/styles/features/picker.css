@@ -36,7 +36,6 @@ button.picker-all-link:hover { text-decoration: underline; }
   .picker, .picker-fields { gap: 20px; }
   .picker:has(#pickerMore[open]) { grid-column: 1 / -1; }
   .picker:has(#pickerMore[open]) + .picker-status-bar .picker-protocol { grid-column: 2 / -1; }
-  .quick-grid { margin-top: 16px; }
 }
 
 /* 同行的标题、报价、操作和核价信息共用行轨道，展开详情时对侧操作不下移。 */
@@ -157,13 +156,13 @@ button.picker-all-link:hover { text-decoration: underline; }
 .preset-actions-label { color: var(--muted); font-size: 12px; font-weight: 600; }
 .picker-secondary-panels { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
 .picker-secondary-panels > details { margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; }
-.picker-secondary-panels > details + details { border-top: 1px solid var(--line); border-top-left-radius: 0; border-top-right-radius: 0; }
-.picker-secondary-panels > details:first-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.picker-secondary-panels summary {
+#picker-tier-guide { padding: 0; margin: 8px 0 12px; box-shadow: none; }
+#picker-tier-guide > summary, .picker-secondary-panels summary {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px;
   padding: 10px 18px; border-radius: inherit; list-style: none;
 }
-.picker-secondary-panels summary:hover { background: var(--hover); }
+#picker-tier-guide > summary { min-height: 40px; padding: 6px 16px; color: var(--accent); }
+#picker-tier-guide > summary:hover, .picker-secondary-panels summary:hover { background: var(--hover); }
 .picker-disclosure-body { padding: 4px 18px 18px; }
 .picker-rule-list { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; }
 .picker-rule-list dt { font-weight: 600; color: var(--text); }
@@ -181,7 +180,8 @@ button.picker-all-link:hover { text-decoration: underline; }
   .picker-field .select { min-height: 44px; font-size: 16px; }
   #pickerMore summary { display: flex; min-height: 36px; }
   #pickerMore .picker-summary { margin-left: 8px; min-height: 0; padding: 0; background: transparent; font-size: 13px; color: var(--muted); }
-  .picker-status-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 12px; }
+  .picker-status-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 6px; }
+  #picker-tier-guide { margin: 0 0 6px; }
   .picker-priority { grid-column: 1 / -1; }
   .picker-priority .filter-caption { display: none; }
   .picker-status-bar .chart-note { grid-row: 3; grid-column: 1 / -1; font-size: 12px; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }

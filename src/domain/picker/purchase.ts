@@ -84,6 +84,8 @@ export function createPurchaseRules(pickerState: PickerCriteria) {
     }
 
     function pickerToolRelationship(p: Plan) {
+        if (pickerState.tool === "pi")
+            return "Pi 通过账号或订阅 Key 接入，模型与额度按" + shortVendor(p.vendor) + "的套餐计算。";
         if (pickerState.tool === "dsh")
             return "DeepSeek Harness 通过套餐 Key 接入，按" + shortVendor(p.vendor) + "的模型与额度规则扣费。";
         const vendor = TOOL_OWN_VENDOR[pickerState.tool];

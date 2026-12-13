@@ -171,6 +171,23 @@ test("375px 公开评测成绩表显示为卡片，字段带列名且不撑宽�
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
+test("预渲染接管后保留分组工具、厂商选档展开状态和焦点", async ({ page }) => {
+  const release = await holdEntryScript(page);
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.locator("#app[data-prerendered]")).toBeAttached();
+  await page.locator("#pickerMoreSummary").click();
+  const tool = page.locator("#pickerTool");
+  await tool.selectOption("zcode", { force: true });
+  await page.locator("#tierGuideSummary").click();
+  await tool.focus();
+  release();
+  await waitForApp(page);
+  await expect(tool).toBeFocused();
+  await expect(tool).toHaveValue("zcode");
+  await expect(page).toHaveURL(/tool=zcode\b/);
+  await expect(page.locator("#tierGuidePlan")).toBeVisible();
+});
+
 test("脚本接管前：预渲染控件暂不响应点按，渠道参数不隐藏正文，已展开的折叠、焦点与输入在接管后保留", async ({ page }) => {
   const release = await holdEntryScript(page);
   await page.goto("/?from=timeline", { waitUntil: "commit" });

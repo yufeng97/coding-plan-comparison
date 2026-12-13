@@ -1,4 +1,40 @@
 const { test, expect } = require("@playwright/test");
+const { waitForApp } = require("./helpers");
+
+test("第一方与开源工具可直达和分享，跨章节回退后保留所选工具", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/?tool=kimi&budget=200#quick");
+  await waitForApp(page);
+  const tool = page.locator("#pickerTool");
+  const main = page.locator("#quickGrid .quick-card.is-primary .qc-plan").first();
+  await expect(main).toContainText("Kimi Code Plan");
+  await page.locator("#pickerMoreSummary").click();
+  await expect(tool).toHaveValue("kimi");
+  await expect(page.locator("#pickerToolHint")).toContainText("T3 Code");
+  await tool.selectOption("minimax");
+  await expect(main).toContainText("M Plan");
+  await page.locator("#tierGuideSummary").click();
+  await expect(page.locator("#tierGuideVendor")).toHaveValue("MiniMax");
+  await page.selectOption("#tierGuideVendor", "月之暗面 Kimi");
+  await page.selectOption("#tierGuidePlan", "plan-0162");
+  await expect(page.locator(".tier-guide-reasons")).toContainText("K3.1 Pro");
+  await expect(main).toContainText("M Plan");
+  await page.getByRole("button", { name: "回到当前首选" }).click();
+  await expect(page.locator("#tierGuideVendor")).toHaveValue("MiniMax");
+  await tool.selectOption("pi");
+  await expect(page).toHaveURL(/tool=pi\b/);
+  await page.reload();
+  await waitForApp(page);
+  await expect(page.locator("#pickerMoreSummary")).toContainText("Pi · 月付");
+  await page.getByRole("link", { name: "价格与额度", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("个人订阅价格全景");
+  await page.goBack();
+  await expect(tool).toHaveValue("pi");
+  await page.goForward();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("个人订阅价格全景");
+  await page.goBack();
+  await expect(page.locator("#pickerMoreSummary")).toContainText("Pi · 月付");
+});
 
 test("mobile picker can look up Anthropic, Ultrafast, Google and xAI without changing the active filters", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
@@ -9,6 +45,7 @@ test("mobile picker can look up Anthropic, Ultrafast, Google and xAI without cha
   await page.keyboard.press("Enter");
   const vendor = guide.getByLabel("厂商", { exact: true });
   const plan = guide.getByLabel("套餐", { exact: true });
+  await vendor.selectOption("OpenAI");
   await plan.selectOption("plan-0013");
   const decision = guide.locator('.tier-guide-panel');
   await expect(decision).toContainText("$300");
@@ -33,7 +70,11 @@ for (const width of [375, 1280]) {
   test(`${width}px 厂商建议的价格紧邻套餐，金额与单位不拆行`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/?region=all#quick");
-    await page.locator("#picker-tier-guide summary").click();
+    const entry = page.locator("#picker-tier-guide summary");
+    await expect(entry).toBeInViewport();
+    expect((await entry.boundingBox()).y).toBeLessThan((await page.locator("#quickGrid").boundingBox()).y);
+    await entry.click();
+    await page.selectOption("#tierGuideVendor", "OpenAI");
     const plan = page.locator("#tierGuidePlan");
     const price = page.locator(".tier-guide-price");
     await plan.selectOption("plan-0013");

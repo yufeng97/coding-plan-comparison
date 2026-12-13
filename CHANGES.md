@@ -2,6 +2,11 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-13 厂商查档与工具筛选
+
+- 「按厂商查看选档建议」移到推荐卡前，默认跟随首选。查档范围从 5 组 43 档扩展到 58 组 245 档，区分存量、按量、限购和待核价。
+- 常用工具新增 ZCode、MiniMax Code、Kimi Code、Qwen Code、Muse Code、OpenCode、Pi、Zed、GitHub Copilot、Kiro、CodeBuddy 和 TRAE。按 [Pi 订阅文档](https://docs.pi.dev/latest/subscriptions)与[方舟接入表](https://docs.volcengine.com/docs/ark/agent-plan-personal-other-tools?lang=zh)补充接入证据，未改订阅价格。[工具选择说明](docs/review-2026-12-13.md#按厂商和工具选购)
+
 ## 2026-12-13 评测与订阅复核
 
 - 模型评测新增 WebDev Arena、Agent Arena 编程和综合榜，共 252 条配置。厂商自报区补入 [MiniMax M4](https://code.minimax.io/tools/minimax-m4) 和 [Kimi K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) 各 6 项指标。榜分与通过率分列。

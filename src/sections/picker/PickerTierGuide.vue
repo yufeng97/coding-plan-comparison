@@ -27,7 +27,7 @@ function reloadPage() {
 
 <template>
   <details id="picker-tier-guide" class="method-box" @toggle="onToggle">
-    <summary>按厂商查看选档建议</summary>
+    <summary id="tierGuideSummary">按厂商查看选档建议</summary>
     <div class="picker-disclosure-body">
       <component :is="panel" v-if="panel" />
       <p v-else-if="loading" role="status">正在加载选档建议…</p>
