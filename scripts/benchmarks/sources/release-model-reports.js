@@ -6,6 +6,7 @@ const qwenCharts = require("./qwen-coding-charts");
 const grokUrl = "https://spacexsi.com/news/grok-4-7";
 const qwenUrl = "https://qwen.ai/api/v2/article/?language=en-US&path=qwen4-max&type=qwen_ai";
 const miniUrl = "https://www.minimax.io/blog/minimax-m31f";
+const m4Url = "https://code.minimax.io/tools/minimax-m4";
 
 function only(items, label) {
   if (items.length !== 1) throw new Error(label + " 缺失或不唯一");
@@ -84,6 +85,24 @@ function miniMaxReports(source) {
   return [{ publisher: "MiniMax", model: "MiniMax M3.1 Flash", sourceUrl: miniUrl, publishedAt: only(texts(article.inner, "time"), "MiniMax 发布日期"), checkedAt: source.checkedAt, metrics }];
 }
 
+function m4Reports(source) {
+  const alt = only([...source.text.matchAll(/<img\b[^>]*\balt="MiniMax M4 results on six agentic benchmarks[^"]*?\. M4 scores ([^"]+?)\. The serving chart /g)], "MiniMax M4 评测图说明")[1];
+  const entries = alt.split(/, | and /);
+  const labels = [
+    ["FrontierCode-AA 2.0", "编程"], ["Code Arena (WebDev)", "编程"], ["Agent Arena", "工作流程"],
+    ["Posttrain Bench v1.2", "训练"], ["Finance Agent v2.1", "金融"], ["Design Arena (HTML)", "设计"],
+  ];
+  if (entries.length !== labels.length) throw Error("MiniMax M4 评测项目变化");
+  const metrics = labels.map(([name, category]) => {
+    const entry = only(entries.filter(s => s.endsWith(" on " + name)), name);
+    const value = entry.slice(0, -(" on " + name).length);
+    if (!/^\d+(\.\d+)?$/.test(value)) throw Error("MiniMax M4 分数或单位变化：" + name);
+    return { name, category, value: Number(value), unit: "分", note: name.includes("Arena") ? "厂商图表引用值，实时榜单会变化" : "厂商图表原分" };
+  });
+  return [{ publisher: "MiniMax", model: "MiniMax M4", sourceUrl: m4Url, announcementUrl: "https://www.minimax.io/blog/m4",
+    publishedAt: null, checkedAt: source.checkedAt, metrics }];
+}
+
 const releases = [
   { id: "xai", publisher: "xAI", url: grokUrl, parse: grokReports },
   { id: "qwen", publisher: "阿里 Qwen", url: qwenUrl, parse: qwenReports, evidence: qwenCharts.editions,
@@ -95,5 +114,6 @@ const releases = [
       } : report);
     } },
   { id: "minimax", publisher: "MiniMax", url: miniUrl, parse: miniMaxReports },
+  { id: "minimax-m4", publisher: "MiniMax", url: m4Url, parse: m4Reports },
 ];
 module.exports = { releases };

@@ -86,11 +86,10 @@ describe("evidence-based multi-route picker (Codex #1-#10 acceptance)", () => {
     const quota = byKind.get("quota");
     expect(quota).toBeTruthy();
     expect(quota!.quotaEvidence).not.toBeNull();
-    expect(quota!.plan.id).toBe("plan-0168");
-    /* 优先取主力旗舰行 mimo-v2.6-pro (~82M/月)，不拿 Flash (~242M/月) 冒充 */
-    expect(quota!.quotaEvidence!.model).toMatch(/pro/i);
-    expect(quota!.quotaEvidence!.tokens).toBeGreaterThan(70);
-    expect(quota!.quotaEvidence!.tokens).toBeLessThan(120);
+    expect(quota!.plan.id).toBe("plan-0086");
+    /* 同一月池中优先选旗舰，按高峰扣费的下限比较。 */
+    expect(quota!.quotaEvidence!.model).toBe("step-5-preview");
+    expect(quota!.quotaEvidence!.tokens).toBeCloseTo(8000 / 2 / (7 * .04 + .35 * .76 + 20 * .2));
 
     const multi = byKind.get("multi");
     expect(multi).toBeTruthy();

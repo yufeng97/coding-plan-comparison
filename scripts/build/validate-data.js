@@ -232,6 +232,9 @@ function validateData(options = {}) {
     for (const field of ["reqPerWk", "reqPerMo", "reqPer5h", "creditUSD", "creditCNY"]) {
       if (m[field] != null) check(finitePositive(m[field]), `${field} 必须为有限正数: ${key}`);
     }
+    if (m.peakCreditMultiplier != null) {
+      check((m.creditCNY != null || m.creditUSD != null) && Number.isFinite(m.peakCreditMultiplier) && m.peakCreditMultiplier >= 1, "高峰扣减倍率只适用于积分月池且不得小于 1 " + key);
+    }
     if (hasReqRange) {
       for (const field of ["reqLowPer5h", "reqHighPer5h", "tokensLowPerReq", "tokensHighPerReq"]) check(finitePositive(m[field]), `条数区间缺有效 ${field}: ${key}`);
       check(m.reqHighPer5h >= m.reqLowPer5h && m.tokensHighPerReq >= m.tokensLowPerReq, `条数/tokens 区间上下限颠倒: ${key}`);

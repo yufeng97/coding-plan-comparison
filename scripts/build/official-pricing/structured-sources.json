@@ -50,6 +50,26 @@
           "plan-0021",
           "plan-0022"
         ]
+      },
+      {
+        "url": "https://antigravity.google/pricing",
+        "canonical": "https://antigravity.google/pricing/",
+        "ids": [
+          "plan-0243"
+        ]
+      },
+      {
+        "url": "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview",
+        "ids": [
+          "plan-0244",
+          "plan-0245"
+        ]
+      },
+      {
+        "url": "https://one.google.com/about/plans?gl=US&hl=en",
+        "ids": [
+          "plan-0246"
+        ]
       }
     ]
   },
@@ -137,7 +157,9 @@
           "plan-0042",
           "plan-0043",
           "plan-0044",
-          "plan-0045"
+          "plan-0045",
+          "plan-0264",
+          "plan-0265"
         ]
       }
     ]
@@ -278,6 +300,12 @@
           "plan-0085",
           "plan-0086",
           "plan-0087"
+        ]
+      },
+      {
+        "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+        "ids": [
+          "plan-0258"
         ]
       }
     ]
@@ -593,10 +621,12 @@
     "sources": [
       {
         "url": "https://www.kimi.com/code",
+        "canonical": "https://www.kimi.com/help/membership/membership-pricing",
         "ids": [
           "plan-0161",
           "plan-0162",
-          "plan-0163"
+          "plan-0163",
+          "plan-0254"
         ]
       }
     ]
@@ -673,7 +703,12 @@
       {
         "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
         "ids": [
-          "plan-0201"
+          "plan-0201",
+          "plan-0259",
+          "plan-0260",
+          "plan-0261",
+          "plan-0262",
+          "plan-0263"
         ]
       }
     ]
@@ -705,7 +740,10 @@
       {
         "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
         "ids": [
-          "plan-0212"
+          "plan-0212",
+          "plan-0255",
+          "plan-0256",
+          "plan-0257"
         ]
       }
     ]
@@ -731,6 +769,20 @@
           "plan-0230",
           "plan-0231",
           "plan-0232"
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "MiniMax",
+    "sources": [
+      {
+        "url": "https://www.minimax.cn/m-plan",
+        "ids": [
+          "plan-0250",
+          "plan-0251",
+          "plan-0252",
+          "plan-0253"
         ]
       }
     ]

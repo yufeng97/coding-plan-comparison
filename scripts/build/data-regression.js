@@ -12,8 +12,8 @@ const NOT_CODING_FREE = [
   ["ZenMux", "Free"],
 ];
 
-/* 定制档不应只填年付价（复制残留的典型信号）；下列永久 ID 的年付价在 quota 里有官方依据，显式豁免。 */
-const ANNUAL_ONLY_EXEMPT = new Set(["plan-0007"]);
+/* 仅年付的 Claude Enterprise 和 Comate 企业专属版有官方依据。 */
+const ANNUAL_ONLY_EXEMPT = new Set(["plan-0007", "plan-0263"]);
 
 /**
  * @param {any} d validate-data 解析出的 data.js 全局（含同一份代码里的业务函数）

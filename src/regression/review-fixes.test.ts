@@ -80,7 +80,8 @@ test("来源列表只展示当前记录引用的核价来源，历史证据保�
   assert.match(list, new RegExp("本次逐条核价来源（" + referenced + " 页）"));
   assert.equal(page.byId("sourceList").querySelectorAll(".audit-sources > ul > li > a").length, referenced);
   assert.doesNotMatch(page.byId("sourceList").innerHTML, /google-ai-plus-availability/);
-  assert.equal("google-plus-us" in app.PRICE_CHECKS.sources, true);
+  assert.equal("google-plus-us" in app.PRICE_CHECKS.sources, false);
+  assert.match(dataSource, /"google-plus-us":\s*\{/);
   page.healthy();
 });
 
@@ -100,7 +101,7 @@ test("旧计算链接的费用模型按固定身份解析，校验器拒绝失�
 test("推荐偏好与公开评测协议筛选可分享，非法参数回退默认", async () => {
   let page = await openPage({ url: "/?budget=200&region=cn&task=hard" });
   const app = page.runtime;
-  assert.equal(app.chooseMain(app.eligibleProfiles())!.p.id, "plan-0168");
+  assert.equal(app.chooseMain(app.eligibleProfiles())!.p.id, "plan-0086");
   app.pickerState.priority = "price";
   const pool = app.eligibleProfiles();
   const main = app.chooseMain(pool)!;

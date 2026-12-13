@@ -21,7 +21,7 @@ const guideOnlyAdvice: Partial<Record<string, TierAdvice>> = {
   "plan-0016": {
     fit: "常把代码片段贴进 Gemini 网页问思路，又用得上 400 GB 云存储，适合这档 Plus。",
     limits: "Plus 增加的是 Gemini 应用用量。用 Antigravity 改项目，仍是免费版的基础周额度和模型。",
-    switchTier: "只用 Antigravity 就选免费版。只缺存储可升到 2 TB Plus。需要更高编程额度或 Gemini 4 Argon 则选 Pro。",
+    switchTier: "只用 Antigravity 就选免费版。只缺存储可升到 2 TB Plus。需要更高编程额度或 Gemini 4 Neon 则选 Pro。",
   },
   "plan-0246": {
     fit: "已经用满或快用满 400 GB，照片、邮箱和项目文件需要 2 TB 空间，又想保留 Plus 的 Gemini 网页权益，选这一档。",

@@ -1,0 +1,89 @@
+{
+  "sources": [
+    {
+      "id": "google-one-us-comparison-20261213",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "checkedAt": "2026-12-13",
+      "evidence": "美国个人方案对比表列出 Pro 每月 19.99 美元，年付 199.99 美元。Ultra 5x 和 20x 分别为每月 99.99、199.99 美元，倍率对应 Gemini 使用上限。"
+    },
+    {
+      "id": "antigravity-limits-20261213",
+      "url": "https://antigravity.google/blog/changes-to-antigravity-plans/",
+      "checkedAt": "2026-12-13",
+      "evidence": "Antigravity 的非 Gemini 模型使用独立的固定速率限制。"
+    },
+    {
+      "id": "antigravity-pricing-20261213",
+      "url": "https://antigravity.google/pricing/",
+      "checkedAt": "2026-12-13",
+      "evidence": "个人免费档 $0，含 Gemini 4 Hydrogen。付费 Pro 和 Ultra 含 Neon、Carbon、Hydrogen、Orchestrator 和两款 Claude 5.5 Thinking。试用权限受容量限制。"
+    },
+    {
+      "id": "antigravity-personal-20261213",
+      "url": "https://antigravity.google/docs/plans/",
+      "checkedAt": "2026-12-13",
+      "evidence": "免费及 Plus 使用基础周额度。付费 Pro、Ultra 每五小时刷新并设周上限。普通 Pro 试用权限不同，非 Workspace 自带权益。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0017",
+      "vendor": "Google",
+      "name": "Google AI Pro",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "google-one-us-comparison-20261213",
+        "antigravity-limits-20261213",
+        "antigravity-pricing-20261213",
+        "antigravity-personal-20261213"
+      ],
+      "reason": "核对 Google One 美国个人方案对比表和 Antigravity 独立限流规则。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0018",
+      "vendor": "Google",
+      "name": "Google AI Ultra（5x）",
+      "status": "changed",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "google-one-us-comparison-20261213",
+        "antigravity-limits-20261213",
+        "antigravity-pricing-20261213",
+        "antigravity-personal-20261213"
+      ],
+      "reason": "核对 Google One 美国个人方案对比表和 Antigravity 独立限流规则。",
+      "old": {
+        "quota": "约 5× Pro 限额；更高 AI Studio / Antigravity / Jules 限额"
+      },
+      "patch": {
+        "quota": "Gemini 使用上限为 Pro 的 5 倍。Antigravity 每 5 小时刷新并设周上限，非 Gemini 模型单独限流。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0019",
+      "vendor": "Google",
+      "name": "Google AI Ultra（20x）",
+      "status": "changed",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "google-one-us-comparison-20261213",
+        "antigravity-limits-20261213",
+        "antigravity-pricing-20261213",
+        "antigravity-personal-20261213"
+      ],
+      "reason": "核对 Google One 美国个人方案对比表和 Antigravity 独立限流规则。",
+      "old": {
+        "quota": "最高 20× 限额"
+      },
+      "patch": {
+        "quota": "Gemini 使用上限为 Pro 的 20 倍。Antigravity 每 5 小时刷新并设周上限，非 Gemini 模型单独限流。"
+      }
+    }
+  ]
+}

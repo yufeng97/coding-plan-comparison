@@ -367,6 +367,21 @@ test("已退出进程的遗留锁也不自动删除，避免并发恢复误删�
   assert.equal(fs.readFileSync(lock, "utf8"), previous);
 });
 
+test("新增 API 要求完整原币报价与厂商型号，拒绝覆盖并可幂等重放", ({ root, writeIncremental, allOutputs }) => {
+  const api = { vendor: "MiniMax", model: "fixture-test", label: "Fixture test", cur: "CNY", region: "cn", inCNY: 5, outCNY: 20, apiCache: 0.3, note: "测试", url: "https://platform.minimax.cn/docs/pricing/overview.md" };
+  const add = patch => syncPricingAudit(root, writeIncremental({
+    sources: [{ id: "api-add-test", url: api.url, evidence: "测试：官方价目" }],
+    records: [{ kind: "api", id: api.vendor + "|" + api.model, vendor: api.vendor, name: api.model,
+      checkedAt: "2026-10-07", status: "verified", sourceIds: ["api-add-test"], reason: "测试", new: { ...api, ...patch } }],
+  }));
+  const before = allOutputs();
+  for (const invalid of [{ vendor: "other" }, { inUSD: 1 }, { outCNY: -1 }, { model: "other" }]) assert.throws(() => add(invalid));
+  assert.deepEqual(allOutputs(), before);
+  assert.ok(add({}).filesChanged > 0);
+  assert.equal(add({}).filesChanged, 0);
+  assert.throws(() => add({ inCNY: 1 }), /不能覆盖/);
+});
+
 test("API与按量对照以原币一致增量更新，型号更名清理旧核查键且可幂等重放", ({ root, writeIncremental, allOutputs }) => {
   const dataFile = path.join(root, "data/sources/data.js");
   const before = dataOf(fs.readFileSync(dataFile, "utf8"));

@@ -2,20 +2,20 @@
    On-demand data uses var: a late request from before a retry may still execute, and running twice only reassigns the same data. */
 var MAINTENANCE = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12",
-  "checkedThrough": "2026-12-12",
+  "generatedAt": "2026-12-13",
+  "checkedThrough": "2026-12-13",
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "1247f2baf2456a690b7745dcf3ba6d8ca61567361cc92e4ff16f5672fcfdcaa6",
-    "history": "d6e9c41a90b3b80632bfa573627e9b320f3cbf792c0301f0dd63d8703c884771",
-    "calendar": "0076d544c479cdb493c4b4dfb06c4beab008a26af524dc98088f88e677a648ff"
+    "data": "9f2256f5f8e0ce3c5a45371c868d3e1e396704330f501582ee31308e8bc4b63d",
+    "history": "2fc64494e23e83cb283cbbd33e897c02bcbc2224292c9ec3b3f36cdf4ce2b478",
+    "calendar": "c375d37eb344cb4d48c3508b073f73e0010ae91afec8e0de1d39e60bcf121423"
   },
   "summary": {
-    "total": 302,
-    "verified": 260,
+    "total": 322,
+    "verified": 280,
     "unverified": 24,
-    "stale": 210
+    "stale": 187
   },
   "records": [
     {
@@ -28,7 +28,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://claude.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -42,7 +42,7 @@ var MAINTENANCE = {
         "https://claude.com/pricing",
         "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -57,7 +57,7 @@ var MAINTENANCE = {
         "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
         "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -72,7 +72,7 @@ var MAINTENANCE = {
         "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan",
         "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -86,7 +86,7 @@ var MAINTENANCE = {
         "https://claude.com/pricing",
         "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -100,7 +100,7 @@ var MAINTENANCE = {
         "https://claude.com/pricing",
         "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -113,7 +113,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://claude.com/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -126,7 +126,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -139,7 +139,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -152,7 +152,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -165,7 +165,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -179,7 +179,7 @@ var MAINTENANCE = {
         "https://learn.chatgpt.com/docs/pricing.md",
         "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -194,7 +194,7 @@ var MAINTENANCE = {
         "https://learn.chatgpt.com/docs/pricing.md",
         "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -207,7 +207,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/pricing.md"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -220,7 +220,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://learn.chatgpt.com/docs/agent-configuration/speed.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -228,12 +228,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Plus",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-13",
       "status": "changed",
       "sourceUrls": [
-        "https://one.google.com/about/google-ai-plans/?hl=en_US"
+        "https://antigravity.google/docs/plans/",
+        "https://one.google.com/about/google-ai-plans/"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -241,12 +242,15 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Pro",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
       "sourceUrls": [
-        "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+        "https://antigravity.google/blog/changes-to-antigravity-plans/",
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing/",
+        "https://one.google.com/about/google-ai-plans/"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -254,12 +258,15 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Ultra（5x）",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-13",
       "status": "changed",
       "sourceUrls": [
-        "https://one.google.com/about/google-ai-plans/?hl=en_US"
+        "https://antigravity.google/blog/changes-to-antigravity-plans/",
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing/",
+        "https://one.google.com/about/google-ai-plans/"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -267,12 +274,15 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Ultra（20x）",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-13",
       "status": "changed",
       "sourceUrls": [
-        "https://one.google.com/about/google-ai-plans/?hl=en_US"
+        "https://antigravity.google/blog/changes-to-antigravity-plans/",
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing/",
+        "https://one.google.com/about/google-ai-plans/"
       ],
-      "ageDays": 12,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -285,7 +295,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -298,7 +308,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -311,7 +321,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -319,15 +329,14 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Google",
       "name": "Antigravity Free",
-      "checkedAt": "2026-11-06",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://antigravity.google/docs/models/",
         "https://antigravity.google/docs/plans/",
-        "https://antigravity.google/pricing"
+        "https://antigravity.google/pricing/"
       ],
-      "ageDays": 36,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0244",
@@ -342,7 +351,7 @@ var MAINTENANCE = {
         "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
         "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -358,7 +367,7 @@ var MAINTENANCE = {
         "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
         "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -366,17 +375,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Google",
       "name": "Google AI Plus（2 TB）",
-      "checkedAt": "2026-11-06",
+      "checkedAt": "2026-12-13",
       "status": "verified",
       "sourceUrls": [
-        "https://antigravity.google/docs/models/",
-        "https://antigravity.google/docs/plans/",
-        "https://one.google.com/about/google-ai-plans/?gl=US&hl=en",
-        "https://one.google.com/about/plans?gl=US&hl=en",
-        "https://support.google.com/googleone/answer/16882689?hl=en"
+        "https://one.google.com/about/plans?gl=US&hl=en"
       ],
-      "ageDays": 36,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0023",
@@ -390,7 +395,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/pricing",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -405,7 +410,7 @@ var MAINTENANCE = {
         "https://x.ai/news/grok-build-for-everyone",
         "https://x.ai/pricing"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -419,7 +424,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -433,7 +438,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -448,7 +453,7 @@ var MAINTENANCE = {
         "https://x.ai/news/grok-build-for-everyone",
         "https://x.ai/pricing"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -463,7 +468,7 @@ var MAINTENANCE = {
         "https://grok.com/news/cursor-is-now-grok-build",
         "https://grok.com/pricing"
       ],
-      "ageDays": 10,
+      "ageDays": 11,
       "stale": false
     },
     {
@@ -479,7 +484,7 @@ var MAINTENANCE = {
         "https://grok.com/pricing",
         "https://x.ai/pricing"
       ],
-      "ageDays": 10,
+      "ageDays": 11,
       "stale": false
     },
     {
@@ -495,7 +500,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/usage-limits",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -511,7 +516,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/usage-limits",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -527,7 +532,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/usage-limits",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -540,7 +545,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cursor.com/docs/account/teams/pricing"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -553,7 +558,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cursor.com/docs/account/teams/pricing"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -566,7 +571,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cursor.com/docs/account/teams/pricing"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -574,13 +579,13 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "Mistral",
       "name": "Mistral Vibe Free",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
       "status": "changed",
       "sourceUrls": [
         "https://mistral.ai/pricing/"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0029",
@@ -592,7 +597,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mistral.ai/pricing/"
       ],
-      "ageDays": 1,
+      "ageDays": 2,
       "stale": false
     },
     {
@@ -605,7 +610,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mistral.ai/pricing/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -618,7 +623,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -631,7 +636,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -644,7 +649,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/overview.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -657,7 +662,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/transition"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -670,7 +675,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/transition"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -683,7 +688,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -696,7 +701,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -709,7 +714,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/devpack/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -722,7 +727,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://opencode.ai/v2/docs/console/models/"
       ],
-      "ageDays": 58,
+      "ageDays": 59,
       "stale": true
     },
     {
@@ -736,7 +741,7 @@ var MAINTENANCE = {
         "https://opencode.ai/docs/console/go/",
         "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -749,7 +754,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://opencode.ai/docs/enterprise"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -762,7 +767,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://r4.codes/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -770,39 +775,65 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "R4 Coder（r4.codes）",
       "name": "Code Max 预付包",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
       "status": "changed",
       "sourceUrls": [
         "https://r4.codes/"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0044",
       "kind": "plan",
       "vendor": "R4 Coder（r4.codes）",
       "name": "Code Lite 预付包",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
       "status": "changed",
       "sourceUrls": [
         "https://r4.codes/"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0045",
       "kind": "plan",
       "vendor": "R4 Coder（r4.codes）",
       "name": "Code Pro 预付包",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
       "status": "changed",
       "sourceUrls": [
         "https://r4.codes/"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0264",
+      "kind": "plan",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Ultra 预付包",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://r4.codes/"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0265",
+      "kind": "plan",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Titan 预付包",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://r4.codes/"
+      ],
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0046",
@@ -814,7 +845,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -827,7 +858,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -840,7 +871,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -853,7 +884,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/subscription.html"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -866,7 +897,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zenmux.ai/docs/guide/pay-as-you-go.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -880,7 +911,7 @@ var MAINTENANCE = {
         "https://codex.packycode.com/pricing",
         "https://packyapi.com/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -893,7 +924,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://codex.packycode.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -906,7 +937,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.aicodemirror.com/api/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -919,7 +950,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.aicodemirror.com/api/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -932,7 +963,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.aicodemirror.com/api/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -946,7 +977,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -960,7 +991,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -974,7 +1005,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -988,7 +1019,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1002,7 +1033,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1016,7 +1047,7 @@ var MAINTENANCE = {
         "https://docs.88code.org/88code/pricing.html",
         "https://www.88code.ai/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1029,7 +1060,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.duckcoding.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1043,7 +1074,7 @@ var MAINTENANCE = {
         "https://www.aigocode.com/en",
         "https://www.aigocode.net/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1057,7 +1088,7 @@ var MAINTENANCE = {
         "https://www.aigocode.com/en",
         "https://www.aigocode.net/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1071,7 +1102,7 @@ var MAINTENANCE = {
         "https://www.aigocode.com/en",
         "https://www.aigocode.net/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1085,7 +1116,7 @@ var MAINTENANCE = {
         "https://devpass.llmgateway.io/",
         "https://devpass.llmgateway.io/legal/terms"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1100,7 +1131,7 @@ var MAINTENANCE = {
         "https://chutes.ai/news/community-announcement-february",
         "https://chutes.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1113,7 +1144,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1126,7 +1157,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1139,7 +1170,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1152,7 +1183,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1165,7 +1196,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1178,7 +1209,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://commandcode.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1191,7 +1222,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -1204,7 +1235,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 10,
+      "ageDays": 11,
       "stale": false
     },
     {
@@ -1217,7 +1248,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 10,
+      "ageDays": 11,
       "stale": false
     },
     {
@@ -1230,7 +1261,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 10,
+      "ageDays": 11,
       "stale": false
     },
     {
@@ -1243,7 +1274,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 10,
+      "ageDays": 11,
       "stale": false
     },
     {
@@ -1256,7 +1287,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kiro.dev/pricing/"
       ],
-      "ageDays": 10,
+      "ageDays": 11,
       "stale": false
     },
     {
@@ -1269,7 +1300,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://factory.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1282,7 +1313,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://factory.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1295,7 +1326,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://factory.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1308,7 +1339,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.xfyun.cn/doc/spark/CodingPlan.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1321,60 +1352,81 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.xfyun.cn/doc/spark/CodingPlan.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
       "id": "plan-0084",
       "kind": "plan",
       "vendor": "阶跃星辰 StepFun",
-      "name": "Step Plan Flash Mini",
-      "checkedAt": "2026-10-09",
-      "status": "verified",
+      "name": "Step Plan Flash Mini（老用户续费）",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://platform.stepfun.com/docs/zh/step-plan/overview"
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
       ],
-      "ageDays": 64,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0085",
       "kind": "plan",
       "vendor": "阶跃星辰 StepFun",
       "name": "Step Plan Flash Plus",
-      "checkedAt": "2026-10-09",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://platform.stepfun.com/docs/zh/step-plan/overview"
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
       ],
-      "ageDays": 64,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0086",
       "kind": "plan",
       "vendor": "阶跃星辰 StepFun",
       "name": "Step Plan Flash Pro",
-      "checkedAt": "2026-10-09",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://platform.stepfun.com/docs/zh/step-plan/overview"
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
       ],
-      "ageDays": 64,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0087",
       "kind": "plan",
       "vendor": "阶跃星辰 StepFun",
-      "name": "Step Plan Flash Max",
-      "checkedAt": "2026-10-09",
+      "name": "Step Plan Flash Max（老用户续费）",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0258",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Max",
+      "checkedAt": "2026-12-13",
       "status": "verified",
       "sourceUrls": [
-        "https://platform.stepfun.com/docs/zh/step-plan/overview"
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
       ],
-      "ageDays": 64,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0088",
@@ -1386,7 +1438,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://canopywave.com/codingplan"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1400,7 +1452,7 @@ var MAINTENANCE = {
         "https://opencode.ai/docs/console/go/",
         "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -1414,7 +1466,7 @@ var MAINTENANCE = {
         "https://opencode.ai/docs/console/go/",
         "https://opencode.ai/inference/go/v1/models"
       ],
-      "ageDays": 2,
+      "ageDays": 3,
       "stale": false
     },
     {
@@ -1427,7 +1479,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.github.com/en/copilot/get-started/plans"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1440,7 +1492,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -1453,7 +1505,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 11,
+      "ageDays": 12,
       "stale": false
     },
     {
@@ -1466,7 +1518,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 11,
+      "ageDays": 12,
       "stale": false
     },
     {
@@ -1479,7 +1531,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 11,
+      "ageDays": 12,
       "stale": false
     },
     {
@@ -1492,7 +1544,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
       ],
-      "ageDays": 11,
+      "ageDays": 12,
       "stale": false
     },
     {
@@ -1505,7 +1557,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -1518,7 +1570,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -1533,7 +1585,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1546,7 +1598,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cursor.com/docs/account/pricing/legacy-cursor-plans"
       ],
-      "ageDays": 36,
+      "ageDays": 37,
       "stale": true
     },
     {
@@ -1561,7 +1613,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1576,7 +1628,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1591,7 +1643,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1606,7 +1658,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1621,7 +1673,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1636,7 +1688,7 @@ var MAINTENANCE = {
         "https://docs.x.ai/x-subscription/overview",
         "https://x.ai/news/x-subscription"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -1650,7 +1702,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1665,7 +1717,7 @@ var MAINTENANCE = {
         "https://docs.devin.ai/admin/billing/self-serve",
         "https://docs.devin.ai/desktop/accounts/quota"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1679,7 +1731,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1693,7 +1745,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1707,7 +1759,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1721,7 +1773,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1735,7 +1787,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/self-serve"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1749,7 +1801,7 @@ var MAINTENANCE = {
         "https://devin.ai/pricing",
         "https://docs.devin.ai/admin/billing/enterprise"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1762,7 +1814,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zed.dev/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1775,7 +1827,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zed.dev/pricing"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -1788,7 +1840,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://zed.dev/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1801,7 +1853,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.augmentcode.com/models/token-based-pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -1814,7 +1866,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.augmentcode.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1828,7 +1880,7 @@ var MAINTENANCE = {
         "https://docs.cline.bot/getting-started/cline-provider",
         "https://github.com/cline/cline"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1841,7 +1893,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.cline.bot/getting-started/clinepass.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -1854,7 +1906,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://github.com/RooCodeInc/Roo-Code"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1867,7 +1919,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://roomote.dev/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1880,7 +1932,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://roomote.dev/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1893,7 +1945,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://roomote.dev/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1906,7 +1958,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://roomote.dev/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1919,7 +1971,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kilo.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1932,7 +1984,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kilo.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1945,7 +1997,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://ampcode.com/docs/model-selector"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -1958,7 +2010,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://ampcode.com/pricing"
       ],
-      "ageDays": 6,
+      "ageDays": 7,
       "stale": false
     },
     {
@@ -1972,7 +2024,7 @@ var MAINTENANCE = {
         "https://www.jetbrains.com/ai-ides/buy/",
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -1986,7 +2038,7 @@ var MAINTENANCE = {
         "https://www.jetbrains.com/ai-ides/buy/",
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2000,7 +2052,7 @@ var MAINTENANCE = {
         "https://www.jetbrains.com/ai-ides/buy/",
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2014,7 +2066,7 @@ var MAINTENANCE = {
         "https://www.jetbrains.com/ai-ides/buy/",
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2027,7 +2079,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://openrouter.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2040,7 +2092,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.lovable.dev/introduction/subscription-plans"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2053,7 +2105,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.lovable.dev/introduction/subscription-plans"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2066,7 +2118,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.lovable.dev/introduction/subscription-plans"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2079,7 +2131,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.lovable.dev/introduction/subscription-plans"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2092,7 +2144,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2105,7 +2157,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2118,7 +2170,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2131,7 +2183,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2145,7 +2197,7 @@ var MAINTENANCE = {
         "https://replit.com/blog/pro-plan",
         "https://replit.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2159,7 +2211,7 @@ var MAINTENANCE = {
         "https://replit.com/blog/pro-plan",
         "https://replit.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2172,7 +2224,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://replit.com/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2185,7 +2237,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aws.amazon.com/q/developer/pricing/"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2198,7 +2250,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aws.amazon.com/q/developer/pricing/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2211,7 +2263,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2224,7 +2276,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2237,7 +2289,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2250,7 +2302,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2263,7 +2315,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.huaweicloud.com/product/codearts.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2276,7 +2328,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2289,7 +2341,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2302,7 +2354,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2315,7 +2367,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2328,7 +2380,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2341,7 +2393,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2354,7 +2406,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2367,7 +2419,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2380,7 +2432,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2393,7 +2445,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/coding-plan/team.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2401,39 +2453,56 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "月之暗面 Kimi",
       "name": "Kimi Code Plan Plus",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://www.kimi.com/membership/pricing"
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://www.kimi.com/help/membership/membership-pricing"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0162",
       "kind": "plan",
       "vendor": "月之暗面 Kimi",
       "name": "Kimi Code Plan Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://www.kimi.com/membership/pricing"
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://www.kimi.com/help/membership/membership-pricing"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0163",
       "kind": "plan",
       "vendor": "月之暗面 Kimi",
       "name": "Kimi Code Plan Max",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
+      "sourceUrls": [
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://www.kimi.com/help/membership/membership-pricing"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0254",
+      "kind": "plan",
+      "vendor": "月之暗面 Kimi",
+      "name": "Kimi Code Plan Ultra",
+      "checkedAt": "2026-12-13",
       "status": "verified",
       "sourceUrls": [
-        "https://www.kimi.com/membership/pricing"
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://www.kimi.com/help/membership/membership-pricing"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0164",
@@ -2445,7 +2514,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2458,7 +2527,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2471,7 +2540,63 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
+      "stale": false
+    },
+    {
+      "id": "plan-0250",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Go",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0251",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Explore",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0252",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Build",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0253",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Scale",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -2484,7 +2609,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -2497,7 +2622,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -2510,7 +2635,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -2523,7 +2648,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -2536,7 +2661,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2549,7 +2674,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2562,7 +2687,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/token-plan"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2575,7 +2700,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130060"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2588,7 +2713,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130060"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2601,7 +2726,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130060"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2614,7 +2739,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130060"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2627,7 +2752,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2640,7 +2765,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2653,7 +2778,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2666,7 +2791,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2674,39 +2799,39 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "七牛云",
       "name": "企业 Token Plan S",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
         "https://www.qiniu.com/ai/plan"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0183",
       "kind": "plan",
       "vendor": "七牛云",
       "name": "企业 Token Plan M",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
       "status": "verified",
       "sourceUrls": [
         "https://www.qiniu.com/ai/plan"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0184",
       "kind": "plan",
       "vendor": "七牛云",
       "name": "企业 Token Plan B",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
       "status": "verified",
       "sourceUrls": [
         "https://www.qiniu.com/ai/plan"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0185",
@@ -2718,7 +2843,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2731,7 +2856,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2744,7 +2869,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/lingma/billing-description"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2757,7 +2882,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2770,7 +2895,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2783,7 +2908,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2796,7 +2921,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.codebuddy.cn/pricing/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2809,7 +2934,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2822,7 +2947,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2835,7 +2960,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2848,7 +2973,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2861,7 +2986,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2874,7 +2999,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.trae.ai/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2887,7 +3012,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.dumate.cn/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2900,7 +3025,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.dumate.cn/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2913,7 +3038,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://www.dumate.cn/"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -2921,13 +3046,78 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "百度文心快码 Comate",
       "name": "个人标准版",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0259",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "个人专业版",
+      "checkedAt": "2026-12-13",
       "status": "verified",
       "sourceUrls": [
-        "https://comate.baidu.com/zh/pricing"
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0260",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "个人旗舰版",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0261",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业专业版",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0262",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业旗舰版",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0263",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业专属版",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0202",
@@ -2939,7 +3129,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130092"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2952,7 +3142,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130092"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -2960,65 +3150,70 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "阿里云百炼",
       "name": "Token Plan 个人版 Lite",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0205",
       "kind": "plan",
       "vendor": "阿里云百炼",
       "name": "Token Plan 个人版 Essential",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0206",
       "kind": "plan",
       "vendor": "阿里云百炼",
       "name": "Token Plan 个人版 Standard",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0207",
       "kind": "plan",
       "vendor": "阿里云百炼",
       "name": "Token Plan 个人版 Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0208",
       "kind": "plan",
       "vendor": "阿里云百炼",
       "name": "Token Plan 团队版（标准座席）",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
       "sourceUrls": [
-        "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0209",
@@ -3031,7 +3226,7 @@ var MAINTENANCE = {
         "https://help.aliyun.com/zh/model-studio/coding-plan",
         "https://help.aliyun.com/zh/model-studio/token-plan-overview"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3045,7 +3240,7 @@ var MAINTENANCE = {
         "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
         "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3059,7 +3254,7 @@ var MAINTENANCE = {
         "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
         "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3067,14 +3262,56 @@ var MAINTENANCE = {
       "kind": "plan",
       "vendor": "火山引擎方舟（字节）",
       "name": "方舟 Agent Plan（Small）",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-13",
+      "status": "changed",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0255",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "checkedAt": "2026-12-13",
       "status": "verified",
       "sourceUrls": [
-        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-        "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
       ],
-      "ageDays": 69,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0256",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0257",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0225",
@@ -3088,7 +3325,7 @@ var MAINTENANCE = {
         "https://freebuff.com/plans",
         "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md"
       ],
-      "ageDays": 7,
+      "ageDays": 8,
       "stale": false
     },
     {
@@ -3101,7 +3338,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://freebuff.com/plans"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -3114,7 +3351,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://freebuff.com/plans"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -3127,7 +3364,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://freebuff.com/plans"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -3140,7 +3377,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 58,
+      "ageDays": 59,
       "stale": true
     },
     {
@@ -3154,7 +3391,7 @@ var MAINTENANCE = {
         "https://docs.kimchi.dev/docs/model-apis-pricing",
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 8,
+      "ageDays": 9,
       "stale": false
     },
     {
@@ -3168,7 +3405,7 @@ var MAINTENANCE = {
         "https://docs.kimchi.dev/docs/model-apis-pricing",
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 8,
+      "ageDays": 9,
       "stale": false
     },
     {
@@ -3182,7 +3419,7 @@ var MAINTENANCE = {
         "https://docs.kimchi.dev/docs/model-apis-pricing",
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 9,
+      "ageDays": 10,
       "stale": false
     },
     {
@@ -3195,7 +3432,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3209,7 +3446,7 @@ var MAINTENANCE = {
         "https://docs.humanlayer.com/",
         "https://www.humanlayer.dev/"
       ],
-      "ageDays": 58,
+      "ageDays": 59,
       "stale": true
     },
     {
@@ -3223,7 +3460,7 @@ var MAINTENANCE = {
         "https://docs.humanlayer.com/",
         "https://www.humanlayer.dev/"
       ],
-      "ageDays": 58,
+      "ageDays": 59,
       "stale": true
     },
     {
@@ -3237,7 +3474,7 @@ var MAINTENANCE = {
         "https://docs.humanlayer.com/",
         "https://www.humanlayer.dev/"
       ],
-      "ageDays": 58,
+      "ageDays": 59,
       "stale": true
     },
     {
@@ -3250,7 +3487,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3263,7 +3500,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3276,7 +3513,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3289,7 +3526,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://dev.meta.ai/docs/muse-code/subscriptions"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3302,7 +3539,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3315,7 +3552,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3328,7 +3565,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3341,7 +3578,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3354,7 +3591,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3367,7 +3604,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing"
       ],
-      "ageDays": 60,
+      "ageDays": 61,
       "stale": true
     },
     {
@@ -3380,7 +3617,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/models/gpt-6-sol"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3393,7 +3630,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3406,7 +3643,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3419,7 +3656,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3432,7 +3669,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3446,7 +3683,7 @@ var MAINTENANCE = {
         "https://developers.openai.com/api/docs/deprecations",
         "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
       ],
-      "ageDays": 58,
+      "ageDays": 59,
       "stale": true
     },
     {
@@ -3459,7 +3696,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://ai.google.dev/gemini-api/docs/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3472,7 +3709,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 11,
+      "ageDays": 12,
       "stale": false
     },
     {
@@ -3485,7 +3722,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/guides/overview/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3498,7 +3735,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3511,7 +3748,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3524,7 +3761,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/guide/start/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3537,7 +3774,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3550,7 +3787,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3563,7 +3800,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/guides/pricing-paygo"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3576,7 +3813,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/guides/pricing-paygo"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3589,7 +3826,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-coder-next"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3602,7 +3839,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-coder-plus"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3615,7 +3852,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-coder-flash"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3628,7 +3865,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3641,7 +3878,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3654,7 +3891,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.stepfun.com/docs/zh/guides/pricing/details"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3667,7 +3904,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.stepfun.com/docs/zh/guides/pricing/details"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3680,7 +3917,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud-rd.siliconflow.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3693,7 +3930,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud-rd.siliconflow.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3706,7 +3943,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud-rd.siliconflow.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3719,7 +3956,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud-rd.siliconflow.cn/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3732,7 +3969,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3745,7 +3982,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130055"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3758,7 +3995,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://cloud.tencent.com/document/product/1823/130055"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3771,7 +4008,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -3784,7 +4021,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
       ],
-      "ageDays": 0,
+      "ageDays": 1,
       "stale": false
     },
     {
@@ -3798,7 +4035,7 @@ var MAINTENANCE = {
         "https://dev.meta.ai/docs/models",
         "https://dev.meta.ai/docs/pricing-rate-limits"
       ],
-      "ageDays": 47,
+      "ageDays": 48,
       "stale": true
     },
     {
@@ -3812,7 +4049,7 @@ var MAINTENANCE = {
         "https://dev.meta.ai/docs/models",
         "https://dev.meta.ai/docs/pricing-rate-limits"
       ],
-      "ageDays": 47,
+      "ageDays": 48,
       "stale": true
     },
     {
@@ -3825,7 +4062,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3838,7 +4075,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.claude.com/docs/en/about-claude/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3851,7 +4088,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 11,
+      "ageDays": 12,
       "stale": false
     },
     {
@@ -3864,7 +4101,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3877,7 +4114,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3890,7 +4127,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3903,7 +4140,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://developers.openai.com/api/docs/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
       "stale": false
     },
     {
@@ -3916,7 +4153,59 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://aistudio.google.com/docs/pricing.md"
       ],
-      "ageDays": 12,
+      "ageDays": 13,
+      "stale": false
+    },
+    {
+      "id": "MiniMax|MiniMax-M4",
+      "kind": "api",
+      "vendor": "MiniMax",
+      "name": "MiniMax-M4",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/pricing/overview.md"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "MiniMax|MiniMax-M3.1-Flash",
+      "kind": "api",
+      "vendor": "MiniMax",
+      "name": "MiniMax-M3.1-Flash",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/pricing/overview.md"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "月之暗面 Kimi|kimi-k3.1-pro",
+      "kind": "api",
+      "vendor": "月之暗面 Kimi",
+      "name": "kimi-k3.1-pro",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://www.kimi.com/resources/kimi-k3-1-pro-pricing"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "月之暗面 Kimi|kimi-k3.1-pro-highspeed",
+      "kind": "api",
+      "vendor": "月之暗面 Kimi",
+      "name": "kimi-k3.1-pro-highspeed",
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "sourceUrls": [
+        "https://www.kimi.com/resources/kimi-k3-1-pro-pricing"
+      ],
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -3929,7 +4218,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3942,7 +4231,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3955,7 +4244,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/guides/overview/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3968,7 +4257,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.z.ai/guides/overview/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3981,7 +4270,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/guide/start/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -3994,7 +4283,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://docs.bigmodel.cn/cn/guide/start/pricing"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -4007,7 +4296,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -4020,7 +4309,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -4033,7 +4322,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://platform.minimax.cn/docs/guides/pricing-paygo"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     },
     {
@@ -4046,7 +4335,7 @@ var MAINTENANCE = {
       "sourceUrls": [
         "https://help.aliyun.com/zh/model-studio/qwen3-coder-plus"
       ],
-      "ageDays": 69,
+      "ageDays": 70,
       "stale": true
     }
   ],
@@ -4063,7 +4352,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-10-19",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "note": "Kimchi 模型文档预告 Kimi K2.7 本日退役，仅指 Kimchi 托管入口，不推断 Moonshot API 或其他服务同步下线。",
-      "daysUntil": -54,
+      "daysUntil": -55,
       "overdue": true,
       "due": true
     },
@@ -4077,7 +4366,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-11-09",
       "source": "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
       "note": "2026-11-30 核对活动页：6 月 8 日至 11 月 8 日的首两月优惠已结束。公告常规价为 Lite 40 元、Pro 200 元。",
-      "daysUntil": -33,
+      "daysUntil": -34,
       "overdue": true,
       "due": true
     },
@@ -4091,7 +4380,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-11-12",
       "source": "https://freebuff.com/privacy-policy",
       "note": "10-13 更新页注明 11-12 生效，目前仅作未来政策预告；届时核对有效版本、广告与训练条件。",
-      "daysUntil": -30,
+      "daysUntil": -31,
       "overdue": true,
       "due": true
     },
@@ -4112,7 +4401,7 @@ var MAINTENANCE = {
         "plan-0014",
         "plan-0015"
       ],
-      "daysUntil": -20,
+      "daysUntil": -21,
       "overdue": true,
       "due": true
     },
@@ -4124,7 +4413,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-12-01",
       "source": "https://ai.google.dev/gemini-api/docs/pricing",
       "note": "2026-12-01 已核对官网：Standard 现价按该日起的 $4 / $20 / $0.20 写入，缓存 $0.20。页面仍并列写出 11 月 30 日前介绍价。Carbon 同一表格同样更新。",
-      "daysUntil": -11,
+      "daysUntil": -12,
       "overdue": true,
       "due": true
     },
@@ -4140,7 +4429,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-12-01",
       "source": "https://opencode.ai/inference/go/v1/models",
       "note": "2026-12-01 复核：文档仍写五折至 11 月 30 日，模型接口月度上限仍为 Go $30 / Plus $120 / Teams $35。未单列折扣结束后的上限，未改额度或月费。",
-      "daysUntil": -11,
+      "daysUntil": -12,
       "overdue": true,
       "due": true
     },
@@ -4156,7 +4445,7 @@ var MAINTENANCE = {
       "reviewOn": "2026-12-02",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "note": "官网预告该日停服并推荐 deepseek-v4.1-flash-1017，届时复核模型目录。",
-      "daysUntil": -10,
+      "daysUntil": -11,
       "overdue": true,
       "due": true
     },
@@ -4172,7 +4461,23 @@ var MAINTENANCE = {
       "reviewOn": "2026-12-17",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。",
-      "daysUntil": 5,
+      "daysUntil": 4,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "qianfan-dec-promo",
+      "title": "复核千帆双十二优惠及 Standard 常规月价",
+      "vendor": "百度千帆",
+      "planIds": [
+        "plan-0179",
+        "plan-0180",
+        "plan-0181"
+      ],
+      "reviewOn": "2026-12-22",
+      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "note": "核对积分制续费、首月赠额和常规价格，保留活动限制。",
+      "daysUntil": 9,
       "overdue": false,
       "due": false
     },
@@ -4196,7 +4501,36 @@ var MAINTENANCE = {
         "plan-0245",
         "plan-0246"
       ],
-      "daysUntil": 20,
+      "daysUntil": 19,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "qianfan-mini-promo",
+      "title": "核对千帆 Mini 活动到期",
+      "vendor": "百度千帆",
+      "planIds": [
+        "plan-0178"
+      ],
+      "reviewOn": "2027-01-01",
+      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "note": "确认首购与搜索赠额。",
+      "daysUntil": 19,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "qianwen-new-user",
+      "title": "复核千问个人版新客价到期",
+      "vendor": "阿里云百炼",
+      "planIds": [
+        "plan-0204",
+        "plan-0205"
+      ],
+      "reviewOn": "2027-01-01",
+      "source": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+      "note": "核实 Lite 和 Essential 折扣是否结束。",
+      "daysUntil": 19,
       "overdue": false,
       "due": false
     },
@@ -4217,12 +4551,2083 @@ var MAINTENANCE = {
         "plan-0014",
         "plan-0015"
       ],
-      "daysUntil": 110,
+      "daysUntil": 109,
       "overdue": false,
       "due": false
     }
   ],
   "changes": [
+    {
+      "changeId": "change-00e25d014b13cc65284e62ed",
+      "id": "plan-0087",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Flash Max（老用户续费）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "fields": [
+        "note",
+        "plan",
+        "renewalOnly"
+      ],
+      "before": {
+        "note": "季付 ¥1,889、年付 ¥6,666",
+        "plan": "Step Plan Flash Max",
+        "renewalOnly": null
+      },
+      "after": {
+        "note": "停止新购。原订阅按原价自动续费。到期后 15 天内可重新购买原档，赠送、活动、兑换码及退款结束的订阅除外。",
+        "plan": "Step Plan Flash Max（老用户续费）",
+        "renewalOnly": true
+      },
+      "plan": "Step Plan Flash Max（老用户续费）"
+    },
+    {
+      "changeId": "change-08737b6b0599948938e6c962",
+      "id": "plan-0252",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Build",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "fields": [
+        "annualTotal",
+        "autoRenewMonthly",
+        "cat",
+        "codingSurface",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "autoRenewMonthly": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 4690,
+        "autoRenewMonthly": 469,
+        "cat": "official",
+        "codingSurface": true,
+        "cur": "CNY",
+        "models": "MiniMax M4、MiniMax M3.1 Flash、DeepSeek V4.1 Flash、H3 Image、H3 Image Highspeed、H3 视频及声音模型",
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。",
+        "ownClient": true,
+        "plan": "M Plan Build",
+        "priceM": 469,
+        "priceY": 390.83,
+        "quota": "用量约为 Go 的 12 倍。MiniMax M4、DeepSeek V4.1 Flash 和图像、视频只消耗周额度。其他模型同时受 5 小时和周额度限制。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "MiniMax Code（网页、桌面、移动、TUI）、Claude Code、Codex CLI、Cursor、OpenCode、Grok CLI、Kilo Code、Droid、TRAE",
+        "url": "https://www.minimax.cn/m-plan",
+        "windowPeriod": "week"
+      },
+      "plan": "M Plan Build"
+    },
+    {
+      "changeId": "change-0ddf1898876101382152c6e4",
+      "id": "plan-0179",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Lite",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "首购 ¥19.9；积分换算未公布",
+        "quota": "6,600 积分/月"
+      },
+      "after": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。",
+        "quota": "11,500 积分/月（当前活动表，含加赠，结束后待核）"
+      },
+      "plan": "Token Plan Lite"
+    },
+    {
+      "changeId": "change-0f046b39064ce02fda460a1c",
+      "id": "plan-0257",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "plan": "方舟 Agent Plan（Max）",
+        "priceM": 1000,
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。部分模型与 Harness 另有日限额。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等",
+        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+        "windowPeriod": "5h"
+      },
+      "plan": "方舟 Agent Plan（Max）"
+    },
+    {
+      "changeId": "change-1c1374179ef239c842dedaf2",
+      "id": "plan-0163",
+      "kind": "plan",
+      "vendor": "月之暗面 Kimi",
+      "name": "Kimi Code Plan Max",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://www.kimi.com/help/membership/membership-pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "Kimi K3（最高 1M 上下文）、K2.8 Preview、K2.7 Code HighSpeed",
+        "note": "连续包月 ¥699/月；年付 ¥6,708/年（约 ¥559/月）；曾名'全能尊享'（10 倍 Agent 额度、Kimi Code 60 倍额度）",
+        "quota": "5 小时滚动窗口 + 月总额度（具体数值未公开）"
+      },
+      "after": {
+        "models": "Kimi K3.1 Pro、Kimi K3（两款最高 1M 上下文）、Kimi K3.1 Pro Highspeed、K2.7 Code HighSpeed、K2.8 Preview",
+        "note": "连续包月或连续包年。可使用 K3.1 Pro 高速版，消耗与标准版不同。",
+        "quota": "5 小时滚动窗口和月总额度，无周限额。Kimi Code 与会员共享额度，具体请求数未公布。"
+      },
+      "plan": "Kimi Code Plan Max"
+    },
+    {
+      "changeId": "change-1ea4c95ce58412e83b0ea063",
+      "id": "plan-0263",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业专属版",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "annualTotal": 2500,
+        "cat": "team",
+        "cur": "CNY",
+        "models": "具体模型清单未核实",
+        "note": "仅列年付，100 人起购。增量包另计。",
+        "plan": "企业专属版",
+        "priceY": 208.33,
+        "quota": "每人每月 ¥72 智能体请求券，支持模型私有化部署。",
+        "region": "cn",
+        "seat": true,
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      },
+      "plan": "企业专属版"
+    },
+    {
+      "changeId": "change-277fe6013a6495f636669090",
+      "id": "plan-0045",
+      "kind": "plan",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Pro 预付包",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://r4.codes/"
+      ],
+      "fields": [
+        "availability",
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "availability": "sold-out",
+        "models": "同 Starter",
+        "note": "2026-10-04 官网 Code Pro 标为 Sold out，仅提供候补名单；一次性 $20 预付含 $120 额度、30 天有效、最高 6 并发。",
+        "quota": "一次性 $20 预付含 $120 可用额度（6 倍面值），30 天有效；最高 6 并发"
+      },
+      "after": {
+        "availability": null,
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        "quota": "一次性 $20 预付含 $20 额度，30 天有效，最高 6 并发。"
+      },
+      "plan": "Code Pro 预付包"
+    },
+    {
+      "changeId": "change-33193988d56f265caca433ac",
+      "id": "plan-0260",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "个人旗舰版",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "annualTotal": 3360,
+        "cat": "tool",
+        "cur": "CNY",
+        "models": "具体模型清单未核实",
+        "note": "季付 ¥840。增量包另计。",
+        "plan": "个人旗舰版",
+        "priceM": 280,
+        "priceY": 280,
+        "quota": "每月 100,000 积分，用尽后自动切换 Auto-Free，每小时 500k tokens。",
+        "region": "cn",
+        "seat": false,
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      },
+      "plan": "个人旗舰版"
+    },
+    {
+      "changeId": "change-390fd0bae6b4c7a899afe87b",
+      "id": "plan-0086",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Flash Pro",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "季付 ¥539、年付 ¥1,860"
+      },
+      "after": {
+        "note": "季付 ¥539、年付 ¥1,860。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。"
+      },
+      "plan": "Step Plan Flash Pro"
+    },
+    {
+      "changeId": "change-3937308c16829796fe6530c6",
+      "id": "plan-0016",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Plus",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://antigravity.google/docs/plans/",
+        "https://one.google.com/about/google-ai-plans/"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Gemini 应用、Search AI 功能"
+      },
+      "after": {
+        "tools": "Gemini 应用、Search AI 功能。Antigravity 仅沿用免费档基础周额度。"
+      },
+      "plan": "Google AI Plus"
+    },
+    {
+      "changeId": "change-39af93ce8dd37391afdf7bb7",
+      "id": "plan-0044",
+      "kind": "plan",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Lite 预付包",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://r4.codes/"
+      ],
+      "fields": [
+        "availability",
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "availability": "sold-out",
+        "models": "同 Starter（Kimi K3、GLM 5.3、DeepSeek V4 系列等）",
+        "note": "2026-10-04 官网名称 Code Lite，标为 Sold out，仅提供候补名单；一次性 $10 预付含 $60 额度、30 天有效、最高 6 并发。",
+        "quota": "一次性 $10 预付含 $60 可用额度（6 倍面值），30 天有效；最高 6 并发"
+      },
+      "after": {
+        "availability": null,
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        "quota": "一次性 $10 预付含 $10 额度，30 天有效，最高 6 并发。"
+      },
+      "plan": "Code Lite 预付包"
+    },
+    {
+      "changeId": "change-3b87d8902f5c45a1a8075de8",
+      "id": "MiniMax|MiniMax-M3.1-Flash",
+      "kind": "api",
+      "vendor": "MiniMax",
+      "name": "MiniMax-M3.1-Flash",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/pricing/overview.md"
+      ],
+      "fields": [
+        "apiCache",
+        "cur",
+        "inCNY",
+        "label",
+        "model",
+        "note",
+        "outCNY",
+        "region",
+        "url"
+      ],
+      "before": {
+        "apiCache": null,
+        "cur": null,
+        "inCNY": null,
+        "label": null,
+        "model": null,
+        "note": null,
+        "outCNY": null,
+        "region": null,
+        "url": null
+      },
+      "after": {
+        "apiCache": 0.1,
+        "cur": "CNY",
+        "inCNY": 1,
+        "label": "MiniMax M3.1 Flash",
+        "model": "MiniMax-M3.1-Flash",
+        "note": "中国站实时 API，缓存单价指缓存读取。",
+        "outCNY": 4,
+        "region": "cn",
+        "url": "https://platform.minimax.cn/docs/pricing/overview.md"
+      },
+      "model": "MiniMax-M3.1-Flash"
+    },
+    {
+      "changeId": "change-4302d7e761e3bd33a89fe64b",
+      "id": "plan-0207",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Pro",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
+      ],
+      "fields": [
+        "note",
+        "priceM",
+        "quota"
+      ],
+      "before": {
+        "note": "限时价（原 ¥600）；附赠 AgentStudio 权益",
+        "priceM": 499,
+        "quota": "180,000 Credits/月；6–8 个并发 Agent"
+      },
+      "after": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。",
+        "priceM": 312,
+        "quota": "200,000 Credits/订阅月，6–8 个并发 Agent。"
+      },
+      "plan": "Token Plan 个人版 Pro"
+    },
+    {
+      "changeId": "change-4545d382be3331a7d3923ad3",
+      "id": "plan-0265",
+      "kind": "plan",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Titan 预付包",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://r4.codes/"
+      ],
+      "fields": [
+        "billingUnit",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "billingUnit": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "billingUnit": "one-time",
+        "cat": "tool",
+        "cur": "USD",
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        "plan": "Code Titan 预付包",
+        "priceM": 200,
+        "quota": "一次性 $200 预付含 $200 额度，30 天有效，最高 16 并发。",
+        "region": "cn",
+        "seat": false,
+        "tools": "单一端点 api.r4.codes/v1 同时支持 OpenAI/Anthropic 协议；可接 Claude Code、Codex 等",
+        "url": "https://r4.codes/"
+      },
+      "plan": "Code Titan 预付包"
+    },
+    {
+      "changeId": "change-4612fd8c2e7e0fc9437d7990",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "modelIncludes"
+      ],
+      "before": {
+        "modelIncludes": [
+          "MiniMax M4",
+          "Kimi K3.1 Pro"
+        ]
+      },
+      "after": {
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "Kimi K2.8 Preview",
+          "GLM-5.4",
+          "GLM-5.3",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash",
+          "DeepSeek-V4-Pro"
+        ]
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
+      "changeId": "change-4dc261d48b8ca3bd201ae437",
+      "id": "plan-0206",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Standard",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "限时价（原 ¥180）；附赠 AgentStudio 权益",
+        "quota": "45,000 Credits/月；3–4 个并发 Agent"
+      },
+      "after": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。",
+        "quota": "80,000 Credits/订阅月，3–4 个并发 Agent。"
+      },
+      "plan": "Token Plan 个人版 Standard"
+    },
+    {
+      "changeId": "change-4ed347004c3ea48d2058fc39",
+      "id": "plan-0017",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Pro",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing/"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Gemini 应用、Google Antigravity 和 Google AI Studio 可用 Gemini 4 Neon。",
+        "note": "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；Gemini 4 Argon 只在 Gemini 应用与搜索 AI 模式中提供，Antigravity 与 API 不含。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。"
+      },
+      "after": {
+        "models": "Gemini 应用和 AI Studio 可用 Gemini 4 Neon。付费 Pro 在 Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
+        "note": "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；普通 Pro 试用的模型和额度可能受限。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。"
+      },
+      "plan": "Google AI Pro"
+    },
+    {
+      "changeId": "change-4f26bab813c0f404ce29b725",
+      "id": "plan-0253",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Scale",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "fields": [
+        "annualTotal",
+        "autoRenewMonthly",
+        "cat",
+        "codingSurface",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "autoRenewMonthly": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 12990,
+        "autoRenewMonthly": 1299,
+        "cat": "official",
+        "codingSurface": true,
+        "cur": "CNY",
+        "models": "MiniMax M4、MiniMax M3.1 Flash、DeepSeek V4.1 Flash、H3 Image、H3 Image Highspeed、H3 视频及声音模型",
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。",
+        "ownClient": true,
+        "plan": "M Plan Scale",
+        "priceM": 1299,
+        "priceY": 1082.5,
+        "quota": "用量约为 Go 的 33 倍。所有模型仅受周额度限制。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "MiniMax Code（网页、桌面、移动、TUI）、Claude Code、Codex CLI、Cursor、OpenCode、Grok CLI、Kilo Code、Droid、TRAE",
+        "url": "https://www.minimax.cn/m-plan",
+        "windowPeriod": "week"
+      },
+      "plan": "M Plan Scale"
+    },
+    {
+      "changeId": "change-5027944386bfc98d31ed9381",
+      "id": "plan-0255",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "plan": "方舟 Agent Plan（Medium）",
+        "priceM": 200,
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。部分模型与 Harness 另有日限额。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等",
+        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+        "windowPeriod": "5h"
+      },
+      "plan": "方舟 Agent Plan（Medium）"
+    },
+    {
+      "changeId": "change-5200df04601c51e7e845b583",
+      "id": "plan-0162",
+      "kind": "plan",
+      "vendor": "月之暗面 Kimi",
+      "name": "Kimi Code Plan Pro",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://www.kimi.com/help/membership/membership-pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "Kimi K3（最高 1M 上下文）/ K3-256K、K2.8 Preview、K2.7 Code HighSpeed",
+        "note": "连续包月 ¥199/月；年付 ¥1,908/年（约 ¥159/月）",
+        "quota": "5 小时滚动窗口 + 月总额度（具体数值未公开）"
+      },
+      "after": {
+        "models": "Kimi K3.1 Pro、Kimi K3（两款最高 1M 上下文）、Kimi K3.1 Pro Highspeed、K2.7 Code HighSpeed、K2.8 Preview",
+        "note": "连续包月或连续包年。可使用 K3.1 Pro 高速版，消耗与标准版不同。",
+        "quota": "5 小时滚动窗口和月总额度，无周限额。Kimi Code 与会员共享额度，具体请求数未公布。"
+      },
+      "plan": "Kimi Code Plan Pro"
+    },
+    {
+      "changeId": "change-52bf332ee2657f37885434b9",
+      "id": "plan-0085",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Flash Plus",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "季付 ¥269、年付 ¥936"
+      },
+      "after": {
+        "note": "季付 ¥269、年付 ¥936。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。"
+      },
+      "plan": "Step Plan Flash Plus"
+    },
+    {
+      "changeId": "change-53c705c2952518f375fc58c5",
+      "id": "plan-0182",
+      "kind": "plan",
+      "vendor": "七牛云",
+      "name": "企业 Token Plan S",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://www.qiniu.com/ai/plan"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "成交价 ¥2,999（划线原价 ¥4,284，7 折）。未用完不结转。闲时 18:00–次日 08:00 对 DeepSeek-V4 系列与 GLM-5.3 按 ×0.3。部分模型另有额外倍率，只在订阅页标注"
+      },
+      "after": {
+        "note": "原价 ¥2,999/月，企业认证优惠价 ¥1,999/月。未用完不结转。闲时 18:00–次日 08:00 对 DeepSeek-V4 系列与 GLM-5.3 按 ×0.3。部分模型另有额外倍率，只在订阅页标注"
+      },
+      "plan": "企业 Token Plan S"
+    },
+    {
+      "changeId": "change-5cb949b62b57eac762a38521",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note",
+        "quota",
+        "quotaSharing",
+        "tools",
+        "windowPeriod"
+      ],
+      "before": {
+        "modelIncludes": [
+          "Doubao-Seed",
+          "GLM-5.3",
+          "Flash",
+          "DeepSeek-V4",
+          "MiniMax-M3",
+          "Kimi-K2.7-Code",
+          "Kimi-K2.8-Preview"
+        ],
+        "models": "Doubao-Seed 系列、GLM-5.3/Flash、DeepSeek-V4/Flash、MiniMax-M3、Kimi-K2.7-Code/K2.8-Preview（Small 不支持 Kimi-K3）",
+        "note": "官网常规价 ¥40/月；Small 不支持 Kimi-K3 或视频生成；文本/向量模型限用于支持的 AI 工具，5 小时/周/月额度共享。",
+        "quota": "AFP 积分制（扩展图像/视频/语音/联网搜索及 Harness 消耗）；Small ¥40 / Medium ¥200 / Large ¥500 / Max ¥1,000 四档",
+        "quotaSharing": null,
+        "tools": "Claude Code、Cursor、Cline、Codex CLI、OpenClaw、TRAE 等",
+        "windowPeriod": null
+      },
+      "after": {
+        "modelIncludes": [
+          "MiniMax M4",
+          "Kimi K3.1 Pro"
+        ],
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。部分模型与 Harness 另有日限额。",
+        "quotaSharing": "shared",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等",
+        "windowPeriod": "5h"
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
+      "changeId": "change-6179361f33397235540305a5",
+      "id": "plan-0208",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（标准座席）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "同个人版（文本/图像/视频/语音统一 Credits 抵扣）",
+        "note": "限时价（标准座席原 ¥198）；承诺不使用数据训练模型；个人版与团队版可同时购买、独立计费",
+        "quota": "标准座席 25,000 Credits/座席/月；高级座席 ¥550（100,000 Credits）；尊享座席 ¥1,398（250,000 Credits）；共享用量包 ¥5,000/月=625,000 Credits"
+      },
+      "after": {
+        "models": "Auto、Qwen4-Max、GLM-5.4、DeepSeek-V4.1-Flash、Kimi K3.1 Pro 等，文本、图像、视频、语音统一抵扣 Credits。",
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。",
+        "quota": "标准座席 ¥150/月含 25,000 Credits，高级 ¥550 含 100,000，尊享 ¥1,298 含 250,000。"
+      },
+      "plan": "Token Plan 团队版（标准座席）"
+    },
+    {
+      "changeId": "change-64935807eb69c9a1b13c71c3",
+      "id": "plan-0261",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业专业版",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "annualTotal": 1500,
+        "cat": "team",
+        "cur": "CNY",
+        "models": "具体模型清单未核实",
+        "note": "1 人起购，每人季付 ¥450。增量包另计。",
+        "plan": "企业专业版",
+        "priceM": 150,
+        "priceY": 125,
+        "quota": "每人每月 ¥72 智能体请求券，用尽后切换 Auto-Free。",
+        "region": "cn",
+        "seat": true,
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      },
+      "plan": "企业专业版"
+    },
+    {
+      "changeId": "change-6c102ddd13b3f23ef2ee3bc3",
+      "id": "plan-0250",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Go",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "fields": [
+        "annualTotal",
+        "autoRenewMonthly",
+        "cat",
+        "codingSurface",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "autoRenewMonthly": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 490,
+        "autoRenewMonthly": 49,
+        "cat": "official",
+        "codingSurface": true,
+        "cur": "CNY",
+        "models": "MiniMax M4、MiniMax M3.1 Flash、DeepSeek V4.1 Flash、H3 Image及声音模型",
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。不含视频生成。",
+        "ownClient": true,
+        "plan": "M Plan Go",
+        "priceM": 49,
+        "priceY": 40.83,
+        "quota": "MiniMax M4、DeepSeek V4.1 Flash 和图像只消耗周额度。其他模型同时受 5 小时和周额度限制。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "MiniMax Code（网页、桌面、移动、TUI）、Claude Code、Codex CLI、Cursor、OpenCode、Grok CLI、Kilo Code、Droid、TRAE",
+        "url": "https://www.minimax.cn/m-plan",
+        "windowPeriod": "week"
+      },
+      "plan": "M Plan Go"
+    },
+    {
+      "changeId": "change-6ecf8ec5fc6ee3100fdbef24",
+      "id": "plan-0084",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Flash Mini（老用户续费）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "plan",
+        "renewalOnly",
+        "tools"
+      ],
+      "before": {
+        "models": "step-5-preview、step-3.7-flash、step-3.5-flash(-2603)、step-router 智能路由",
+        "note": "季付 ¥129、年付 ¥456；不受 RPM/TPM 阶梯限速约束",
+        "plan": "Step Plan Flash Mini",
+        "renewalOnly": null,
+        "tools": "适配主流 agent 框架"
+      },
+      "after": {
+        "models": "Step 5、Step 5 Preview、Step 3.7 Flash、Step 3.5 Flash、Step Router 等",
+        "note": "停止新购。原订阅按原价自动续费。到期后 15 天内可重新购买原档，赠送、活动、兑换码及退款结束的订阅除外。",
+        "plan": "Step Plan Flash Mini（老用户续费）",
+        "renewalOnly": true,
+        "tools": "Claude Code、OpenClaw 等"
+      },
+      "plan": "Step Plan Flash Mini（老用户续费）"
+    },
+    {
+      "changeId": "change-6ef37423a28a42b90f0026e9",
+      "id": "plan-0028",
+      "kind": "plan",
+      "vendor": "Mistral",
+      "name": "Mistral Vibe Free",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://mistral.ai/pricing/"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "受限编码会话（Vibe）；含 $10/月 API credits"
+      },
+      "after": {
+        "quota": "免费使用有限的 Vibe 编码会话，具体次数未公布。"
+      },
+      "plan": "Mistral Vibe Free"
+    },
+    {
+      "changeId": "change-72302a7b299156773098a5fa",
+      "id": "plan-0165",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Max（老用户续费）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Explore、Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。"
+      },
+      "after": {
+        "models": "文本 MiniMax M4、MiniMax M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Explore、Build 或 Scale，升级后不能切回。"
+      },
+      "plan": "Token Plan Max（老用户续费）"
+    },
+    {
+      "changeId": "change-73634e0023ad1f9354db1ab3",
+      "id": "plan-0166",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Ultra（老用户续费）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。"
+      },
+      "after": {
+        "models": "文本 MiniMax M4、MiniMax M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Build 或 Scale，升级后不能切回。"
+      },
+      "plan": "Token Plan Ultra（老用户续费）"
+    },
+    {
+      "changeId": "change-762bbe90572694a0778c19de",
+      "id": "plan-0243",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Antigravity Free",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing/"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Gemini 3.8 Flash。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束"
+      },
+      "after": {
+        "models": "Gemini 4 Hydrogen。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束"
+      },
+      "plan": "Antigravity Free"
+    },
+    {
+      "changeId": "change-7a40d3618e1422602bde81c9",
+      "id": "plan-0181",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Max",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "首购 ¥299.9；积分换算未公布"
+      },
+      "after": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。"
+      },
+      "plan": "Token Plan Max"
+    },
+    {
+      "changeId": "change-7d71282362414d71272f3090",
+      "id": "plan-0018",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Ultra（5x）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://antigravity.google/blog/changes-to-antigravity-plans/",
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing/",
+        "https://one.google.com/about/google-ai-plans/"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "约 5× Pro 限额；更高 AI Studio / Antigravity / Jules 限额"
+      },
+      "after": {
+        "quota": "Gemini 使用上限为 Pro 的 5 倍。Antigravity 每 5 小时刷新并设周上限，非 Gemini 模型单独限流。"
+      },
+      "plan": "Google AI Ultra（5x）"
+    },
+    {
+      "changeId": "change-8ae7dc9d31ed6da29d601d54",
+      "id": "plan-0018",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Ultra（5x）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing/"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Gemini 4 Carbon（Gemini 应用与 Search AI Mode）；Google AI Studio 与 Antigravity 可用 Gemini 4 Neon。"
+      },
+      "after": {
+        "models": "Gemini 4 Carbon（Gemini 应用与 Search AI Mode），Google AI Studio 可用 Gemini 4 Neon。Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。"
+      },
+      "plan": "Google AI Ultra（5x）"
+    },
+    {
+      "changeId": "change-8d83dbe1e917eea0efdfb378",
+      "id": "plan-0262",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业旗舰版",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "annualTotal": 3998,
+        "cat": "team",
+        "cur": "CNY",
+        "models": "具体模型清单未核实",
+        "note": "1 人起购，每人季付 ¥1,074。增量包另计。",
+        "plan": "企业旗舰版",
+        "priceM": 358,
+        "priceY": 333.17,
+        "quota": "每人每月 ¥283 智能体请求券，用尽后切换 Auto-Free。",
+        "region": "cn",
+        "seat": true,
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      },
+      "plan": "企业旗舰版"
+    },
+    {
+      "changeId": "change-9692a9442a5483a9f8523dce",
+      "id": "月之暗面 Kimi|kimi-k3.1-pro",
+      "kind": "api",
+      "vendor": "月之暗面 Kimi",
+      "name": "kimi-k3.1-pro",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://www.kimi.com/resources/kimi-k3-1-pro-pricing"
+      ],
+      "fields": [
+        "apiCache",
+        "cur",
+        "inCNY",
+        "label",
+        "model",
+        "note",
+        "outCNY",
+        "region",
+        "url"
+      ],
+      "before": {
+        "apiCache": null,
+        "cur": null,
+        "inCNY": null,
+        "label": null,
+        "model": null,
+        "note": null,
+        "outCNY": null,
+        "region": null,
+        "url": null
+      },
+      "after": {
+        "apiCache": 1.3,
+        "cur": "CNY",
+        "inCNY": 13,
+        "label": "Kimi K3.1 Pro",
+        "model": "kimi-k3.1-pro",
+        "note": "缓存写入另计，5 分钟 ¥13、1 小时 ¥26。与 Kimi Code 会员分开。",
+        "outCNY": 68,
+        "region": "cn",
+        "url": "https://www.kimi.com/resources/kimi-k3-1-pro-pricing"
+      },
+      "model": "kimi-k3.1-pro"
+    },
+    {
+      "changeId": "change-9e1d797eadc83cf6cae4b732",
+      "id": "plan-0164",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "Token Plan Plus（老用户续费）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Go、Explore、Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。"
+      },
+      "after": {
+        "models": "文本 MiniMax M4、MiniMax M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        "note": "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Go、Explore、Build 或 Scale，升级后不能切回。"
+      },
+      "plan": "Token Plan Plus（老用户续费）"
+    },
+    {
+      "changeId": "change-a4d02b42a455b1bab2f33bbc",
+      "id": "月之暗面 Kimi|kimi-k3.1-pro-highspeed",
+      "kind": "api",
+      "vendor": "月之暗面 Kimi",
+      "name": "kimi-k3.1-pro-highspeed",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://www.kimi.com/resources/kimi-k3-1-pro-pricing"
+      ],
+      "fields": [
+        "apiCache",
+        "cur",
+        "inCNY",
+        "label",
+        "model",
+        "note",
+        "outCNY",
+        "region",
+        "url"
+      ],
+      "before": {
+        "apiCache": null,
+        "cur": null,
+        "inCNY": null,
+        "label": null,
+        "model": null,
+        "note": null,
+        "outCNY": null,
+        "region": null,
+        "url": null
+      },
+      "after": {
+        "apiCache": 1.3,
+        "cur": "CNY",
+        "inCNY": 26,
+        "label": "Kimi K3.1 Pro Highspeed",
+        "model": "kimi-k3.1-pro-highspeed",
+        "note": "缓存写入另计，5 分钟 ¥26、1 小时 ¥52。高速版命中价与标准版相同。",
+        "outCNY": 136,
+        "region": "cn",
+        "url": "https://www.kimi.com/resources/kimi-k3-1-pro-pricing"
+      },
+      "model": "kimi-k3.1-pro-highspeed"
+    },
+    {
+      "changeId": "change-abab2c6248853751f2052461",
+      "id": "plan-0251",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Explore",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://www.minimax.cn/m-plan"
+      ],
+      "fields": [
+        "annualTotal",
+        "autoRenewMonthly",
+        "cat",
+        "codingSurface",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "autoRenewMonthly": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 1190,
+        "autoRenewMonthly": 119,
+        "cat": "official",
+        "codingSurface": true,
+        "cur": "CNY",
+        "models": "MiniMax M4、MiniMax M3.1 Flash、DeepSeek V4.1 Flash、H3 Image、H3 Image Highspeed、H3 视频及声音模型",
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。",
+        "ownClient": true,
+        "plan": "M Plan Explore",
+        "priceM": 119,
+        "priceY": 99.17,
+        "quota": "用量约为 Go 的 3 倍。MiniMax M4、DeepSeek V4.1 Flash 和图像、视频只消耗周额度。其他模型同时受 5 小时和周额度限制。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "MiniMax Code（网页、桌面、移动、TUI）、Claude Code、Codex CLI、Cursor、OpenCode、Grok CLI、Kilo Code、Droid、TRAE",
+        "url": "https://www.minimax.cn/m-plan",
+        "windowPeriod": "week"
+      },
+      "plan": "M Plan Explore"
+    },
+    {
+      "changeId": "change-b5fbbfddb0f51066637478d2",
+      "id": "plan-0043",
+      "kind": "plan",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Max 预付包",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://r4.codes/"
+      ],
+      "fields": [
+        "availability",
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "availability": "sold-out",
+        "models": "Kimi K3、GLM 5.3/5.3-Flash、DeepSeek V4.1 Flash（-50% 促销档）、Step 5 Preview、U2 Flash（-90%）等纯开源模型",
+        "note": "2026-10-04 官网 Code Max 标为 Sold out，仅提供候补名单；一次性 $50 预付含 $300 额度、30 天有效、最高 8 并发，不是自动月续订。",
+        "quota": "一次性 $50 预付含 $300 可用额度（6 倍面值），30 天有效；最高 8 并发（各档中最高）"
+      },
+      "after": {
+        "availability": null,
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        "quota": "一次性 $50 预付含 $50 额度，30 天有效，最高 8 并发。"
+      },
+      "plan": "Code Max 预付包"
+    },
+    {
+      "changeId": "change-b9c6210e035b66c339127956",
+      "id": "plan-0258",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Max",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+        "https://platform.stepfun.com/docs/zh/step-plan/overview",
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 4266,
+        "cat": "official",
+        "cur": "CNY",
+        "models": "Step 5、Step 5 Preview、Step 3.7 Flash、Step 3.5 Flash、Step Router 等",
+        "note": "季付 ¥1,129，年付 ¥4,266。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。",
+        "plan": "Step Plan Max",
+        "priceM": 399,
+        "priceY": 355.5,
+        "quota": "每月 20,000M Credit，月末清零。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "Claude Code、OpenClaw 等",
+        "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+        "windowPeriod": "month"
+      },
+      "plan": "Step Plan Max"
+    },
+    {
+      "changeId": "change-ba10ab953cc7461411962158",
+      "id": "plan-0264",
+      "kind": "plan",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Ultra 预付包",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://r4.codes/"
+      ],
+      "fields": [
+        "billingUnit",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "billingUnit": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "billingUnit": "one-time",
+        "cat": "tool",
+        "cur": "USD",
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        "plan": "Code Ultra 预付包",
+        "priceM": 100,
+        "quota": "一次性 $100 预付含 $100 额度，30 天有效，最高 12 并发。",
+        "region": "cn",
+        "seat": false,
+        "tools": "单一端点 api.r4.codes/v1 同时支持 OpenAI/Anthropic 协议；可接 Claude Code、Codex 等",
+        "url": "https://r4.codes/"
+      },
+      "plan": "Code Ultra 预付包"
+    },
+    {
+      "changeId": "change-ba3e36ba593f1240674f92d5",
+      "id": "plan-0180",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Pro",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "首购 ¥99.9；积分换算未公布"
+      },
+      "after": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。"
+      },
+      "plan": "Token Plan Pro"
+    },
+    {
+      "changeId": "change-bc47537bfc94307c9f77b88c",
+      "id": "plan-0204",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Lite",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota",
+        "tools"
+      ],
+      "before": {
+        "models": "qwen3.8-max/flash、DeepSeek-V4、GLM-5.3 及图像/语音/视频共 20 款；内置联网搜索、代码解释器",
+        "note": "限时价（原 ¥60）；仅华北 2（北京）地域、限个人版交互式使用；额度不结转；可加购 ¥100/20,000 Credits（最多 5 个）",
+        "quota": "11,500 Credits/月（订阅日起30天月限额，用尽暂停、余量不结转）；1–2 个并发 Agent",
+        "tools": "Claude Code、Cursor、Qwen Code、Codex、Qoder、Qoder CN、OpenClaw"
+      },
+      "after": {
+        "models": "Auto、Qwen4-Max、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、GLM-5.4、GLM-5.3 等，另含图像、语音和视频模型。",
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。",
+        "quota": "20,000 Credits/订阅月，1–2 个并发 Agent。",
+        "tools": "Claude Code、Cursor、Qwen Code、Codex、Qoder、Qoder CN、OpenClaw、OpenCode、DeepSeek Harness（DSH）、WorkBuddy"
+      },
+      "plan": "Token Plan 个人版 Lite"
+    },
+    {
+      "changeId": "change-bd9720caf9573f4b29b2667e",
+      "id": "plan-0019",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Ultra（20x）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://antigravity.google/blog/changes-to-antigravity-plans/",
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/pricing/",
+        "https://one.google.com/about/google-ai-plans/"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "最高 20× 限额"
+      },
+      "after": {
+        "quota": "Gemini 使用上限为 Pro 的 20 倍。Antigravity 每 5 小时刷新并设周上限，非 Gemini 模型单独限流。"
+      },
+      "plan": "Google AI Ultra（20x）"
+    },
+    {
+      "changeId": "change-d036df2f940e18733fe41562",
+      "id": "plan-0161",
+      "kind": "plan",
+      "vendor": "月之暗面 Kimi",
+      "name": "Kimi Code Plan Plus",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://www.kimi.com/help/membership/membership-pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "Kimi K3 / K3-256K、K2.8 Preview、K2.7 Code HighSpeed",
+        "note": "¥99 为连续包月价；年付 ¥948/年（约 ¥79/月）；三档均可用旗舰 K3；附赠 Kimi 会员权益",
+        "quota": "5 小时滚动窗口 + 月总额度（不设周额度；具体积分/prompts 数值未公开）"
+      },
+      "after": {
+        "models": "Kimi K3.1 Pro、Kimi K3、K2.8 Preview",
+        "note": "连续包月或连续包年。1M 上下文和高速版从 Pro 档起开放。",
+        "quota": "5 小时滚动窗口和月总额度，无周限额。Kimi Code 与会员共享额度，具体请求数未公布。"
+      },
+      "plan": "Kimi Code Plan Plus"
+    },
+    {
+      "changeId": "change-d6538ed2d5ddd76e522dbc3f",
+      "id": "plan-0210",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Lite",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-ai-deepseek-harness?lang=zh"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi"
+      },
+      "after": {
+        "tools": "Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi、DeepSeek Harness（DSH）"
+      },
+      "plan": "方舟 Coding Plan Lite"
+    },
+    {
+      "changeId": "change-e06df028285ac5aeb1b7cd00",
+      "id": "plan-0178",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Mini",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "标价为续费价。首购 ¥4.9；活动期首次续费 6 折。积分与 token 的换算未在页面公布"
+      },
+      "after": {
+        "note": "截至 2026-12-31 23:59 特惠 ¥4.9，另赠 1,000 次百度 AI 搜索，套餐须在 2027-01-31 前失效。"
+      },
+      "plan": "Token Plan Mini"
+    },
+    {
+      "changeId": "change-e16c0a67651c00f3ce180aac",
+      "id": "plan-0256",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "plan": "方舟 Agent Plan（Large）",
+        "priceM": 500,
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。部分模型与 Harness 另有日限额。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等",
+        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+        "windowPeriod": "5h"
+      },
+      "plan": "方舟 Agent Plan（Large）"
+    },
+    {
+      "changeId": "change-f2aad85f93d2d2119512852c",
+      "id": "plan-0201",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "个人标准版",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "2026-07-15 百度智能云定价文档：个人标准版仍免费。专业版 ¥100/月、旗舰版 ¥299/月。产品站 comate.baidu.com",
+        "quota": "智能补全免费；首次赠智能体请求券 ¥10"
+      },
+      "after": {
+        "note": "付费会员另有积分月池，个人积分增量包单独购买。",
+        "quota": "智能补全免费，首次赠 5,000 积分，7 天有效。"
+      },
+      "plan": "个人标准版"
+    },
+    {
+      "changeId": "change-f60586d2009974ff8d5d61da",
+      "id": "MiniMax|MiniMax-M4",
+      "kind": "api",
+      "vendor": "MiniMax",
+      "name": "MiniMax-M4",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.minimax.cn/docs/pricing/overview.md"
+      ],
+      "fields": [
+        "apiCache",
+        "cur",
+        "inCNY",
+        "label",
+        "model",
+        "note",
+        "outCNY",
+        "region",
+        "url"
+      ],
+      "before": {
+        "apiCache": null,
+        "cur": null,
+        "inCNY": null,
+        "label": null,
+        "model": null,
+        "note": null,
+        "outCNY": null,
+        "region": null,
+        "url": null
+      },
+      "after": {
+        "apiCache": 0.3,
+        "cur": "CNY",
+        "inCNY": 5,
+        "label": "MiniMax M4",
+        "model": "MiniMax-M4",
+        "note": "中国站实时 API，缓存单价指缓存读取。M Plan 订阅另计。",
+        "outCNY": 20,
+        "region": "cn",
+        "url": "https://platform.minimax.cn/docs/pricing/overview.md"
+      },
+      "model": "MiniMax-M4"
+    },
+    {
+      "changeId": "change-fc08a9e1be9b31d0956121a4",
+      "id": "plan-0259",
+      "kind": "plan",
+      "vendor": "百度文心快码 Comate",
+      "name": "个人专业版",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "annualTotal": 840,
+        "cat": "tool",
+        "cur": "CNY",
+        "models": "具体模型清单未核实",
+        "note": "季付 ¥210。增量包另计。",
+        "plan": "个人专业版",
+        "priceM": 70,
+        "priceY": 70,
+        "quota": "每月 25,000 积分，用尽后自动切换 Auto-Free，每小时 150k tokens。",
+        "region": "cn",
+        "seat": false,
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a"
+      },
+      "plan": "个人专业版"
+    },
+    {
+      "changeId": "change-fc823dfe6320aecdee041493",
+      "id": "plan-0205",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Essential",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "限时价（原 ¥120）",
+        "quota": "25,500 Credits/月；2–3 个并发 Agent"
+      },
+      "after": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。",
+        "quota": "45,000 Credits/订阅月，2–3 个并发 Agent。"
+      },
+      "plan": "Token Plan 个人版 Essential"
+    },
+    {
+      "changeId": "change-ff014fe9d415acf4ce144482",
+      "id": "plan-0254",
+      "kind": "plan",
+      "vendor": "月之暗面 Kimi",
+      "name": "Kimi Code Plan Ultra",
+      "checkedAt": "2026-12-13",
+      "sourceUrls": [
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://www.kimi.com/help/membership/membership-pricing"
+      ],
+      "fields": [
+        "annualTotal",
+        "autoRenewMonthly",
+        "cat",
+        "codingSurface",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "autoRenewMonthly": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 13428,
+        "autoRenewMonthly": 1399,
+        "cat": "official",
+        "codingSurface": true,
+        "cur": "CNY",
+        "models": "Kimi K3.1 Pro、Kimi K3（两款最高 1M 上下文）、Kimi K3.1 Pro Highspeed、K2.7 Code HighSpeed、K2.8 Preview",
+        "note": "连续包月或连续包年。可使用 K3.1 Pro 高速版，消耗与标准版不同。",
+        "ownClient": true,
+        "plan": "Kimi Code Plan Ultra",
+        "priceM": 1399,
+        "priceY": 1119,
+        "quota": "5 小时滚动窗口和月总额度，无周限额。Kimi Code 与会员共享额度，具体请求数未公布。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": false,
+        "tools": "Kimi Desktop、Kimi CLI、Kimi Code for VS Code、Claude Code、OpenCode、Codex、Hermes Agent",
+        "url": "https://www.kimi.com/code",
+        "windowPeriod": "5h"
+      },
+      "plan": "Kimi Code Plan Ultra"
+    },
     {
       "changeId": "change-01a5c7e2e4c4fb2adbdd7dcd",
       "id": "plan-0012",
@@ -12893,7 +15298,7 @@ var MAINTENANCE = {
     {
       "vendor": "Google",
       "path": "feeds/google-ce770667.xml",
-      "changes": 31
+      "changes": 37
     },
     {
       "vendor": "HumanLayer",
@@ -12928,12 +15333,12 @@ var MAINTENANCE = {
     {
       "vendor": "MiniMax",
       "path": "feeds/minimax-b248f2e0.xml",
-      "changes": 9
+      "changes": 18
     },
     {
       "vendor": "Mistral",
       "path": "feeds/mistral-0cb39762.xml",
-      "changes": 1
+      "changes": 2
     },
     {
       "vendor": "OpenAI",
@@ -12963,7 +15368,7 @@ var MAINTENANCE = {
     {
       "vendor": "R4 Coder（r4.codes）",
       "path": "feeds/r4-coder-r4-codes-b621de55.xml",
-      "changes": 0
+      "changes": 5
     },
     {
       "vendor": "Replit",
@@ -13008,7 +15413,7 @@ var MAINTENANCE = {
     {
       "vendor": "七牛云",
       "path": "feeds/vendor-df8045b4.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "华为云",
@@ -13038,12 +15443,12 @@ var MAINTENANCE = {
     {
       "vendor": "月之暗面 Kimi",
       "path": "feeds/kimi-f49ebf79.xml",
-      "changes": 0
+      "changes": 6
     },
     {
       "vendor": "火山引擎方舟（字节）",
       "path": "feeds/vendor-61a9ad49.xml",
-      "changes": 4
+      "changes": 10
     },
     {
       "vendor": "火山引擎（豆包/方舟）",
@@ -13058,12 +15463,12 @@ var MAINTENANCE = {
     {
       "vendor": "百度千帆",
       "path": "feeds/vendor-6dae25f8.xml",
-      "changes": 0
+      "changes": 4
     },
     {
       "vendor": "百度文心快码 Comate",
       "path": "feeds/comate-fd51dc3a.xml",
-      "changes": 0
+      "changes": 6
     },
     {
       "vendor": "硅基流动 SiliconFlow",
@@ -13093,7 +15498,7 @@ var MAINTENANCE = {
     {
       "vendor": "阶跃星辰 StepFun",
       "path": "feeds/stepfun-52b7adcd.xml",
-      "changes": 0
+      "changes": 5
     },
     {
       "vendor": "阿里云 Qoder CN（原通义灵码）",
@@ -13103,7 +15508,7 @@ var MAINTENANCE = {
     {
       "vendor": "阿里云百炼",
       "path": "feeds/vendor-d747d6f5.xml",
-      "changes": 0
+      "changes": 5
     }
   ]
 };

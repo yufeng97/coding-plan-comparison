@@ -8,6 +8,36 @@ const readIds = MAINTENANCE.changes.filter((change) => change.id === followed.id
 const storedFollow = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) || "null"), STORAGE_KEYS.follow);
 const tab = (page, name) => page.getByRole("link", { name, exact:true });
 
+test("Antigravity 和 DSH 可从分享链接直达，常用工具切换后保留有效套餐", async ({ page }) => {
+  await page.goto("/?tool=antigravity&region=all&budget=200");
+  await page.locator("#pickerMoreSummary").click();
+  const tools = page.getByRole("combobox", { name: "常用工具" });
+  await expect(tools).toHaveValue("antigravity");
+  await expect(page.locator(".quick-card.is-primary .qc-plan")).toContainText("Google AI Pro");
+  await tools.selectOption("dsh");
+  await expect(page.locator(".quick-card.is-primary .qc-plan")).toContainText(/Token Plan|方舟/);
+  await expect(page).toHaveURL(/tool=dsh/);
+  await page.reload();
+  await page.locator("#pickerMoreSummary").click();
+  await expect(tools).toHaveValue("dsh");
+});
+
+test("Arena 切换独立协议，按来源精度显示分数、区间和样本量", async ({ page }) => {
+  await page.goto("/#benchmarks");
+  await page.locator("#publicBenchmarkFamily").selectOption("arena");
+  for (const id of ["arena-webdev", "arena-agent-code", "arena-agent"]) {
+    const item = BENCHMARKS.public.scores.find(r => r.benchmarkId === id && r.sampleCount && r.uncertainty);
+    expect(item).toBeTruthy();
+    await page.locator("#publicBenchmarkSelect").selectOption(id);
+    await page.locator("#publicBenchmarkMode").selectOption("all");
+    const first = page.locator("tr:has(.public-score-value)").first();
+    await expect(first.locator(".public-score-value")).toContainText(Number(item.score.toFixed(1)) + "分");
+    await expect(first).toContainText(item.uncertainty);
+    await expect(first).toContainText(item.sampleCount.toLocaleString("zh-CN") + " " + item.sampleUnit);
+    await expect(first.locator(".public-score-value")).not.toContainText("%");
+  }
+});
+
 test("手机首屏直达近期变化，历史公告可用键盘展开，已拒绝线索不出现在官方索引", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");

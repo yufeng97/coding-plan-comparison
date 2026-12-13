@@ -11,7 +11,7 @@ import { matchesApiRegion } from '../domain/picker/routes';
 import { pickerDefault, matchesPickerRegion, pickerPaymentQuote } from '../state/picker';
 import { byId } from '../browser/dom';
 import { navigateToSection } from './navigation';
-import { computeMetrics, fromCNY, isFlagshipModelName, toCNY, TOKENS_PER_REQ, WEEKS_PER_MONTH, type MetricsResult } from '../domain/metrics';
+import { computeMetrics, creditBudgetCNY, fromCNY, isFlagshipModelName, toCNY, TOKENS_PER_REQ, WEEKS_PER_MONTH, type MetricsResult } from '../domain/metrics';
 import { provenance } from '../domain/provenance';
 import { publicModelIncluded } from '../domain/benchmarks';
 import { mimoCreditPool, mimoCredits } from '../domain/mimo-credits';
@@ -133,7 +133,7 @@ function collectCoverageRows(monthlyM: number, state: UsageMix, mode: "confirmed
         if (mode === "confirmed" ? !isConfirmed : isConfirmed)
             continue;
         const apiPerM = metricApiCNYPerM(m, p, state);
-        const creditCNY = m.creditCNY ?? (m.creditUSD != null ? toCNY(m.creditUSD, "USD") : null);
+        const creditCNY = creditBudgetCNY(m);
         const moLow = pool && perM ? pool / perM : credits ? creditCNY != null && apiPerM != null ? creditCNY / apiPerM : null : baseline.moLow;
         if (moLow == null || moLow < monthlyM)
             continue;

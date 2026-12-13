@@ -40,7 +40,7 @@ interface Plan {
   purchaseCountries?: string[];
   fieldRefs?: Partial<Record<PlanTextField, PlanRef>>;
   /** sold-out：官网售罄、仅候补；retired：已停售或下架；limited：限量抢购。均不进入推荐。 */
-  availability?: "sold-out" | "retired" | "limited";
+  availability?: "sold-out" | "retired" | "limited" | null;
   /** 非月付计价单位：一次性预付或每 4 周收费；月付省略。 */
   billingUnit?: "one-time" | "four-weeks";
   /** 仅老用户可续费，新用户不能购买。 */
@@ -149,6 +149,7 @@ interface QuotaRow {
   tokensHighPerReq?: number;
   creditUSD?: number;
   creditCNY?: number;
+  peakCreditMultiplier?: number;
   /** 套餐周期；省略时沿用引用套餐的 windowPeriod。 */
   windowPeriod?: Plan["windowPeriod"];
   /** 模型牌价的币种；省略时与引用套餐同币种。 */
@@ -216,12 +217,13 @@ interface BenchmarkRun {
 }
 interface PublicBenchmarkProtocol {
   id: string; family: string; name: string; version: string; category: string;
-  metric: string; unit: "%"; description: string; configuration: string; scope: string;
+  metric: string; unit: "%" | "分"; description: string; configuration: string; scope: string;
   sourceUrl: string; sourceUpdatedAt: string | null; checkedAt: string;
 }
 interface PublicBenchmarkScore {
   id: string; benchmarkId: string; model: string; reasoning: string | null; agent: string | null;
   score: number; costUSD: number | null; costNote: string | null; uncertainty: string | null;
+  sampleCount?: number; sampleUnit?: "票" | "次会话";
   tokens: number | null; steps: number | null; sourceUrl: string; checkedAt: string;
 }
 interface PublishedModelReport {

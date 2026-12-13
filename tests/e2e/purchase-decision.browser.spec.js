@@ -30,7 +30,7 @@ test("首页调整示例用量后，计算器、同型号明细和前进后退�
   const api = page.locator(".quick-card-api");
   await api.getByRole("button", { name: "高强度使用" }).click();
   await expect(api.locator(".bill-context")).toContainText("312M");
-  await expect(api.locator(".bill-title")).toContainText("额度还需确认");
+  await expect(api.locator(".bill-title")).toContainText("按月总量估算，订阅每月少付");
   await api.getByRole("button", { name: "轻度使用" }).click();
   const title = await api.locator(".bill-title").innerText();
   await api.getByRole("button", { name: "调整用量或导入日志" }).click();

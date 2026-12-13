@@ -337,6 +337,55 @@
       "kind": "page",
       "url": "https://ampcode.com/docs/the-dial",
       "authority": "official"
+    },
+    {
+      "id": "minimax-m-plan",
+      "name": "MiniMax M Plan 档位与模型",
+      "kind": "page",
+      "url": "https://platform.minimax.cn/docs/m-plan/intro.md",
+      "authority": "official"
+    },
+    {
+      "id": "kimi-code-membership",
+      "name": "Kimi Code 编程资格",
+      "kind": "page",
+      "url": "https://www.kimi.com/code/docs/kimi-code/membership.html",
+      "authority": "official"
+    },
+    {
+      "id": "kimi-membership-prices",
+      "name": "Kimi 国内订阅价格",
+      "kind": "page",
+      "url": "https://www.kimi.com/help/membership/membership-pricing",
+      "authority": "official"
+    },
+    {
+      "id": "antigravity-plans",
+      "name": "Google Antigravity 订阅限制",
+      "kind": "page",
+      "url": "https://antigravity.google/docs/plans/",
+      "authority": "official"
+    },
+    {
+      "id": "qianwen-token-updates",
+      "name": "千问 Token Plan 更新日志",
+      "kind": "page",
+      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+      "authority": "official"
+    },
+    {
+      "id": "step-plan-prices",
+      "name": "阶跃 Step Plan 现售档位",
+      "kind": "page",
+      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+      "authority": "official"
+    },
+    {
+      "id": "ark-agent-plan",
+      "name": "方舟 Agent Plan 个人版模型与价格",
+      "kind": "page",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "authority": "official"
     }
   ]
 }

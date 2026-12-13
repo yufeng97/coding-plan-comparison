@@ -7,6 +7,7 @@ const { fetchOfficialSource, publicURL } = require("../news/network");
 const { withFileLock, withFileLockSync } = require("../lib/file-lock");
 const googleReports = require("./sources/google-model-reports");
 const publisherReports = require("./sources/publisher-model-reports");
+const arena = require("./sources/arena");
 const root = path.resolve(__dirname, "../..");
 const digest = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 function canonical(value) {
@@ -17,6 +18,7 @@ function canonical(value) {
 const hosts = new Set(["deepswe.datacurve.ai", "cursor.com", "www.cursor.com", "osworld-v1.xlang.ai", "osworld-v2.xlang.ai", "lastexam.ai", "www.lastexam.ai", "labs.scale.com", "www.swebench.com", "swebench.com", "github.com", "api.github.com"]);
 function officialURL(value) {
   const url = publicURL(value, true);
+  if (arena.registered(url.href)) return url.href;
   if (googleReports.sources.has(url.href) || publisherReports.sources.has(url.href) || publisherReports.evidenceSources.has(url.href)) return url.href;
   if (!hosts.has(url.hostname) || url.port) throw new Error("未登记的评测官方来源：" + url.hostname);
   if (url.hostname === "github.com" && url.pathname !== "/centerforaisafety/hle/blob/main/docs/evaluation-with-tools.md") throw new Error("未登记的评测官方仓库路径");
@@ -87,7 +89,11 @@ function validatePublic(data, now = Date.now(), reportsOnly = false) {
   for (const board of data.benchmarks) {
     if (!/^[a-z0-9-]+$/.test(board.id) || boards.has(board.id)) throw new Error("重复或无效的评测协议 ID");
     for (const key of ["family", "name", "version", "category", "metric", "description", "configuration", "scope"]) text(board[key], key);
-    if (board.unit !== "%") throw new Error("当前仅支持百分比指标，禁止静默转换新口径");
+    const spec = arena.specs.find(s => s.id === board.id);
+    if (spec ? board.unit !== "分" || board.family !== "arena" || board.sourceUrl !== spec.url
+      : board.unit !== "%" || board.family === "arena") throw new Error("评测协议与分数单位口径不匹配");
+    if (spec && !data.artifacts.some(a => a.url === arena.pageUrl(spec.config, 0)))
+      throw new Error("Arena 缺少对应数据集下载证据");
     officialURL(board.sourceUrl); iso(board.checkedAt, "榜单核查时间", now);
     if (Date.parse(board.checkedAt) > Date.parse(data.checkedAt)) throw new Error("榜单核查时间晚于快照");
     if (board.sourceUpdatedAt !== null) date(board.sourceUpdatedAt, "官方更新", now);
@@ -100,7 +106,9 @@ function validatePublic(data, now = Date.now(), reportsOnly = false) {
     for (const key of ["reasoning", "agent", "costNote", "uncertainty"]) if (row[key] !== null) text(row[key], key, 2000);
     if (row.id !== rowId(row) || ids.has(row.id)) throw new Error("成绩身份重复或不稳定");
     ids.add(row.id);
-    if (!Number.isFinite(row.score) || row.score < 0 || row.score > 100) throw new Error("成绩必须为 0–100 的有限百分比，缺失不能补零");
+    if (!Number.isFinite(row.score) || row.score < 0 || (board.unit === "%" && row.score > 100)) throw new Error("成绩必须为非负有限数，百分比限 0–100，缺失不能补零");
+    if (board.family === "arena" && (row.sourceUrl !== board.sourceUrl || !Number.isSafeInteger(row.sampleCount) || row.sampleCount < 1 ||
+        row.sampleUnit !== (board.id === "arena-webdev" ? "票" : "次会话"))) throw new Error("Arena 样本或来源无效");
     for (const key of ["costUSD", "tokens", "steps"]) if (row[key] !== null && (!Number.isFinite(row[key]) || row[key] < 0)) throw new Error(key + " 必须是非负实数或 null");
     if (row.costUSD !== null && row.costNote === null) throw new Error("公开费用必须说明口径");
     officialURL(row.sourceUrl); iso(row.checkedAt, "成绩核查时间", now);
@@ -114,7 +122,7 @@ function validatePublic(data, now = Date.now(), reportsOnly = false) {
     if (Date.parse(item.checkedAt) > Date.parse(data.checkedAt)) throw new Error("原始来源核查时间晚于快照");
     artifacts.add(item.url);
   }
-  for (const board of data.benchmarks) if (!data.artifacts.some(item => new URL(item.url).hostname === new URL(board.sourceUrl).hostname)) throw new Error("评测协议缺少对应发布方的下载证据");
+  for (const board of data.benchmarks) if (board.family !== "arena" && !data.artifacts.some(item => new URL(item.url).hostname === new URL(board.sourceUrl).hostname)) throw new Error("评测协议缺少对应发布方的下载证据");
   if (data.modelReports !== undefined) validateModelReports(data.modelReports, data.artifacts, data.checkedAt, now);
   return data;
 }
@@ -193,6 +201,7 @@ async function collect(workspace = root, options = {}) {
     { id: "deepswe-cursor", collect: require("./sources/deepswe-cursor").collect },
     { id: "osworld-hle", collect: require("./sources/osworld-hle").collect },
     { id: "swebench", collect: require("./sources/swebench").collect },
+    { id: "arena", collect: arena.collect },
   ]);
   const outcomes = await Promise.allSettled(adapters.map(async adapter => {
     const piece = await adapter.collect(get);

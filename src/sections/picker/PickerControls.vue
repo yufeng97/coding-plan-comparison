@@ -15,7 +15,7 @@ const presets: PickerPreset[] = [
 
 const budgets = [["0", "免费"], ["100", "¥100 以内"], ["200", "¥200 以内"], ["500", "¥500 以内"], ["1000", "¥1,000 以内"], ["any", "不限预算"]] as const;
 const accesses = [["cn", "国内服务"], ["intl-usable", "国际 · 排除明确限大陆"], ["usable", "全球 · 排除明确限大陆"], ["intl", "全部国际"], ["all", "全球不限"]] as const;
-const tools = [["any", "不限工具"], ["claude", "Claude Code"], ["codex", "Codex"], ["cursor", "Cursor"], ["own", "自家工具"]] as const;
+const tools = [["any", "不限工具"], ["claude", "Claude Code"], ["codex", "Codex"], ["cursor", "Cursor"], ["antigravity", "Google Antigravity"], ["dsh", "DeepSeek Harness（DSH）"], ["own", "自家工具"]] as const;
 const billings = [["M", "月付"], ["A", "连续包月"], ["Y", "年付折月"]] as const;
 const presetOptions = presets.map(preset => [preset.id, preset.label] as const);
 

@@ -417,7 +417,13 @@ test("同一订阅的重复条目、售罄预付包与已停止的 Gemini CLI �
     assert.equal(d.isFreeCodingEntry(byId(id)) || d.isOnSalePlan(byId(id)) || d.isPersonalMonthly(byId(id)) || d.offerable(byId(id)), false, id);
   }
   assert.ok(d.isFreeCodingEntry(byId("plan-0104")) && d.isOnSalePlan(byId("plan-0105")), "Devin Desktop 主条目保留");
-  for (const id of ["plan-0043", "plan-0044", "plan-0045"]) assert.ok(d.isSoldOut(byId(id)) && !d.offerable(byId(id)) && d.isOnSalePlan(byId(id)), id);
+  for (const id of ["plan-0043", "plan-0044", "plan-0045", "plan-0264", "plan-0265"]) {
+    const pack = byId(id);
+    assert.ok(!d.isSoldOut(pack) && d.offerable(pack) && d.isOnSalePlan(pack) && d.isOneTimePlan(pack), id);
+    assert.ok(!d.offerable({ ...pack, availability: "sold-out" }));
+  }
+  assert.equal(byId("plan-0263").priceM, null);
+  assert.equal(byId("plan-0263").annualTotal, 2500);
   assert.ok(d.isRetiredPlan(byId("plan-0020")) && !d.isFreeCodingEntry(byId("plan-0020")), "Gemini CLI 个人免费档 2026-06-18 已停止服务");
   assert.equal(byId("plan-0197").singleMonthPrice, 15);
 });

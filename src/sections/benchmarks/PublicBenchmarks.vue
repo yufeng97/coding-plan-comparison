@@ -220,6 +220,7 @@ function downloadJson() {
             <dl class="public-benchmark-meta">
               <div><dt>版本与协议</dt><dd>{{ selected.version }} · <code>{{ selected.id }}</code></dd></div>
               <div><dt>评测配置</dt><dd>{{ selected.configuration }}</dd></div>
+              <div v-if="selected.family === 'arena'"><dt>数据与授权</dt><dd><SourceLink url="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" label="Arena 官方数据集" /> · <SourceLink url="https://creativecommons.org/licenses/by/4.0/" label="CC BY 4.0" /></dd></div>
               <div><dt>官方标注日期与核查</dt><dd>官方标注 {{ publicBenchmarkDate(selected.sourceUpdatedAt) }} · 本站核查 {{ publicBenchmarkDate(selected.checkedAt) }} · <SourceLink :url="selected.sourceUrl" label="原始评测" /></dd></div>
             </dl>
           </details>
@@ -262,6 +263,7 @@ function downloadJson() {
           <th scope="row">
             <strong>{{ row.name }}</strong>
             <span class="public-score-config">{{ row.configSummary }}</span>
+            <span v-if="row.sampleCount" class="public-score-config">{{ row.sampleCount.toLocaleString("zh-CN") }} {{ row.sampleUnit }}</span>
           </th>
           <td class="public-score-value" data-label="分数">{{ row.scoreText }}<span class="public-score-uncertainty" :title="row.uncertainty || undefined">{{ row.uncertaintyLabel }}</span></td>
           <td class="public-score-cost" data-label="评测每任务成本"><span :class="{ 'money-value': row.costUSD != null }">{{ row.costText }}</span></td>

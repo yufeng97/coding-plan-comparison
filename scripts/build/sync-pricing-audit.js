@@ -127,6 +127,15 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
   const allowed = new Set(["priceM", "priceY", "annualTotal", "autoRenewMonthly", "singleMonthPrice", "availability", "billingUnit", "renewalOnly", "freeCodingEntry", "accessUnstable", "sameAs", "cur", "seat", "plan", "model", "label", "quota", "models", "tools", "note", "url", "inUSD", "outUSD", "inCNY", "outCNY", "apiIn", "apiOut", "apiCache", "source", "windowPeriod", "quotaSharing", "codingSurface", "includedModelQuota", "modelAccess", "purchaseCountries", "modelBaseRef", "modelIncludes", "modelExcludes", "ownClient"]);
   const edits = [];
   const newPlans = [];
+  const newApis = [];
+  function validateNewApi(api, record) {
+    const required = ["vendor", "model", "label", "region", "cur", "url", "note"];
+    const fields = new Set([...required, "in" + api.cur, "out" + api.cur, "apiCache"]);
+    if (!options.incremental || !["USD", "CNY"].includes(api.cur) || !["cn", "intl"].includes(api.region) ||
+        Object.keys(api).some(k => !fields.has(k)) || required.some(k => typeof api[k] !== "string" || !api[k].trim()) ||
+        !api.url.startsWith("https://") || api.vendor !== record.vendor || api.model !== record.name ||
+        api.vendor + "|" + api.model !== record.id) throw new Error("新增 API 字段、币种或身份不匹配");
+  }
   const changes = [];
   const identity = new Map();
   const allowedNew = new Set(["id", "vendor", "cat", "region", "fieldRefs", "plan", "priceM", "priceY", "annualTotal", "autoRenewMonthly", "singleMonthPrice", "availability", "billingUnit", "renewalOnly", "freeCodingEntry", "accessUnstable", "sameAs", "cur", "seat", "quota", "models", "tools", "note", "url", "windowPeriod", "quotaSharing", "codingSurface", "includedModelQuota", "modelAccess", "purchaseCountries", "modelBaseRef", "modelIncludes", "modelExcludes", "ownClient"]);
@@ -192,14 +201,15 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
       if (index < 0) index = target;
     }
     if (record.new != null) {
-      if (record.kind !== "plan") throw new Error("显式新增只支持完整 PLANS 计划");
-      validateNewPlan(record.new, record);
+      if (record.kind === "api") validateNewApi(record.new, record);
+      else if (record.kind === "plan") validateNewPlan(record.new, record);
+      else throw new Error("显式新增只支持完整套餐或 API");
       if (Object.keys(record.patch).length) throw new Error("新增计划不能同时填写 patch");
       if (index >= 0 && canonical(entries[index]) !== canonical(record.new)) throw new Error("永久 ID 已存在，不能覆盖新增：" + record.id);
       if (index < 0 && publishedPlanIds.has(record.id)) throw new Error("永久 ID 已用于历史计划，不能复用新增：" + record.id);
     }
     if (index < 0 && record.new == null) throw new Error("未找到审计条目，请显式提供 new：" + record.kind + ":" + record.id);
-    const key = record.kind + ":" + (record.kind === "plan" ? record.id : record.vendor + "|" + (record.patch.model || entries[index].model));
+    const key = record.kind + ":" + (record.kind === "plan" ? record.id : record.vendor + "|" + (record.patch.model || record.new?.model || entries[index].model));
     if (seen.has(key)) throw new Error("重复条目：" + key);
     seen.add(key);
     if (!Array.isArray(record.sourceIds) || !record.sourceIds.length || record.sourceIds.some((id) => typeof id !== "string" || !sourceMap[id] || !supplied.has(id))) throw new Error("核价来源缺失或未提供本次证据：" + key);
@@ -207,7 +217,7 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
     if (typeof record.reason !== "string" || !record.reason.trim()) throw new Error("缺少核价说明：" + key);
     const item = index >= 0 ? entries[index] : {};
     if (index >= 0 && item.vendor !== record.vendor) throw new Error("审计厂商与永久 ID 不一致：" + key);
-    const originalKey = record.kind + ":" + (record.kind === "plan" ? record.id : item.vendor + "|" + item.model);
+    const originalKey = record.kind + ":" + (record.kind === "plan" || index < 0 ? record.id : item.vendor + "|" + item.model);
     const previous = data.PRICE_CHECKS.rows[originalKey];
     if (record.entitlementsOnly !== undefined && typeof record.entitlementsOnly !== "boolean") throw new Error("entitlementsOnly 必须是布尔值");
     if (record.entitlementsOnly && (!options.incremental || record.kind !== "plan" || !previous || record.new ||
@@ -230,7 +240,8 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
     }
     if (record.status === "unverified" && (index < 0 || Object.keys(record.patch).some((field) => canonical(item[field]) !== canonical(record.patch[field])))) throw new Error("未核实记录不能修改价格或权益事实：" + key);
     const after = record.new || { ...item, ...record.patch };
-    if (index < 0) newPlans.push(after); else patchObject(declaration.initializer.elements[index], record.patch);
+    if (index < 0) (record.kind === "api" ? newApis : newPlans).push(after);
+    else patchObject(declaration.initializer.elements[index], record.patch);
     if (originalKey !== key) delete rows[originalKey];
     // 权益公告进入变更历史，不能用它替换原币月费的来源、状态及复核日期。
     if (!record.entitlementsOnly) rows[key] = { status: record.status, checkedAt: rowDate, sourceIds: record.sourceIds, reason: record.reason };
@@ -262,7 +273,14 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
       edits.push({ start: planArray.elements[index].end, end: planArray.elements[index].end, text: ",\n" + text });
     }
   }
-  const expected = data.PLANS.length + data.API_PRICES.length + data.PAYG_REFERENCES.length + newPlans.length;
+  if (newApis.length) {
+    const array = declarations.get("API_PRICES").initializer;
+    const last = array.elements.at(-1);
+    const start = last?.end ?? array.getStart(ast) + 1;
+    const text = newApis.map(api => "  { " + Object.entries(api).map(([k, v]) => k + ": " + JSON.stringify(v)).join(", ") + " }").join(",\n");
+    edits.push({ start, end: start, text: (last ? ",\n" : "\n") + text });
+  }
+  const expected = data.PLANS.length + data.API_PRICES.length + data.PAYG_REFERENCES.length + newPlans.length + newApis.length;
   if (!options.incremental && records.length !== expected) throw new Error(`审计覆盖不完整：${records.length}/${expected}`);
   const batchDate = options.incremental ? records.map((record) => record.checkedAt).sort().at(-1) : checkedAt;
   const priceDate = options.incremental ? records.filter(r => !r.entitlementsOnly).map(r => r.checkedAt).sort().at(-1) : batchDate;

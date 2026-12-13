@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-13 评测与订阅复核
+
+- 模型评测新增 WebDev Arena、Agent Arena 编程和综合榜，共 252 条配置。厂商自报区补入 [MiniMax M4](https://code.minimax.io/tools/minimax-m4) 和 [Kimi K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) 各 6 项指标。榜分与通过率分列。
+- 常用工具增加 Google Antigravity、DeepSeek Harness（DSH）。Google Ultra 的 Gemini 倍率只用于对应模型。阶跃 Step 5 Preview 按高峰双倍积分消耗折算保守用量。
+- 补入 MiniMax M Plan 四档、Kimi Ultra、方舟 Agent Plan 三档、阶跃新 Max、文心快码五档和 R4 两档一次性预付包。四条新 API 报价与订阅权益分别维护。详见[复核说明](docs/review-2026-12-13.md)和[逐档清单](data/audit/subscription-review-2026-12-13.csv)。
+
 ## 2026-12-12 每日巡检
 
 - OpenAI 于 2026-12-11 发布 GPT-6.3 Astra。ChatGPT 与 Codex 的 Plus、Pro、Business、Edu 和 Enterprise 可用；Plus、Pro 与 Business 的用量为 GPT-6.2 Astra 的 3 倍，[Codex 定价页](https://learn.chatgpt.com/docs/pricing.md)另列 Plus 与 Business 标准席位每 5 小时约 18–150 条本地消息。API `gpt-6.3-astra` 每百万 tokens 为输入 $8、缓存输入 $0.40、输出 $40。Free 与 Go 未列入。Plus、Pro 与 Business 的模型列表已同步。各档月费未改。[发布公告](https://openai.com/index/introducing-gpt-6-3-astra)

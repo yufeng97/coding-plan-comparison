@@ -11,6 +11,14 @@ import { auditProfiles } from "../test/runtime";
 const near = (a: number | null | undefined, b: number | null | undefined, eps = 1e-6) =>
   typeof a === "number" && typeof b === "number" && Math.abs(a - b) < eps;
 
+test("高峰双倍扣减只影响对应模型，API 牌价不变，非法倍率不出结果", () => {
+  const row = { creditCNY: 8000, apiIn: 7, apiOut: 20, apiCache: .35, priceM: 199, cur: "CNY" };
+  const base = computeMetrics(row)!, peak = computeMetrics({ ...row, peakCreditMultiplier: 2 })!;
+  assert.ok(near(base.moLow! / 2, peak.moLow));
+  assert.equal(base.blend, peak.blend);
+  assert.equal(computeMetrics({ ...row, peakCreditMultiplier: .5 }), null);
+});
+
 test("额度引用按目录套餐身份匹配，兼容永久 ID 和旧厂商档名", () => {
   const [plan, other] = PLANS;
   assert.ok(plan && other);

@@ -67,7 +67,7 @@ test("旧协议链接保留评测优先，显式切换优先级后，卡片、�
 });
 
 test("推荐、摘要与计算器共用年付方案，实际月量可导致降档、保留或证据不足", async () => {
-  const page = await openPage({ url: "/?budget=500&region=cn&billing=Y" });
+  const page = await openPage({ url: "/?budget=500&region=cn&billing=Y&tool=cursor" });
   const app = page.runtime, primary = app.pickerDefault.value!;
   assert.equal(primary.plan.id, "plan-0158");
   assert.equal(primary.model, "GLM-5.3");

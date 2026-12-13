@@ -272,6 +272,18 @@ async function main() {
       assert.equal(builds, 2, "必须丢弃生成期间过期的结果，稳定后复用缓存");
     });
   });
+  await test("首屏保留套餐和用量规则引用的核价来源，历史来源只保留在审计输入", () => fixture(async (root, write) => {
+    const { catalogSource, CATALOG_INPUTS } = await import("../../scripts/build/catalog-types.mjs");
+    for (const file of CATALOG_INPUTS) write(file, "");
+    const input = 'const rules = {sourceId:"usage"};\n' +
+      '/** @type {PriceChecks} */\nconst PRICE_CHECKS = {sources:{used:{},usage:{},archived:{}},rows:{id:{"sourceIds":["used"]}}};';
+    write("data/sources/data.js", input);
+    const source = catalogSource(root);
+    assert.match(source, /used: \{\}/);
+    assert.match(source, /usage: \{\}/);
+    assert.doesNotMatch(source, /archived/);
+    assert.equal(fs.readFileSync(path.join(root, "data/sources/data.js"), "utf8"), input);
+  }));
   await test("审计输入确定性生成类型化目录，保留永久 ID、正则、共享字段与评测摘要，顶层函数参数须写明类型", () => fixture(async (root, write) => {
     const { catalogSource, writeCatalog, CATALOG_FILE } = await import("../../scripts/build/catalog-types.mjs");
     write("data/sources/data.js", 'const RATE_USD_CNY = 6.71;\n/** @type {Plan[]} */\nconst PLANS = [{id:"stable-id",plan:"fixture",quota:"shared"}];\n/** @type {ModelRole[]} */\nconst MODEL_ROLES = [{re:/glm-5/i}];\n/** @type {PriceChecks} */\nconst PRICE_CHECKS = {checkedAt:"2026-10-10",sources:{},rows:{}};\n/** @param {Plan} p @param {PlanTextField} key @param {Set<Plan>} [seen] @returns {string} */\nfunction resolvedField(p,key,seen) { return p[key]; }');

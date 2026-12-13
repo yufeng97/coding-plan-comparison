@@ -107,6 +107,42 @@
       "reviewOn": "2026-12-17",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。"
+    },
+    {
+      "id": "qianfan-dec-promo",
+      "title": "复核千帆双十二优惠及 Standard 常规月价",
+      "vendor": "百度千帆",
+      "planIds": [
+        "plan-0179",
+        "plan-0180",
+        "plan-0181"
+      ],
+      "reviewOn": "2026-12-22",
+      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "note": "核对积分制续费、首月赠额和常规价格，保留活动限制。"
+    },
+    {
+      "id": "qianfan-mini-promo",
+      "title": "核对千帆 Mini 活动到期",
+      "vendor": "百度千帆",
+      "planIds": [
+        "plan-0178"
+      ],
+      "reviewOn": "2027-01-01",
+      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "note": "确认首购与搜索赠额。"
+    },
+    {
+      "id": "qianwen-new-user",
+      "title": "复核千问个人版新客价到期",
+      "vendor": "阿里云百炼",
+      "planIds": [
+        "plan-0204",
+        "plan-0205"
+      ],
+      "reviewOn": "2027-01-01",
+      "source": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+      "note": "核实 Lite 和 Essential 折扣是否结束。"
     }
   ]
 }

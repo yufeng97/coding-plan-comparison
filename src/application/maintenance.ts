@@ -44,13 +44,13 @@ export function defaultPublicBenchmarkForFamily(family: string, rows: PublicBenc
     return rows.find((b) => b.id === preferred) || rows[0] || null;
 }
 
-const PUBLIC_BENCHMARK_FAMILY_LABELS: Record<string, string> = { deepswe: "DeepSWE · 编程", cursorbench: "CursorBench · 编程", "swe-bench": "SWE-bench · 编程", osworld: "OSWorld · GUI 操作", hle: "HLE · 综合学术" };
+const PUBLIC_BENCHMARK_FAMILY_LABELS: Record<string, string> = { deepswe: "DeepSWE · 编程", cursorbench: "CursorBench · 编程", "swe-bench": "SWE-bench · 编程", arena: "Arena · 网页与智能体", osworld: "OSWorld · GUI 操作", hle: "HLE · 综合学术" };
 
 export function publicBenchmarkFamilyLabel(family: string) {
     return PUBLIC_BENCHMARK_FAMILY_LABELS[family.toLowerCase()] || family;
 }
 
-export const PUBLIC_BENCHMARK_FAMILY_ORDER = ["cursorbench", "deepswe", "swe-bench", "osworld", "hle"];
+export const PUBLIC_BENCHMARK_FAMILY_ORDER = ["cursorbench", "deepswe", "swe-bench", "arena", "osworld", "hle"];
 
 export function publicBenchmarkFamilies() {
     const orderOf = (family: string) => {
@@ -152,8 +152,8 @@ export function publicBenchmarkCsv() {
     const benchmark = selectedPublicBenchmark();
     if (!benchmark)
         return "";
-    const columns = ["协议 ID", "评测", "版本", "范围", "协议配置", "展示模式", "名次", "模型", "推理配置", "Agent", "分数", "单位", "官方评测每任务成本 USD", "成本说明", "不确定性", "Tokens", "Steps", "成绩来源", "核查日期", "协议来源", "官方标注日期"];
-    return [columns.map(csvCell).join(","), ...publicBenchmarkRows().map((r) => [benchmark.id, benchmark.name, benchmark.version, benchmark.scope, benchmark.configuration, publicBenchmarkState.mode === "all" ? "全部已公布配置" : "每模型最佳已公布配置", r.rank, r.model, r.reasoning, r.agent, r.score, benchmark.unit, r.costUSD, r.costNote, r.uncertainty, r.tokens, r.steps, r.sourceUrl, r.checkedAt, benchmark.sourceUrl, benchmark.sourceUpdatedAt].map(csvCell).join(","))].join("\r\n");
+    const columns = ["协议 ID", "评测", "版本", "范围", "协议配置", "展示模式", "名次", "模型", "推理配置", "Agent", "分数", "单位", "官方评测每任务成本 USD", "成本说明", "不确定性", "Tokens", "Steps", "成绩来源", "核查日期", "协议来源", "官方标注日期", "样本量", "样本单位"];
+    return [columns.map(csvCell).join(","), ...publicBenchmarkRows().map((r) => [benchmark.id, benchmark.name, benchmark.version, benchmark.scope, benchmark.configuration, publicBenchmarkState.mode === "all" ? "全部已公布配置" : "每模型最佳已公布配置", r.rank, r.model, r.reasoning, r.agent, r.score, benchmark.unit, r.costUSD, r.costNote, r.uncertainty, r.tokens, r.steps, r.sourceUrl, r.checkedAt, benchmark.sourceUrl, benchmark.sourceUpdatedAt, r.sampleCount, r.sampleUnit].map(csvCell).join(","))].join("\r\n");
 }
 
 function plansByIds(ids: string[]) {

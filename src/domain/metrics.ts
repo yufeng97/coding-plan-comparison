@@ -17,6 +17,7 @@ export interface MetricsInput {
     windowPeriod?: string;
     /** credits 制：月池的美元或人民币面值。 */
     creditUSD?: number; creditCNY?: number;
+    peakCreditMultiplier?: number;
     /** 模型牌价：输入、输出、缓存命中输入，每百万 tokens。 */
     apiIn?: number; apiOut?: number; apiCache?: number;
     /** API 牌价币种；省略时沿用套餐币种。 */
@@ -177,6 +178,13 @@ export function computeMetrics(m: MetricsInput | null | undefined): MetricsResul
     return valid;
 }
 
+/** 未指定工作时段时按高峰扣费，避免把全低谷用量当作可用量下限。 */
+export function creditBudgetCNY(m: MetricsInput) {
+    const peak = m.peakCreditMultiplier ?? 1;
+    const value = m.creditCNY ?? (m.creditUSD != null ? toCNY(m.creditUSD, "USD") : null);
+    return value != null && Number.isFinite(peak) && peak >= 1 ? value / peak : null;
+}
+
 export function computeMetricsUncached(m: MetricsInput): MetricsResult | null {
     const priceM = m.priceM ?? NaN;
     if (!Number.isFinite(priceM) || !(priceM > 0) || !Number.isFinite(toCNY(priceM, m.cur)) || (m.apiCur && !Number.isFinite(toCNY(1, m.apiCur))))
@@ -189,14 +197,11 @@ export function computeMetricsUncached(m: MetricsInput): MetricsResult | null {
     if (m.creditUSD != null || m.creditCNY != null) {
         if (m.creditUSD != null && m.creditCNY != null)
             return null;
-        const isUSD = m.creditUSD != null;
-        const creditCur = isUSD ? "USD" : "CNY";
         const priceCNY = toCNY(priceM, m.cur);
-        const faceValue = (isUSD ? m.creditUSD : m.creditCNY)!;
-        if (!Number.isFinite(faceValue) || !(faceValue > 0))
+        const valueCNY = creditBudgetCNY(m);
+        if (valueCNY == null || !Number.isFinite(valueCNY) || !(valueCNY > 0))
             return null;
         /* API 牌价使用 m.cur；面值先换到同币种，返回的价值列也保持 m.cur。 */
-        const valueCNY = toCNY(faceValue, creditCur);
         const valMo = fromCNY(valueCNY, m.cur);
         const valWk = valMo / WEEKS_PER_MONTH;
         const val5h = valWk / SLOTS_PER_WEEK;
@@ -219,7 +224,7 @@ export function computeMetricsUncached(m: MetricsInput): MetricsResult | null {
                 };
             }
         }
-        const costPerM = isUSD && faceValue > 0 ? (priceCNY * 10) / (faceValue * RATE_USD_CNY) : null;
+        const costPerM = m.creditUSD != null ? (priceCNY * 10) / valueCNY : null;
         return {
             fLow: null, fHigh: null, wkLowM: null, wkHighM: null,
             moLow: null, moHigh: null, moMidM: null, blend: null, priceCNY, costPerM,

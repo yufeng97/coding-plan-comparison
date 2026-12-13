@@ -19,10 +19,10 @@ async function paymentText(p: Plan) {
   return paymentSummary(p).join("\n");
 }
 
-test("每个新增自动续费金额均来自对应官方证据，原目录价和核查日期保留", async () => {
+test("自动续费金额与对应官方证据、目录价和各批核查日期一致", async () => {
   const page = await openPage();
   const app = page.runtime;
-  const kimi = { id: "cn-kimi-member", url: "https://www.kimi.com/membership/pricing", evidence: /连续包月99\/199\/699元/ };
+  const kimi = { id: "kimi-membership-20261213", url: "https://www.kimi.com/help/membership/membership-pricing", evidence: /连续包月分别为 99、199、699、1399 元/ };
   const codebuddy = { id: "cn-codebuddy-pricing", url: "https://www.codebuddy.cn/pricing/", evidence: /连续包月70\/140\/700元/ };
   const traeCN = { id: "cn-trae-cn", url: "https://www.trae.cn/pricing", evidence: /连续包月Pro\+219、Ultra629元/ };
   const fixtures = [
@@ -33,6 +33,7 @@ test("每个新增自动续费金额均来自对应官方证据，原目录价�
     { id: "plan-0161", amount: 99, priceM: 99, priceY: 79, cur: "CNY", sources: [kimi] },
     { id: "plan-0162", amount: 199, priceM: 199, priceY: 159, cur: "CNY", sources: [kimi] },
     { id: "plan-0163", amount: 699, priceM: 699, priceY: 559, cur: "CNY", sources: [kimi] },
+    { id: "plan-0254", amount: 1399, priceM: 1399, priceY: 1119, cur: "CNY", sources: [kimi] },
     { id: "plan-0189", amount: 70, priceM: 99, priceY: 56, cur: "CNY", sources: [codebuddy] },
     { id: "plan-0190", amount: 140, priceM: 199, priceY: 112, cur: "CNY", sources: [codebuddy] },
     { id: "plan-0191", amount: 700, priceM: 999, priceY: 560, cur: "CNY", sources: [codebuddy] },
@@ -51,7 +52,7 @@ test("每个新增自动续费金额均来自对应官方证据，原目录价�
     assert.equal(p.priceY, priceY, id);
     assert.equal(p.cur, cur, id);
     assert.match(p.note!, /连续包月|自动续费/, id);
-    assert.equal(check.checkedAt, "2026-10-04", id);
+    assert.equal(check.checkedAt, sources.includes(kimi) ? "2026-12-13" : "2026-10-04", id);
     assert.ok(["verified", "changed"].includes(check.status), id);
     for (const { id: sourceId, url, evidence } of sources) {
       assert.ok(check.sourceIds.includes(sourceId), `${id}: ${sourceId}`);

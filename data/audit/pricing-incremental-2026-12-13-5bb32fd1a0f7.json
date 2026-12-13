@@ -1,0 +1,480 @@
+{
+  "checkedAt": "2026-12-13",
+  "incremental": true,
+  "totals": {
+    "plans": 260,
+    "api": 52,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "comate-saas-20261213",
+      "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
+      "evidence": "个人标准版免费，首次 5000 积分限 7 天。专业版与旗舰版月付 70、280 元，年付 840、3360 元。企业专业、旗舰分别月付 150、358 元，年付 1500、3998 元。专属版年付 2500 元，100 人起。企业价按人计算。",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "r4-packages-20261213",
+      "url": "https://r4.codes/",
+      "evidence": "Credit packages 显示 Get started。Lite、Pro、Max、Ultra、Titan 30 天预付金额与可用美元额度分别为 10、20、50、100、200。并发上限为 6、6、8、12、16。",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "google-plus-2tb-us-20261213",
+      "url": "https://one.google.com/about/plans?gl=US&hl=en",
+      "evidence": "美国 Google One 对比表的 Google AI Plus 2 TB 版为每月 9.99 美元。",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "vibe-free-20261213",
+      "url": "https://mistral.ai/pricing/",
+      "evidence": "Free 免费，含有限编码会话。未在该卡片确认每月固定赠送 API 金额。",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0201",
+      "vendor": "百度文心快码 Comate",
+      "name": "个人标准版",
+      "status": "changed",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "comate-saas-20261213"
+      ],
+      "reason": "依据百度智能云个人版计费表核对标准版赠额。",
+      "old": {
+        "quota": "智能补全免费；首次赠智能体请求券 ¥10",
+        "note": "2026-07-15 百度智能云定价文档：个人标准版仍免费。专业版 ¥100/月、旗舰版 ¥299/月。产品站 comate.baidu.com"
+      },
+      "patch": {
+        "quota": "智能补全免费，首次赠 5,000 积分，7 天有效。",
+        "note": "付费会员另有积分月池，个人积分增量包单独购买。"
+      },
+      "current": {
+        "vendor": "百度文心快码 Comate",
+        "plan": "个人标准版",
+        "priceM": 0,
+        "priceY": 0,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0259",
+      "vendor": "百度文心快码 Comate",
+      "name": "个人专业版",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "comate-saas-20261213"
+      ],
+      "reason": "核对百度文心快码公开订阅价和模型额度。",
+      "new": {
+        "id": "plan-0259",
+        "vendor": "百度文心快码 Comate",
+        "region": "cn",
+        "cat": "tool",
+        "cur": "CNY",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
+        "seat": false,
+        "plan": "个人专业版",
+        "priceM": 70,
+        "priceY": 70,
+        "annualTotal": 840,
+        "quota": "每月 25,000 积分，用尽后自动切换 Auto-Free，每小时 150k tokens。",
+        "models": "具体模型清单未核实",
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "note": "季付 ¥210。增量包另计。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "百度文心快码 Comate",
+        "plan": "个人专业版",
+        "priceM": 70,
+        "priceY": 70,
+        "annualTotal": 840,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0260",
+      "vendor": "百度文心快码 Comate",
+      "name": "个人旗舰版",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "comate-saas-20261213"
+      ],
+      "reason": "核对百度文心快码公开订阅价和模型额度。",
+      "new": {
+        "id": "plan-0260",
+        "vendor": "百度文心快码 Comate",
+        "region": "cn",
+        "cat": "tool",
+        "cur": "CNY",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
+        "seat": false,
+        "plan": "个人旗舰版",
+        "priceM": 280,
+        "priceY": 280,
+        "annualTotal": 3360,
+        "quota": "每月 100,000 积分，用尽后自动切换 Auto-Free，每小时 500k tokens。",
+        "models": "具体模型清单未核实",
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "note": "季付 ¥840。增量包另计。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "百度文心快码 Comate",
+        "plan": "个人旗舰版",
+        "priceM": 280,
+        "priceY": 280,
+        "annualTotal": 3360,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0261",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业专业版",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "comate-saas-20261213"
+      ],
+      "reason": "核对百度文心快码公开订阅价和模型额度。",
+      "new": {
+        "id": "plan-0261",
+        "vendor": "百度文心快码 Comate",
+        "region": "cn",
+        "cat": "team",
+        "cur": "CNY",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
+        "seat": true,
+        "plan": "企业专业版",
+        "priceM": 150,
+        "priceY": 125,
+        "annualTotal": 1500,
+        "quota": "每人每月 ¥72 智能体请求券，用尽后切换 Auto-Free。",
+        "models": "具体模型清单未核实",
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "note": "1 人起购，每人季付 ¥450。增量包另计。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "百度文心快码 Comate",
+        "plan": "企业专业版",
+        "priceM": 150,
+        "priceY": 125,
+        "annualTotal": 1500,
+        "cur": "CNY",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0262",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业旗舰版",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "comate-saas-20261213"
+      ],
+      "reason": "核对百度文心快码公开订阅价和模型额度。",
+      "new": {
+        "id": "plan-0262",
+        "vendor": "百度文心快码 Comate",
+        "region": "cn",
+        "cat": "team",
+        "cur": "CNY",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
+        "seat": true,
+        "plan": "企业旗舰版",
+        "priceM": 358,
+        "priceY": 333.17,
+        "annualTotal": 3998,
+        "quota": "每人每月 ¥283 智能体请求券，用尽后切换 Auto-Free。",
+        "models": "具体模型清单未核实",
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "note": "1 人起购，每人季付 ¥1,074。增量包另计。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "百度文心快码 Comate",
+        "plan": "企业旗舰版",
+        "priceM": 358,
+        "priceY": 333.17,
+        "annualTotal": 3998,
+        "cur": "CNY",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0263",
+      "vendor": "百度文心快码 Comate",
+      "name": "企业专属版",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "comate-saas-20261213"
+      ],
+      "reason": "核对百度文心快码公开订阅价和模型额度。",
+      "new": {
+        "id": "plan-0263",
+        "vendor": "百度文心快码 Comate",
+        "region": "cn",
+        "cat": "team",
+        "cur": "CNY",
+        "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
+        "seat": true,
+        "plan": "企业专属版",
+        "priceM": null,
+        "priceY": 208.33,
+        "annualTotal": 2500,
+        "quota": "每人每月 ¥72 智能体请求券，支持模型私有化部署。",
+        "models": "具体模型清单未核实",
+        "tools": "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        "note": "仅列年付，100 人起购。增量包另计。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "百度文心快码 Comate",
+        "plan": "企业专属版",
+        "priceM": null,
+        "priceY": 208.33,
+        "annualTotal": 2500,
+        "cur": "CNY",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0044",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Lite 预付包",
+      "status": "changed",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "r4-packages-20261213"
+      ],
+      "reason": "核对 30 天预付包的面值、并发与公开购买入口。",
+      "old": {
+        "quota": "一次性 $10 预付含 $60 可用额度（6 倍面值），30 天有效；最高 6 并发",
+        "models": "同 Starter（Kimi K3、GLM 5.3、DeepSeek V4 系列等）",
+        "note": "2026-10-04 官网名称 Code Lite，标为 Sold out，仅提供候补名单；一次性 $10 预付含 $60 额度、30 天有效、最高 6 并发。",
+        "availability": "sold-out"
+      },
+      "patch": {
+        "quota": "一次性 $10 预付含 $10 额度，30 天有效，最高 6 并发。",
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        "availability": null
+      },
+      "current": {
+        "vendor": "R4 Coder（r4.codes）",
+        "plan": "Code Lite 预付包",
+        "priceM": 10,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0045",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Pro 预付包",
+      "status": "changed",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "r4-packages-20261213"
+      ],
+      "reason": "核对 30 天预付包的面值、并发与公开购买入口。",
+      "old": {
+        "quota": "一次性 $20 预付含 $120 可用额度（6 倍面值），30 天有效；最高 6 并发",
+        "models": "同 Starter",
+        "note": "2026-10-04 官网 Code Pro 标为 Sold out，仅提供候补名单；一次性 $20 预付含 $120 额度、30 天有效、最高 6 并发。",
+        "availability": "sold-out"
+      },
+      "patch": {
+        "quota": "一次性 $20 预付含 $20 额度，30 天有效，最高 6 并发。",
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        "availability": null
+      },
+      "current": {
+        "vendor": "R4 Coder（r4.codes）",
+        "plan": "Code Pro 预付包",
+        "priceM": 20,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0043",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Max 预付包",
+      "status": "changed",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "r4-packages-20261213"
+      ],
+      "reason": "核对 30 天预付包的面值、并发与公开购买入口。",
+      "old": {
+        "quota": "一次性 $50 预付含 $300 可用额度（6 倍面值），30 天有效；最高 8 并发（各档中最高）",
+        "models": "Kimi K3、GLM 5.3/5.3-Flash、DeepSeek V4.1 Flash（-50% 促销档）、Step 5 Preview、U2 Flash（-90%）等纯开源模型",
+        "note": "2026-10-04 官网 Code Max 标为 Sold out，仅提供候补名单；一次性 $50 预付含 $300 额度、30 天有效、最高 8 并发，不是自动月续订。",
+        "availability": "sold-out"
+      },
+      "patch": {
+        "quota": "一次性 $50 预付含 $50 额度，30 天有效，最高 8 并发。",
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        "availability": null
+      },
+      "current": {
+        "vendor": "R4 Coder（r4.codes）",
+        "plan": "Code Max 预付包",
+        "priceM": 50,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0264",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Ultra 预付包",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "r4-packages-20261213"
+      ],
+      "reason": "登记 30 天一次性预付包，排除于月订阅推荐。",
+      "new": {
+        "id": "plan-0264",
+        "vendor": "R4 Coder（r4.codes）",
+        "region": "cn",
+        "cat": "tool",
+        "cur": "USD",
+        "url": "https://r4.codes/",
+        "seat": false,
+        "plan": "Code Ultra 预付包",
+        "priceM": 100,
+        "priceY": null,
+        "billingUnit": "one-time",
+        "tools": "单一端点 api.r4.codes/v1 同时支持 OpenAI/Anthropic 协议；可接 Claude Code、Codex 等",
+        "quota": "一次性 $100 预付含 $100 额度，30 天有效，最高 12 并发。",
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "R4 Coder（r4.codes）",
+        "plan": "Code Ultra 预付包",
+        "priceM": 100,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0265",
+      "vendor": "R4 Coder（r4.codes）",
+      "name": "Code Titan 预付包",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "r4-packages-20261213"
+      ],
+      "reason": "登记 30 天一次性预付包，排除于月订阅推荐。",
+      "new": {
+        "id": "plan-0265",
+        "vendor": "R4 Coder（r4.codes）",
+        "region": "cn",
+        "cat": "tool",
+        "cur": "USD",
+        "url": "https://r4.codes/",
+        "seat": false,
+        "plan": "Code Titan 预付包",
+        "priceM": 200,
+        "priceY": null,
+        "billingUnit": "one-time",
+        "tools": "单一端点 api.r4.codes/v1 同时支持 OpenAI/Anthropic 协议；可接 Claude Code、Codex 等",
+        "quota": "一次性 $200 预付含 $200 额度，30 天有效，最高 16 并发。",
+        "models": "可用于当期目录中的任一模型，具体型号随目录调整。",
+        "note": "官网展示开通入口。按一次性预付包计，未验证登录后的库存。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "R4 Coder（r4.codes）",
+        "plan": "Code Titan 预付包",
+        "priceM": 200,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0246",
+      "vendor": "Google",
+      "name": "Google AI Plus（2 TB）",
+      "status": "verified",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "google-plus-2tb-us-20261213"
+      ],
+      "reason": "仅核对美国 2 TB 版月费。",
+      "old": {},
+      "patch": {},
+      "current": {
+        "vendor": "Google",
+        "plan": "Google AI Plus（2 TB）",
+        "priceM": 9.99,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0028",
+      "vendor": "Mistral",
+      "name": "Mistral Vibe Free",
+      "status": "changed",
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "vibe-free-20261213"
+      ],
+      "reason": "核对 Vibe 免费档，移除未确认的固定 API 赠额。",
+      "old": {
+        "quota": "受限编码会话（Vibe）；含 $10/月 API credits"
+      },
+      "patch": {
+        "quota": "免费使用有限的 Vibe 编码会话，具体次数未公布。"
+      },
+      "current": {
+        "vendor": "Mistral",
+        "plan": "Mistral Vibe Free",
+        "priceM": 0,
+        "priceY": 0,
+        "cur": "USD",
+        "seat": false
+      }
+    }
+  ]
+}

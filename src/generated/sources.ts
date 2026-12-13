@@ -2,6 +2,26 @@
 /* 数据来源（按厂商分组） */
 /** @type {SourceGroup[]} */
 const SOURCES: SourceGroup[] = [
+    { group: "编程订阅与模型价格（2026-12-13 复核）", urls: [
+            "https://www.kimi.com/code/docs/kimi-code/membership.html",
+            "https://www.kimi.com/help/membership/membership-pricing",
+            "https://www.kimi.com/resources/kimi-k3-1-pro-pricing",
+            "https://www.minimax.cn/m-plan",
+            "https://platform.minimax.cn/docs/m-plan/intro.md",
+            "https://platform.minimax.cn/docs/pricing/overview.md",
+            "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
+            "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+            "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md",
+            "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+            "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+            "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+            "https://docs.volcengine.com/docs/ark/coding-plan-personal-ai-deepseek-harness?lang=zh",
+            "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+            "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+            "https://antigravity.google/pricing/",
+            "https://antigravity.google/docs/plans/",
+            "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+        ] },
     { group: "Freebuff", urls: [
             "https://freebuff.com/",
             "https://freebuff.com/plans",
@@ -152,7 +172,7 @@ const SOURCES: SourceGroup[] = [
             "https://docs.bigmodel.cn/cn/coding-plan/team.md",
             "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision.md",
         ] },
-    { group: "Kimi Code Plan / MiniMax Token Plan / 小米 MiMo Token Plan", urls: [
+    { group: "Kimi Code Plan / MiniMax M Plan 与 Token Plan / 小米 MiMo Token Plan", urls: [
             "https://www.kimi.com/code",
             "https://platform.minimax.cn/docs/guides/pricing-token-plan.md",
             "https://mimo.mi.com/docs/zh-CN/price/token-plan",

@@ -1,0 +1,2 @@
+﻿"类型","ID","厂商","计划/模型","状态","核查日期","原价格","当前价格","原因","来源"
+"plan","plan-0212","火山引擎方舟（字节）","方舟 Agent Plan（Small）","changed","2026-12-13","{""modelIncludes"":[""MiniMax M4"",""Kimi K3.1 Pro""]}","{""vendor"":""火山引擎方舟（字节）"",""plan"":""方舟 Agent Plan（Small）"",""priceM"":40,""priceY"":null,""cur"":""CNY"",""seat"":false}","按方舟个人版逐档权益表列全 Small 的可用模型，排除未包含的 K3。","https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh ; https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh"

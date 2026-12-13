@@ -100,7 +100,7 @@ export const URL_DEFAULTS: Record<string, string> = Object.fromEntries(Object.en
 export const URL_VALID = {
     budget: new Set(["0", "100", "200", "500", "1000", "any"]),
     region: new Set(["all", "cn", "intl"]),
-    tool: new Set(["any", "claude", "codex", "cursor", "own"]),
+    tool: new Set(["any", "claude", "codex", "cursor", "antigravity", "dsh", "own"]),
     task: new Set(["hard", "both", "daily"]),
     billing: new Set(["M", "A", "Y"]),
     priority: new Set(["quota", "ability", "price"]),

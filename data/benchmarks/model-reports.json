@@ -1,103 +1,113 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T03:41:59.694Z",
+  "checkedAt": "2026-12-13T12:29:57.227Z",
   "benchmarks": [],
   "scores": [],
   "artifacts": [
     {
       "url": "https://qwen.ai/api/v2/article/?language=en-US&path=qwen4-max&type=qwen_ai",
-      "sha256": "acc7550597209813d5fc6598e2ccd7955ff882d5532f4ba476b7806cbca6fcef",
-      "checkedAt": "2026-12-03T03:41:57.274Z"
+      "sha256": "19d89552c7728374de85108327c99aefa9e9feb2e1dbbc77a081bca5e576b0bd",
+      "checkedAt": "2026-12-13T12:29:53.519Z"
     },
     {
       "url": "https://img.alicdn.com/imgextra/i1/O1CN010VgwbmS9yHH6DCXk_!!6000000004985-2-tps-3060-1440.png",
       "sha256": "ce8865dd472075d10526da9fc3937711bad44375c69db32ccbc917ab9200d5b6",
-      "checkedAt": "2026-12-03T03:41:57.525Z"
-    },
-    {
-      "url": "https://img.alicdn.com/imgextra/i3/O1CN01d8WOyjWDWEKAxlwO_!!6000000007934-2-tps-5400-3600.png",
-      "sha256": "ac61cab69323d7fb16fd68639b5bde8aaaf55b6b247f33da1123c14809746a89",
-      "checkedAt": "2026-12-03T03:41:57.689Z"
+      "checkedAt": "2026-12-13T12:29:53.816Z"
     },
     {
       "url": "https://data.alibabagroup.com/ecms-files/1532295521/cecc5998-4c9c-4267-9e18-dafbfe2aa10f/%5BPress%20Release%5D%20Alibaba%20Unveils%20Qwen4-Max.pdf",
       "sha256": "f7ee1ca2869459a35ba1223a08b50533d9de40fe34e50c964391cdb0cb7b695c",
-      "checkedAt": "2026-12-03T03:41:57.793Z"
+      "checkedAt": "2026-12-13T12:29:53.997Z"
     },
     {
-      "url": "https://spacexsi.com/news/grok-4-7",
-      "sha256": "9470fd45d727bcf1b907673361cd234c51938cd82974c48b88b1fac353168239",
-      "checkedAt": "2026-12-03T03:41:58.019Z"
-    },
-    {
-      "url": "https://www.anthropic.com/claude-sonnet-5-5",
-      "sha256": "d48584ba257ca386860df019154cb30ef14aa26a7906af67cffe0d84d04ebafb",
-      "checkedAt": "2026-12-03T03:41:58.344Z"
-    },
-    {
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "sha256": "622cb99f18d97602bfe3ef812e47f4db43302e4ac4038c5197f7db666d2d7a0c",
-      "checkedAt": "2026-12-03T03:41:58.442Z"
-    },
-    {
-      "url": "https://www.minimax.io/blog/minimax-m31f",
-      "sha256": "5f0fda19e8b58b9e62dd1d677a4d7241889b077655c3712c22187547ca5b6111",
-      "checkedAt": "2026-12-03T03:41:58.653Z"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-      "sha256": "d6e74a9d51555c4f826fe18e5fc6054901f80f252871dd98ac1d6680fc061d99",
-      "checkedAt": "2026-12-03T03:41:58.667Z"
-    },
-    {
-      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-      "sha256": "2a40c737ded5a8e9a03959995a1d044b287c225e35902261e3074acad4a4aec0",
-      "checkedAt": "2026-12-03T03:41:58.683Z"
-    },
-    {
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "sha256": "eb44ba0aa8b075f337ab58585d8c3b458baee973946d749a170edcd7dadb3c9a",
-      "checkedAt": "2026-12-03T03:41:58.703Z"
-    },
-    {
-      "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
-      "sha256": "7d414eae3e83a4fa3557f1bcf887e14f207e6d859b0285f19546ca54fdd5294d",
-      "checkedAt": "2026-12-03T03:41:58.718Z"
-    },
-    {
-      "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
-      "sha256": "6f4aa535af6a06d64de0c968715cb1f3b4a7f00aaabe1ab282f71b1439e876a5",
-      "checkedAt": "2026-12-03T03:41:58.810Z"
-    },
-    {
-      "url": "https://huggingface.co/moonshotai/Kimi-K3",
-      "sha256": "f2332ccec43eb0b90a346be737a8bd8afdab8f087392dea364eb9a8391c8c929",
-      "checkedAt": "2026-12-03T03:41:58.847Z"
-    },
-    {
-      "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
-      "sha256": "ebc682eab829205a73cf8ec4c8c2e48e9fd3376a23018473aabb165a2a1c66ab",
-      "checkedAt": "2026-12-03T03:41:58.900Z"
-    },
-    {
-      "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
-      "sha256": "f8516fdfc794f4b2bad3a252c4db2259da49c54c88c2a112d5a8b738736ea122",
-      "checkedAt": "2026-12-03T03:41:58.929Z"
+      "url": "https://img.alicdn.com/imgextra/i3/O1CN01d8WOyjWDWEKAxlwO_!!6000000007934-2-tps-5400-3600.png",
+      "sha256": "ac61cab69323d7fb16fd68639b5bde8aaaf55b6b247f33da1123c14809746a89",
+      "checkedAt": "2026-12-13T12:29:54.087Z"
     },
     {
       "url": "https://www.anthropic.com/claude-haiku-5-5",
-      "sha256": "098d05e3df84a01c39852fb6c21a42ad0e36625221caae52a7c8c473b53cd58b",
-      "checkedAt": "2026-12-03T03:41:59.176Z"
+      "sha256": "353de0134a3f52630a5ae327f84eb9ac1fb684b31d1500dc9198e2a9484b8600",
+      "checkedAt": "2026-12-13T12:29:54.909Z"
     },
     {
-      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
-      "sha256": "19317b07b8e13d95badfc8acc75f1eade709a32d917765644d494c5e7846e3b0",
-      "checkedAt": "2026-12-03T03:41:59.625Z"
+      "url": "https://www.anthropic.com/claude-sonnet-5-5",
+      "sha256": "06d372a6134265dc85984c4b9c4a847e1ce7d97311ee3d6f7dcb564638e4768d",
+      "checkedAt": "2026-12-13T12:29:54.949Z"
+    },
+    {
+      "url": "https://spacexsi.com/news/grok-4-7",
+      "sha256": "37ea45107d2e4db2664d2a4bf0512599f57205b7a5619c8315f3efd6b2f0759a",
+      "checkedAt": "2026-12-13T12:29:55.004Z"
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "sha256": "fcc00365ce2e9e66a41fbdefafcc84e5f581e3162b59b1745f072f9cde34d9f6",
+      "checkedAt": "2026-12-13T12:29:55.107Z"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+      "sha256": "fd8219aaa9ddd2d93a0613d425dad128a5794218d0eb7e9c272f60e49cdd5aba",
+      "checkedAt": "2026-12-13T12:29:55.388Z"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "sha256": "5057ba0ceab8fbd5621e577c23b5526391731b8a8c800b94f583d80ee4022d69",
+      "checkedAt": "2026-12-13T12:29:55.416Z"
+    },
+    {
+      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "sha256": "df1b5a4414459d7ebab8c6b108fed483ec2bcc813b1f7d9d0cc4d8687208bada",
+      "checkedAt": "2026-12-13T12:29:55.458Z"
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "sha256": "bcdc01e410688a072b3bce361074a6be92bf14c4d44f56bad02506fbefd9158b",
+      "checkedAt": "2026-12-13T12:29:55.483Z"
     },
     {
       "url": "https://huggingface.co/zai-org/GLM-5.3",
-      "sha256": "a9a2cff9521b09d37a72c9c6ae8f1f1558a938973cef17c23691e9c9ce2a06f0",
-      "checkedAt": "2026-12-03T03:41:59.690Z"
+      "sha256": "a64e7d58f4d44093a9119ecf69cfc221e4c61138842689ca6797b2615f892a3e",
+      "checkedAt": "2026-12-13T12:29:55.635Z"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "sha256": "4f7111f2ca381d72c21746a8b89c638ab977edffedaf2cb80f967f10bfc50626",
+      "checkedAt": "2026-12-13T12:29:55.681Z"
+    },
+    {
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "sha256": "146d8564a151400c059cd5ea1cc7bde24861fb7d9a5be1b8bebd83c65e5a49e7",
+      "checkedAt": "2026-12-13T12:29:55.759Z"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "sha256": "c4d094d13cad502f78cfc2b259701d10593971c072057e204fe84347ba00fe99",
+      "checkedAt": "2026-12-13T12:29:56.106Z"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "sha256": "7e1f82fd4126a54cf68ee646d7c4bd5b2376e46b4e4518d85522c8d5b105432f",
+      "checkedAt": "2026-12-13T12:29:56.436Z"
+    },
+    {
+      "url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "sha256": "ab14669d974a9ae5f4d05df042838d87c642cfcb93ac4a656e66690fa5019c08",
+      "checkedAt": "2026-12-13T12:29:56.629Z"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "sha256": "6301c207a1ac3f5d374eae0cb4b12f52c19bf1a75afbccc6d4be7bbfa31ba98b",
+      "checkedAt": "2026-12-13T12:29:56.762Z"
+    },
+    {
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "sha256": "93bb3f6ff10875aecc9a3f7adac78b295e7bd0efd565d9d08ba2201bf9b297f0",
+      "checkedAt": "2026-12-13T12:29:56.919Z"
+    },
+    {
+      "url": "https://code.minimax.io/tools/minimax-m4",
+      "sha256": "41364b608d41797c08c1e0b3f092262e743fa864c6fc950186d5aadaa5015a6f",
+      "checkedAt": "2026-12-13T12:29:57.204Z"
     }
   ],
   "modelReports": [
@@ -105,7 +115,7 @@
       "publisher": "Google",
       "model": "Gemini 4 Neon",
       "publishedAt": "2026-11-18",
-      "checkedAt": "2026-12-03T03:41:58.810Z",
+      "checkedAt": "2026-12-13T12:29:55.416Z",
       "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
       "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
       "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-neon/",
@@ -249,7 +259,7 @@
       "publisher": "Google",
       "model": "Gemini 4 Hydrogen",
       "publishedAt": "2026-11-12",
-      "checkedAt": "2026-12-03T03:41:58.718Z",
+      "checkedAt": "2026-12-13T12:29:56.106Z",
       "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
       "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
       "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/",
@@ -330,7 +340,7 @@
       "publisher": "Google",
       "model": "Gemini 4 Carbon",
       "publishedAt": "2026-11-10",
-      "checkedAt": "2026-12-03T03:41:58.900Z",
+      "checkedAt": "2026-12-13T12:29:56.762Z",
       "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
       "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
       "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-carbon/",
@@ -460,7 +470,7 @@
       "publisher": "Google",
       "model": "Gemini 4 Argon",
       "publishedAt": "2026-10-13",
-      "checkedAt": "2026-12-03T03:41:58.929Z",
+      "checkedAt": "2026-12-13T12:29:55.388Z",
       "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-argon/",
       "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
       "methodologyUrl": "https://deepmind.google/models/evals-methodology/gemini-4-argon/",
@@ -603,7 +613,7 @@
     {
       "publisher": "Google",
       "publishedAt": "2026-12-02",
-      "checkedAt": "2026-12-03T03:41:58.667Z",
+      "checkedAt": "2026-12-13T12:29:55.681Z",
       "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
       "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
       "model": "Gemini 4 Live",
@@ -628,7 +638,7 @@
     {
       "publisher": "Google",
       "publishedAt": "2026-12-02",
-      "checkedAt": "2026-12-03T03:41:58.667Z",
+      "checkedAt": "2026-12-13T12:29:55.681Z",
       "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
       "announcementUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
       "model": "Gemini 4 Live Translate",
@@ -649,7 +659,7 @@
       "model": "GPT-6.2 Astra",
       "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
       "publishedAt": "2026-11-17",
-      "checkedAt": "2026-12-03T03:41:58.683Z",
+      "checkedAt": "2026-12-13T12:29:55.107Z",
       "metrics": [
         {
           "category": "编程",
@@ -798,7 +808,7 @@
       "model": "GPT-6.2 Sol",
       "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
       "publishedAt": "2026-11-17",
-      "checkedAt": "2026-12-03T03:41:58.683Z",
+      "checkedAt": "2026-12-13T12:29:55.107Z",
       "metrics": [
         {
           "category": "编程",
@@ -947,7 +957,7 @@
       "model": "Claude Fable 5.2",
       "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "publishedAt": "2026-11-09",
-      "checkedAt": "2026-12-03T03:41:58.442Z",
+      "checkedAt": "2026-12-13T12:29:55.759Z",
       "metrics": [
         {
           "name": "FrontierCode 2.0",
@@ -984,7 +994,7 @@
       "model": "Claude Opus 5.5",
       "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "publishedAt": "2026-11-09",
-      "checkedAt": "2026-12-03T03:41:58.442Z",
+      "checkedAt": "2026-12-13T12:29:55.759Z",
       "metrics": [
         {
           "name": "FrontierCode 2.0",
@@ -1021,7 +1031,7 @@
       "model": "Claude Sonnet 5.5",
       "sourceUrl": "https://www.anthropic.com/claude-sonnet-5-5",
       "publishedAt": "2026-09-28",
-      "checkedAt": "2026-12-03T03:41:58.344Z",
+      "checkedAt": "2026-12-13T12:29:54.949Z",
       "metrics": [
         {
           "name": "Terminal-Bench 4.0",
@@ -1051,7 +1061,7 @@
       "model": "Claude Haiku 5.5",
       "sourceUrl": "https://www.anthropic.com/claude-haiku-5-5",
       "publishedAt": "2026-10-07",
-      "checkedAt": "2026-12-03T03:41:59.176Z",
+      "checkedAt": "2026-12-13T12:29:54.909Z",
       "metrics": [
         {
           "name": "Terminal-Bench 4.0",
@@ -1088,7 +1098,7 @@
       "model": "DeepSeek-V4.1-Flash-1017",
       "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "publishedAt": null,
-      "checkedAt": "2026-12-03T03:41:58.703Z",
+      "checkedAt": "2026-12-13T12:29:55.483Z",
       "metrics": [
         {
           "name": "Terminal-Bench 4.0",
@@ -1118,7 +1128,7 @@
       "model": "GLM-5.3",
       "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
       "publishedAt": null,
-      "checkedAt": "2026-12-03T03:41:59.690Z",
+      "checkedAt": "2026-12-13T12:29:55.635Z",
       "metrics": [
         {
           "name": "Terminal-Bench 2.1",
@@ -1145,10 +1155,61 @@
     },
     {
       "publisher": "月之暗面 Moonshot AI",
+      "model": "Kimi K3.1 Pro",
+      "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "publishedAt": null,
+      "checkedAt": "2026-12-13T12:29:56.919Z",
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.0",
+          "category": "编程",
+          "note": "max，Claude Code harness",
+          "value": 65.7,
+          "unit": "%"
+        },
+        {
+          "name": "SWE Marathon v1.1",
+          "category": "编程",
+          "note": "max，Claude Code harness",
+          "value": 51.7,
+          "unit": "%"
+        },
+        {
+          "name": "DeepSWE v1.1",
+          "category": "编程",
+          "note": "max，Claude Code harness，与公开榜的 mini-swe-agent 配置不同",
+          "value": 75.5,
+          "unit": "%"
+        },
+        {
+          "name": "Kimi Code Bench 3.0",
+          "category": "编程",
+          "note": "max，厂商自建长程任务",
+          "value": 61.2,
+          "unit": "%"
+        },
+        {
+          "name": "HLE-Full",
+          "category": "推理",
+          "note": "max，启用工具",
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "name": "GDPval-AA v2.1",
+          "category": "工作流程",
+          "note": "max，模型卡引用 Artificial Analysis",
+          "value": 1846,
+          "unit": "Elo"
+        }
+      ]
+    },
+    {
+      "publisher": "月之暗面 Moonshot AI",
       "model": "Kimi K3",
       "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
       "publishedAt": null,
-      "checkedAt": "2026-12-03T03:41:58.847Z",
+      "checkedAt": "2026-12-13T12:29:56.629Z",
       "metrics": [
         {
           "name": "Terminal-Bench 2.1",
@@ -1184,7 +1245,7 @@
       "publisher": "xAI",
       "model": "Grok 4.7",
       "publishedAt": "2026-09-21",
-      "checkedAt": "2026-12-03T03:41:58.019Z",
+      "checkedAt": "2026-12-13T12:29:55.004Z",
       "sourceUrl": "https://spacexsi.com/news/grok-4-7",
       "metrics": [
         {
@@ -1242,7 +1303,7 @@
       "publisher": "xAI",
       "model": "Grok 4.6",
       "publishedAt": "2026-09-21",
-      "checkedAt": "2026-12-03T03:41:58.019Z",
+      "checkedAt": "2026-12-13T12:29:55.004Z",
       "sourceUrl": "https://spacexsi.com/news/grok-4-7",
       "metrics": [
         {
@@ -1301,7 +1362,7 @@
       "model": "Qwen4-Max",
       "sourceUrl": "https://qwen.ai/api/v2/article/?language=en-US&path=qwen4-max&type=qwen_ai",
       "announcementUrl": "https://qwen.ai/blog?id=qwen4-max",
-      "checkedAt": "2026-12-03T03:41:57.274Z",
+      "checkedAt": "2026-12-13T12:29:53.519Z",
       "publishedAt": "2026-11-16",
       "metrics": [
         {
@@ -1392,7 +1453,7 @@
       "model": "Qwen3.8-Max",
       "sourceUrl": "https://qwen.ai/api/v2/article/?language=en-US&path=qwen4-max&type=qwen_ai",
       "announcementUrl": "https://qwen.ai/blog?id=qwen4-max",
-      "checkedAt": "2026-12-03T03:41:57.274Z",
+      "checkedAt": "2026-12-13T12:29:53.519Z",
       "publishedAt": "2026-11-16",
       "metrics": [
         {
@@ -1416,7 +1477,7 @@
       "model": "Qwen3.8-Flash-Next",
       "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
       "publishedAt": null,
-      "checkedAt": "2026-12-03T03:41:59.625Z",
+      "checkedAt": "2026-12-13T12:29:56.436Z",
       "metrics": [
         {
           "name": "DeepSWE v1.1",
@@ -1460,7 +1521,7 @@
       "model": "MiniMax M3.1 Flash",
       "sourceUrl": "https://www.minimax.io/blog/minimax-m31f",
       "publishedAt": "2026-10-19",
-      "checkedAt": "2026-12-03T03:41:58.653Z",
+      "checkedAt": "2026-12-13T12:29:55.458Z",
       "metrics": [
         {
           "name": "BankerToolBench",
@@ -1498,12 +1559,64 @@
           "note": ""
         }
       ]
+    },
+    {
+      "publisher": "MiniMax",
+      "model": "MiniMax M4",
+      "sourceUrl": "https://code.minimax.io/tools/minimax-m4",
+      "announcementUrl": "https://www.minimax.io/blog/m4",
+      "publishedAt": null,
+      "checkedAt": "2026-12-13T12:29:57.204Z",
+      "metrics": [
+        {
+          "name": "FrontierCode-AA 2.0",
+          "category": "编程",
+          "value": 33,
+          "unit": "分",
+          "note": "厂商图表原分"
+        },
+        {
+          "name": "Code Arena (WebDev)",
+          "category": "编程",
+          "value": 1725,
+          "unit": "分",
+          "note": "厂商图表引用值，实时榜单会变化"
+        },
+        {
+          "name": "Agent Arena",
+          "category": "工作流程",
+          "value": 1194,
+          "unit": "分",
+          "note": "厂商图表引用值，实时榜单会变化"
+        },
+        {
+          "name": "Posttrain Bench v1.2",
+          "category": "训练",
+          "value": 38.2,
+          "unit": "分",
+          "note": "厂商图表原分"
+        },
+        {
+          "name": "Finance Agent v2.1",
+          "category": "金融",
+          "value": 66.7,
+          "unit": "分",
+          "note": "厂商图表原分"
+        },
+        {
+          "name": "Design Arena (HTML)",
+          "category": "设计",
+          "value": 1440,
+          "unit": "分",
+          "note": "厂商图表引用值，实时榜单会变化"
+        }
+      ]
     }
   ],
   "review": {
     "by": "Codex",
-    "reason": "核对 Qwen4-Max 四项编程柱图标值、Terminal-Bench 效率图各档及估读标记，并核对阿里发布稿第 2 页的 CodeArena xHigh 成绩，绑定三份原始文件 SHA-256",
-    "reviewedAt": "2026-12-03T03:42:35.890Z",
-    "candidateHash": "b7074ea5be8d00ed378fb141dc606c19dc24bd32351171adf2c3f6bfb666c454"
+    "reason": "核对 Kimi K3.1 Pro 模型卡 max 列与脚注，以及 MiniMax M4 官网图注六项分值，区别厂商发布与动态榜单。",
+    "reviewedAt": "2026-12-13T12:30:59.564Z",
+    "candidateHash": "3f66a180958fcdc9cee3bc77c66e9a985bd9212db0fa2bd5ca031d962905839e"
   }
 }

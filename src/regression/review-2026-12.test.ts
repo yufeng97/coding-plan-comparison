@@ -13,13 +13,34 @@ const plan = (page: Awaited<ReturnType<typeof openPage>>, id: string) => {
   return found;
 };
 
+test("工具和新型号只匹配有对应权限的套餐", async () => {
+  const page = await openPage(), app = page.runtime;
+  const has = (id: string, model: string) => app.publicModelIncluded(plan(page, id), model);
+  for (const id of ["plan-0017", "plan-0018", "plan-0019", "plan-0243"])
+    assert.ok(app.matchesTool(plan(page, id), "antigravity"));
+  assert.equal(app.matchesTool(plan(page, "plan-0020"), "antigravity"), false);
+  for (const id of ["plan-0204", "plan-0207", "plan-0211", "plan-0257"])
+    assert.ok(app.matchesTool(plan(page, id), "dsh"));
+  assert.equal(app.matchesTool(plan(page, "plan-0161"), "dsh"), false);
+  assert.ok(has("plan-0212", "MiniMax-M4"));
+  assert.ok(has("plan-0212", "Kimi K3.1 Pro"));
+  assert.equal(has("plan-0212", "Kimi K3"), false);
+  assert.equal(has("plan-0204", "Kimi K3.1 Pro"), false);
+  assert.ok(has("plan-0208", "Kimi K3.1 Pro"));
+  assert.equal(has("plan-0161", "Kimi K3.1 Pro Highspeed"), false);
+  assert.ok(has("plan-0162", "Kimi K3.1 Pro Highspeed"));
+  assert.ok(has("plan-0250", "MiniMax M4"));
+  assert.equal(app.recommendablePlan(plan(page, "plan-0087")), false);
+  assert.equal(app.recommendablePlan(plan(page, "plan-0258")), true);
+});
+
 test("审查 P0/P1 修复：Antigravity 排除停服模型、Google 20x 仅限 Gemini、Freebuff Flash 不误判旗舰、斜杠与非 OpenAI 模型名匹配", async () => {
   const page = await openPage(), app = page.runtime;
   const antigravityFree = plan(page, "plan-0243");
   assert.equal(app.planProfile(antigravityFree).included.some((r) => r.id === "claude-opus"), false, "Antigravity Free 停服 Claude 不应匹配 claude-opus");
   assert.equal(app.planProfile(antigravityFree).headline, null);
 
-  const googleUltra = { ...plan(page, "plan-0019"), quota: "Antigravity 中 Gemini 共享的额度为 Pro 的 20 倍，非 Gemini 模型单独限流" };
+  const googleUltra = plan(page, "plan-0019");
   const claudeOpusRole = MODEL_ROLES.find((r) => r.id === "claude-opus")!;
   const geminiRole = MODEL_ROLES.find((r) => r.id === "gemini")!;
   assert.equal(app.multiplier(googleUltra, claudeOpusRole), 0, "Google Ultra 的 20x 仅限 Gemini，不应加权到 Claude Opus");
@@ -37,10 +58,10 @@ test("审查 P0/P1 修复：Antigravity 排除停服模型、Google 20x 仅限 G
   assert.equal(app.publicModelIncluded(glmPlan, "glm-5.3"), true, "斜杠写法 GLM-5.3/Flash 应匹配 GLM-5.3");
   const dsPlan = plan(page, "plan-0082");
   assert.equal(app.publicModelIncluded(dsPlan, "deepseek-v4-pro"), true, "斜杠写法 DeepSeek-V4-Pro/V4-Flash 应匹配 DeepSeek-V4-Pro");
-  const qwenPlan = plan(page, "plan-0204");
+  const qwenPlan = { ...plan(page, "plan-0204"), models: "qwen3.8-max/flash" };
   assert.equal(app.publicModelIncluded(qwenPlan, "qwen3.8-max"), true, "斜杠写法 qwen3.8-max/flash 应匹配 qwen3.8-max");
   assert.equal(app.publicModelIncluded(qwenPlan, "qwen3.8-flash"), true, "斜杠写法 qwen3.8-max/flash 应匹配 qwen3.8-flash");
-  assert.equal(app.publicModelIncluded(plan(page, "plan-0212"), "glm-5.3-flash"), true, "斜杠写法 GLM-5.3/Flash 应匹配 glm-5.3-flash");
+  assert.equal(app.publicModelIncluded(glmPlan, "glm-5.3-flash"), true, "斜杠写法 GLM-5.3/Flash 应匹配 glm-5.3-flash");
   const copilotPlan = plan(page, "plan-0092");
   assert.equal(app.publicModelIncluded(copilotPlan, "GPT-6 Sol"), true, "非 OpenAI 厂商的 GPT-6 Astra/Sol 简写也应匹配");
   assert.equal(app.publicModelIncluded(copilotPlan, "gpt-6-sol"), true);

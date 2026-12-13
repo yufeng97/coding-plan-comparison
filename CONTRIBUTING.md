@@ -64,7 +64,9 @@ npm run build:site
 
 同步器拒绝遗漏行日期、日期倒退、无来源、证据冲突及不合法数据；未核查行保留原日期。数据、JSON/CSV 台账、真实差异历史一起原子提交，失败回滚。核查通过但值未变不会产生调价事件。全量模式 `npm run pricing:sync` 仅用于完成全库核实的四份分组审计，不要通过更新整批日期冒充全库复核。
 
-## 新套餐
+## 新套餐和 API 报价
+
+新增 API 型号用增量核价输入。记录的 `kind` 为 `api`，`id` 为 `厂商|型号`，`name` 为型号，`new` 提交完整 API 对象，禁止同时修改其他字段。写明原币输入、输出、已披露的缓存读取价、地区、单位、来源和备注。重放同一份输入应为零变化。示例见[订阅与 API 增量记录](data/audit/input-subscriptions-2026-12-13.json)。
 
 查阅 `data/sources/data.js` 同类记录和 `validate-data.js` 完整 schema。给新套餐分配从未使用过的永久 `plan-*` ID，增量记录使用 `new` 提交完整 Plan（含 id/vendor/plan/cat/region/cur/priceM/priceY/seat/quota/url 等字段），其值和身份必须与记录一致。禁止复用已发布或历史记录的 ID；没有证据的额度或价格不要推算为官方数据。
 

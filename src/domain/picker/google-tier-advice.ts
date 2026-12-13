@@ -1,11 +1,11 @@
 export const googleTierAdvice = {
   "plan-0243": {
     fit: "偶尔用 Antigravity 在项目里改个函数、补几条测试，基础周额度能撑到下次刷新，就用免费版。",
-    limits: "免费版可用 Gemini Flash，额度按周刷新。一次跨文件重构可能比几次小修改消耗更多额度。",
-    switchTier: "每周多次因为额度停工，或需要用 Gemini 4 Argon 排查复杂问题，选付费 Pro。两档 Plus 在 Antigravity 里都和免费版同档。",
+    limits: "免费版可用 Gemini 4 Hydrogen，额度按周刷新。一次跨文件重构可能比几次小修改消耗更多额度。",
+    switchTier: "每周多次因为额度停工，或需要用 Gemini 4 Neon 排查复杂问题，选付费 Pro。两档 Plus 在 Antigravity 里都和免费版同档。",
   },
   "plan-0017": {
-    fit: "日常在 Antigravity 里写功能、改多份文件和跑测试，免费周额度常在工作日用完，适合 Pro。付费 Pro 已能用 Gemini 4 Argon。",
+    fit: "日常在 Antigravity 里写功能、改多份文件和跑测试，免费周额度常在工作日用完，适合 Pro。付费 Pro 可用 Gemini 4 Neon 和 Carbon。",
     limits: "额度每 5 小时刷新，另有周上限。Pro 有 5 TB 和 10 TB 两种容量，10 TB 的实际价格看结账页，两种容量适用同一档编程限额。",
     switchTier: "只在发版周偶尔超额，可以先按需补点数。若平常也常因 Gemini 额度中断调试，再升 Ultra 5x。",
   },

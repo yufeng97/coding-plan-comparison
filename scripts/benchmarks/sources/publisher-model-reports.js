@@ -44,6 +44,14 @@ const tables = [
     ["Terminal Bench 3.0", "Terminal-Bench 3.0", "编程", "Claude Code 2.1.207，max，400K 上下文，avg@3"],
     ["DeepSWE (v1.1)", "DeepSWE v1.1", "编程", "mini-swe-agent，400K 上下文，限时 6 小时"],
   ] },
+  { publisher: "月之暗面 Moonshot AI", model: "Kimi K3.1 Pro", column: "Kimi K3.1 Pro (max)", url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", rows: [
+    ["Terminal-Bench 4.0", "Terminal-Bench 4.0", "编程", "max，Claude Code harness"],
+    ["SWE Marathon v1.1", "SWE Marathon v1.1", "编程", "max，Claude Code harness"],
+    ["DeepSWE v1.1", "DeepSWE v1.1", "编程", "max，Claude Code harness，与公开榜的 mini-swe-agent 配置不同"],
+    ["Kimi Code Bench 3.0 Long-horizon (Internal)", "Kimi Code Bench 3.0", "编程", "max，厂商自建长程任务"],
+    ["HLE-Full w/ tools", "HLE-Full", "推理", "max，启用工具"],
+    ["GDPval-AA v2.1 (Elo-score)", "GDPval-AA v2.1", "工作流程", "max，模型卡引用 Artificial Analysis", "Elo"],
+  ] },
   { publisher: "月之暗面 Moonshot AI", model: "Kimi K3", column: "Kimi K3 (max)", url: "https://huggingface.co/moonshotai/Kimi-K3", rows: [
     ["Terminal-Bench 2.1", "Terminal-Bench 2.1", "编程", "max，Kimi Code harness"],
     ["Kimi Code Bench 2.0", "Kimi Code Bench 2.0", "编程", "厂商自建评测，max，Kimi Code harness"],

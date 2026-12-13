@@ -10,7 +10,7 @@ const RATE_USD_CNY = 6.68;
 /* 同一汇率日期：Frankfurter USD/INR=92.42、USD/CNY=6.6806；保留印度原价。 */
 const RATE_INR_CNY = 6.6806 / 92.42;
 const META = {
-    updated: "2026-12-12",
+    updated: "2026-12-13",
     rate: RATE_USD_CNY,
     rateAsOf: "2026-12-11",
     rateSource: "https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=CNY,INR",
@@ -35,7 +35,9 @@ const MODEL_ROLES: ModelRole[] = [
         reason: "Google 新旗舰，复杂任务可用，官方没有单列可折算的 5 小时 tokens", asOf: "2026-10-14" },
     { id: "gemini-pro", name: "Gemini Pro", re: /gemini[\s-]*\d+(?:\.\d+)?[\s-]*pro|deep\s*think/i, task: "hard", burn: "fast", band: "B",
         reason: "复杂任务可用，官方没有单列可折算的 5 小时 tokens", asOf: "2026-09-30" },
-    { id: "kimi-k3", name: "Kimi K3", re: /kimi\s*[- ]?k3|(?:^|[^a-z0-9])k3(?:[^a-z0-9]|$)/i, task: "hard", burn: "fast", band: "B",
+    { id: "kimi-k31-pro", name: "Kimi K3.1 Pro", re: /\bk3\.1[\s-]*pro\b/i, task: "hard", burn: "fast", band: "B",
+        reason: "支持长程编程，最高上下文和高速版资格按套餐区分", asOf: "2026-12-13" },
+    { id: "kimi-k3", name: "Kimi K3", re: /\bk3\b(?!\.\d)/i, task: "hard", burn: "fast", band: "B",
         reason: "国内复杂任务的主力之一，和同套餐里的小模型共用窗口", asOf: "2026-09-30" },
     { id: "glm-5", name: "GLM-5.3", re: /glm-?\s*5(?:\.\d+)?(?![\w.\s-]*flash)/i, task: "hard", burn: "fast", band: "B",
         reason: "复杂任务用这一档，Flash 只是同一窗口里更省额度", asOf: "2026-09-30" },
@@ -43,7 +45,9 @@ const MODEL_ROLES: ModelRole[] = [
         reason: "复杂任务可用，Flash 是同套餐里的慢烧档", asOf: "2026-09-30" },
     { id: "qwen-max", name: "Qwen Max", re: /qwen[\w.\s-]*max|qwen3(?:\.\d+)?-coder-(?:plus|next)/i, task: "hard", burn: "fast", band: "B",
         reason: "复杂任务可用的国产旗舰", asOf: "2026-09-30" },
-    { id: "minimax-m3", name: "MiniMax M3", re: /minimax[\s-]*m3/i, task: "hard", burn: "fast", band: "B",
+    { id: "minimax-m4", name: "MiniMax M4", re: /minimax[\s-]*m4\b(?!\.\d)/i, task: "hard", burn: "fast", band: "B",
+        reason: "支持长程编程和多模态输入，具体限额取决于接入套餐", asOf: "2026-12-13" },
+    { id: "minimax-m3", name: "MiniMax M3", re: /minimax[\s-]*m3\b(?!\.\d)/i, task: "hard", burn: "fast", band: "B",
         reason: "复杂任务能用，官方按 5 小时窗口计，没有公布 token 总量", asOf: "2026-09-30" },
     { id: "mimo-pro", name: "MiMo Pro", re: /mimo[\w.-]*(?:\s+v?[\d.]+)?[\s-]*pro/i, task: "hard", burn: "fast", band: "B",
         reason: "复杂任务用 Pro，Flash 是同一额度里更省的档", asOf: "2026-09-30" },
@@ -409,23 +413,23 @@ const PLANS: Plan[] = [
         windowPeriod: "5h", codingSurface: false,
         quota: "2× Gemini 访问；计算量计费（5 小时重置 + 每周上限）",
         models: "Gemini 应用内可用 Gemini 4 Hydrogen 和 Deep Research。",
-        tools: "Gemini 应用、Search AI 功能",
+        tools: "Gemini 应用、Search AI 功能。Antigravity 仅沿用免费档基础周额度。",
         note: "当前美国官网 $4.99/月；400GB 存储；地区实付以结账页为准。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。",
         url: "https://one.google.com/about/google-ai-plans/" },
     { id: "plan-0017", vendor: "Google", plan: "Google AI Pro", cat: "official", region: "intl", priceM: 19.99, priceY: 16.67, annualTotal: 199.99, cur: "USD", seat: false,
         quota: "4× Gemini 访问；AI Studio / Antigravity / Jules 扩展限额；超额可购 credits",
-        models: "Gemini 应用、Google Antigravity 和 Google AI Studio 可用 Gemini 4 Neon。",
+        models: "Gemini 应用和 AI Studio 可用 Gemini 4 Neon。付费 Pro 在 Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
         tools: "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules",
-        note: "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；Gemini 4 Argon 只在 Gemini 应用与搜索 AI 模式中提供，Antigravity 与 API 不含。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。",
+        note: "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits；普通 Pro 试用的模型和额度可能受限。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。",
         url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
     { id: "plan-0018", fieldRefs: { "tools": "plan-0017" }, vendor: "Google", plan: "Google AI Ultra（5x）", cat: "official", region: "intl", priceM: 99.99, priceY: null, cur: "USD", seat: false,
-        quota: "约 5× Pro 限额；更高 AI Studio / Antigravity / Jules 限额",
-        models: "Gemini 4 Carbon（Gemini 应用与 Search AI Mode）；Google AI Studio 与 Antigravity 可用 Gemini 4 Neon。",
+        quota: "Gemini 使用上限为 Pro 的 5 倍。Antigravity 每 5 小时刷新并设周上限，非 Gemini 模型单独限流。",
+        models: "Gemini 4 Carbon（Gemini 应用与 Search AI Mode），Google AI Studio 可用 Gemini 4 Neon。Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
         tools: "同 Pro 档且限额更高",
         note: "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。",
         url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
     { id: "plan-0019", fieldRefs: { "models": "plan-0018", "tools": "plan-0018" }, vendor: "Google", plan: "Google AI Ultra（20x）", cat: "official", region: "intl", priceM: 199.99, priceY: null, cur: "USD", seat: false,
-        quota: "最高 20× 限额",
+        quota: "Gemini 使用上限为 Pro 的 20 倍。Antigravity 每 5 小时刷新并设周上限，非 Gemini 模型单独限流。",
         models: "同 Google AI Ultra（5x）；Project Genie（受支持地区与账户条件限制）。",
         tools: "同 Ultra 5x",
         note: "30TB 存储、$100/月 GCP credits。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。",
@@ -452,7 +456,7 @@ const PLANS: Plan[] = [
         windowPeriod: "week", codingSurface: true, ownClient: true,
         modelExcludes: ["Claude Sonnet 4.6", "Claude Opus 4.6", "GPT-OSS-120b"],
         quota: "基础额度按周刷新，消耗量随任务复杂度而变",
-        models: "Gemini 3.8 Flash。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束",
+        models: "Gemini 4 Hydrogen。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束",
         tools: "Antigravity 桌面应用、CLI、IDE 扩展和编辑器补全",
         note: "面向支持地区的个人 Google 账户，$0/月。付费 Pro 可提高编程额度",
         url: "https://antigravity.google/pricing" },
@@ -570,7 +574,7 @@ const PLANS: Plan[] = [
         note: "2026-10-12 推出；按席月付，团队年付价未公开；第三方模型从首次调用起按 API 牌价另付。符合条件的第三方请求再加 $0.25/百万 tokens。所有价格层缓存读取价均低于 $0.10/百万 tokens 的第三方模型，以及 Grok、Composer 等第一方模型，免收这笔附加费；席位档可混搭；标价不含税",
         url: "https://docs.x.ai/x-subscription/pricing" },
     { id: "plan-0028", vendor: "Mistral", plan: "Mistral Vibe Free", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
-        quota: "受限编码会话（Vibe）；含 $10/月 API credits",
+        quota: "免费使用有限的 Vibe 编码会话，具体次数未公布。",
         models: "Mistral Medium 3.5 等",
         tools: "Vibe CLI/IDE/Web（受限）",
         note: "",
@@ -671,23 +675,35 @@ const PLANS: Plan[] = [
         tools: "单一端点 api.r4.codes/v1 同时支持 OpenAI/Anthropic 协议；可接 Claude Code、Codex 等",
         note: "⚠️ 2026-09-30 确认下架（用户报告 + 官方现行首页已无该档，当日缓存旧页仍显示）；同时官网新增 $50 Code Max 档",
         url: "https://r4.codes/" },
-    { id: "plan-0043", fieldRefs: { "tools": "plan-0042" }, vendor: "R4 Coder（r4.codes）", plan: "Code Max 预付包", cat: "tool", region: "cn", priceM: 50, priceY: null, cur: "USD", seat: false, availability: "sold-out", billingUnit: "one-time",
-        quota: "一次性 $50 预付含 $300 可用额度（6 倍面值），30 天有效；最高 8 并发（各档中最高）",
-        models: "Kimi K3、GLM 5.3/5.3-Flash、DeepSeek V4.1 Flash（-50% 促销档）、Step 5 Preview、U2 Flash（-90%）等纯开源模型",
+    { id: "plan-0043", fieldRefs: { "tools": "plan-0042" }, vendor: "R4 Coder（r4.codes）", plan: "Code Max 预付包", cat: "tool", region: "cn", priceM: 50, priceY: null, cur: "USD", seat: false, availability: null, billingUnit: "one-time",
+        quota: "一次性 $50 预付含 $50 额度，30 天有效，最高 8 并发。",
+        models: "可用于当期目录中的任一模型，具体型号随目录调整。",
         tools: "同 Starter",
-        note: "2026-10-04 官网 Code Max 标为 Sold out，仅提供候补名单；一次性 $50 预付含 $300 额度、30 天有效、最高 8 并发，不是自动月续订。",
+        note: "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
         url: "https://r4.codes/" },
-    { id: "plan-0044", fieldRefs: { "models": "plan-0042", "tools": "plan-0042" }, vendor: "R4 Coder（r4.codes）", plan: "Code Lite 预付包", cat: "tool", region: "cn", priceM: 10, priceY: null, cur: "USD", seat: false, availability: "sold-out", billingUnit: "one-time",
-        quota: "一次性 $10 预付含 $60 可用额度（6 倍面值），30 天有效；最高 6 并发",
-        models: "同 Starter（Kimi K3、GLM 5.3、DeepSeek V4 系列等）",
+    { id: "plan-0044", fieldRefs: { "models": "plan-0042", "tools": "plan-0042" }, vendor: "R4 Coder（r4.codes）", plan: "Code Lite 预付包", cat: "tool", region: "cn", priceM: 10, priceY: null, cur: "USD", seat: false, availability: null, billingUnit: "one-time",
+        quota: "一次性 $10 预付含 $10 额度，30 天有效，最高 6 并发。",
+        models: "可用于当期目录中的任一模型，具体型号随目录调整。",
         tools: "同 Starter",
-        note: "2026-10-04 官网名称 Code Lite，标为 Sold out，仅提供候补名单；一次性 $10 预付含 $60 额度、30 天有效、最高 6 并发。",
+        note: "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
         url: "https://r4.codes/" },
-    { id: "plan-0045", fieldRefs: { "models": "plan-0042", "tools": "plan-0042" }, vendor: "R4 Coder（r4.codes）", plan: "Code Pro 预付包", cat: "tool", region: "cn", priceM: 20, priceY: null, cur: "USD", seat: false, availability: "sold-out", billingUnit: "one-time",
-        quota: "一次性 $20 预付含 $120 可用额度（6 倍面值），30 天有效；最高 6 并发",
-        models: "同 Starter",
+    { id: "plan-0045", fieldRefs: { "models": "plan-0042", "tools": "plan-0042" }, vendor: "R4 Coder（r4.codes）", plan: "Code Pro 预付包", cat: "tool", region: "cn", priceM: 20, priceY: null, cur: "USD", seat: false, availability: null, billingUnit: "one-time",
+        quota: "一次性 $20 预付含 $20 额度，30 天有效，最高 6 并发。",
+        models: "可用于当期目录中的任一模型，具体型号随目录调整。",
         tools: "同 Starter",
-        note: "2026-10-04 官网 Code Pro 标为 Sold out，仅提供候补名单；一次性 $20 预付含 $120 额度、30 天有效、最高 6 并发。",
+        note: "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        url: "https://r4.codes/" },
+    { id: "plan-0264", vendor: "R4 Coder（r4.codes）", plan: "Code Ultra 预付包", cat: "tool", region: "cn", priceM: 100, priceY: null, cur: "USD", seat: false, billingUnit: "one-time",
+        quota: "一次性 $100 预付含 $100 额度，30 天有效，最高 12 并发。",
+        models: "可用于当期目录中的任一模型，具体型号随目录调整。",
+        tools: "单一端点 api.r4.codes/v1 同时支持 OpenAI/Anthropic 协议；可接 Claude Code、Codex 等",
+        note: "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
+        url: "https://r4.codes/" },
+    { id: "plan-0265", vendor: "R4 Coder（r4.codes）", plan: "Code Titan 预付包", cat: "tool", region: "cn", priceM: 200, priceY: null, cur: "USD", seat: false, billingUnit: "one-time",
+        quota: "一次性 $200 预付含 $200 额度，30 天有效，最高 16 并发。",
+        models: "可用于当期目录中的任一模型，具体型号随目录调整。",
+        tools: "单一端点 api.r4.codes/v1 同时支持 OpenAI/Anthropic 协议；可接 Claude Code、Codex 等",
+        note: "官网展示开通入口。按一次性预付包计，未验证登录后的库存。",
         url: "https://r4.codes/" },
     /* ---- ZenMux（企业级 LLM API 聚合平台，保险赔付机制，Flows 订阅制 + 按量） ---- */
     { id: "plan-0046", vendor: "ZenMux", plan: "Free", cat: "tool", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false, freeCodingEntry: false,
@@ -942,34 +958,41 @@ const PLANS: Plan[] = [
         tools: "同高效版",
         note: "限时首月 ¥699；季付 ¥2,997（首季 ¥2,697）",
         url: "https://www.xfyun.cn/doc/spark/CodingPlan.html" },
-    { id: "plan-0084", vendor: "阶跃星辰 StepFun", plan: "Step Plan Flash Mini", cat: "official", region: "cn", priceM: 49, priceY: 38, annualTotal: 456, cur: "CNY", seat: false,
+    { id: "plan-0084", vendor: "阶跃星辰 StepFun", plan: "Step Plan Flash Mini（老用户续费）", cat: "official", region: "cn", priceM: 49, priceY: 38, annualTotal: 456, cur: "CNY", seat: false,
         windowPeriod: "month", quotaSharing: "shared",
         quota: "月池 400M Credit（1M Credit = ¥1 官方锚点，月末清零）；加油包 ¥49=400M（30 天有效，仅订阅用户）",
-        models: "step-5-preview、step-3.7-flash、step-3.5-flash(-2603)、step-router 智能路由",
-        tools: "适配主流 agent 框架",
-        note: "季付 ¥129、年付 ¥456；不受 RPM/TPM 阶梯限速约束",
-        url: "https://platform.stepfun.com/docs/zh/step-plan/overview" },
+        models: "Step 5、Step 5 Preview、Step 3.7 Flash、Step 3.5 Flash、Step Router 等",
+        tools: "Claude Code、OpenClaw 等",
+        note: "停止新购。原订阅按原价自动续费。到期后 15 天内可重新购买原档，赠送、活动、兑换码及退款结束的订阅除外。",
+        url: "https://platform.stepfun.com/docs/zh/step-plan/overview", renewalOnly: true },
     { id: "plan-0085", fieldRefs: { "models": "plan-0084", "tools": "plan-0084" }, vendor: "阶跃星辰 StepFun", plan: "Step Plan Flash Plus", cat: "official", region: "cn", priceM: 99, priceY: 78, annualTotal: 936, cur: "CNY", seat: false,
         windowPeriod: "month", quotaSharing: "shared",
         quota: "月池 1,600M Credit（1M Credit = ¥1，月末清零）",
         models: "同 Mini 档",
         tools: "同 Mini 档",
-        note: "季付 ¥269、年付 ¥936",
+        note: "季付 ¥269、年付 ¥936。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。",
         url: "https://platform.stepfun.com/docs/zh/step-plan/overview" },
     { id: "plan-0086", fieldRefs: { "models": "plan-0084", "tools": "plan-0084" }, vendor: "阶跃星辰 StepFun", plan: "Step Plan Flash Pro", cat: "official", region: "cn", priceM: 199, priceY: 155, annualTotal: 1860, cur: "CNY", seat: false,
         windowPeriod: "month", quotaSharing: "shared",
         quota: "月池 8,000M Credit（1M Credit = ¥1，月末清零）",
         models: "同 Mini 档",
         tools: "同 Mini 档；Studio 额外送套餐 40% 创作额度",
-        note: "季付 ¥539、年付 ¥1,860",
+        note: "季付 ¥539、年付 ¥1,860。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。",
         url: "https://platform.stepfun.com/docs/zh/step-plan/overview" },
-    { id: "plan-0087", fieldRefs: { "models": "plan-0084", "tools": "plan-0086" }, vendor: "阶跃星辰 StepFun", plan: "Step Plan Flash Max", cat: "official", region: "cn", priceM: 699, priceY: 555.5, annualTotal: 6666, cur: "CNY", seat: false,
+    { id: "plan-0087", fieldRefs: { "models": "plan-0084", "tools": "plan-0086" }, vendor: "阶跃星辰 StepFun", plan: "Step Plan Flash Max（老用户续费）", cat: "official", region: "cn", priceM: 699, priceY: 555.5, annualTotal: 6666, cur: "CNY", seat: false,
         windowPeriod: "month", quotaSharing: "shared",
         quota: "月池 40,000M Credit（1M Credit = ¥1，月末清零）",
         models: "同 Mini 档",
         tools: "同 Pro 档；Plus 及以上优先速率与技术支持",
-        note: "季付 ¥1,889、年付 ¥6,666",
-        url: "https://platform.stepfun.com/docs/zh/step-plan/overview" },
+        note: "停止新购。原订阅按原价自动续费。到期后 15 天内可重新购买原档，赠送、活动、兑换码及退款结束的订阅除外。",
+        url: "https://platform.stepfun.com/docs/zh/step-plan/overview", renewalOnly: true },
+    { id: "plan-0258", vendor: "阶跃星辰 StepFun", plan: "Step Plan Max", cat: "official", region: "cn", priceM: 399, priceY: 355.5, annualTotal: 4266, cur: "CNY", seat: false,
+        windowPeriod: "month", quotaSharing: "shared",
+        quota: "每月 20,000M Credit，月末清零。",
+        models: "Step 5、Step 5 Preview、Step 3.7 Flash、Step 3.5 Flash、Step Router 等",
+        tools: "Claude Code、OpenClaw 等",
+        note: "季付 ¥1,129，年付 ¥4,266。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。",
+        url: "https://platform.stepfun.com/docs/zh/step-plan/pricing" },
     { id: "plan-0088", vendor: "Canopy Wave", plan: "Coding Plan Pro Bundle", cat: "tool", region: "intl", priceM: 30, priceY: null, cur: "USD", seat: false,
         windowPeriod: "month",
         codingSurface: true,
@@ -1478,49 +1501,84 @@ const PLANS: Plan[] = [
     { id: "plan-0161", vendor: "月之暗面 Kimi", plan: "Kimi Code Plan Plus", cat: "official", region: "cn", priceM: 99, priceY: 79, annualTotal: 948, cur: "CNY", seat: false,
         autoRenewMonthly: 99,
         windowPeriod: "5h", quotaSharing: "shared",
-        quota: "5 小时滚动窗口 + 月总额度（不设周额度；具体积分/prompts 数值未公开）",
-        models: "Kimi K3 / K3-256K、K2.8 Preview、K2.7 Code HighSpeed",
+        quota: "5 小时滚动窗口和月总额度，无周限额。Kimi Code 与会员共享额度，具体请求数未公布。",
+        models: "Kimi K3.1 Pro、Kimi K3、K2.8 Preview",
         tools: "Kimi Desktop、Kimi CLI、Kimi Code for VS Code、Claude Code、OpenCode、Codex、Hermes Agent",
-        note: "¥99 为连续包月价；年付 ¥948/年（约 ¥79/月）；三档均可用旗舰 K3；附赠 Kimi 会员权益",
+        note: "连续包月或连续包年。1M 上下文和高速版从 Pro 档起开放。",
         url: "https://www.kimi.com/code" },
     { id: "plan-0162", fieldRefs: { "tools": "plan-0161" }, vendor: "月之暗面 Kimi", plan: "Kimi Code Plan Pro", cat: "official", region: "cn", priceM: 199, priceY: 159, annualTotal: 1908, cur: "CNY", seat: false,
         autoRenewMonthly: 199,
         windowPeriod: "5h", quotaSharing: "shared",
-        quota: "5 小时滚动窗口 + 月总额度（具体数值未公开）",
-        models: "Kimi K3（最高 1M 上下文）/ K3-256K、K2.8 Preview、K2.7 Code HighSpeed",
+        quota: "5 小时滚动窗口和月总额度，无周限额。Kimi Code 与会员共享额度，具体请求数未公布。",
+        models: "Kimi K3.1 Pro、Kimi K3（两款最高 1M 上下文）、Kimi K3.1 Pro Highspeed、K2.7 Code HighSpeed、K2.8 Preview",
         tools: "同 Plus 档",
-        note: "连续包月 ¥199/月；年付 ¥1,908/年（约 ¥159/月）",
+        note: "连续包月或连续包年。可使用 K3.1 Pro 高速版，消耗与标准版不同。",
         url: "https://www.kimi.com/code" },
     { id: "plan-0163", fieldRefs: { "tools": "plan-0161" }, vendor: "月之暗面 Kimi", plan: "Kimi Code Plan Max", cat: "official", region: "cn", priceM: 699, priceY: 559, annualTotal: 6708, cur: "CNY", seat: false,
         autoRenewMonthly: 699,
         windowPeriod: "5h", quotaSharing: "shared",
-        quota: "5 小时滚动窗口 + 月总额度（具体数值未公开）",
-        models: "Kimi K3（最高 1M 上下文）、K2.8 Preview、K2.7 Code HighSpeed",
+        quota: "5 小时滚动窗口和月总额度，无周限额。Kimi Code 与会员共享额度，具体请求数未公布。",
+        models: "Kimi K3.1 Pro、Kimi K3（两款最高 1M 上下文）、Kimi K3.1 Pro Highspeed、K2.7 Code HighSpeed、K2.8 Preview",
         tools: "同 Plus 档",
-        note: "连续包月 ¥699/月；年付 ¥6,708/年（约 ¥559/月）；曾名'全能尊享'（10 倍 Agent 额度、Kimi Code 60 倍额度）",
+        note: "连续包月或连续包年。可使用 K3.1 Pro 高速版，消耗与标准版不同。",
+        url: "https://www.kimi.com/code" },
+    { id: "plan-0254", vendor: "月之暗面 Kimi", plan: "Kimi Code Plan Ultra", cat: "official", region: "cn", priceM: 1399, priceY: 1119, annualTotal: 13428, autoRenewMonthly: 1399, cur: "CNY", seat: false,
+        codingSurface: true, ownClient: true, windowPeriod: "5h", quotaSharing: "shared",
+        quota: "5 小时滚动窗口和月总额度，无周限额。Kimi Code 与会员共享额度，具体请求数未公布。",
+        models: "Kimi K3.1 Pro、Kimi K3（两款最高 1M 上下文）、Kimi K3.1 Pro Highspeed、K2.7 Code HighSpeed、K2.8 Preview",
+        tools: "Kimi Desktop、Kimi CLI、Kimi Code for VS Code、Claude Code、OpenCode、Codex、Hermes Agent",
+        note: "连续包月或连续包年。可使用 K3.1 Pro 高速版，消耗与标准版不同。",
         url: "https://www.kimi.com/code" },
     /* ---- MiniMax Token Plan ---- */
     { id: "plan-0164", vendor: "MiniMax", plan: "Token Plan Plus（老用户续费）", cat: "official", region: "cn", priceM: 49, priceY: null, cur: "CNY", seat: false,
         windowPeriod: "5h", quotaSharing: "shared",
         quota: "5 小时固定窗口 + 周窗口（Token 计量，具体数值以控制台为准；第三方估算约 6 亿+ tokens/月，按 MiniMax-M3 计）",
-        models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        models: "文本 MiniMax M4、MiniMax M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
         tools: "OpenClaw、Claude Code、Cursor、TRAE、Roo Code、Kilo Code、Cline、Codex CLI、OpenCode 等",
-        note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Go、Explore、Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。",
+        note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Go、Explore、Build 或 Scale，升级后不能切回。",
         url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
     { id: "plan-0165", fieldRefs: { "tools": "plan-0164" }, vendor: "MiniMax", plan: "Token Plan Max（老用户续费）", cat: "official", region: "cn", priceM: 119, priceY: null, cur: "CNY", seat: false,
         windowPeriod: "5h", quotaSharing: "shared",
         quota: "5 小时固定窗口 + 周窗口（约 4–5 个并发 Agent；第三方估算约 18 亿+ tokens/月，按 MiniMax-M3 计）",
-        models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        models: "文本 MiniMax M4、MiniMax M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
         tools: "同 Plus 档",
-        note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Explore、Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。",
+        note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Explore、Build 或 Scale，升级后不能切回。",
         url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
     { id: "plan-0166", fieldRefs: { "tools": "plan-0164" }, vendor: "MiniMax", plan: "Token Plan Ultra（老用户续费）", cat: "official", region: "cn", priceM: 469, priceY: null, cur: "CNY", seat: false,
         windowPeriod: "5h", quotaSharing: "shared",
         quota: "5 小时固定窗口 + 周窗口（约 6–7 个并发 Agent；第三方估算约 71 亿+ tokens/月，按 MiniMax-M3 计）",
-        models: "文本 M4、M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
+        models: "文本 MiniMax M4、MiniMax M3.1 Flash，图片 H3 Image；不含 H3 视频生成。",
         tools: "同 Plus 档",
-        note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Build 或 Scale，升级后不能切回。M Plan 各档人民币月费仍未逐档标出。",
+        note: "停止新售。已开启自动续费的订阅保留原价与权益，关闭后不能重启；MiniMax Code iOS 购买的订阅到期不能续费。可升级到 Build 或 Scale，升级后不能切回。",
         url: "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md", renewalOnly: true },
+    { id: "plan-0250", vendor: "MiniMax", plan: "M Plan Go", cat: "official", region: "cn", priceM: 49, priceY: 40.83, annualTotal: 490, autoRenewMonthly: 49, cur: "CNY", seat: false,
+        windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
+        quota: "MiniMax M4、DeepSeek V4.1 Flash 和图像只消耗周额度。其他模型同时受 5 小时和周额度限制。",
+        models: "MiniMax M4、MiniMax M3.1 Flash、DeepSeek V4.1 Flash、H3 Image及声音模型",
+        tools: "MiniMax Code（网页、桌面、移动、TUI）、Claude Code、Codex CLI、Cursor、OpenCode、Grok CLI、Kilo Code、Droid、TRAE",
+        note: "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。不含视频生成。",
+        url: "https://www.minimax.cn/m-plan" },
+    { id: "plan-0251", vendor: "MiniMax", plan: "M Plan Explore", cat: "official", region: "cn", priceM: 119, priceY: 99.17, annualTotal: 1190, autoRenewMonthly: 119, cur: "CNY", seat: false,
+        windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
+        quota: "用量约为 Go 的 3 倍。MiniMax M4、DeepSeek V4.1 Flash 和图像、视频只消耗周额度。其他模型同时受 5 小时和周额度限制。",
+        models: "MiniMax M4、MiniMax M3.1 Flash、DeepSeek V4.1 Flash、H3 Image、H3 Image Highspeed、H3 视频及声音模型",
+        tools: "MiniMax Code（网页、桌面、移动、TUI）、Claude Code、Codex CLI、Cursor、OpenCode、Grok CLI、Kilo Code、Droid、TRAE",
+        note: "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。",
+        url: "https://www.minimax.cn/m-plan" },
+    { id: "plan-0252", vendor: "MiniMax", plan: "M Plan Build", cat: "official", region: "cn", priceM: 469, priceY: 390.83, annualTotal: 4690, autoRenewMonthly: 469, cur: "CNY", seat: false,
+        windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
+        quota: "用量约为 Go 的 12 倍。MiniMax M4、DeepSeek V4.1 Flash 和图像、视频只消耗周额度。其他模型同时受 5 小时和周额度限制。",
+        models: "MiniMax M4、MiniMax M3.1 Flash、DeepSeek V4.1 Flash、H3 Image、H3 Image Highspeed、H3 视频及声音模型",
+        tools: "MiniMax Code（网页、桌面、移动、TUI）、Claude Code、Codex CLI、Cursor、OpenCode、Grok CLI、Kilo Code、Droid、TRAE",
+        note: "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。",
+        url: "https://www.minimax.cn/m-plan" },
+    { id: "plan-0253", vendor: "MiniMax", plan: "M Plan Scale", cat: "official", region: "cn", priceM: 1299, priceY: 1082.5, annualTotal: 12990, autoRenewMonthly: 1299, cur: "CNY", seat: false,
+        windowPeriod: "week", quotaSharing: "shared", codingSurface: true, ownClient: true,
+        quota: "用量约为 Go 的 33 倍。所有模型仅受周额度限制。",
+        models: "MiniMax M4、MiniMax M3.1 Flash、DeepSeek V4.1 Flash、H3 Image、H3 Image Highspeed、H3 视频及声音模型",
+        tools: "MiniMax Code（网页、桌面、移动、TUI）、Claude Code、Codex CLI、Cursor、OpenCode、Grok CLI、Kilo Code、Droid、TRAE",
+        note: "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。",
+        url: "https://www.minimax.cn/m-plan" },
     /* ---- 小米 MiMo Token Plan（官方产品名是 Token Plan，不是 Coding Plan） ---- */
     { id: "plan-0167", vendor: "小米 MiMo", plan: "Token Plan Lite", cat: "official", region: "cn", priceM: 39, priceY: 34, annualTotal: 408, cur: "CNY", seat: false,
         windowPeriod: "month", quotaSharing: "shared",
@@ -1605,32 +1663,32 @@ const PLANS: Plan[] = [
         quota: "1,400 积分/月",
         models: "GLM、DeepSeek、Kimi 等主流国产模型（页面未列完整模型 ID）",
         tools: "Cursor、Windsurf、Cline 等；兼容 OpenAI 与 Anthropic 协议",
-        note: "标价为续费价。首购 ¥4.9；活动期首次续费 6 折。积分与 token 的换算未在页面公布",
+        note: "截至 2026-12-31 23:59 特惠 ¥4.9，另赠 1,000 次百度 AI 搜索，套餐须在 2027-01-31 前失效。",
         url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
     { id: "plan-0179", fieldRefs: { "models": "plan-0178", "tools": "plan-0178" }, vendor: "百度千帆", plan: "Token Plan Lite", cat: "cloud", region: "cn", priceM: 40, priceY: null, cur: "CNY", seat: false,
-        quota: "6,600 积分/月",
+        quota: "11,500 积分/月（当前活动表，含加赠，结束后待核）",
         models: "同 Mini 档",
         tools: "同 Mini 档",
-        note: "首购 ¥19.9；积分换算未公布",
+        note: "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。",
         url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
     { id: "plan-0180", fieldRefs: { "models": "plan-0178", "tools": "plan-0178" }, vendor: "百度千帆", plan: "Token Plan Pro", cat: "cloud", region: "cn", priceM: 200, priceY: null, cur: "CNY", seat: false,
         quota: "45,000 积分/月",
         models: "同 Mini 档",
         tools: "同 Mini 档",
-        note: "首购 ¥99.9；积分换算未公布",
+        note: "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。",
         url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
     { id: "plan-0181", fieldRefs: { "models": "plan-0178", "tools": "plan-0178" }, vendor: "百度千帆", plan: "Token Plan Max", cat: "cloud", region: "cn", priceM: 600, priceY: null, cur: "CNY", seat: false,
         quota: "165,000 积分/月",
         models: "同 Mini 档",
         tools: "同 Mini 档",
-        note: "首购 ¥299.9；积分换算未公布",
+        note: "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。",
         url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
     /* ---- 七牛云企业 Token Plan（基准公式已公布，逐模型额外倍率在订阅页，不进额度深度表） ---- */
     { id: "plan-0182", vendor: "七牛云", plan: "企业 Token Plan S", cat: "team", region: "cn", priceM: 2999, priceY: null, cur: "CNY", seat: false,
         quota: "约 10.7 亿积分/月，约 2.47 亿积分/周。基准：0.004 元/K tokens 对应 1 倍积分；系数 = 模型刊例价 ÷ 0.004",
         models: "DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi-K3、Kimi-K2.7-Code、GLM-5.3、GLM-5.3-Flash、MiniMax-M3、MiniMax-M2.7 等 17 个",
         tools: "一个订阅 API Key；Completions、Responses、Messages",
-        note: "成交价 ¥2,999（划线原价 ¥4,284，7 折）。未用完不结转。闲时 18:00–次日 08:00 对 DeepSeek-V4 系列与 GLM-5.3 按 ×0.3。部分模型另有额外倍率，只在订阅页标注",
+        note: "原价 ¥2,999/月，企业认证优惠价 ¥1,999/月。未用完不结转。闲时 18:00–次日 08:00 对 DeepSeek-V4 系列与 GLM-5.3 按 ×0.3。部分模型另有额外倍率，只在订阅页标注",
         url: "https://www.qiniu.com/ai/plan" },
     { id: "plan-0183", fieldRefs: { "models": "plan-0182", "tools": "plan-0182" }, vendor: "七牛云", plan: "企业 Token Plan M", cat: "team", region: "cn", priceM: 4999, priceY: null, cur: "CNY", seat: false,
         quota: "约 20.8 亿积分/月，约 4.81 亿积分/周",
@@ -1751,10 +1809,40 @@ const PLANS: Plan[] = [
         note: "首月 ¥69；加量包 ¥10 / 5,000 积分。计费细则见 cloud.baidu.com/doc/Dumate",
         url: "https://www.dumate.cn/" },
     { id: "plan-0201", vendor: "百度文心快码 Comate", plan: "个人标准版", cat: "tool", region: "cn", priceM: 0, priceY: 0, cur: "CNY", seat: false,
-        quota: "智能补全免费；首次赠智能体请求券 ¥10",
+        quota: "智能补全免费，首次赠 5,000 积分，7 天有效。",
         models: "文心大模型系列",
         tools: "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
-        note: "2026-07-15 百度智能云定价文档：个人标准版仍免费。专业版 ¥100/月、旗舰版 ¥299/月。产品站 comate.baidu.com",
+        note: "付费会员另有积分月池，个人积分增量包单独购买。",
+        url: "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a" },
+    { id: "plan-0259", vendor: "百度文心快码 Comate", plan: "个人专业版", cat: "tool", region: "cn", priceM: 70, priceY: 70, annualTotal: 840, cur: "CNY", seat: false,
+        quota: "每月 25,000 积分，用尽后自动切换 Auto-Free，每小时 150k tokens。",
+        models: "具体模型清单未核实",
+        tools: "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        note: "季付 ¥210。增量包另计。",
+        url: "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a" },
+    { id: "plan-0260", vendor: "百度文心快码 Comate", plan: "个人旗舰版", cat: "tool", region: "cn", priceM: 280, priceY: 280, annualTotal: 3360, cur: "CNY", seat: false,
+        quota: "每月 100,000 积分，用尽后自动切换 Auto-Free，每小时 500k tokens。",
+        models: "具体模型清单未核实",
+        tools: "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        note: "季付 ¥840。增量包另计。",
+        url: "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a" },
+    { id: "plan-0261", vendor: "百度文心快码 Comate", plan: "企业专业版", cat: "team", region: "cn", priceM: 150, priceY: 125, annualTotal: 1500, cur: "CNY", seat: true,
+        quota: "每人每月 ¥72 智能体请求券，用尽后切换 Auto-Free。",
+        models: "具体模型清单未核实",
+        tools: "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        note: "1 人起购，每人季付 ¥450。增量包另计。",
+        url: "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a" },
+    { id: "plan-0262", vendor: "百度文心快码 Comate", plan: "企业旗舰版", cat: "team", region: "cn", priceM: 358, priceY: 333.17, annualTotal: 3998, cur: "CNY", seat: true,
+        quota: "每人每月 ¥283 智能体请求券，用尽后切换 Auto-Free。",
+        models: "具体模型清单未核实",
+        tools: "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        note: "1 人起购，每人季付 ¥1,074。增量包另计。",
+        url: "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a" },
+    { id: "plan-0263", vendor: "百度文心快码 Comate", plan: "企业专属版", cat: "team", region: "cn", priceM: null, priceY: 208.33, annualTotal: 2500, cur: "CNY", seat: true,
+        quota: "每人每月 ¥72 智能体请求券，支持模型私有化部署。",
+        models: "具体模型清单未核实",
+        tools: "VS Code/JetBrains 插件、Comate Zulu、Comate AI IDE",
+        note: "仅列年付，100 人起购。增量包另计。",
         url: "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a" },
     /* ---- 腾讯云 LKEAP Coding Plan（API 套餐） ---- */
     { id: "plan-0202", vendor: "腾讯云（LKEAP 知识引擎）", plan: "腾讯云 Coding Plan Lite", cat: "cloud", region: "cn", priceM: 40, priceY: null, cur: "CNY", seat: false,
@@ -1773,34 +1861,34 @@ const PLANS: Plan[] = [
         url: "https://cloud.tencent.com/document/product/1823/130092" },
     /* ---- 阿里云百炼套餐 ---- */
     { id: "plan-0204", vendor: "阿里云百炼", plan: "Token Plan 个人版 Lite", cat: "cloud", region: "cn", priceM: 39, priceY: null, cur: "CNY", seat: false,
-        quota: "11,500 Credits/月（订阅日起30天月限额，用尽暂停、余量不结转）；1–2 个并发 Agent",
-        models: "qwen3.8-max/flash、DeepSeek-V4、GLM-5.3 及图像/语音/视频共 20 款；内置联网搜索、代码解释器",
-        tools: "Claude Code、Cursor、Qwen Code、Codex、Qoder、Qoder CN、OpenClaw",
-        note: "限时价（原 ¥60）；仅华北 2（北京）地域、限个人版交互式使用；额度不结转；可加购 ¥100/20,000 Credits（最多 5 个）",
+        quota: "20,000 Credits/订阅月，1–2 个并发 Agent。",
+        models: "Auto、Qwen4-Max、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、GLM-5.4、GLM-5.3 等，另含图像、语音和视频模型。",
+        tools: "Claude Code、Cursor、Qwen Code、Codex、Qoder、Qoder CN、OpenClaw、OpenCode、DeepSeek Harness（DSH）、WorkBuddy",
+        note: "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。",
         url: "https://help.aliyun.com/zh/model-studio/token-plan-overview" },
     { id: "plan-0205", fieldRefs: { "models": "plan-0204", "tools": "plan-0204" }, vendor: "阿里云百炼", plan: "Token Plan 个人版 Essential", cat: "cloud", region: "cn", priceM: 79, priceY: null, cur: "CNY", seat: false,
-        quota: "25,500 Credits/月；2–3 个并发 Agent",
+        quota: "45,000 Credits/订阅月，2–3 个并发 Agent。",
         models: "同 Lite 档",
         tools: "同 Lite 档",
-        note: "限时价（原 ¥120）",
+        note: "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。",
         url: "https://help.aliyun.com/zh/model-studio/token-plan-overview" },
     { id: "plan-0206", fieldRefs: { "models": "plan-0204", "tools": "plan-0204" }, vendor: "阿里云百炼", plan: "Token Plan 个人版 Standard", cat: "cloud", region: "cn", priceM: 139, priceY: null, cur: "CNY", seat: false,
-        quota: "45,000 Credits/月；3–4 个并发 Agent",
+        quota: "80,000 Credits/订阅月，3–4 个并发 Agent。",
         models: "同 Lite 档",
         tools: "同 Lite 档",
-        note: "限时价（原 ¥180）；附赠 AgentStudio 权益",
+        note: "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。",
         url: "https://help.aliyun.com/zh/model-studio/token-plan-overview" },
-    { id: "plan-0207", fieldRefs: { "models": "plan-0204", "tools": "plan-0204" }, vendor: "阿里云百炼", plan: "Token Plan 个人版 Pro", cat: "cloud", region: "cn", priceM: 499, priceY: null, cur: "CNY", seat: false,
-        quota: "180,000 Credits/月；6–8 个并发 Agent",
+    { id: "plan-0207", fieldRefs: { "models": "plan-0204", "tools": "plan-0204" }, vendor: "阿里云百炼", plan: "Token Plan 个人版 Pro", cat: "cloud", region: "cn", priceM: 312, priceY: null, cur: "CNY", seat: false,
+        quota: "200,000 Credits/订阅月，6–8 个并发 Agent。",
         models: "同 Lite 档",
         tools: "同 Lite 档",
-        note: "限时价（原 ¥600）；附赠 AgentStudio 权益",
+        note: "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。",
         url: "https://help.aliyun.com/zh/model-studio/token-plan-overview" },
     { id: "plan-0208", fieldRefs: { "models": "plan-0207", "tools": "plan-0207" }, vendor: "阿里云百炼", plan: "Token Plan 团队版（标准座席）", cat: "cloud", region: "cn", priceM: 150, priceY: null, cur: "CNY", seat: true,
-        quota: "标准座席 25,000 Credits/座席/月；高级座席 ¥550（100,000 Credits）；尊享座席 ¥1,398（250,000 Credits）；共享用量包 ¥5,000/月=625,000 Credits",
-        models: "同个人版（文本/图像/视频/语音统一 Credits 抵扣）",
+        quota: "标准座席 ¥150/月含 25,000 Credits，高级 ¥550 含 100,000，尊享 ¥1,298 含 250,000。",
+        models: "Auto、Qwen4-Max、GLM-5.4、DeepSeek-V4.1-Flash、Kimi K3.1 Pro 等，文本、图像、视频、语音统一抵扣 Credits。",
         tools: "同个人版",
-        note: "限时价（标准座席原 ¥198）；承诺不使用数据训练模型；个人版与团队版可同时购买、独立计费",
+        note: "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。",
         url: "https://help.aliyun.com/zh/model-studio/token-plan-overview" },
     { id: "plan-0209", vendor: "阿里云百炼", plan: "Coding Plan Pro（限量抢购）", cat: "cloud", region: "cn", priceM: 200, priceY: null, cur: "CNY", seat: false, availability: "limited",
         windowPeriod: "5h",
@@ -1814,7 +1902,7 @@ const PLANS: Plan[] = [
         windowPeriod: "5h",
         quota: "5 小时窗口从首次请求起算；每周一 00:00:00 重置周限额；每订阅月第 1 日 00:00:00 重置月限额。具体额度见开通管理页。",
         models: "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Flash、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Kimi-K3（即将下线，页面未写日期）、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不同区域以控制台为准。",
-        tools: "Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi",
+        tools: "Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi、DeepSeek Harness（DSH）",
         note: "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-12 概览模型表不再列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则：Auto 至 2027-03-31；glm-5.4 自 2026-11-25 至 2027-01-31，可用量与 Agent Plan 8 折活动期间相当；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起与 3 折活动期间相当，此前与 3.5 折活动期间相当；deepseek-v4.1-flash-economy 长期与 5 折活动期间相当；kimi-k2.8-preview 长期与 6 折活动期间相当；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31，与 5 折活动期间相当。活动表另有一行长期且与 5 折活动期间相当，静态正文没有模型名，不记到具体型号。",
         url: "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh" },
     { id: "plan-0211", fieldRefs: { "models": "plan-0210", "tools": "plan-0210" }, vendor: "火山引擎方舟（字节）", plan: "方舟 Coding Plan Pro", cat: "cloud", region: "cn", priceM: 200, priceY: null, cur: "CNY", seat: false,
@@ -1825,12 +1913,33 @@ const PLANS: Plan[] = [
         note: "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-12 的模型表和指定模型抵扣活动见 Lite 备注。",
         url: "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh" },
     { id: "plan-0212", vendor: "火山引擎方舟（字节）", plan: "方舟 Agent Plan（Small）", cat: "cloud", region: "cn", priceM: 40, priceY: null, cur: "CNY", seat: false,
-        modelIncludes: ["Doubao-Seed", "GLM-5.3", "Flash", "DeepSeek-V4", "MiniMax-M3", "Kimi-K2.7-Code", "Kimi-K2.8-Preview"],
+        modelIncludes: ["Doubao-Seed-2.1 Pro", "Doubao-Seed-Evolving", "MiniMax M4", "Kimi K3.1 Pro", "Kimi K2.8 Preview", "GLM-5.4", "GLM-5.3", "GLM-5.3-Flash", "DeepSeek-V4.1-Flash", "DeepSeek-V4-Pro"],
         modelExcludes: ["Kimi-K3"],
-        quota: "AFP 积分制（扩展图像/视频/语音/联网搜索及 Harness 消耗）；Small ¥40 / Medium ¥200 / Large ¥500 / Max ¥1,000 四档",
-        models: "Doubao-Seed 系列、GLM-5.3/Flash、DeepSeek-V4/Flash、MiniMax-M3、Kimi-K2.7-Code/K2.8-Preview（Small 不支持 Kimi-K3）",
-        tools: "Claude Code、Cursor、Cline、Codex CLI、OpenClaw、TRAE 等",
-        note: "官网常规价 ¥40/月；Small 不支持 Kimi-K3 或视频生成；文本/向量模型限用于支持的 AI 工具，5 小时/周/月额度共享。",
+        quota: "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。部分模型与 Harness 另有日限额。",
+        models: "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro",
+        tools: "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等",
+        note: "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        url: "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh", windowPeriod: "5h", quotaSharing: "shared" },
+    { id: "plan-0255", vendor: "火山引擎方舟（字节）", plan: "方舟 Agent Plan（Medium）", cat: "cloud", region: "cn", priceM: 200, priceY: null, cur: "CNY", seat: false,
+        windowPeriod: "5h", quotaSharing: "shared",
+        quota: "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。部分模型与 Harness 另有日限额。",
+        models: "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）",
+        tools: "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等",
+        note: "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        url: "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh" },
+    { id: "plan-0256", vendor: "火山引擎方舟（字节）", plan: "方舟 Agent Plan（Large）", cat: "cloud", region: "cn", priceM: 500, priceY: null, cur: "CNY", seat: false,
+        windowPeriod: "5h", quotaSharing: "shared",
+        quota: "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。部分模型与 Harness 另有日限额。",
+        models: "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）",
+        tools: "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等",
+        note: "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        url: "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh" },
+    { id: "plan-0257", vendor: "火山引擎方舟（字节）", plan: "方舟 Agent Plan（Max）", cat: "cloud", region: "cn", priceM: 1000, priceY: null, cur: "CNY", seat: false,
+        windowPeriod: "5h", quotaSharing: "shared",
+        quota: "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。部分模型与 Harness 另有日限额。",
+        models: "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）",
+        tools: "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）等",
+        note: "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
         url: "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh" },
     { id: "plan-0225", vendor: "Freebuff", plan: "Free（广告支持）", cat: "tool", region: "intl", priceM: 0, priceY: null, cur: "USD", seat: false,
         codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "unknown", quotaSharing: "unknown",
@@ -2110,7 +2219,11 @@ const API_PRICES: ApiPrice[] = [
     { "vendor": "OpenAI", "model": "gpt-6.2-astra", "label": "gpt-6.2-astra", "region": "intl", "cur": "USD", "inUSD": 8, "outUSD": 40, "apiCache": 0.4, "note": "标准档短上下文，长上下文和其他服务档另计。", "url": "https://developers.openai.com/api/docs/pricing.md" },
     { "vendor": "OpenAI", "model": "gpt-6.2-sol", "label": "gpt-6.2-sol", "region": "intl", "cur": "USD", "inUSD": 2, "outUSD": 10, "apiCache": 0.1, "note": "标准档短上下文，长上下文和其他服务档另计。", "url": "https://developers.openai.com/api/docs/pricing.md" },
     { "vendor": "OpenAI", "model": "gpt-6.1-terra", "label": "gpt-6.1-terra", "region": "intl", "cur": "USD", "inUSD": 1, "outUSD": 5, "apiCache": 0.05, "note": "标准档短上下文，长上下文和其他服务档另计。", "url": "https://developers.openai.com/api/docs/pricing.md" },
-    { "vendor": "Google", "model": "Gemini 4 Neon", "label": "Gemini 4 Neon", "region": "intl", "cur": "USD", "inUSD": 3, "outUSD": 15, "apiCache": 0.15, "note": "Standard 付费档，每百万 tokens；缓存价格为输入缓存命中。", "url": "https://aistudio.google.com/docs/pricing.md" }
+    { "vendor": "Google", "model": "Gemini 4 Neon", "label": "Gemini 4 Neon", "region": "intl", "cur": "USD", "inUSD": 3, "outUSD": 15, "apiCache": 0.15, "note": "Standard 付费档，每百万 tokens；缓存价格为输入缓存命中。", "url": "https://aistudio.google.com/docs/pricing.md" },
+    { vendor: "MiniMax", model: "MiniMax-M4", label: "MiniMax M4", region: "cn", cur: "CNY", inCNY: 5, outCNY: 20, apiCache: 0.3, note: "中国站实时 API，缓存单价指缓存读取。M Plan 订阅另计。", url: "https://platform.minimax.cn/docs/pricing/overview.md" },
+    { vendor: "MiniMax", model: "MiniMax-M3.1-Flash", label: "MiniMax M3.1 Flash", region: "cn", cur: "CNY", inCNY: 1, outCNY: 4, apiCache: 0.1, note: "中国站实时 API，缓存单价指缓存读取。", url: "https://platform.minimax.cn/docs/pricing/overview.md" },
+    { vendor: "月之暗面 Kimi", model: "kimi-k3.1-pro", label: "Kimi K3.1 Pro", region: "cn", cur: "CNY", inCNY: 13, outCNY: 68, apiCache: 1.3, note: "缓存写入另计，5 分钟 ¥13、1 小时 ¥26。与 Kimi Code 会员分开。", url: "https://www.kimi.com/resources/kimi-k3-1-pro-pricing" },
+    { vendor: "月之暗面 Kimi", model: "kimi-k3.1-pro-highspeed", label: "Kimi K3.1 Pro Highspeed", region: "cn", cur: "CNY", inCNY: 26, outCNY: 136, apiCache: 1.3, note: "缓存写入另计，5 分钟 ¥26、1 小时 ¥52。高速版命中价与标准版相同。", url: "https://www.kimi.com/resources/kimi-k3-1-pro-pricing" }
 ];
 /* 费用计算器的默认模型：按身份固定，不随 API_PRICES 顺序变化。
    分享链接省略默认值，调整数组顺序不能让旧链接悄悄换成别的模型；校验器要求它是已确认价格的条目。 */
@@ -2564,7 +2677,8 @@ const METRICS_RAW: QuotaRow[] = [
         ref: "plan-0085",
         creditCNY: 1600, apiIn: 7, apiOut: 20, apiCache: 0.35,
         tps: "未公布", source: "platform.stepfun.com",
-        note: "同一 1,600M Credit，按 step-5-preview 刊例折 tokens" },
+        peakCreditMultiplier: 2, method: "Step 5 Preview 高峰双倍扣减",
+        note: "同一 1,600M Credit，按高峰双倍扣减保守折算。仅在低谷调用时用量可翻倍。" },
     { vendor: "阶跃星辰 StepFun", plan: "Step Plan Flash Pro", ver: "—", model: "step-3.7-flash",
         region: "cn",
         ref: "plan-0086",
@@ -2576,7 +2690,8 @@ const METRICS_RAW: QuotaRow[] = [
         ref: "plan-0086",
         creditCNY: 8000, apiIn: 7, apiOut: 20, apiCache: 0.35,
         tps: "未公布", source: "platform.stepfun.com",
-        note: "同一 8,000M Credit，按 step-5-preview 刊例折 tokens" },
+        peakCreditMultiplier: 2, method: "Step 5 Preview 高峰双倍扣减",
+        note: "同一 8,000M Credit，按高峰双倍扣减保守折算。仅在低谷调用时用量可翻倍。" },
     { vendor: "阶跃星辰 StepFun", plan: "Step Plan Flash Max", ver: "—", model: "step-3.7-flash",
         region: "cn",
         ref: "plan-0087",
@@ -2589,6 +2704,15 @@ const METRICS_RAW: QuotaRow[] = [
         creditCNY: 40000, apiIn: 7, apiOut: 20, apiCache: 0.35,
         tps: "未公布", source: "platform.stepfun.com",
         note: "同一 40,000M Credit，按 step-5-preview 刊例折 tokens" },
+    { vendor: "阶跃星辰 StepFun", plan: "Step Plan Max", ver: "—", model: "step-3.7-flash",
+        region: "cn", ref: "plan-0258", creditCNY: 20000, apiIn: 1.35, apiOut: 8.1, apiCache: 0.27,
+        tps: "未公布", source: "platform.stepfun.com",
+        note: "月池 20,000M Credit，按 step-3.7-flash 刊例折 tokens" },
+    { vendor: "阶跃星辰 StepFun", plan: "Step Plan Max", ver: "—", model: "step-5-preview",
+        region: "cn", ref: "plan-0258", creditCNY: 20000, apiIn: 7, apiOut: 20, apiCache: 0.35,
+        tps: "未公布", source: "platform.stepfun.com",
+        peakCreditMultiplier: 2, method: "Step 5 Preview 高峰双倍扣减",
+        note: "同一 20,000M Credit，按高峰双倍扣减保守折算。仅在低谷调用时用量可翻倍。" },
     { vendor: "DevPass", plan: "三档月订阅", ver: "—", model: "deepseek-v4.1-flash",
         region: "intl",
         ref: "plan-0066",
@@ -2780,43 +2904,19 @@ const ESTIMATES: QuotaRow[] = [
 /* 逐条官方核价记录；由 audit/pricing-verification-2026-10-04.json 维护。 */
 /** @type {PriceChecks} */
 const PRICE_CHECKS: PriceChecks = {
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-13",
     "sources": {
         "claude-plans": {
             "url": "https://claude.com/pricing",
             "evidence": "免费0；Pro月20、年200；Team标准25/20及Premium125/100（美元，每席位月付/年均）；Enterprise年付20/席/月加API用量。"
         },
-        "claude-max": {
-            "url": "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
-            "evidence": "网页Max 5x每月100美元、20x每月200美元，只有月付。"
-        },
         "openai-plans": {
             "url": "https://learn.chatgpt.com/docs/pricing",
             "evidence": "Free0、Go8、Plus20；Pro100/200/500美元月付；Business月25/年均20每用户；Enterprise询价。"
         },
-        "google-plans": {
-            "url": "https://one.google.com/about/google-ai-plans/",
-            "evidence": "真实浏览器切到United States：Plus月4.99美元；Pro月19.99/年199.99；Ultra5x月99.99、20x月199.99且仅月付。"
-        },
-        "google-plus-us": {
-            "url": "https://blog.google/products-and-platforms/products/google-one/google-ai-plus-availability/",
-            "evidence": "2026-01-27官方美国发布价7.99美元/月；不能用非美国页面默认4.99美元替换美国价。"
-        },
-        "google-codeassist": {
-            "url": "https://codeassist.google/",
-            "evidence": "个人免费；Standard月22.80/年均19美元每用户，Enterprise月54/年均45美元每用户。"
-        },
-        "xai-plans": {
-            "url": "https://x.ai/pricing",
-            "evidence": "免费0、SuperGrok30、Plus100美元每月；Lite/Heavy在对照表出现但未给金额，grok.com结账页抓取失败。年费未公开。"
-        },
         "mistral-plans": {
             "url": "https://mistral.ai/pricing/",
             "evidence": "Vibe Free免费；Pro14.99美元/月；Team24.99美元/用户/月；学生5.99。未见年费。"
-        },
-        "zai-checkout": {
-            "url": "https://z.ai/subscribe",
-            "evidence": "直接操作当前公开结账页：月付Lite18/Pro80/Max168；季度折月14.4/64/134.4；年折月12.6/56/117.6美元。"
         },
         "zai-transition": {
             "url": "https://docs.z.ai/devpack/transition",
@@ -2858,18 +2958,6 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://api-docs.deepseek.com/quick_start/pricing/?helper=penn&method=individual",
             "evidence": "最新英文价表低峰Flash输入0.15/缓存0.003/输出0.6，V4Pro0.66/0.022/1.98美元；高峰2倍且中国法定节假日均低峰。请求名deepseek-flash。"
         },
-        "relays-opencode-zen": {
-            "url": "https://opencode.ai/docs/zen",
-            "evidence": "官方文档为美元按 token 付费，无固定月订阅；充值手续费 4.4% 加每笔 $0.30，模型价无额外加价。"
-        },
-        "relays-opencode-go": {
-            "url": "https://opencode.ai/docs/go/",
-            "evidence": "官方月订阅表列 Go $10、Go Plus $40；每工作区仅一位成员可以订阅；未列年付价。"
-        },
-        "relays-opencode-go-catalog": {
-            "url": "https://opencode.ai/go",
-            "evidence": "官网再次列 Go $10/月、Go Plus $40/月；用量为各模型的估计 5 小时限额，Plus 与 Go 的倍率按模型不同。"
-        },
         "relays-opencode-enterprise": {
             "url": "https://opencode.ai/docs/enterprise",
             "evidence": "企业版按席位联系销售定制报价；连接自有 LLM 网关的使用不另外按 token 计费。"
@@ -2877,10 +2965,6 @@ const PRICE_CHECKS: PriceChecks = {
         "relays-r4": {
             "url": "https://r4.codes/",
             "evidence": "直接打开现行官网：Code Lite 一次性 $10/$60 额度、Code Pro $20/$120、Code Max $50/$300，30 天有效；三档均显示 Sold out 和候补名单。官网未列旧 $5 Starter。"
-        },
-        "relays-zenmux-subscription": {
-            "url": "https://zenmux.ai/docs/guide/subscription.html",
-            "evidence": "官方 Individual Builder Plan 表：Free $0、Starter $20/月、Max $100/月、Ultra $200/月；Free 仅 Studio 聊天，无 API；未列年付价。"
         },
         "relays-zenmux-payg": {
             "url": "https://zenmux.ai/docs/guide/pay-as-you-go.html",
@@ -2942,10 +3026,6 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://commandcode.ai/pricing",
             "evidence": "现行官网月费 Go/GOAT/Pro/Max10x/Max20x/Provider 为 $1/$10/$20/$100/$200/$15，均另收 processing fee。Go 当前含 $10 credits、约 9K 请求、优惠后最高约 $15 用量；未列年付价。"
         },
-        "relays-kiro": {
-            "url": "https://kiro.dev/pricing/",
-            "evidence": "官方 Free $0/月；Pro $20、Pro+ $40、Pro Max $100、Power $200 均按每用户每月计价，social login / AWS Builder ID 用户可自行购买；团队开发者须分别订阅。税另计，首次升级 $20 账单抵扣为一次性优惠，不抵减正常续费价。"
-        },
         "relays-factory": {
             "url": "https://factory.com/pricing",
             "evidence": "官方个人订阅 Pro $20/月、Plus $100/月、Max $200/月；Plus/Max 约为 Pro 的 5 倍/10 倍用量，未列个人年付价。另有 Teams $60/月基础费加 $40/席位及企业定制，库存没有这些记录。"
@@ -2953,30 +3033,6 @@ const PRICE_CHECKS: PriceChecks = {
         "relays-canopy": {
             "url": "https://canopywave.com/codingplan",
             "evidence": "官网 Coding Plan Pro Bundle 为 $30，按月收费。当前页按模型给出相对用量和不同 token 消耗的估计，没有找到原 500 次/天、10000 次/月的固定限额。"
-        },
-        "relays-kiro-subscription": {
-            "url": "https://kiro.dev/docs/billing/subscription-portal/",
-            "evidence": "官方文档描述用户在 Account & Billing 自行管理和升降级订阅；团队成员管理功能明确注明仅适用于 team plans。定价页另明确 social login 或 AWS Builder ID 用户可以自行购买四个付费档。"
-        },
-        "tools-github-plans": {
-            "url": "https://docs.github.com/en/copilot/get-started/plans",
-            "evidence": "官网计划表列 Free、Pro $10、Pro+ $39、Max $100；Business $19、Enterprise $39 每授予席位/月。"
-        },
-        "tools-github-licenses": {
-            "url": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
-            "evidence": "个人现售付费档按自然月计费；组织按已授予席位计费。"
-        },
-        "tools-github-annual-legacy": {
-            "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing",
-            "evidence": "已有 Pro/Pro+ 年付仅继续至原期限结束；期满转 Free，可另订月付。"
-        },
-        "tools-cursor-docs": {
-            "url": "https://cursor.com/docs/models-and-pricing",
-            "evidence": "Start 仅印度 ₹649/月含税；个人 $20/$60/$200；Teams Standard $40、Premium $120 每用户/月。"
-        },
-        "tools-cursor-pricing": {
-            "url": "https://cursor.com/pricing",
-            "evidence": "真实 Chrome 切按年和各档：Pro $16、Pro+ $48、Ultra $160；Teams Standard $32、Premium $96 每用户/月。Hobby 免费、Enterprise 定制。"
         },
         "tools-devin-pricing": {
             "url": "https://devin.ai/pricing",
@@ -3002,10 +3058,6 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://www.augmentcode.com/pricing",
             "evidence": "Business $100/月，最多 50 席位不额外按席位收费，含 $100 用量；Enterprise 定制、可协商年度量折扣。"
         },
-        "tools-augment-token-billing": {
-            "url": "https://docs.augmentcode.com/models/token-based-pricing",
-            "evidence": "Business 费用池覆盖推理、40% LLM 服务费及计算；≤50 席位无另加席位费，超额充值按量。"
-        },
         "tools-cline-provider": {
             "url": "https://docs.cline.bot/getting-started/cline-provider",
             "evidence": "Cline provider 为充值后按使用量扣费，与 ClinePass 分开；存在免费模型选项。"
@@ -3013,10 +3065,6 @@ const PRICE_CHECKS: PriceChecks = {
         "tools-cline-source": {
             "url": "https://github.com/cline/cline",
             "evidence": "官方仓库本体采用 Apache 2.0 许可并公开源码，模型供应商费用另计。"
-        },
-        "tools-clinepass": {
-            "url": "https://docs.cline.bot/getting-started/clinepass",
-            "evidence": "可选 ClinePass 为 $9.99/月的独立供应商订阅，可与其他供应商及按量模式并用；未公布年付价。"
         },
         "tools-roo-archive": {
             "url": "https://github.com/RooCodeInc/Roo-Code",
@@ -3029,10 +3077,6 @@ const PRICE_CHECKS: PriceChecks = {
         "tools-kilo-pricing": {
             "url": "https://kilo.ai/pricing",
             "evidence": "个人平台 $0、Teams $15/用户/月，推理采用供应商牌价；credits 购买另收 5% 处理费，云计算另计。"
-        },
-        "tools-amp-pricing": {
-            "url": "https://ampcode.com/pricing",
-            "evidence": "Hobby 免费，orb 按量或自建 runner，支持自有 key/订阅且 Amp 无 token 费。Megawatt $20/月含 45,000 orb 分钟；真实 Chrome 切 Gigawatt 为 $200/月、480,000 分钟。"
         },
         "tools-jetbrains-plans": {
             "url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
@@ -3070,14 +3114,6 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://www.xfyun.cn/doc/spark/CodingPlan.html",
             "evidence": "高效档199元/月、极速档999元/月；极速首月699元。文档另列包季，不把首月优惠作续费月价。"
         },
-        "cn-step-plan": {
-            "url": "https://platform.stepfun.com/docs/zh/step-plan/overview",
-            "evidence": "官网HTML套餐表：Flash Mini/Plus/Pro/Max月费49/99/199/699元；年总价456/936/1860/6666元，月均38/78/155/555.5。"
-        },
-        "cn-qoder-pricing": {
-            "url": "https://qoder.com.cn/pricing",
-            "evidence": "Chrome现行价格页：个人Free/Pro/Pro+为0/59/169元；年付637.2/1825.2元。企业99/149/199元每席位每月，起购1/10/50席。"
-        },
         "cn-codebuddy-pricing": {
             "url": "https://www.codebuddy.cn/pricing/",
             "evidence": "Chrome月付目录价99/199/999元，连续包月70/140/700元；连续包年672/1344/6720元。体验版免费。企业旗舰198元/人/月，1席起。"
@@ -3090,22 +3126,6 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision",
             "evidence": "官方老用户权益：V1停售/自动续费停止；V2仅老用户续费，月49/149/469元，年均39.2/119.2/375.2元。"
         },
-        "cn-glm-buy": {
-            "url": "https://bigmodel.cn/glm-coding",
-            "evidence": "Chrome官网个人目录118/538/1078元，连续包月94.4/430.4/862.4元，年均82.6/376.6/754.6元。团队标准598元/席/月、年均538.2元。"
-        },
-        "cn-kimi-member": {
-            "url": "https://www.kimi.com/membership/pricing",
-            "evidence": "Chrome官方会员表：Plus/Pro/Max连续包月99/199/699元，年付948/1908/6708元；三档均含Kimi Code调用权益。"
-        },
-        "cn-minimax-plan": {
-            "url": "https://platform.minimax.cn/docs/guides/pricing-token-plan",
-            "evidence": "官方Token Plan个人Plus/Max/Ultra月费49/119/469元人民币，无公开年付价。"
-        },
-        "cn-mimo-plan": {
-            "url": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
-            "evidence": "个人月39/99/329/659元；年总411.84/1045.44/3474.24/6959.04元。团队月99/329/659元每席，年1044/3468/6948元每席。"
-        },
         "cn-tokenhub-plan": {
             "url": "https://cloud.tencent.com/document/product/1823/130060",
             "evidence": "官方Token Plan四档Lite/Standard/Pro/Max月价39/99/299/599元；Hy Token Plan另售，不能混用价格。"
@@ -3113,10 +3133,6 @@ const PRICE_CHECKS: PriceChecks = {
         "cn-baidu-plan": {
             "url": "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html",
             "evidence": "官方Mini/Lite/Pro/Max目录月9.9/40/200/600元；首购4.9/19.9/99.9/299.9元，首次续费6折活动与长期月价区分。"
-        },
-        "cn-qiniu": {
-            "url": "https://www.qiniu.com/ai/plan",
-            "evidence": "官方Enterprise S/M/B月价2999/4999/9999元，按企业套餐而非每人席位；年付仅宣称最低4折，未公开逐档年付总额。"
         },
         "cn-trae-cn": {
             "url": "https://www.trae.cn/pricing",
@@ -3129,10 +3145,6 @@ const PRICE_CHECKS: PriceChecks = {
         "cn-dumate": {
             "url": "https://www.dumate.cn/",
             "evidence": "官方免费体验0元/月，Pro首月9.9随后59元/月，Max首月69随后129元/月。"
-        },
-        "cn-lkeap-plan": {
-            "url": "https://cloud.tencent.com/document/product/1823/130092",
-            "evidence": "腾讯最新Coding Plan官方迁移文档公开Lite40元/月、Pro200元/月和5小时/周/月请求额度；仅编程工具交互式使用。"
         },
         "cn-ali-token": {
             "url": "https://help.aliyun.com/zh/model-studio/token-plan-overview",
@@ -3182,35 +3194,9 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://cloud.tencent.com/document/product/1823/130055",
             "evidence": "官方广州按量模型表Hy3输入1/输出4/缓存0.25元；Hy4 preview6/18/0.3元每百万tokens。"
         },
-        "cn-mimo-api": {
-            "url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
-            "evidence": "官方国内实时mimo-v2.6-flash输入1/输出2/命中0.02元；v2.6-pro3/6/0.025元。批量半价、ultraspeed十倍，不混入标准价。"
-        },
-        "cn-comate": {
-            "url": "https://comate.baidu.com/zh/pricing",
-            "evidence": "Chrome官方个人标准版Free免费，首次注册送5000积分；会员权益与DuMate互通，Pro/Max为另售付费档。"
-        },
         "cn-volc-price": {
             "url": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
             "evidence": "Chrome官方常规价：doubao-seed-2.0-code≤32K为3.2/16/缓存0.64元，2.1-pro≤1M为6/30/缓存1.2元；CodingLite40/Pro200元，AgentSmall40元/月。"
-        },
-        "cn-volc-promo": {
-            "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
-            "evidence": "6月8日至11月8日，新老用户共享最多两个月优惠资格：Lite 9.9元、Pro 49.9元，随后40/200元；名额有限。"
-        },
-        "cn-volc-agent": {
-            "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-            "evidence": "Agent Small/Medium/Large/Max 每月40/200/500/1000元；Small不支持Kimi-K3或视频生成。"
-        },
-        "google-cli-transition-20261009": {
-            "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
-            "evidence": "Google 开发者博客 2026-05-19：2026-06-18 起 Gemini CLI 与 Gemini Code Assist IDE 扩展停止为 Google AI Pro/Ultra 及 Code Assist 个人免费用户提供服务；Code Assist Standard/Enterprise 组织与付费 Gemini API Key 仍可使用；Antigravity CLI 向所有人开放，文中未列免费额度。",
-            "checkedAt": "2026-10-09"
-        },
-        "cn-step-plan-credits-20261009": {
-            "url": "https://platform.stepfun.com/docs/zh/step-plan/overview",
-            "evidence": "官网套餐表：Flash Mini/Plus/Pro/Max 月费49/99/199/699元、季付129/269/539/1889元、年付456/936/1860/6666元；月池 400M/1600M/8000M/40000M Credit，1M Credit = ¥1；季付与年付一次付清但 Credits 按月发放、月末清零；加油包 ¥49=400M、¥99=1600M（30 天有效）。",
-            "checkedAt": "2026-10-09"
         },
         "xai-x-subscription-launch-20261013": {
             "url": "https://x.ai/news/x-subscription",
@@ -3232,11 +3218,6 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "官方说明（2026-10-12 更新）：新客户（含仅有免费 X 账户者）从 The X Subscription 开始；现有 Cursor 客户仍可在当前 Cursor 套餐之间升降级而不切换（App Store 计费除外），现有团队仍可加席或调整席位档。无 Grok 账户的 Cursor Enterprise 客户可经客户团队切换，其余 Enterprise 暂不能切换。切换不可撤销。",
             "checkedAt": "2026-10-13"
         },
-        "xai-cursor-token-rate-20261013": {
-            "url": "https://docs.x.ai/x-subscription/cursor-token-rate",
-            "evidence": "官方说明：团队档对第三方模型请求另收 Cursor Token Rate $0.25/百万 tokens（叠加模型 API 价），Grok 与 Composer 等第一方模型免收，个人档不收。",
-            "checkedAt": "2026-10-13"
-        },
         "tools-cursor-pricing-20261013": {
             "url": "https://cursor.com/pricing",
             "evidence": "2026-10-13 读取 Cursor 定价页：个人档改为 Free $0、Plus $8、Premium $30、Super $100、Ultra $200（每月），Plus 仅可用 Grok 模型，Premium 起含云端 Agent、Bugbot 代码审查与按 API 牌价付费的第三方模型；Teams $30 起每用户每月，Enterprise 定制。原 Pro $20、Pro Plus $60、Ultra $200 与 Teams $40/$120 已不在定价页展示。",
@@ -3245,16 +3226,6 @@ const PRICE_CHECKS: PriceChecks = {
         "tools-github-models-20261013": {
             "url": "https://docs.github.com/en/copilot/get-started/plans",
             "evidence": "计划页（2026-10-13）：Pro $10（1,500 credits）、Pro+ $39（7,000）、Max $100（20,000），Business $19、Enterprise $39 每授予席位。Pro 可用 Claude Haiku 4.5/5.5、Sonnet 4.6/5/5.5，Gemini 3.7–3.8 Flash，GPT-5 mini、GPT-5.3-Codex、GPT-5.4/5.4 mini、GPT-5.6 Luna/Terra、GPT-6 Luna，Grok 4.5–4.7，Kimi K3，MAI-Code-1.1-Flash；Pro+ 与 Max 另含 Claude Opus 4.8/5/5.5、Fable 5/5.1、GPT-5.5、GPT-5.6 Sol、GPT-6 Astra/Sol、GPT-6.1 Sol（Max 表中不含 Sonnet 4.6）。模型表已无 Gemini 3.5/3.6 Flash、Kimi K2.7 Code 与 Claude Opus 4.7。",
-            "checkedAt": "2026-10-13"
-        },
-        "tools-github-retirements-20261013": {
-            "url": "https://github.blog/changelog/2026-10-02-selected-models-in-github-copilot-deprecated",
-            "evidence": "官方更新日志：2026-10-02 起在全部 Copilot 体验中弃用 Gemini 3.5 Flash、Gemini 3.6 Flash、Kimi K2.7 Code 与 Claude Opus 4.7，建议改用 Gemini 3.8 Flash、Kimi K3 与 Claude Opus 5.5。",
-            "checkedAt": "2026-10-13"
-        },
-        "tools-github-code-review-billing-20261013": {
-            "url": "https://github.blog/changelog/2026-10-08-copilot-code-review-new-organization-billing-options-and-controls",
-            "evidence": "官方更新日志（2026-10-08）：Copilot 代码审查默认计入发起成员自身额度，额度耗尽则审查失败；组织所有者可改为计入仓库所属组织，须为组织启用 AI Credits 付费用量并可设预算；也可只允许组织或企业发放的许可证发起审查。",
             "checkedAt": "2026-10-13"
         },
         "claude-plans-20261013": {
@@ -3277,83 +3248,14 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "API 定价页 Ultrafast 表（≤272K 输入）：gpt-6.1-sol 输入 $12、缓存输入 $0.60、缓存写 $15、输出 $60；gpt-6-astra 输入 $60、缓存输入 $6、输出 $300（>272K 另有长上下文价）。发行说明：2026-10-08 起 GPT-6.1 Sol 可在 Responses API 使用 service_tier=ultrafast，面向全部 API 用户，独立限流。",
             "checkedAt": "2026-10-13"
         },
-        "openai-codex-speed-20261013": {
-            "url": "https://learn.chatgpt.com/docs/agent-configuration/speed",
-            "evidence": "Codex 速度文档：Ultrafast 支持 GPT-6 Astra 与 GPT-6.1 Sol，仅 Pro $500 及符合条件的 Enterprise、Edu 可用；订阅内额度按标准 8 倍计量，购买的 credits 与企业按量按 6 倍计费；其他自助档即使购买 credits 也不能使用。",
-            "checkedAt": "2026-10-13"
-        },
-        "google-plans-20261014": {
-            "url": "https://one.google.com/about/google-ai-plans/",
-            "evidence": "2026-10-14 真实浏览器渲染（美国，USD）：Google AI Plus $4.99/mo，卡片写「Access to Gemini 3.6 Flash and Deep Research in Gemini」；Google AI Pro $19.99/mo，「Access to Gemini 4 Argon for frontier performance in complex workflows」「Expanded access to Gemini 4 Argon in the Gemini app and AI Mode in Search」；Google AI Ultra From $99.99/mo，比较表 Ultra 5x $99.99、Ultra 20x $199.99，「Higher access to Gemini 4 Argon in Google Antigravity」；「Available to Google AI Pro and Ultra subscribers in select countries.」年付价本页未显示。",
-            "checkedAt": "2026-10-14"
-        },
-        "google-antigravity-models-20261014": {
-            "url": "https://antigravity.google/docs/models",
-            "evidence": "Antigravity 模型表：Gemini 4 Argon 在 Free & Google AI Plus ❌、Google AI Pro ❌、Google AI Ultra ✅、Enterprise ✅；脚注「Not available in Antigravity IDE. Available in the Antigravity app, Antigravity CLI, and IDE extensions.」",
-            "checkedAt": "2026-10-14"
-        },
-        "google-api-pricing-20261014": {
-            "url": "https://ai.google.dev/gemini-api/docs/pricing",
-            "evidence": "Gemini API 定价页（Last updated 2026-10-13 UTC）：Gemini 4 Argon（gemini-4-argon）付费层每 1M tokens，Standard 输入 $2.00、输出（含 thinking）$10.00、缓存 $0.10，均为 through November 30, 2026；December 1, 2026 起 $4.00 / $20.00 / $0.20。Batch 与 Flex $1.00 / $5.00 / $0.05（之后 $2 / $10 / $0.10），Priority $3.60 / $18.00 / $0.18（之后 $7.20 / $36 / $0.36）。只支持隐式缓存；免费层不可用，Google AI Pro 方案不含。",
-            "checkedAt": "2026-10-14"
-        },
-        "google-argon-model-20261014": {
-            "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
-            "evidence": "模型页：Stable gemini-4-argon；统一输入输出上下文 1,048,576 tokens；输出默认 65,536、长解码最多 1,048,576；thinking low / medium / high；只支持隐式缓存。",
-            "checkedAt": "2026-10-14"
-        },
-        "google-argon-blog-20261014": {
-            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
-            "evidence": "Google 官方博客 2026-10-13：「Gemini 4 Argon is now globally available today for developers and enterprises via the API in AI Studio and Gemini platform」，Google AI Ultra 与 Pro 订阅可在 Gemini 应用和搜索 AI 模式使用，Ultra 可在 Google Antigravity 使用；介绍价 $2 / $10 每百万 tokens（缓存 95% off），2026-11-30 后 $4 / $20。"
-        },
-        "github-copilot-plans-20261014": {
-            "url": "https://docs.github.com/en/copilot/get-started/plans",
-            "evidence": "Copilot 计划页：Pro $10/月、1,500 AI credits（基础 1,000 + 弹性 500）；Pro+ $39、7,000；Max $100、20,000；Business $19/席、1,900/席；Enterprise $39/席、3,900/席。模型表 Gemini 4 Argon：Pro「Not included」，Pro+、Max、Business、Enterprise「Included」。",
-            "checkedAt": "2026-10-14"
-        },
-        "github-copilot-argon-20261014": {
-            "url": "https://github.blog/changelog/2026-10-13-gemini-4-argon-in-github-copilot",
-            "evidence": "GitHub 更新日志 2026-10-13：Gemini 4 Argon「now generally available in GitHub Copilot」，「available to Copilot Pro+, Max, Business, and Enterprise users」；「billed at provider list pricing under usage-based billing」；Business / Enterprise 管理员可通过模型策略管理。",
-            "checkedAt": "2026-10-14"
-        },
-        "opencode-go-news-20261015": {
-            "url": "https://opencode.ai/v2/docs/console/go/",
-            "evidence": "Go/Go Plus 仍为 $10/$40。模型表含 Claude Haiku 5.5、Gemini 4 Argon Contributor 和限时 Step 5 Preview Free；Argon Contributor 月上限 $60/$240（限时2×，结束日未知），可能用于训练；DeepSeek V4.1 Flash 月限额 $80/$160。5h/周/月为20%/50%/100%。",
-            "checkedAt": "2026-10-15"
-        },
         "opencode-console-models-20261015": {
             "url": "https://opencode.ai/v2/docs/console/models/",
             "evidence": "旧 Zen 文档重定向 V2 Console，按量模型目录含 Step 5 Preview Free 等临时免费档；直接模型入口为 opencode.ai/inference/v1。",
             "checkedAt": "2026-10-15"
         },
-        "freebuff-home-20261015": {
-            "url": "https://freebuff.com/",
-            "evidence": "官网地区化显示零价、广告支持，提供桌面与CLI/Cloud编程入口；零价无需按页面显示币种换算。",
-            "checkedAt": "2026-10-15"
-        },
-        "freebuff-readme-20261015": {
-            "url": "https://github.com/CodebuffAI/freebuff",
-            "evidence": "官网互链仓库列出包含模型、平台和地区层级；limited池为MiMo2.6 Flash、GLM5.3 Flash、DeepSeekV4.1 Flash、Solar Mini4/Pro4，每日25 Freebucks（VPN20）；部分full层模型unmetered。旧launch和AI生成FAQ有不同额度，正式文案按实际客户端与地区。",
-            "checkedAt": "2026-10-15"
-        },
-        "freebuff-privacy-20261015": {
-            "url": "https://freebuff.com/privacy-policy",
-            "evidence": "隐私页 2026-10-13 更新版本注明 2026-11-12 生效，仅作未来政策预告，不能视为 10-15 的现行政策；当前广告/训练条件另据官方 README。",
-            "checkedAt": "2026-10-15"
-        },
         "kimchi-pricing-20261015": {
             "url": "https://kimchi.dev/pricing",
             "evidence": "Coder $20/月含$25 credit；Teams $35/席位/月含$45 credit（未明确credit逐席位累计）；Enterprise定制。Open source为自备推理CLI，Code Review $15/人/月为申请型附加项。",
-            "checkedAt": "2026-10-15"
-        },
-        "kimchi-inference-20261015": {
-            "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-            "evidence": "公开托管模型token价表说明credit消费口径；外部provider surcharge另加input $0.20/output $0.30每百万token，缓存input免费；Kimi K2.7于10月19日退役。",
-            "checkedAt": "2026-10-15"
-        },
-        "kimchi-terms-20261015": {
-            "url": "https://kimchi.dev/terms-of-service",
-            "evidence": "2026-09-07生效，确认Kimchi为CAST AI产品；5.1费用U.S. dollars且税另计，5.3超credit按公开用量价；没有明确国家支持表。",
             "checkedAt": "2026-10-15"
         },
         "humanlayer-pricing-20261015": {
@@ -3366,31 +3268,6 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "实际编程工作区、桌面/remote daemon、Claude/Codex工作流文档；模型具体版本随接入供应商，不能推断固定版本。",
             "checkedAt": "2026-10-15"
         },
-        "copilot-hydrafusion-20261015": {
-            "url": "https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option",
-            "evidence": "10-14 公告 HydraFusion / Max 研究预览，适用付费个人及组织档；预览和组织策略需启用。",
-            "checkedAt": "2026-10-15"
-        },
-        "copilot-hydrafusion-docs-20261015": {
-            "url": "https://docs.github.com/en/early-access/copilot/hydrafusion",
-            "evidence": "编排系统只使用套餐和组织许可的模型；按实际模型标准 AI credits 计费，无额外编排费，不适用 Auto 折扣。",
-            "checkedAt": "2026-10-15"
-        },
-        "amp-claude-mode-20261015": {
-            "url": "https://ampcode.com/news/use-your-claude-plan",
-            "evidence": "10-10 新增 Claude Code 模式，使用 Claude Agent SDK，可连接已有 Claude Pro/Max；模式本身不额外收费，云端 orbs 仍单独计费。",
-            "checkedAt": "2026-10-15"
-        },
-        "amp-dial-pricing-20261015": {
-            "url": "https://ampcode.com/docs/the-dial",
-            "evidence": "Claude 订阅只覆盖 Claude Code 模式；ChatGPT 连接须合资格订阅，共享原用量，不自动改变路由。Amp 自有模式及云端运行费用不由外部订阅一概支付。",
-            "checkedAt": "2026-10-15"
-        },
-        "amp-plan-pricing-20261015": {
-            "url": "https://ampcode.com/pricing",
-            "evidence": "Hobby $0、Megawatt $20/月含 45,000 orb 分钟；正文称包含 agent 用量但未量化，与模型自备的卡片文案有差异，未据此推断固定 token 配额。",
-            "checkedAt": "2026-10-15"
-        },
         "openai-codex53-deprecation-20261015": {
             "url": "https://developers.openai.com/api/docs/deprecations",
             "evidence": "10-01 弃用 gpt-5.3-codex，2027-04-01 下线，替代为 gpt-6-sol；当前未到下线日。",
@@ -3401,54 +3278,6 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "模型标为 Deprecated；每百万 tokens 标准输入 $1.75、缓存 $0.175、输出 $14，当前价格不变。",
             "checkedAt": "2026-10-15"
         },
-        "meta-muse-code-plans-20261014": {
-            "url": "https://dev.meta.ai/products/muse-code",
-            "evidence": "Muse Code 产品页「Muse Code subscription」：Everyday Usage $5.00/month，「Access to Muse Spark, Muse Wonder and Muse Image」「Send 10-50 prompts every 5 hours, including image and video uploads」，含语音模式与网页搜索；High Usage $15.00/month，「5x more usage than the Everyday Usage plan」；Power Usage $50.00/month，「Access to the most powerful Muse models, including Muse Wonder Full」「20x more usage than the Everyday Usage plan」，含新功能抢先体验与更大文件上传；Maximum Usage $200.00/month，「80x more usage than the Everyday Usage plan」。页面未列免费档、年付或团队档；安装命令 curl -fsSL https://dev.meta.ai/install.sh | bash。",
-            "checkedAt": "2026-10-14"
-        },
-        "meta-muse-code-subscriptions-20261014": {
-            "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
-            "evidence": "订阅文档：用量到限可升级或等待刷新，Maximum Usage 只能等待刷新；额外 API 密钥用量按量计费。升级立即生效并按剩余周期折算，降级下个计费周期生效。订阅按首次订阅日每月自动续费，取消不退款（法律要求除外）。「Subscription benefits and availability may vary by region.」须年满 18 岁或所在国成年年龄。",
-            "checkedAt": "2026-10-14"
-        },
-        "meta-muse-code-docs-20261014": {
-            "url": "https://dev.meta.ai/docs/muse-code/",
-            "evidence": "「Muse Code is Meta's coding agent for the terminal and CI, built for Muse Spark.」默认模型 muse-spark-1.2；「Muse Code runs on macOS, Linux, and Windows from one codebase.」可用浏览器登录或 API 密钥认证，META_API_KEY 优先于浏览器会话。",
-            "checkedAt": "2026-10-14"
-        },
-        "meta-models-20261014": {
-            "url": "https://dev.meta.ai/docs/models",
-            "evidence": "模型文档：「Muse Wonder is in preview.」Muse Wonder 在 Model API 只提供 Standard 模式，在 Muse Code 按量与全部订阅档可用；Muse Wonder Full 不开放 Model API，「available only in Muse Code with a subscription」，限 Power Usage 与 Maximum Usage；muse-wonder-1.0 与 muse-spark-1.3 均为 1,048,576 tokens 上下文。「Model availability can vary by country.」",
-            "checkedAt": "2026-10-14"
-        },
-        "meta-api-pricing-20261014": {
-            "url": "https://dev.meta.ai/docs/pricing-rate-limits",
-            "evidence": "每 1M tokens：Muse Wonder（muse-wonder-1.0）输入 $4.00、缓存输入 $0.20、输出 $20.00，Contributor 模式不可用；Muse Spark（1.3 / 1.2 / 1.1）输入 $1.25、缓存 $0.15、输出 $4.25；Muse Spark Contributor（1.3 / 1.2）输入 $0.10、缓存 $0.002、输出 $0.20，条件是允许 Meta 用你的内容训练模型。「No long-context premium」；网页搜索 $2.50/千次另计。",
-            "checkedAt": "2026-10-14"
-        },
-        "meta-geo-policy-20261014": {
-            "url": "https://dev.meta.ai/legal/geographic-use-policy",
-            "evidence": "Geographic Use Policy（Last updated: October 12, 2026）：受限地区含「People's Republic of China (including Hong Kong SAR and Macau SAR)」；「If you access the Services through a Coding Harness Subscription, you are considered to be using the Contributor Services by default regardless of which Meta Model you select」，要用 Standard 须在账户中更改设置。政策未定义 Coding Harness Subscription。"
-        },
-        "meta-newsroom-20261014": {
-            "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
-            "evidence": "Meta 新闻稿（2026-10-12）：「Muse Wonder is available today for developers and builders through the Meta Model API and Muse Code」；「Muse Wonder Full is available today for Muse Code subscribers.」Muse Wonder 之后接入消费端 Muse，先面向订阅用户。"
-        },
-        "meta-product-current-20261026": {
-            "url": "https://dev.meta.ai/products/muse-code",
-            "evidence": "Muse Code月价$5/$15/$50/$200；Everyday 10–50提示/5h，其余5/20/80倍；Full限Power起。",
-            "checkedAt": "2026-10-26"
-        },
-        "meta-subscriptions-current-20261026": {
-            "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
-            "evidence": "月度自动续费；订阅默认Contributor，可关闭但用量减少、差额未知；额外API Key按量。",
-            "checkedAt": "2026-10-26"
-        },
-        "meta-code-current-20261026": {
-            "url": "https://dev.meta.ai/docs/muse-code/",
-            "evidence": "终端/CI支持macOS/Linux/Windows，默认Spark1.2；Windows无语音输入。",
-            "checkedAt": "2026-10-26"
-        },
         "meta-models-current-20261026": {
             "url": "https://dev.meta.ai/docs/models",
             "evidence": "Wonder全订阅档可用；Full仅Power/Maximum且无API；均1M，韩国不可用；当前页无preview，不推断GA日。",
@@ -3457,16 +3286,6 @@ const PRICE_CHECKS: PriceChecks = {
         "meta-pricing-current-20261026": {
             "url": "https://dev.meta.ai/docs/pricing-rate-limits",
             "evidence": "每1M tokens美元输入/缓存/输出：Wonder 4/0.20/20；Spark 1.25/0.15/4.25；1.2/1.3 Contributor 0.10/0.002/0.20。",
-            "checkedAt": "2026-10-26"
-        },
-        "meta-geo-current-20261026": {
-            "url": "https://dev.meta.ai/legal/geographic-use-policy",
-            "evidence": "重读10-12版政策：中国含港澳仍受限；Muse Code模式另由当前订阅文档直接确认。",
-            "checkedAt": "2026-10-26"
-        },
-        "meta-newsroom-current-20261026": {
-            "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
-            "evidence": "10-12历史公告确认Wonder API/Muse Code与Full订阅入口；核查日不作新品或GA发布日期。",
             "checkedAt": "2026-10-26"
         },
         "claude-personal-pricing-20261106": {
@@ -3487,26 +3306,6 @@ const PRICE_CHECKS: PriceChecks = {
         "claude-ultra-plan-20261106": {
             "url": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
             "evidence": "Max 20x 自动迁移至 Ultra，仍为每月 $200。Ultra 每周用量为 Pro 的 10 倍，已验证账户免 5 小时上限，待验证账户仍有临时限额，可在 Settings > Usage 查看状态。",
-            "checkedAt": "2026-11-06"
-        },
-        "openai-codex-pricing-20261106": {
-            "url": "https://learn.chatgpt.com/docs/pricing",
-            "evidence": "个人订阅月费为 Plus $20、Pro $100/$200/$500。Plus 的 GPT-6.1 Sol 每 5 小时约 15–160 条本地消息是估算，本地与云任务共用额度，且可能受每周限额影响。Pro 当前无 5 小时上限，本页未列 $100 与 $200 的固定 Codex 用量倍率。Plus、Pro 达到限额后均可加购 ChatGPT credits；剩余额度和重置时间可查看用量仪表盘或 Codex CLI 的 /status。",
-            "checkedAt": "2026-11-06"
-        },
-        "openai-codex-speed-20261106": {
-            "url": "https://learn.chatgpt.com/docs/agent-configuration/speed",
-            "evidence": "以 ChatGPT 个人订阅登录 Codex 时，GPT-6 Astra 和 GPT-6.1 Sol 的 Ultrafast 资格仅随 Pro $500 提供。其他自助订阅加购 credits 也不会开通此速度模式。",
-            "checkedAt": "2026-11-06"
-        },
-        "openai-codex-pro-prices-20261106": {
-            "url": "https://learn.chatgpt.com/docs/pricing",
-            "evidence": "Codex 个人订阅列出 ChatGPT Plus $20/月，以及 $100、$200 和 $500 三个 Pro 月付价格。",
-            "checkedAt": "2026-11-06"
-        },
-        "openai-codex-ultrafast-20261106": {
-            "url": "https://learn.chatgpt.com/docs/agent-configuration/speed",
-            "evidence": "个人订阅中，Pro $500 可在 Codex 为 GPT-6 Astra 与 GPT-6.1 Sol 开启 Ultrafast。仅 Astra 公布 token 生成最高为 Standard 的 8 倍。先扣订阅用量，按标准速率的 8 倍计量，再使用已购 credits，按 6 倍计费。其他自助档即使加购 credits 也不会获得此模式。",
             "checkedAt": "2026-11-06"
         },
         "xai-legacy-build-web-20261106": {
@@ -3534,54 +3333,9 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "团队在 Cursor 使用第三方模型时，从首次调用起按 API 牌价扣共享充值余额。符合计费条件的第三方请求另有每百万 token 0.25 美元的 Cursor 附加费；若某第三方模型在所有定价层的缓存读取价都严格低于每百万 token 0.10 美元，该模型免付 Cursor 附加费。第一方模型亦免附加费。",
             "checkedAt": "2026-11-06"
         },
-        "google-picker-us-20261106": {
-            "url": "https://gemini.google/us/subscriptions/?hl=en",
-            "evidence": "美国官网列个人免费版、400 GB AI Plus $4.99/月、Pro $19.99/月、Ultra 5x $99.99/月和 Ultra 20x $199.99/月。这里列的是常规月价，地区、学生试用等优惠另计。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-storage-20261106": {
-            "url": "https://one.google.com/about/plans?gl=US&hl=en",
-            "evidence": "美国 Google One 的可购套餐还列有 Google AI Plus（2 TB），$9.99/月，含 2 TB Gmail、Drive 和 Photos 存储。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-plus-20261106": {
-            "url": "https://support.google.com/googleone/answer/16882689?hl=en",
-            "evidence": "Plus 有 400 GB 与 2 TB 两种容量。2 TB 含 400 GB 的全部权益，另有储存和部分 Google 服务福利。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-one-20261106": {
-            "url": "https://one.google.com/about/google-ai-plans/?gl=US&hl=en",
-            "evidence": "对照表列出 Plus 两种容量、Pro 5 TB、Ultra 5x 20 TB、Ultra 20x 30 TB，以及相应开发工具访问级别。Pro 年价 $199.99。Pro 及两档 Ultra 每月的 Google Cloud credits 分别为 $10、$40、$100。",
-            "checkedAt": "2026-11-06"
-        },
         "google-picker-antiprice-20261106": {
             "url": "https://antigravity.google/pricing",
             "evidence": "Individuals 工作入口 $0/月，提供编辑器补全和基础周限额。Google Cloud 组织可在 Gemini Enterprise Standard/Plus 用 Antigravity；该页只列两个版本整体从 $30/席/月起，未逐版列出单价。另有零固定席位费、用量另计的 PAYG。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-antiplans-20261106": {
-            "url": "https://antigravity.google/docs/plans/",
-            "evidence": "Pro 和 Ultra 有 5 小时与每周限制。其他账户按周重置基础额度。复杂任务消耗较多；Pro/Ultra 超额可另购 AI 点数。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-models-20261106": {
-            "url": "https://antigravity.google/docs/models/",
-            "evidence": "Antigravity 按 Free & AI Plus、Pro、Ultra 和 Enterprise 区分模型。各档可用 Gemini 3.8 Flash。付费 Pro、Ultra 与 Enterprise 支持 Gemini 4 Argon，普通 Pro 试用受限。Claude 的范围依套餐及试用资格而异。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-multiplier-20261106": {
-            "url": "https://antigravity.google/blog/changes-to-antigravity-plans/",
-            "evidence": "两档 Ultra 的 Antigravity Gemini 模型共享可用量分别为 Pro 的 5 倍和 20 倍，实际消耗依模型及 token 类型计；非 Gemini 模型仍有独立限额。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-jules-20261106": {
-            "url": "https://jules.google/docs/changelog",
-            "evidence": "2026-10-29 公告：Jules 可处理已有会话至 11 月 11 日，此后转只读，12 月 31 日关闭。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-cli-20261106": {
-            "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
-            "evidence": "从 2026-06-18 起，个人免费、Google AI Pro/Ultra 旧 Gemini CLI 和 Code Assist IDE 插件停止接受使用个人订阅登录的请求。官方指向 Antigravity 产品。",
             "checkedAt": "2026-11-06"
         },
         "google-picker-business-20261106": {
@@ -3598,41 +3352,6 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
             "evidence": "企业开发工具在 Standard、Plus 和按量版中提供；Business 和 Frontline 无该功能。合作方 Claude 模型由管理员启用后额外按量计费，包含额度仅适用于第一方 Gemini。Standard/Plus 每席数据索引分别为 30/75 GiB。",
             "checkedAt": "2026-11-06"
-        },
-        "google-picker-sunset-20261106": {
-            "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
-            "evidence": "Code Assist Standard/Enterprise 自 2026-10-09 停止接受新订阅。老客年约可续至 2027-01-31，月约可续至 2027-12-31。现有组织可在 2027-01-31 前添加席位。新购 Gemini Enterprise Standard/Plus 的开发工具改为 Antigravity。旧 Code Assist 只支持 Gemini 3.x 系列。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-oldprice-20261106": {
-            "url": "https://cloud.google.com/products/gemini/pricing",
-            "evidence": "单独的 Code Assist 旧定价按席计算。Standard 月付 $22.80、年约折合 $19/月，Enterprise 月付 $54、年约折合 $45/月。Enterprise 支持私有代码库定制。",
-            "checkedAt": "2026-11-06"
-        },
-        "google-picker-program-20261106": {
-            "url": "https://developers.google.com/profile/help/faq",
-            "evidence": "独立 Google Developer Program Premium 已停止新订及续订。原月约至 2026-10-18，年约最多至 2027-09-18。官方对新用户指向个人 Google AI Pro/Ultra 或面向组织的 Gemini Enterprise Standard/Plus。",
-            "checkedAt": "2026-11-06"
-        },
-        "opencode-go-membership-20261130": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "Go 和 Go Plus 覆盖订阅者与工作区 API keys，其他成员使用免费模型或工作区余额。付费模型共享一个额度。官网列出区域和隐私设置条件，当前模型可从公开 models 接口查看。",
-            "checkedAt": "2026-11-30"
-        },
-        "opencode-go-model-list-20261130": {
-            "url": "https://opencode.ai/inference/go/v1/models",
-            "evidence": "官方 Go 模型清单列有 gpt-6-luna、gpt-5.6-luna、claude-haiku-5-5、glm-5.3、glm-5.3-flash、kimi-k3、kimi-k3.1-pro、deepseek-v4.1-flash、gemini-4-argon 等。",
-            "checkedAt": "2026-11-30"
-        },
-        "opencode-official-0c74f7ba5f452f6b": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "Go $10/month；Go Plus $40/month。付费模型共享每个付费周期的额度，5 小时 20%，每周 50%。",
-            "checkedAt": "2026-11-30"
-        },
-        "opencode-official-c3f82fe05c1ace93": {
-            "url": "https://opencode.ai/inference/go/v1/models",
-            "evidence": "go monthly_usage：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15；go-plus monthly_usage：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60",
-            "checkedAt": "2026-11-30"
         },
         "official-3267ed5516b1450cfc44": {
             "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
@@ -3657,26 +3376,6 @@ const PRICE_CHECKS: PriceChecks = {
         "official-cfa21661fa4f27ff17e6": {
             "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
             "evidence": "Ultra → Build；原价续订及 iOS 例外",
-            "checkedAt": "2026-11-30"
-        },
-        "official-1db050cb5fecc52ca3f8": {
-            "url": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
-            "evidence": "Lite | $6/月，¥39/月 | 每月额度 41 亿 Credits",
-            "checkedAt": "2026-11-30"
-        },
-        "official-5afd56bb8e04f212dc4d": {
-            "url": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
-            "evidence": "Standard | $16/月，¥99/月 | 每月额度 110 亿 Credits",
-            "checkedAt": "2026-11-30"
-        },
-        "official-92e70fd16dff2970fa40": {
-            "url": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
-            "evidence": "Pro | $50/月，¥329/月 | 每月额度 380 亿 Credits",
-            "checkedAt": "2026-11-30"
-        },
-        "official-11651c73589ac06d3652": {
-            "url": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
-            "evidence": "Max | $100/月，¥659/月 | 每月额度 820 亿 Credits",
             "checkedAt": "2026-11-30"
         },
         "official-2cdf29092e262399f7c9": {
@@ -3764,41 +3463,6 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "KIRO FREE $0 per month 50 credits",
             "checkedAt": "2026-11-30"
         },
-        "official-06c454c94c23be0b6c5f": {
-            "url": "https://kiro.dev/pricing/",
-            "evidence": "KIRO PRO $20 per user / month 1,000 credits",
-            "checkedAt": "2026-11-30"
-        },
-        "official-eccf3de9b81229cf9d30": {
-            "url": "https://kiro.dev/pricing/",
-            "evidence": "KIRO PRO+ $40 per user / month 2,000 credits",
-            "checkedAt": "2026-11-30"
-        },
-        "official-1f683f8499d54bd541a1": {
-            "url": "https://kiro.dev/pricing/",
-            "evidence": "KIRO PRO MAX $100 per user / month 5,000 credits",
-            "checkedAt": "2026-11-30"
-        },
-        "official-5d03c8d0985bb17fdce0": {
-            "url": "https://kiro.dev/pricing/",
-            "evidence": "KIRO POWER $200 per user / month 10,000 credits",
-            "checkedAt": "2026-11-30"
-        },
-        "official-70931ebcdfcc711d954f": {
-            "url": "https://kiro.dev/pricing/",
-            "evidence": "Credit pooling for teams of 2 or more $20 per seat / month 500 included credits / seat / month $0.04 per additional credit",
-            "checkedAt": "2026-11-30"
-        },
-        "official-c68eeeceb01006635b56": {
-            "url": "https://kimchi.dev/pricing",
-            "evidence": "Coder For individual developers who want full access. $20 /mo Get Started Everything in Open source , plus: Includes $25 monthly credits Priority request speed 1M context window Max 3 seats Max 1 team",
-            "checkedAt": "2026-11-30"
-        },
-        "official-ea17694d78a2ba65824b": {
-            "url": "https://kimchi.dev/pricing",
-            "evidence": "Teams For teams collaborating and shipping together. $35 /seat /mo Book a call Everything in Coder , plus: Priority request speed 1M context window Max 25 seats Unlimited teams",
-            "checkedAt": "2026-11-30"
-        },
         "official-46e9f9e2ee8828809296": {
             "url": "https://kimchi.dev/pricing",
             "evidence": "Code Review AI-powered pull-request review, available as an add-on. Inline findings with severity, a summary and score on every PR - your rules, your model, your budget. GitHub and GitLab: 1-click install Re-reviews on every push Model choice per repo Per-repo instructions and excluded paths Findings count against your budget caps Every event stored for audit $25 /user /mo Request Access Unlimited Repos",
@@ -3807,26 +3471,6 @@ const PRICE_CHECKS: PriceChecks = {
         "official-37622cfd273534d33e25": {
             "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
             "evidence": "Copilot Pro | $10 USD | 1,000 | 500 | 1,500",
-            "checkedAt": "2026-11-30"
-        },
-        "official-db317a85d257368b1b5a": {
-            "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
-            "evidence": "Copilot Pro+ | $39 USD | 3,900 | 3,100 | 7,000",
-            "checkedAt": "2026-11-30"
-        },
-        "official-3c2fb903240cd6bcafe4": {
-            "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
-            "evidence": "Copilot Max | $100 USD | 10,000 | 10,000 | 20,000",
-            "checkedAt": "2026-11-30"
-        },
-        "official-3f30104186f9e2089b9e": {
-            "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
-            "evidence": "Copilot Business | $19 USD | 1,900; These licenses contribute credits to a shared pool",
-            "checkedAt": "2026-11-30"
-        },
-        "official-e3442354b10493d8f63f": {
-            "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
-            "evidence": "Copilot Enterprise | $39 USD | 3,900; These licenses contribute credits to a shared pool",
             "checkedAt": "2026-11-30"
         },
         "official-da2f978979e386fc7c16": {
@@ -3874,16 +3518,6 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "团队标准版 | 15,000 | 66,000; 95% | GLM-5.4 | 4.79～9.57 | 11.24～22.46",
             "checkedAt": "2026-11-30"
         },
-        "official-5eea70979042a26f71af": {
-            "url": "https://learn.chatgpt.com/docs/pricing.md",
-            "evidence": "name=\"Plus\"\n        subtitle=\"Power a few focused coding sessions each week.\"\n        price=\"$20\"\n        interval=\"/month\"; GPT-6.2 Astra 6-50, GPT-6.2 Sol 17-180, GPT-6 Astra 5-45, GPT-6.1 Sol 15-160, GPT-6.1 Terra 35-285, GPT-6 Sol 15-150, GPT-6 Luna 350-3,000",
-            "checkedAt": "2026-11-30"
-        },
-        "official-7ad2bf86f5b40a384db3": {
-            "url": "https://learn.chatgpt.com/docs/pricing.md",
-            "evidence": "USD 25/user/month billed monthly; GPT-6.2 Astra 6-50, GPT-6.2 Sol 17-180, GPT-6 Astra 5-45, GPT-6.1 Sol 15-160, GPT-6.1 Terra 35-285, GPT-6 Sol 15-150, GPT-6 Luna 350-3,000",
-            "checkedAt": "2026-11-30"
-        },
         "official-aca443ad290c7503c99a": {
             "url": "https://learn.chatgpt.com/docs/pricing.md",
             "evidence": "Plans at $100, $200, or $500 USD per month; Pro plans currently have no five-hour limit.",
@@ -3919,26 +3553,6 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "Maximum Usage Everything from the Power Usage plan 80x more usage than the Everyday Usage plan; Your plan has a five-hour allowance and a weekly allowance. Both limits apply, separately from your monthly billing cycle.",
             "checkedAt": "2026-11-30"
         },
-        "official-ac45c7dc75535125307a": {
-            "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
-            "evidence": "The free limited-access allowance is 5 hours a day, or 4 on a VPN or proxy; 1 hour = 5 Freebucks",
-            "checkedAt": "2026-11-30"
-        },
-        "official-35668c37399c2b082f94": {
-            "url": "https://ampcode.com/pricing",
-            "evidence": "Individual $20 ∕ mo. Megawatt Gigawatt All product features, and: 45,000 minutes of Amp-hosted orbs",
-            "checkedAt": "2026-11-30"
-        },
-        "opencode-official-dddf75dd37e367b5": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "Go $10/month；Go Plus $40/month；Go Teams $20/member/month, 2-member minimum。付费模型共享每个付费周期的额度，5 小时 20%，每周 50%。",
-            "checkedAt": "2026-11-30"
-        },
-        "opencode-official-e91bff38d374c47d": {
-            "url": "https://opencode.ai/inference/go/v1/models",
-            "evidence": "go monthly_usage：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15；go-plus monthly_usage：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60；go-teams monthly_usage：GLM-5.3 $205、GLM-5.3 Flash $65、DeepSeek V4.1 Flash $105、Kimi K3 $20",
-            "checkedAt": "2026-11-30"
-        },
         "review-11412b17c6ea20c1c7": {
             "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
             "evidence": "Claude Fable 5.2 | $8 / MTok | $10 / MTok | $16 / MTok | $0.20 / MTok<sup>1</sup> | $40 / MTok",
@@ -3964,11 +3578,6 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "Standard, short context, USD/1M tokens: gpt-6.1-terra | $1.00 | $5.00 | $0.05",
             "checkedAt": "2026-11-30"
         },
-        "review-b02b4c0320e552a8dd": {
-            "url": "https://aistudio.google.com/docs/pricing.md",
-            "evidence": "Gemini 4 Carbon Standard, paid USD/1M: $2.00 through November 30, 2026.   \n  $4.00 starting December 1, 2026. | $10.00 through November 30, 2026.   \n  $20.00 starting December 1, 2026. | $0.10 through November 30, 2026.   \n  $0.20 starting December 1, 2026.",
-            "checkedAt": "2026-11-30"
-        },
         "review-ab8678bcdb846df209": {
             "url": "https://aistudio.google.com/docs/pricing.md",
             "evidence": "Gemini 4 Hydrogen Standard, paid USD/1M: $1.50 | $7.50 | $0.075",
@@ -3977,11 +3586,6 @@ const PRICE_CHECKS: PriceChecks = {
         "review-51fce98b871891c8fd": {
             "url": "https://aistudio.google.com/docs/pricing.md",
             "evidence": "Gemini 4 Neon Standard, paid USD/1M: $3.00 | $15.00 | $0.15",
-            "checkedAt": "2026-11-30"
-        },
-        "review-4e2769ce582a7e788b": {
-            "url": "https://aistudio.google.com/docs/pricing.md",
-            "evidence": "Gemini 4 Argon Standard, paid USD/1M: $2.00 through November 30, 2026.   \n  $4.00 starting December 1, 2026. | $10.00 through November 30, 2026.   \n  $20.00 starting December 1, 2026. | $0.10 through November 30, 2026.   \n  $0.20 starting December 1, 2026.",
             "checkedAt": "2026-11-30"
         },
         "review-5609a891ebe5b411ff": {
@@ -4014,54 +3618,14 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "KIRO FREE 的模型范围是开放权重模型和 Claude Sonnet 4.5。",
             "checkedAt": "2026-11-30"
         },
-        "review-e85bd0db503583f651": {
-            "url": "https://kiro.dev/pricing/",
-            "evidence": "付费模型选择器列出 GPT-5.6 三个变体、Claude、Grok 和开放权重模型。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-df105ef21018f0bad6": {
-            "url": "https://kiro.dev/pricing/",
-            "evidence": "首次从 Free 升级到 Pro 当月剩余时间免费，500 个试用积分有效期 12 个月。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-9921658afc9e5a51c1": {
-            "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-            "evidence": "托管模型列表给出三个模型的退役日期及替代模型。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-7619accd15b8a597fd": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "Go 的订阅余额、Extra Usage 和模型隐私表分别给出支付范围、Gemini 保留期及 Muse Spark Contributor 资格。",
-            "checkedAt": "2026-11-30"
-        },
         "review-414915203d09ce41a9": {
             "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
             "evidence": "Everyday 模型清单和按档继承关系；Power 与 Maximum 可用 Muse Wonder Full。",
             "checkedAt": "2026-11-30"
         },
-        "review-60299d2c99f646a865": {
-            "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
-            "evidence": "官方模型表分别列出实验模型、Flash Fast、GPT-6 Luna 和 Muse Spark 1.3 的访问资格。",
-            "checkedAt": "2026-11-30"
-        },
         "review-0829a8934d969179ba": {
             "url": "https://ampcode.com/docs/model-selector",
             "evidence": "Amp 的模型选择器说明及当前 Staff Pick。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-073e64b16f601bbe99": {
-            "url": "https://one.google.com/about/google-ai-plans/?hl=en_US",
-            "evidence": "美国 Google One，AI Plus 卡片的 Gemini 应用内权益。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-260383d8e14894c312": {
-            "url": "https://one.google.com/about/google-ai-plans/?hl=en_US",
-            "evidence": "美国 Google One，AI Pro 卡片的 Gemini app 和 AI Mode in Search 权益。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-4fa62952336e3829b1": {
-            "url": "https://one.google.com/about/google-ai-plans/?hl=en_US",
-            "evidence": "美国 Google One，AI Ultra 的 Carbon 访问范围。未拆分推断不同 Ultra 档的 Colab 额度。",
             "checkedAt": "2026-11-30"
         },
         "review-05acf220c53fc58a99": {
@@ -4084,69 +3648,9 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "Copilot Pro 的当前可用模型表，按 Included 列读取。",
             "checkedAt": "2026-11-30"
         },
-        "review-c5de7025d486fd4f70": {
-            "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
-            "evidence": "Copilot Pro+ 的当前可用模型表，按 Included 列读取。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-dc327c175009c5192e": {
-            "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
-            "evidence": "Copilot Max 的当前可用模型表，按 Included 列读取。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-0b4bde3921c54d4b1e": {
-            "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
-            "evidence": "Copilot Business 的当前可用模型表，按 Included 列读取。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-4167b63349f5ed78ce": {
-            "url": "https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans",
-            "evidence": "Copilot Enterprise and Copilot access 的当前可用模型表，按 Included 列读取。",
-            "checkedAt": "2026-11-30"
-        },
         "review-c53c0e8d0f5a013643": {
             "url": "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol",
             "evidence": "GPT-6.2 发布说明，Pro $200 仅 Sol 可用 Ultrafast，Pro $500 可用两个模型。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-233601abf142b200f1": {
-            "url": "https://one.google.com/about/google-ai-plans/?hl=en_US",
-            "evidence": "Ultra 的应用/搜索 Carbon、AI Studio/Antigravity Neon。Project Genie 见官网 Ultra 权益，5x 和 20x 的细分未据此推断。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-aa12eeb2bbc0b9d30c": {
-            "url": "https://one.google.com/about/google-ai-plans/?hl=en_US",
-            "evidence": "Ultra 权益中列有 Project Genie，沿用既有 20x 记录。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-d99aae8cf67403a81d": {
-            "url": "https://one.google.com/about/google-ai-plans/?hl=en_US",
-            "evidence": "AI Pro 官网权益明确列出 Neon 在 Gemini、Antigravity 和 AI Studio 中的访问资格。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-9108d4f997fec33ff4": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "Validated clients 表及会话标识和版本要求。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-5b7b4e8a60ae04de62": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "订阅余额重试、截至 11 月 30 日的 Argon 优惠与模型隐私表。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-8b79518575f5e12de8": {
-            "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
-            "evidence": "GitHub 变更公告指明 Business 和 Enterprise、未保存选择的付费席位及生效日期。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-e4dca4e101c8257dc3": {
-            "url": "https://ampcode.com/pricing",
-            "evidence": "Amp Education Discount FAQ 列出学生和教师的 Megawatt 价格。",
-            "checkedAt": "2026-11-30"
-        },
-        "review-0ed8eda9204fd4e165": {
-            "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-            "evidence": "Kimchi 模型目录区分托管模型与外部提供商；外部每百万输入、缓存输入、输出分别加收 $0.20、$0.02、$0.30。",
             "checkedAt": "2026-11-30"
         },
         "review-1ab1269053d500c7eb": {
@@ -4194,26 +3698,6 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "GitHub 更新日志 2026-11-30：As of today, November 30, 2026, we have deprecated Claude Opus 4.8 (fast) across all GitHub Copilot experiences。Claude Opus 4.8 (fast) is no longer available in the Copilot model picker。建议替代为 Latest Claude Opus model。未写月费变化。",
             "checkedAt": "2026-12-01"
         },
-        "opencode-go-argon-20261201": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "2026-12-01 读取官方 Go 文档：Gemini 4 Argon: The 50% discount applies through November 30, 2026。模型接口 https://opencode.ai/inference/go/v1/models 的 gemini-4-argon monthly_usage 仍为 go 30、go-plus 120、go-teams 35。月费仍为 Go 10、Go Plus 40、Go Teams 20 美元。未公布折扣结束后的单独上限。",
-            "checkedAt": "2026-12-01"
-        },
-        "opencode-go-models-20261201": {
-            "url": "https://opencode.ai/inference/go/v1/models",
-            "evidence": "gemini-4-argon monthly_usage：go 30、go-plus 120、go-teams 35。glm-5.3 为 200/400/205，glm-5.3-flash 为 60/180/65，deepseek-v4.1-flash 为 100/200/105，kimi-k3 为 15/60/20。",
-            "checkedAt": "2026-12-01"
-        },
-        "official-opencode-go-20261202": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "2026-12-02 打开 Go 文档：Go $10/月、Go Plus $40/月、Go Teams $20/成员/月且至少 2 人。2 席最低 $40/月已包含下一位加入的成员，该席不另收费；其后中途加入收 $20 并获得完整月度额度。Gemini 4 Argon 仍写五折适用于 2026-11-30 之前。Beam Contributor 免费且需允许训练，中国大陆及港澳等地区不可用。Iceman Contributor Free 为限时免费，需允许把提示和补全用于改进模型。",
-            "checkedAt": "2026-12-02"
-        },
-        "official-opencode-models-20261202": {
-            "url": "https://opencode.ai/inference/go/v1/models",
-            "evidence": "2026-12-02 模型接口：gemini-4-argon 的 cost 为输入 $4、缓存读取 $0.20、输出 $20；go.monthly_usage 仍为 go 30、go-plus 120、go-teams 35。GLM-5.3 为 200/400/205，DeepSeek V4.1 Flash 为 100/200/105，Kimi K3 为 15/60/20。",
-            "checkedAt": "2026-12-02"
-        },
         "official-grok-build-20261130": {
             "url": "https://grok.com/news/cursor-is-now-grok-build",
             "evidence": "公告日期 2026-11-30：Cursor 桌面应用改称 Grok Build，原 Grok Build 终端成为配套 TUI。核心 IDE、会话和第三方模型体验不变。2026-12-07 起外部应用的 @Cursor 改为 @Build，调用 agent 的命令行和 API 自动化继续有效。公告未给出新的订阅价格。",
@@ -4234,34 +3718,10 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "2026-12-02 定价页：Free $0/50 credits，Pro $20/1000，Pro+ $40/2000，Pro Max $100/5000，Power $200/10000，均为每用户每月。团队汇池 $20/席、每席 500 credits，至少 2 席，加购 $0.04/credit。GovCloud（US）约高 20% 且无免费档。可购买账单地址包含 China。Kiro Web 对 Pro 及以上使用同一套 credits。OpenClaw 等把请求转到原生界面之外的第三方 harness 不被允许。加购包 $5（125 credits）至 $100，12 个月有效。",
             "checkedAt": "2026-12-02"
         },
-        "official-freebuff-readme-20261202": {
-            "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
-            "evidence": "2026-12-02 README：有限访问每日 5 小时，VPN 或代理 4 小时，1 小时 = 5 Freebucks。实验模型 Beam 1.0、Glyph Cluster、Nemotron 3.5 Lightning 不扣小时。付费档另列 GPT-6 Luna、Muse Spark 1.3、Muse Ember、Claude Haiku 5.5 与 GPT-6.1 Terra，但未公布金额。已移除 GLM 5.3 Flash、MiMo 2.6 Pro、GPT-6.1 Sol、Gemini 4 Argon、Gemini 3.8 Flash 与 MiMo v2.6 Flash Fast。",
-            "checkedAt": "2026-12-02"
-        },
-        "official-freebuff-home-20261202": {
-            "url": "https://freebuff.com/",
-            "evidence": "2026-12-02 首页仍写 100% free coding agent 与 Unlimited usage, funded by ads，没有列出付费档价格。",
-            "checkedAt": "2026-12-02"
-        },
-        "official-copilot-jetbrains-20261130": {
-            "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
-            "evidence": "2026-11-30 更新日志：JetBrains 插件不再支持 IDE 2025.2，需 2025.3 或以上才能继续收到 Copilot 更新。同页还有自动化任务预览，以及可在 Copilot agent 中配置 Microsoft Foundry 和 Azure OpenAI 模型。未写月费或额度变化。"
-        },
         "official-kiro-clients-20261202": {
             "url": "https://kiro.dev/pricing/",
             "evidence": "2026-12-02 定价页写明订阅可用于 Kiro IDE、CLI、Web、iOS 与 Android、Crew、ACP IDE，以及软件开发自动化。把请求转到 Kiro 原生界面之外的第三方 harness（例如 OpenClaw）不被允许。Kiro Web 对 Pro 及以上使用同一套 credits，不另收费。",
             "checkedAt": "2026-12-02"
-        },
-        "official-opencode-models-20261203": {
-            "url": "https://opencode.ai/inference/go/v1/models",
-            "evidence": "2026-12-03 模型接口：gemini-4-argon 的 cost 仍为输入 $4、缓存读取 $0.20、输出 $20；go.monthly_usage 为 go 15、go-plus 60、go-teams 20。glm-5.3 仍为 200/400/205，glm-5.3-flash 仍为 60/180/65，deepseek-v4.1-flash 仍为 100/200/105，kimi-k3 仍为 15/60/20。",
-            "checkedAt": "2026-12-03"
-        },
-        "official-opencode-go-20261203": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "2026-12-03 Go 文档价格表仍为 Go $10/月、Go Plus $40/月、Go Teams $20/成员/月且至少 2 人。Gemini 4 Argon 仍写五折适用于 2026-11-30 之前，没有写出其后的月度上限。",
-            "checkedAt": "2026-12-03"
         },
         "official-kimchi-models-20261203": {
             "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
@@ -4272,11 +3732,6 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://kimchi.dev/pricing",
             "evidence": "2026-12-03 定价页：Coder $20/月含 $25 credits，Teams $35/席/月，Code Review $25/用户/月。Workspaces 附加项没有公开金额。",
             "checkedAt": "2026-12-03"
-        },
-        "official-opencode-go-20261204": {
-            "url": "https://opencode.ai/docs/console/go/",
-            "evidence": "2026-12-04 打开 Go 文档：Go $10/月、Go Plus $40/月、Go Teams $20/成员/月且至少 2 人。2 席最低 $40/月已包含下一位成员。Gemini 4 Argon 仍写五折适用于 2026-11-30 之前，没有写出其后上限。文档举例提到 $15 与 $60 的月度上限，但没有点名型号。已验证客户端新增 MiMo Code（v0.1.16 起发送会话标识）。",
-            "checkedAt": "2026-12-04"
         },
         "official-opencode-models-20261204": {
             "url": "https://opencode.ai/inference/go/v1/models",
@@ -4291,21 +3746,6 @@ const PRICE_CHECKS: PriceChecks = {
         "official-kimchi-pricing-20261204": {
             "url": "https://kimchi.dev/pricing",
             "evidence": "2026-12-04 定价页：Coder $20/月且含 $25 monthly credits，Teams $35/席/月、最多 25 席。Enterprise 为 Custom。",
-            "checkedAt": "2026-12-04"
-        },
-        "official-minimax-notice-20261204": {
-            "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
-            "evidence": "2026-12-04 停售通知：M Plan 的订阅价格与语言模型使用额度保持不变，但没有逐档写出人民币月费。对照表写 Token Plan 支持语言模型 M4 与 M3.1 Flash、图片 H3 Image，不含 H3 视频。M Plan 栏写 M4 在所有档位可用且不消耗 5 小时额度。已购 Token Plan 可继续使用最新模型。Plus 可升级到 Go、Explore、Build、Scale，页面没有把某一档写成与 ¥49、¥119 或 ¥469 一一对应。",
-            "checkedAt": "2026-12-04"
-        },
-        "official-minimax-mplan-20261204": {
-            "url": "https://platform.minimax.cn/docs/m-plan/intro.md",
-            "evidence": "2026-12-04 M Plan 概览：Go、Explore、Build、Scale 的语言模型均为 M4 与 M3.1 Flash。相对用量约为 Go 的 3 倍、12 倍、33 倍。Scale 只受周额度限制。Go、Explore、Build 中 M4、图片和视频只消耗周额度。页面没有人民币或美元月费。",
-            "checkedAt": "2026-12-04"
-        },
-        "official-autoclaw-weekly-20261204": {
-            "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
-            "evidence": "12 月 3 日更新的博文限定在 AutoClaw 中使用有每周额度的 GLM Coding Plan，GLM-5.4 额度为 GLM-5.3 的 1.5 倍。未公布新月费。",
             "checkedAt": "2026-12-04"
         },
         "official-freebuff-plans-20261205": {
@@ -4323,19 +3763,9 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "2026-12-05 首页仍写 Unlimited usage, funded by ads，没有列出付费档金额。",
             "checkedAt": "2026-12-05"
         },
-        "official-minimax-token-notice-20261205": {
-            "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice.md",
-            "evidence": "2026-12-05 停售说明：Token Plan 支持语言模型 M4 与 M3.1 Flash、图片 H3 Image，不含 H3 视频。升级目标为 Plus → Go、Explore、Build、Scale；Max → Explore、Build、Scale；Ultra → Build、Scale。月费未在该页改写。M Plan 各档人民币月费仍未逐档标出。",
-            "checkedAt": "2026-12-05"
-        },
         "official-amp-pricing-20261206": {
             "url": "https://ampcode.com/pricing",
             "evidence": "2026-12-06 静态定价页：Individual 为 $20/月，默认展开的 Megawatt 卡片写 $20 of Amp credits each month 与 45,000 Orb minutes each month。学生与教师仍为 Megawatt $10/月。问答写 Megawatt includes $20 of credits each month and Gigawatt includes $200；Gigawatt 标签未展开，静态正文没有月费和 orb 分钟。",
-            "checkedAt": "2026-12-06"
-        },
-        "official-kimchi-models-20261206": {
-            "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-            "evidence": "2026-12-06 价目表新增 kimi-k3.1-pro 输入 $2.00、缓存 $0.20、输出 $10.00；minimax-m3.1-flash 输入 $0.15、缓存 $0.015、输出 $0.60；muse-spark-open-fp4 输入 $1.25、缓存 $0.15、输出 $4.25（每百万 tokens）。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。deepseek-v4.1-flash 不在表内。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。",
             "checkedAt": "2026-12-06"
         },
         "official-opencode-go-20261210": {
@@ -4343,45 +3773,10 @@ const PRICE_CHECKS: PriceChecks = {
             "evidence": "2026-12-10 读取官方 Go 文档。月费表仍为 Go $10/month、Go Plus $40/month、Go Teams $20/member/month，价格格不再附带 2-member minimum。正文写 Go Teams covers every member at $20 per member per month, starting from one member；中途加入收取 $20 并获得完整月度额度；服务账号不包含。Go Teams is monthly only。Go 与 Go Plus 另有 3、6、12 个月：Go 为 $28.50（$9.50/mo）、$55.50（$9.25/mo）、$108（$9/mo）；Go Plus 为 $114（$38/mo）、$222（$37/mo）、$432（$36/mo）。额度仍每月重置。印度 6 或 12 个月 Go Plus 含税超过 UPI AutoPay ₹15,000 时一次付清且不自动续费；巴西 Pix 按周期续费。5 小时仍为月额度的 20%，每周仍为 50%。页面已不再出现 November 30 或 Argon 五折句子。",
             "checkedAt": "2026-12-10"
         },
-        "official-google-ultra-agents-20261210": {
-            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-            "evidence": "2026-12-09 官方博客：自当日起至 2027-01-09，Google AI Ultra 个人订阅者可在 Amp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite。另有独立月度额度，数字未公布，不影响 Antigravity、Gemini 应用和 AI Studio 的原有限额。个人订阅者与家庭方案管理者可用；家庭组其他成员、Pro、Plus、Workspace、Education 与 Google AI Ultra for Business 不可用。Google 不另收费，应用自身托管功能可能另计。",
-            "checkedAt": "2026-12-10"
-        },
-        "official-amp-model-selector-20261210": {
-            "url": "https://ampcode.com/docs/model-selector",
-            "evidence": "2026-12-10 读取 Amp 模型选择器文档。Staff Pick 仍是 Claude Opus 5.5。新增 Use Your Google AI Ultra plan：可在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。文档称 Google 提供约 30 天试点并希望延长。月度额度数字未公布，缓存前缀按较低比例计入，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。请求适用 Gemini API Unpaid Services Terms。页面没有新的 Amp 月费。",
-            "checkedAt": "2026-12-10"
-        },
         "official-mistral-pricing-20261211": {
             "url": "https://mistral.ai/pricing/",
             "evidence": "2026-12-11 定价页可见卡片：Free $0；Pro $14.99/月，不含税，价格组件折扣列表为空；Team $24.99/用户/月，不含税。页面结构化报价另列 Vibe Education，价格为 $0，说明为已验证学生、最长 12 个月。全文不再出现学生价 $5.99，也不再出现「normally」折扣句。未见年付总额。",
             "checkedAt": "2026-12-11"
-        },
-        "official-openai-20261212": {
-            "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-            "evidence": "2026-12-11 公告：GPT-6.3 Astra 向 ChatGPT 与 Codex 的 Plus、Pro、Business、Edu、Enterprise 开放。Plus、Pro、Business 的用量为 GPT-6.2 Astra 的 3 倍。API 模型 gpt-6.3-astra 每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。公告没有公布新的消息条数，也没有把 Free 或 Go 列入。",
-            "checkedAt": "2026-12-12"
-        },
-        "official-copilot-20261212": {
-            "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
-            "evidence": "2026-12-11 更新日志：GPT-6.3 Astra 在 Copilot 一般可用，面向 Pro+、Max、Business、Enterprise，按提供方刊例价做按量计费，逐步开放。名单没有 Free 与 Pro。",
-            "checkedAt": "2026-12-12"
-        },
-        "official-opencode-20261212": {
-            "url": "https://opencode.ai/v2/docs/console/go/",
-            "evidence": "2026-12-12 文档 Gift Go：一次性赠送 1、3、6 或 12 个月 Go，价格为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。小范围开放。领取方不能是 Go Plus、Go Teams 或发票账单。Go / Go Plus / Go Teams 月费仍为 $10 / $40 / $20。",
-            "checkedAt": "2026-12-12"
-        },
-        "official-ark-20261212": {
-            "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
-            "evidence": "2026-12-12 概览模型表列出 ark-code-latest、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro/Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash 与 Economy、DeepSeek-V4 Flash/Pro、Kimi-K3.1-Pro、标注即将下线的 Kimi-K3、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不再出现 Doubao-Seed-Code 与 MiniMax。工具句列出 Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code，工具卡片另有 Codex CLI 与 Pi。每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00 的句子各出现两次。页面没有月费。",
-            "checkedAt": "2026-12-12"
-        },
-        "official-ark-discount-20261212": {
-            "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-discount?lang=zh",
-            "evidence": "活动只调整指定模型抵扣，不改变其他模型、Harness、额度刷新与使用限制。进行中：Auto 至 2027-03-31；glm-5.4 2026-11-25 至 2027-01-31，可用量与 Agent Plan 8 折活动期间相当；deepseek-v4.1-flash 2026-11-07 至 2027-01-31，11 月 25 日起与 3 折活动期间相当、此前与 3.5 折相当；deepseek-v4.1-flash-economy 长期与 5 折活动期间相当；kimi-k2.8-preview 长期与 6 折活动期间相当；kimi-k3.1-pro 2026-10-24 至 2027-01-31 与 5 折活动期间相当。另有一行长期、与 5 折活动期间相当，静态正文没有模型名。页面最近更新 2026.12.10 09:10:01。",
-            "checkedAt": "2026-12-12"
         },
         "official-freebuff-plans-20261212": {
             "url": "https://freebuff.com/plans",
@@ -4407,6 +3802,126 @@ const PRICE_CHECKS: PriceChecks = {
             "url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
             "evidence": "国内实时推理每百万 tokens，Pro 缓存命中 0.025 元、普通输入 3 元、输出 6 元。Flash 分别 0.02、1、2 元。缓存写入限时免费，联网搜索另计。排除批量和极速价。",
             "checkedAt": "2026-12-12"
+        },
+        "kimi-code-members-20261213": {
+            "url": "https://www.kimi.com/code/docs/kimi-code/membership.html",
+            "evidence": "新版 Go 无编程额度，Plus 起可用 K3.1 Pro 和 K3。Pro 起可用 1M 上下文和高速版。每 5 小时滚动及月总额度，无周限额。",
+            "checkedAt": "2026-12-13"
+        },
+        "kimi-membership-20261213": {
+            "url": "https://www.kimi.com/help/membership/membership-pricing",
+            "evidence": "国内 Plus、Pro、Max、Ultra 连续包月分别为 99、199、699、1399 元，连续包年分别为 948、1908、6708、13428 元。",
+            "checkedAt": "2026-12-13"
+        },
+        "kimi-k31-price-20261213": {
+            "url": "https://www.kimi.com/resources/kimi-k3-1-pro-pricing",
+            "evidence": "每百万 tokens 人民币输入、输出、缓存命中、5 分钟及 1 小时写入，K3.1 Pro 为 13/68/1.3/13/26，Highspeed 为 26/136/1.3/26/52。",
+            "checkedAt": "2026-12-13"
+        },
+        "minimax-mplan-20261213": {
+            "url": "https://www.minimax.cn/m-plan",
+            "evidence": "中国站登录前在连续包月、连续包年按钮间切换。Go、Explore、Build、Scale 依次为每月 49/119/469/1299 元，全年实付 490/1190/4690/12990 元。",
+            "checkedAt": "2026-12-13"
+        },
+        "minimax-usage-20261213": {
+            "url": "https://platform.minimax.cn/docs/m-plan/intro.md",
+            "evidence": "四档含 M4、M3.1 Flash、DeepSeek V4.1 Flash，M4 只消耗周额度。用量约为 Go 的 1/3/12/33 倍。Go 无视频。支持 MiniMax Code 和第三方工具 Key。",
+            "checkedAt": "2026-12-13"
+        },
+        "minimax-m4-api-20261213": {
+            "url": "https://platform.minimax.cn/docs/pricing/overview.md",
+            "evidence": "国内语言模型每百万 tokens 的输入、输出与缓存读取单价，M4 为 5、20、0.30 元，M3.1 Flash 为 1、4、0.10 元。",
+            "checkedAt": "2026-12-13"
+        },
+        "qianwen-personal-20261213": {
+            "url": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+            "evidence": "个人 Lite、Essential、Standard、Pro 月价 39/79/139/312 元，分别含 20,000/45,000/80,000/200,000 Credits。轻量两档符合条件的新用户截至 2027-01-01 零点享半价。",
+            "checkedAt": "2026-12-13"
+        },
+        "qianwen-team-20261213": {
+            "url": "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md",
+            "evidence": "团队版三种席位每月 150/550/1298 元，月度 Credits 为 25000/100000/250000。模型表单列 kimi-k3.1-pro。",
+            "checkedAt": "2026-12-13"
+        },
+        "qianwen-dsh-20261213": {
+            "url": "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/deepseek-harness",
+            "evidence": "DeepSeek Harness 支持使用 Token Plan 专用地址与 API Key，按个人或团队模型表选型。",
+            "checkedAt": "2026-12-13"
+        },
+        "ark-agent-20261213": {
+            "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+            "evidence": "方舟 Agent Plan 个人版四档均列 MiniMax M4 和 Kimi K3.1 Pro。Small 不含 K3。月价 40/200/500/1000 元，月额 2/10/25/50 万 AFP，另有周与 5 小时上限。",
+            "checkedAt": "2026-12-13"
+        },
+        "ark-agent-dsh-20261213": {
+            "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-deepseek-harness?lang=zh",
+            "evidence": "官方插件支持在 DeepSeek Harness 选择 Agent Plan，使用套餐密钥。",
+            "checkedAt": "2026-12-13"
+        },
+        "step-tier-change-20261213": {
+            "url": "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+            "evidence": "11 月 20 日 Mini 与 40,000M 的旧 Max 停止新购。自动续费原价原档。到期 15×24 小时内符合条件的订阅可重新购买。",
+            "checkedAt": "2026-12-13"
+        },
+        "step-plans-20261213": {
+            "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+            "evidence": "Plus/Pro/Max 月费 99/199/399 元，季付 269/539/1129 元，年付 936/1860/4266 元。每月 1600M/8000M/20000M Credit。Step 5 与 Preview 分时扣费。",
+            "checkedAt": "2026-12-13"
+        },
+        "step-models-20261213": {
+            "url": "https://platform.stepfun.com/docs/zh/step-plan/overview",
+            "evidence": "当前列出 Step 5、Step 5 Preview、Step 3.7 Flash、Step 3.5 Flash、Step Router 等。支持 Claude Code 与 OpenClaw。",
+            "checkedAt": "2026-12-13"
+        },
+        "antigravity-pricing-20261213": {
+            "url": "https://antigravity.google/pricing/",
+            "evidence": "个人免费档 $0，含 Gemini 4 Hydrogen。付费 Pro 和 Ultra 含 Neon、Carbon、Hydrogen、Orchestrator 和两款 Claude 5.5 Thinking。试用权限受容量限制。",
+            "checkedAt": "2026-12-13"
+        },
+        "antigravity-personal-20261213": {
+            "url": "https://antigravity.google/docs/plans/",
+            "evidence": "免费及 Plus 使用基础周额度。付费 Pro、Ultra 每五小时刷新并设周上限。普通 Pro 试用权限不同，非 Workspace 自带权益。",
+            "checkedAt": "2026-12-13"
+        },
+        "google-ai-us-20261213": {
+            "url": "https://one.google.com/about/google-ai-plans/",
+            "evidence": "美国个人 Plus 400 GB 每月 4.99 美元，Pro 5 TB 每月 19.99 美元。Ultra 起价 99.99 美元，未以起价推断 20x 档。",
+            "checkedAt": "2026-12-13"
+        },
+        "qiniu-s-20261213": {
+            "url": "https://www.qiniu.com/ai/plan",
+            "evidence": "S 档原价 2,999 元/月，企业认证用户 1,999 元/月。M、B 档 4,999 和 9,999 元/月。",
+            "checkedAt": "2026-12-13"
+        },
+        "google-one-us-comparison-20261213": {
+            "url": "https://one.google.com/about/google-ai-plans/",
+            "evidence": "美国个人方案对比表列出 Pro 每月 19.99 美元，年付 199.99 美元。Ultra 5x 和 20x 分别为每月 99.99、199.99 美元，倍率对应 Gemini 使用上限。",
+            "checkedAt": "2026-12-13"
+        },
+        "antigravity-limits-20261213": {
+            "url": "https://antigravity.google/blog/changes-to-antigravity-plans/",
+            "evidence": "Antigravity 的非 Gemini 模型使用独立的固定速率限制。",
+            "checkedAt": "2026-12-13"
+        },
+        "comate-saas-20261213": {
+            "url": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
+            "evidence": "个人标准版免费，首次 5000 积分限 7 天。专业版与旗舰版月付 70、280 元，年付 840、3360 元。企业专业、旗舰分别月付 150、358 元，年付 1500、3998 元。专属版年付 2500 元，100 人起。企业价按人计算。",
+            "checkedAt": "2026-12-13"
+        },
+        "r4-packages-20261213": {
+            "url": "https://r4.codes/",
+            "evidence": "Credit packages 显示 Get started。Lite、Pro、Max、Ultra、Titan 30 天预付金额与可用美元额度分别为 10、20、50、100、200。并发上限为 6、6、8、12、16。",
+            "checkedAt": "2026-12-13"
+        },
+        "google-plus-2tb-us-20261213": {
+            "url": "https://one.google.com/about/plans?gl=US&hl=en",
+            "evidence": "美国 Google One 对比表的 Google AI Plus 2 TB 版为每月 9.99 美元。",
+            "checkedAt": "2026-12-13"
+        },
+        "vibe-free-20261213": {
+            "url": "https://mistral.ai/pricing/",
+            "evidence": "Free 免费，含有限编码会话。未在该卡片确认每月固定赠送 API 金额。",
+            "checkedAt": "2026-12-13"
         }
     },
     "rows": {
@@ -4545,38 +4060,45 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0016": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "review-073e64b16f601bbe99"
+                "google-ai-us-20261213",
+                "antigravity-personal-20261213"
             ],
-            "reason": "官网逐项核对。"
+            "reason": "核对 Plus 400 GB 月价及 Antigravity 基础额度。"
         },
         "plan:plan-0017": {
-            "status": "changed",
-            "checkedAt": "2026-11-30",
+            "status": "verified",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "google-consumer-code-assist-retirement-20261130"
+                "google-one-us-comparison-20261213",
+                "antigravity-limits-20261213",
+                "antigravity-pricing-20261213",
+                "antigravity-personal-20261213"
             ],
-            "reason": "根据 Google 官方终止服务时间表复核订阅资格、工具和适用范围。"
+            "reason": "核对 Google One 美国个人方案对比表和 Antigravity 独立限流规则。"
         },
         "plan:plan-0018": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "review-4fa62952336e3829b1",
-                "review-233601abf142b200f1"
+                "google-one-us-comparison-20261213",
+                "antigravity-limits-20261213",
+                "antigravity-pricing-20261213",
+                "antigravity-personal-20261213"
             ],
-            "reason": "官网逐项核对。"
+            "reason": "核对 Google One 美国个人方案对比表和 Antigravity 独立限流规则。"
         },
         "plan:plan-0019": {
             "status": "changed",
-            "checkedAt": "2026-11-30",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "review-4fa62952336e3829b1",
-                "review-233601abf142b200f1",
-                "review-aa12eeb2bbc0b9d30c"
+                "google-one-us-comparison-20261213",
+                "antigravity-limits-20261213",
+                "antigravity-pricing-20261213",
+                "antigravity-personal-20261213"
             ],
-            "reason": "官网逐项核对。"
+            "reason": "核对 Google One 美国个人方案对比表和 Antigravity 独立限流规则。"
         },
         "plan:plan-0020": {
             "status": "retired",
@@ -4652,11 +4174,11 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0028": {
             "status": "changed",
-            "checkedAt": "2026-10-04",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "mistral-plans"
+                "vibe-free-20261213"
             ],
-            "reason": "与官方原币种标价核对；税费及地区实付以结账页为准。"
+            "reason": "核对 Vibe 免费档，移除未确认的固定 API 赠额。"
         },
         "plan:plan-0029": {
             "status": "changed",
@@ -4932,27 +4454,27 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0043": {
             "status": "changed",
-            "checkedAt": "2026-10-04",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "relays-r4"
+                "r4-packages-20261213"
             ],
-            "reason": "确认一次性 $50 预付包，含 $300 额度，30 天有效；不是按月自动续费。价格未变，但当前已售罄，仅能加入候补名单。"
+            "reason": "核对 30 天预付包的面值、并发与公开购买入口。"
         },
         "plan:plan-0044": {
             "status": "changed",
-            "checkedAt": "2026-10-04",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "relays-r4"
+                "r4-packages-20261213"
             ],
-            "reason": "确认一次性 $10 包含 $60 额度、30 天有效；官网当前名 Code Lite 而非 Standard，并显示售罄。"
+            "reason": "核对 30 天预付包的面值、并发与公开购买入口。"
         },
         "plan:plan-0045": {
             "status": "changed",
-            "checkedAt": "2026-10-04",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "relays-r4"
+                "r4-packages-20261213"
             ],
-            "reason": "确认 Code Pro 一次性 $20 包含 $120 额度、30 天有效；价格未变，但当前售罄，仅提供候补名单。"
+            "reason": "核对 30 天预付包的面值、并发与公开购买入口。"
         },
         "plan:plan-0046": {
             "status": "changed",
@@ -5769,40 +5291,42 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官网现行价格与币种、计费单位一致；未公开年价处继续保持未知。 与高效版同样按模型系数扣额度，30,000不是所有模型均可调用30,000次。"
         },
         "plan:plan-0084": {
-            "status": "verified",
-            "checkedAt": "2026-10-09",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-step-plan",
-                "cn-step-plan-credits-20261009"
+                "step-tier-change-20261213",
+                "step-plans-20261213",
+                "step-models-20261213"
             ],
-            "reason": "官网套餐表核对月费、季付与年付总价不变，并确认月池 400M Credit（1M Credit = ¥1，月末清零）。"
+            "reason": "原档仅适用于原订阅者，保留原 ID、月价与历史额度。"
         },
         "plan:plan-0085": {
-            "status": "verified",
-            "checkedAt": "2026-10-09",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-step-plan",
-                "cn-step-plan-credits-20261009"
+                "step-plans-20261213",
+                "step-models-20261213"
             ],
-            "reason": "官网套餐表核对月费、季付与年付总价不变，并确认月池 1,600M Credit（1M Credit = ¥1，月末清零）。"
+            "reason": "核对月、季和年付金额及高峰计费。"
         },
         "plan:plan-0086": {
-            "status": "verified",
-            "checkedAt": "2026-10-09",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-step-plan",
-                "cn-step-plan-credits-20261009"
+                "step-plans-20261213",
+                "step-models-20261213"
             ],
-            "reason": "官网套餐表核对月费、季付与年付总价不变，并确认月池 8,000M Credit（1M Credit = ¥1，月末清零）。"
+            "reason": "核对月、季和年付金额及高峰计费。"
         },
         "plan:plan-0087": {
-            "status": "verified",
-            "checkedAt": "2026-10-09",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-step-plan",
-                "cn-step-plan-credits-20261009"
+                "step-tier-change-20261213",
+                "step-plans-20261213",
+                "step-models-20261213"
             ],
-            "reason": "官网套餐表核对月费、季付与年付总价不变，并确认月池 40,000M Credit（1M Credit = ¥1，月末清零）。"
+            "reason": "原档仅适用于原订阅者，保留原 ID、月价与历史额度。"
         },
         "plan:plan-0146": {
             "status": "changed",
@@ -5932,28 +5456,31 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
         },
         "plan:plan-0161": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-kimi-member"
+                "kimi-code-members-20261213",
+                "kimi-membership-20261213"
             ],
-            "reason": "官方会员页已切换包月与包年，包含Kimi Code权益；年总额除12为79/159/559元。"
+            "reason": "核对新版会员的连续包月、年费、K3.1 Pro 使用资格与上下文限制。"
         },
         "plan:plan-0162": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-kimi-member"
+                "kimi-code-members-20261213",
+                "kimi-membership-20261213"
             ],
-            "reason": "官方会员页已切换包月与包年，包含Kimi Code权益；年总额除12为79/159/559元。"
+            "reason": "核对新版会员的连续包月、年费、K3.1 Pro 使用资格与上下文限制。"
         },
         "plan:plan-0163": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-kimi-member"
+                "kimi-code-members-20261213",
+                "kimi-membership-20261213"
             ],
-            "reason": "官方会员页已切换包月与包年，包含Kimi Code权益；年总额除12为79/159/559元。"
+            "reason": "核对新版会员的连续包月、年费、K3.1 Pro 使用资格与上下文限制。"
         },
         "plan:plan-0164": {
             "status": "changed",
@@ -6103,28 +5630,28 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官方目录月价确认；首购五折及首次续费六折仅活动权益，不覆盖目录月费。"
         },
         "plan:plan-0182": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-qiniu"
+                "qiniu-s-20261213"
             ],
-            "reason": "官网直接展示对应月套餐金额；未公开逐档精确年付价，不据最低4折反推priceY。"
+            "reason": "区分企业认证优惠和常规价格。"
         },
         "plan:plan-0183": {
             "status": "verified",
-            "checkedAt": "2026-10-04",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-qiniu"
+                "qiniu-s-20261213"
             ],
-            "reason": "官网直接展示对应月套餐金额；未公开逐档精确年付价，不据最低4折反推priceY。"
+            "reason": "核对企业 Token Plan 在售月费。"
         },
         "plan:plan-0184": {
             "status": "verified",
-            "checkedAt": "2026-10-04",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-qiniu"
+                "qiniu-s-20261213"
             ],
-            "reason": "官网直接展示对应月套餐金额；未公开逐档精确年付价，不据最低4折反推priceY。"
+            "reason": "核对企业 Token Plan 在售月费。"
         },
         "plan:plan-0185": {
             "status": "changed",
@@ -6255,12 +5782,12 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官方价格页明确次月59/129元，原数据采用续费价正确；不将首月9.9/69元覆盖月费。"
         },
         "plan:plan-0201": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-comate"
+                "comate-saas-20261213"
             ],
-            "reason": "官网明确个人标准版Free免费，首次注册5000积分；免费权益有限，不混同Pro/Max付费额度。"
+            "reason": "依据百度智能云个人版计费表核对标准版赠额。"
         },
         "plan:plan-0202": {
             "status": "changed",
@@ -6279,44 +5806,49 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
         },
         "plan:plan-0204": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-ali-token"
+                "qianwen-personal-20261213",
+                "qianwen-dsh-20261213"
             ],
-            "reason": "官网现行限时月价一致，已区分原价；团队标准每席位计费。未公布活动截止，不猜长期续费，购买以结算页为准。 当前官方限额为订阅月制，不再有原记录的7天固定窗口发放描述。"
+            "reason": "核对个人档月价、月额度、并发与 DSH 接入。首购优惠与普通月费分列。"
         },
         "plan:plan-0205": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-ali-token"
+                "qianwen-personal-20261213",
+                "qianwen-dsh-20261213"
             ],
-            "reason": "官网现行限时月价一致，已区分原价；团队标准每席位计费。未公布活动截止，不猜长期续费，购买以结算页为准。"
+            "reason": "核对个人档月价、月额度、并发与 DSH 接入。首购优惠与普通月费分列。"
         },
         "plan:plan-0206": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-ali-token"
+                "qianwen-personal-20261213",
+                "qianwen-dsh-20261213"
             ],
-            "reason": "官网现行限时月价一致，已区分原价；团队标准每席位计费。未公布活动截止，不猜长期续费，购买以结算页为准。"
+            "reason": "核对个人档月价、月额度、并发与 DSH 接入。首购优惠与普通月费分列。"
         },
         "plan:plan-0207": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-ali-token"
+                "qianwen-personal-20261213",
+                "qianwen-dsh-20261213"
             ],
-            "reason": "官网现行限时月价一致，已区分原价；团队标准每席位计费。未公布活动截止，不猜长期续费，购买以结算页为准。"
+            "reason": "核对个人档月价、月额度、并发与 DSH 接入。首购优惠与普通月费分列。"
         },
         "plan:plan-0208": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-ali-token"
+                "qianwen-team-20261213",
+                "qianwen-dsh-20261213"
             ],
-            "reason": "官网现行限时月价一致，已区分原价；团队标准每席位计费。未公布活动截止，不猜长期续费，购买以结算页为准。"
+            "reason": "核对标准席位月费，更新尊享价及团队版专有模型。"
         },
         "plan:plan-0209": {
             "status": "verified",
@@ -6346,13 +5878,13 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官方定价或用量表，与现有套餐、周期、币种及字段逐项核对。"
         },
         "plan:plan-0212": {
-            "status": "verified",
-            "checkedAt": "2026-10-04",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "cn-volc-price",
-                "cn-volc-agent"
+                "ark-agent-20261213",
+                "ark-agent-dsh-20261213"
             ],
-            "reason": "官网套餐概览确认Small常规月价40元；年付折扣未公开。该档不支持Kimi-K3或视频生成；未把Coding Lite首两个月优惠套用到Agent Small。"
+            "reason": "按方舟个人版逐档权益表列全 Small 的可用模型，排除未包含的 K3。"
         },
         "api:智谱 BigModel|GLM-5.3": {
             "status": "verified",
@@ -6832,14 +6364,13 @@ const PRICE_CHECKS: PriceChecks = {
             "reason": "官网现写从 1 名成员起、每人每月 20 美元，中途加入收取 20 美元。已不再写至少 2 人，也不再写 2 席最低 40 美元已含下一位。月费未改。"
         },
         "plan:plan-0243": {
-            "status": "verified",
-            "checkedAt": "2026-11-06",
+            "status": "changed",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "google-picker-antiprice-20261106",
-                "google-picker-antiplans-20261106",
-                "google-picker-models-20261106"
+                "antigravity-pricing-20261213",
+                "antigravity-personal-20261213"
             ],
-            "reason": "新收录个人免费的 Antigravity 编程入口，原 Code Assist/Gemini CLI 已另行退役。"
+            "reason": "核对个人免费入口及周额度。"
         },
         "plan:plan-0244": {
             "status": "custom",
@@ -6865,15 +6396,11 @@ const PRICE_CHECKS: PriceChecks = {
         },
         "plan:plan-0246": {
             "status": "verified",
-            "checkedAt": "2026-11-06",
+            "checkedAt": "2026-12-13",
             "sourceIds": [
-                "google-picker-storage-20261106",
-                "google-picker-plus-20261106",
-                "google-picker-one-20261106",
-                "google-picker-antiplans-20261106",
-                "google-picker-models-20261106"
+                "google-plus-2tb-us-20261213"
             ],
-            "reason": "新收录美国独立销售的 2 TB 档，编程用量与 400 GB Plus 相同。"
+            "reason": "仅核对美国 2 TB 版月费。"
         },
         "api:Anthropic|Claude Fable 5.2": {
             "status": "verified",
@@ -6962,6 +6489,176 @@ const PRICE_CHECKS: PriceChecks = {
                 "official-freebuff-plans-20261212"
             ],
             "reason": "复核常规月付卡片与年度总额，移除备注中的重复标价。金额以结构化的月费、年付总额和折月价为准。"
+        },
+        "plan:plan-0250": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "minimax-mplan-20261213",
+                "minimax-usage-20261213"
+            ],
+            "reason": "核对 M Plan 新售档的人民币月费、全年实付和各模型额度周期。"
+        },
+        "plan:plan-0251": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "minimax-mplan-20261213",
+                "minimax-usage-20261213"
+            ],
+            "reason": "核对 M Plan 新售档的人民币月费、全年实付和各模型额度周期。"
+        },
+        "plan:plan-0252": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "minimax-mplan-20261213",
+                "minimax-usage-20261213"
+            ],
+            "reason": "核对 M Plan 新售档的人民币月费、全年实付和各模型额度周期。"
+        },
+        "plan:plan-0253": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "minimax-mplan-20261213",
+                "minimax-usage-20261213"
+            ],
+            "reason": "核对 M Plan 新售档的人民币月费、全年实付和各模型额度周期。"
+        },
+        "plan:plan-0254": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "kimi-code-members-20261213",
+                "kimi-membership-20261213"
+            ],
+            "reason": "补入 Ultra 的编程资格、连续包月与年费。"
+        },
+        "api:MiniMax|MiniMax-M4": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "minimax-m4-api-20261213"
+            ],
+            "reason": "核对中国站实时推理的每百万 tokens 人民币报价，缓存写入不并入命中价。"
+        },
+        "api:MiniMax|MiniMax-M3.1-Flash": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "minimax-m4-api-20261213"
+            ],
+            "reason": "核对中国站实时推理的每百万 tokens 人民币报价，缓存写入不并入命中价。"
+        },
+        "api:月之暗面 Kimi|kimi-k3.1-pro": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "kimi-k31-price-20261213"
+            ],
+            "reason": "核对中国站实时推理的每百万 tokens 人民币报价，缓存写入不并入命中价。"
+        },
+        "api:月之暗面 Kimi|kimi-k3.1-pro-highspeed": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "kimi-k31-price-20261213"
+            ],
+            "reason": "核对中国站实时推理的每百万 tokens 人民币报价，缓存写入不并入命中价。"
+        },
+        "plan:plan-0255": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "ark-agent-20261213",
+                "ark-agent-dsh-20261213"
+            ],
+            "reason": "将此前只在 Small 备注中的其他在售档分别列出，按档核实模型权限与限额。"
+        },
+        "plan:plan-0256": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "ark-agent-20261213",
+                "ark-agent-dsh-20261213"
+            ],
+            "reason": "将此前只在 Small 备注中的其他在售档分别列出，按档核实模型权限与限额。"
+        },
+        "plan:plan-0257": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "ark-agent-20261213",
+                "ark-agent-dsh-20261213"
+            ],
+            "reason": "将此前只在 Small 备注中的其他在售档分别列出，按档核实模型权限与限额。"
+        },
+        "plan:plan-0258": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "step-plans-20261213",
+                "step-tier-change-20261213",
+                "step-models-20261213"
+            ],
+            "reason": "新 Max 与原价 699 元的老用户 Max 分开登记。"
+        },
+        "plan:plan-0259": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "comate-saas-20261213"
+            ],
+            "reason": "核对百度文心快码公开订阅价和模型额度。"
+        },
+        "plan:plan-0260": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "comate-saas-20261213"
+            ],
+            "reason": "核对百度文心快码公开订阅价和模型额度。"
+        },
+        "plan:plan-0261": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "comate-saas-20261213"
+            ],
+            "reason": "核对百度文心快码公开订阅价和模型额度。"
+        },
+        "plan:plan-0262": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "comate-saas-20261213"
+            ],
+            "reason": "核对百度文心快码公开订阅价和模型额度。"
+        },
+        "plan:plan-0263": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "comate-saas-20261213"
+            ],
+            "reason": "核对百度文心快码公开订阅价和模型额度。"
+        },
+        "plan:plan-0264": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "r4-packages-20261213"
+            ],
+            "reason": "登记 30 天一次性预付包，排除于月订阅推荐。"
+        },
+        "plan:plan-0265": {
+            "status": "verified",
+            "checkedAt": "2026-12-13",
+            "sourceIds": [
+                "r4-packages-20261213"
+            ],
+            "reason": "登记 30 天一次性预付包，排除于月订阅推荐。"
         }
     }
 };
@@ -7091,11 +6788,11 @@ function changeDisplay(change: {
 
 /* 自动生成：npm run benchmark:build。帮我选卡片的编程评测摘要；完整榜单见 benchmark-data.js（按需加载）。 */
 /** @type {BenchmarkSummary} */
-const BENCHMARK_SUMMARY: BenchmarkSummary = { "schemaVersion": 1, "checkedAt": "2026-12-02T07:39:33.624Z", "protocols": [{ "id": "deepswe-v1-1", "family": "deepswe", "name": "DeepSWE v1.1", "version": "1.1", "metric": "pass@1", "unit": "%", "checkedAt": "2026-12-02T07:39:30.999Z", "total": 28, "rows": [{ "model": "gpt-6-astra", "reasoning": "xhigh", "score": 74.11504424778761, "rank": 1 }, { "model": "gemini-3-8-flash", "reasoning": "high", "score": 73.8255033557047, "rank": 2 }, { "model": "claude-opus-5", "reasoning": "max", "score": 73.64864864864865, "rank": 3 }, { "model": "gpt-5-6-sol", "reasoning": "max", "score": 72.66666666666667, "rank": 4 }, { "model": "claude-fable-5", "reasoning": "xhigh", "score": 69.91150442477876, "rank": 5 }, { "model": "gpt-5-6-terra", "reasoning": "max", "score": 69.62305986696231, "rank": 6 }, { "model": "glm-5-3", "reasoning": "max", "score": 68.95787139689578, "rank": 7 }, { "model": "kimi-k3", "reasoning": "max", "score": 68.51441241685144, "rank": 8 }, { "model": "grok-4-6", "reasoning": "medium", "score": 67.47787610619469, "rank": 9 }, { "model": "gpt-5-6-luna", "reasoning": "max", "score": 67.1875, "rank": 10 }, { "model": "gpt-5-5", "reasoning": "xhigh", "score": 67.03539823008849, "rank": 11 }, { "model": "gemini-3-7-flash", "reasoning": "medium", "score": 65.48672566371681, "rank": 12 }, { "model": "glm-5-3-flash", "reasoning": "max", "score": 63.39285714285714, "rank": 13 }, { "model": "deepseek-v4-pro", "reasoning": "max", "score": 62.83185840707964, "rank": 14 }, { "model": "claude-opus-4-8", "reasoning": "max", "score": 58.97435897435898, "rank": 15 }, { "model": "qwen3-8-max", "reasoning": "xhigh", "score": 57.46102449888642, "rank": 16 }, { "model": "muse-spark-1-2", "reasoning": "xhigh", "score": 54.86725663716814, "rank": 17 }, { "model": "claude-sonnet-5", "reasoning": "max", "score": 53.84615384615385, "rank": 18 }, { "model": "grok-4-5", "reasoning": "high", "score": 53.76106194690266, "rank": 19 }, { "model": "deepseek-v4-flash", "reasoning": "max", "score": 53.31858407079646, "rank": 20 }, { "model": "muse-spark-1-1", "reasoning": "xhigh", "score": 53.31858407079646, "rank": 20 }, { "model": "gpt-5-4", "reasoning": "xhigh", "score": 51.76991150442478, "rank": 22 }, { "model": "gemini-3-6-flash", "reasoning": "high", "score": 46.68141592920354, "rank": 23 }, { "model": "glm-5-2", "reasoning": "max", "score": 43.77777777777778, "rank": 24 }, { "model": "gemini-3-5-flash", "reasoning": "high", "score": 36.06194690265487, "rank": 25 }, { "model": "kimi-k2-7-code", "reasoning": null, "score": 30.53097345132743, "rank": 26 }, { "model": "claude-sonnet-4-6", "reasoning": "high", "score": 29.933481152993345, "rank": 27 }, { "model": "gemini-3-1-pro-preview", "reasoning": "high", "score": 11.725663716814159, "rank": 28 }] }, { "id": "deepswe-v1", "family": "deepswe", "name": "DeepSWE v1", "version": "1", "metric": "pass@1", "unit": "%", "checkedAt": "2026-12-02T07:39:30.966Z", "total": 21, "rows": [{ "model": "gpt-5-5", "reasoning": "xhigh", "score": 70.04504504504504, "rank": 1 }, { "model": "claude-opus-4-8", "reasoning": "max", "score": 58.1858407079646, "rank": 2 }, { "model": "gpt-5-4", "reasoning": "xhigh", "score": 55.530973451327434, "rank": 3 }, { "model": "claude-opus-4-7", "reasoning": "max", "score": 54.20353982300885, "rank": 4 }, { "model": "glm-5-2", "reasoning": "max", "score": 41.517857142857146, "rank": 5 }, { "model": "claude-sonnet-4-6", "reasoning": "high", "score": 31.767337807606268, "rank": 6 }, { "model": "gemini-3-5-flash", "reasoning": "medium", "score": 28.31858407079646, "rank": 7 }, { "model": "claude-opus-4-6", "reasoning": "max", "score": 27.601809954751133, "rank": 8 }, { "model": "gpt-5-4-mini", "reasoning": "xhigh", "score": 24.336283185840706, "rank": 9 }, { "model": "kimi-k2-6", "reasoning": null, "score": 23.893805309734514, "rank": 10 }, { "model": "minimax-m3", "reasoning": null, "score": 20.444444444444446, "rank": 11 }, { "model": "mimo-v2-5-pro", "reasoning": null, "score": 19.469026548672566, "rank": 12 }, { "model": "qwen3-7-max", "reasoning": null, "score": 17.699115044247787, "rank": 13 }, { "model": "glm-5-1", "reasoning": null, "score": 17.516629711751662, "rank": 14 }, { "model": "grok-build-0-1", "reasoning": null, "score": 13.082039911308204, "rank": 15 }, { "model": "gemini-3-1-pro-preview", "reasoning": null, "score": 9.728506787330318, "rank": 16 }, { "model": "deepseek-v4-pro", "reasoning": null, "score": 7.52212389380531, "rank": 17 }, { "model": "gemini-3-flash-preview", "reasoning": null, "score": 5.14018691588785, "rank": 18 }, { "model": "qwen3-6-plus", "reasoning": null, "score": 2.6548672566371683, "rank": 19 }, { "model": "claude-haiku-4-5", "reasoning": null, "score": 0.22123893805309736, "rank": 20 }, { "model": "minimax-m2-7", "reasoning": null, "score": 0.22123893805309736, "rank": 20 }] }, { "id": "cursorbench-4-1", "family": "cursorbench", "name": "CursorBench 4.1", "version": "4.1", "metric": "Solution correctness", "unit": "%", "checkedAt": "2026-12-02T07:39:31.098Z", "total": 12, "rows": [{ "model": "Gemini 4 Neon", "reasoning": "xhigh", "score": 65.4, "rank": 1 }, { "model": "Gemini 4 Carbon", "reasoning": "high", "score": 61.5, "rank": 2 }, { "model": "Gemini 4 Hydrogen", "reasoning": "xhigh", "score": 61.4, "rank": 3 }, { "model": "Fable 5.2", "reasoning": "max", "score": 61.3, "rank": 4 }, { "model": "Opus 5.5", "reasoning": "max", "score": 58.1, "rank": 5 }, { "model": "Gemini 4 Argon", "reasoning": "high", "score": 56.5, "rank": 6 }, { "model": "Sonnet 5.5", "reasoning": "max", "score": 54.4, "rank": 7 }, { "model": "Grok 4.7", "reasoning": "xhigh", "score": 48.6, "rank": 8 }, { "model": "Haiku 5.5", "reasoning": "max", "score": 48.4, "rank": 9 }, { "model": "Grok 4.6", "reasoning": "xhigh", "score": 44.3, "rank": 10 }, { "model": "Muse Spark 1.3", "reasoning": "max", "score": 41.9, "rank": 11 }, { "model": "GPT-5.6 Sol", "reasoning": "max", "score": 40.9, "rank": 12 }] }, { "id": "cursorbench-3-0-release", "family": "cursorbench", "name": "CursorBench 3.0（历史发布节选）", "version": "3.0", "metric": "Solution correctness", "unit": "%", "checkedAt": "2026-12-02T07:39:32.595Z", "total": 3, "rows": [{ "model": "Composer 2", "reasoning": null, "score": 61.3, "rank": 1 }, { "model": "Composer 1.5", "reasoning": null, "score": 44.2, "rank": 2 }, { "model": "Composer 1", "reasoning": null, "score": 38, "rank": 3 }] }, { "id": "swebench-verified-bash-only", "family": "SWE-bench", "name": "SWE-bench Verified · Bash Only", "version": "Verified / 500 tasks", "metric": "问题解决率", "unit": "%", "checkedAt": "2026-12-02T07:39:31.067Z", "total": 30, "rows": [{ "model": "claude-opus-4-5-20251101", "reasoning": "medium", "score": 74.4, "rank": 1 }, { "model": "gemini-3-pro-preview", "reasoning": null, "score": 74.2, "rank": 2 }, { "model": "claude-sonnet-4-5-20250929", "reasoning": null, "score": 70.6, "rank": 3 }, { "model": "claude-4-opus-20250514", "reasoning": null, "score": 67.6, "rank": 4 }, { "model": "gpt-5-2025-08-07", "reasoning": "medium", "score": 65, "rank": 5 }, { "model": "claude-4-sonnet-20250514", "reasoning": null, "score": 64.93, "rank": 6 }, { "model": "Kimi-K2-Thinking", "reasoning": null, "score": 63.4, "rank": 7 }, { "model": "minimax-m2", "reasoning": null, "score": 61, "rank": 8 }, { "model": "deepseek-v3.2-reasoner", "reasoning": null, "score": 60, "rank": 9 }, { "model": "gpt-5-mini-2025-08-07", "reasoning": "medium", "score": 59.8, "rank": 10 }, { "model": "o3-20250416", "reasoning": null, "score": 58.4, "rank": 11 }, { "model": "devstral-small-2512", "reasoning": null, "score": 56.4, "rank": 12 }, { "model": "glm-4.6", "reasoning": null, "score": 55.4, "rank": 13 }, { "model": "Qwen3-Coder-480B-A35B-Instruct", "reasoning": null, "score": 55.4, "rank": 13 }, { "model": "GLM-4.5", "reasoning": null, "score": 54.2, "rank": 15 }, { "model": "devstral-2512", "reasoning": null, "score": 53.8, "rank": 16 }, { "model": "gemini-2.5-pro", "reasoning": null, "score": 53.6, "rank": 17 }, { "model": "claude-3-7-sonnet-20250219", "reasoning": null, "score": 52.8, "rank": 18 }, { "model": "o4-mini-20250416", "reasoning": null, "score": 45, "rank": 19 }, { "model": "Kimi-K2-Instruct", "reasoning": null, "score": 43.8, "rank": 20 }, { "model": "gpt-4.1-20250414", "reasoning": null, "score": 39.58, "rank": 21 }, { "model": "gpt-5-nano-2025-08-07", "reasoning": "medium", "score": 34.8, "rank": 22 }, { "model": "gemini-2.5-flash", "reasoning": null, "score": 28.73, "rank": 23 }, { "model": "gpt-oss-120b", "reasoning": null, "score": 26, "rank": 24 }, { "model": "gpt-4.1-mini-20250414", "reasoning": null, "score": 23.94, "rank": 25 }, { "model": "gpt-4o-20241120", "reasoning": null, "score": 21.62, "rank": 26 }, { "model": "llama-4-maverick-instruct", "reasoning": null, "score": 21.04, "rank": 27 }, { "model": "gemini-2.0-flash", "reasoning": null, "score": 13.52, "rank": 28 }, { "model": "llama-4-scout-instruct", "reasoning": null, "score": 9.06, "rank": 29 }, { "model": "Qwen2.5-Coder-32B-Instruct", "reasoning": null, "score": 9, "rank": 30 }] }] };
+const BENCHMARK_SUMMARY: BenchmarkSummary = { "schemaVersion": 1, "checkedAt": "2026-12-13T12:28:45.404Z", "protocols": [{ "id": "deepswe-v1-1", "family": "deepswe", "name": "DeepSWE v1.1", "version": "1.1", "metric": "pass@1", "unit": "%", "checkedAt": "2026-12-13T12:28:15.410Z", "total": 28, "rows": [{ "model": "gpt-6-astra", "reasoning": "xhigh", "score": 74.11504424778761, "rank": 1 }, { "model": "gemini-3-8-flash", "reasoning": "high", "score": 73.8255033557047, "rank": 2 }, { "model": "claude-opus-5", "reasoning": "max", "score": 73.64864864864865, "rank": 3 }, { "model": "gpt-5-6-sol", "reasoning": "max", "score": 72.66666666666667, "rank": 4 }, { "model": "claude-fable-5", "reasoning": "xhigh", "score": 69.91150442477876, "rank": 5 }, { "model": "gpt-5-6-terra", "reasoning": "max", "score": 69.62305986696231, "rank": 6 }, { "model": "glm-5-3", "reasoning": "max", "score": 68.95787139689578, "rank": 7 }, { "model": "kimi-k3", "reasoning": "max", "score": 68.51441241685144, "rank": 8 }, { "model": "grok-4-6", "reasoning": "medium", "score": 67.47787610619469, "rank": 9 }, { "model": "gpt-5-6-luna", "reasoning": "max", "score": 67.1875, "rank": 10 }, { "model": "gpt-5-5", "reasoning": "xhigh", "score": 67.03539823008849, "rank": 11 }, { "model": "gemini-3-7-flash", "reasoning": "medium", "score": 65.48672566371681, "rank": 12 }, { "model": "glm-5-3-flash", "reasoning": "max", "score": 63.39285714285714, "rank": 13 }, { "model": "deepseek-v4-pro", "reasoning": "max", "score": 62.83185840707964, "rank": 14 }, { "model": "claude-opus-4-8", "reasoning": "max", "score": 58.97435897435898, "rank": 15 }, { "model": "qwen3-8-max", "reasoning": "xhigh", "score": 57.46102449888642, "rank": 16 }, { "model": "muse-spark-1-2", "reasoning": "xhigh", "score": 54.86725663716814, "rank": 17 }, { "model": "claude-sonnet-5", "reasoning": "max", "score": 53.84615384615385, "rank": 18 }, { "model": "grok-4-5", "reasoning": "high", "score": 53.76106194690266, "rank": 19 }, { "model": "deepseek-v4-flash", "reasoning": "max", "score": 53.31858407079646, "rank": 20 }, { "model": "muse-spark-1-1", "reasoning": "xhigh", "score": 53.31858407079646, "rank": 20 }, { "model": "gpt-5-4", "reasoning": "xhigh", "score": 51.76991150442478, "rank": 22 }, { "model": "gemini-3-6-flash", "reasoning": "high", "score": 46.68141592920354, "rank": 23 }, { "model": "glm-5-2", "reasoning": "max", "score": 43.77777777777778, "rank": 24 }, { "model": "gemini-3-5-flash", "reasoning": "high", "score": 36.06194690265487, "rank": 25 }, { "model": "kimi-k2-7-code", "reasoning": null, "score": 30.53097345132743, "rank": 26 }, { "model": "claude-sonnet-4-6", "reasoning": "high", "score": 29.933481152993345, "rank": 27 }, { "model": "gemini-3-1-pro-preview", "reasoning": "high", "score": 11.725663716814159, "rank": 28 }] }, { "id": "deepswe-v1", "family": "deepswe", "name": "DeepSWE v1", "version": "1", "metric": "pass@1", "unit": "%", "checkedAt": "2026-12-13T12:28:15.347Z", "total": 21, "rows": [{ "model": "gpt-5-5", "reasoning": "xhigh", "score": 70.04504504504504, "rank": 1 }, { "model": "claude-opus-4-8", "reasoning": "max", "score": 58.1858407079646, "rank": 2 }, { "model": "gpt-5-4", "reasoning": "xhigh", "score": 55.530973451327434, "rank": 3 }, { "model": "claude-opus-4-7", "reasoning": "max", "score": 54.20353982300885, "rank": 4 }, { "model": "glm-5-2", "reasoning": "max", "score": 41.517857142857146, "rank": 5 }, { "model": "claude-sonnet-4-6", "reasoning": "high", "score": 31.767337807606268, "rank": 6 }, { "model": "gemini-3-5-flash", "reasoning": "medium", "score": 28.31858407079646, "rank": 7 }, { "model": "claude-opus-4-6", "reasoning": "max", "score": 27.601809954751133, "rank": 8 }, { "model": "gpt-5-4-mini", "reasoning": "xhigh", "score": 24.336283185840706, "rank": 9 }, { "model": "kimi-k2-6", "reasoning": null, "score": 23.893805309734514, "rank": 10 }, { "model": "minimax-m3", "reasoning": null, "score": 20.444444444444446, "rank": 11 }, { "model": "mimo-v2-5-pro", "reasoning": null, "score": 19.469026548672566, "rank": 12 }, { "model": "qwen3-7-max", "reasoning": null, "score": 17.699115044247787, "rank": 13 }, { "model": "glm-5-1", "reasoning": null, "score": 17.516629711751662, "rank": 14 }, { "model": "grok-build-0-1", "reasoning": null, "score": 13.082039911308204, "rank": 15 }, { "model": "gemini-3-1-pro-preview", "reasoning": null, "score": 9.728506787330318, "rank": 16 }, { "model": "deepseek-v4-pro", "reasoning": null, "score": 7.52212389380531, "rank": 17 }, { "model": "gemini-3-flash-preview", "reasoning": null, "score": 5.14018691588785, "rank": 18 }, { "model": "qwen3-6-plus", "reasoning": null, "score": 2.6548672566371683, "rank": 19 }, { "model": "claude-haiku-4-5", "reasoning": null, "score": 0.22123893805309736, "rank": 20 }, { "model": "minimax-m2-7", "reasoning": null, "score": 0.22123893805309736, "rank": 20 }] }, { "id": "cursorbench-4-1", "family": "cursorbench", "name": "CursorBench 4.1", "version": "4.1", "metric": "Solution correctness", "unit": "%", "checkedAt": "2026-12-13T12:28:17.398Z", "total": 19, "rows": [{ "model": "GPT-6.3 Astra", "reasoning": "max", "score": 67.7, "rank": 1 }, { "model": "Gemini 4 Neon", "reasoning": "xhigh", "score": 65.4, "rank": 2 }, { "model": "GPT-6.2 Astra", "reasoning": "max", "score": 65.2, "rank": 3 }, { "model": "Gemini 4 Carbon", "reasoning": "high", "score": 61.5, "rank": 4 }, { "model": "Gemini 4 Hydrogen", "reasoning": "xhigh", "score": 61.4, "rank": 5 }, { "model": "Fable 5.2", "reasoning": "max", "score": 61.3, "rank": 6 }, { "model": "Opus 5.5", "reasoning": "max", "score": 58.1, "rank": 7 }, { "model": "GPT-6.2 Sol", "reasoning": "max", "score": 57.3, "rank": 8 }, { "model": "Gemini 4 Argon", "reasoning": "high", "score": 56.5, "rank": 9 }, { "model": "GPT-6.1 Terra", "reasoning": "max", "score": 54.6, "rank": 10 }, { "model": "Sonnet 5.5", "reasoning": "max", "score": 54.4, "rank": 11 }, { "model": "Grok 4.7", "reasoning": "xhigh", "score": 48.6, "rank": 12 }, { "model": "Haiku 5.5", "reasoning": "max", "score": 48.4, "rank": 13 }, { "model": "Muse Ember 1.1", "reasoning": "max", "score": 47.1, "rank": 14 }, { "model": "GPT-6.1 Sol", "reasoning": "max", "score": 45.2, "rank": 15 }, { "model": "Grok 4.6", "reasoning": "xhigh", "score": 44.3, "rank": 16 }, { "model": "Muse Spark 1.3", "reasoning": "max", "score": 41.9, "rank": 17 }, { "model": "GPT-5.6 Sol", "reasoning": "max", "score": 40.9, "rank": 18 }, { "model": "GPT-6 Luna", "reasoning": "max", "score": 32.8, "rank": 19 }] }, { "id": "cursorbench-3-0-release", "family": "cursorbench", "name": "CursorBench 3.0（历史发布节选）", "version": "3.0", "metric": "Solution correctness", "unit": "%", "checkedAt": "2026-12-13T12:28:22.129Z", "total": 3, "rows": [{ "model": "Composer 2", "reasoning": null, "score": 61.3, "rank": 1 }, { "model": "Composer 1.5", "reasoning": null, "score": 44.2, "rank": 2 }, { "model": "Composer 1", "reasoning": null, "score": 38, "rank": 3 }] }, { "id": "swebench-verified-bash-only", "family": "SWE-bench", "name": "SWE-bench Verified · Bash Only", "version": "Verified / 500 tasks", "metric": "问题解决率", "unit": "%", "checkedAt": "2026-12-13T12:28:15.669Z", "total": 30, "rows": [{ "model": "claude-opus-4-5-20251101", "reasoning": "medium", "score": 74.4, "rank": 1 }, { "model": "gemini-3-pro-preview", "reasoning": null, "score": 74.2, "rank": 2 }, { "model": "claude-sonnet-4-5-20250929", "reasoning": null, "score": 70.6, "rank": 3 }, { "model": "claude-4-opus-20250514", "reasoning": null, "score": 67.6, "rank": 4 }, { "model": "gpt-5-2025-08-07", "reasoning": "medium", "score": 65, "rank": 5 }, { "model": "claude-4-sonnet-20250514", "reasoning": null, "score": 64.93, "rank": 6 }, { "model": "Kimi-K2-Thinking", "reasoning": null, "score": 63.4, "rank": 7 }, { "model": "minimax-m2", "reasoning": null, "score": 61, "rank": 8 }, { "model": "deepseek-v3.2-reasoner", "reasoning": null, "score": 60, "rank": 9 }, { "model": "gpt-5-mini-2025-08-07", "reasoning": "medium", "score": 59.8, "rank": 10 }, { "model": "o3-20250416", "reasoning": null, "score": 58.4, "rank": 11 }, { "model": "devstral-small-2512", "reasoning": null, "score": 56.4, "rank": 12 }, { "model": "glm-4.6", "reasoning": null, "score": 55.4, "rank": 13 }, { "model": "Qwen3-Coder-480B-A35B-Instruct", "reasoning": null, "score": 55.4, "rank": 13 }, { "model": "GLM-4.5", "reasoning": null, "score": 54.2, "rank": 15 }, { "model": "devstral-2512", "reasoning": null, "score": 53.8, "rank": 16 }, { "model": "gemini-2.5-pro", "reasoning": null, "score": 53.6, "rank": 17 }, { "model": "claude-3-7-sonnet-20250219", "reasoning": null, "score": 52.8, "rank": 18 }, { "model": "o4-mini-20250416", "reasoning": null, "score": 45, "rank": 19 }, { "model": "Kimi-K2-Instruct", "reasoning": null, "score": 43.8, "rank": 20 }, { "model": "gpt-4.1-20250414", "reasoning": null, "score": 39.58, "rank": 21 }, { "model": "gpt-5-nano-2025-08-07", "reasoning": "medium", "score": 34.8, "rank": 22 }, { "model": "gemini-2.5-flash", "reasoning": null, "score": 28.73, "rank": 23 }, { "model": "gpt-oss-120b", "reasoning": null, "score": 26, "rank": 24 }, { "model": "gpt-4.1-mini-20250414", "reasoning": null, "score": 23.94, "rank": 25 }, { "model": "gpt-4o-20241120", "reasoning": null, "score": 21.62, "rank": 26 }, { "model": "llama-4-maverick-instruct", "reasoning": null, "score": 21.04, "rank": 27 }, { "model": "gemini-2.0-flash", "reasoning": null, "score": 13.52, "rank": 28 }, { "model": "llama-4-scout-instruct", "reasoning": null, "score": 9.06, "rank": 29 }, { "model": "Qwen2.5-Coder-32B-Instruct", "reasoning": null, "score": 9, "rank": 30 }] }] };
 
 /* 自动生成：npm run maintenance:build。导航「我的关注」未读提醒用的套餐变更 ID 与复查间隔；完整变更见 maintenance-data.js（按需加载）。 */
 /** @type {MaintenanceSummary} */
-const MAINTENANCE_SUMMARY: MaintenanceSummary = { "schemaVersion": 1, "staleAfterDays": 14, "changes": [{ "id": "plan-0012", "changeId": "change-01a5c7e2e4c4fb2adbdd7dcd" }, { "id": "plan-0010", "changeId": "change-042fd0ed9ca3628206620b98" }, { "id": "plan-0249", "changeId": "change-05047dd0b25d7824c49a5dbf" }, { "id": "plan-0248", "changeId": "change-1a4e018e22736900d900db8f" }, { "id": "plan-0095", "changeId": "change-54392f8eb954a23d96f0ab45" }, { "id": "plan-0247", "changeId": "change-560b1a8db6414517188b098b" }, { "id": "plan-0211", "changeId": "change-839608c42f4c45f059af68ad" }, { "id": "plan-0040", "changeId": "change-888580a8a83c2001f09640f4" }, { "id": "plan-0011", "changeId": "change-990b8fbf701edd952e657ffa" }, { "id": "plan-0093", "changeId": "change-9cde3392ab220bda49c4489f" }, { "id": "plan-0210", "changeId": "change-9fb8c55310c505d61b413fe1" }, { "id": "plan-0014", "changeId": "change-a312a2d21f9d93344e943c21" }, { "id": "plan-0168", "changeId": "change-b90527b1d37a74866a5ee8ff" }, { "id": "plan-0092", "changeId": "change-c7574648f04e73e966558cae" }, { "id": "plan-0167", "changeId": "change-ccc2f803a77362942adba2c8" }, { "id": "plan-0094", "changeId": "change-d07d583fd12c0ea69b39e5ee" }, { "id": "plan-0169", "changeId": "change-e68227bab66b88592c374593" }, { "id": "plan-0010", "changeId": "change-e7242d7180f7c7c0225373de" }, { "id": "plan-0013", "changeId": "change-e94cf1455eaa303df6426129" }, { "id": "plan-0015", "changeId": "change-ea61abe3b8d76e8dd5d99a66" }, { "id": "plan-0014", "changeId": "change-eb49cddfa7b0488c6a4c72e7" }, { "id": "plan-0170", "changeId": "change-fd083081357daea67d2d5fbd" }, { "id": "plan-0029", "changeId": "change-773ff6b039719c2e7040980d" }, { "id": "plan-0126", "changeId": "change-0096963295387d4e7062031f" }, { "id": "plan-0089", "changeId": "change-0431cc99b0b433576703b125" }, { "id": "plan-0240", "changeId": "change-2219add611aa4eb352ef0511" }, { "id": "plan-0017", "changeId": "change-407077af52dfd3238f5fe095" }, { "id": "plan-0016", "changeId": "change-566d3b168550ac89a90d753e" }, { "id": "plan-0019", "changeId": "change-6ef31283b46a6b6d432cfef2" }, { "id": "plan-0246", "changeId": "change-709901fa1ce3e49ae6afbfa2" }, { "id": "plan-0127", "changeId": "change-7bfe9cd61350d50d3aa9cd9b" }, { "id": "plan-0040", "changeId": "change-af98042c9364a0b4ef2995e7" }, { "id": "plan-0018", "changeId": "change-cb64f44f73f8898686ffab7e" }, { "id": "plan-0227", "changeId": "change-093caf50f775ae4918912d7d" }, { "id": "plan-0229", "changeId": "change-683b3f0af6461ad741dcda3d" }, { "id": "plan-0228", "changeId": "change-93cfb0c8f980fe000409f9f9" }, { "id": "plan-0127", "changeId": "change-e1edfb3d36ded4b41a30a438" }, { "id": "plan-0248", "changeId": "change-1d7d98bf49cdcfc563e9f753" }, { "id": "plan-0165", "changeId": "change-402071c1e4e6b61cd969d4b4" }, { "id": "plan-0225", "changeId": "change-84b99ec09c31a32be9d894b6" }, { "id": "plan-0164", "changeId": "change-85f74db34c06a15cf977afa7" }, { "id": "plan-0249", "changeId": "change-bfb497bf29348d06614eebef" }, { "id": "plan-0247", "changeId": "change-dfec2829e9b7ce430dc0932d" }, { "id": "plan-0166", "changeId": "change-fb5366173a4e8489c349bce8" }, { "id": "plan-0165", "changeId": "change-09ecf81f4bf7a5fb2ce90ca7" }, { "id": "plan-0228", "changeId": "change-18464ab047bfe8abc6014540" }, { "id": "plan-0229", "changeId": "change-30f541fccef9581b96e2b49d" }, { "id": "plan-0037", "changeId": "change-3efa0054f4e3b1541b926f26" }, { "id": "plan-0089", "changeId": "change-4f9fde4a6ad76944b374f8fb" }, { "id": "plan-0240", "changeId": "change-54216ed04d05bee2041a6c39" }, { "id": "plan-0031", "changeId": "change-58c5c29583311bf120407461" }, { "id": "plan-0040", "changeId": "change-946218423f1379acdb754be7" }, { "id": "plan-0038", "changeId": "change-c4ab7003813e9f67a1439a05" }, { "id": "plan-0033", "changeId": "change-c7ed899fdc8fbc82d0278b45" }, { "id": "plan-0227", "changeId": "change-cb333992ae39b31355ce6adc" }, { "id": "plan-0032", "changeId": "change-cf24d8c84533c1443c307ba8" }, { "id": "plan-0166", "changeId": "change-cfb4eb9e6fb00f75ca605ee5" }, { "id": "plan-0164", "changeId": "change-d5796ec7a8f8aa49834cef6d" }, { "id": "plan-0036", "changeId": "change-ec771b8d97bc1695c51a619b" }, { "id": "plan-0229", "changeId": "change-111d919291f0c2733532f914" }, { "id": "plan-0089", "changeId": "change-483025f314d5820c84cda737" }, { "id": "plan-0240", "changeId": "change-764d48694a7a3a818508b2d8" }, { "id": "plan-0040", "changeId": "change-9f9edaab577d73867c8d098a" }, { "id": "plan-0227", "changeId": "change-ac6b4a4c6386338c6a1f2d7d" }, { "id": "plan-0228", "changeId": "change-dd3ac7dc0b08974594befd43" }, { "id": "plan-0213", "changeId": "change-0ad8965f0f941bcdd20bafac" }, { "id": "plan-0075", "changeId": "change-0c5dbe0bbba443e1e41a7cab" }, { "id": "plan-0078", "changeId": "change-1c610c23eb91a0b3de740fcb" }, { "id": "plan-0076", "changeId": "change-51eaf51cf97b12ac6a49a3a3" }, { "id": "plan-0040", "changeId": "change-84a0056be74ef3e8b05cfd67" }, { "id": "plan-0089", "changeId": "change-c30aad9d25be29b9d872855f" }, { "id": "plan-0241", "changeId": "change-da92174e22b399cfb943812b" }, { "id": "plan-0077", "changeId": "change-db2fa3f0ab1b179f0415b3e7" }, { "id": "plan-0214", "changeId": "change-efe5d100d5d124587679056b" }, { "id": "plan-0240", "changeId": "change-f3a4647840b005f94fd21bfb" }, { "id": "plan-0075", "changeId": "change-f4dd052d3891e63e4b4dbc72" }, { "id": "plan-0225", "changeId": "change-faf4e38ddcb66e04b239f272" }, { "id": "plan-0089", "changeId": "change-18d01e0d90ebcf45b4301043" }, { "id": "plan-0092", "changeId": "change-28d08d316629756c50e1217c" }, { "id": "plan-0093", "changeId": "change-2cf2686c16fce08a99e140c3" }, { "id": "plan-0094", "changeId": "change-67e83839abf4038197d01535" }, { "id": "plan-0040", "changeId": "change-70dedbb302ed3435414313e1" }, { "id": "plan-0095", "changeId": "change-9391e7c93cf39215b5670289" }, { "id": "plan-0165", "changeId": "change-045d5a4fd64c74d3a1f3bb25" }, { "id": "plan-0228", "changeId": "change-081062c5d98b8b99a9498447" }, { "id": "plan-0031", "changeId": "change-0970bd593fe7299a9d08aeba" }, { "id": "plan-0075", "changeId": "change-0c84fee9dbf47f2a16d1eb0b" }, { "id": "plan-0227", "changeId": "change-0fc3520ac971ae4982ad91db" }, { "id": "plan-0211", "changeId": "change-0fe12e03a6b11a8ce5bf818f" }, { "id": "plan-0187", "changeId": "change-14d0d237c89088306a62d822" }, { "id": "plan-0118", "changeId": "change-1c66db7685559e2275dece51" }, { "id": "plan-0077", "changeId": "change-1d4bafb8b5c2b1bc7488270c" }, { "id": "plan-0047", "changeId": "change-1ef6a767d8e67fdc86ad4dbc" }, { "id": "plan-0040", "changeId": "change-24996081599c791b9342547c" }, { "id": "plan-0147", "changeId": "change-260c00b07e32c24fa65ded18" }, { "id": "plan-0091", "changeId": "change-2e27aee11fe327ddebc7d89d" }, { "id": "plan-0164", "changeId": "change-2f50dfd47226a78740766281" }, { "id": "plan-0115", "changeId": "change-319035a4139a99845c25d38e" }, { "id": "plan-0169", "changeId": "change-32296337734353fc8df68d04" }, { "id": "plan-0221", "changeId": "change-39c96a9806a809fe82c14698" }, { "id": "plan-0015", "changeId": "change-3a71f9f0b679ba315e8a86af" }, { "id": "plan-0089", "changeId": "change-466d54eef60906d18c1c0529" }, { "id": "plan-0092", "changeId": "change-4bbed7584a322088e74ba261" }, { "id": "plan-0022", "changeId": "change-50296b1834d92f8e3bc89abe" }, { "id": "plan-0046", "changeId": "change-532355a10b8f41bee4babed5" }, { "id": "plan-0159", "changeId": "change-54515f6ae95c4f25dfb97438" }, { "id": "plan-0021", "changeId": "change-54a6999457a336dc6417a30a" }, { "id": "plan-0160", "changeId": "change-5a22238f51d67789aa19e5df" }, { "id": "plan-0018", "changeId": "change-5d236ee4136d0e025c69c001" }, { "id": "plan-0014", "changeId": "change-5dd5c3da611f779bf21d8256" }, { "id": "plan-0173", "changeId": "change-62417e25c8b47ddca48d64b4" }, { "id": "plan-0095", "changeId": "change-6426f9720727abf407491eeb" }, { "id": "plan-0229", "changeId": "change-64f6d23f8db2782ec6a8d233" }, { "id": "plan-0242", "changeId": "change-65a3e1eea331470b1cff8904" }, { "id": "plan-0225", "changeId": "change-6622a68ea3e8e150824f8cdb" }, { "id": "plan-0019", "changeId": "change-6a069381dc2f59f9ca2324ed" }, { "id": "plan-0167", "changeId": "change-708b995cfc6784923ddd198b" }, { "id": "plan-0089", "changeId": "change-7241b5e90e51084d6f713a66" }, { "id": "plan-0203", "changeId": "change-752b40da6a6c10304df1224c" }, { "id": "plan-0233", "changeId": "change-79b74f8022a661b1c591bf91" }, { "id": "plan-0013", "changeId": "change-7b0738253ecf6c459ff63fb1" }, { "id": "plan-0017", "changeId": "change-816f871dfd02c9c2fe0a2dd3" }, { "id": "plan-0089", "changeId": "change-86857d893dfd676ea34c3d9f" }, { "id": "plan-0113", "changeId": "change-88f7b9e3e238ea889f4e7567" }, { "id": "plan-0017", "changeId": "change-897b5beec7be13fa49397b1a" }, { "id": "plan-0032", "changeId": "change-8986155e2d8b2516237c4164" }, { "id": "plan-0078", "changeId": "change-8a0bcc323fa35bed095419ec" }, { "id": "plan-0171", "changeId": "change-8cd77b72a7c89f337e7e1584" }, { "id": "plan-0127", "changeId": "change-8e8e70c3724a143936086cc2" }, { "id": "plan-0093", "changeId": "change-9013572548f6a1ef4220813e" }, { "id": "plan-0010", "changeId": "change-913163562c60a940289895f0" }, { "id": "plan-0040", "changeId": "change-93bb846d23c694f77db66f34" }, { "id": "plan-0048", "changeId": "change-967add262960f9bb2fa76f3b" }, { "id": "plan-0144", "changeId": "change-9721ef2c8b3f8a3dba57a205" }, { "id": "plan-0126", "changeId": "change-98b9ffbd67a5e1ddf869dc15" }, { "id": "plan-0186", "changeId": "change-9b04359fd8abaa882f77fdfa" }, { "id": "plan-0016", "changeId": "change-9f80b31df0d9d110ae816df5" }, { "id": "plan-0223", "changeId": "change-9f8d738cd8949063a0557218" }, { "id": "plan-0166", "changeId": "change-aab6c42b3221850c7875b665" }, { "id": "plan-0168", "changeId": "change-b64e2a1e6f0ee03c5871c14e" }, { "id": "plan-0158", "changeId": "change-bcc00118693d9c203d78defa" }, { "id": "plan-0012", "changeId": "change-c00fd0c31618ea7750f8347a" }, { "id": "plan-0170", "changeId": "change-c012f6659d0fe38183cf2974" }, { "id": "plan-0040", "changeId": "change-c09bf9f8c77cfdcc95ac61d7" }, { "id": "plan-0157", "changeId": "change-c1e49b50dc0805b90fd8f3ad" }, { "id": "plan-0148", "changeId": "change-c514b0ea753436eeafeaeaef" }, { "id": "plan-0222", "changeId": "change-c5ec31f0b671d901aa0bd190" }, { "id": "plan-0094", "changeId": "change-c92e8674b7296d61d52d6e62" }, { "id": "plan-0185", "changeId": "change-ce0d0a1632e00770eef0d569" }, { "id": "plan-0049", "changeId": "change-cfead76dc978c43da4701e76" }, { "id": "plan-0202", "changeId": "change-d1ac32e60a948e1ef3b6f2bc" }, { "id": "plan-0240", "changeId": "change-d4f553221c280f16902d8d68" }, { "id": "plan-0033", "changeId": "change-de3576a1f1ba610f8c616d45" }, { "id": "plan-0074", "changeId": "change-e2b7bb522c9cf78c09a83939" }, { "id": "plan-0172", "changeId": "change-ebb69827f6195dcaddbbbcb7" }, { "id": "plan-0020", "changeId": "change-ec772b8c30d7a3a312981ac9" }, { "id": "plan-0234", "changeId": "change-ec908c63c0ac8e6b27499f4c" }, { "id": "plan-0241", "changeId": "change-ed35900998d84b5bb881f5b3" }, { "id": "plan-0210", "changeId": "change-f09e38e210404e168c4ea7c9" }, { "id": "plan-0076", "changeId": "change-f20dd4464c8c07fa604dcb99" }, { "id": "plan-0011", "changeId": "change-f3ef12668953c85c6fcf99fa" }, { "id": "plan-0224", "changeId": "change-f55b8ee37f74434c94a503b2" }, { "id": "plan-0146", "changeId": "change-f5ff6a5cbbc3cbc6f469a35e" }, { "id": "plan-0019", "changeId": "change-07ea645d6c84a15b6cab21e6" }, { "id": "plan-0214", "changeId": "change-317d796e501826105114762a" }, { "id": "plan-0010", "changeId": "change-37ac9350dcdfdc1d843c996b" }, { "id": "plan-0016", "changeId": "change-4240287a94ac1789fda37e58" }, { "id": "plan-0013", "changeId": "change-62bc320a4875f4aa79ee5189" }, { "id": "plan-0097", "changeId": "change-75459604f978c931009251ca" }, { "id": "plan-0218", "changeId": "change-7e5921f69875b0a16b1d7d59" }, { "id": "plan-0219", "changeId": "change-7f4daaa2708caad1f71d0635" }, { "id": "plan-0017", "changeId": "change-8948ce6ac65ce3d48ab26eb3" }, { "id": "plan-0243", "changeId": "change-8ce8c5bb065bcb7b0cd6fb97" }, { "id": "plan-0220", "changeId": "change-9560415214b019cd10eb90de" }, { "id": "plan-0011", "changeId": "change-9c10a4847cc9008db4eb7b5e" }, { "id": "plan-0012", "changeId": "change-a6858bbf8e42b74f1fceb90e" }, { "id": "plan-0021", "changeId": "change-b39ce671ef3b29183a325b3c" }, { "id": "plan-0003", "changeId": "change-caa43a761019f7f825192b96" }, { "id": "plan-0020", "changeId": "change-d64f97d7bc97548fa25066a4" }, { "id": "plan-0246", "changeId": "change-d9c5c52b2c4b1fd806c314ed" }, { "id": "plan-0244", "changeId": "change-dd097cecdf37b59cb9bda273" }, { "id": "plan-0002", "changeId": "change-e9a6b9c65fdc5597c2851809" }, { "id": "plan-0245", "changeId": "change-eb624b7d6fe8bb088506ecc5" }, { "id": "plan-0022", "changeId": "change-ef255b00e2e01eb697dc443f" }, { "id": "plan-0018", "changeId": "change-f6676b668c13abc5e142ddf7" }, { "id": "plan-0004", "changeId": "change-f6c98dcb7bcb1da785d4d1ce" }, { "id": "plan-0224", "changeId": "change-4f218b72dacbc36c28cff472" }, { "id": "plan-0222", "changeId": "change-7bb3de5626c0a953174c9649" }, { "id": "plan-0221", "changeId": "change-db81a7a10d44a611b7950a07" }, { "id": "plan-0223", "changeId": "change-f6e1d5f7128a01d4787fbf6b" }, { "id": "plan-0040", "changeId": "change-15f5d31c6e8b463993648b38" }, { "id": "plan-0127", "changeId": "change-2ae693cc1d1f2b71f282c21b" }, { "id": "plan-0039", "changeId": "change-53233e0b148a39f9bf7112dd" }, { "id": "plan-0228", "changeId": "change-5515d59692180521d962c029" }, { "id": "plan-0227", "changeId": "change-6a3893ad79362c9cfa9b8e48" }, { "id": "plan-0092", "changeId": "change-6bc6df8e107656825f53ac72" }, { "id": "plan-0230", "changeId": "change-7033bbf6398cc976a79d799e" }, { "id": "plan-0089", "changeId": "change-8241744f587f88bb9081dd81" }, { "id": "plan-0225", "changeId": "change-9d7173303251f49317337d22" }, { "id": "plan-0091", "changeId": "change-9fc53e3ab3d78dbafd89b1a0" }, { "id": "plan-0094", "changeId": "change-a018c88c11698cfecf999863" }, { "id": "plan-0095", "changeId": "change-ae02d5d674403a35dbe5cb9a" }, { "id": "plan-0093", "changeId": "change-bdc8f2924acdf684623367fa" }, { "id": "plan-0229", "changeId": "change-bfb8db87ab8b9a77f63aa696" }, { "id": "plan-0126", "changeId": "change-c1af7accef97bac98822d9eb" }, { "id": "plan-0231", "changeId": "change-c515c861ae4ab9cd119e8a20" }, { "id": "plan-0232", "changeId": "change-dd4b9bdeef95be64fcec1ad6" }, { "id": "plan-0226", "changeId": "change-fc5560986f2e74a0d756cfa6" }, { "id": "plan-0092", "changeId": "change-1a9c094306a4b8d518ea71bd" }, { "id": "plan-0224", "changeId": "change-1e92d0efd88a842e6dbcf5f2" }, { "id": "plan-0094", "changeId": "change-451f08c4ebe113de4e4de9bc" }, { "id": "plan-0018", "changeId": "change-82f1725e0bd394f2390d9e76" }, { "id": "plan-0222", "changeId": "change-8fcb085c06b794b2f599e7d2" }, { "id": "plan-0223", "changeId": "change-b5452ecfdff2f9867de07ca1" }, { "id": "plan-0221", "changeId": "change-bf99e20cc2de31e8b4614432" }, { "id": "plan-0017", "changeId": "change-d7a069852d2ffc239d61c0e5" }, { "id": "plan-0016", "changeId": "change-d94cb07f37527fd06c9cc1b0" }, { "id": "plan-0095", "changeId": "change-e25a4e2dcaa833a4ffc9b3c7" }, { "id": "plan-0096", "changeId": "change-0b06380cd89f6485db9eda14" }, { "id": "plan-0216", "changeId": "change-1b6ba8b6cfa68a93e86979b0" }, { "id": "plan-0006", "changeId": "change-1e37795fc06e1ba51fe8ac00" }, { "id": "plan-0098", "changeId": "change-22d7f8da4a3682977dd91c82" }, { "id": "plan-0025", "changeId": "change-275df2271ad0b1589415cd2d" }, { "id": "plan-0026", "changeId": "change-32527572330ca65b201dd10b" }, { "id": "plan-0099", "changeId": "change-335f01f430472e8277fb98d7" }, { "id": "plan-0220", "changeId": "change-38ed48266f362048a7553326" }, { "id": "plan-0095", "changeId": "change-3c704d5feda6494ce3ef6e8f" }, { "id": "plan-0091", "changeId": "change-3fbfc58974b733142929d1da" }, { "id": "plan-0213", "changeId": "change-448b6054b5f776b2b1558d29" }, { "id": "plan-0218", "changeId": "change-4b4ed277e67ae1f78b0ae4dc" }, { "id": "plan-0217", "changeId": "change-4e04840c90de0c6e4b0b3917" }, { "id": "plan-0013", "changeId": "change-674064063fb6d0f2a0100da3" }, { "id": "plan-0003", "changeId": "change-72fedbdce78e01a5ded89b43" }, { "id": "plan-0214", "changeId": "change-7cca6ceb8b757d39d6ae2f9a" }, { "id": "plan-0023", "changeId": "change-7f5d3df973101d4ce4b83957" }, { "id": "plan-0219", "changeId": "change-8206cc5c3512000df26cfd9d" }, { "id": "plan-0102", "changeId": "change-870a9310ba08288505e6fdde" }, { "id": "plan-0005", "changeId": "change-8a3995cf02d1607a8c978b42" }, { "id": "plan-0103", "changeId": "change-8b40222f8a5c880f9f7a676a" }, { "id": "plan-0215", "changeId": "change-928d3b86d2be689a22528633" }, { "id": "plan-0004", "changeId": "change-a19395449fa2b39372a73e95" }, { "id": "plan-0092", "changeId": "change-a22185256844ee8caf81a9ca" }, { "id": "plan-0094", "changeId": "change-be419e92b67bc5e585819631" }, { "id": "plan-0100", "changeId": "change-f5a81c0184ee5e43c3181499" }, { "id": "plan-0101", "changeId": "change-f978ae82afb2cf9f2c3a3d1f" }, { "id": "plan-0135", "changeId": "change-1ddd2f26b385ca4cce5c0889" }, { "id": "plan-0101", "changeId": "change-255d9ace38e030ac418c588e" }, { "id": "plan-0033", "changeId": "change-3182b6de09f4ddd7c58e06f0" }, { "id": "plan-0134", "changeId": "change-3f6953b4667c1dd71f3a9ec6" }, { "id": "plan-0026", "changeId": "change-480f09d4107d62f910374368" }, { "id": "plan-0197", "changeId": "change-503b4179a50e7cf33d46eab1" }, { "id": "plan-0102", "changeId": "change-5dd6fd47e0331163af1b6c6e" }, { "id": "plan-0017", "changeId": "change-5e5a0320dc4615f448119a35" }, { "id": "plan-0139", "changeId": "change-67a89830e048c3cc060aa4b8" }, { "id": "plan-0154", "changeId": "change-717c2777ffebf7b15a65edc9" }, { "id": "plan-0025", "changeId": "change-72dda49670b16f04542dc0e8" }, { "id": "plan-0156", "changeId": "change-7f021aeddba731b72a8bc19a" }, { "id": "plan-0097", "changeId": "change-91702b0165a550bf34053640" }, { "id": "plan-0138", "changeId": "change-925841d5dc56d189fb387575" }, { "id": "plan-0032", "changeId": "change-a34ee27e1bc9661f445d3d90" }, { "id": "plan-0160", "changeId": "change-c54acaae59581333114da30f" }, { "id": "plan-0016", "changeId": "change-d0e2173924d84dc157d0522d" }, { "id": "plan-0149", "changeId": "change-d4c060d1224d283a18e43f10" }, { "id": "plan-0155", "changeId": "change-feeb742795ef7f3f0970bf39" }, { "id": "plan-0031", "changeId": "change-ff4c63f9bac95e9d5c32726f" }] };
+const MAINTENANCE_SUMMARY: MaintenanceSummary = { "schemaVersion": 1, "staleAfterDays": 14, "changes": [{ "id": "plan-0087", "changeId": "change-00e25d014b13cc65284e62ed" }, { "id": "plan-0252", "changeId": "change-08737b6b0599948938e6c962" }, { "id": "plan-0179", "changeId": "change-0ddf1898876101382152c6e4" }, { "id": "plan-0257", "changeId": "change-0f046b39064ce02fda460a1c" }, { "id": "plan-0163", "changeId": "change-1c1374179ef239c842dedaf2" }, { "id": "plan-0263", "changeId": "change-1ea4c95ce58412e83b0ea063" }, { "id": "plan-0045", "changeId": "change-277fe6013a6495f636669090" }, { "id": "plan-0260", "changeId": "change-33193988d56f265caca433ac" }, { "id": "plan-0086", "changeId": "change-390fd0bae6b4c7a899afe87b" }, { "id": "plan-0016", "changeId": "change-3937308c16829796fe6530c6" }, { "id": "plan-0044", "changeId": "change-39af93ce8dd37391afdf7bb7" }, { "id": "plan-0207", "changeId": "change-4302d7e761e3bd33a89fe64b" }, { "id": "plan-0265", "changeId": "change-4545d382be3331a7d3923ad3" }, { "id": "plan-0212", "changeId": "change-4612fd8c2e7e0fc9437d7990" }, { "id": "plan-0206", "changeId": "change-4dc261d48b8ca3bd201ae437" }, { "id": "plan-0017", "changeId": "change-4ed347004c3ea48d2058fc39" }, { "id": "plan-0253", "changeId": "change-4f26bab813c0f404ce29b725" }, { "id": "plan-0255", "changeId": "change-5027944386bfc98d31ed9381" }, { "id": "plan-0162", "changeId": "change-5200df04601c51e7e845b583" }, { "id": "plan-0085", "changeId": "change-52bf332ee2657f37885434b9" }, { "id": "plan-0182", "changeId": "change-53c705c2952518f375fc58c5" }, { "id": "plan-0212", "changeId": "change-5cb949b62b57eac762a38521" }, { "id": "plan-0208", "changeId": "change-6179361f33397235540305a5" }, { "id": "plan-0261", "changeId": "change-64935807eb69c9a1b13c71c3" }, { "id": "plan-0250", "changeId": "change-6c102ddd13b3f23ef2ee3bc3" }, { "id": "plan-0084", "changeId": "change-6ecf8ec5fc6ee3100fdbef24" }, { "id": "plan-0028", "changeId": "change-6ef37423a28a42b90f0026e9" }, { "id": "plan-0165", "changeId": "change-72302a7b299156773098a5fa" }, { "id": "plan-0166", "changeId": "change-73634e0023ad1f9354db1ab3" }, { "id": "plan-0243", "changeId": "change-762bbe90572694a0778c19de" }, { "id": "plan-0181", "changeId": "change-7a40d3618e1422602bde81c9" }, { "id": "plan-0018", "changeId": "change-7d71282362414d71272f3090" }, { "id": "plan-0018", "changeId": "change-8ae7dc9d31ed6da29d601d54" }, { "id": "plan-0262", "changeId": "change-8d83dbe1e917eea0efdfb378" }, { "id": "plan-0164", "changeId": "change-9e1d797eadc83cf6cae4b732" }, { "id": "plan-0251", "changeId": "change-abab2c6248853751f2052461" }, { "id": "plan-0043", "changeId": "change-b5fbbfddb0f51066637478d2" }, { "id": "plan-0258", "changeId": "change-b9c6210e035b66c339127956" }, { "id": "plan-0264", "changeId": "change-ba10ab953cc7461411962158" }, { "id": "plan-0180", "changeId": "change-ba3e36ba593f1240674f92d5" }, { "id": "plan-0204", "changeId": "change-bc47537bfc94307c9f77b88c" }, { "id": "plan-0019", "changeId": "change-bd9720caf9573f4b29b2667e" }, { "id": "plan-0161", "changeId": "change-d036df2f940e18733fe41562" }, { "id": "plan-0210", "changeId": "change-d6538ed2d5ddd76e522dbc3f" }, { "id": "plan-0178", "changeId": "change-e06df028285ac5aeb1b7cd00" }, { "id": "plan-0256", "changeId": "change-e16c0a67651c00f3ce180aac" }, { "id": "plan-0201", "changeId": "change-f2aad85f93d2d2119512852c" }, { "id": "plan-0259", "changeId": "change-fc08a9e1be9b31d0956121a4" }, { "id": "plan-0205", "changeId": "change-fc823dfe6320aecdee041493" }, { "id": "plan-0254", "changeId": "change-ff014fe9d415acf4ce144482" }, { "id": "plan-0012", "changeId": "change-01a5c7e2e4c4fb2adbdd7dcd" }, { "id": "plan-0010", "changeId": "change-042fd0ed9ca3628206620b98" }, { "id": "plan-0249", "changeId": "change-05047dd0b25d7824c49a5dbf" }, { "id": "plan-0248", "changeId": "change-1a4e018e22736900d900db8f" }, { "id": "plan-0095", "changeId": "change-54392f8eb954a23d96f0ab45" }, { "id": "plan-0247", "changeId": "change-560b1a8db6414517188b098b" }, { "id": "plan-0211", "changeId": "change-839608c42f4c45f059af68ad" }, { "id": "plan-0040", "changeId": "change-888580a8a83c2001f09640f4" }, { "id": "plan-0011", "changeId": "change-990b8fbf701edd952e657ffa" }, { "id": "plan-0093", "changeId": "change-9cde3392ab220bda49c4489f" }, { "id": "plan-0210", "changeId": "change-9fb8c55310c505d61b413fe1" }, { "id": "plan-0014", "changeId": "change-a312a2d21f9d93344e943c21" }, { "id": "plan-0168", "changeId": "change-b90527b1d37a74866a5ee8ff" }, { "id": "plan-0092", "changeId": "change-c7574648f04e73e966558cae" }, { "id": "plan-0167", "changeId": "change-ccc2f803a77362942adba2c8" }, { "id": "plan-0094", "changeId": "change-d07d583fd12c0ea69b39e5ee" }, { "id": "plan-0169", "changeId": "change-e68227bab66b88592c374593" }, { "id": "plan-0010", "changeId": "change-e7242d7180f7c7c0225373de" }, { "id": "plan-0013", "changeId": "change-e94cf1455eaa303df6426129" }, { "id": "plan-0015", "changeId": "change-ea61abe3b8d76e8dd5d99a66" }, { "id": "plan-0014", "changeId": "change-eb49cddfa7b0488c6a4c72e7" }, { "id": "plan-0170", "changeId": "change-fd083081357daea67d2d5fbd" }, { "id": "plan-0029", "changeId": "change-773ff6b039719c2e7040980d" }, { "id": "plan-0126", "changeId": "change-0096963295387d4e7062031f" }, { "id": "plan-0089", "changeId": "change-0431cc99b0b433576703b125" }, { "id": "plan-0240", "changeId": "change-2219add611aa4eb352ef0511" }, { "id": "plan-0017", "changeId": "change-407077af52dfd3238f5fe095" }, { "id": "plan-0016", "changeId": "change-566d3b168550ac89a90d753e" }, { "id": "plan-0019", "changeId": "change-6ef31283b46a6b6d432cfef2" }, { "id": "plan-0246", "changeId": "change-709901fa1ce3e49ae6afbfa2" }, { "id": "plan-0127", "changeId": "change-7bfe9cd61350d50d3aa9cd9b" }, { "id": "plan-0040", "changeId": "change-af98042c9364a0b4ef2995e7" }, { "id": "plan-0018", "changeId": "change-cb64f44f73f8898686ffab7e" }, { "id": "plan-0227", "changeId": "change-093caf50f775ae4918912d7d" }, { "id": "plan-0229", "changeId": "change-683b3f0af6461ad741dcda3d" }, { "id": "plan-0228", "changeId": "change-93cfb0c8f980fe000409f9f9" }, { "id": "plan-0127", "changeId": "change-e1edfb3d36ded4b41a30a438" }, { "id": "plan-0248", "changeId": "change-1d7d98bf49cdcfc563e9f753" }, { "id": "plan-0165", "changeId": "change-402071c1e4e6b61cd969d4b4" }, { "id": "plan-0225", "changeId": "change-84b99ec09c31a32be9d894b6" }, { "id": "plan-0164", "changeId": "change-85f74db34c06a15cf977afa7" }, { "id": "plan-0249", "changeId": "change-bfb497bf29348d06614eebef" }, { "id": "plan-0247", "changeId": "change-dfec2829e9b7ce430dc0932d" }, { "id": "plan-0166", "changeId": "change-fb5366173a4e8489c349bce8" }, { "id": "plan-0165", "changeId": "change-09ecf81f4bf7a5fb2ce90ca7" }, { "id": "plan-0228", "changeId": "change-18464ab047bfe8abc6014540" }, { "id": "plan-0229", "changeId": "change-30f541fccef9581b96e2b49d" }, { "id": "plan-0037", "changeId": "change-3efa0054f4e3b1541b926f26" }, { "id": "plan-0089", "changeId": "change-4f9fde4a6ad76944b374f8fb" }, { "id": "plan-0240", "changeId": "change-54216ed04d05bee2041a6c39" }, { "id": "plan-0031", "changeId": "change-58c5c29583311bf120407461" }, { "id": "plan-0040", "changeId": "change-946218423f1379acdb754be7" }, { "id": "plan-0038", "changeId": "change-c4ab7003813e9f67a1439a05" }, { "id": "plan-0033", "changeId": "change-c7ed899fdc8fbc82d0278b45" }, { "id": "plan-0227", "changeId": "change-cb333992ae39b31355ce6adc" }, { "id": "plan-0032", "changeId": "change-cf24d8c84533c1443c307ba8" }, { "id": "plan-0166", "changeId": "change-cfb4eb9e6fb00f75ca605ee5" }, { "id": "plan-0164", "changeId": "change-d5796ec7a8f8aa49834cef6d" }, { "id": "plan-0036", "changeId": "change-ec771b8d97bc1695c51a619b" }, { "id": "plan-0229", "changeId": "change-111d919291f0c2733532f914" }, { "id": "plan-0089", "changeId": "change-483025f314d5820c84cda737" }, { "id": "plan-0240", "changeId": "change-764d48694a7a3a818508b2d8" }, { "id": "plan-0040", "changeId": "change-9f9edaab577d73867c8d098a" }, { "id": "plan-0227", "changeId": "change-ac6b4a4c6386338c6a1f2d7d" }, { "id": "plan-0228", "changeId": "change-dd3ac7dc0b08974594befd43" }, { "id": "plan-0213", "changeId": "change-0ad8965f0f941bcdd20bafac" }, { "id": "plan-0075", "changeId": "change-0c5dbe0bbba443e1e41a7cab" }, { "id": "plan-0078", "changeId": "change-1c610c23eb91a0b3de740fcb" }, { "id": "plan-0076", "changeId": "change-51eaf51cf97b12ac6a49a3a3" }, { "id": "plan-0040", "changeId": "change-84a0056be74ef3e8b05cfd67" }, { "id": "plan-0089", "changeId": "change-c30aad9d25be29b9d872855f" }, { "id": "plan-0241", "changeId": "change-da92174e22b399cfb943812b" }, { "id": "plan-0077", "changeId": "change-db2fa3f0ab1b179f0415b3e7" }, { "id": "plan-0214", "changeId": "change-efe5d100d5d124587679056b" }, { "id": "plan-0240", "changeId": "change-f3a4647840b005f94fd21bfb" }, { "id": "plan-0075", "changeId": "change-f4dd052d3891e63e4b4dbc72" }, { "id": "plan-0225", "changeId": "change-faf4e38ddcb66e04b239f272" }, { "id": "plan-0089", "changeId": "change-18d01e0d90ebcf45b4301043" }, { "id": "plan-0092", "changeId": "change-28d08d316629756c50e1217c" }, { "id": "plan-0093", "changeId": "change-2cf2686c16fce08a99e140c3" }, { "id": "plan-0094", "changeId": "change-67e83839abf4038197d01535" }, { "id": "plan-0040", "changeId": "change-70dedbb302ed3435414313e1" }, { "id": "plan-0095", "changeId": "change-9391e7c93cf39215b5670289" }, { "id": "plan-0165", "changeId": "change-045d5a4fd64c74d3a1f3bb25" }, { "id": "plan-0228", "changeId": "change-081062c5d98b8b99a9498447" }, { "id": "plan-0031", "changeId": "change-0970bd593fe7299a9d08aeba" }, { "id": "plan-0075", "changeId": "change-0c84fee9dbf47f2a16d1eb0b" }, { "id": "plan-0227", "changeId": "change-0fc3520ac971ae4982ad91db" }, { "id": "plan-0211", "changeId": "change-0fe12e03a6b11a8ce5bf818f" }, { "id": "plan-0187", "changeId": "change-14d0d237c89088306a62d822" }, { "id": "plan-0118", "changeId": "change-1c66db7685559e2275dece51" }, { "id": "plan-0077", "changeId": "change-1d4bafb8b5c2b1bc7488270c" }, { "id": "plan-0047", "changeId": "change-1ef6a767d8e67fdc86ad4dbc" }, { "id": "plan-0040", "changeId": "change-24996081599c791b9342547c" }, { "id": "plan-0147", "changeId": "change-260c00b07e32c24fa65ded18" }, { "id": "plan-0091", "changeId": "change-2e27aee11fe327ddebc7d89d" }, { "id": "plan-0164", "changeId": "change-2f50dfd47226a78740766281" }, { "id": "plan-0115", "changeId": "change-319035a4139a99845c25d38e" }, { "id": "plan-0169", "changeId": "change-32296337734353fc8df68d04" }, { "id": "plan-0221", "changeId": "change-39c96a9806a809fe82c14698" }, { "id": "plan-0015", "changeId": "change-3a71f9f0b679ba315e8a86af" }, { "id": "plan-0089", "changeId": "change-466d54eef60906d18c1c0529" }, { "id": "plan-0092", "changeId": "change-4bbed7584a322088e74ba261" }, { "id": "plan-0022", "changeId": "change-50296b1834d92f8e3bc89abe" }, { "id": "plan-0046", "changeId": "change-532355a10b8f41bee4babed5" }, { "id": "plan-0159", "changeId": "change-54515f6ae95c4f25dfb97438" }, { "id": "plan-0021", "changeId": "change-54a6999457a336dc6417a30a" }, { "id": "plan-0160", "changeId": "change-5a22238f51d67789aa19e5df" }, { "id": "plan-0018", "changeId": "change-5d236ee4136d0e025c69c001" }, { "id": "plan-0014", "changeId": "change-5dd5c3da611f779bf21d8256" }, { "id": "plan-0173", "changeId": "change-62417e25c8b47ddca48d64b4" }, { "id": "plan-0095", "changeId": "change-6426f9720727abf407491eeb" }, { "id": "plan-0229", "changeId": "change-64f6d23f8db2782ec6a8d233" }, { "id": "plan-0242", "changeId": "change-65a3e1eea331470b1cff8904" }, { "id": "plan-0225", "changeId": "change-6622a68ea3e8e150824f8cdb" }, { "id": "plan-0019", "changeId": "change-6a069381dc2f59f9ca2324ed" }, { "id": "plan-0167", "changeId": "change-708b995cfc6784923ddd198b" }, { "id": "plan-0089", "changeId": "change-7241b5e90e51084d6f713a66" }, { "id": "plan-0203", "changeId": "change-752b40da6a6c10304df1224c" }, { "id": "plan-0233", "changeId": "change-79b74f8022a661b1c591bf91" }, { "id": "plan-0013", "changeId": "change-7b0738253ecf6c459ff63fb1" }, { "id": "plan-0017", "changeId": "change-816f871dfd02c9c2fe0a2dd3" }, { "id": "plan-0089", "changeId": "change-86857d893dfd676ea34c3d9f" }, { "id": "plan-0113", "changeId": "change-88f7b9e3e238ea889f4e7567" }, { "id": "plan-0017", "changeId": "change-897b5beec7be13fa49397b1a" }, { "id": "plan-0032", "changeId": "change-8986155e2d8b2516237c4164" }, { "id": "plan-0078", "changeId": "change-8a0bcc323fa35bed095419ec" }, { "id": "plan-0171", "changeId": "change-8cd77b72a7c89f337e7e1584" }, { "id": "plan-0127", "changeId": "change-8e8e70c3724a143936086cc2" }, { "id": "plan-0093", "changeId": "change-9013572548f6a1ef4220813e" }, { "id": "plan-0010", "changeId": "change-913163562c60a940289895f0" }, { "id": "plan-0040", "changeId": "change-93bb846d23c694f77db66f34" }, { "id": "plan-0048", "changeId": "change-967add262960f9bb2fa76f3b" }, { "id": "plan-0144", "changeId": "change-9721ef2c8b3f8a3dba57a205" }, { "id": "plan-0126", "changeId": "change-98b9ffbd67a5e1ddf869dc15" }, { "id": "plan-0186", "changeId": "change-9b04359fd8abaa882f77fdfa" }, { "id": "plan-0016", "changeId": "change-9f80b31df0d9d110ae816df5" }, { "id": "plan-0223", "changeId": "change-9f8d738cd8949063a0557218" }, { "id": "plan-0166", "changeId": "change-aab6c42b3221850c7875b665" }, { "id": "plan-0168", "changeId": "change-b64e2a1e6f0ee03c5871c14e" }, { "id": "plan-0158", "changeId": "change-bcc00118693d9c203d78defa" }, { "id": "plan-0012", "changeId": "change-c00fd0c31618ea7750f8347a" }, { "id": "plan-0170", "changeId": "change-c012f6659d0fe38183cf2974" }, { "id": "plan-0040", "changeId": "change-c09bf9f8c77cfdcc95ac61d7" }, { "id": "plan-0157", "changeId": "change-c1e49b50dc0805b90fd8f3ad" }, { "id": "plan-0148", "changeId": "change-c514b0ea753436eeafeaeaef" }, { "id": "plan-0222", "changeId": "change-c5ec31f0b671d901aa0bd190" }, { "id": "plan-0094", "changeId": "change-c92e8674b7296d61d52d6e62" }, { "id": "plan-0185", "changeId": "change-ce0d0a1632e00770eef0d569" }, { "id": "plan-0049", "changeId": "change-cfead76dc978c43da4701e76" }, { "id": "plan-0202", "changeId": "change-d1ac32e60a948e1ef3b6f2bc" }, { "id": "plan-0240", "changeId": "change-d4f553221c280f16902d8d68" }, { "id": "plan-0033", "changeId": "change-de3576a1f1ba610f8c616d45" }, { "id": "plan-0074", "changeId": "change-e2b7bb522c9cf78c09a83939" }, { "id": "plan-0172", "changeId": "change-ebb69827f6195dcaddbbbcb7" }, { "id": "plan-0020", "changeId": "change-ec772b8c30d7a3a312981ac9" }, { "id": "plan-0234", "changeId": "change-ec908c63c0ac8e6b27499f4c" }, { "id": "plan-0241", "changeId": "change-ed35900998d84b5bb881f5b3" }, { "id": "plan-0210", "changeId": "change-f09e38e210404e168c4ea7c9" }, { "id": "plan-0076", "changeId": "change-f20dd4464c8c07fa604dcb99" }, { "id": "plan-0011", "changeId": "change-f3ef12668953c85c6fcf99fa" }, { "id": "plan-0224", "changeId": "change-f55b8ee37f74434c94a503b2" }, { "id": "plan-0146", "changeId": "change-f5ff6a5cbbc3cbc6f469a35e" }, { "id": "plan-0019", "changeId": "change-07ea645d6c84a15b6cab21e6" }, { "id": "plan-0214", "changeId": "change-317d796e501826105114762a" }, { "id": "plan-0010", "changeId": "change-37ac9350dcdfdc1d843c996b" }, { "id": "plan-0016", "changeId": "change-4240287a94ac1789fda37e58" }, { "id": "plan-0013", "changeId": "change-62bc320a4875f4aa79ee5189" }, { "id": "plan-0097", "changeId": "change-75459604f978c931009251ca" }, { "id": "plan-0218", "changeId": "change-7e5921f69875b0a16b1d7d59" }, { "id": "plan-0219", "changeId": "change-7f4daaa2708caad1f71d0635" }, { "id": "plan-0017", "changeId": "change-8948ce6ac65ce3d48ab26eb3" }, { "id": "plan-0243", "changeId": "change-8ce8c5bb065bcb7b0cd6fb97" }, { "id": "plan-0220", "changeId": "change-9560415214b019cd10eb90de" }, { "id": "plan-0011", "changeId": "change-9c10a4847cc9008db4eb7b5e" }, { "id": "plan-0012", "changeId": "change-a6858bbf8e42b74f1fceb90e" }, { "id": "plan-0021", "changeId": "change-b39ce671ef3b29183a325b3c" }, { "id": "plan-0003", "changeId": "change-caa43a761019f7f825192b96" }, { "id": "plan-0020", "changeId": "change-d64f97d7bc97548fa25066a4" }, { "id": "plan-0246", "changeId": "change-d9c5c52b2c4b1fd806c314ed" }, { "id": "plan-0244", "changeId": "change-dd097cecdf37b59cb9bda273" }, { "id": "plan-0002", "changeId": "change-e9a6b9c65fdc5597c2851809" }, { "id": "plan-0245", "changeId": "change-eb624b7d6fe8bb088506ecc5" }, { "id": "plan-0022", "changeId": "change-ef255b00e2e01eb697dc443f" }, { "id": "plan-0018", "changeId": "change-f6676b668c13abc5e142ddf7" }, { "id": "plan-0004", "changeId": "change-f6c98dcb7bcb1da785d4d1ce" }, { "id": "plan-0224", "changeId": "change-4f218b72dacbc36c28cff472" }, { "id": "plan-0222", "changeId": "change-7bb3de5626c0a953174c9649" }, { "id": "plan-0221", "changeId": "change-db81a7a10d44a611b7950a07" }, { "id": "plan-0223", "changeId": "change-f6e1d5f7128a01d4787fbf6b" }, { "id": "plan-0040", "changeId": "change-15f5d31c6e8b463993648b38" }, { "id": "plan-0127", "changeId": "change-2ae693cc1d1f2b71f282c21b" }, { "id": "plan-0039", "changeId": "change-53233e0b148a39f9bf7112dd" }, { "id": "plan-0228", "changeId": "change-5515d59692180521d962c029" }, { "id": "plan-0227", "changeId": "change-6a3893ad79362c9cfa9b8e48" }, { "id": "plan-0092", "changeId": "change-6bc6df8e107656825f53ac72" }, { "id": "plan-0230", "changeId": "change-7033bbf6398cc976a79d799e" }, { "id": "plan-0089", "changeId": "change-8241744f587f88bb9081dd81" }, { "id": "plan-0225", "changeId": "change-9d7173303251f49317337d22" }, { "id": "plan-0091", "changeId": "change-9fc53e3ab3d78dbafd89b1a0" }, { "id": "plan-0094", "changeId": "change-a018c88c11698cfecf999863" }, { "id": "plan-0095", "changeId": "change-ae02d5d674403a35dbe5cb9a" }, { "id": "plan-0093", "changeId": "change-bdc8f2924acdf684623367fa" }, { "id": "plan-0229", "changeId": "change-bfb8db87ab8b9a77f63aa696" }, { "id": "plan-0126", "changeId": "change-c1af7accef97bac98822d9eb" }, { "id": "plan-0231", "changeId": "change-c515c861ae4ab9cd119e8a20" }, { "id": "plan-0232", "changeId": "change-dd4b9bdeef95be64fcec1ad6" }, { "id": "plan-0226", "changeId": "change-fc5560986f2e74a0d756cfa6" }, { "id": "plan-0092", "changeId": "change-1a9c094306a4b8d518ea71bd" }, { "id": "plan-0224", "changeId": "change-1e92d0efd88a842e6dbcf5f2" }, { "id": "plan-0094", "changeId": "change-451f08c4ebe113de4e4de9bc" }, { "id": "plan-0018", "changeId": "change-82f1725e0bd394f2390d9e76" }, { "id": "plan-0222", "changeId": "change-8fcb085c06b794b2f599e7d2" }, { "id": "plan-0223", "changeId": "change-b5452ecfdff2f9867de07ca1" }, { "id": "plan-0221", "changeId": "change-bf99e20cc2de31e8b4614432" }, { "id": "plan-0017", "changeId": "change-d7a069852d2ffc239d61c0e5" }, { "id": "plan-0016", "changeId": "change-d94cb07f37527fd06c9cc1b0" }, { "id": "plan-0095", "changeId": "change-e25a4e2dcaa833a4ffc9b3c7" }, { "id": "plan-0096", "changeId": "change-0b06380cd89f6485db9eda14" }, { "id": "plan-0216", "changeId": "change-1b6ba8b6cfa68a93e86979b0" }, { "id": "plan-0006", "changeId": "change-1e37795fc06e1ba51fe8ac00" }, { "id": "plan-0098", "changeId": "change-22d7f8da4a3682977dd91c82" }, { "id": "plan-0025", "changeId": "change-275df2271ad0b1589415cd2d" }, { "id": "plan-0026", "changeId": "change-32527572330ca65b201dd10b" }, { "id": "plan-0099", "changeId": "change-335f01f430472e8277fb98d7" }, { "id": "plan-0220", "changeId": "change-38ed48266f362048a7553326" }, { "id": "plan-0095", "changeId": "change-3c704d5feda6494ce3ef6e8f" }, { "id": "plan-0091", "changeId": "change-3fbfc58974b733142929d1da" }, { "id": "plan-0213", "changeId": "change-448b6054b5f776b2b1558d29" }, { "id": "plan-0218", "changeId": "change-4b4ed277e67ae1f78b0ae4dc" }, { "id": "plan-0217", "changeId": "change-4e04840c90de0c6e4b0b3917" }, { "id": "plan-0013", "changeId": "change-674064063fb6d0f2a0100da3" }, { "id": "plan-0003", "changeId": "change-72fedbdce78e01a5ded89b43" }, { "id": "plan-0214", "changeId": "change-7cca6ceb8b757d39d6ae2f9a" }, { "id": "plan-0023", "changeId": "change-7f5d3df973101d4ce4b83957" }, { "id": "plan-0219", "changeId": "change-8206cc5c3512000df26cfd9d" }, { "id": "plan-0102", "changeId": "change-870a9310ba08288505e6fdde" }, { "id": "plan-0005", "changeId": "change-8a3995cf02d1607a8c978b42" }, { "id": "plan-0103", "changeId": "change-8b40222f8a5c880f9f7a676a" }, { "id": "plan-0215", "changeId": "change-928d3b86d2be689a22528633" }, { "id": "plan-0004", "changeId": "change-a19395449fa2b39372a73e95" }, { "id": "plan-0092", "changeId": "change-a22185256844ee8caf81a9ca" }, { "id": "plan-0094", "changeId": "change-be419e92b67bc5e585819631" }, { "id": "plan-0100", "changeId": "change-f5a81c0184ee5e43c3181499" }, { "id": "plan-0101", "changeId": "change-f978ae82afb2cf9f2c3a3d1f" }, { "id": "plan-0135", "changeId": "change-1ddd2f26b385ca4cce5c0889" }, { "id": "plan-0101", "changeId": "change-255d9ace38e030ac418c588e" }, { "id": "plan-0033", "changeId": "change-3182b6de09f4ddd7c58e06f0" }, { "id": "plan-0134", "changeId": "change-3f6953b4667c1dd71f3a9ec6" }, { "id": "plan-0026", "changeId": "change-480f09d4107d62f910374368" }, { "id": "plan-0197", "changeId": "change-503b4179a50e7cf33d46eab1" }, { "id": "plan-0102", "changeId": "change-5dd6fd47e0331163af1b6c6e" }, { "id": "plan-0017", "changeId": "change-5e5a0320dc4615f448119a35" }, { "id": "plan-0139", "changeId": "change-67a89830e048c3cc060aa4b8" }, { "id": "plan-0154", "changeId": "change-717c2777ffebf7b15a65edc9" }, { "id": "plan-0025", "changeId": "change-72dda49670b16f04542dc0e8" }, { "id": "plan-0156", "changeId": "change-7f021aeddba731b72a8bc19a" }, { "id": "plan-0097", "changeId": "change-91702b0165a550bf34053640" }, { "id": "plan-0138", "changeId": "change-925841d5dc56d189fb387575" }, { "id": "plan-0032", "changeId": "change-a34ee27e1bc9661f445d3d90" }, { "id": "plan-0160", "changeId": "change-c54acaae59581333114da30f" }, { "id": "plan-0016", "changeId": "change-d0e2173924d84dc157d0522d" }, { "id": "plan-0149", "changeId": "change-d4c060d1224d283a18e43f10" }, { "id": "plan-0155", "changeId": "change-feeb742795ef7f3f0970bf39" }, { "id": "plan-0031", "changeId": "change-ff4c63f9bac95e9d5c32726f" }] };
 
 /* 项目公开入口与纠错提交渠道。 */
 const PUBLIC_PROJECT = Object.freeze({

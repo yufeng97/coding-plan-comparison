@@ -160,8 +160,14 @@ test("厂商指标按发布方分组，搜索后保留原文、型号、推理�
   await expect(report.getByRole("table").locator("caption")).toContainText("OpenAI");
   await expect(report.getByRole("link", { name: "官方原文" })).toHaveAttribute("href", /openai\.com\/index\//);
   await page.locator("#publicModelSearch").fill("月之暗面");
+  await select.selectOption("Kimi K3");
   await expect(report.getByRole("table").locator("caption")).toContainText("Kimi K3");
   await expect(report.getByRole("row").filter({ hasText: "GDPval-AA v2" })).toContainText("1,686 分");
+  await page.locator("#publicModelSearch").fill("Kimi 3.1 Pro");
+  await expect(report.getByRole("table").locator("caption")).toContainText("Kimi K3.1 Pro");
+  await expect(report.getByRole("row").filter({ hasText: "Terminal-Bench 4.0" })).toContainText("65.7%");
+  await page.locator("#publicModelSearch").fill("MiniMax M4");
+  await expect(report.getByRole("row").filter({ hasText: "Code Arena (WebDev)" })).toContainText("1,725 分");
 });
 
 test("评测排名图随版本、搜索和成本视图更新，主题和窄屏切换保持正确尺寸", async ({ page }) => {

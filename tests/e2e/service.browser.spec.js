@@ -27,7 +27,7 @@ test("手机端年付摘要与默认卡一致，导入用量后显示换档依�
       writeText: async text => { document.documentElement.dataset.copied = text; },
     } });
   });
-  await page.goto("/?budget=500&billing=Y&proto=deepswe-v1-1#quick");
+  await page.goto("/?budget=500&billing=Y&tool=cursor&proto=deepswe-v1-1#quick");
   const card = page.locator(".quick-card").filter({ has: page.locator("[data-picker-default]") });
   const title = await card.locator(".qc-plan").innerText();
   await expect(card.locator("[data-picker-default]")).toContainText("GLM-5.3 · 年付");

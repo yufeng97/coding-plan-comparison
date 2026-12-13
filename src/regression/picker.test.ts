@@ -151,8 +151,10 @@ test("付费主计划可配免费推理入口，合计预算和地区工具资�
   const app = page.runtime;
   const { dailyCard } = await pickerView();
   await setPicker(page, { budget: "100", region: "all", tool: "codex", task: "both" });
-  const pool = app.eligibleProfiles(), main = app.chooseMain(pool)!, supplement = app.pickSupplement(main, pool).chosen!;
-  assert.equal(main.p.id, "plan-0161");
+  const pool = app.eligibleProfiles();
+  const bundled = pool.find(row => row.p.id === "plan-0250")!;
+  assert.equal(dailyCard(bundled, pool), null, "M Plan 自带日常模型，不重复推荐");
+  const main = pool.find(row => row.p.id === "plan-0161")!, supplement = app.pickSupplement(main, pool).chosen!;
   assert.ok(!pool.some((entry: Profile) => entry.p.id === "plan-0164"), "停售的旧 Token Plan 不推荐给新用户");
   assert.equal(supplement.p.id, "plan-0008");
   assert.equal(app.cnyOf(supplement.p, "M"), 0);
@@ -188,8 +190,7 @@ test("200元预算的升级与档位对比最多到500元，538元档不出现�
   const page = await openPage();
   const app = page.runtime;
   await setPicker(page, { budget: "200", region: "cn", tool: "any", task: "hard" });
-  /* GLM 改按官方积分系数统一折算后，同为 B 档模型且额度更大的小米 Standard 胜出。 */
-  assert.equal(app.chooseMain(app.eligibleProfiles())!.p.id, "plan-0168");
+  assert.equal(app.chooseMain(app.eligibleProfiles())!.p.id, "plan-0086");
   assert.equal(app.upgradeBudgetCeiling(), 500);
   const next = app.nextTier(app.chooseMain(app.eligibleProfiles()));
   assert.ok(!next || app.pickerMonthlyCNY(next.p) <= 500.05, String(next && app.pickerMonthlyCNY(next.p)));
@@ -200,7 +201,9 @@ test("200元预算的升级与档位对比最多到500元，538元档不出现�
   assert.equal(grid().querySelectorAll(".qc-details[open]").length, 0);
   assert.equal(grid().querySelectorAll(".qc-primary").length, Number(grid().dataset.cardCount));
   await setPicker(page, { budget: "500" });
-  assert.ok(app.pickerMonthlyCNY(app.nextTier(app.chooseMain(app.eligibleProfiles()))!.p) > 500);
+  const top = app.chooseMain(app.eligibleProfiles())!;
+  assert.equal(top.p.id, "plan-0258");
+  assert.equal(app.nextTier(top), null, "不能从新 Max 升级到已停新购的 699 元旧 Max");
   page.healthy();
 });
 
@@ -406,7 +409,7 @@ test("国内 Claude Code 不限预算使用 Ultra（原 Max 20x）作国际参�
   const { mainCard, ownCard } = await pickerView();
   const main = app.chooseMain(app.eligibleProfiles())!, picked = app.ownVendorPlan("Anthropic")!;
   const own = app.planProfile(picked.plan);
-  assert.equal(main.p.vendor, "智谱 BigModel");
+  assert.equal(main.p.vendor, "阶跃星辰 StepFun");
   assert.equal(main.p.region, "cn");
   assert.equal(picked.plan.id, "plan-0004");
   assert.equal(picked.plan.priceM, 200);
@@ -415,7 +418,7 @@ test("国内 Claude Code 不限预算使用 Ultra（原 Max 20x）作国际参�
   assert.equal(app.knownTokens(own.p, own.headline), 0, "未公开 token 量时不按月费制造额度");
   assert.equal(app.multiplier(own.p), 10, "排序使用现行周额度倍率，忽略旧名中的 20x");
   const mainText = (await renderCard(mainCard(main, app.eligibleProfiles()))).text;
-  assert.match(mainText, /Claude Code 兼容接入 · GLM-5\.4/);
+  assert.match(mainText, /Claude Code 兼容接入 · Step 5/);
   assert.match(mainText, /支持 Claude Code 不代表附赠 Claude 模型/);
   const ownModel = ownCard(main);
   const card = await renderCard(ownModel);

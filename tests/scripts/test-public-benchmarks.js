@@ -14,6 +14,35 @@ const snapshot = () => structuredClone({ schemaVersion: 1, checkedAt: now, bench
 let passed = 0;
 async function test(label, run) { await run(); passed++; console.log("✓ " + label); }
 async function main() {
+  await test("Arena 按分类读取原始指数、样本与区间，拒绝串榜、错页或改版", async () => {
+    const arena = require("../../scripts/benchmarks/sources/arena");
+    const spec = arena.specs.find(s => s.id === "arena-agent-code");
+    const entry = { model_name: "Kimi K3.1 Pro (Max)", category: "code", rank: 1, session_count: 1524,
+      leaderboard_publish_date: "2026-12-10", index_score: 1202.68, index_score_ci_lower: 1192.61, index_score_ci_upper: 1213.1 };
+    const parse = (patch = {}) => arena.parseBoard(spec, { checkedAt: now, rows: [{ ...entry, category: "overall" }, { ...entry, ...patch }] });
+    const { board, scores } = parse();
+    assert.equal(scores.length, 1);
+    assert.equal(scores[0].score, 1202.68);
+    assert.equal(scores[0].model, "Kimi K3.1 Pro");
+    assert.equal(scores[0].reasoning, "Max");
+    assert.equal(scores[0].sampleCount, 1524);
+    assert.equal(scores[0].uncertainty, "来源区间 1192.6–1213.1 分");
+    const source = arena.pageUrl("agent_capability", 0);
+    const data = { schemaVersion: 1, checkedAt: now, benchmarks: [board], scores: scores.map(r => ({ ...r, id: rowId(r) })), artifacts: [{ ...artifact, url: source }] };
+    assert.equal(validatePublic(data).benchmarks[0].unit, "分");
+    assert.throws(() => validatePublic({ ...data, artifacts: [artifact] }), /下载证据/);
+    assert.throws(() => officialURL(source.replace("lmarena-ai", "other")), /未登记/);
+    for (const patch of [{ index_score: null }, { rank: 2 }, { session_count: 0 }, { index_score_ci_lower: 1340 }, { category: "chat" }])
+      assert.throws(() => parse(patch), /Arena/);
+    await assert.rejects(arena.collect(async url => ({ url, checkedAt: now, text: '{"rows":[],"num_rows_total":100}' })), /分页/);
+  });
+  await test("M4 从厂商配图说明取值，拒绝单位变更和同名项目", () => {
+    const { parse } = require("../../scripts/benchmarks/sources/release-model-reports").releases.find(r => r.id === "minimax-m4");
+    const text = '<img alt="MiniMax M4 results on six agentic benchmarks. M4 scores 33.0 on FrontierCode-AA 2.0, 1725 on Code Arena (WebDev), 1194 on Agent Arena, 38.2 on Posttrain Bench v1.2, 66.7 on Finance Agent v2.1 and 1440 on Design Arena (HTML). The serving chart reports throughput.">';
+    assert.deepEqual(parse({ text, checkedAt: now })[0].metrics.map(m => m.value), [33, 1725, 1194, 38.2, 66.7, 1440]);
+    assert.throws(() => parse({ text: text.replace("33.0", "33%") }), /单位/);
+    assert.throws(() => parse({ text: text.replace("Agent Arena", "Code Arena (WebDev)") }), /不唯一/);
+  });
   await test("模型卡按准确表头取值，跨行配置、未知成绩和单位分别处理", () => {
     const { cardReport } = require("../../scripts/benchmarks/sources/google-model-reports");
     const source = { checkedAt: now, url: "https://deepmind.google/models/model-cards/gemini-4-neon/",
