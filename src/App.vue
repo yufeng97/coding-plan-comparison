@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /* 整页骨架：五大核心视角（怎么选 / 价格与额度 / 用量算账 / 模型评测 / 动态与关注）+ 页脚资料视图（贡献 / 来源）。
  * 保留原有全部章节 ID 与 ARIA，历史分享链接与旧锚点均可自动定位到对应视图与子标签。 */
-import { defineAsyncComponent, provide } from 'vue';
+import { defineAsyncComponent, h, provide } from 'vue';
 import { siteViewState, type ExploreTabId, type NewsTabId } from './state/app';
-import { dataRevision } from './state/maintenance';
+import { dataRevision, optionalViewState } from './state/maintenance';
 import { rankPaymentLabel } from './state/rank';
 import { selectExploreTab, selectNewsTab } from './application/section-navigation';
 import AppHeader from './layouts/AppHeader.vue';
@@ -27,7 +27,18 @@ import type { DeferredSectionName, InitialSection } from './sections/deferred-se
 import OptionalDataStatus from './components/OptionalDataStatus.vue';
 
 const MetricsMethodology = defineAsyncComponent(() => import('./sections/pricing/MetricsMethodology.vue'));
-const PublicBenchmarks = defineAsyncComponent(() => import('./sections/benchmarks/PublicBenchmarks.vue'));
+// 数据和榜单组件并行下载。数据先到时仍需提示组件进度，模块下载失败后刷新才能可靠地重新请求。
+const PublicBenchmarks = defineAsyncComponent({
+  loader: () => import('./sections/benchmarks/PublicBenchmarks.vue'),
+  delay: 0,
+  timeout: 15000,
+  loadingComponent: () => optionalViewState.benchmark.message ? null
+    : h('p', { role: 'status' }, '正在加载评测榜单…'),
+  errorComponent: () => h('p', { role: 'alert' }, [
+    '评测榜单加载失败或超时。',
+    h('button', { type: 'button', class: 'chip', onClick: () => window.location.reload() }, '刷新页面重试'),
+  ]),
+});
 const ContributorBenchmarks = defineAsyncComponent(() => import('./sections/benchmarks/ContributorBenchmarks.vue'));
 const FollowUpdates = defineAsyncComponent(() => import('./sections/follow/FollowUpdates.vue'));
 const Contribution = defineAsyncComponent(() => import('./sections/contribution/Contribution.vue'));

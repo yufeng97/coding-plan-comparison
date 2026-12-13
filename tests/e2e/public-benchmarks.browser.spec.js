@@ -38,6 +38,52 @@ async function expectNoPageOverflow(page, phase) {
   }
 }
 
+test("评测组件晚于数据到达，切回标签仍有加载提示并自动显示成绩", async ({ page }) => {
+  let release = () => {};
+  const hold = new Promise(resolve => { release = () => resolve(undefined); });
+  await page.route("**/js/PublicBenchmarks-*.js", async route => { await hold; await route.continue(); });
+  await page.goto("/");
+  await waitForApp(page);
+  const tab = page.getByRole("link", { name: "模型评测", exact: true });
+  const loading = page.locator("#publicBenchmarkApp").getByRole("status").filter({ hasText: "正在加载评测榜单" });
+  try {
+    await tab.click();
+    // 同一份数据已能显示贡献者任务，只有公开榜组件还在等待。
+    await expect(page.locator("#benchmarkTask option").nth(1)).toBeAttached();
+    await expect(page.locator("#benchmarkDataStatus")).toBeEmpty();
+    await expect(loading).toBeVisible();
+    await page.getByRole("link", { name: "怎么选", exact: true }).click();
+    await tab.click();
+    await expect(loading).toBeVisible();
+  } finally {
+    release();
+  }
+  await waitForData(page, "benchmark");
+  await expect(loading).toHaveCount(0);
+  await expect(page.locator("#chartPublicBenchmark canvas")).toBeVisible();
+});
+
+for (const extension of ["js", "css"]) {
+  test(`评测组件 ${extension} 下载失败时刷新重试，保留评测入口并恢复表格和图表`, async ({ page }) => {
+    const asset = `**/PublicBenchmarks-*.${extension}`;
+    await page.route(asset, route => route.fulfill({ status: 503, body: "Unavailable" }));
+    await page.goto("/");
+    await waitForApp(page);
+    await page.getByRole("link", { name: "模型评测", exact: true }).click();
+    await expect(page.locator("#benchmarkTask option").nth(1)).toBeAttached();
+    const panel = page.locator("#publicBenchmarkApp");
+    await expect(panel.getByRole("alert")).toContainText("评测榜单加载失败");
+    await expect(page.locator("#benchmarkDataStatus")).toBeEmpty();
+    await page.unroute(asset);
+    await panel.getByRole("button", { name: "刷新页面重试" }).click();
+    await expect(page).toHaveURL(/#benchmarks$/);
+    await waitForData(page, "benchmark");
+    await expect(page.locator("#publicBenchmarkBody tr").first()).toBeVisible();
+    await expect(page.locator("#chartPublicBenchmark canvas")).toBeVisible();
+    await expect(panel.getByRole("alert")).toHaveCount(0);
+  });
+}
+
 test("公开榜默认 CursorBench，搜索保留原榜名次且空态可键盘清除", async ({ page }) => {
   await page.goto("/#benchmarks"); await waitForApp(page);
   await expect(page.locator('[data-site-view="benchmarks"]')).toHaveAttribute("aria-current", "page");
