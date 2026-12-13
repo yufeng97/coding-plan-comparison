@@ -26,6 +26,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        # 每个浏览器独占一台 runner，和 Node 检查同时启动。各自构建并测试同一提交。
+        suite: [node, chromium, firefox, webkit]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -40,51 +42,47 @@ jobs:
           node-version: 22
           cache: npm
       - name: 按 lockfile 安装固定开发依赖
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --prefer-offline --no-audit
+      - name: 语法检查
+        if: matrix.suite == 'node'
+        run: npm run check
+      - name: TypeScript、Vue 模板及维护脚本类型检查
+        if: matrix.suite == 'node'
+        run: npm run typecheck
+      - name: 数据、精选、维护摘要、评测与 README 校验（pretest）及 Node、Vue 回归
+        if: matrix.suite == 'node'
+        run: npm test
+      - name: 校验公共网站部署产物
+        if: matrix.suite == 'node'
+        run: npm run build:site
+      - name: 产物体积预算（brotli）
+        if: matrix.suite == 'node'
+        run: npm run size:check
       - name: 缓存 Playwright 浏览器
-        if: runner.os == 'Windows'
+        if: matrix.suite != 'node' && runner.os == 'Windows'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~\AppData\Local\ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: 语法检查
-        run: npm run check
-      - name: TypeScript、Vue 模板及维护脚本类型检查
-        run: npm run typecheck
-      - name: 数据校验
-        run: |
-          npm run validate
-          npm run news:validate-curated
-      - name: 生成的维护、测评公共数据与 README 统计匹配原始事实
-        run: |
-          npm run maintenance:check
-          npm run benchmark:check
-          npm run readme:check
-      - name: TS 额度公式、真实 Vue 用户流程与 Node 工具回归
-        run: npm run test
-      - name: 校验公共网站部署产物
-        run: npm run build:site
-      - name: 产物体积预算（brotli）
-        run: npm run size:check
-      - name: 安装 Chromium、Firefox 与 WebKit
-        if: runner.os == 'Windows'
-        run: npx playwright install --with-deps chromium firefox webkit
-      - name: Windows 三种浏览器回归
-        if: runner.os == 'Windows'
-        run: npm run test:browser
-      - name: Linux 三种浏览器回归（使用与 lockfile 同版的官方浏览器镜像）
-        if: runner.os == 'Linux'
+          key: playwright-${{ runner.os }}-${{ matrix.suite }}-${{ hashFiles('package-lock.json') }}
+      - name: 安装 ${{ matrix.suite }} 与系统依赖
+        if: matrix.suite != 'node' && runner.os == 'Windows'
+        run: npx playwright install --with-deps ${{ matrix.suite }}
+      - name: Windows 浏览器回归
+        if: matrix.suite != 'node' && runner.os == 'Windows'
+        run: npm run test:browser -- --project=${{ matrix.suite }}
+      - name: Linux 浏览器回归（使用与 lockfile 同版的官方浏览器镜像）
+        if: matrix.suite != 'node' && runner.os == 'Linux'
         run: |
           version=$(node -p "require('playwright/package.json').version")
           docker run --rm --init --ipc=host --user "$(id -u):$(id -g)" \
             -e CI=true -e HOME=/tmp -v "$PWD:$PWD" -w "$PWD" \
-            "mcr.microsoft.com/playwright:v${version}-noble" npm run test:browser
+            "mcr.microsoft.com/playwright:v${version}-noble" npm run test:browser -- --project=${{ matrix.suite }}
       - name: 上传失败截图与 trace
-        if: failure()
+        if: failure() && matrix.suite != 'node'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          # 每日更新在同一次运行里可能检查两个候选提交，产物名带上提交区分。
-          name: playwright-results-${{ matrix.os }}-${{ inputs.ref || github.sha }}
+          # 每日更新在同一次运行里可能检查两个候选提交。
+          name: playwright-results-${{ matrix.os }}-${{ matrix.suite }}-${{ inputs.ref || github.sha }}
           path: test-results/
           retention-days: 7
           if-no-files-found: ignore

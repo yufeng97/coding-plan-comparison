@@ -5,7 +5,7 @@ module.exports = defineConfig({
   testMatch: "**/*.browser.spec.js",
   timeout: 45000,
   expect: { timeout: 10000 },
-  workers: 2,
+  workers: process.env.CI ? 4 : 2,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   projects: ["chromium", "firefox", "webkit"].map((browserName) => ({

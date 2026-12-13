@@ -61,13 +61,41 @@ async function main() {
     assert.match(ci, /workflow_call:\n\s+inputs:\n\s+ref:/);
     assert.equal(ci.match(/ref: \$\{\{ inputs\.ref \}\}/g)?.length, 2, "检查与依赖审计两处检出都使用指定提交");
     assert.match(ci, /group: ci-\$\{\{ inputs\.ref \|\| github\.ref \}\}/);
-    for (const name of ["ci.yml", "deploy.yml"]) assert.match(workflows[name], /npm run readme:check/, `${name} 核对 README 统计`);
+    assert.match(workflows["deploy.yml"], /npm run readme:check/, "发布核对 README 统计");
     assert.doesNotMatch(workflows["deploy.yml"], /^\s*concurrency:/m, "调用方持有 site-deploy；被调用方同名并发组会互相等待");
     for (const name of ["pages.yml", "daily-data.yml"]) {
       assert.match(workflows[name], /concurrency:\n\s+group: site-deploy\n\s+cancel-in-progress: false\n(?:.*\n){0,6}?\s+uses: \.\/\.github\/workflows\/deploy\.yml/, `${name} 调用发布时排队`);
     }
     assert.match(workflows["pages.yml"], /context == "daily-data\/full-ci"/, "手动发布认可每日更新的完整 CI 状态");
     assert.match(workflows["daily-data.yml"], /context=daily-data\/full-ci/);
+  });
+
+  await test("CI 在 Linux 和 Windows 各跑一次 Node 全套检查，并按 Playwright 项目并行回归", () => {
+    const check = jobBlock(workflows["ci.yml"], "check");
+    const playwright = require("../../playwright.config");
+    assert.equal(playwright.workers, process.env.CI ? 4 : 2, "CI 每个浏览器作业用 4 个 worker，本地默认 2 个");
+    const projects = playwright.projects.map(project => project.name);
+    const suites = /suite: \[([^\]]+)\]/.exec(check);
+    assert.ok(suites, "缺少回归矩阵");
+    assert.deepEqual(suites[1].split(/,\s*/).sort(), ["node", ...projects].sort());
+    assert.match(check, /os: \[ubuntu-latest, windows-latest\]/);
+    assert.match(check, /fail-fast: false/);
+    assert.doesNotMatch(check, /exclude:|continue-on-error:/);
+
+    const { scripts } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+    const pretest = scripts.pretest.split(/\s*&&\s*/);
+    for (const task of ["catalog:check", "validate", "news:validate-curated", "maintenance:check", "benchmark:check", "readme:check"]) {
+      assert.ok(pretest.includes("npm run " + task), "npm test 必须先执行 " + task);
+      assert.ok(!check.includes("npm run " + task), "CI 不应重复执行 " + task);
+    }
+    assert.match(check, /if: matrix\.suite == 'node'\n +run: npm test$/m);
+    for (const os of ["Windows", "Linux"]) {
+      const step = check.split("\n      - ").find(block => block.includes("runner.os == '" + os + "'") && block.includes("npm run test:browser"));
+      assert.ok(step, os + " 缺少浏览器回归");
+      assert.match(step, /matrix\.suite != 'node'/);
+      assert.match(step, /npm run test:browser -- --project=\$\{\{ matrix\.suite \}\}/);
+    }
+    assert.match(check, /name: playwright-results-\$\{\{ matrix\.os \}\}-\$\{\{ matrix\.suite \}\}-\$\{\{ inputs\.ref \|\| github\.sha \}\}/);
   });
 
   await test("每日数据更新只在完整 CI 通过后快进 main，汇率参数可被脚本接受", () => {
@@ -184,7 +212,6 @@ async function main() {
     assert.ok(publish.indexOf("context=daily-data/full-ci") < publish.indexOf("gh workflow run pages.yml"), "先写入完整 CI 状态再触发 pages.yml");
     assert.doesNotMatch(autoNews, /uses:\s*\.\/\.github\/workflows\/deploy\.yml/, "pull_request 上下文不得直接调用 deploy.yml，避免被 github-pages 环境保护规则拦截");
     assert.match(jobBlock(autoNews, "verify"), /uses: \.\/\.github\/workflows\/ci\.yml/);
-    assert.match(workflows["ci.yml"], /npm run news:validate-curated/);
     assert.match(workflows["deploy.yml"], /npm run news:validate-curated/);
   });
 
