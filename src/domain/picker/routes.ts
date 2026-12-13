@@ -199,16 +199,50 @@ function buildApiReference(criteria: PickerCriteria, protocolId: RouteProtocolId
     return { sampleMonthlyM, items: picked, freeByokTools, freeByokIntlFallback, isFreeBudget };
 }
 
+function routeCandidate(profile: PlanProfile, protocolId: RouteProtocolId, helpers: PickerRouteHelpers) {
+    const plan = profile.p;
+    return {
+        profile, plan,
+        hit: bestScoreForPlan(plan, protocolId),
+        quota: bestPlanTokenEvidence(plan),
+        families: includedModelFamilies(plan),
+        price: helpers.monthlyCNY(plan),
+    };
+}
+
+type RouteCandidate = ReturnType<typeof routeCandidate>;
+
+function byScore(a: RouteCandidate, b: RouteCandidate) {
+    return (b.hit?.row.score ?? -1) - (a.hit?.row.score ?? -1);
+}
+
+function byQuota(a: RouteCandidate, b: RouteCandidate) {
+    return (b.quota?.tokens ?? 0) - (a.quota?.tokens ?? 0);
+}
+
+function byPriceThenId(a: RouteCandidate, b: RouteCandidate) {
+    return a.price - b.price || a.plan.id.localeCompare(b.plan.id);
+}
+
+/* 评测和额度路线都要有对应证据。低价路线在整个可购买池中选，不要求上榜。 */
+function rankRoutes(candidates: RouteCandidate[]) {
+    const scored = candidates.filter(entry => entry.hit !== null)
+        .sort((a, b) => byScore(a, b) || byQuota(a, b) || byPriceThenId(a, b));
+    const quantified = candidates.filter(entry => entry.quota !== null)
+        .sort((a, b) => byQuota(a, b) || byScore(a, b) || byPriceThenId(a, b));
+    const cheapest = [...candidates].sort((a, b) =>
+        a.price - b.price || byScore(a, b) || byQuota(a, b) || a.plan.id.localeCompare(b.plan.id))[0];
+    return { scored, quantified, cheapest };
+}
+
 function makeRoutePoints(
     kind: RouteKind,
-    p: Plan,
-    hit: PlanBenchmarkHit | null,
-    quota: PlanQuotaEvidence | null,
-    families: string[],
+    entry: RouteCandidate,
     protocolName: string,
     criteria: PickerCriteria,
     referenceContext?: string,
 ): string[] {
+    const { plan: p, hit, quota, families } = entry;
     const points: string[] = [];
     if (kind === "benchmark" && hit) {
         points.push(`${publicModelDisplayName(hit.row.model)} 在 ${protocolName} 排第 ${hit.row.rank}/${hit.protocol.total} 名（${publicScoreText(hit.row.score, hit.protocol.unit)}）`);
@@ -233,6 +267,77 @@ function makeRoutePoints(
     return points;
 }
 
+function addBudgetNote(card: RouteCardData, price: number, budget: string) {
+    if (!card.reference || budget === "any" || budget === "0" || !card.plan.priceM) return;
+    const limit = Number(budget);
+    if (price > limit + BUDGET_EPS && !card.points.some(point => point.includes("高于")))
+        card.points.push(`超出当前月预算约 ${fmtCNY(price - limit)}，供原生体验对照`);
+}
+
+/* 同一套餐只生成一张卡。首次入选的依据决定计算器型号，后续命中只补徽标。 */
+function createRouteCards(criteria: PickerCriteria, protocolName: string) {
+    const cards = new Map<string, RouteCardData>();
+
+    function add(kind: RouteKind, entry: RouteCandidate | undefined, native?: ReturnType<PickerRouteHelpers["ownVendorPlan"]>) {
+        if (!entry) return;
+        const { plan, profile, hit, quota, families, price } = entry;
+        const badge = ROUTE_LABELS[kind];
+        const existing = cards.get(plan.id);
+        if (existing) {
+            if (existing.badge !== badge && !existing.extraBadges.includes(badge))
+                existing.extraBadges.push(badge);
+            return;
+        }
+        const card: RouteCardData = {
+            kind, badge, extraBadges: [], accent: ROUTE_ACCENTS[kind],
+            plan, profile, benchmarkHit: hit, quotaEvidence: quota, families,
+            points: makeRoutePoints(kind, entry, protocolName, criteria, native?.referenceContext),
+            reference: native ? true : undefined,
+            ignoreRegion: native?.regionMiss,
+            referenceContext: native?.referenceContext,
+        };
+        addBudgetNote(card, price, criteria.budget);
+        cards.set(plan.id, card);
+    }
+
+    return { cards, add };
+}
+
+function selectRoutes(
+    candidates: RouteCandidate[],
+    criteria: PickerCriteria,
+    protocolId: RouteProtocolId,
+    helpers: PickerRouteHelpers,
+) {
+    const protocolName = protocolDisplayName(protocolId);
+    const { cards, add } = createRouteCards(criteria, protocolName);
+    const { scored, quantified, cheapest } = rankRoutes(candidates);
+    if (criteria.priority === "price") add("value", cheapest);
+    if (criteria.priority === "quota") add("quota", quantified[0]);
+    add("benchmark", scored[0]);
+    if (criteria.priority !== "quota") add("quota", quantified[0]);
+
+    const ownVendor = TOOL_OWN_VENDOR[criteria.tool];
+    const unseen = (entry: RouteCandidate) => !cards.has(entry.plan.id);
+    if (ownVendor) {
+        // 唯一合格项也可能恰好是原生档，先保留其可购买资格。
+        if (!cards.size) add("value", cheapest);
+        const native = helpers.ownVendorPlan(ownVendor);
+        if (native && !cards.has(native.plan.id))
+            add("native", routeCandidate(planProfile(native.plan), protocolId, helpers), native);
+    } else {
+        const multi = candidates.filter(entry => entry.families.length >= 3 && unseen(entry))
+            .sort((a, b) => byScore(a, b) || b.families.length - a.families.length || byQuota(a, b) || a.price - b.price);
+        add("multi", multi[0]);
+    }
+
+    if (cards.size < 3)
+        add("value", criteria.budget === "0" ? candidates.find(unseen) : cheapest);
+    // 原生工具仅作对照，不能排在可购买项之前。
+    const routes = [...cards.values()].sort((a, b) => Number(!!a.reference) - Number(!!b.reference));
+    return { routes, protocolName, scoreCount: scored.length, quotaCount: quantified.length };
+}
+
 /** 根据当前条件与合格候选池，生成纯证据驱动的多路线推荐卡（自动去重并合并多冠徽标）。 */
 export function buildPickerRoutes(
     pool: PlanProfile[],
@@ -240,128 +345,10 @@ export function buildPickerRoutes(
     helpers: PickerRouteHelpers,
 ): PickerRoutesResult {
     const protocolId = validRouteProtocol(criteria.protocol);
-    const protocolName = protocolDisplayName(protocolId);
     const apiRef = buildApiReference(criteria, protocolId);
-
-    const enriched = pool.map((profile) => ({
-        profile,
-        plan: profile.p,
-        hit: bestScoreForPlan(profile.p, protocolId),
-        quota: bestPlanTokenEvidence(profile.p),
-        families: includedModelFamilies(profile.p),
-        price: helpers.monthlyCNY(profile.p),
-    }));
-
-    const routes: RouteCardData[] = [];
-    const byPlanId = new Map<string, RouteCardData>();
-
-    const addOrMerge = (
-        kind: RouteKind,
-        entry: (typeof enriched)[number],
-        extra?: { reference?: boolean; ignoreRegion?: boolean; referenceContext?: string },
-    ) => {
-        const existing = byPlanId.get(entry.plan.id);
-        if (existing) {
-            const label = ROUTE_LABELS[kind];
-            if (existing.badge !== label && !existing.extraBadges.includes(label))
-                existing.extraBadges.push(label);
-            return false;
-        }
-        const card: RouteCardData = {
-            kind,
-            badge: ROUTE_LABELS[kind],
-            extraBadges: [],
-            accent: ROUTE_ACCENTS[kind],
-            plan: entry.plan,
-            profile: entry.profile,
-            benchmarkHit: entry.hit,
-            quotaEvidence: entry.quota,
-            families: entry.families,
-            points: makeRoutePoints(kind, entry.plan, entry.hit, entry.quota, entry.families, protocolName, criteria, extra?.referenceContext),
-            reference: extra?.reference,
-            ignoreRegion: extra?.ignoreRegion,
-            referenceContext: extra?.referenceContext,
-        };
-        routes.push(card);
-        byPlanId.set(entry.plan.id, card);
-        return true;
-    };
-
-    /* 路线 1：公开评测领先（严格要求当前协议有成绩，不主观补位） */
-    const benchmarkRanked = enriched
-        .filter((x) => x.hit !== null)
-        .sort((a, b) =>
-            (b.hit!.row.score - a.hit!.row.score)
-            || ((b.quota?.tokens ?? 0) - (a.quota?.tokens ?? 0))
-            || (a.price - b.price)
-            || a.plan.id.localeCompare(b.plan.id)
-        );
-    /* 路线 2：公开额度最大（严格要求有高/中置信度可折算月额度） */
-    const quotaRanked = enriched
-        .filter((x) => x.quota !== null)
-        .sort((a, b) =>
-            (b.quota!.tokens - a.quota!.tokens)
-            || ((b.hit?.row.score ?? -1) - (a.hit?.row.score ?? -1))
-            || (a.price - b.price)
-            || a.plan.id.localeCompare(b.plan.id)
-        );
-    // 每种偏好只取一名胜者。相同套餐合并依据，第一条依据决定计算器使用的型号。
-    const cheapest = [...enriched].sort((a, b) =>
-        a.price - b.price || (b.hit?.row.score ?? -1) - (a.hit?.row.score ?? -1)
-        || (b.quota?.tokens ?? 0) - (a.quota?.tokens ?? 0) || a.plan.id.localeCompare(b.plan.id))[0];
-    if (criteria.priority === "price" && cheapest) addOrMerge("value", cheapest);
-    if (criteria.priority === "quota" && quotaRanked[0]) addOrMerge("quota", quotaRanked[0]);
-    if (benchmarkRanked[0]) addOrMerge("benchmark", benchmarkRanked[0]);
-    if (quotaRanked[0]) addOrMerge("quota", quotaRanked[0]);
-
-    /* 路线 3：指定工具时优先给原生官方对照；否则给多模型一站式（≥3 个模型家族） */
-    const ownVendor = TOOL_OWN_VENDOR[criteria.tool];
-    if (ownVendor) {
-        // 唯一合格项也可能恰好就是原生档。先保留可选资格，不能因去重只剩参考卡。
-        if (!routes.length && cheapest) addOrMerge("value", cheapest);
-        const native = helpers.ownVendorPlan(ownVendor);
-        if (native && !byPlanId.has(native.plan.id)) {
-            const prof = planProfile(native.plan);
-            addOrMerge("native", {
-                profile: prof,
-                plan: native.plan,
-                hit: bestScoreForPlan(native.plan, protocolId),
-                quota: bestPlanTokenEvidence(native.plan),
-                families: includedModelFamilies(native.plan),
-                price: helpers.monthlyCNY(native.plan),
-            }, { reference: true, ignoreRegion: native.regionMiss, referenceContext: native.referenceContext });
-        }
-    } else {
-        const multiRanked = enriched
-            .filter((x) => x.families.length >= 3 && !byPlanId.has(x.plan.id))
-            .sort((a, b) =>
-                ((b.hit?.row.score ?? -1) - (a.hit?.row.score ?? -1))
-                || (b.families.length - a.families.length)
-                || ((b.quota?.tokens ?? 0) - (a.quota?.tokens ?? 0))
-                || (a.price - b.price)
-            );
-        if (multiRanked[0])
-            addOrMerge("multi", multiRanked[0]);
-    }
-
-    if (cheapest && routes.length < 3) {
-        const lowCost = criteria.budget === "0" ? enriched.find(entry => !byPlanId.has(entry.plan.id)) : cheapest;
-        if (lowCost) addOrMerge("value", lowCost);
-    }
-    // 原生工具仅作对照，即使没有额度和成绩，也不能排在可购买项之前。
-    routes.sort((a, b) => Number(!!a.reference) - Number(!!b.reference));
-
-    /* 确保若某套餐预算略超参考（仅 native 参考卡）给出清晰差价文案 */
-    for (const r of routes) {
-        if (r.reference && criteria.budget !== "any" && criteria.budget !== "0" && r.plan.priceM && helpers.monthlyCNY(r.plan) > Number(criteria.budget) + BUDGET_EPS) {
-            const diff = helpers.monthlyCNY(r.plan) - Number(criteria.budget);
-            if (!r.points.some((pt) => pt.includes("高于")))
-                r.points.push(`超出当前月预算约 ${fmtCNY(diff)}，供原生体验对照`);
-        }
-    }
-
-    const alternativeProtocol = criteria.priority === "ability" && !benchmarkRanked.length
+    const candidates = pool.map(profile => routeCandidate(profile, protocolId, helpers));
+    const { routes, protocolName, scoreCount, quotaCount } = selectRoutes(candidates, criteria, protocolId, helpers);
+    const alternativeProtocol = criteria.priority === "ability" && !scoreCount
         ? ROUTE_PROTOCOLS.find(([id]) => id !== protocolId && pool.some(({ p }) => bestScoreForPlan(p, id))) : undefined;
-    return { routes, apiRef, protocolId, protocolName, poolCount: pool.length, alternativeProtocol,
-        scoreCount: benchmarkRanked.length, quotaCount: quotaRanked.length };
+    return { routes, apiRef, protocolId, protocolName, poolCount: pool.length, alternativeProtocol, scoreCount, quotaCount };
 }

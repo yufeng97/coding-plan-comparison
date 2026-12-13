@@ -3,10 +3,10 @@ import { PLANS, matchModelRoles, resolvedField } from "../../generated/catalog";
 import { planProtocolScore, publicModelIncluded } from "../benchmarks";
 import { usageCoverageRows, usageReferenceRows } from "../../application/calculator";
 import { pickerState, APP_DEFAULTS } from "../../state/app";
-import { createPickerRules } from "./rules";
+import { createPickerRules, type PickerCriteria } from "./rules";
 import { buildPickerRoutes, includedModelFamilies } from "./routes";
 
-function runRoutes(overrides: Partial<Parameters<typeof createPickerRules>[0]> = {}) {
+function runRoutes(overrides: Partial<PickerCriteria> = {}, onlyPlanId?: string) {
   const criteria = {
     budget: "200",
     region: "cn",
@@ -19,7 +19,7 @@ function runRoutes(overrides: Partial<Parameters<typeof createPickerRules>[0]> =
     ...overrides,
   };
   const rules = createPickerRules(criteria);
-  const pool = rules.eligibleProfiles();
+  const pool = rules.eligibleProfiles().filter(({ p }) => !onlyPlanId || p.id === onlyPlanId);
   return buildPickerRoutes(pool, criteria, {
     monthlyCNY: rules.pickerMonthlyCNY,
     quote: rules.pickerPaymentQuote,
@@ -29,6 +29,34 @@ function runRoutes(overrides: Partial<Parameters<typeof createPickerRules>[0]> =
 }
 
 describe("evidence-based multi-route picker (Codex #1-#10 acceptance)", () => {
+  test.each([
+    ["quota", "quota", ["公开评测领先", "低门槛入门"]],
+    ["ability", "benchmark", ["公开额度最大", "低门槛入门"]],
+    ["price", "value", ["公开评测领先", "公开额度最大"]],
+  ] as const)("同一档同时命中三条路线，%s 优先决定主卡，其余依据只出现一次", (priority, kind, extraBadges) => {
+    const result = runRoutes({ region: "all", budget: "any", protocol: "deepswe-v1-1", priority }, "plan-0010");
+    expect(result.routes).toHaveLength(1);
+    expect(result.routes[0]).toMatchObject({ kind, extraBadges, plan: { id: "plan-0010" } });
+    expect(result.scoreCount).toBe(1);
+    expect(result.quotaCount).toBe(1);
+  });
+
+  test("同一组选购规则切换付款方式后重排同厂商同型号的代表档，不改动原候选池", () => {
+    const criteria = { ...APP_DEFAULTS.picker, budget: "any", priority: "price", billing: "M" };
+    const rules = createPickerRules(criteria);
+    const model = rules.eligibleProfiles().find(({ p }) => p.id === "plan-0158")!;
+    const tier = (priceM: number, annualTotal: number) => ({
+      ...model, p: { ...model.p, priceM, singleMonthPrice: priceM, priceY: annualTotal / 12, annualTotal },
+    });
+    const monthly = tier(80, 900);
+    const yearly = tier(100, 720);
+    const pool = [yearly, monthly];
+    expect(rules.chooseHardMain(pool)).toBe(monthly);
+    criteria.billing = "Y";
+    expect(rules.chooseHardMain(pool)).toBe(yearly);
+    expect(pool).toEqual([yearly, monthly]);
+  });
+
   test.each(["M", "A", "Y"])("低价优先按整个可购买池的 %s 报价排序，其他偏好不改变资格", billing => {
     const criteria = { budget: "500", region: "cn", tool: "any", task: "both", billing, priority: "price" };
     const rules = createPickerRules(criteria);
