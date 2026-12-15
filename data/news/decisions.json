@@ -7,7 +7,7 @@
       "contentHash": "f8dfca20dc040cd65d0066ecd99e11146e99b35d7e60dda6b093530084cd3216",
       "status": "published",
       "reviewedAt": "2026-12-16",
-      "reason": "GitHub 12 月 15 日确认 Adaptive、Max 正式可用。核对自动审查的限定力度、太平洋时间截止和默认变更日。按账户核对 AI credits 和长期默认设置。",
+      "reason": "GitHub 12 月 15 日确认 Adaptive 和 Max 正式可用。核对企业、组织与仓库三级上限、优惠范围、太平洋时间截止和默认等级变更日。",
       "curatedId": "2026-12-15-copilot-code-review-adaptive",
       "needsPricingFollowUp": true
     },
@@ -37,7 +37,7 @@
       "contentHash": "11a55b5ef51d6e38a6e8e6058de65b5e404497f9c3789931fa731a7cd1dde0c9",
       "status": "published",
       "reviewedAt": "2026-12-16",
-      "reason": "官方活动 Markdown 核对 12 月 15 日起止区间、基准 2.5、限时 0.75 和单列长期 1.25。三档使用资格另核官方分档模型表。",
+      "reason": "活动 Markdown 核对起止时间、基准 2.5、限时 0.75 与长期 1.25。当前概览将 1214 文本入口列在四档，Small 的实际接入资格另行复核。",
       "curatedId": "2026-12-15-volc-agent-plan-deepseek-flash-1214",
       "needsPricingFollowUp": true
     },
@@ -67,7 +67,7 @@
       "contentHash": "c160efcbedbbe499f6519f1e86076b125a8468e3fed641557702943d8867fffa",
       "status": "published",
       "reviewedAt": "2026-12-16",
-      "reason": "MiniMax 官方账号的原帖与 X 同源嵌入数据确认北京时间 12 月 14 日上线。模型目录和兼容接口核对了精确 API ID，按量报价留待正式核价。",
+      "reason": "MiniMax 官方帖与同源发布元数据确认 12 月 14 日 API 上线。两份 API 文档都注明高速版仅按量付费，各地区 M Plan 型号表未列 Highspeed。按量费率另核。",
       "curatedId": "2026-12-14-minimax-m4-highspeed",
       "needsPricingFollowUp": true
     },
@@ -77,7 +77,7 @@
       "contentHash": "f9cb2c36c0e99a88e694cc07c8401a76d90765cb119c2f9ef93be9e39d42bcdf",
       "status": "published",
       "reviewedAt": "2026-12-16",
-      "reason": "稀宇科技原文与真实发布时间确认 12 月 13 日正式接入。国际及中国 M Plan 的四个型号栏和用量说明独立核对，文档没有精确到 1214。",
+      "reason": "稀宇科技 12 月 13 日原文确认正式接入。中国站和国际站四档均核对为只计周额度，未公布具体后端小版本。",
       "curatedId": "2026-12-13-minimax-m-plan-deepseek-flash",
       "needsPricingFollowUp": false
     },

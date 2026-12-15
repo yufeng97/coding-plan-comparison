@@ -20,7 +20,7 @@
       "id": "2026-12-15-copilot-code-review-adaptive",
       "date": "2026-12-15",
       "title": "Copilot 代码审查 Adaptive 和 Max 正式可用",
-      "summary": "Adaptive 按 PR 复杂度在 Lite、Balanced 和 Max 中选择审查力度，并遵守组织或仓库设置的上限。太平洋时间 12 月 31 日 23:59 前，符合条件的 Adaptive 自动审查享七折。手动审查和其他力度无此优惠。无明确设置时，内置默认力度将于 2027 年 1 月 14 日从 Balanced 改为 Adaptive。",
+      "summary": "Adaptive 按 PR 复杂度在 Lite、Balanced 和 Max 中选择审查力度，受企业、组织或仓库设置的上限限制。太平洋时间 12 月 31 日 23:59 前，符合条件的 Adaptive 自动审查享七折。手动审查和其他力度无此优惠。无明确设置时，内置默认力度将于 2027 年 1 月 14 日从 Balanced 改为 Adaptive。",
       "category": "tool-update",
       "vendor": "GitHub Copilot",
       "source": "GitHub 官方更新日志",
@@ -31,14 +31,14 @@
     {
       "id": "2026-12-15-volc-agent-plan-deepseek-flash-1214",
       "date": "2026-12-15",
-      "title": "方舟 Agent Plan 三档可用 DeepSeek V4.1 Flash 1214",
-      "summary": "Medium、Large 和 Max 可调用 deepseek-v4.1-flash-1214。以系数 2.5 为基准，12 月 15 日起限时按 0.75 抵扣 AFP，至 2027 年 1 月 31 日 23:59:59。官方活动表还单列系数 1.25 的长期档。档位月费、首购与续费条件见套餐规则。",
+      "title": "方舟公布 DeepSeek V4.1 Flash 1214 限时抵扣",
+      "summary": "方舟当前模型表在 Small、Medium、Large 和 Max 四档均列出 deepseek-v4.1-flash-1214 的文本入口。以系数 2.5 为基准，12 月 15 日起限时按 0.75 抵扣 AFP，至 2027 年 1 月 31 日 23:59:59。活动表另列系数 1.25 的长期档。",
       "category": "pricing-change",
       "vendor": "火山方舟",
       "source": "火山方舟官方活动表（Markdown）",
       "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
       "evidenceUrls": [
-        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md"
       ],
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
@@ -63,7 +63,7 @@
       "id": "2026-12-14-minimax-m4-highspeed",
       "date": "2026-12-14",
       "title": "MiniMax 正式开放 MiniMax-M4-Highspeed API",
-      "summary": "MiniMax 官方确认高速版开放 API，模型 ID 为 MiniMax-M4-Highspeed。厂商称输出速度可达每秒 200 个以上 token，约为标准版 M4 的 2 至 3 倍。API 文档单列该型号。M Plan 的各档可用性另查套餐模型表。",
+      "summary": "MiniMax 官方确认高速版开放 API，模型 ID 为 MiniMax-M4-Highspeed。厂商称输出可达每秒 200 个以上 token，约为标准版 M4 的 2 至 3 倍。官方模型目录和兼容接口都注明该型号仅按量付费，M Plan 四档的语言模型名单均未列 Highspeed。",
       "category": "model-release",
       "vendor": "MiniMax",
       "source": "MiniMax 官方发布公告",
@@ -79,14 +79,14 @@
       "id": "2026-12-13-minimax-m-plan-deepseek-flash",
       "date": "2026-12-13",
       "title": "MiniMax M Plan 正式接入 DeepSeek V4.1 Flash",
-      "summary": "MiniMax 12 月 13 日宣布 MiniMax Code 与 M Plan 正式支持 DeepSeek V4.1 Flash。中国站和国际站的 Go、Explore、Build、Scale 四档均列出该模型，调用计入周额度。官方套餐资料仍将型号写为 DeepSeek V4.1 Flash，具体后端小版本待核。",
+      "summary": "MiniMax 12 月 13 日宣布 MiniMax Code 和 M Plan 正式支持 DeepSeek V4.1 Flash。中国站和国际站的 Go、Explore、Build、Scale 均支持该模型。调用只占周额度，5 小时额度不扣减。官方套餐资料使用 DeepSeek V4.1 Flash 名称，具体后端小版本待核。",
       "category": "tool-update",
       "vendor": "MiniMax",
       "source": "MiniMax 稀宇科技官方公告",
       "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
       "evidenceUrls": [
         "https://platform.minimax.cn/docs/m-plan/intro.md",
-        "https://platform.minimax.io/docs/token-plan/intro.md"
+        "https://platform.minimax.io/docs/m-plan/intro.md"
       ],
       "needsPricingFollowUp": false,
       "checkedAt": "2026-12-16"
