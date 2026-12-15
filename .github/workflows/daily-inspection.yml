@@ -112,6 +112,14 @@ jobs:
         with:
           path: data/audit/news/*.json
           key: ${{ steps.cache-key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+      - name: 在可信检出中生成专题复核清单
+        id: guide-impact
+        if: ${{ steps.credentials.outputs.ready == 'true' && contains(fromJSON('["ok","partial"]'), steps.collect.outputs.report-status) }}
+        run: |
+          out="$RUNNER_TEMP/inspection"
+          mkdir -p "$out"
+          npm run news:feed -- --require-today --all --inbox data/audit/news/inbox.json --output "$out/pending-candidates.json"
+          npm run news:impact -- "$out/pending-candidates.json" "$out/guide-impact.json"
       - name: 安装 Claude Code（固定版本）
         if: steps.credentials.outputs.ready == 'true'
         run: npm install --global --ignore-scripts "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"

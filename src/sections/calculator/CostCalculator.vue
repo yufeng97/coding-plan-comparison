@@ -200,6 +200,7 @@ async function importFile(event: Event) {
 <template>
   <details class="method-box cost-calculator" id="costCalculator" open>
     <summary>按用量估算月费</summary>
+    <p class="maintenance-meta"><a href="./subscriptions/">管理多笔订阅与 API 支出，生成消费体检报告 →</a></p>
     <p id="costFeedback" class="table-feedback" role="status" aria-live="polite">{{ calcUiState.feedback }}</p>
     <p id="costDefaultPlan" v-if="pickerDefault">选购默认方案 · {{ planTitle(pickerDefault.plan) }} · {{ pickerDefault.modelLabel }} · {{ pickerDefault.terms }}</p>
     <p v-else id="costDefaultPlan">当前选购条件没有默认套餐，可选择 API 模型单独算账。</p>

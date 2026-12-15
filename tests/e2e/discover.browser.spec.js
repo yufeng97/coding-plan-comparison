@@ -1,0 +1,95 @@
+"use strict";
+const {test, expect} = require("@playwright/test");
+const {catalog, waitForApp} = require("./helpers");
+
+test("从首页搜索版本，返回仍保留查询，可按工具和厂商反查套餐", async ({page}) => {
+  await page.goto("/");
+  await waitForApp(page);
+  await page.getByRole("link", {name:"全站搜索与选购专题"}).click();
+  const search = page.getByRole("searchbox");
+  await search.fill("GLM 5.3");
+  await page.getByLabel("搜索类别").selectOption("模型");
+  await page.getByRole("link", {name:"GLM-5.3 在哪里能用？", exact:true}).click();
+  await expect(page).toHaveURL(/\/models\/glm-5-3\/$/);
+  await expect(page.getByText("API 计价",{exact:true})).toBeVisible();
+  await expect(page.locator("[data-plan]").first()).toBeVisible();
+  await expect(page.locator('article[data-plan="plan-0168"]')).toHaveCount(0);
+  await page.goBack();
+  await expect(search).toHaveValue("GLM 5.3");
+  await expect(page.getByLabel("搜索类别")).toHaveValue("模型");
+  await page.reload();
+  await expect(search).toHaveValue("GLM 5.3");
+  await page.getByRole("button",{name:"清除搜索"}).click();
+  await expect(search).toBeFocused();
+  await search.fill("claude code");
+  await page.getByRole("link", {name:/Claude Code 可以接入/}).click();
+  await expect(page.getByText(/支持 Claude Code 不代表附赠/).first()).toBeVisible();
+  await page.getByRole("link",{name:/带入选购条件/}).click();
+  await waitForApp(page);
+  await expect(page.locator("#pickerTool")).toHaveValue("claude");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/tools\/claude-code\/$/);
+  await page.goForward();
+  await expect(page.locator("#pickerTool")).toHaveValue("claude");
+  await page.goto("/discover/");
+  await search.fill("kimi");
+  await expect(page.getByRole("link",{name:/Kimi 怎么选档/})).toBeVisible();
+  await search.fill("plan-0168");
+  await page.locator('[data-guide-group="套餐"] a:visible').click();
+  await expect(page).toHaveURL(/\/history\/plan-0168\/$/);
+  await expect(page.locator("h1")).toContainText(catalog.PLANS.find(p=>p.id==="plan-0168").plan);
+});
+
+test("专题无需脚本即可阅读，站点地图和独立分享信息可用", async ({page,request}) => {
+  const sitemap = await request.get("/sitemap.xml");
+  const text = await sitemap.text();
+  expect(text).toContain("/budget/100/</loc>");
+  expect(text).toContain("/models/glm-5-3/</loc>");
+  const response = await request.get("/tools/private/other.html");
+  expect(response.status()).toBe(403);
+  await page.context().route("**/*.js", route => route.abort());
+  for (const path of ["budget/100/", "plans/kimi/", "compare/kimi-vs-glm/", "free/", "guides/claude-code/"]) {
+    await page.goto("/" + path);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("article[data-plan]").first()).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href",new RegExp(path+"$"));
+    const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
+    expect(schema.mainEntity.itemListElement.length).toBeGreaterThan(0);
+    const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect((await request.get(new URL(image).pathname)).ok()).toBeTruthy();
+  }
+});
+
+test("375px 专题页没有页面级横向滚动，可打开对比和指定 API", async ({page}) => {
+  await page.setViewportSize({width:375,height:812});
+  for(const path of ["discover/", "guides/codex/", "models/glm-5-3/", "compare/mimo-lite-vs-standard/"]){
+    await page.goto("/"+path);
+    await page.evaluate(()=>document.fonts.ready);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  }
+  await page.getByRole("link",{name:/并排比较两档/}).click();
+  await expect(page.locator("#cmpModal")).toBeVisible();
+  await page.goto("/models/glm-5-3/");
+  await page.getByRole("link",{name:/用此型号试算/}).click();
+  await waitForApp(page);
+  await expect(page.locator("#calculator")).toBeVisible();
+  await expect(page).toHaveURL(/cmodel=.*GLM-5.3/i);
+});
+
+test("320px 顶栏的搜索和订阅与品牌同排，任务导航独占第二排", async ({page})=>{
+  await page.setViewportSize({width:320,height:720});
+  await page.goto("/");
+  await waitForApp(page);
+  await page.evaluate(()=>document.fonts.ready);
+  const top=page.getByRole("banner");
+  const brand=await top.getByRole("link",{name:/Coding Plan/}).boundingBox();
+  for (const name of ["全站搜索与选购专题","我的订阅与消费体检"]) {
+    const box=await top.getByRole("link",{name}).boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(brand.x+brand.width);
+    expect(box.x+box.width).toBeLessThanOrEqual(320);
+    expect(Math.abs(box.y+box.height/2-brand.y-brand.height/2)).toBeLessThan(3);
+  }
+  const nav=await top.getByRole("navigation",{name:"主要内容"}).boundingBox();
+  expect(nav.y).toBeGreaterThanOrEqual(brand.y+brand.height);
+  expect(nav.y+nav.height).toBeLessThanOrEqual(96);
+});

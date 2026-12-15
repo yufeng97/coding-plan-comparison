@@ -188,6 +188,16 @@ function visiblePageText(text) {
   return visible;
 }
 
+/** 多地址连接错误有时只在子错误里包含具体原因。列表、文章、分页共用同一格式。 */
+function sourceError(error) {
+  const message = error instanceof Error ? error.message.trim() : String(error ?? "").trim();
+  if (message) return message;
+  const cause = error?.cause ?? error;
+  const failures = cause instanceof AggregateError ? cause.errors : [cause];
+  const detail = failures.map(item => item?.code || item?.message || item?.name).filter(Boolean);
+  return [...new Set(detail)].join(", ") || cause?.name || "来源请求失败";
+}
+
 /** Collect source data without changing the repository, and return only review candidates.
  * @param {{config:any,state?:NewsState,inbox?:import('./inbox').Inbox,days?:number,knownVendors?:KnownVendor[],now?:Date,importItems?:any[],initialErrors?:Array<{sourceId:string,message:string}>} & NetworkOptions} options
  * @returns {Promise<{report:NewsReport,state:NewsState,inbox:import('./inbox').Inbox,health:{schemaVersion:number,checkedAt:string,status:string,sources:SourceHealth[],errors:Array<{sourceId:string,message:string}>}}>} */
@@ -254,7 +264,7 @@ async function collectNews(options) {
                 if (!parsedArticle.publishedAt) (result.missingPublicationDates ||= []).push(parsedArticle.url);
                 else if (publicationTime(parsedArticle.publishedAt) > end) (result.futurePublicationDates ||= []).push(parsedArticle.url);
                 result.pagesFetched++;
-              } catch (error) { articleErrors.push(url + ": " + (error instanceof Error ? error.message : String(error))); }
+              } catch (error) { articleErrors.push(url + ": " + sourceError(error)); }
             }
             if (!items.length && articleErrors.length) throw new Error(articleErrors.join("; "));
             if (articleErrors.length) {
@@ -278,7 +288,7 @@ async function collectNews(options) {
               } catch (error) {
                 if (!items.length) throw error;
                 result.status = "partial";
-                result.error = `HN 第 ${page + 1} 页失败：${error.message}`;
+                result.error = `HN 第 ${page + 1} 页失败：${sourceError(error)}`;
                 errors.push({ sourceId: source.id, message: result.error });
                 break;
               }
@@ -304,11 +314,7 @@ async function collectNews(options) {
         }
         result.sourceDate = page ? "页面变化的观测时间，不是新闻发布日期或改价证据" : source.kind === "blog" || qwen ? "官方文章的真实发布日期；缺失日期单列待核" : source.kind === "hn-search" ? "HN 帖子创建时间，不是原文发布时间；发现线索需核对官网" : "Feed 提供的发布日期；仅有 updated 时标记 feed-update";
       } catch (error) {
-        const cause = error?.cause ?? error;
-        const failures = cause instanceof AggregateError ? cause.errors : [cause];
-        const detail = failures.map(item => item?.code || item?.message || item?.name).filter(Boolean);
-        result.error = (error instanceof Error ? error.message.trim() : String(error)) ||
-          [...new Set(detail)].join(", ") || cause?.name || "来源请求失败";
+        result.error = sourceError(error);
         errors.push({ sourceId: result.id, message: result.error });
         // Failed requests never replace the previous cache; stale candidates remain visibly marked.
         items = compatibleCache?.items || [];

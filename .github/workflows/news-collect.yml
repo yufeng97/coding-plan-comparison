@@ -44,6 +44,8 @@ jobs:
           key: ${{ steps.cache-key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             ${{ steps.cache-key.outputs.prefix }}
+      - name: 清理缓存中上次派生的候选和匹配报告
+        run: node -e "for(const name of ['pending-candidates','guide-impact'])require('node:fs').rmSync('data/audit/news/'+name+'.json',{force:true})"
       - name: 隔离损坏的待审队列
         id: quarantine
         run: node -e "const fs=require('node:fs'); const {quarantineCorruptInbox}=require('./scripts/news/collect-news'); const dest=quarantineCorruptInbox('data/audit/news'); if(dest){console.log('已隔离损坏队列：'+dest); if(process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,'corrupt=true\n');}"
@@ -75,6 +77,9 @@ jobs:
         run: |
           node scripts/news/export-feed.js --all --input data/audit/news/latest.json --inbox data/audit/news/inbox.json --output data/audit/news/pending-candidates.json
           echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: 标注候选可能影响的模型、厂商和接入工具（只进入本轮报告）
+        if: steps.export-feed.outputs.ready == 'true'
+        run: npm run news:impact -- data/audit/news/pending-candidates.json data/audit/news/guide-impact.json
       - name: 下载待审队列、来源健康与报告
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

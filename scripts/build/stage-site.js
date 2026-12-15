@@ -66,7 +66,9 @@ async function viteBuild(outDir, root) {
   const { writeCatalog } = await import("./catalog-types.mjs");
   writeCatalog(root);
   const { build } = await import("vite");
+  const { buildGuides } = await import("./guides.mjs");
   await build({ root, configFile: path.join(root, "vite.config.mjs"), logLevel: "warn", build: { outDir, emptyOutDir: true } });
+  await buildGuides(root, outDir);
 }
 
 /** @param {string} [workspace] @param {{ build?: (outDir: string, root: string) => Promise<void>, prerender?: (html: string) => string | Promise<string> }} [options]
@@ -100,6 +102,10 @@ async function stageSite(workspace = repositoryRoot, options = {}) {
     }
     fs.copyFileSync(config, path.join(stage, "vercel.json"));
     const files = listFiles(stage);
+    if (!options.build) {
+      const { pages, links, featured } = require("./check-guides").checkGuides(stage);
+      console.log("专题校验通过，共 " + pages + " 页、" + links + " 条站内引用和 " + featured + " 张独立分享图");
+    }
     swapStarted = true;
     swapDirectory({ stage, backup, destination, removeOwned });
     return { directory: destination, files };

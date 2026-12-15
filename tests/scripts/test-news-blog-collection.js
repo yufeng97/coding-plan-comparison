@@ -30,6 +30,16 @@ async function main() {
   assert.equal(partial.health.sources[0].consecutiveFailures, 1);
   assert.match(partial.report.errors[0].message, /broken.*503/);
 
+  const emptyError = await collect(async url => {
+    if (String(url).endsWith("/news")) return new Response(index("haiku", "broken"));
+    if (String(url).endsWith("/haiku")) return new Response(article("Claude Haiku 5.5"));
+    const timeout = Object.assign(new Error(), {code:"ETIMEDOUT"});
+    throw new AggregateError([timeout,timeout,new Error("示例错误")]);
+  });
+  assert.equal(emptyError.report.status, "partial");
+  assert.match(emptyError.report.errors[0].message, /broken: ETIMEDOUT, 示例错误$/);
+  assert.equal(emptyError.health.sources[0].error, emptyError.report.errors[0].message);
+
   const failed = await collect(async () => new Response("unavailable", { status: 503 }), { state: first.state, inbox: first.inbox });
   assert.equal(failed.report.status, "failed");
   assert.equal(failed.report.sources[0].cacheStale, true);

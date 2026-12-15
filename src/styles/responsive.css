@@ -7,6 +7,9 @@
   .primary-nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 2px; margin-right: 0; }
   .primary-nav a { min-height: 40px; font-size: clamp(12px, 3.4vw, 14px); }
 }
+@media (max-width: 350px) {
+  .topbar .brand-mark { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .chip, .quick-card, .free-card, .scroll-progress span, .to-top, .theme-btn, .qc-action { transition: none; }

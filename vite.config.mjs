@@ -2,6 +2,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+import { guideDevServer } from "./scripts/build/guides.mjs";
 import vue from "@vitejs/plugin-vue";
 import { classicScripts, publicSourcesOnly, publicAssets } from "./scripts/build/vite-assets.mjs";
 import { watchCatalog } from "./scripts/build/catalog-types.mjs";
@@ -41,6 +42,7 @@ export default defineConfig({
   resolve: { alias: { "@domain": path.join(root, "src/domain"), "@app": path.join(root, "src/application"), "@state": path.join(root, "src/state"), "@browser": path.join(root, "src/browser"), "@generated": path.join(root, "src/generated") } },
   plugins: [
     publicSourcesOnly({ root }),
+    guideDevServer(),
     publicAssets({ root }),
     watchCatalog({ root }),
     /* 组件都用 <script setup>，关掉 Options API 支持，运行时更小 */

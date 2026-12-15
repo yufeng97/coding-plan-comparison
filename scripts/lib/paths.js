@@ -16,7 +16,7 @@ function blockedSegment(relToRoot, names = [".git"]) {
 /** 公共站点白名单（build:site 与本地预览共用）：入口、RSS 与 css/js/libs/img/feeds 目录内的文件。路径段区分大小写。 */
 function publicSiteFile(relToRoot) {
   const rel = String(relToRoot || "").split(/[/\\]/).join("/");
-  return ["index.html", "changes.xml"].includes(rel) || /^(?:css|js|libs|img|feeds)\//.test(rel);
+  return ["index.html", "changes.xml", "sitemap.xml", "robots.txt"].includes(rel) || guideFile(rel) || /^(?:css|js|libs|img|feeds)\//.test(rel);
 }
 
 /** 任一路径段以 . 开头（隐藏文件或目录，包括 .git、.vercel）。 */
@@ -24,4 +24,9 @@ function hiddenSegment(relToRoot) {
   return String(relToRoot || "").split(/[/\\]/).some((segment) => segment.startsWith("."));
 }
 
-module.exports = { insideRoot, blockedSegment, publicSiteFile, hiddenSegment };
+/** 生成页只开放固定类别下一层的 index.html。 */
+function guideFile(rel) {
+  return /^(?:(?:discover|subscriptions|free)|(?:tools|plans|guides|budget|compare|models)\/[a-z0-9]+(?:-[a-z0-9]+)*|history\/plan-\d+)\/index\.html$/.test(rel);
+}
+
+module.exports = { guideFile, insideRoot, blockedSegment, publicSiteFile, hiddenSegment };

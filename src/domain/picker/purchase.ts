@@ -30,7 +30,7 @@ function monthlyOffer(plan: Plan, mode: string) {
     return { monthly: plan.priceM, inferred: false };
 }
 
-function paymentQuote(plan: Plan, billing: string): PaymentQuote {
+export function paymentQuote(plan: Plan, billing: string): PaymentQuote {
     const mode = Object.hasOwn(PICKER_BILLING_LABELS, billing) ? billing : "M";
     const label = PICKER_BILLING_LABELS[mode]!;
     const annual = mode === "Y";

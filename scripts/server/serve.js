@@ -18,6 +18,7 @@ const types = {
   ".woff2": "font/woff2",
   ".svg": "image/svg+xml",
   ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".xml": "application/rss+xml; charset=utf-8",
   ".png": "image/png",
   ".webp": "image/webp",
@@ -36,7 +37,7 @@ function fileFromUrl(urlPath, base = root) {
   /* NTFS 的目录流别名（如 .git::$INDEX_ALLOCATION）不会被 realpath 还原。
    * 网站路径无需冒号，统一拒绝原样和 URL 编码后的流名称。 */
   if (rel.includes("\0") || rel.includes(":")) return null;
-  if (rel === "/") rel = "/index.html";
+  if (rel.endsWith("/")) rel += "index.html";
   const stripped = rel.replace(/^[/\\]+/, "");
   if (!stripped || path.isAbsolute(stripped) || /^[a-zA-Z]:/.test(stripped)) return null;
   const resolved = path.resolve(base, stripped);
@@ -82,7 +83,7 @@ function createServer(options = {}) {
           return;
         }
         r.writeHead(200, {
-          "Content-Type": types[ext] || "application/octet-stream",
+          "Content-Type": path.basename(file) === "sitemap.xml" ? "application/xml; charset=utf-8" : types[ext] || "application/octet-stream",
           "Cache-Control": "no-cache",
           ETag: etag,
           "X-Content-Type-Options": "nosniff",

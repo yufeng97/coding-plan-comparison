@@ -62,7 +62,7 @@ onBeforeUnmount(() => {
     <div class="cmp-head"><h3 id="planDetailsTitle">{{ plan ? planTitle(plan) : "完整套餐权益" }}</h3><button type="button" class="chip" id="planDetailsCloseBtn" @click="modal.close">关闭 <span aria-hidden="true">✕</span></button></div>
     <div id="planDetailsBody" v-if="plan"><dl class="plan-detail-fields"><div v-for="field in fields" :key="field.label"><dt>{{ field.label }}</dt><dd v-if="field.links && field.links.length"><template v-for="(link, index) in field.links" :key="link.href + index"><template v-if="index"> · </template><a :href="link.href" target="_blank" rel="noopener">{{ link.text }}</a></template></dd><dd v-else-if="field.links">—</dd><dd v-else>{{ field.value }}</dd></div></dl>
       <div class="maintenance-plan-actions"><CompareButton :plan="plan" scope="planDetails" /><WatchButton :plan="plan" /><button id="planDetailsReportBtn" type="button" class="chip" @click="reportError">价格有误？去纠错</button><a v-if="safeLink(plan.url)" :href="safeLink(plan.url)" target="_blank" rel="noopener">官网购买与权益规则 ↗</a></div>
-      <p id="planFollowFeedback" class="table-feedback" role="status" aria-live="polite">{{ followFeedback }}</p><PlanHistory :key="plan.id" :plan-id="plan.id" />
+      <p id="planFollowFeedback" class="table-feedback" role="status" aria-live="polite">{{ followFeedback }}</p><div class="maintenance-plan-actions"><a :href="'./history/' + plan.id + '/#timeline'">查看价格与权益历史</a><a :href="'./subscriptions/#add=' + plan.id">记入我的订阅</a></div><PlanHistory :key="plan.id" :plan-id="plan.id" />
     </div>
   </dialog>
 </template>

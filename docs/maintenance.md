@@ -27,6 +27,17 @@ GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 A
 
 官网编程新闻与模型发布的标题和链接由每日数据更新同步。OpenCode 的自动核价范围见下节。其余价格、额度和套餐可用性由维护者按下文规则核实。需要自动核实并起草 PR 时，再按下面的可选 Claude 巡检配置凭据。
 
+候选导出后自动生成 `guide-impact.json`，只随本次采集报告归档。专用分支仍只推送候选和来源健康。匹配报告沿用专题的工具与完整版本规则，关联候选 ID、内容哈希、状态、发布日期和受影响路径。价格及权益提示、日期缺口和命中专题仅用于人工复核排序。保留未命中条目、暂缓记录和失败来源。上一次的匹配结果不能补作当天的证据。
+
+本机复查同一轮的完整队列，先确认采集报告可用。以下命令的第一步失败时不要读取旧导出。
+
+```sh
+npm run news:feed -- --require-today --all --inbox data/audit/news/inbox.json --output data/audit/news/pending-candidates.json
+npm run news:impact
+```
+
+自定义回放用 `npm run news:impact -- 输入.json 输出.json`。核对报告时间、来源错误和未发表原文。拒绝截断、失败或数量不符的队列。报告与本机用户数据都不随站发布。
+
 ### 厂商官网自动核价
 
 每日新闻采集结束后，GitHub Actions 运行 `npm run pricing:official`。目录内 61 个厂商或地区产品均有官网核查入口。专用解析器覆盖 92 档套餐，另有 168 档登记在[结构化报价清单](../scripts/build/official-pricing/structured-sources.json)。清单中的 `url` 必须与永久 ID 在套餐目录中的地址一致，官网迁移后通过 `canonical` 指定已核实的最终下载地址。按席位、限地区、仅老用户和其他特殊条件仍需人工核对。运行摘要列出已核实和仍需复审的数量。
@@ -121,17 +132,17 @@ GitHub Actions 负责确定性采集（每天 08:17 采集并把增量候选 JSO
 
 Cursor 云电脑按次启动，跑完即销毁，虚拟机里的 cron 不会留到下一次；审核记忆由 Git 中的 `data/news/decisions.json` 持久化，避免跨日重复审稿。
 
-候选分支保留本轮报告，以及近 14 天内新发现或有修订的持久队列条目。编辑端读取当天报告，按当前 `main` 的审核账本再次去重后，默认每批导出 120 条待审、40 条暂缓；内容有变化的暂缓项优先。报告里的 `reportCheckedAt` 是实际采集时间，`generatedAt` 是导出时间。来源部分失败可以继续审核已有材料，整轮失败会保留上一份候选分支。
+候选分支保留本轮报告，以及近 14 天内新发现或有修订的持久队列条目。编辑端读取当天报告，按当前 `main` 的审核账本再次去重后，默认每批导出 120 条待审、40 条暂缓。自动巡检使用 `--all` 取消批次截断，内容有变化的暂缓项优先。报告里的 `reportCheckedAt` 是实际采集时间，`generatedAt` 是导出时间。来源部分失败可以继续审核已有材料，整轮失败会保留上一份候选分支。
 
 精选新闻 PR 的完整 CI 在预合并版本上运行。若最终合并内容与测试版本不同，工作流会对最终提交补跑 CI，再把该提交交给发布流程。仅在两个 JSON 达到各自容量时，自动更新才允许移除最旧记录。
 
-在 [cursor.com/automations](https://cursor.com/automations) 新建并保存对应规则后才会运行。Free 与 Plus 不含 Cloud Agents / Automations；需要当前文档所列的包含云代理的方案。本仓库没有代为打开这些开关。
+在 [Cursor Automations](https://cursor.com/automations) 单独管理触发器和权限。2026-12-15 核对三个现有任务均为启用状态。任务引用可信主线的规则文件，仓库修改合入后才会被后续任务读取。云端设置和具体任务运行成功需分别确认。
 
 | 自动化 | 触发 | 提示文件 | 允许的结果 |
 |---|---|---|---|
-| 每日新闻筛选（轨道 A） | 定时，America/Los_Angeles 每天 17:45（排在 Actions 08:17 采集与推送 `automation/news-feed` 之后） | [.github/automation/cursor-news-curate.md](../.github/automation/cursor-news-curate.md) | 仅改 `data/news/curated.json` 与 `decisions.json`；经门禁与 CI 后自动合并上线 |
+| 每日新闻筛选（轨道 A） | 北京时间每天 08:45（排在 08:17 采集之后，先核对当天时间戳） | [.github/automation/cursor-news-curate.md](../.github/automation/cursor-news-curate.md) | 仅改 `data/news/curated.json` 与 `decisions.json`；经门禁与 CI 后自动合并上线 |
 | 每日价格巡检（轨道 B） | 定时，America/Los_Angeles 每天 18:00 | [.github/automation/cursor-daily.md](../.github/automation/cursor-daily.md) | 仅开待复核 PR，不合并、不改价格逻辑 |
-| PR 审查 | Pull request opened 与 pushed | [.github/automation/cursor-pr-review.md](../.github/automation/cursor-pr-review.md) | 只评论。价格与额度变更不要自动 Approve |
+| PR 审查 | Pull request opened 与 pushed | [.github/automation/cursor-pr-review.md](../.github/automation/cursor-pr-review.md) | 按最新 base 和 head 复审。仅评论，不批准或合并 |
 
 仓库需已在 Cursor 的 GitHub 集成里授权。审查评论以 `cursor` 身份出现。另可在 Automations 里为同一仓库打开 Bugbot，它按 diff 留言且不合并；个人账号只审查自己作为作者的 PR。两者都不要设成价格变更的自动合并条件。
 

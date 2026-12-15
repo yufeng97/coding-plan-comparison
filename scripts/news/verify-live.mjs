@@ -27,7 +27,16 @@ try {
         await first.waitFor({ state: 'visible' });
         assert.equal(await first.locator('time').getAttribute('datetime'), actual.date, url + ' 首条日期不符');
         assert.ok((await first.innerText()).includes(actual.title.replace(/…$/, '')), url + ' 首条正文与标题不符');
-        console.log(url, actual.date, actual.title);
+        await page.getByRole('link', {name:'全站搜索与选购专题'}).first().click();
+        await page.waitForURL(url+'discover/');
+        await page.getByRole('searchbox').fill('plan-0168');
+        await page.locator('[data-guide-group="套餐"] a:visible').click();
+        await page.waitForURL(url+'history/plan-0168/');
+        await page.getByRole('heading',{name:'价格与权益历史'}).waitFor();
+        await page.getByRole('link', {name:'记入账单'}).click();
+        await page.waitForURL(url+'subscriptions/#add=plan-0168');
+        assert.equal(await page.getByLabel('关联套餐').inputValue(),'plan-0168',url+' 账单未带入套餐');
+        console.log(url, actual.date, actual.title, '搜索、历史、订阅入口均已验证');
     }));
     for (const result of results) {
         if (result.status === 'rejected') {

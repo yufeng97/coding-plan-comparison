@@ -120,6 +120,7 @@ watch(() => follow.planIds.length, async () => {
             <button type="button" class="chip" :data-view-plan="selectedPlan.id" @click.stop="showDetails(selectedPlan.id, $event)">完整权益</button>
           </div>
           <p class="maintenance-plan-status">{{ planStatus }}</p>
+          <a :href="'./history/' + selectedPlan.id + '/#timeline'">对照历史价格与近 90 天变化 →</a>
           <PlanHistory :key="selectedPlan.id" :plan-id="selectedPlan.id" />
         </template>
         <p v-else>选择套餐，查看当前核查状态与已确认变更。</p>

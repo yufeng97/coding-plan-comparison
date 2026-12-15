@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const { parseBlogLinks, parseBlogArticle, parseQwenBlog } = require("../../scripts/news/blog");
 
 const ANTHROPIC = "https://www.anthropic.com/news";
-const PATHS = ["^/news/[^/]+/?$", "^/claude-[a-z0-9-]+-[0-9][a-z0-9-]*/?$"];
+const PATHS = require("../../data/config/news-sources.json").sources.find(s=>s.id==="anthropic-news").articlePaths;
 const description = "A newly announced model for coding tasks and practical applications.";
 const paragraph = `<p>${description}</p>`;
 const article = (body, meta = "") => `<html><head>${meta}</head><body><main><article>${body}</article></main></body></html>`;
@@ -29,6 +29,12 @@ function tests() {
       '<a href="https://evil.example/news/launch">External</a><a href="https://www.anthropic.com.evil.example/news/launch">Spoof</a>' +
       '<script>const hidden="<a href=\'/news/script\'>script</a>";</script><!-- <a href="/news/comment">comment</a> --></main>';
     assert.deepEqual(parseBlogLinks(html, ANTHROPIC, PATHS), { urls:["https://www.anthropic.com/claude-haiku-5-5", "https://www.anthropic.com/news/launch"], truncated:false });
+  });
+  test("Anthropic 分类入口不占用文章限额，同前缀文章照常进入待审队列", () => {
+    const html = '<main><a href="/news/partnerships">Partnerships</a><a href="/news/features/">Features</a>' +
+      '<a href="/news/policy">Policy</a><a href="/news/safeguards">Safeguards</a>' +
+      '<a href="/news/security">Security</a><a href="/news/security-update">Update</a></main>';
+    assert.deepEqual(parseBlogLinks(html, ANTHROPIC, PATHS, {maxArticles:1}), {urls:[ANTHROPIC+"/security-update"],truncated:false});
   });
   test("文章链接解析正确处理属性实体、相对路径以及每次最多20篇", () => {
     const html = '<main>' + Array.from({ length:23 }, (_, i) => `<a href="/news/model-${i}?id=${i}&amp;utm_source=feed">Model</a>`).join("") + '</main>';

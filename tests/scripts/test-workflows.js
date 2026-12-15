@@ -172,7 +172,9 @@ async function main() {
     assert.match(exportFeed, /export-feed\.js --all/);
     assert.doesNotMatch(exportFeed, /continue-on-error|hashFiles/);
     assert.doesNotMatch(news, /CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY|gh pr merge/, "基础采集不依赖 Claude，也不自动合并");
+    assert.match(news, /if: steps\.export-feed\.outputs\.ready == 'true'\s+run: npm run news:impact -- data\/audit\/news\/pending-candidates.json data\/audit\/news\/guide-impact.json/);
     const publishFeed = jobBlock(news, "publish-feed");
+    assert.doesNotMatch(publishFeed, /guide-impact|npm run|checkout@/);
     assert.match(publishFeed, /HEAD:refs\/heads\/automation\/news-feed/, "增量候选只推到专用分支");
     assert.doesNotMatch(publishFeed, /push[^\n]*refs\/heads\/main|HEAD:refs\/heads\/main/, "候选分支作业不得推 main");
   });
@@ -297,6 +299,12 @@ async function main() {
     }
     const saveCacheAt = inspect.indexOf("actions/cache/save@");
     const claudeStepAt = inspect.indexOf("claude-code");
+    const impact = stepBlock(inspect,"guide-impact");
+    assert.match(impact, /steps\.collect\.outputs\.report-status/);
+    assert.match(impact, /news:feed -- --require-today --all/);
+    assert.match(impact, /npm run news:impact/);
+    assert.ok(inspect.indexOf("npm run news:impact") < claudeStepAt);
+    assert.doesNotMatch(inspect, /Bash\(npm run news:(?:feed|impact)/);
     assert.ok(saveCacheAt > 0 && claudeStepAt > 0 && saveCacheAt < claudeStepAt, "news-inbox 缓存在运行 Claude 之前保存，防止跨日缓存投毒");
     assert.match(inspect, /npm install --global --ignore-scripts "@anthropic-ai\/claude-code@/);
   });

@@ -18,6 +18,8 @@
 2. `data/audit/news/triage.json`：本次运行前刚采集并导出的审核材料。再看同目录的 `latest.json`（本次候选）与 `health.json`（来源健康）。
 3. `data/sources/data.js` 里与候选相关的 `PLANS`、`API_PRICES`、`PRICE_CHECKS`、`DYNAMICS`、`SOURCES` 现有条目和写法。
 
+读取结果目录中的 `guide-impact.json`，核对 reportCheckedAt 与本轮 latest.json 一致。缺少本轮清单时记录原因并通过 triage 核对。保留来源失败和无法匹配的型号。关联结果只用于找到要核对的厂商、工具和版本，不作为定价或订阅权益证据。未成功导出的轮次不能读旧文件。改动权益后按永久 ID 检查已确认变更与受影响专题，在 PR 中说明需由 CI 复查的历史页和续费提示，核对首次实付、周期、窗口和模型增减。无新核价证据的条目保留原核价日。
+
 ## 核实规则
 
 - 证据只认厂商官网、官方文档、官方博客或更新日志。用 WebFetch 打开原页面核对原文；搜索结果、媒体报道、论坛和聚合站只能当线索。
