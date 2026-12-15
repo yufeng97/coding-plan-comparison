@@ -98,6 +98,27 @@ test("首屏保留预渲染资料，来源、动态与用量解析只在对应�
   expect(requests).toEqual(["SiteDynamics", "SiteSources", "usage-import"]);
 });
 
+test("生成当天打开动态后补齐历史，下载期间展开的折叠和焦点仍在", async ({ page, request }) => {
+  const html = await (await request.get("/")).text();
+  const day = /data-section-day="([\d-]+)"/.exec(html)?.[1];
+  await page.clock.setFixedTime(new Date(day + "T04:00:00Z"));
+  let resume = () => {};
+  const hold = new Promise(resolve => { resume = () => resolve(undefined); });
+  await page.route("**/SiteDynamics-*.js", async route => { await hold; await route.continue(); });
+  await page.goto("/");
+  const earlier = page.locator("details").filter({ has: page.locator("#earlierList") });
+  const summary = earlier.locator("summary");
+  await expect(earlier.locator("li")).toHaveCount(1);
+  await tab(page, "动态与关注").click();
+  await summary.focus();
+  await summary.press("Enter");
+  const count = Number((await summary.innerText()).match(/(\d+) 条/)[1]);
+  resume();
+  await expect(earlier.locator("li")).toHaveCount(count);
+  await expect(earlier.locator("li").last()).toBeVisible();
+  await expect(summary).toBeFocused();
+});
+
 test("生成当天直达来源说明可展开正文，全程复用预渲染内容", async ({ page, request }) => {
   const html = await (await request.get("/")).text();
   const day = /data-section-day="([\d-]+)"/.exec(html)?.[1];

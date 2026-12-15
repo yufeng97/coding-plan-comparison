@@ -1,0 +1,144 @@
+{
+  "checkedAt": "2026-12-14",
+  "incremental": true,
+  "totals": {
+    "plans": 260,
+    "api": 52,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "official-ark-agent-overview-20261214",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "evidence": "2026-12-14 概览仍列 Small / Medium / Large / Max 目录月价 40 / 200 / 500 / 1000 元。文本与向量模型的 5 小时、周、月 AFP 限额未改。页面写明各档可用的图片、视频、语音模型和 Harness（Small 和 Medium 不含视频生成） 没有 5 小时与周限额，只受日限额和月限额，日限额统一为月限额的一半：10,000 / 50,000 / 125,000 / 250,000 AFP。"
+    },
+    {
+      "id": "official-ark-agent-promo-20261214",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh",
+      "evidence": "2026-06-08 至 2027-03-31，购买 Agent Plan Small、Medium 的账号最多两个月可享 2.5 折：Small 目录价 40 元、折扣价 9.9 元，Medium 目录价 200 元、折扣价 49.9 元，第三个月起恢复原价。名额有限，新购、续费与升配共享资格，用过后不因换档重新获得。"
+    },
+    {
+      "id": "official-ark-agent-invite-20261214",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
+      "evidence": "2026-07-24 至 2026-12-31 的邀请活动：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，每个用户仅一次。创建邀请码后不能再作为受邀用户。这不是目录月价。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0212",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "status": "changed",
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "official-ark-agent-overview-20261214",
+        "official-ark-agent-promo-20261214",
+        "official-ark-agent-invite-20261214"
+      ],
+      "reason": "目录月价仍为 40 元。活动页确认首两个月至多 2.5 折、折扣价 9.9 元，至 2027-03-31，名额有限。概览确认图片、语音模型和 Harness 的日限额为本档月限额的一半。月费未改。",
+      "entitlementsOnly": true,
+      "old": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。部分模型与 Harness 另有日限额。"
+      },
+      "patch": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 10,000 AFP）。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Agent Plan（Small）",
+        "priceM": 40,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0255",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "status": "changed",
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "official-ark-agent-overview-20261214",
+        "official-ark-agent-promo-20261214",
+        "official-ark-agent-invite-20261214"
+      ],
+      "reason": "目录月价仍为 200 元。活动页确认首两个月至多 2.5 折、折扣价 49.9 元，至 2027-03-31，名额有限。概览确认图片、语音模型和 Harness 的日限额为本档月限额的一半。月费未改。",
+      "entitlementsOnly": true,
+      "old": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。部分模型与 Harness 另有日限额。"
+      },
+      "patch": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 50,000 AFP）。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Agent Plan（Medium）",
+        "priceM": 200,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0256",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "status": "changed",
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "official-ark-agent-overview-20261214"
+      ],
+      "reason": "目录月价仍为 500 元。概览确认图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为本档月限额的一半。月费未改。",
+      "entitlementsOnly": true,
+      "old": {
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。部分模型与 Harness 另有日限额。"
+      },
+      "patch": {
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 125,000 AFP）。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Agent Plan（Large）",
+        "priceM": 500,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0257",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "status": "changed",
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "official-ark-agent-overview-20261214"
+      ],
+      "reason": "目录月价仍为 1000 元。概览确认图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为本档月限额的一半。月费未改。",
+      "entitlementsOnly": true,
+      "old": {
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。部分模型与 Harness 另有日限额。"
+      },
+      "patch": {
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 250,000 AFP）。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Agent Plan（Max）",
+        "priceM": 1000,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    }
+  ]
+}

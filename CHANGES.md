@@ -8,6 +8,12 @@
 - Antigravity 文档区分付费 Google AI Pro、高端设备捆绑试用和普通试用的模型与额度。超额 AI credits 按 Gemini Enterprise 标准消耗价，并由开关控制。桌面版 v2.38.0 及以上可用自己的 Gemini API key。各档月费未改。[套餐文档](https://antigravity.google/docs/plans/)
 - OpenAI 于 2026-12-14 在 ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的 Pro 用户开放 Skydive。Business Premium 全球可用。没有新月费，Plus 未列入。[官方博客](https://openai.com/index/meet-skydive/)
 
+## 2026-12-14 每日巡检
+
+- 方舟 Agent Plan 目录月价仍为 Small ¥40、Medium ¥200、Large ¥500、Max ¥1,000。2026-06-08 至 2027-03-31，Small 与 Medium 每个账号最多两个月可享 2.5 折，折扣价 ¥9.9 与 ¥49.9，第三个月起恢复原价，名额有限，新购、续费与升配共享资格。[普惠活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh)
+- Small 和 Medium 不含视频生成。各档支持的图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半，四档分别为 10,000、50,000、125,000、250,000 AFP。文本与向量模型的 5 小时、周、月限额未改。[套餐概览](https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh)
+- 邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次。这不是目录月价。[邀请活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh)
+
 ## 2026-12-13 厂商查档与工具筛选
 
 - 「按厂商查看选档建议」移到推荐卡前，默认跟随首选。查档范围从 5 组 43 档扩展到 58 组 245 档，区分存量、按量、限购和待核价。
