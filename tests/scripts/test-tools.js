@@ -709,6 +709,74 @@ async function main() {
     await assert.rejects(deployment(root, ["--prod"], { build: fakeBuild, environment: { ...environment, DEPLOY_SHA: "main" } }), /DEPLOY_SHA/);
     await assert.rejects(deployment(root, ["--prod"], { build: fakeBuild, environment: { VERCEL_PROJECT_ID: "prj_env" } }), /VERCEL_ORG_ID/);
   }));
+  await test("超出 10 MB 的站点按文件摘要创建部署，只补传缺少的公开内容一次", () => fixture(async (root, write) => {
+    const bytes = Buffer.alloc(4 * 1024 * 1024, 0xab);
+    const digest = require("node:crypto").createHash("sha1").update(bytes).digest("hex");
+    write("js/large-a.js", bytes);
+    write("js/large-b.js", bytes);
+    const calls = [];
+    const result = await deploySite(root, ["--prod"], { build: fakeBuild, token: "mock-token", environment: { DEPLOY_SHA:"a".repeat(40) },
+      fetcher: async (url, init) => {
+        const route = new URL(String(url));
+        calls.push(route.pathname);
+        assert.equal(route.search, "?teamId=team_fixture");
+        assert.equal(init.method, "POST");
+        assert.equal(new Headers(init.headers).get("authorization"), "Bearer mock-token");
+        if (route.pathname === "/v2/files") {
+          assert.equal(new Headers(init.headers).get("x-vercel-digest"), digest);
+          assert.equal(new Headers(init.headers).get("content-type"), "application/octet-stream");
+          assert.deepEqual(init.body, bytes);
+          return new Response(null, {status: 200});
+        }
+        const json = String(init.body);
+        assert.ok(Buffer.byteLength(json) < 10000, "创建请求只应包含清单，不能把站点编码进 JSON");
+        const manifest = JSON.parse(json);
+        assert.equal(manifest.target, "production");
+        assert.equal(manifest.meta.sourceCommit, "a".repeat(40));
+        assert.equal(manifest.files.filter(f => f.sha === digest && f.size === bytes.length).length, 2);
+        if (calls.length === 1) return Response.json({ error: {code:"missing_files", missing:[digest, digest]} }, {status:400});
+        return Response.json({ id:"dpl_uploaded", readyState:"READY" });
+      } });
+    assert.equal(result.readyState, "READY");
+    assert.deepEqual(calls, ["/v13/deployments", "/v2/files", "/v13/deployments"]);
+  }));
+  await test("只为文件上传重试限流和临时错误，重试耗尽不再创建部署", () => fixture(async root => {
+    let creates = 0, uploads = 0;
+    const waits = [];
+    await assert.rejects(deploySite(root, [], { build: fakeBuild, token:"mock-token",
+      wait:async (ms, value) => { waits.push(ms); return value; },
+      fetcher:async (url, init) => {
+        if (String(url).includes("/v2/files")) {
+          uploads++;
+          return uploads === 1 ? new Response("", {status:429,headers:{"Retry-After":"4"}}) : new Response("超时", {status:503});
+        }
+        creates++;
+        const sha = JSON.parse(String(init.body)).files[0].sha;
+        return Response.json({error:{code:"missing_files", missing:[sha]}}, {status:400});
+      },
+    }), /503.*超时/);
+    assert.equal(creates, 1);
+    assert.equal(uploads, 3);
+    assert.deepEqual(waits, [4000,2000]);
+  }));
+  await test("不上传清单外的文件，拒绝上传失败或补传后仍缺文件的部署", () => fixture(async root => {
+    for (const cause of ["unexpected", "failed", "again"]) {
+      let creates = 0, uploads = 0;
+      const deploy = deploySite(root, [], { build: fakeBuild, token: "mock-token", fetcher: async (url, init) => {
+        if (String(url).includes("/v2/files")) {
+          uploads++;
+          if (cause === "failed") return Response.json({ error:{message:"拒绝 mock-token"} }, {status:403});
+          return new Response("{}");
+        }
+        creates++;
+        const sha = JSON.parse(String(init.body)).files[0].sha;
+        return Response.json({ error:{code:"missing_files", message:"仍缺少内容", missing:[cause === "unexpected" ? "../outside" : sha]} }, {status:400});
+      } });
+      await assert.rejects(deploy, cause === "unexpected" ? /清单/ : cause === "failed" ? /403.*拒绝 \[redacted\]/ : /400.*仍缺少内容/);
+      assert.equal(creates, cause === "again" ? 2 : 1);
+      assert.equal(uploads, cause === "unexpected" ? 0 : 1);
+    }
+  }));
   await test("部署网络超时拒绝会向调用方失败，且不会启动轮询", () => fixture(async (root) => {
     let requests = 0, waits = 0;
     const timeout = new Error("timeout fixture"); timeout.name = "TimeoutError";

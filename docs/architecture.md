@@ -145,6 +145,8 @@ GitHub Pages 作为第二个公开部署入口：[coding-plan-comparison](https:
 - Pages 发布作业使用 `pages: write` / `id-token: write`；
 - Vercel 作业只在发布步骤读取 Vercel 凭据。
 
+[发布脚本](../scripts/build/deploy-site.js)按 Vercel 的[文件上传接口](https://vercel.com/docs/rest-api/deployments/upload-deployment-files)发布。创建请求仅发送公开文件的路径、SHA-1 和字节数，避免将整个站点编码进 10 MB 的请求体。遇到 `missing_files` 时核对摘要，仅补传本次构建中缺失的内容，最多并发 6 个文件。上传限流或临时服务错误最多重试两次。补传后重新提交同一份清单，保留来源提交 SHA，状态达到 `READY` 才算发布成功。
+
 Actions 固定到完整 SHA，由 Dependabot 每周检查更新，`tests/scripts/test-workflows.js` 检查这一约定。
 
 两个站点共用页面中的 CSP（禁止内联脚本）与 Referrer Policy；主题引导使用外链脚本。Vercel 额外通过响应头提供 `frame-ancestors`、X-Frame-Options、nosniff 和 Permissions-Policy。原生 GitHub Pages 不解释 `vercel.json`，meta CSP 也不支持 `frame-ancestors`，因此这些响应头仍是部署平台差异；若要求完全对齐，应使用可配置响应头的代理或统一托管平台。

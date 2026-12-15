@@ -4,6 +4,10 @@
 
 ## 1. 现状与演进位置
 
+### 2026-12-15 · 修复 Vercel 发布请求超限
+
+提交 `db9c392` 的 [CI](https://github.com/yufeng97/coding-plan-comparison/actions/runs/49574828540) 9 项全部通过，Linux 和 Windows 各通过 612 项浏览器测试。[首次发布](https://github.com/yufeng97/coding-plan-comparison/actions/runs/49576266451)中 Pages 成功，Vercel 返回 HTTP 400，提示请求体上限 10 MB。原先 727 个文件仅 Base64 内容就有 16,511,080 字节。改用文件摘要后，本地模拟发布的创建请求约 76 KB。模拟所有文件均未缓存并首次限流，逐项核对了 726 份不同内容，重复文件只传一次。
+
 ### 2026-12-15 · 找套餐、算支出与续费复核
 
 [三阶段规划](growth-roadmap.md)与[架构和发布](architecture.md)记录了功能边界和后续维护方式。

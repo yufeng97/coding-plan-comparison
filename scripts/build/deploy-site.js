@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const fs = require("node:fs");
+const { createHash } = require("node:crypto");
 const path = require("node:path");
 const { setTimeout: delay } = require("node:timers/promises");
 const { stageSite } = require("./stage-site");
@@ -42,13 +43,19 @@ async function deployment(workspace, args = [], options = {}) {
   if (!project.projectId || !project.orgId) throw new Error("根目录 .vercel/project.json 缺少项目关联");
   const site = await stageSite(root, stageOptions(root, options));
   const team = project.orgId.startsWith("team_") ? "?teamId=" + encodeURIComponent(project.orgId) : "";
-  const files = site.files.map((file) => ({ file: file.split(path.sep).join("/"),
-    data: fs.readFileSync(path.join(site.directory, file)).toString("base64"), encoding: "base64" }));
+  // 创建部署只提交清单。文件内容取自这次构建的同一份快照，不能按远端返回的路径读盘。
+  const contents = new Map();
+  const files = site.files.map(file => {
+    const bytes = fs.readFileSync(path.join(site.directory, file));
+    const digest = createHash("sha1").update(bytes).digest("hex");
+    contents.set(digest, bytes);
+    return { file: file.split(path.sep).join("/"), sha: digest, size: bytes.byteLength };
+  });
   const body = { name: project.projectName || "coding-plan-comparison", project: project.projectId, files,
     ...(sha ? { meta: { sourceCommit: sha } } : {}),
     projectSettings: { framework: null, buildCommand: null, installCommand: null, outputDirectory: "." },
     ...(args.includes("--prod") ? { target: "production" } : {}) };
-  return { url: "https://api.vercel.com/v13/deployments" + team, team, body, files: site.files };
+  return { url: "https://api.vercel.com/v13/deployments" + team, team, body, contents, files: site.files };
 }
 
 /** Read only the known Windows CLI auth location; tokens never enter messages or artifacts.
@@ -76,18 +83,47 @@ async function deploySite(workspace, args = [], options = {}) {
   const wait = options.wait || delay;
   const redact = (value) => String(value).split(token).join("[redacted]");
   try {
-    const request = async (url, init = {}) => {
+    // https://vercel.com/docs/rest-api/deployments/upload-deployment-files
+    // 上传按摘要幂等。只重试限流和临时服务错误，不盲目重试创建生产部署。
+    const upload = async digest => {
+      for (let attempt = 0; ; attempt++) {
+        const response = await fetcher("https://api.vercel.com/v2/files" + job.team, {
+          method: "POST", body: job.contents.get(digest), signal: AbortSignal.timeout(30000),
+          headers: { Authorization: "Bearer " + token, "Content-Type": "application/octet-stream", "x-vercel-digest": digest },
+        });
+        const text = await response.text();
+        if (response.ok) return;
+        if (attempt >= 2 || (response.status !== 429 && response.status < 500))
+          throw new Error("Vercel 上传 " + response.status + "：" + redact(text).slice(0, 240));
+        const seconds = Number(response.headers.get("retry-after"));
+        await wait(seconds > 0 ? Math.min(seconds, 60) * 1000 : 1000 * 2 ** attempt);
+      }
+    };
+    const request = async (url, init = {}, allowMissing = false) => {
       const response = await fetcher(url, { ...init, headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, signal: AbortSignal.timeout(30000) });
       /* 网关错误可能返回 HTML；先读文本再解析，错误信息保留 HTTP 状态码。 */
       const text = await response.text();
       let parsed;
       try { parsed = JSON.parse(text); }
       catch { throw new Error("Vercel " + response.status + "：响应不是 JSON（" + redact(text.replace(/\s+/g, " ").trim().slice(0, 120)) + "）"); }
-      const result = /** @type {{id?:string,readyState?:string,url?:string,errorMessage?:string,error?:{message?:string},dryRun?:boolean,files?:string[]}} */ (JSON.parse(redact(JSON.stringify(parsed))));
+      const result = /** @type {{id?:string,readyState?:string,url?:string,errorMessage?:string,error?:{code?:string,message?:string,missing?:string[]},dryRun?:boolean,files?:string[]}} */ (JSON.parse(redact(JSON.stringify(parsed))));
+      if (allowMissing && response.status === 400 && result.error?.code === "missing_files") return result;
       if (!response.ok) throw new Error("Vercel " + response.status + "：" + (result.error?.message || "请求失败"));
       return result;
     };
-    let result = await request(job.url, { method: "POST", body: JSON.stringify(job.body) });
+    const create = { method: "POST", body: JSON.stringify(job.body) };
+    let result = await request(job.url, create, true);
+    if (result.error?.code === "missing_files") {
+      const missing = result.error.missing;
+      if (!Array.isArray(missing) || !missing.length || missing.some(sha => !job.contents.has(sha)))
+        throw new Error("Vercel 返回的缺失文件与本次部署清单不符");
+      const digests = [...new Set(missing)];
+      const concurrency = 6;
+      for (let i = 0; i < digests.length; i += concurrency) {
+        await Promise.all(digests.slice(i, i + concurrency).map(upload));
+      }
+      result = await request(job.url, create);
+    }
     if (!result.id) throw new Error("Vercel 未返回部署 ID");
     for (let attempt = 0; attempt <= 120; attempt++) {
       if (result.readyState === "READY") return result;
