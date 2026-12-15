@@ -75,6 +75,7 @@ test("375px 关注套餐的未读变更显示在导航，价格表可按厂商�
   expect(total).toBeGreaterThan(10);
   await all.click();
   await expect(page.locator("#tableBody tr")).toHaveCount(total);
+  await page.getByRole("button", { name: "筛选", exact: true }).click();
   await page.locator("#selectVendor").selectOption("Cursor");
   await expect(page).toHaveURL(/tvendor=Cursor/);
   const vendors = await page.locator("#tableBody .td-vendor").allTextContents();

@@ -37,6 +37,7 @@
     "readme:check": "node scripts/build/readme-stats.js --check",
     "test:news": "node tests/scripts/test-news.js && node tests/scripts/test-news-blog.js && node tests/scripts/test-news-blog-collection.js",
     "test:browser": "playwright test",
+    "verify": "npm run check && npm run typecheck && npm test && npm run build:site && npm run size:check && playwright test",
     "vendor:fonts": "node scripts/build/vendor-fonts.js",
     "build:site": "node scripts/build/stage-site.js",
     "size:check": "node scripts/build/check-bundle-size.js",

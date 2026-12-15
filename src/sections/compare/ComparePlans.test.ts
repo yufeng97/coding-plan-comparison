@@ -37,6 +37,22 @@ test("并排对比采用原生组件行，识别差异和同周期最低价，�
   expect(document.activeElement).toBe(opener);
 });
 
+test("仅看差异保留定位、购买限制与备注，隐藏相同字段和核查链接行", async () => {
+  await tables.render();
+  const plan = runtime.findPlanReference("plan-0002")!;
+  runtime.cmpState.items = [plan, { ...plan, id: "plan-fixture", modelAccess: "byok", note: "需另行支付推理费" }];
+  await flushPromises();
+  runtime.openCmpModal();
+  await flushPromises();
+  document.getElementById("cmpDiffOnlyBtn")!.click();
+  await flushPromises();
+  const row = (id: string) => document.querySelector(`#cmpTable tr[data-cmp-row="${id}"]`);
+  expect(row("position")?.textContent).toContain("要自备 Key");
+  expect(row("note")?.textContent).toContain("需另行支付推理费");
+  expect(row("price")).toBeNull();
+  expect(row("check")).toBeNull();
+});
+
 test("对比降级弹窗把背景设为 inert，移除后少于两档自动关闭并恢复背景", async () => {
   await tables.render();
   const modal = document.getElementById("cmpModal") as HTMLDialogElement;

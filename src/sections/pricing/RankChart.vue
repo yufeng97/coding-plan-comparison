@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, nextTick, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { displayModelName, fmtCNY, planLabel } from "@domain/core";
 import { fullUseCostRangeText, tokSpan } from "@domain/picker/text";
 import { provenance } from "@domain/provenance";
@@ -18,7 +18,7 @@ import CostLegend from "../../components/CostLegend.vue";
 import { useChartLifecycle } from "../../composables/chart-lifecycle";
 useChartLifecycle("chartRank");
 const state = rankState;
-const prerender = inject("prerender", false);
+withDefaults(defineProps<{ showDetails?: boolean }>(), { showDetails: true });
 const tiers = [["flagship", "只看旗舰"], ["all", "含轻量模型"]] as const;
 const scopes = [["credits", "官方口径折算"], ["all", "含全部估算"]] as const;
 const vendors = computed(rankVendors), rows = computed(() => rankRows()), note = computed(rankNote);
@@ -63,7 +63,7 @@ function expandDetails() {
     <div class="table-wrap" tabindex="0" role="region" aria-label="成本排行明细，可横向滚动"><table id="rankDetailTable">
       <caption class="sr-only">与当前模型档和排行口径一致的全部套餐</caption>
       <thead><tr><th scope="col">套餐 / 模型</th><th scope="col">月费</th><th scope="col">每百万 tokens</th><th scope="col">月 tokens 区间</th><th scope="col">依据 / 置信度</th></tr></thead>
-      <tbody id="rankDetailBody" v-if="!prerender">
+      <tbody id="rankDetailBody" v-if="showDetails">
         <template v-for="(row, index) in rows" :key="[row.m.ref || row.m.vendor, row.m.model, row.m.ver, index].join('|')">
           <tr v-if="rankIsEstimate(row.m) && index > 0 && !rankIsEstimate(rows[index - 1].m)" class="rank-divider"><th scope="rowgroup" colspan="5">{{ RANK_ESTIMATE_DIVIDER }}</th></tr>
           <tr><th scope="row">{{ planLabel(row.m) }}<br>{{ displayModelName(row.m.model) }}</th>

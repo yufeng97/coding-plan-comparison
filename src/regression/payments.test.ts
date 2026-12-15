@@ -155,7 +155,7 @@ test("年付保留官网全年金额及真实月均，首次付款不冒充一�
 });
 
 test("满额折算成本显示额度上下界对应的反向区间，固定额度不制造区间", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#rank" });
   const app = page.runtime;
   assert.deepEqual(app.fullUseCostRange({ priceCNY: 100, moLow: 10, moHigh: 20 }), [5, 10]);
   assert.equal(app.fullUseCostRange({ priceCNY: 100, moLow: 10, moHigh: 10 }), null);

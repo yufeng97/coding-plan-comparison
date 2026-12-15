@@ -39,6 +39,7 @@ for (const width of [375, 1280]) {
     await expect.poll(() => new URL(page.url()).searchParams.get("tsort")).toBe("selectedMonthly:-1");
     await page.reload();
     await expect(sort).toHaveValue("selectedMonthly:-1");
+    if (width === 375) await page.getByRole("button", { name: /^筛选/ }).click();
     await page.locator('[data-apply-picker="table"]').click();
     await expect(sort).toHaveValue("priceM:1");
     await expect(sort.locator('option[value="selectedMonthly:1"]')).toBeDisabled();

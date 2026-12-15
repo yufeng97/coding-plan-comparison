@@ -1,12 +1,14 @@
 // @ts-check
 /* 2026-10 全面审查修复：手机表单字号、推荐对比表、窄屏图表标签、预渲染发布页与分享卡片。 */
 const { test, expect } = require("@playwright/test");
-const { chartOf } = require("./helpers");
+const { chartOf, goToSection } = require("./helpers");
 
 test("手机上输入框与下拉字号不小于 16px，避免 iOS 聚焦时放大页面", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#calculator");
   await page.locator("#usageImport > summary").click();
+  await goToSection(page, "#s3b");
+  await expect(page.locator("#metricsModel")).toBeVisible();
   const sizes = await page.evaluate(() => ["#searchInput", "#chartSearch", "#selectCat", "#metricsModel", "#costRequests", "#costModel", "#usageImportText"]
     .map((selector) => [selector, parseFloat(getComputedStyle(/** @type {Element} */ (document.querySelector(selector))).fontSize)]));
   for (const [selector, size] of sizes) expect(size, String(selector)).toBeGreaterThanOrEqual(16);

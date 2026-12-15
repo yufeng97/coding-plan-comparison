@@ -251,7 +251,7 @@ test("选购用量 CTA 带入预算与精确模型，模型改变清除缓存价
 });
 
 test("选购条件只切换本区范围，叠加原筛选并在 URL 与刷新后保留", async () => {
-  let page = await openPage();
+  let page = await openPage({ url: "/#s3b" });
   const app = page.runtime;
   Object.assign(app.pickerState, { budget: "100", region: "cn", tool: "claude", billing: "A" });
   app.tableState.search = "GLM";

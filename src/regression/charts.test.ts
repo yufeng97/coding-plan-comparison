@@ -365,7 +365,7 @@ test("周tokens图按真实区间端点叠画，定额仅显示一个值且图�
 });
 
 test("排行套餐名读取主表，估算柱用斜纹并保留原始精确成本", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#rank" });
   const app = page.runtime;
   Object.assign(app.rankState, { scope: "all", tier: "all" });
   app.findPlanReference(app.METRICS_ALL[0]!.ref)!.plan = "统一名称回归";

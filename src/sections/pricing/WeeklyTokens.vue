@@ -6,6 +6,7 @@ import { weeklyRows } from "./chart-models";
 import ChartLegend from "../../components/ChartLegend.vue";
 import { useChartLifecycle } from "../../composables/chart-lifecycle";
 useChartLifecycle("chartTokens");
+withDefaults(defineProps<{ showDetails?: boolean }>(), { showDetails: true });
 const rows = computed(weeklyRows);
 function per100(midM: number, priceCNY: number) { return priceCNY > 0 ? (midM / priceCNY * 100).toFixed(1) + "M" : "—"; }
 </script>
@@ -21,7 +22,7 @@ function per100(midM: number, priceCNY: number) { return priceCNY > 0 ? (midM / 
       <div id="chartTokens" class="chart chart-fixed"></div>
     </div>
     <div class="chart-card card-text" id="tokenInsight">
-      <div class="token-insight-list" tabindex="0" role="region" aria-label="全部厂商的每周 tokens 性价比明细">
+      <div v-if="showDetails" class="token-insight-list" tabindex="0" role="region" aria-label="全部厂商的每周 tokens 性价比明细">
         <h3>性价比：每 ¥100/月 能买到多少每周 tokens（全部厂商）</h3>
         <p class="token-insight-count">共 {{ rows.length }} 档，按性价比排序；列表可在框内滚动查看。</p>
         <table class="mini-table">

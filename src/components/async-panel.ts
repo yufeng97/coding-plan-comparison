@@ -10,7 +10,7 @@ export function asyncPanel<T extends Component>(name: string, loader: AsyncCompo
     delay: 0,
     timeout: 15000,
     loadingComponent: () => options.data && optionalViewState[options.data].message ? null
-      : h("p", { role: "status" }, `正在加载${name}…`),
+      : h("p", { role: "status", "data-panel-loading": "" }, `正在加载${name}…`),
     errorComponent: () => h("p", { role: "alert" }, [
       `${name}加载失败或超时。${options.refreshHint ?? ""}`,
       h("button", { type: "button", class: "chip", onClick: () => window.location.reload() }, "刷新页面重试"),

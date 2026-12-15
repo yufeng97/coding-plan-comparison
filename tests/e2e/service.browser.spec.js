@@ -100,7 +100,9 @@ test("图表加载失败保留文字数据，重试只重新加载图表", async
   await page.goto("/#s4");
   await expect(page.locator("#chartApi [data-retry-chart]")).toBeVisible();
   await expect(page.locator("#apiDetailBody tr")).toHaveCount(catalog.API_PRICES.length);
+  await page.locator('[data-explore-tab="metrics"]').click();
   await expect(page.locator("#rankDetailBody tr")).not.toHaveCount(0);
+  await page.locator('[data-explore-tab="s4"]').click();
   fail = false;
   await page.locator("#chartApi [data-retry-chart]").click();
   await expect(page.locator("#chartApi canvas")).toHaveCount(1);

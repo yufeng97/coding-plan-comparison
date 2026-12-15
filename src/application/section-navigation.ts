@@ -1,3 +1,4 @@
+import { nextTick } from 'vue';
 import { siteViewState, type AuxiliaryViewName, type ExploreTabId, type NewsTabId } from '../state/app';
 import { byId, evtTarget, qs, qsa } from '../browser/dom';
 import { chartLibraryReady, ensureChartLibrary, markChartsForResize } from '../browser/charts/host';
@@ -80,8 +81,11 @@ export function activatePageForTarget(target: Element | null) {
     const view = resolved.view;
     currentSiteView = view;
     siteViewState.current = view;
-    if (resolved.exploreTab)
+    if (resolved.exploreTab) {
         siteViewState.exploreTab = resolved.exploreTab;
+        if (resolved.exploreTab === "metrics" || resolved.exploreTab === "s4")
+            siteViewState.visited[resolved.exploreTab] = true;
+    }
     if (resolved.newsTab)
         siteViewState.newsTab = resolved.newsTab;
     if (view === "benchmarks" || view === "updates" || view === "contribute")
@@ -129,7 +133,7 @@ function prepareSection(hash: string) {
     catch (e) {
         return null;
     }
-    const target = byId(id);
+    const target = sectionTarget(id);
     if (!target)
         return null;
     if (id === "top")
@@ -157,6 +161,31 @@ export function sectionNavigationToken() {
     return sectionNavigationVersion;
 }
 
+/* 旧链接也可能指向按需挂载的表格内部。先显示所属章节，待真实控件出现后再定位。 */
+function sectionTarget(id: string) {
+    const target = byId(id);
+    if (target) return target;
+    if (/^metrics[A-Z]/.test(id)) return byId("s3b");
+    if (id === "rankDetailBody") return byId("rank");
+    if (id === "apiDetailBody") return byId("s4");
+    return null;
+}
+
+/* 每周用量图紧跟额度表。只在定位它或表内控件时等上方两个面板，加载失败的提示也算完成。 */
+async function waitForMetricsLayout() {
+    await nextTick();
+    const section = byId("s3b");
+    if (!section?.querySelector("[data-panel-loading]")) return;
+    await new Promise<void>((resolve) => {
+        const observer = new MutationObserver(() => {
+            if (section.querySelector("[data-panel-loading]")) return;
+            observer.disconnect();
+            resolve();
+        });
+        observer.observe(section, { childList: true, subtree: true });
+    });
+}
+
 export function navigateToSection(hash: string, updateHistory: boolean = true, moveFocus: boolean = true, allowInitialLayout: boolean = false) {
     stopActiveNavigationTracking?.();
     stopActiveNavigationTracking = null;
@@ -169,13 +198,9 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
         return;
     }
     /* 先按 hash 解析并激活目标视图与子标签，再查 DOM 定位，避免懒挂载或未激活子视图导致冷启动深链丢失。 */
-    const resolvedTarget = byId(id);
-    if (!resolvedTarget && !resolveViewAndTab(id))
-        return;
-    activatePageForTarget(resolvedTarget || ({ id } as Element));
-    const target = byId(id);
-    if (!target)
-        return;
+    const target = sectionTarget(id);
+    if (!target) return;
+    activatePageForTarget(target);
     /* 先提交有效的导航意图，后续输入不会把尚在下载图表的历史入口覆盖掉。 */
     if (updateHistory && location.hash !== hash) {
         try {
@@ -186,7 +211,9 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
         }
     }
     const needsCharts = id !== "top" && LAZY_CHARTS.some((item) => chartPrecedes(item, target));
-    if (!chartLibraryReady() && needsCharts) {
+    const waitForTable = (target.closest(".section")?.id === "s3" || target.id !== id && target.id === "s3b")
+        && (!byId("metricsTable") || byId("s3b")?.querySelector("[data-panel-loading]"));
+    if ((!chartLibraryReady() && needsCharts) || waitForTable) {
         /* 用户点击的锚点先到位再等图表：慢网下点击立即生效，不再空等最长 15 秒；
          * 上方懒加载区块高度已预留，图表就绪后只需再对齐一次。
          * 历史/初始导航保持「就绪后一次到位」：原生 fragment 滚动与 SSR 布局仍在收敛，
@@ -197,7 +224,8 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
         const initialScroll = window.scrollY;
         const initialFocus = document.activeElement;
         let abandoned = false;
-        const focusChanged = () => document.activeElement !== initialFocus && document.activeElement !== document.body;
+        const focusChanged = () => document.activeElement !== initialFocus && document.activeElement !== document.body
+            && !(immediate && moveFocus && document.activeElement === target);
         const abandonOnInput = () => { abandoned = true; };
         const scrollKeys = new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "PageUp", "PageDown", "Home", "End", " "]);
         const abandonOnKey = (event: KeyboardEvent) => {
@@ -225,7 +253,11 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
         };
         stopActiveNavigationTracking = stopTracking;
         /* 先排空已排队的图表渲染，再测量锚点；否则上方图表增高会顶偏目标。 */
-        ensureChartLibrary().then(() => {
+        // 表格未到时也启动当前页图表，避免屏外画布一直等到最终定位才开始绘制。
+        if (waitForTable && needsCharts) bootVisibleCharts(visibleSectionIds(currentSiteView));
+        const charts = needsCharts ? ensureChartLibrary() : Promise.resolve();
+        const ready = waitForTable ? Promise.allSettled([charts, waitForMetricsLayout()]) : charts;
+        ready.then(() => {
             trackReading();
             const active = qs('.topnav a[aria-current="location"]');
             /* 显式键盘导航的来源链接可能在下一帧才滚入视口；不能把这个滚动当作放弃导航。 */
@@ -236,7 +268,7 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
             stopTracking();
             /* 历史入口已在上方提交，图表就绪后的重入不再写历史。 */
             if (!movedAway && version === sectionNavigationVersion)
-                navigateToSection(hash, false, moveFocus, allowInitialLayout);
+                navigateToSectionReady(hash, moveFocus);
         }, () => {
             stopTracking();
             /* 图表不可用时仍让用户进入文字明细；本地错误卡可独立重试。 */
@@ -249,12 +281,24 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
 }
 
 function navigateToSectionReady(hash: string, moveFocus: boolean) {
+    // 跨视图时子导航在下一次 Vue 更新才出现，过早滚动会让首行按钮落在固定顶栏下。
+    const version = sectionNavigationVersion;
+    if ((currentSiteView === "explore" && !byId("exploreTabs")) || (currentSiteView === "updates" && !byId("newsTabs"))) {
+        void nextTick(() => {
+            if (version === sectionNavigationVersion) alignSection(hash, moveFocus);
+        });
+        return;
+    }
+    alignSection(hash, moveFocus);
+}
+
+function alignSection(hash: string, moveFocus: boolean) {
     const previousFocus = document.activeElement as HTMLElement | null;
     const target = prepareSection(hash);
     if (!target)
         return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const tabAnchor = target.id === "s1" || target.id === "free" || target.id === "table" || target.id === "s2" || target.id === "s4"
+    const tabAnchor = target.id === EXPLORE_TAB_SECTIONS[siteViewState.exploreTab][0]
         ? byId("exploreTabs")
         : target.id === "dynamics" || target.id === "updates"
             ? byId("newsTabs")
@@ -285,7 +329,7 @@ export function onDocumentClick(e: MouseEvent) {
             anchorId = decodeURIComponent(anchorId);
         }
         catch (err) { /* 保留原值 */ }
-        if (!byId(anchorId))
+        if (!sectionTarget(anchorId))
             return;
         e.preventDefault();
         navigateToSection(hash);

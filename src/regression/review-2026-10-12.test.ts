@@ -101,7 +101,7 @@ test("页头五大主视图切换与子标签导航正常，旧锚点自动定�
 });
 
 test("额度表按额度折算排序时低置信估算排在官方与中置信之后，按月费排序不分组", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#s3b" });
   const app = page.runtime;
   const lowFlags = () => app.metricsTableRows().shownRows.filter((row) => row.c.costPerM != null).map(app.metricsRowLowConfidence);
   const flags = lowFlags();

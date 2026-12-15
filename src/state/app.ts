@@ -40,12 +40,12 @@ export const siteViewState = reactive<{
     current: "compare" | AuxiliaryViewName;
     exploreTab: ExploreTabId;
     newsTab: NewsTabId;
-    visited: Record<"benchmarks" | "updates" | "contribute", boolean>;
+    visited: Record<"metrics" | "s4" | "benchmarks" | "updates" | "contribute", boolean>;
 }>({
     current: "compare",
     exploreTab: "s1",
     newsTab: "dynamics",
-    visited: { benchmarks: false, updates: false, contribute: false },
+    visited: { metrics: false, s4: false, benchmarks: false, updates: false, contribute: false },
 });
 
 export const metricsState = reactive<MetricsState>({ model: "all", ver: "all", tier: "flagship", offer: "current", sortKey: "cpm", sortDir: 1, fromPicker: false });

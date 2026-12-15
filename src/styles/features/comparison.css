@@ -34,6 +34,8 @@
 #cmpCloseBtn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .cmp-tip { color: var(--faint); font-size: 12px; margin-bottom: 10px; }
 .cmp-wrap { max-height: 64vh; }
+#cmpModalTitle span { font-size: 13px; font-weight: 500; color: var(--muted); }
+.cmp-paging { display: none; }
 #cmpTable { min-width: 640px; font-size: 13px; }
 #cmpTable th, #cmpTable td { text-align: left; vertical-align: top; padding: 12px 14px; white-space: normal; }
 #cmpTable tbody th {
@@ -57,11 +59,26 @@
   .cmp-head h3 { font-size: 17px; }
   .plan-details-modal .cmp-head { flex-wrap: nowrap; }
   #planDetailsCloseBtn { flex: none; }
-  .cmp-head-actions { flex-wrap: wrap; }
+  #cmpModal[open] { display: flex; flex-direction: column; }
+  #cmpModal .cmp-head { gap: 8px; padding-block: 0 4px; }
+  #cmpModal .cmp-head-actions { margin: 0; flex: 1 1 100%; }
+  #cmpModal .cmp-head-actions .chip { padding-inline: 6px; flex: 1 0 auto; }
+  #cmpModal #copyCmpMdBtn, #cmpModal #exportCmpCsvBtn { flex-basis: 47%; }
+  #cmpCloseBtn { margin-left: 0; }
+  #cmpModal .cmp-tip { line-height: 1.5; margin-bottom: 6px; }
+  .cmp-wrap { min-height: min(320px, 55dvh); margin-bottom: 0; }
   /* 手机上保留字段列和两档完整报价。第三、四档横向滑动，表头和行名仍可对照。 */
   #cmpTable { table-layout: fixed; min-width: 0; }
-  #cmpTable:has(thead th:nth-child(4)) { min-width: 492px; }
-  #cmpTable:has(thead th:nth-child(5)) { min-width: 636px; }
+  .cmp-wrap { container-type: inline-size; scroll-padding-left: 64px; scroll-snap-type: x proximity; }
+  #cmpTable:has(thead th:nth-child(4)) { width: calc(150cqw - 32px); }
+  #cmpTable:has(thead th:nth-child(5)) { width: calc(200cqw - 64px); }
+  #cmpTable thead th + th { scroll-snap-align: start; }
+  .cmp-paging {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .cmp-paging .chip { padding-inline: 8px; color: var(--accent); font-weight: 600; }
+  .cmp-paging [aria-disabled="true"] { color: var(--faint); background: var(--panel-2); cursor: default; }
   #cmpTable th, #cmpTable td { min-width: 0; padding: 8px 6px; overflow-wrap: anywhere; }
   #cmpTable thead th:first-child, #cmpTable tbody th { width: 64px; white-space: normal; text-wrap: balance; }
   #cmpTable tr[data-cmp-row="position"] .tag { display: block; width: fit-content; margin-bottom: 4px; }

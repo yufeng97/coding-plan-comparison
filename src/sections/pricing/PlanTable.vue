@@ -22,6 +22,7 @@ const displayedSearch = ref(state.search);
 const pageSize = useResponsivePageSize();
 const visibleLimit = ref(pageSize.value);
 const showColumns = ref(false);
+const filtersOpen = ref(false);
 const feedback = ref("");
 const revision = ref(0);
 const labels = ref<Record<string, string>>({});
@@ -40,7 +41,14 @@ const searchPending = computed(() => displayedSearch.value !== state.search);
 const countText = computed(() => searchPending.value ? "正在筛选…" : `已显示 ${visibleRows.value.length} / ${rows.value.length} 条匹配记录 · 共 ${result.value.total} 档${hiddenExtra.value ? ` · 另有 ${hiddenExtra.value} 档中转站或待核价格未显示` : ""}`);
 const isDefault = computed(() => !state.fromPicker && !state.extra && !state.search && state.cat === "all" && state.region === "all" && state.vendor === "all" && state.sortKey === "priceM" && state.sortDir === 1);
 const freePickerBudget = computed(() => pickerState.budget === "0");
-const filterText = computed(() => [displayedSearch.value.trim() ? `关键词「${displayedSearch.value.trim()}」` : "", state.cat === "all" ? "" : categoryLabels[state.cat], state.region === "all" ? "" : regionLabels[state.region], state.vendor === "all" ? "" : state.vendor, state.fromPicker ? "选购条件" : ""].filter(Boolean).join(" · ") || "当前筛选");
+const selectedFilters = computed(() => [
+  state.cat !== "all" && categoryLabels[state.cat],
+  state.region !== "all" && regionLabels[state.region],
+  state.vendor !== "all" && state.vendor,
+  state.extra && "含中转与待核价",
+  state.fromPicker && "已应用选购条件",
+].filter(Boolean));
+const filterText = computed(() => [displayedSearch.value.trim() && `关键词「${displayedSearch.value.trim()}」`, ...selectedFilters.value].filter(Boolean).join(" · ") || "当前筛选");
 const vendors = tableVendors();
 const scopeText = computed(() => state.fromPicker
   ? `已应用选购条件：${pickerScopeText()}。保留目录月付/年付价，并另标选购口径；可按所选支付月均排序。继续叠加本区筛选。`
@@ -128,12 +136,15 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
 
 <template>
   <!-- 工具栏按「筛选 / 排序与显示 / 导出」成组换行；记录数单独一行。 -->
-  <div class="controls controls-table">
+  <div class="controls controls-table" :class="{ 'filters-open': filtersOpen }">
     <div class="control-group control-filters" role="group" aria-label="筛选数据表">
       <div class="table-filter-fields">
         <label for="searchInput"><span class="filter-caption">关键词</span>
           <input id="searchInput" ref="searchInput" type="search" class="search-input" maxlength="200" placeholder="搜索厂商 / 计划 / 模型…" aria-label="搜索数据表" :value="state.search" @input.stop="onSearch(targetValue($event))">
         </label>
+        <button type="button" class="chip table-filter-toggle" :class="{ active: filtersOpen || selectedFilters.length > 0 }"
+          :aria-expanded="filtersOpen" aria-controls="selectCat selectRegion selectVendor tableExtraToggle tableApplyPicker tableResetBtn"
+          @click="filtersOpen = !filtersOpen">{{ filtersOpen ? "收起筛选" : "筛选" }}<span v-if="selectedFilters.length"> ({{ selectedFilters.length }})</span></button>
         <label for="selectCat"><span class="filter-caption">类别</span>
           <select id="selectCat" class="select" aria-label="按类别筛选数据表" :value="state.cat" @change.stop="change(() => { state.cat = targetValue($event); })">
             <option value="all">全部类别</option><option v-for="(label, category) in CAT_LABEL" :key="category" :value="category">{{ label }}</option>
@@ -147,8 +158,12 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
         </label>
       </div>
       <button id="tableExtraToggle" type="button" class="chip" :class="{ active: state.extra }" :aria-pressed="state.extra" :title="state.extra ? '隐藏中转站和价格待核实的历史记录' : `显示中转站和价格待核实的历史记录${hiddenExtra ? `（当前筛选下 ${hiddenExtra} 档）` : ''}`" @click.stop="change(() => { state.extra = !state.extra; })">含中转与待核价</button>
-      <button type="button" class="chip" data-apply-picker="table" :class="{ active: state.fromPicker }" :aria-pressed="state.fromPicker" :disabled="freePickerBudget && !state.fromPicker" :title="freePickerBudget && !state.fromPicker ? '选购预算为「免费」：这里只列付费档，免费档见「免费 Coding 入口」' : ''" @click.stop="applyPickerScope('table')">{{ state.fromPicker ? "取消选购条件" : "应用当前选购条件" }}</button>
+      <button id="tableApplyPicker" type="button" class="chip" data-apply-picker="table" :class="{ active: state.fromPicker }" :aria-pressed="state.fromPicker" :disabled="freePickerBudget && !state.fromPicker" :title="freePickerBudget && !state.fromPicker ? '选购预算为「免费」：这里只列付费档，免费档见「免费 Coding 入口」' : ''" @click.stop="applyPickerScope('table')">{{ state.fromPicker ? "取消选购条件" : "应用当前选购条件" }}</button>
       <button id="tableResetBtn" type="button" class="chip" :disabled="isDefault" @click.stop="change(reset)">清除筛选</button>
+    </div>
+    <div v-if="selectedFilters.length" class="table-filter-summary">
+      <span>{{ selectedFilters.join(" · ") }}</span>
+      <button type="button" class="linkish" @click.stop="change(reset)">清除筛选</button>
     </div>
     <div class="control-group" role="group" aria-label="排序与显示">
       <select id="tablePriceSort" class="select" aria-label="价格表排序口径与方向" :value="priceSort" @change.stop="choosePriceSort(targetValue($event))">
@@ -162,7 +177,7 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
     </div>
     <span id="tableCount" class="table-count" role="status" aria-live="polite" aria-atomic="true">{{ countText }}</span>
   </div>
-  <p id="tableScope" class="maintenance-meta">{{ scopeText }}</p>
+  <p id="tableScope" class="maintenance-meta" :class="{ 'scope-inactive': !state.fromPicker && !filtersOpen }">{{ scopeText }}</p>
   <p id="tableFeedback" class="table-feedback" role="status" aria-live="polite">{{ feedback }}</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="计划数据表，可横向滚动">
     <table id="planTable" role="table" :class="{ 'is-empty': !rows.length, 'show-all-cols': showColumns }">

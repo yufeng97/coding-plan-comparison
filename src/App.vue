@@ -18,7 +18,6 @@ import WeeklyTokens from './sections/pricing/WeeklyTokens.vue';
 import TeamPrices from './sections/pricing/TeamPrices.vue';
 import ApiPrices from './sections/pricing/ApiPrices.vue';
 import PlanTable from './sections/pricing/PlanTable.vue';
-import MetricsTable from './sections/pricing/MetricsTable.vue';
 import CostCalculator from './sections/calculator/CostCalculator.vue';
 import PlanDetails from './sections/pricing/PlanDetails.vue';
 import ComparePlans from './sections/compare/ComparePlans.vue';
@@ -27,6 +26,7 @@ import type { DeferredSectionName, InitialSection } from './sections/deferred-se
 import OptionalDataStatus from './components/OptionalDataStatus.vue';
 import { asyncPanel } from './components/async-panel';
 
+const MetricsTable = asyncPanel('额度对比表', () => import('./sections/pricing/MetricsTable.vue'));
 const MetricsMethodology = asyncPanel('额度推算说明', () => import('./sections/pricing/MetricsMethodology.vue'));
 const PublicBenchmarks = asyncPanel('评测榜单', () => import('./sections/benchmarks/PublicBenchmarks.vue'), { data: 'benchmark' });
 const ContributorBenchmarks = asyncPanel('贡献者工具', () => import('./sections/benchmarks/ContributorBenchmarks.vue'));
@@ -102,19 +102,24 @@ const newsTabs: readonly [NewsTabId, string][] = [
     <div class="section-head">
       <h1 id="rankTitle">每百万 tokens 满额使用折算成本（<span id="rankTitleBasis">{{ rankPaymentLabel() }}</span>）<span class="sec-tag">进阶</span></h1>
       <p>按参考额度全部用满折算每百万 tokens 成本；用量较少时实际成本更高。实心柱依据官方额度规则，斜纹柱为第三方、请求次数估算或模拟对照，不代表模型质量或保证可用额度。</p>
-    </div><rank-chart></rank-chart></section>
+    </div><rank-chart :show-details="siteViewState.visited.metrics" /></section>
 
   <section class="section" id="s3b" hidden>
     <div class="section-head">
       <h2>额度深度对比<span class="sec-tag">进阶</span></h2>
       <p>默认只看月费、主要模型、每月大约能用多少、每百万 tokens 成本和置信度。5 小时窗口、每周明细和推算方法可以展开。DeepSeek、GLM、Kimi、MiniMax、Qwen 的官方 API 按量价也在表里，按同一套假设折成每百万成本。</p>
-    </div><metrics-table></metrics-table><metrics-methodology></metrics-methodology></section>
+    </div>
+    <template v-if="siteViewState.visited.metrics">
+      <metrics-table />
+      <metrics-methodology />
+    </template>
+  </section>
 
   <section class="section" id="s3" hidden>
     <div class="section-head">
       <h2>每周可用 tokens 对比（官方额度折算 + 社区推算）<span class="sec-tag">进阶</span></h2>
       <p>跨厂商比较「一周能用多少 token」：<strong class="text-green">绿色柱</strong>为官方每周额度折算，<strong class="text-gold">黄色柱</strong>为其他折算或社区推算，折算假设见图旁说明。不同模型的 token 数不能代表产出质量，点按柱形查看月费与依据。</p>
-    </div><weekly-tokens></weekly-tokens></section>
+    </div><weekly-tokens :show-details="siteViewState.visited.metrics" /></section>
 
   <section class="section" id="s2" hidden>
     <div class="section-head">
@@ -126,7 +131,7 @@ const newsTabs: readonly [NewsTabId, string][] = [
     <div class="section-head">
       <h1>API 按量计费</h1>
       <p>比较每百万 tokens 的输入与输出单价（美元），以及 $10 按<strong>输出价</strong>能买到的 token 量。</p>
-    </div><api-prices></api-prices></section>
+    </div><api-prices :show-details="siteViewState.visited.s4" /></section>
 
   <!-- ======== 视图 3：用量算账（独立高频工具） ======== -->
   <section class="section" id="calculator" hidden>

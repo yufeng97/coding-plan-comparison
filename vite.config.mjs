@@ -73,7 +73,7 @@ export default defineConfig({
     modulePreload: {
       resolveDependencies(filename, deps, { hostType }) {
         return deps.filter(dep => dep !== filename &&
-          !(hostType === "js" && /^js\/(?:maintenance|SourceLink|usage-import)-[\w-]+\.js$/.test(dep)));
+          !(hostType === "js" && /^js\/(?:maintenance|panel-shared|usage-import)-[\w-]+\.js$/.test(dep)));
       },
     },
     /* CSP 的 font-src 'self' 不允许 data: 字体；小文件也按独立文件输出。 */
@@ -85,15 +85,13 @@ export default defineConfig({
         entryFileNames: "js/[name]-[hash].js",
         chunkFileNames: "js/[name]-[hash].js",
         assetFileNames: assetFileName,
-        /* 合并首屏模块到单一主块，消除跨 chunk 的 Brotli 词典损失；异步视图、动态/来源数据与维护模块保持独立按需加载。 */
+        // 由静态导入图决定首屏内容，新增按需面板无需手工排除文件名。
         codeSplitting: {
           includeDependenciesRecursively: false,
           groups: [
-            {
-              name: "app",
-              test: /(?:vite\/preload-helper|plugin-vue:export-helper|[\\/](?:node_modules[\\/]@?vue|src[\\/](?:App\.vue|components[\\/](?!SourceLink\.vue|PlanLinks)|layouts[\\/]|composables[\\/]|sections[\\/](?:picker[\\/](?!PickerTierGuidePanel)|pricing[\\/](?!MetricsMethodology)|compare[\\/]|calculator[\\/](?!UsageCoverage|UsageStatement)|follow[\\/](?:PlanHistory|ChangeCard)|site[\\/](?!SiteSources)|DeferredSection|deferred-sections)|generated[\\/]catalog|domain[\\/](?!news\.mts|usage-(?:import|statement)|picker[\\/](?:guide-only-|google-|xai-)?tier-advice)|state|browser[\\/](?!usage-parser)|application[\\/](?!maintenance))))/,
-              priority: 10,
-            },
+            { name: "app", tags: ["$initial"], priority: 10 },
+            // 多个异步面板复用的组件保持独立，和业务数据分开缓存。
+            { name: "panel-shared", test: /[\\/]components[\\/]|plugin-vue:export-helper/, minShareCount: 2 },
           ],
         },
       },

@@ -88,6 +88,8 @@ npm run build:site
 
 工具、数据维护流程与架构约束的 Node 回归放在 `tests/scripts/`，由 `npm test` 统一执行；新增独立套件需登记到 `tests/scripts/run.js`。浏览器端到端用例放在 `tests/e2e/`，TS 整页回归放在 `src/regression/`，组件测试继续就近放置。
 
+本地完整验收可执行 `npm run verify`。它依次运行语法、类型、数据与测试、站点构建、体积检查和三浏览器回归。浏览器直接使用本轮通过体积检查的产物，任一步失败即停止。
+
 页面交互变更执行 `npm run test:browser`，覆盖桌面/手机及键盘操作。公共构建只发布首页、公开 JS/CSS/字体与 changes.xml，不发布 audit、脚本或待审队列。
 
 合并到 `main` 且 CI 通过后，工作流会自动发布 GitHub Pages；配置 Vercel 凭据后同时发布主站。手动发布仍可用：`npm run deploy -- --dry-run` 检查发布清单，`npm run deploy -- --prod` 更新已有 Vercel 生产项目。发布后线上复核首页、核心交互和 RSS。

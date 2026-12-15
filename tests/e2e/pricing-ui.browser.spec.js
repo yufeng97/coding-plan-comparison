@@ -3,6 +3,37 @@
 const { test, expect } = require("@playwright/test");
 const { catalog, waitForApp } = require("./helpers");
 
+test("手机标价表首屏可读，折叠筛选后显示所选条件，清除后能继续搜索", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#table");
+  await waitForApp(page);
+  await page.evaluate(() => document.fonts.ready);
+  const first = page.locator("#tableBody tr[data-plan-id]").first();
+  for (const item of [
+    first.locator(".plan-name"),
+    first.locator('[data-column="priceM"] .money-value').first(),
+    first.locator(".cmp-add"),
+  ]) {
+    await expect(item).toBeInViewport({ ratio: 1 });
+  }
+  const toggle = page.getByRole("button", { name: "筛选", exact: true });
+  const vendor = page.getByRole("combobox", { name: "按厂商筛选数据表" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.press("Enter");
+  await vendor.selectOption("Cursor");
+  await page.getByRole("button", { name: /^收起筛选/ }).click();
+  await expect(vendor).toBeHidden();
+  await expect(page.locator(".table-filter-summary")).toContainText("Cursor");
+  await page.reload();
+  await waitForApp(page);
+  await expect(page.locator(".table-filter-summary")).toContainText("Cursor");
+  await expect(first.locator(".td-vendor")).toHaveText("Cursor");
+  await page.getByRole("button", { name: "清除筛选", exact: true }).click();
+  await expect(page.locator("#searchInput")).toBeFocused();
+  await expect(page).not.toHaveURL(/tvendor=/);
+  await expect(toggle).toBeVisible();
+});
+
 test("手机长表切入对应子标签后可阅读价格并排序", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   for (const [hash, id, column] of [["#table", "#planTable", "priceM"], ["#s3b", "#metricsTable", "cpm"]]) {

@@ -176,6 +176,31 @@ table.is-empty thead { display: none; }
 .token-insight-note { margin: 0; flex: none; }
 .token-insight-meta { display: block; color: var(--muted); font-size: 12px; font-family: var(--sans); font-weight: 400; }
 
+/* 小屏先显示搜索和报价，已选条件收起后仍能读到和重置。 */
+.table-filter-toggle, .table-filter-summary { display: none; }
+@media (max-width: 700px) {
+  #table .table-filter-toggle { display: block; min-width: 74px; }
+  #table .controls-table > .control-group[aria-label="导出当前结果"] button { flex: 1; }
+  #table .table-count { border-top: 1px solid var(--line); padding-top: 8px; }
+  #planTable thead th.sort-active { background: var(--selected-button-bg); color: var(--selected-button-ink); }
+  #table .table-filter-toggle::after {
+    content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 8px;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+  }
+  #table .table-filter-toggle[aria-expanded="true"]::after { transform: rotate(225deg); margin-bottom: 0; }
+  #table .table-filter-fields { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  #table .table-filter-fields label:not(:first-child) { grid-column: 1 / -1; grid-template-columns: 3em minmax(0, 1fr); align-items: center; }
+  #table label[for="searchInput"] .filter-caption,
+  #table .controls-table:not(.filters-open) :is(.table-filter-fields label:not(:first-child), .control-filters > button),
+  #table .scope-inactive { display: none; }
+  #table .controls-table:not(.filters-open) .control-filters { padding: 0; border: none; }
+  #table .controls-table:not(.filters-open) .table-filter-summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-basis: 100%; color: var(--muted); font-size: 12px; overflow-wrap: anywhere;
+  }
+  #table .table-filter-summary button { flex: none; min-height: 32px; }
+}
+
 /* ---------- 窄屏（≤767px）：数据表与额度表改为卡片 ---------- */
 @media (max-width: 767px) {
   #tableColsToggle { display: inline-block; }
@@ -195,7 +220,19 @@ table.is-empty thead { display: none; }
   #planTable tbody td::before, #metricsTable tbody td::before { content: attr(data-label); display: block; color: var(--faint); font-weight: 400; font-family: var(--sans); font-size: 12px; margin-bottom: 4px; }
   #planTable td[data-column="plan"], #planTable td[data-column="quota"], #planTable td[data-column="url"],
   #metricsTable td[data-column="plan"], #metricsTable td[data-column="model"], #metricsTable td[data-column="prov"] { grid-column: 1 / -1; }
-  #planTable td[data-column="vendor"], #planTable td[data-column="plan"] { font-size: 14px; }
+  #planTable tbody tr[data-plan-id] {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 8px 12px;
+    padding: 16px; box-shadow: var(--shadow-card); font-size: 13px;
+  }
+  #planTable td[data-column="vendor"] { color: var(--muted); }
+  #planTable button.plan-name { font-size: 17px; font-weight: 700; }
+  #planTable td[data-column="plan"] { grid-column: 1; font-size: 16px; }
+  #planTable td[data-column="priceM"] { grid-column: 2; grid-row: 1 / 3; text-align: right; }
+  #planTable td[data-column="priceM"].td-price { font-size: 18px; line-height: 1.45; }
+  #planTable td[data-column="priceY"] { grid-column: 2; grid-row: 3 / 5; text-align: right; }
+  #planTable td:is([data-column="vendor"], [data-column="plan"], [data-column="cat"], [data-column="region"])::before { display: none; }
+  #planTable td:is([data-column="quota"], [data-column="url"]) { padding-top: 10px; border-top: 1px solid var(--line); }
+  #planTable tbody tr:has(.cmp-add[aria-pressed="true"]) { border-color: var(--accent); }
   #planTable td[data-column="priceM"], #metricsTable td[data-column="price"], #metricsTable td[data-column="cpm"] { font-size: 15px; }
   #planTable .td-quota { max-width: none; }
   #planTable tbody td.col-opt { display: none; }

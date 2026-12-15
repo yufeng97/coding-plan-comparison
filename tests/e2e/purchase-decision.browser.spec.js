@@ -67,11 +67,18 @@ test("从首页查看全部匹配档位不残留价格表的旧搜索", async ({
   await all.click();
   await expect(page.locator("#searchInput")).toHaveValue("");
   await expect(page.locator("#tableCount")).toContainText(`/ ${count} 条匹配记录`);
+  const tab = page.getByRole("button", { name: "完整标价表" });
+  expect(await tab.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+  })).toBe(true);
 });
 
-test("375px 对比两档无需横向滚动即可读完两笔首付，四档仍能滑到末列", async ({ page }) => {
+test("375px 对比两档无需横向滚动即可读完两笔首付，三至四档能逐列滑到末档", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const ids of [["plan-0168", "plan-0212"], ["plan-0168", "plan-0212", "plan-0167", "plan-0157"]]) {
+  const plans = ["plan-0168", "plan-0212", "plan-0167", "plan-0157"];
+  for (const count of [2, 3, 4]) {
+    const ids = plans.slice(0, count);
     await page.goto("/?cmp=" + ids.join(";") + "#quick");
     await waitForApp(page);
     const wrap = page.locator("#cmpModal .cmp-wrap");
@@ -80,7 +87,35 @@ test("375px 对比两档无需横向滚动即可读完两笔首付，四档仍�
     await expect(fees.last()).toContainText("首次");
     const fits = await wrap.evaluate(el => el.scrollWidth <= el.clientWidth + 1);
     expect(fits).toBe(ids.length === 2);
-    await wrap.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+    const paging = page.getByRole("group", { name: "切换对比列" });
+    if (ids.length === 2) await expect(paging).toHaveCount(0);
+    else {
+      const next = paging.getByRole("button", { name: /下一档/ });
+      const prev = paging.getByRole("button", { name: /上一档/ });
+      const visiblePair = async (start) => {
+        await expect(paging.getByRole("status")).toContainText(`第 ${start}–${start + 1} 档`);
+        // 可见列不能被左侧固定字段盖住，也不能截断右侧报价。
+        await expect.poll(() => fees.evaluateAll((cells, index) => {
+          const field = cells[0].parentElement.querySelector("th").getBoundingClientRect();
+          const right = cells[0].closest(".cmp-wrap").getBoundingClientRect().right;
+          return cells[index].getBoundingClientRect().left >= field.right - 2
+            && cells[index + 1].getBoundingClientRect().right <= right + 2;
+        }, start - 1)).toBe(true);
+      };
+      await visiblePair(1);
+      await expect(prev).toBeDisabled();
+      await next.click();
+      await visiblePair(2);
+      if (count === 4) {
+        await next.press("Enter");
+        await visiblePair(3);
+      }
+      await expect(next).toBeDisabled();
+      await prev.click();
+      await visiblePair(count - 2);
+      await wrap.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+      await visiblePair(count - 1);
+    }
     await expect(fees.last()).toBeInViewport({ ratio: 0.95 });
   }
 });

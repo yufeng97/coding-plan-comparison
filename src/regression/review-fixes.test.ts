@@ -63,6 +63,10 @@ test("单模块入口加载，主题同步先于样式，加载提示先于入�
 
 test("API 明细单一渲染来源，图表加载前后名称一致", async () => {
   const page = await openPage();
+  assert.equal(document.getElementById("apiDetailBody"), null);
+  page.runtime.activatePageForTarget(page.byId("s4"));
+  await page.settle();
+  assert.equal(page.charts.has("chartApi"), false);
   const before = page.byId("apiDetailBody").innerHTML;
   assert.match(page.byId("apiDetailBody").textContent!, /DeepSeek · V4-Pro/);
   assert.doesNotMatch(before, /DeepSeek · DeepSeek|\(Z\.ai\)|\[硅基\]/);

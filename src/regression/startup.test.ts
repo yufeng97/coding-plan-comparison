@@ -34,6 +34,9 @@ test("完整启动恢复 URL，debug 仅运行一次、保留筛选并清除退�
   assert.equal(app.cmpState.items.length, 2, "分享链接中的重复方案应合并");
   assert.equal(page.byId<HTMLDialogElement>("cmpModal").open, true);
   assert.ok(page.byId("quickGrid").innerHTML);
+  assert.equal(document.getElementById("metricsBody"), null, "未访问额度页不生成隐藏明细");
+  app.navigateToSection("#s3b", false, false);
+  await page.settle();
   assert.ok(page.byId("metricsBody").innerHTML);
   assert.ok(page.byId("sourceList").innerHTML);
 });
@@ -99,6 +102,8 @@ test("同锚点popstate也恢复全部状态，push/replace不派发历史导航
   assert.equal(JSON.stringify(app.metricsState), JSON.stringify({ model: "GPT-6.1 Sol", ver: "V2", tier: "flagship", offer: "current", sortKey: "twk", sortDir: -1, fromPicker: false }));
   assert.equal(page.byId<HTMLInputElement>("chartSearch").value, "Cursor");
   assert.equal(page.byId<HTMLInputElement>("searchInput").value, "Cursor");
+  app.navigateToSection("#s3b", false, false);
+  await page.settle();
   assert.equal(page.byId<HTMLSelectElement>("metricsModel").value, "GPT-6.1 Sol");
   assert.equal(page.byId<HTMLSelectElement>("metricsVer").value, "V2");
   assert.equal(location.search, new URL(savedUrl, location.href).search, "历史恢复渲染不得重写目标URL");
@@ -240,6 +245,8 @@ test("旧名称历史URL的异步焦点和关闭事件不修改参数或history.
     assert.equal((history.state as { marker: string }).marker, "preserve", "开关弹窗、Escape以及延迟原生close不改变分享状态");
     fire(document.body, "click");
     assert.equal((history.state as { marker: string }).marker, "preserve", "没有识别到状态操作的委托click不提交历史");
+    page.runtime.navigateToSection("#s3b", false, false);
+    await page.settle();
     for (const id of ["tableColsToggle", "metricsToggle", "exportCsvBtn", "copyMdBtn"]) {
       fire(page.byId(id), "click");
       await page.settle();
@@ -320,9 +327,13 @@ test("用户锚点跳转聚焦目标章节，初始分享锚点保持原焦点",
   await page.settle();
   assert.equal(document.activeElement?.id, "s4");
   assert.equal(page.byId("s4").getAttribute("tabindex"), "-1");
-  const focus = page.timeline.indexOf("focus:s4"), scroll = page.timeline.indexOf("scroll:s4");
+  const focus = page.timeline.indexOf("focus:s4"), scroll = page.timeline.indexOf("scroll:exploreTabs");
   assert.ok(focus >= 0 && scroll >= 0);
-  for (const id of ["chartRank", "chartPersonal", "chartTeam", "chartTokens", "chartApi", "chartPower"]) assert.ok(page.timeline.indexOf("render:" + id) < scroll, id + " 应在定位前渲染");
+  for (const id of ["chartApi", "chartPower"]) {
+    const rendered = page.timeline.indexOf("render:" + id);
+    assert.ok(rendered >= 0 && rendered < scroll, id + " 应在定位前渲染");
+  }
+  for (const id of ["chartRank", "chartPersonal", "chartTeam", "chartTokens"]) assert.equal(page.charts.has(id), false);
   page.healthy();
   page = await openPage({ url: "/index.html#s4" });
   assert.equal(document.activeElement, document.body, "初始加载不把读屏/键盘焦点抢到章节");
@@ -369,7 +380,7 @@ test("用户点击锚点先到位，图表就绪后再对齐一次；期间用�
     /* 慢网（图表库未就绪）下点击立即滚动到位并聚焦，不再空等。 */
     const arrived = page.timeline.filter((entry) => entry.startsWith("scroll:"));
     assert.equal(arrived.length, before + 1, "点击后立即滚动一次");
-    assert.equal(arrived.at(-1), "scroll:s4");
+    assert.equal(arrived.at(-1), "scroll:exploreTabs");
     assert.equal(document.activeElement?.id, "s4");
     assert.equal(location.hash, "#s4");
     if (action === "wheel") page.fireWindow("wheel");
@@ -510,7 +521,7 @@ test("历史写入与存储访问均受限时仍启动、筛选并导航至图�
   await page.settle();
   assert.equal(location.hash, "#s4", "历史写入失败后通过原生锚点导航");
   assert.equal(document.activeElement, page.byId("s4"));
-  assert.ok(page.timeline.includes("scroll:exploreTabs") || page.timeline.includes("scroll:s4"));
+  assert.ok(page.timeline.includes("scroll:exploreTabs"));
   for (const id of ["chartApi", "chartPower"]) assert.ok(page.charts.has(id), id + " 仍应按需渲染");
   page.healthy();
 });

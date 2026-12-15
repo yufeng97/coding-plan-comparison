@@ -250,7 +250,7 @@ test("没有原生dialog接口时对比可显示、焦点循环、逐档移出�
 });
 
 test("表格排序键盘操作与aria说明一致，明细开关同步展开状态；额度空态恢复默认", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#s3b" });
   const app = page.runtime;
   const price = document.querySelector<HTMLElement>("#planTable th[data-sort=priceM]")!;
   const annual = document.querySelector<HTMLElement>("#planTable th[data-sort=priceY]")!;
@@ -454,7 +454,7 @@ test("完整权益窗口也能使用剪贴板降级且复制后恢复窗口内�
 });
 
 test("价格表与额度表给手机卡片提供字段标签，单价明确区分输入输出和缓存", async () => {
-  const page = await openPage({ width: 375 });
+  const page = await openPage({ url: "/#s3b", width: 375 });
   const app = page.runtime;
   const planRow = page.byId("tableBody").querySelector("tr")!;
   const price = planRow.querySelector<HTMLElement>('[data-column="priceM"]')!;
@@ -472,7 +472,7 @@ test("价格表与额度表给手机卡片提供字段标签，单价明确区�
 });
 
 test("额度默认范围与排行同样排除轻量和续费档，可明确切换查看历史数据", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#s3b" });
   const app = page.runtime;
   Object.assign(app.metricsState, app.APP_DEFAULTS.metrics);
   await page.settle();
@@ -547,7 +547,7 @@ test("完整价格表分批显示，筛选排序重置页数；导出和对比�
 });
 
 test("额度表分批展示完整排序结果，更多记录不改变筛选结果；排序与筛选重置页数", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#s3b" });
   const app = page.runtime;
   const shown = () => JSON.stringify(app.metricsTableRows().shownRows.map((r) => [r.m.plan, r.m.model, r.c.costPerM]));
   const total = app.metricsTableRows().shownRows.length;
@@ -572,7 +572,7 @@ test("额度表分批展示完整排序结果，更多记录不改变筛选结�
 });
 
 test("两张表手机每批5行、桌面每批20行，跨断点重绘重新应用首批记录", async () => {
-  const page = await openPage({ width: 375 });
+  const page = await openPage({ url: "/#s3b", width: 375 });
   const app = page.runtime;
   const counts = () => ["tableBody", "metricsBody"].map((id) => rows(page, id).length);
   const resize = async (width: number) => {
@@ -635,7 +635,7 @@ test("降级对比窗口包含核查说明且跳过收起详情内的链接", as
 });
 
 test("额度表空态的模型档提示与下拉选项文字一致", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#s3b" });
   page.runtime.metricsState.model = "__none__";
   await page.settle();
   const text = page.byId("metricsBody").textContent!;
@@ -690,6 +690,7 @@ test("价格表可按厂商筛选并写入链接，非法厂商被忽略；手�
   assert.equal(all.hidden, true);
   assert.equal(page.byId("tableMoreBtn").hidden, true);
   assert.equal((document.activeElement as HTMLElement).dataset.planId, firstHidden, "焦点落在新展开的第一条");
+  await click(page, document.querySelector('[data-explore-tab="metrics"]')!);
   const metricsAll = page.byId("metricsAllBtn");
   const metricsTotal = app.metricsTableRows().shownRows.length;
   assert.equal(metricsAll.hidden, false);

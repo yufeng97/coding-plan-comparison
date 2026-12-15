@@ -169,7 +169,7 @@ test("待核 API 保留带日期来源的明细，退出价格与购买力图", 
 });
 
 test("待核 PAYG 按 vendor/model 映射，明细按历史牌价降低置信", async () => {
-  const page = await openPage({ prepare(app) { pending(app, app.PAYG_REFERENCES[0]!, "payg"); } });
+  const page = await openPage({ url: "/#s3b", prepare(app) { pending(app, app.PAYG_REFERENCES[0]!, "payg"); } });
   const app = page.runtime;
   Object.assign(app.metricsState, { tier: "all", offer: "all", model: app.PAYG_REFERENCES[0]!.model });
   await page.settle();

@@ -5,7 +5,7 @@ import { displayModelName, fmtCNY } from "@domain/core";
 import { fullUseCostRangeText } from "@domain/picker/text";
 import { provenance } from "@domain/provenance";
 import { cpmColor, fmtCpm, fmtRate, fmtVal, listPriceParts } from "@domain/table-format";
-import type { MetricsTableRow } from "@app/tables";
+import type { MetricsTableRow } from "@app/metrics-table";
 import TokenRange from "./TokenRange.vue";
 /* 套餐额度行与官方按量参照行共用一套列；模板按 row.payg 区分两种口径。 */
 const props = defineProps<{ column: string; row: MetricsTableRow }>();
