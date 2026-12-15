@@ -32,11 +32,11 @@
       "id": "2026-12-15-volc-agent-plan-deepseek-flash-1214",
       "date": "2026-12-15",
       "title": "方舟 Agent Plan 三档可用 DeepSeek V4.1 Flash 1214",
-      "summary": "Medium、Large 和 Max 可调用 deepseek-v4.1-flash-1214。12 月 15 日起，活动页所列 AFP 抵扣系数为 0.75，常规系数为 2.5，优惠至 2027 年 1 月 31 日 23:59:59。已有档位的月费与首购条件分别以套餐页和活动规则为准。",
+      "summary": "Medium、Large 和 Max 可调用 deepseek-v4.1-flash-1214。以系数 2.5 为基准，12 月 15 日起限时按 0.75 抵扣 AFP，至 2027 年 1 月 31 日 23:59:59。官方活动表还单列系数 1.25 的长期档。档位月费、首购与续费条件见套餐规则。",
       "category": "pricing-change",
       "vendor": "火山方舟",
-      "source": "火山方舟官方限时活动",
-      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
+      "source": "火山方舟官方活动表（Markdown）",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
       "evidenceUrls": [
         "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
       ],
