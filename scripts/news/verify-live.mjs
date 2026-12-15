@@ -1,6 +1,7 @@
 /* 从刚构建的 main 读取预期值，真实点击两个生产入口，避免只比对动态总数。 */
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { expect } from '@playwright/test';
 import { chromium } from 'playwright';
 
 const html = fs.readFileSync(new URL('../../.site-build/index.html', import.meta.url), 'utf8');
@@ -24,9 +25,12 @@ try {
         await page.locator('.hero-news-pill').click();
         await page.waitForURL('**/#dynamics');
         const first = page.locator('#dynamicsList > li').first();
-        await first.waitFor({ state: 'visible' });
-        assert.equal(await first.locator('time').getAttribute('datetime'), actual.date, url + ' 首条日期不符');
-        assert.ok((await first.innerText()).includes(actual.title.replace(/…$/, '')), url + ' 首条正文与标题不符');
+        // 跨日访问时，点击后动态区域先显示构建日的预渲染内容，水合后才按当天排序。
+        await expect(first.locator('time'), url + ' 首条日期不符')
+            .toHaveAttribute('datetime', actual.date, { timeout: 15000 });
+        await expect(first, url + ' 首条不可见').toBeVisible();
+        await expect(first, url + ' 首条正文与标题不符')
+            .toContainText(actual.title.replace(/…$/, ''), { timeout: 15000 });
         await page.getByRole('link', {name:'全站搜索与选购专题'}).first().click();
         await page.waitForURL(url+'discover/');
         await page.getByRole('searchbox').fill('plan-0168');
