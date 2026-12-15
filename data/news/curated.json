@@ -2,6 +2,30 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-12-copilot-decision-models",
+      "date": "2026-12-12",
+      "title": "Copilot 开放决策模型预览，可用于自动分类与路由",
+      "summary": "所有 Copilot 套餐均可通过 SDK 或无界面命令行试用决策模型。SDK 的 decisions.ask 一次可用同一份上下文提交最多 32 个结构化问题，适合分派工单或选择工具。交互式模型选择器里不会出现这些模型。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "checkedAt": "2026-12-15",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "2026-12-11-copilot-usage-reporting",
+      "date": "2026-12-11",
+      "title": "Copilot 修正代码审查与云端代理用量报表",
+      "summary": "从 12 月 10 日的报表起，代码审查不再计入云端代理活动，每次审查只计一次会话。历史报表不会回填，比较前后趋势时需留意 28 天滚动窗口。请求数、Token 总数、AI credits 和账单不受影响。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+      "checkedAt": "2026-12-15",
+      "needsPricingFollowUp": false
+    },
+    {
       "id": "2026-12-01-copilot-org-model-rules",
       "date": "2026-12-01",
       "title": "GitHub 将关闭 Copilot 组织定向模型规则预览",
