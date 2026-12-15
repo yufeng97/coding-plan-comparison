@@ -47,7 +47,7 @@ Data version: **2026-12-15**. The catalog covers 61 vendors and 260 subscription
 <!-- /readme-stats:coverage -->
 
 <!-- readme-stats:benchmarks -->
-Public model benchmarks are versioned separately from prices: **checked 2026-12-13**, 6 benchmark families, 96 distinct protocols and 774 scores (DeepSWE v1.1 70, v1 29; CursorBench 4.1 90, 3.0 (historical launch excerpt) 3; OSWorld 232; HLE 68; SWE-bench 30; WebDev 252). Each configuration of the same model, and OSWorld's full-completion and partial scores, count as separate entries, so this does not mean 774 models; results that differ in version, sample denominator, tools or step budget are never ranked together. Historical excerpts cover only the models in the official tables and are not complete historical leaderboards.
+Public model benchmarks are versioned separately from prices: **checked 2026-12-16**, 6 benchmark families, 96 distinct protocols and 778 scores (DeepSWE v1.1 70, v1 29; CursorBench 4.1 90, 3.0 (historical launch excerpt) 3; OSWorld 232; HLE 72; SWE-bench 30; WebDev 252). Each configuration of the same model, and OSWorld's full-completion and partial scores, count as separate entries, so this does not mean 778 models; results that differ in version, sample denominator, tools or step budget are never ranked together. Historical excerpts cover only the models in the official tables and are not complete historical leaderboards.
 <!-- /readme-stats:benchmarks -->
 
 ## Daily automatic updates
