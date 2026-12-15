@@ -44,14 +44,14 @@ onMounted(() => {
   if (component.value || !host.value) return;
   if (markup) {
     host.value.replaceChildren(...markup.childNodes);
-    /* 链接与折叠由浏览器处理；仅跨日后才需要组件刷新时效标签。 */
-    const refreshDates = () => { if (markup.dataset.sectionDay !== chinaCalendarDay()) void load(); };
+    /* 动态页进入视口后补齐折叠的历史正文。来源页仅跨日才需要刷新时效标签。 */
+    const refreshSection = () => { if (props.name === "dynamics" || markup.dataset.sectionDay !== chinaCalendarDay()) void load(); };
     if (typeof IntersectionObserver === "function") {
       observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) refreshDates();
+        if (entries.some(entry => entry.isIntersecting)) refreshSection();
       }, { rootMargin: "200px" });
       observer.observe(host.value);
-    } else refreshDates();
+    } else refreshSection();
     return;
   }
   void load();
@@ -60,5 +60,5 @@ onBeforeUnmount(() => { stopped = true; observer?.disconnect(); island?.unmount(
 </script>
 <template>
   <div ref="host" :data-deferred-section="name" :data-section-day="day"><component :is="component" v-if="component" :day="day" /></div>
-  <p v-if="failed" role="status">{{ markup ? '日期状态更新失败，当前显示生成页面时的内容。' : '资料加载失败。' }}<button type="button" class="chip" @click="reload">刷新页面</button></p>
+  <p v-if="failed" role="status">{{ markup ? '完整资料加载失败，当前显示生成页面时的预览。' : '资料加载失败。' }}<button type="button" class="chip" @click="reload">刷新页面</button></p>
 </template>

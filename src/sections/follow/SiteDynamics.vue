@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { DYNAMICS } from '@generated/dynamics';
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import curatedIndex from '../../../data/news/curated.json';
 import { safeLink } from '@domain/core';
 import { dynamicStatus, dynamicText } from '@domain/table-format';
@@ -43,6 +43,9 @@ const CATEGORY_LABELS: Record<string, string> = {
 const curatedNews: CuratedNewsItem[] = curatedIndex.items;
 
 const props = defineProps<{ day: string }>();
+// 构建和接管时保留相同的原生折叠与首条预览，挂载后再补齐历史正文。
+const mounted = ref(false);
+onMounted(() => { mounted.value = true; });
 const sorted = DYNAMICS.slice().sort((a, b) => b.date.localeCompare(a.date));
 
 function canonicalUrl(raw: string | undefined): string {
@@ -116,7 +119,7 @@ const news = computed(() => __OFFICIAL_NEWS__.filter(item => !displayedUrls.valu
     <h3 v-if="group.expanded" class="dyn-heading">{{ group.title }}</h3>
     <summary v-else>{{ group.title }} · {{ group.rows.length }} 条</summary>
     <ul class="dynamics-list" :id="group.id">
-      <li v-for="row in group.rows" :key="row.key" :class="row.status.key ? `dyn-${row.status.key}` : undefined">
+        <li v-for="row in mounted || group.expanded ? group.rows : group.rows.slice(0, 1)" :key="row.key" :class="row.status.key ? `dyn-${row.status.key}` : undefined">
         <time class="dyn-date" :datetime="row.date" :class="{ 'is-checked': group.id === 'checkList' }">{{ group.id === 'checkList' ? '核实 ' : '' }}{{ row.date }}</time>
         <div class="dyn-body">
           <span v-if="row.status.label" class="dyn-status" :class="`dyn-${row.status.key}`">{{ row.status.label }}</span>
@@ -133,7 +136,7 @@ const news = computed(() => __OFFICIAL_NEWS__.filter(item => !displayedUrls.valu
     <summary>更多官方编程新闻 · {{ news.length }} 条</summary>
     <p class="maintenance-meta">以下为官方公告索引（仅保留原文标题、发布日期与发布来源，不做主观分类猜测；所有未进入上方精选的官方公告均完整保留）。</p>
     <ul>
-      <li v-for="item in news" :key="item.url">
+      <li v-for="item in mounted ? news : news.slice(0, 1)" :key="item.url">
         <time :datetime="item.publishedAt">{{ item.publishedAt.slice(0, 10) }}</time> ·
         <a v-if="safeLink(item.url)" :href="safeLink(item.url)" target="_blank" rel="noopener">{{ item.title }}</a><span v-else>{{ item.title }}</span> · {{ item.source }}
       </li>
