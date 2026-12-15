@@ -2,6 +2,100 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "changeId": "change-348fa679ef45c4172faeedc8",
+      "id": "plan-0256",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "checkedAt": "2026-12-14",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。部分模型与 Harness 另有日限额。"
+      },
+      "after": {
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 125,000 AFP）。"
+      },
+      "plan": "方舟 Agent Plan（Large）"
+    },
+    {
+      "changeId": "change-e09da8509d83dce2d43ecee5",
+      "id": "plan-0255",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "checkedAt": "2026-12-14",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。部分模型与 Harness 另有日限额。"
+      },
+      "after": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 50,000 AFP）。"
+      },
+      "plan": "方舟 Agent Plan（Medium）"
+    },
+    {
+      "changeId": "change-ec494a7b9e32c2417605175d",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-14",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。部分模型与 Harness 另有日限额。"
+      },
+      "after": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 10,000 AFP）。"
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
+      "changeId": "change-ed1383944553079f73f2fe03",
+      "id": "plan-0257",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "checkedAt": "2026-12-14",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。部分模型与 Harness 另有日限额。"
+      },
+      "after": {
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 250,000 AFP）。"
+      },
+      "plan": "方舟 Agent Plan（Max）"
+    },
+    {
       "changeId": "change-00e25d014b13cc65284e62ed",
       "id": "plan-0087",
       "kind": "plan",

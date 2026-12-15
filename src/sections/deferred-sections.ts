@@ -1,6 +1,6 @@
 import type { Component } from "vue";
 
-/* 这两节只有原生链接和折叠。发布页先沿用完整的预渲染节点，进入阅读区后才接管。 */
+/* 这两节使用原生链接和折叠。发布页先沿用预渲染节点，进入阅读区后再按需接管。 */
 export const sectionLoaders = {
     dynamics: () => import("./follow/SiteDynamics.vue"),
     sources: () => import("./site/SiteSources.vue"),
