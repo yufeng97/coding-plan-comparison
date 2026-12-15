@@ -3,7 +3,7 @@ name: 自动校验并合并精选新闻 PR
 # 轨道 A（纯新闻动态自动上线闭环）：
 # 1. 仅放行同仓库非草稿 PR，且 diff 严格限定在 data/news/curated.json 与 data/news/decisions.json（绝不碰 data.js 或代码）；
 # 2. 对新增/变更的精选条目执行 JSON Schema、纯文本安全检查与公网 URL 可达性验证；
-# 3. 复用完整 CI（Linux / Windows，三种浏览器）通过后自动 squash 合并到 main，
+# 3. 复用完整 CI，核对 Codex 对本次 head 和 base 的审查记录与 GitHub 讨论后自动 squash 合并到 main，
 #    再通过 workflow_dispatch 触发 main 分支的 pages.yml 发布上线（避免 pull_request 上下文被 github-pages 环境保护规则拦截）。
 on:
   pull_request:
@@ -98,6 +98,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      statuses: read
     outputs:
       merge_sha: ${{ steps.merge.outputs.merge_sha }}
       verify_again: ${{ steps.merge.outputs.verify_again }}
@@ -108,6 +109,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           TESTED_TREE: ${{ needs.gate.outputs.tested_tree }}
         run: |
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
@@ -121,6 +123,33 @@ jobs:
             exit 1
           fi
           if [ "$(jq -r '.merged' <<< "$pr")" != true ]; then
+            # 只认仓库所有者对当前 head + main 的最近结论。未审核时保留 PR，巡检补审后重跑此作业。
+            test "$(jq -r .base.sha <<< "$pr")" = "$BASE_SHA" || {
+              echo "::error::main 已前进，需同步后重新审核和测试"; exit 1;
+            }
+            gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/statuses?per_page=100" \
+              --jq '.[] | select(.context == "news/ai-review")' > "$RUNNER_TEMP/review.json"
+            jq -se --arg owner "$GITHUB_REPOSITORY_OWNER" --arg base "$BASE_SHA" \
+              '.[0] | .creator.login == $owner and .state == "success" and .description == ("Reviewed base " + $base)' \
+              "$RUNNER_TEMP/review.json" > /dev/null || {
+                echo "::error::等待 Codex 核对本次改动及官方原文后登记 news/ai-review"; exit 1;
+              }
+            gh api graphql --paginate -F owner="$GITHUB_REPOSITORY_OWNER" -F repo="${GITHUB_REPOSITORY#*/}" -F number="$PR_NUMBER" \
+              -f query='query($owner:String!, $repo:String!, $number:Int!, $endCursor:String) {
+                repository(owner:$owner,name:$repo) { pullRequest(number:$number) {
+                  reviewDecision latestOpinionatedReviews(first:100) { nodes { state } pageInfo { hasNextPage } }
+                  reviewThreads(first:100,after:$endCursor) {
+                    nodes { isResolved } pageInfo { hasNextPage endCursor }
+                  }
+                } }
+              }' --jq '.data.repository.pullRequest' > "$RUNNER_TEMP/discussions.json"
+            jq -se 'length > 0 and all(.[]; .reviewDecision != "CHANGES_REQUESTED" and .reviewDecision != "REVIEW_REQUIRED"
+              and .latestOpinionatedReviews.pageInfo.hasNextPage == false
+              and (.latestOpinionatedReviews.nodes | all(.[]; .state != "CHANGES_REQUESTED"))
+              and (.reviewThreads.nodes | type == "array" and all(.[]; .isResolved == true)))' \
+              "$RUNNER_TEMP/discussions.json" > /dev/null || {
+                echo "::error::存在待处理的审查意见或缺少必要审批"; exit 1;
+              }
             gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA"
           fi
           merge_sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq 'select(.merged) | .merge_commit_sha // empty')

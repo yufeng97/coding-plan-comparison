@@ -27,7 +27,7 @@
 5. 影响选购的已确认事件才写入 `DYNAMICS`。没有可核实变化时不要改任何仓库文件，在自动化总结里说明即可。
 6. 改动必须落在 `.github/workflows/daily-inspection.yml` 的 `DATA_PATHS` 白名单内。不要改页面逻辑，不要在 `data/sources/data.js` 里新增或修改函数。
 7. 验证通过后再开 PR（不要直接推 `main`，不要合并）：
-   `npm run maintenance:build -- --as-of <今天>`、`npm run catalog:build`、`npm run readme:build`、`npm run validate`、`npm run check`、`npm run typecheck`、`npm test`
+   `npm run maintenance:build -- --as-of <今天>`、`npm run catalog:build`、`npm run readme:build`、`npm run validate`、`npm run check`、`npm run typecheck`、`npm test`、`npm run build:site`、`npm run size:check`。超预算时报告实际体积，不能调高预算或删除历史证据。
 8. PR 用中文，按 `.github/pull_request_template.md` 列出永久 ID、官方链接、核查日期、原币与周期、命令结果。标题类似 `data: 每日巡检 YYYY-MM-DD（待人工复核）`。正文写明：合并前须逐条打开官方链接；价格变化不得自动合并。
 
 汇率与公开评测继续交给 `.github/workflows/daily-data.yml`。本巡检不要重复采集评测榜，也不要快进 `main`。

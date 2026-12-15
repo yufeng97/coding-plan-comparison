@@ -5,6 +5,7 @@
     "moduleResolution": "NodeNext",
     "checkJs": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["node"],
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "skipLibCheck": true

@@ -4,6 +4,8 @@
 
 ## 每日自动更新
 
+本机 Codex 的“Coding Plan 每日资讯与数据巡检”负责[审查、修复和跟踪发布](../.github/automation/codex-news-review.md)。只有两份新闻 JSON 的 PR 可走精选自动发布。每次推送或 main 变化都要核对新差异并重新登记审核。没有审核记录时，自动合并作业会明确报错，补审后重跑。正式改价和评测仍单独复核。浏览器验收执行 `npm run build:site` 后运行 `node scripts/news/verify-live.mjs`，对照两个站点的首页日期、标题和点击后的第一条公告。
+
 GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 Actions 页手动运行。定时任务在高峰期可能延迟几分钟到一小时。
 
 | 时间 | 工作流 | 内容 | 上线方式 |

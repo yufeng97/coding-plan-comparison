@@ -10,7 +10,7 @@ function sourceFiles(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(directory, entry.name);
     if (entry.isDirectory()) return entry.name === "test" || entry.name === "regression" ? [] : sourceFiles(file);
-    return /\.(?:ts|vue)$/.test(entry.name) && !/\.(?:test|d)\.ts$/.test(entry.name) ? [file] : [];
+    return /\.(?:m?ts|vue)$/.test(entry.name) && !/\.(?:test|d)\.ts$/.test(entry.name) ? [file] : [];
   }).sort();
 }
 
@@ -44,7 +44,7 @@ function moduleGraph(root) {
       if (!base) return; // External packages are outside the application graph.
       /* 测试目录不在生产模块图里；生产代码引用测试支撑（如测试用的业务汇总出口）单独报告。 */
       if (/[\\/]src[\\/](?:test|regression)(?:[\\/]|$)/.test(base)) { dependencies.push({ target: base, runtime, test: true }); return; }
-      const target = [base, base + ".ts", base + ".vue", path.join(base, "index.ts")].find((candidate) => known.has(candidate));
+      const target = [base, base.replace(/\.mjs$/, ".mts"), base + ".ts", base + ".vue", path.join(base, "index.ts")].find((candidate) => known.has(candidate));
       if (target) dependencies.push({ target, runtime });
     };
     /** @param {import("typescript").Node} node */

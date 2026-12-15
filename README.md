@@ -59,7 +59,7 @@
   - 官方新闻索引、已适配的多厂商官网核价（`pricing:official`）或欧洲央行参考汇率有变化时，先在候选分支跑完整 CI（Linux／Windows、三种浏览器），通过后自动合入 `main` 并发布。
   - 公开评测与厂商公布模型指标从固定的官方来源采集，成绩或指标有新增、变化或撤回时开 PR，由维护者核对后合并。
 - **纯新闻精选自动上线（轨道 A）**（[auto-merge-news.yml](.github/workflows/auto-merge-news.yml)）：
-  - 仅修改 `data/news/curated.json` 与 `data/news/decisions.json` 的精选新闻 PR 经路径白名单、Schema、URL 可达性及完整 CI 校验通过后自动 squash 合入 `main`，并触发 `pages.yml` 发布上线。
+  - 仅修改 `data/news/curated.json` 与 `data/news/decisions.json` 的精选新闻 PR 由 [Codex 每日巡检](.github/automation/codex-news-review.md)复核原文并处理报错。GitHub 核对文件、链接、审核对应的提交、未解决讨论与完整 CI 后自动合并发布。首页“最新动态”与“最近公告”共用日期排序，覆盖精选、正式公告和已过滤的官方原题。
 - **09:00 价格与资讯**（[daily-inspection.yml](.github/workflows/daily-inspection.yml)，可选，需配置 Claude 凭据）：
   - Claude Code 采集资讯，逐条打开官网核实价格、套餐和模型发布，只改数据文件，然后开 PR。
   - 网页内容可能含提示注入，因此 PR 须由维护者核对官方链接后合并。
