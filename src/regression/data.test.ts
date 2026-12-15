@@ -279,7 +279,16 @@ test("模型继承展开可检索，局部排除不混淆模型可用性", async
   }
   const small = plan(d, "火山引擎方舟（字节）", "方舟 Agent Plan（Small）");
   assert.ok(!d.matchModelRoles(small.models).some((r) => r.id === "kimi-k3"));
-  assert.deepEqual(small.modelExcludes, ["Kimi-K3"]);
+  assert.ok(small.modelExcludes?.includes("Kimi-K3"));
+  assert.ok(small.modelExcludes?.includes("DeepSeek-V4.1-Flash-1214"));
+  for (const id of ["plan-0212", "plan-0255", "plan-0256", "plan-0257"]) {
+    const tier = d.PLANS.find(p => p.id === id)!;
+    // 展示文本也包含排除项，资格应按各档明确列出的模型核对。
+    const models = tier.models;
+    assert.match(models, /DeepSeek-V4\.1-Flash-Economy/);
+    assert.equal(models.includes("DeepSeek-V4.1-Flash-1214"), id !== "plan-0212");
+    assert.equal(models.includes("Doubao-Seedance"), id === "plan-0256" || id === "plan-0257");
+  }
   for (const name of ["SuperGrok（老用户续费）", "SuperGrok Plus（老用户续费）", "X Subscription Plus"]) assert.ok(d.hasOwnClient(plan(d, "xAI", name)));
   const a = fixture({ vendor: "Model Cycle", plan: "A", id: "model-cycle-a", models: "A", modelBaseRef: "model-cycle-b" });
   const b = fixture({ vendor: "Model Cycle", plan: "B", id: "model-cycle-b", models: "B", modelBaseRef: "model-cycle-a" });
