@@ -2,6 +2,26 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "b3a2a4699990e58c6491dd788af0504607c923605c9af5a0c9254c1a19c67a20",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "contentHash": "919cc260d39c1f3987032140bbbff4e6c02ed79e70a9392241032820a9e9e6c6",
+      "status": "published",
+      "reviewedAt": "2026-12-15",
+      "reason": "核对 GitHub 12 月 12 日公告，区分程序调用与交互式模型选择，不推断额外免费额度。",
+      "curatedId": "2026-12-12-copilot-decision-models",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "c3c13bb713445f79ded73d2b435b7d8dbac1ca2f98b72a6d19670e36c606785a",
+      "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+      "contentHash": "5fd14d1a5247e4164309970e7b02b812a1d5d4983a6c687e1ed99cd36103202d",
+      "status": "published",
+      "reviewedAt": "2026-12-15",
+      "reason": "核对 GitHub 12 月 11 日公告，记录报表口径切换日与发布日期，不改计费规则。",
+      "curatedId": "2026-12-11-copilot-usage-reporting",
+      "needsPricingFollowUp": false
+    },
+    {
       "id": "e864f9d1fc06c013df11bda2492f9b75018839c6b3cf79e02d8e94af5ad32c40",
       "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
       "contentHash": "1a2c20471dcd3cd11f4aeecd26464048d9eab611dc203b0fa8525360bf7583f2",
