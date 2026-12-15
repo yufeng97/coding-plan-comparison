@@ -2,6 +2,240 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "02f8a2c0a3452ab0df45d84444360499e6f605e2e21e679d025c13e0bf7fd29d",
+      "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+      "contentHash": "f8dfca20dc040cd65d0066ecd99e11146e99b35d7e60dda6b093530084cd3216",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "GitHub 12 月 15 日确认 Adaptive、Max 正式可用。核对自动审查的限定力度、太平洋时间截止和默认变更日。按账户核对 AI credits 和长期默认设置。",
+      "curatedId": "2026-12-15-copilot-code-review-adaptive",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "f91febb20de1b5bee32ebe0375b055aa0129b63abf57d7adde51bfd729aeb6d6",
+      "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/",
+      "contentHash": "811ba502cf8ad0e8c68057ab4b5648a791bbe7e6343c4bc8b71d8fd52fa71c4e",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "两份 12 月 15 日 GitHub 更新日志共同核实云端沙盒与桌面操作。同一工作流合并收录，端口转发按公告分批开放。",
+      "curatedId": "2026-12-15-copilot-cloud-testing",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "bf6b1659f65c7861c90cea875e1b2a9435628bcb634e9b934de88b23d9c5a610",
+      "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+      "contentHash": "858bce98058583430a5312209b190de1fc32fa5883b1726bb9735179d6bc542b",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "两份 12 月 15 日 GitHub 更新日志共同核实云端沙盒与桌面操作。同一工作流合并收录，端口转发按公告分批开放。",
+      "curatedId": "2026-12-15-copilot-cloud-testing",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "5f38c5e9bafc7e16fd0e5349547229d5bd42b6b4bc79e654a8669be691b85e88",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
+      "contentHash": "11a55b5ef51d6e38a6e8e6058de65b5e404497f9c3789931fa731a7cd1dde0c9",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "活动页给出 12 月 15 日起止区间及常规/活动 AFP 系数，三档可用资格另核官方分档模型表。现有资格文件已覆盖，优惠到期继续复核。",
+      "curatedId": "2026-12-15-volc-agent-plan-deepseek-flash-1214",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "8750cd44c2b913f910fde1a15422cada1920f35d5d6fc1e503a3d66642c87f9d",
+      "url": "https://api-docs.deepseek.com/news/news261214/",
+      "contentHash": "75c279687f7f67765423520f5358ea59d70e1db3c5ef1523c30efd6b0619532a",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "DeepSeek 官方 API 日志明确 12 月 14 日正式更新到 1214，网页、App 和 API 同步上线。媒体日期为 12 月 15 日，按官方版本日期入库。",
+      "curatedId": "2026-12-14-deepseek-v41-flash-1214",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "546745ba51e2bd220f53cc5d9b8d8d143046cabe4a0ccadfe49a04adcec3becb",
+      "url": "https://www.oschina.net/news/504301/deepseek-v4-1-flash-1214",
+      "contentHash": "b733dcc97dd4da125708c870beb8cac4102f40cf28875553a333c66825c5bb31",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "DeepSeek 官方 API 日志明确 12 月 14 日正式更新到 1214，网页、App 和 API 同步上线。媒体日期为 12 月 15 日，按官方版本日期入库。",
+      "curatedId": "2026-12-14-deepseek-v41-flash-1214",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "ce8adbf5651fca4bc50cf43e16ebcd4147e26cc53c4a36e9953ec45206de223a",
+      "url": "https://x.com/MiniMax_AI/status/2132492682094133596",
+      "contentHash": "c160efcbedbbe499f6519f1e86076b125a8468e3fed641557702943d8867fffa",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "MiniMax 官方账号的原帖与 X 同源嵌入数据确认北京时间 12 月 14 日上线。模型目录和兼容接口核对了精确 API ID，按量报价留待正式核价。",
+      "curatedId": "2026-12-14-minimax-m4-highspeed",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2ca0863969a708082c88f6329f26f68b34ba6435a729eeebbd33c61096951910",
+      "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+      "contentHash": "f9cb2c36c0e99a88e694cc07c8401a76d90765cb119c2f9ef93be9e39d42bcdf",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "稀宇科技原文与真实发布时间确认 12 月 13 日正式接入。国际及中国 M Plan 的四个型号栏和用量说明独立核对，文档没有精确到 1214。",
+      "curatedId": "2026-12-13-minimax-m-plan-deepseek-flash",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "d099b972c4453535fd5799e5d4bb71defdae6823ebb7cd691efc98d3dbd8a3c1",
+      "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "contentHash": "92312c2d028413062a798a71296574eac883ddc7bdcc258fe7e7edf4ba4822d9",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "核对 12 月 10 日公开预览的四个入口、默认开关和组织策略。与 12 月 12 日的 decisions.ask 决策模型是不同功能。",
+      "curatedId": "2026-12-10-copilot-programmatic-tool-calling",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "e37b61e6aa2dc14b6c4ba2b6a709a7795ef8e9b079de46343b5097f149501e21",
+      "url": "https://platform.qianwenai.com/docs/changelog/models",
+      "contentHash": "481fb3920671754fc40cdf13240cf5f6cc2e3851b63cbc58eefde2e31748f5c8",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "千问官网明确 12 月 10 日上架和供应商、完整 API ID、输入形式及上下文。保留蚂蚁 11 月开放权重的不同日期。",
+      "curatedId": "2026-12-10-qwen-hosted-ling-32-air",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "a1300bd540a5e1680a632e324c0bd13e6390df7203188d0093b3257dd31cc4cd",
+      "url": "https://proton.me/blog/lumo-code-api",
+      "contentHash": "abdff098c8ff34a4f50e7cdd098a0c6b41a89f8a412abab36eb5ed179377bfe2",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "人工核对 Proton 官网与工具产品页，原文 12 月 10 日已正式公开。HN 重发时间较晚。新产品的具体套餐权益另审。",
+      "curatedId": "2026-12-10-proton-lumo-code",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "66d540952f07b8b4c2fac471fe03613d874c748e57e229bec27593ea4567f597",
+      "url": "https://www.oschina.net/news/504062",
+      "contentHash": "a1b394b32062d46a94e5ddd6fe0cc8032969417b6cc434e0f6d02b8b9e5ea436",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "官方仓库明确 12 月 4 日发布 35B-A3B 权重，模型卡确认许可。12 月 7 日 MTP 模块更新不构成该型号首次发布。",
+      "curatedId": "2026-12-04-qwen4-35b-a3b-open-weights",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "30073375ab84d14836c24625f7b8e664c2cdc8e556e799723114cc1169f6b147",
+      "url": "https://github.com/QwenLM/Qwen4",
+      "contentHash": "eb7de52124b70fadf9df7e95b5d8ab2c8d0b46f1d5a7c4a0d8fa7a2b837cc9cf",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "官方仓库明确 12 月 4 日发布 35B-A3B 权重，模型卡确认许可。12 月 7 日 MTP 模块更新不构成该型号首次发布。",
+      "curatedId": "2026-12-04-qwen4-35b-a3b-open-weights",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "004a5a5aa1cc78acecfbfd7b5a17ebd01bf04b61cfabde821944ad8bf4b487c6",
+      "url": "https://github.com/uncooks/unc",
+      "contentHash": "c024e4b394995bfa3dbe9c5d3dfdbecb6c7829d1f2d625a057e7daec7e62f90b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "HN 展示开发者个人网页工具，未见影响已收录套件的正式发布。"
+    },
+    {
+      "id": "0ff888c937e98e19c61d07eeef0d09c9e3cc37c3a4ec955f4b922b44cbbe8294",
+      "url": "https://github.com/immane/nxa",
+      "contentHash": "38ce1c1d1a68f38f8f36ee08ec7389fa7b3d2d9629775d10a39c215651daccc8",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "HN 展示轻量开源实验，无新的订阅、费用或编程模型。"
+    },
+    {
+      "id": "265b0d485b760a49a87774bc279cafef678c6628bde4d5cae3c7245fd924a118",
+      "url": "https://www.oschina.net/news/504303",
+      "contentHash": "40ad276aaff3f373febb66e9ce12b03b195671c3e30140a27811ac16df271f22",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "豆包手机系统级助手报道，与方舟编程套餐、模型 API 和工具授权无直接关联。"
+    },
+    {
+      "id": "2bca6cb264be808862c81e7022102b792225b36ba0ce5e7a22d2d65e9a87f786",
+      "url": "https://www.infoq.cn/article/ZJuOTw3W2pRUNUqK7XYK",
+      "contentHash": "5bf9fe24717a5db0b58f5bc5bf17cf9763900b7c1f6b298e61f13f2ad308c4f1",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Google 官方 A2UI 1.0 公布日为 11 月 11 日。该文为后续报道，协议发布不构成本轮编程套餐变更。"
+    },
+    {
+      "id": "45a1339787d1e2b7ba821d73f8c162d0121a478be636603706a1f862175bc311",
+      "url": "https://substrate.gliph.sh/",
+      "contentHash": "64fd7cc0371f24d569c0b6c07ca679a592c965c14d640c46e935d09c54203737",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "HN 独立工具演示，未见新的 Coding Plan 权益或编程模型正式发布。"
+    },
+    {
+      "id": "5410625b4f9dcddccce55f13986ae0f550c7b16b6aab3a93828994a8c4636573",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "contentHash": "e10897a8f8d413e060f9f88259cf4479861570436cc4a485dc899552d809de3c",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "OpenAI 官方客户案例，未公布 Codex 新模型或套餐。"
+    },
+    {
+      "id": "5c5dc44c8f360e604cf20713433e915bc23da67c84e08acb4a06fb995545960a",
+      "url": "https://www.infoq.cn/article/NhOYAe5cBsvFk6Sq3pX1",
+      "contentHash": "6f22f3303b6f635915bfe38af55b10235759da972691384ee97c00bbb51655d6",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体人物报道没有模型首发、套餐或核心编程工具发布。"
+    },
+    {
+      "id": "879b5c08d17a8166533e8ec8fb641fdcd801206857cc954dc172b9e0f5bc3d67",
+      "url": "https://www.infoq.cn/article/bIikPAJSot8dNbNGew9h",
+      "contentHash": "2c9c7fefa9d631a0d33b29380d5b3b67f80f6ce2645c5e425d2eb6b1190d8f13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "re:Invent 综述缺少独立可核对的编程模型发布事件。"
+    },
+    {
+      "id": "a501917d24f06826c1315f9811aa2ff6ddc9c4276c2917b7c12d8ffa3b469223",
+      "url": "https://github.com/fabulatedev/postmessage-promise",
+      "contentHash": "08056f79d5958bd7ce68ece33bf5a406c8477524b84abc5119a4b3b144e38f8e",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "HN 经验交流，无厂商发行、额度或资格变动。"
+    },
+    {
+      "id": "be7dd943d58146611d41c5ec13034d24e628432e1a6fc6d8c5c54dccf60a589b",
+      "url": "https://openai.com/business/customer-stories/mixi-codex",
+      "contentHash": "d288150b6f08ea32faf0b48ba56ae6997f01cf9ffd0035e2abd672470d47769e",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "OpenAI 官方客户案例，未新增 Codex 的套餐、模型或编程权限。"
+    },
+    {
+      "id": "cf43bdf1328935a67eb62f09b147a6ee4728b5f278a5c60ee30c6406fa3d5850",
+      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+      "contentHash": "a9dab4fa283004a719979cd1b6247e02376deec676533e968ddecaa16698c285",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "OpenAI 官方 Codex 客户案例，未公布新模型或订阅。"
+    },
+    {
+      "id": "ec79eb42b2beb9079352a1050f8947e7331c20df372ec7208de0383ebb9e23fe",
+      "url": "https://www.span.app/blog/building-auspex",
+      "contentHash": "77c96f81ae3728f65d40851a47530e816a46754ef517ae0b8d84cb567e95aeb1",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "独立技术文章介绍可观测性，未发布本项目覆盖的编程工具或订阅。"
+    },
+    {
+      "id": "efdfadea931e99bb4a50736ba83228f98af58d40cfe3826ecfe7140725e67dc3",
+      "url": "https://twitter.com/nandana_dileep/status/2132506699265351727",
+      "contentHash": "fb8bd22a2b84e9f81268e72fc426fa3324166669bee9ca4bb86c547b916ad869",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "独立缓存实验，未公布新模型、资格、账单或正式费率。"
+    },
+    {
       "id": "b3a2a4699990e58c6491dd788af0504607c923605c9af5a0c9254c1a19c67a20",
       "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
       "contentHash": "919cc260d39c1f3987032140bbbff4e6c02ed79e70a9392241032820a9e9e6c6",

@@ -2,6 +2,96 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-15-copilot-cloud-testing",
+      "date": "2026-12-15",
+      "title": "Copilot 云端会话开放终端、文件与桌面操作",
+      "summary": "Copilot 云端沙盒可浏览和传输文件、打开终端，并让代理操作云端桌面和浏览器验证改动。桌面操作可返回截图或视频。端口转发的链接仅登录后的本人可见，GitHub 正在 12 月分批开放给各 Copilot 套餐。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/",
+      "evidenceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+      ],
+      "needsPricingFollowUp": false,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-15-copilot-code-review-adaptive",
+      "date": "2026-12-15",
+      "title": "Copilot 代码审查 Adaptive 和 Max 正式可用",
+      "summary": "Adaptive 按 PR 复杂度在 Lite、Balanced 和 Max 中选择审查力度，并遵守组织或仓库设置的上限。太平洋时间 12 月 31 日 23:59 前，符合条件的 Adaptive 自动审查享七折。手动审查和其他力度无此优惠。无明确设置时，内置默认力度将于 2027 年 1 月 14 日从 Balanced 改为 Adaptive。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-15-volc-agent-plan-deepseek-flash-1214",
+      "date": "2026-12-15",
+      "title": "方舟 Agent Plan 三档可用 DeepSeek V4.1 Flash 1214",
+      "summary": "Medium、Large 和 Max 可调用 deepseek-v4.1-flash-1214。12 月 15 日起，活动页所列 AFP 抵扣系数为 0.75，常规系数为 2.5，优惠至 2027 年 1 月 31 日 23:59:59。已有档位的月费与首购条件分别以套餐页和活动规则为准。",
+      "category": "pricing-change",
+      "vendor": "火山方舟",
+      "source": "火山方舟官方限时活动",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
+      "evidenceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-14-deepseek-v41-flash-1214",
+      "date": "2026-12-14",
+      "title": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214",
+      "summary": "新版已上线 DeepSeek 网页、App 和 API。API 继续使用 deepseek-flash，官方更新日志确认调用方式及价格沿用原规则。团队同时在 Hugging Face 和 ModelScope 发布权重。新版本支持并行工具调用，可减少长程编程任务的工具往返。",
+      "category": "model-release",
+      "vendor": "DeepSeek",
+      "source": "DeepSeek 官方发布说明",
+      "url": "https://api-docs.deepseek.com/news/news261214/",
+      "evidenceUrls": [
+        "https://api-docs.deepseek.com/updates/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      ],
+      "needsPricingFollowUp": false,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-14-minimax-m4-highspeed",
+      "date": "2026-12-14",
+      "title": "MiniMax 正式开放 MiniMax-M4-Highspeed API",
+      "summary": "MiniMax 官方确认高速版开放 API，模型 ID 为 MiniMax-M4-Highspeed。厂商称输出速度可达每秒 200 个以上 token，约为标准版 M4 的 2 至 3 倍。API 文档单列该型号。M Plan 的各档可用性另查套餐模型表。",
+      "category": "model-release",
+      "vendor": "MiniMax",
+      "source": "MiniMax 官方发布公告",
+      "url": "https://x.com/MiniMax_AI/status/2132492682094133596",
+      "evidenceUrls": [
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.minimax.io/docs/api-reference/text-openai-api"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-13-minimax-m-plan-deepseek-flash",
+      "date": "2026-12-13",
+      "title": "MiniMax M Plan 正式接入 DeepSeek V4.1 Flash",
+      "summary": "MiniMax 12 月 13 日宣布 MiniMax Code 与 M Plan 正式支持 DeepSeek V4.1 Flash。中国站和国际站的 Go、Explore、Build、Scale 四档均列出该模型，调用计入周额度。官方套餐资料仍将型号写为 DeepSeek V4.1 Flash，具体后端小版本待核。",
+      "category": "tool-update",
+      "vendor": "MiniMax",
+      "source": "MiniMax 稀宇科技官方公告",
+      "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+      "evidenceUrls": [
+        "https://platform.minimax.cn/docs/m-plan/intro.md",
+        "https://platform.minimax.io/docs/token-plan/intro.md"
+      ],
+      "needsPricingFollowUp": false,
+      "checkedAt": "2026-12-16"
+    },
+    {
       "id": "2026-12-12-copilot-decision-models",
       "date": "2026-12-12",
       "title": "Copilot 开放决策模型预览，可用于自动分类与路由",
@@ -24,6 +114,60 @@
       "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
       "checkedAt": "2026-12-15",
       "needsPricingFollowUp": false
+    },
+    {
+      "id": "2026-12-10-copilot-programmatic-tool-calling",
+      "date": "2026-12-10",
+      "title": "Copilot 预览程序化工具调用",
+      "summary": "Copilot CLI、Copilot 应用、VS Code 和 Copilot SDK 可在公共预览中通过代码组合和调用工具。所有 Copilot 套餐均可自行启用，默认关闭。Business 和 Enterprise 仍受组织现有 Copilot 策略约束。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "needsPricingFollowUp": false,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-10-proton-lumo-code",
+      "date": "2026-12-10",
+      "title": "Proton 公开发布 Lumo Code 与 Lumo API",
+      "summary": "开源编程工具 Lumo Code 可在终端使用，也可通过 Agent Client Protocol 接入 Zed 等编辑器。它可接 Proton API、其他服务商或本地模型。Proton 说明，保存到 Lumo 账号的会话采用零访问加密，第三方模型遵循各自政策。Lumo API 的资格和积分须按所选套餐核对。",
+      "category": "tool-update",
+      "vendor": "Proton",
+      "source": "Proton 官方博客",
+      "url": "https://proton.me/blog/lumo-code-api",
+      "evidenceUrls": [
+        "https://proton.me/lumo/code"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-10-qwen-hosted-ling-32-air",
+      "date": "2026-12-10",
+      "title": "千问 AI 平台接入蚂蚁直供 Ling-3.2-air",
+      "summary": "千问模型日志列明 12 月 10 日上架 antdigital/ling-3.2-air。该多模态托管模型默认开启思考，支持文本和图像输入，上下文上限为 100 万 token。此前公开权重与这次 API 上架是两个时间点。Token Plan 的模型名单需另查。",
+      "category": "model-release",
+      "vendor": "千问 AI 平台",
+      "source": "千问 AI 平台官方模型日志",
+      "url": "https://platform.qianwenai.com/docs/changelog/models",
+      "needsPricingFollowUp": false,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-04-qwen4-35b-a3b-open-weights",
+      "date": "2026-12-04",
+      "title": "Qwen4-35B-A3B 发布可自托管权重",
+      "summary": "Qwen 官方仓库记录，Qwen4-35B-A3B 的权重于 12 月 4 日在 Hugging Face 和 ModelScope 上架，模型卡标注 Apache 2.0。可用于自托管编程工具。Qwen4-35B-A3B 与 Qwen4-Max 是不同模型，云端订阅的可用版本以各档说明为准。",
+      "category": "model-release",
+      "vendor": "Qwen",
+      "source": "Qwen 官方发布仓库",
+      "url": "https://github.com/QwenLM/Qwen4",
+      "evidenceUrls": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      ],
+      "needsPricingFollowUp": false,
+      "checkedAt": "2026-12-16"
     },
     {
       "id": "2026-12-01-copilot-org-model-rules",
