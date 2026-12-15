@@ -359,21 +359,21 @@ const PLANS = [
     quota: "目前没有五小时上限；具体用量与重置时间见账户用量页。",
     models: "GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Sol、GPT-6 Luna。速度档资格随套餐变化。",
     tools: "Codex 全端 + 云 VM 任务；Pi（账号登录，权限以提供方为准）",
-    note: "Codex 定价页未列 $100 与 $200 两档的固定用量倍率。偶尔用尽订阅额度时可加购 ChatGPT credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。",
+    note: "Codex 定价页未列 $100 与 $200 两档的固定用量倍率。偶尔用尽订阅额度时可加购 ChatGPT credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全部用于 Skydive，默认速度每周 5 小时。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0012", fieldRefs: {"models":"plan-0011","quota":"plan-0011"}, vendor: "OpenAI", plan: "ChatGPT Pro（$200）", cat: "official", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: false,
     windowPeriod: "none",
     quota: "目前没有五小时上限；具体用量与重置时间见账户用量页。",
     models: "同 Pro $100；Ultrafast（GPT-6.2 Sol）。",
     tools: "Codex 全端 + 云 VM 任务；Pi（账号登录，权限以提供方为准）",
-    note: "Codex 定价页未列本档相对 $100 档的固定用量倍率。可结合账户列出的权益与实际加购费用判断是否升级。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。",
+    note: "Codex 定价页未列本档相对 $100 档的固定用量倍率。可结合账户列出的权益与实际加购费用判断是否升级。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全部用于 Skydive，默认速度每周 10 小时。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0013", fieldRefs: {"models":"plan-0011","quota":"plan-0012"}, vendor: "OpenAI", plan: "ChatGPT Pro（$500）", cat: "official", region: "intl", priceM: 500, priceY: null, cur: "USD", seat: false,
     windowPeriod: "none",
     quota: "目前没有五小时上限；具体用量与重置时间见账户用量页。",
     models: "同 Pro $100；Ultrafast（GPT-6.2 Astra / GPT-6.2 Sol）。",
     tools: "Codex 全端 + 云 VM 任务；Pi（账号登录，权限以提供方为准）",
-    note: "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。",
+    note: "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全部用于 Skydive，默认速度每周 25 小时，或本档独有的 Fastest 每周约 2.7 小时。",
     url: "https://learn.chatgpt.com/docs/pricing" },
   { id: "plan-0014", vendor: "OpenAI", plan: "ChatGPT Business", cat: "team", region: "intl", priceM: 25, priceY: 20, cur: "USD", seat: true,
     quota: "标准席位：本地消息/5 小时（官方估算）：GPT-6.3 Astra 18-150、GPT-6.2 Astra 6-50、GPT-6.2 Sol 17-180、GPT-6 Astra 5-45、GPT-6.1 Sol 15-160、GPT-6.1 Terra 35-285、GPT-6 Sol 15-150、GPT-6 Luna 350-3,000 条。另有每周上限，云任务消耗可能更高。",
@@ -399,19 +399,19 @@ const PLANS = [
     quota: "4× Gemini 访问；AI Studio / Antigravity / Jules 扩展限额；超额可购 credits",
     models: "Gemini 应用和 AI Studio 可用 Gemini 4 Neon。付费 Pro 在 Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
     tools: "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules",
-    note: "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits。2026-12-15 Antigravity 文档：付费 Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可在共享 Gemini 额度内使用 Gemini 4 Neon、Carbon、Hydrogen 和付费档第三方模型。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。个人 Google 账户可在桌面版 v2.38.0 及以上用自己的 Gemini API key，本地对话按 Gemini Developer API 计价，不占用套餐额度。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。",
+    note: "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits。2026-12-15 Antigravity 文档：付费 Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可在共享 Gemini 额度内使用 Gemini 4 Neon、Carbon、Hydrogen。Pro 的 Claude Sonnet 5.5 和 Opus 5.5 仅限非试用订阅，设备捆绑试用也不包含。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。",
     url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
   { id: "plan-0018", fieldRefs: {"tools":"plan-0017"}, vendor: "Google", plan: "Google AI Ultra（5x）", cat: "official", region: "intl", priceM: 99.99, priceY: null, cur: "USD", seat: false,
     quota: "Gemini 使用上限为 Pro 的 5 倍。Antigravity 每 5 小时刷新并设周上限，非 Gemini 模型单独限流。",
     models: "Gemini 4 Carbon（Gemini 应用与 Search AI Mode），Google AI Studio 可用 Gemini 4 Neon。Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
     tools: "同 Pro 档且限额更高",
-    note: "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数。2026-12-15 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。",
+    note: "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数。2026-12-15 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。",
     url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
   { id: "plan-0019", fieldRefs: {"models":"plan-0018","tools":"plan-0018"}, vendor: "Google", plan: "Google AI Ultra（20x）", cat: "official", region: "intl", priceM: 199.99, priceY: null, cur: "USD", seat: false,
     quota: "Gemini 使用上限为 Pro 的 20 倍。Antigravity 每 5 小时刷新并设周上限，非 Gemini 模型单独限流。",
     models: "同 Google AI Ultra（5x）；Project Genie（受支持地区与账户条件限制）。",
     tools: "同 Ultra 5x",
-    note: "30TB 存储、$100/月 GCP credits。2026-12-15 Antigravity 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。",
+    note: "30TB 存储、$100/月 GCP credits。2026-12-15 Antigravity 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。",
     url: "https://one.google.com/about/google-ai-plans/", windowPeriod: "5h", codingSurface: true, ownClient: true },
   { id: "plan-0020", vendor: "Google", plan: "Gemini CLI / Code Assist 个人免费版（已下架）", cat: "official", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
     quota: "历史个人免费额度已停止用于 Code Assist IDE 扩展和 Gemini CLI 的个人订阅登录。",
@@ -2942,9 +2942,9 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
-  {"date":"2026-12-16","text":"Meta 定价文档写明，太平洋时间 2026-12-16 08:00 起，muse-spark-1.3-contributor 与 muse-spark-1.2-contributor 从 Model API 和 Muse Code 按量计费中移除，其后请求会失败。应改用 muse-spark-1.3 或 muse-spark-1.2，按 Standard 价计费：每百万 tokens 输入 $1.25、缓存 $0.15、输出 $4.25。Contributor 单价在下线前仍为输入 $0.10、缓存 $0.002、输出 $0.20。Muse Code 订阅中的 Contributor 模式不受这次下线影响，四档月费未改。","source":"Meta Model API 定价文档","url":"https://dev.meta.ai/docs/pricing-rate-limits"},
-  {"date":"2026-12-15","checked":true,"text":"核对 Antigravity 套餐说明：付费 Google AI Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可使用 Gemini 4 Neon、Carbon、Hydrogen 和付费档第三方模型。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。Pro 与 Ultra 用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。个人 Google 账户可在桌面版 v2.38.0 及以上用自己的 Gemini API key，本地对话按 Gemini Developer API 计价。各档月费未改。","source":"Google Antigravity 套餐文档","url":"https://antigravity.google/docs/plans/"},
-  {"date":"2026-12-14","text":"OpenAI 在 ChatGPT macOS 桌面应用开放 Skydive，可用语音或文字操作本机应用。当天向欧洲经济区、英国和瑞士以外的全部 Pro 用户，以及全球 Business Premium 用户开放。Windows 以及上述地区的 Pro 仍未开放。博文没有写出新的月费，也没有把 Plus 列入。Business Premium 没有对应到现有 Business 席位月费。","source":"OpenAI 官方博客","url":"https://openai.com/index/meet-skydive/"},
+  {"date":"2026-12-16","text":"Meta 定价文档写明，太平洋时间 2026-12-16 08:00 起，muse-spark-1.3-contributor 与 muse-spark-1.2-contributor 从 Model API 和 Muse Code 按量计费中移除，其后请求会失败。应改用 muse-spark-1.3 或 muse-spark-1.2，按 Standard 价计费：每百万 tokens 输入 $1.25、缓存 $0.15、输出 $4.25。Contributor 单价在下线前仍为输入 $0.10、缓存 $0.002、输出 $0.20。Muse Code 订阅中的 Contributor 模式不受这次下线影响。","source":"Meta Model API 定价文档","url":"https://dev.meta.ai/docs/pricing-rate-limits"},
+  {"date":"2026-12-15","checked":true,"text":"核对 Antigravity 套餐说明：付费 Google AI Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可使用 Gemini 4 Neon、Carbon、Hydrogen。Pro 的 Claude Sonnet 5.5 和 Opus 5.5 仅限非试用订阅，设备捆绑试用也不包含。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。Pro 与 Ultra 用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。","source":"Google Antigravity 套餐文档","url":"https://antigravity.google/docs/plans/"},
+  {"date":"2026-12-14","text":"OpenAI 在 ChatGPT macOS 桌面应用开放 Skydive，可用语音或文字操作本机应用。当天向欧洲经济区、英国和瑞士以外的全部 Pro 用户，以及全球 Business Premium 用户开放。Windows 以及上述地区的 Pro 仍未开放。博文没有写出新的月费，也没有把 Plus 列入。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全额用于 Skydive，Pro 100、200、500 默认速度每周分别为 5、10、25 小时，Pro 500 的 Fastest 约为 2.7 小时。Business Premium 为每周 5 小时。","source":"OpenAI 官方博客","url":"https://openai.com/index/meet-skydive/"},
   {"date":"2026-12-14","checked":true,"text":"核对方舟 Agent Plan：Small、Medium、Large、Max 目录月价仍为 ¥40、¥200、¥500、¥1,000。2026-06-08 至 2027-03-31，Small 与 Medium 每个账号最多两个月可享 2.5 折，折扣价 ¥9.9 与 ¥49.9，第三个月起恢复原价，名额有限。各档支持的图片、视频、语音模型和 Harness（Small 和 Medium 不含视频生成） 没有 5 小时与周限额，日限额为月限额的一半。邀请活动至 2026-12-31，符合条件的首单应付金额再享 9.5 折，不是目录月价。","source":"火山方舟 Agent Plan 概览与普惠活动","url":"https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh"},
   {"date":"2026-12-13","checked":true,"text":"方舟 Agent Plan 个人四档均列 MiniMax M4 和 Kimi K3.1 Pro。Small 不含旧版 Kimi K3。使用 DeepSeek Harness 时应选对应套餐入口，开启超额后付费会产生额外账单。","source":"火山方舟 Agent Plan","url":"https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"},
   {"date":"2026-12-13","checked":true,"text":"MiniMax M Plan 国内连续包月 Go、Explore、Build、Scale 分别为 ¥49、¥119、¥469、¥1,299。四档使用 M4 都只扣周额度。旧 Token Plan 升级后不能切回。","source":"MiniMax M Plan 订阅页","url":"https://www.minimax.cn/m-plan"},
@@ -5200,12 +5200,22 @@ const PRICE_CHECKS = {
     },
     "official-antigravity-plans-20261215": {
       "url": "https://antigravity.google/docs/plans/",
-      "evidence": "2026-12-15 读取 Antigravity Plans。付费 Google AI Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可使用 Gemini 4 Neon、Carbon、Hydrogen 和付费档第三方模型。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。Pro 与 Ultra 用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。个人 Google 账户可在桌面版 v2.38.0 及以上用自己的 Gemini API key，本地对话按 Gemini Developer API 计价。页面没有新的订阅月费。",
+      "evidence": "2026-12-15 读取 Antigravity Plans。付费 Google AI Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可使用 Gemini 4 Neon、Carbon、Hydrogen。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。Pro 与 Ultra 用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。个人 Google 账户可在桌面版 v2.38.0 及以上用自己的 Gemini API key，本地对话按 Gemini Developer API 计价。页面没有新的订阅月费。",
       "checkedAt": "2026-12-15"
     },
     "official-openai-skydive-20261215": {
       "url": "https://openai.com/index/meet-skydive/",
-      "evidence": "2026-12-14 官方博文：Skydive 于当天在 ChatGPT macOS 桌面应用开放。全部 Pro 用户可用，但不包括欧洲经济区、英国和瑞士；Business Premium 全球可用。Windows 以及上述地区的 Pro 仍未开放。博文没有写出新的月费，也没有把 Plus 列入。",
+      "evidence": "2026-12-14 官方博文：Skydive 于当天在 ChatGPT macOS 桌面应用开放。全部 Pro 用户可用，但不包括欧洲经济区、英国和瑞士；Business Premium 全球可用。Windows 以及上述地区的 Pro 仍未开放。博文没有写出新的月费，也没有把 Plus 列入。 Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全额用于 Skydive，Pro 100、200、500 在默认速度下每周分别可用 5、10、25 小时。只有 Pro 500 可用 Fastest，全额约 2.7 小时/周。Business Premium 每周 5 小时。",
+      "checkedAt": "2026-12-15"
+    },
+    "official-meta-models-20261215": {
+      "url": "https://dev.meta.ai/docs/models",
+      "evidence": "Muse Spark 1.3、1.2 和 1.1 的上下文窗口均为 1,048,576 tokens。",
+      "checkedAt": "2026-12-15"
+    },
+    "official-antigravity-models-20261215": {
+      "url": "https://antigravity.google/docs/models/",
+      "evidence": "符合条件的设备捆绑试用含 Gemini 4 Neon、Carbon、Hydrogen。Pro 的 Claude Sonnet 5.5 和 Opus 5.5 仅限非试用订阅，设备捆绑试用也不包含。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。",
       "checkedAt": "2026-12-15"
     }
   },
@@ -7566,7 +7576,8 @@ const PRICE_CHECKS = {
       "status": "changed",
       "checkedAt": "2026-12-15",
       "sourceIds": [
-        "official-meta-pricing-20261215"
+        "official-meta-pricing-20261215",
+        "official-meta-models-20261215"
       ],
       "reason": "Standard 与 Contributor 单价未变。官方写明 2026-12-16 太平洋时间 08:00 起移除两个 Contributor 模型标识，Muse Code 订阅中的 Contributor 模式不受影响。"
     },

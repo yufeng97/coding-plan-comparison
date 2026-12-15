@@ -4,9 +4,9 @@
 
 ## 2026-12-15 每日巡检
 
-- Meta 定价文档写明，太平洋时间 2026-12-16 08:00 起移除 `muse-spark-1.3-contributor` 与 `muse-spark-1.2-contributor`。Model API 与 Muse Code 按量计费的请求会失败，应改用 Standard 标识。Standard 价仍为每百万 tokens 输入 $1.25、缓存 $0.15、输出 $4.25。Muse Code 订阅中的 Contributor 模式不受影响，四档月费未改。[定价文档](https://dev.meta.ai/docs/pricing-rate-limits)
-- Antigravity 文档区分付费 Google AI Pro、高端设备捆绑试用和普通试用的模型与额度。超额 AI credits 按 Gemini Enterprise 标准消耗价，并由开关控制。桌面版 v2.38.0 及以上可用自己的 Gemini API key。各档月费未改。[套餐文档](https://antigravity.google/docs/plans/)
-- OpenAI 于 2026-12-14 在 ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的 Pro 用户开放 Skydive。Business Premium 全球可用。没有新月费，Plus 未列入。[官方博客](https://openai.com/index/meet-skydive/)
+- Meta 定价文档写明，太平洋时间 2026-12-16 08:00 起移除 `muse-spark-1.3-contributor` 与 `muse-spark-1.2-contributor`。Model API 与 Muse Code 按量计费的请求会失败，应改用 Standard 标识。Standard 价仍为每百万 tokens 输入 $1.25、缓存 $0.15、输出 $4.25。Muse Code 订阅中的 Contributor 模式不受影响。[模型规格](https://dev.meta.ai/docs/models) [定价文档](https://dev.meta.ai/docs/pricing-rate-limits)
+- Antigravity 文档区分付费 Google AI Pro、高端设备捆绑试用和普通试用的模型与额度。超额 AI credits 按 Gemini Enterprise 标准消耗价，并由开关控制。[模型清单](https://antigravity.google/docs/models/)注明 Pro 试用不含 Claude Sonnet 5.5 与 Opus 5.5。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。[套餐文档](https://antigravity.google/docs/plans/)
+- OpenAI 于 2026-12-14 在 ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的 Pro 用户开放 Skydive。Business Premium 全球可用。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。补充各 Pro 档位全部额度用于 Skydive 时的每周时长。[官方博客](https://openai.com/index/meet-skydive/)
 
 ## 2026-12-14 每日巡检
 
