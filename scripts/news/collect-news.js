@@ -300,7 +300,11 @@ async function collectNews(options) {
         }
         result.sourceDate = page ? "页面变化的观测时间，不是新闻发布日期或改价证据" : source.kind === "blog" || qwen ? "官方文章的真实发布日期；缺失日期单列待核" : source.kind === "hn-search" ? "HN 帖子创建时间，不是原文发布时间；发现线索需核对官网" : "Feed 提供的发布日期；仅有 updated 时标记 feed-update";
       } catch (error) {
-        result.error = error instanceof Error ? error.message : String(error);
+        const cause = error?.cause ?? error;
+        const failures = cause instanceof AggregateError ? cause.errors : [cause];
+        const detail = failures.map(item => item?.code || item?.message || item?.name).filter(Boolean);
+        result.error = (error instanceof Error ? error.message.trim() : String(error)) ||
+          [...new Set(detail)].join(", ") || cause?.name || "来源请求失败";
         errors.push({ sourceId: result.id, message: result.error });
         // Failed requests never replace the previous cache; stale candidates remain visibly marked.
         items = compatibleCache?.items || [];

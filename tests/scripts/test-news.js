@@ -303,6 +303,21 @@ async function tests() {
     assert.equal(failed.report.sources[0].consecutiveFailures, 1);
     assert.match(failed.report.sources[0].error, /超时/);
   });
+  await test("空消息的多地址错误保留原因，临时失败一次重试，证书错误不重试", async () => {
+    const reset = Object.assign(new Error(), { code: "ECONNRESET" });
+    const cert = Object.assign(new Error(), { code: "CERT_HAS_EXPIRED" });
+    for (const failures of [[reset], [reset, cert]]) {
+      let calls = 0;
+      const { report, state } = await collect([source()], async () => {
+        calls++;
+        throw new AggregateError(failures, "");
+      });
+      assert.equal(calls, failures.includes(cert) ? 1 : 2);
+      assert.equal(report.errors[0].message, failures.map(item => item.code).join(", "));
+      assert.equal(state.health.one.error, report.errors[0].message);
+      assert.equal(state.health.one.lastSuccess, null);
+    }
+  });
   await test("15s总超时边界覆盖DNS/fetch/body（离线注入短期限）", async () => {
     const never = () => new Promise(() => {});
     await assert.rejects(fetchSource(source().url, { resolver: never, fetcher: async () => new Response("x"), timeoutMs: 10 }), /超时/);
