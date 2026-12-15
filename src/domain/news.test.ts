@@ -1,9 +1,17 @@
 import { expect, test } from "vitest";
-import { newsPreviews, timeline } from "./news.mjs";
+import { newsPreviews, timeline, publishedOfficial } from "./news.mjs";
 
 const earlier = { date: "2026-12-01", title: "旧精选", url: "https://example.org/old" };
 const manual = { date: "2026-12-11", text: "正式发布。使用须知。", url: "https://example.org/new" };
 const official = { publishedAt: "2026-12-12T10:00:00Z", title: "官方原题", url: "https://example.org/report" };
+
+test("北京时间跨日也要等到原文发布时刻，保留索引的 UTC 发布日期", () => {
+    const row = { ...official, publishedAt: "2026-12-11T19:00:00.000Z" };
+    const time = Date.parse("2026-12-12T03:00:00+08:00");
+    expect(publishedOfficial([row], time - 1)).toEqual([]);
+    const events = timeline([], [], publishedOfficial([row], time));
+    expect(events[0]?.date).toBe("2026-12-11");
+});
 
 test("已发布公告替代旧精选，核查记录与未来生效项不能抢占首页", () => {
     const events = timeline([

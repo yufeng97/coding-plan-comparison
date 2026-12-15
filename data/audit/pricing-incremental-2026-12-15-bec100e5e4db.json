@@ -10,7 +10,7 @@
     {
       "id": "ark-agent-models-20261215",
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-      "evidence": "四档均有 Doubao Seed 2.0 Mini、2.1 Lite、DeepSeek V4 Flash、V4.1 Flash Economy、Seedream 5.0 Pro、5.0 Flash、5.5。V4.1 Flash 1214 和 Kimi K3 仅 Medium 及以上，Seedance 仅 Large、Max。"
+      "evidence": "四档均有 Doubao Seed 2.0 Mini、2.1 Lite、DeepSeek V4 Flash、V4.1 Flash Economy、Seedream 5.0 Pro、5.0 Flash、5.5。V4.1 Flash 1214 和 Kimi K3 仅 Medium 及以上，Seedance 仅 Large、Max。 四档也均支持 doubao-embedding-vision、doubao-seed-tts-2.0 和 doubao-seed-asr-2.0。"
     },
     {
       "id": "openai-skydive-exact-20261215",
@@ -50,7 +50,7 @@
         ]
       },
       "patch": {
-        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
         "modelIncludes": [
           "Doubao-Seed-2.1 Pro",
           "Doubao-Seed-Evolving",
@@ -68,7 +68,10 @@
           "DeepSeek-V4.1-Flash-Economy",
           "Doubao-Seedream-5-0-Pro",
           "Doubao-Seedream-5.0-Flash",
-          "Doubao-Seedream-5.5"
+          "Doubao-Seedream-5.5",
+          "Doubao-Embedding-Vision",
+          "Doubao-Seed-TTS-2.0",
+          "Doubao-Seed-ASR-2.0"
         ],
         "modelExcludes": [
           "Kimi-K3",
@@ -100,7 +103,7 @@
         "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）"
       },
       "patch": {
-        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5"
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "current": {
         "vendor": "火山引擎方舟（字节）",
@@ -127,7 +130,7 @@
         "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）"
       },
       "patch": {
-        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash"
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "current": {
         "vendor": "火山引擎方舟（字节）",
@@ -154,7 +157,7 @@
         "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）"
       },
       "patch": {
-        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash"
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "current": {
         "vendor": "火山引擎方舟（字节）",

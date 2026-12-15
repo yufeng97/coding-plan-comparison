@@ -3,6 +3,11 @@ type Announcement = { date: string; text: string; url: string; checked?: boolean
 type Selection = { date: string; title: string; url: string };
 type Official = { publishedAt: string; title: string; url: string };
 
+/** 索引用 UTC 记录原始发布日期。进入站点前按完整时间戳排除尚未发布的原文。 */
+export function publishedOfficial<T extends Official>(items: readonly T[], now: number) {
+    return items.filter(item => Date.parse(item.publishedAt) <= now);
+}
+
 function canonicalUrl(raw: string) {
     if (!URL.canParse(raw)) return raw;
     const url = new URL(raw);

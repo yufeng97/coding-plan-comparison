@@ -8,6 +8,10 @@ param(
     [switch]$Record
 )
 $ErrorActionPreference = 'Stop'
+$trusted = git rev-parse --verify "${ReviewedBase}:scripts/news/mark-reviewed.ps1"
+if ($LASTEXITCODE -or !$trusted) { throw '请先同步已审核的 main 脚本' }
+$actual = git hash-object --path=scripts/news/mark-reviewed.ps1 -- $PSCommandPath
+if ($LASTEXITCODE -or $actual -cne $trusted) { throw '本机登记脚本与审核基线不一致' }
 $repo = 'yufeng97/coding-plan-comparison'
 $api = "https://api.github.com/repos/$repo"
 $env:GCM_INTERACTIVE = 'Never'

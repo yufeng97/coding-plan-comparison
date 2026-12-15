@@ -10,14 +10,16 @@ import curatedIndex from "./data/news/curated.json" with { type: "json" };
 import newsDecisions from "./data/news/decisions.json" with { type: "json" };
 import newsUrls from "./scripts/news/urls.js";
 import repoData from "./scripts/lib/load-data.js";
-import { timeline, newsPreviews } from "./src/domain/news.mts";
+import { timeline, newsPreviews, publishedOfficial } from "./src/domain/news.mts";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 // 账本只在构建时使用。拒绝、暂缓和已转入精选的线索不再通过官方索引重复露出。
 const reviewedUrls = new Set(newsDecisions.items.map(item => newsUrls.normalizeURL(item.url)));
-const officialNews = officialIndex.items.filter(item => !reviewedUrls.has(newsUrls.normalizeURL(item.url)));
+const buildTime = Date.now();
+const officialNews = publishedOfficial(officialIndex.items, buildTime)
+  .filter(item => !reviewedUrls.has(newsUrls.normalizeURL(item.url)));
 const { DYNAMICS } = repoData.loadRepoData(root, ["DYNAMICS"]);
-const buildDay = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+const buildDay = new Date(buildTime + 8 * 3600000).toISOString().slice(0, 10);
 const previews = newsPreviews(timeline(DYNAMICS, curatedIndex.items, officialNews), buildDay);
 
 /* 产物沿用原来的目录：js/、css/、libs/fonts/，与本地服务器和部署白名单一致。 */
