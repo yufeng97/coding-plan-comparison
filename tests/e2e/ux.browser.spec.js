@@ -41,11 +41,16 @@ test("Arena 切换独立协议，按来源精度显示分数、区间和样本�
 test("手机首屏直达近期变化，历史公告可用键盘展开，已拒绝线索不出现在官方索引", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  await page.locator(".hero-news-pill").click();
+  const headline = page.getByRole("link", { name: /最新动态/ });
+  const date = await headline.locator("time").getAttribute("datetime");
+  const title = await headline.locator(".hero-news-text").innerText();
+  await headline.click();
   await expect(page).toHaveURL(/#dynamics$/);
   const recent = page.locator("#dynamicsList > li");
   expect(await recent.count()).toBeLessThanOrEqual(8);
   await expect(recent.first()).toBeVisible();
+  await expect(recent.first().locator("time")).toHaveAttribute("datetime", date);
+  await expect(recent.first()).toContainText(title.replace(/…$/, ""));
   const earlier = page.locator("details").filter({ has: page.locator("#earlierList") });
   if (await earlier.count()) {
     await expect(earlier.locator("li").first()).toBeHidden();

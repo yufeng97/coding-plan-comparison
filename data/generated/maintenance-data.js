@@ -7,8 +7,8 @@ var MAINTENANCE = {
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "0bb35969f3a1397a405a1bc64d1f352e1912c42ba25d878e2a17eb1a011a0e9b",
-    "history": "86b883b8778977da192f58d7e1560beec564e1bb813001ce870036a7807fb86d",
+    "data": "77954428370ffb0efa86243d88c7dc5bf5f90232d1bd5891e86c44a98632d88e",
+    "history": "456ea4f4a47df053f3162583d8f0315ce0a233329848aa8c20f749e8c49466af",
     "calendar": "c375d37eb344cb4d48c3508b073f73e0010ae91afec8e0de1d39e60bcf121423"
   },
   "summary": {
@@ -4580,6 +4580,27 @@ var MAINTENANCE = {
       "plan": "Google AI Ultra（5x）"
     },
     {
+      "changeId": "change-413578f7e291bcb7ac36a1a6",
+      "id": "plan-0255",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "checkedAt": "2026-12-15",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）"
+      },
+      "after": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
+      },
+      "plan": "方舟 Agent Plan（Medium）"
+    },
+    {
       "changeId": "change-5047172d5978b0fba9ed10b9",
       "id": "plan-0013",
       "kind": "plan",
@@ -4597,6 +4618,27 @@ var MAINTENANCE = {
       },
       "after": {
         "note": "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全部用于 Skydive，默认速度每周 25 小时，或本档独有的 Fastest 每周约 2.7 小时。"
+      },
+      "plan": "ChatGPT Pro（$500）"
+    },
+    {
+      "changeId": "change-5ad689a668e64de1724491c5",
+      "id": "plan-0013",
+      "kind": "plan",
+      "vendor": "OpenAI",
+      "name": "ChatGPT Pro（$500）",
+      "checkedAt": "2026-12-15",
+      "sourceUrls": [
+        "https://openai.com/index/meet-skydive/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全部用于 Skydive，默认速度每周 25 小时，或本档独有的 Fastest 每周约 2.7 小时。"
+      },
+      "after": {
+        "note": "GPT-6.2 Astra 与 Sol 均支持 Ultrafast。优先消耗套餐额度，之后消耗可用 credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全部用于 Skydive，默认速度每周 25 小时，或本档独有的 Fastest 每周 2.7 小时。"
       },
       "plan": "ChatGPT Pro（$500）"
     },
@@ -4620,6 +4662,112 @@ var MAINTENANCE = {
         "note": "Codex 定价页未列 $100 与 $200 两档的固定用量倍率。偶尔用尽订阅额度时可加购 ChatGPT credits。2026-12-11 起提供 GPT-6.3 Astra。公告称 Plus、Pro 与 Business 上，该模型用量为 GPT-6.2 Astra 的 3 倍，但没有公布新的消息条数，原估算保留。API 标识 gpt-6.3-astra，每百万 tokens 输入 $8、缓存输入 $0.40、输出 $40，与 GPT-6.2 Astra 相同。月费未改。2026-12-14 起，ChatGPT macOS 桌面应用向欧洲经济区、英国和瑞士以外的全部 Pro 用户开放 Skydive。公告没有新月费，也没有把 Plus 列入。Windows 以及上述地区的 Pro 仍未开放。Skydive 操作或聆听时共用 ChatGPT 与 Codex 额度。若全部用于 Skydive，默认速度每周 5 小时。"
       },
       "plan": "ChatGPT Pro（$100）"
+    },
+    {
+      "changeId": "change-98d738f6e54c29408f2b5551",
+      "id": "plan-0257",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "checkedAt": "2026-12-15",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）"
+      },
+      "after": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
+      },
+      "plan": "方舟 Agent Plan（Max）"
+    },
+    {
+      "changeId": "change-a08339e2bdc5d441eade2064",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-15",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "modelExcludes",
+        "modelIncludes",
+        "models"
+      ],
+      "before": {
+        "modelExcludes": [
+          "Kimi-K3"
+        ],
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "Kimi K2.8 Preview",
+          "GLM-5.4",
+          "GLM-5.3",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash",
+          "DeepSeek-V4-Pro"
+        ],
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro"
+      },
+      "after": {
+        "modelExcludes": [
+          "Kimi-K3",
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "Kimi K2.8 Preview",
+          "GLM-5.4",
+          "GLM-5.3",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash",
+          "DeepSeek-V4-Pro",
+          "Doubao-Seed-2.0-Mini",
+          "Doubao-Seed-2.1-Lite",
+          "DeepSeek-V4-Flash",
+          "DeepSeek-V4.1-Flash-Economy",
+          "Doubao-Seedream-5-0-Pro",
+          "Doubao-Seedream-5.0-Flash",
+          "Doubao-Seedream-5.5",
+          "Doubao-Embedding-Vision",
+          "Doubao-Seed-TTS-2.0",
+          "Doubao-Seed-ASR-2.0"
+        ],
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
+      "changeId": "change-a91ed6e0e9c9502190e50c8f",
+      "id": "plan-0256",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "checkedAt": "2026-12-15",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）"
+      },
+      "after": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
+      },
+      "plan": "方舟 Agent Plan（Large）"
     },
     {
       "changeId": "change-c7e0236981ad59f6149c0628",
@@ -16008,7 +16156,7 @@ var MAINTENANCE = {
     {
       "vendor": "OpenAI",
       "path": "feeds/openai-8b7d1a31.xml",
-      "changes": 29
+      "changes": 30
     },
     {
       "vendor": "OpenCode (Anomaly/SST)",
@@ -16113,7 +16261,7 @@ var MAINTENANCE = {
     {
       "vendor": "火山引擎方舟（字节）",
       "path": "feeds/vendor-61a9ad49.xml",
-      "changes": 18
+      "changes": 22
     },
     {
       "vendor": "火山引擎（豆包/方舟）",

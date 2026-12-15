@@ -57,6 +57,18 @@ async function testOfficialRoute(lookup) {
   };
   assert.equal((await fetchOfficialSource(url, { dns, transport })).text, "ok");
   assert.deepEqual(seen.splice(0), [["example.com", "198.18.0.5"], ["cdn.example.com", "1.1.1.1"]]);
+  const { collectNews } = require("../../scripts/news/collect-news");
+  const registered = require("../../data/config/news-sources.json").sources.find(s => s.id === "mistral-news");
+  const inspect = async source => {
+    const options = { config: { schemaVersion: 1, sources: [source] }, dns, transport };
+    await collectNews(options);
+    return seen.splice(0).map(call => call[1]);
+  };
+  replies = [0, 200];
+  assert.deepEqual(await inspect(registered), ["198.18.0.5", "1.1.1.1"], "官方源首跳可走已复核的代理，重试时走公网");
+  replies = [200, 200];
+  assert.deepEqual(await inspect({ ...registered, url: registered.url + "?other" }), ["1.1.1.1"]);
+  assert.deepEqual(await inspect({ ...registered, authority: "discovery" }), ["1.1.1.1"]);
   replies = [0, 0, 0, 200];
   const cdn = { lookup, fetcher: async () => Response.json({ Status: 0, Answer: [{ type: 1, data: "1.1.1.1" }, { type: 1, data: "8.8.8.8" }] }) };
   assert.equal((await fetchOfficialSource(url, { dns: cdn, transport })).text, "ok");

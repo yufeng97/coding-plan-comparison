@@ -325,12 +325,17 @@ async function fetchOfficialSource(url, options = {}) {
 /** Retry a transient GET failure once. Each attempt repeats the destination checks with a fresh deadline.
  * @param {string} url @param {Parameters<typeof fetchSource>[1]} options */
 async function fetchNewsSource(url, options) {
+  const triedAddresses = new Set();
+  const request = (officialProxy) => fetchSource(url, { ...options, triedAddresses, officialProxy });
   try {
-    return await fetchSource(url, options);
+    return await request(options?.officialProxy === true);
   } catch (error) {
-    const code = error?.cause?.code || error?.code;
-    if (!["ETIMEDOUT", "ECONNRESET", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"].includes(code)) throw error;
-    return fetchSource(url, options);
+    // Node 多地址连接失败可能只返回没有 message 的 AggregateError。
+    // 仅所有子错误均可重试时重试，不重试证书、访问拒绝或地址校验失败。
+    const cause = error?.cause ?? error;
+    const failures = cause instanceof AggregateError ? cause.errors : [error];
+    if (!failures.length || !failures.every(item => item && transientSourceError(item))) throw error;
+    return request(false);
   }
 }
 module.exports = { publicURL, publicAddress, validateSourceURL, fetchSource, fetchOfficialSource, transientSourceError, fetchNewsSource, resolveHost, pinnedLookup, MAX_BYTES };

@@ -46,7 +46,13 @@ for (const [moduleName, hash, label, content] of [
     if (hash === "#contribute") await page.getByRole("link", { name: "提交纠错" }).click();
     else await goToSection(page, hash);
     const tools = page.locator("#contributorBenchmarkTools > summary");
-    if (moduleName === "ContributorBenchmarks") await tools.click();
+    // 公开榜单异步插入时会把下方的折叠标题推离当前点击位置。
+    const openTools = async () => {
+      await expect(page.locator("#publicBenchmarkBody tr").first()).toBeVisible();
+      if (await page.locator("#contributorBenchmarkTools").getAttribute("open") === null) await tools.click();
+      await expect(page.locator("#contributorBenchmarkTools")).toHaveAttribute("open", "");
+    };
+    if (moduleName === "ContributorBenchmarks") await openTools();
     const alert = page.locator(hash).getByRole("alert").filter({ hasText: label + "加载失败" });
     await expect(alert).toBeVisible();
     if (hash === "#calculator") await expect(page.locator("#costCalculator .bill-title")).toBeVisible();
@@ -54,8 +60,7 @@ for (const [moduleName, hash, label, content] of [
     await page.unroute(asset(moduleName));
     await Promise.all([page.waitForEvent("domcontentloaded"), alert.getByRole("button", { name: "刷新页面重试" }).click()]);
     await waitForApp(page);
-    if (moduleName === "ContributorBenchmarks" && await page.locator("#contributorBenchmarkTools").getAttribute("open") === null)
-      await tools.click();
+    if (moduleName === "ContributorBenchmarks") await openTools();
     await expect(page.locator(content).first()).toBeVisible();
     await expect(alert).toHaveCount(0);
   });

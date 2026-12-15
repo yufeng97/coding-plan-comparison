@@ -2,7 +2,7 @@
 
 本文件是给 [Cursor Automations](https://cursor.com/automations) 的专用指令，用于**纯新闻筛选、去噪、中文摘要与状态持久化**。
 
-本轨道**严禁修改 `data/sources/data.js` 或任何代码/价格文件**；PR 仅改 `data/news/curated.json` 与 `data/news/decisions.json` 两个纯 JSON 文件，通过 GitHub Actions 的路径门禁、Schema/URL 核验与完整 CI 后会**自动合并到 `main` 并部署上线**。
+只修改 `data/news/curated.json` 与 `data/news/decisions.json`。先查同仓库未合并的新闻 PR，复用同一事件所在的分支。Codex 每日巡检会核对官方原文、审查意见和 CI，登记本次提交的审核结果。通过全部检查后由 GitHub Actions 合入并发布。
 
 ## 触发（在 Cursor Automations 仪表盘配置）
 
@@ -95,6 +95,8 @@ npm run news:feed -- --require-today --inbox data/audit/news/inbox.json --output
 
 ```bash
 npm run news:validate-curated -- --check-urls --base-ref origin/main
+npm run build:site
+npm run size:check
 git status --short
 ```
 
@@ -105,4 +107,4 @@ git status --short
    - 标题：`data(news): 自动筛选精选资讯 YYYY-MM-DD`
    - 正文用中文简明列出：本次收录条数与官方链接、拒绝/暂缓条数摘要，以及标有 `needsPricingFollowUp: true` 需轨道 B 跟进核价的线索。
 
-PR 创建后，GitHub Actions 的 `auto-merge-news.yml` 会自动复核路径白名单、URL 可达性与完整 CI，通过后自动合并到 `main` 并发布到 GitHub Pages 与 Vercel。
+PR 创建后交给[每日巡检](codex-news-review.md)复核。编辑任务不能自行登记审核通过状态。

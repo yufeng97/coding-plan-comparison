@@ -201,6 +201,9 @@ async function main() {
     assert.match(gate, /git diff --no-renames --name-only "\$BASE_SHA\.\.\.\$HEAD_SHA"/);
     assert.match(jobBlock(autoNews, "verify"), /ref: \$\{\{ github\.sha \}\}/);
     assert.match(merge, /\.previous_filename/);
+    for (const check of ['.base.sha', 'news/ai-review', '.creator.login == $owner', 'Reviewed base ', 'CHANGES_REQUESTED', 'REVIEW_REQUIRED', '.isResolved == true']) {
+      assert.ok(merge.includes(check) && merge.indexOf(check) < merge.indexOf("gh pr merge"), "合并前缺少核对 " + check);
+    }
     assert.match(merge, /--match-head-commit "\$HEAD_SHA"/);
     assert.match(merge, /"\$merged_tree" != "\$TESTED_TREE"/);
     assert.match(jobBlock(autoNews, "verify-merged"), /ref: \$\{\{ needs\.merge\.outputs\.merge_sha \}\}/);

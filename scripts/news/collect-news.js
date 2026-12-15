@@ -11,6 +11,9 @@ const { normalizeURL } = require("./urls");
 const { validateInbox, updateInbox, validInstant, variantOf, mergeVariants } = require("./inbox");
 const { withFileLock } = require("../lib/file-lock");
 const { loadRepoData } = require("../lib/load-data");
+// 只允许仓库登记的官方原始 URL 使用已复核的系统代理。发现的文章和自定义来源不继承。
+const officialURLs = new Set(require("../../data/config/news-sources.json").sources
+  .filter(source => source.authority === "official").map(source => source.url));
 
 const DEFAULT_KEYWORDS = ["coding plan", "token plan", "编程套餐", "编程订阅", "AI编程", "AI 编程", "编程助手", "编码助手",
   "coding agent", "code agent", "code assistant", "code editor", "agentic coding", "vibe coding", "copilot", "codex", "credits", "pricing",
@@ -222,7 +225,8 @@ async function collectNews(options) {
         if (!["hn-search", "blog"].includes(source.kind) && compatibleCache?.etag) headers["if-none-match"] = compatibleCache.etag;
         if (!["hn-search", "blog"].includes(source.kind) && compatibleCache?.lastModified) headers["if-modified-since"] = compatibleCache.lastModified;
         result.requestURL = source.kind === "hn-search" ? hnRequestURL(source.url, start, end) : source.url;
-        const fetched = await fetchNewsSource(result.requestURL, { ...options, headers, ...(qwen ? { maxBytes: 8 * 1024 * 1024 } : {}) });
+        const officialProxy = source.authority === "official" && officialURLs.has(result.requestURL);
+        const fetched = await fetchNewsSource(result.requestURL, { ...options, headers, officialProxy, ...(qwen ? { maxBytes: 8 * 1024 * 1024 } : {}) });
         const page = source.kind === "page";
         if (fetched.response.status === 304) {
           if (source.kind === "blog") throw new Error("博客目录返回 304，无法核对文章内容变化");
@@ -300,7 +304,11 @@ async function collectNews(options) {
         }
         result.sourceDate = page ? "页面变化的观测时间，不是新闻发布日期或改价证据" : source.kind === "blog" || qwen ? "官方文章的真实发布日期；缺失日期单列待核" : source.kind === "hn-search" ? "HN 帖子创建时间，不是原文发布时间；发现线索需核对官网" : "Feed 提供的发布日期；仅有 updated 时标记 feed-update";
       } catch (error) {
-        result.error = error instanceof Error ? error.message : String(error);
+        const cause = error?.cause ?? error;
+        const failures = cause instanceof AggregateError ? cause.errors : [cause];
+        const detail = failures.map(item => item?.code || item?.message || item?.name).filter(Boolean);
+        result.error = (error instanceof Error ? error.message.trim() : String(error)) ||
+          [...new Set(detail)].join(", ") || cause?.name || "来源请求失败";
         errors.push({ sourceId: result.id, message: result.error });
         // Failed requests never replace the previous cache; stale candidates remain visibly marked.
         items = compatibleCache?.items || [];
