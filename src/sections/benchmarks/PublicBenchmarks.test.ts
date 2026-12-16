@@ -20,14 +20,20 @@ test("共用模型名的版本枚举和区间参与可用套餐及能力匹配",
   expect(legacy.publicModelIncluded(pro, "Claude Sonnet 5")).toBe(true);
   expect(legacy.publicModelIncluded(pro, "Claude Sonnet 5.5")).toBe(true);
   for (const plan of [plus, max]) {
-    /* 11 月模型表保留部分 Opus 4.8 使用资格，Opus 5 已退役。 */
     expect(legacy.publicModelIncluded(plan, "Claude Opus 4.7")).toBe(false);
-    expect(legacy.publicModelIncluded(plan, "Claude Opus 4.8")).toBe(true);
     expect(legacy.publicModelIncluded(plan, "Claude Opus 5")).toBe(false);
     expect(legacy.publicModelIncluded(plan, "Claude Opus 5.5")).toBe(true);
     expect(legacy.publicModelIncluded(plan, "Claude Opus 5.6")).toBe(false);
     expect(legacy.planProtocolScore(plan, legacy.planProfile(plan).headline)?.row.model).not.toBe("claude-opus-5");
   }
+  const currentCopilot = ["plan-0091", "plan-0092", "plan-0093", "plan-0094", "plan-0095", "plan-0233", "plan-0234"];
+  for (const id of currentCopilot) {
+    const plan = legacy.findPlanReference(id)!;
+    expect(legacy.publicModelIncluded(plan, "Claude Opus 4.8")).toBe(false);
+    expect(legacy.publicModelIncluded(plan, "Claude Sonnet 4.6")).toBe(false);
+    expect(legacy.publicModelIncluded(plan, "GPT-5.4 nano")).toBe(false);
+  }
+  expect(plus.note).toContain("GPT-5.4 nano 仅限 Pro+ 的 Codex VS Code 扩展，Copilot Chat 无资格");
   expect(legacy.publicModelPlans("claude-opus-5").map((plan) => plan.id)).not.toContain(plus.id);
   expect(legacy.publicModelPlans("claude-sonnet-5").map((plan) => plan.id)).toContain(pro.id);
 });

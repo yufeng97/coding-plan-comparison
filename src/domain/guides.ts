@@ -54,6 +54,39 @@ const toolHints: Record<string, string> = {
 function modelSlug(name: string) {
   return publicModelDisplayName(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
+const copilotModelFootnotes = {
+  label: "GitHub 模型脚注",
+  url: "https://docs.github.com/en/copilot/reference/ai-models/supported-models#footnotes"
+};
+const copilotPlanTable = {
+  label: "GitHub 套餐模型表",
+  url: "https://docs.github.com/en/copilot/get-started/plans"
+};
+const copilotModelRestrictions = [
+  { name: "Claude Opus 4.8", offers: [{
+    planIds: ["plan-0092"],
+    condition: "个人年付保留原有资格。月付无资格。",
+    sources: [copilotModelFootnotes],
+  }] },
+  { name: "Claude Sonnet 4.6", offers: [{
+    planIds: ["plan-0091", "plan-0092"],
+    condition: "仅个人年付 Pro 与 Pro+ 保留资格。",
+    sources: [copilotModelFootnotes],
+  }] },
+  { name: "GPT-5.4 nano", offers: [
+    {
+      planIds: ["plan-0092"],
+      condition: "仅在 Codex 的 Visual Studio Code 扩展可用。Copilot Chat 不提供此型号。",
+      sources: [copilotModelFootnotes],
+    },
+    {
+      planIds: ["plan-0093"],
+      condition: "套餐表标为包含，模型脚注仅确认 Pro+。Max 的实际入口待核。",
+      sources: [copilotPlanTable, copilotModelFootnotes],
+    },
+  ] },
+];
+
 type GuideItem = {date:string; title:string; url:string; summary?:string};
 function announcements(curated: GuideItem[], official: typeof __OFFICIAL_NEWS__) {
   const today = new Date(Date.now() + 8*3600000).toISOString().slice(0,10);
@@ -70,7 +103,12 @@ export function modelGuide(name: string, data: BenchmarkSnapshot, updates: Retur
   const reports = data.publishedModels?.modelReports.filter(r => match(r.model)) || [];
   const pattern = publicModelExactPattern(name);
   const news = updates.filter(n => pattern.test(n.text)).slice(0, 4);
-  return { name, apis, scores, reports, news };
+  const offers = copilotModelRestrictions.find(item => match(item.name))?.offers || [];
+  const restrictions = offers.map(offer => ({
+    condition: offer.condition, sources: offer.sources,
+    plans: PLANS.filter(plan => offer.planIds.includes(plan.id)).map(plan => ({ id: plan.id, name: planTitle(plan) })),
+  }));
+  return { name, apis, scores, reports, news, restrictions };
 }
 
 // 仅提取单独成句且带明确标签的规格，避免把分档价格的起点当成上下文上限。
@@ -147,7 +185,7 @@ export function makeDirectory(benchmarks: BenchmarkSnapshot, changes: Maintenanc
     description: `收录 ${free.length} 个入口，其中 ${free.filter(p => hasIncludedModelQuota(p)).length} 个标明包含模型额度。自备 Key 的推理费用单列。`, action: "#free" });
 
   const names = [...API_PRICES.map(apiModelId), ...(benchmarks.publishedModels?.modelReports || []).map(m => m.model),
-    ...PLANS.flatMap(p => p.modelIncludes || []), ...(benchmarks.public?.scores || []).map(s => s.model)];
+    ...PLANS.flatMap(p => p.modelIncludes || []), ...(benchmarks.public?.scores || []).map(s => s.model), ...copilotModelRestrictions.map(item => item.name)];
   const seen = new Set<string>();
   for (const raw of names) {
     const name = publicModelDisplayName(raw), slug = modelSlug(name);
@@ -155,9 +193,10 @@ export function makeDirectory(benchmarks: BenchmarkSnapshot, changes: Maintenanc
     seen.add(slug);
     const plans = publicModelPlans(name);
     const model = modelGuide(name, benchmarks, updates);
-    if (!plans.length && !model.apis.length && !model.reports.length && !model.scores.length) continue;
+    const hasAccess = plans.length || model.apis.length || model.restrictions.length;
+    if (!hasAccess && !model.reports.length && !model.scores.length) continue;
     const api = model.apis.find(a => isPriceConfirmed(a, "api"));
-    pages.push({ path: "models/" + slug + "/", group: "模型", title: name + (plans.length || model.apis.length ? " 在哪里能用？" : " 的评测记录"), model, plans,
+    pages.push({ path: "models/" + slug + "/", group: "模型", title: name + (hasAccess ? " 在哪里能用？" : " 的评测记录"), model, plans,
       keywords: [raw, ...model.apis.map(a => a.model)].join(" "), featured: ["glm-5-3", "mimo-v2-6-pro", "kimi-k3"].includes(slug),
       description: `${name} 有 ${plans.length} 档可匹配具体版本，${model.apis.length} 条 API 报价。模型的公开能力、套餐实际开放范围和客户端支持分别列出。`,
       action: api ? "?cmodel=" + encodeURIComponent(api.vendor + "|" + api.model) + "#calculator" : "#benchmarks" });

@@ -2,10 +2,24 @@
 import { priceCheckOf } from "@generated/catalog";
 import { safeLink } from "@domain/core";
 import { publicBenchmarkConfiguration, publicScoreText, publicUncertaintyLabel } from "@domain/benchmarks";
-import { apiRates, apiLimits, type Guide } from "@domain/guides";
+import { apiRates, apiLimits, historyPath, type Guide } from "@domain/guides";
 defineProps<{model: NonNullable<Guide["model"]>; root: string}>();
 </script>
 <template>
+  <section v-if="model.restrictions.length" aria-labelledby="model-access-conditions">
+    <h2 id="model-access-conditions">订阅与客户端条件</h2>
+    <ul>
+      <li v-for="offer in model.restrictions" :key="offer.condition" class="guide-note">
+        <div class="guide-actions">
+          <a v-for="plan in offer.plans" :key="plan.id" :href="root + historyPath(plan.id)">{{ plan.name }}</a>
+        </div>
+        <p>{{ offer.condition }}</p>
+        <div class="guide-actions">
+          <a v-for="source in offer.sources" :key="source.url" :href="safeLink(source.url)" target="_blank" rel="noopener">{{ source.label }} ↗</a>
+        </div>
+      </li>
+    </ul>
+  </section>
   <section>
     <h2>API 计价</h2>
     <p v-if="!model.apis.length">此型号尚无明确的 API 报价。</p>

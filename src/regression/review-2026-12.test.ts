@@ -67,7 +67,8 @@ test("审查 P0/P1 修复：Antigravity 排除停服模型、Google 20x 仅限 G
   assert.equal(app.publicModelIncluded(copilotPlan, "gpt-6-sol"), true);
   const copilotMax = plan(page, "plan-0093");
   assert.equal(app.planProfile(copilotMax).headline?.id, "claude-opus", "fast 模式单独下线不应误伤 Copilot Max 的 Claude Opus 角色");
-  assert.equal(app.publicModelIncluded(copilotMax, "Claude Opus 4.8"), true, "fast 模式单独下线不应排除基础模型 Claude Opus 4.8");
+  assert.equal(app.publicModelIncluded(copilotMax, "Claude Opus 4.8"), false, "Copilot Max 的当前模型表已排除基础 Opus 4.8");
+  assert.equal(app.publicModelIncluded(copilotMax, "Claude Opus 5.5"), true, "仍可匹配 Max 支持的 Opus 5.5");
 
   assert.equal(fmtVal(649, "INR"), "₹649.0");
   assert.equal(MODEL_ROLES_ASOF, MODEL_ROLES.reduce((latest, r) => (r.asOf > latest ? r.asOf : latest), ""));
