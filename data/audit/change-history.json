@@ -2,6 +2,424 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "changeId": "change-09dbb59352cc881895968113",
+      "id": "plan-0095",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "after": {
+        "models": "Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。2026-12-15 起分批开放 Kimi K3.1 Pro，管理员须先启用。Kimi K3 预定 12 月 18 日退役。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-1decc4053ec7249041ddf247",
+      "id": "plan-0221",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Everyday Usage",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://dev.meta.ai/docs/muse-ember"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Muse Ember、Muse Spark、Muse Wonder、Muse Image。"
+      },
+      "after": {
+        "models": "Muse Ember 1.1、Muse Ember 1.0、Muse Spark、Muse Wonder、Muse Image。"
+      },
+      "plan": "Muse Code Everyday Usage"
+    },
+    {
+      "changeId": "change-2c989df038fa7eb5999b06e0",
+      "id": "plan-0091",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Pro",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Hydrogen、GPT-5.3-Codex、GPT-5.6 Luna、GPT-6 Luna、GPT-6.1 Terra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "$10 基础 + $5 弹性 credits；仅月付；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "after": {
+        "models": "Claude Haiku 5.5、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Hydrogen、GPT-5.3-Codex、GPT-5.6 Luna、GPT-6 Luna、GPT-6.1 Terra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "$10 基础 + $5 弹性 credits；仅月付；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。2026-12-15 起向用量计费订阅分批开放 Kimi K3.1 Pro。沿用高级请求的年付订阅不含 Kimi K3.1 Pro。Kimi K3 预定 12 月 18 日退役。个人年付订阅仍可使用 Claude Haiku 4.5。"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-5bd4487f40b60739184f07e1",
+      "id": "plan-0090",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Free",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "仅自动模型选择（Haiku 4.5、GPT-5 mini 等轻量）"
+      },
+      "after": {
+        "models": "仅通过自动模型选择访问，具体模型以 Copilot 入口为准。"
+      },
+      "plan": "Free"
+    },
+    {
+      "changeId": "change-6fe3d7bb3e1ff6c3986a1bad",
+      "id": "plan-0222",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code High Usage",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://dev.meta.ai/docs/muse-ember"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Muse Ember、Muse Spark、Muse Wonder、Muse Image。"
+      },
+      "after": {
+        "models": "Muse Ember 1.1、Muse Ember 1.0、Muse Spark、Muse Wonder、Muse Image。"
+      },
+      "plan": "Muse Code High Usage"
+    },
+    {
+      "changeId": "change-929ebf6434aad58acbbac98e",
+      "id": "plan-0092",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Pro+",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": [
+          "Claude Haiku 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8（保留资格的个人年付订阅）",
+          "Claude Opus 5.5",
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 4.6",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 3.8 Flash",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
+          "Grok 4.5",
+          "Grok 4.6",
+          "Grok 4.7",
+          "Kimi K3",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "after": {
+        "modelIncludes": [
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8（保留资格的个人年付订阅）",
+          "Claude Opus 5.5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 4.6",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
+          "Grok 4.5",
+          "Grok 4.7",
+          "Kimi K3",
+          "Kimi K3.1 Pro",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 5.5、Claude Opus 4.8（保留资格的个人年付订阅）、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。2026-12-15 起向用量计费订阅分批开放 Kimi K3.1 Pro。沿用高级请求的年付订阅不含 Kimi K3.1 Pro。Kimi K3 预定 12 月 18 日退役。个人年付订阅仍可使用 Claude Haiku 4.5。"
+      },
+      "plan": "Pro+"
+    },
+    {
+      "changeId": "change-a4e10433debf2cf3f450cbdc",
+      "id": "plan-0093",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Max",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": [
+          "Claude Haiku 4.5",
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8（fast 已于 2026-11-30 下线）",
+          "Claude Opus 5.5",
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 3.8 Flash",
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
+          "Grok 4.5",
+          "Grok 4.6",
+          "Grok 4.7",
+          "Kimi K3",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "after": {
+        "modelIncludes": [
+          "Claude Haiku 5.5",
+          "Claude Opus 4.8（fast 已于 2026-11-30 下线）",
+          "Claude Opus 5.5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Sonnet 5",
+          "Claude Sonnet 5.5",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Gemini 4 Neon",
+          "GPT-5.3-Codex",
+          "GPT-5.4 nano",
+          "GPT-5.6 Luna",
+          "GPT-5.6 Sol",
+          "GPT-6 Astra",
+          "GPT-6 Luna",
+          "GPT-6 Sol",
+          "GPT-6.1 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.3 Astra",
+          "Grok 4.5",
+          "Grok 4.7",
+          "Kimi K3",
+          "Kimi K3.1 Pro",
+          "MAI-Code-1.1-Flash",
+          "MAI Code 2",
+          "MAI Code 2 Flash"
+        ],
+        "models": "Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。2026-12-15 起向用量计费订阅分批开放 Kimi K3.1 Pro。沿用高级请求的年付订阅不含 Kimi K3.1 Pro。Kimi K3 预定 12 月 18 日退役。"
+      },
+      "plan": "Max"
+    },
+    {
+      "changeId": "change-bb4dce10e630f4b817f2ae90",
+      "id": "plan-0223",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Power Usage",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://dev.meta.ai/docs/muse-ember"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Muse Ember、Muse Spark、Muse Wonder、Muse Image，另含 Muse Wonder Full。"
+      },
+      "after": {
+        "models": "Muse Ember 1.1、Muse Ember 1.0、Muse Spark、Muse Wonder、Muse Image，另含 Muse Wonder Full。"
+      },
+      "plan": "Muse Code Power Usage"
+    },
+    {
+      "changeId": "change-c6d0e0cc17ff36ca32d8dba5",
+      "id": "plan-0094",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Business",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Claude Haiku 4.5、Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 3.8 Flash、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.6、Grok 4.7、Kimi K3、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "after": {
+        "models": "Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。2026-12-15 起分批开放 Kimi K3.1 Pro，管理员须先启用。Kimi K3 预定 12 月 18 日退役。"
+      },
+      "plan": "Business"
+    },
+    {
+      "changeId": "change-cfc7085f1ec866467eba09ee",
+      "id": "plan-0234",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Copilot access Standalone",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "与 Copilot Enterprise 具有相同的功能和模型资格。席位费与按量费用分别计费。"
+      },
+      "after": {
+        "note": "与 Copilot Enterprise 具有相同的功能和模型资格。席位费与按量费用分别计费。按 Enterprise 的模型策略，Kimi K3.1 Pro 须由管理员启用。Kimi K3 预定 12 月 18 日退役。"
+      },
+      "plan": "Copilot access Standalone"
+    },
+    {
+      "changeId": "change-d2185e9c7cce3625161fa637",
+      "id": "plan-0233",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Copilot access（Cloud 许可席位）",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "与 Copilot Enterprise 具有相同的功能和模型资格。席位费与按量费用分别计费。"
+      },
+      "after": {
+        "note": "与 Copilot Enterprise 具有相同的功能和模型资格。席位费与按量费用分别计费。按 Enterprise 的模型策略，Kimi K3.1 Pro 须由管理员启用。Kimi K3 预定 12 月 18 日退役。"
+      },
+      "plan": "Copilot access（Cloud 许可席位）"
+    },
+    {
+      "changeId": "change-f504a70d959f102488ddf1f7",
+      "id": "plan-0224",
+      "kind": "plan",
+      "vendor": "Meta",
+      "name": "Muse Code Maximum Usage",
+      "checkedAt": "2026-12-17",
+      "sourceUrls": [
+        "https://dev.meta.ai/docs/muse-ember"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Muse Ember、Muse Spark、Muse Wonder、Muse Image，另含 Muse Wonder Full。"
+      },
+      "after": {
+        "models": "Muse Ember 1.1、Muse Ember 1.0、Muse Spark、Muse Wonder、Muse Image，另含 Muse Wonder Full。"
+      },
+      "plan": "Muse Code Maximum Usage"
+    },
+    {
       "changeId": "change-04c2a3d88bfa577467f4c21f",
       "id": "plan-0022",
       "kind": "plan",
