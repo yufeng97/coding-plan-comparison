@@ -94,6 +94,11 @@ test("首屏保留预渲染资料，来源、动态与用量解析只在对应�
     const match = new URL(request.url()).pathname.match(/\/(SiteSources|SiteDynamics|usage-import)-[\w-]+\.js$/);
     if (match) requests.push(match[1]);
   });
+  /** @type {string[]} */
+  const hydrationErrors = [];
+  page.on("console", entry => {
+    if (entry.type() === "error" && /hydration/i.test(entry.text())) hydrationErrors.push(entry.text());
+  });
   await page.clock.setFixedTime(new Date("2099-01-01T04:00:00Z"));
   await page.goto("/", { waitUntil: "networkidle" });
   expect(await page.locator("#sourceList .source-group").count()).toBeGreaterThan(0);
@@ -112,10 +117,13 @@ test("首屏保留预渲染资料，来源、动态与用量解析只在对应�
   const summary = group.locator("summary");
   await summary.focus();
   await summary.press("Enter");
+  const statuses = await page.locator("#uncertainList .price-check-status").elementHandles();
   resume();
   await expect(page.locator('[data-deferred-section="sources"]')).toHaveAttribute("data-section-day", "2099-01-01");
   await expect(group).toHaveAttribute("open", "");
   await expect(summary).toBeFocused();
+  expect(hydrationErrors).toEqual([]);
+  expect(await page.evaluate(nodes => nodes.every(node => node.isConnected), statuses)).toBe(true);
 
   await tab(page, "用量算账").click();
   await page.locator("#usageImport > summary").click();
