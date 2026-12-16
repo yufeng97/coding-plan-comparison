@@ -1,3 +1,4 @@
+import { validBudget } from "../domain/picker/purchase";
 import { SERVICE_RISKS, findPlanReference } from '../generated/catalog';
 import { toolOptions } from '../domain/picker/tools';
 import { rankVendorValues } from '../domain/rank';
@@ -99,7 +100,6 @@ export const URL_KEYS: Record<string, () => string> = {
 export const URL_DEFAULTS: Record<string, string> = Object.fromEntries(Object.entries(URL_KEYS).map(([k, get]) => [k, get()]));
 
 export const URL_VALID = {
-    budget: new Set(["0", "100", "200", "500", "1000", "any"]),
     region: new Set(["all", "cn", "intl"]),
     tool: new Set<string>(toolOptions.map(([id]) => id)),
     task: new Set(["hard", "both", "daily"]),
@@ -155,7 +155,8 @@ export function applyUrlState(search: string = location.search) {
         if (v != null && valid.has(v))
             (target as Record<StringField<T>, string>)[key] = v;
     };
-    pick("budget", URL_VALID.budget, pickerState, "budget");
+    const budget = p.get("budget");
+    if (budget && validBudget(budget)) pickerState.budget = budget;
     pick("region", URL_VALID.region, pickerState, "region");
     pick("tool", URL_VALID.tool, pickerState, "tool");
     pick("task", URL_VALID.task, pickerState, "task");

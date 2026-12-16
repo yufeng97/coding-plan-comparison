@@ -81,10 +81,8 @@ const newsTabs: readonly [NewsTabId, string][] = [
   </div>
 
   <section class="section" id="s1" hidden>
-    <div class="section-head">
-      <h1>个人订阅价格全景</h1>
-      <p>已核价的月付套餐按人民币月费升序排列。点按价格柱查看原价与额度。预付、每 4 周计费和仅限续费的套餐见「完整标价表」。</p>
-    </div><personal-prices></personal-prices></section>
+    <personal-prices></personal-prices>
+  </section>
 
   <section class="section" id="free" hidden>
     <div class="section-head">
@@ -137,7 +135,7 @@ const newsTabs: readonly [NewsTabId, string][] = [
   <section class="section" id="calculator" hidden>
     <div class="section-head">
       <h1>用量算账</h1>
-      <p>比较订阅和 API 月费，看看用到多少才回本。导入的 <code>ccusage</code> 或会话日志仅在本机解析。</p>
+      <p>选一个用量试算回本点，也可以导入自己的账单。日志仅在本机解析。</p>
     </div>
     <cost-calculator :show-coverage="siteViewState.current === 'calculator'"></cost-calculator>
   </section>
@@ -176,7 +174,7 @@ const newsTabs: readonly [NewsTabId, string][] = [
   <section class="section" id="dynamics" hidden>
     <div class="section-head">
       <h1>每日精选与官方动态</h1>
-      <p>按发布日期查看模型、价格和额度变化。仅有核对日期的资料见「本站核对记录」。</p>
+      <p>按发布日期查模型、价格和额度变化。核价记录单列在页末。</p>
     </div>
     <DeferredSection name="dynamics" :initial="initialSections?.dynamics" />
   </section>

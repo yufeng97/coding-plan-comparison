@@ -11,7 +11,7 @@ import { forgetPlanFocus, onHashChange, rememberPlanFocus, restoreHistoryState }
 import { LAZY_CHARTS, LAZY_DONE, observeLazyCharts, renderLazyIfNeeded } from './lazy-charts';
 import { navigationHooks } from './navigation';
 import { bindBackToTop, bindScrollProgress, onScrollFrame } from './page-widgets';
-import { auditProfiles, renderPicker } from './picker';
+import { renderPicker } from './picker';
 import { showPlanDetails } from './plan-details';
 import { activatePageForTarget, navigateToSection, onDocumentClick } from './section-navigation';
 import { syncPresetButtons } from './service-actions';
@@ -80,7 +80,8 @@ export function startApplication() {
     });
     /* picker 的 headline 断言只在调试时跑：?debug=1 */
     if (debugModeEnabled())
-        boot("audit", auditProfiles);
+        void import('./picker-audit').then(({ auditProfiles }) => boot("audit", auditProfiles),
+            error => console.error("[render] audit", error));
     bindScrollProgress();
     bindBackToTop();
     boot("services", () => {

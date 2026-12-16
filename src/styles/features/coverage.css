@@ -1,0 +1,20 @@
+.usage-coverage { margin-top: 14px; }
+.usage-coverage h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
+.usage-coverage-table th, .usage-coverage-table td { padding: 6px 8px; text-align: left; vertical-align: top; }
+.usage-coverage-table thead th { color: var(--faint); font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.usage-coverage-table th[scope="row"] { color: var(--ink); font-weight: 600; border-bottom: 1px dashed var(--line); }
+.usage-coverage-table td:last-child { text-align: left; font-family: inherit; }
+.usage-coverage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-weight: 400; }
+.usage-coverage-actions .chip { font-size: 12px; padding: 2px 7px; }
+.usage-coverage-toggle { margin-top: 8px; }
+
+@media (max-width: 700px) {
+  .usage-coverage .table-wrap { overflow: visible; border: 0; background: transparent; }
+  .usage-coverage-table, .usage-coverage-table tbody { display: block; }
+  .usage-coverage-table thead { display: none; }
+  .usage-coverage-table tbody { display: grid; gap: 10px; }
+  .usage-coverage-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .usage-coverage-table tbody th, .usage-coverage-table tbody td { display: block; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .usage-coverage-table tbody th { grid-column: 1 / -1; }
+  .usage-coverage-table tbody td::before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; margin-bottom: 3px; }
+}

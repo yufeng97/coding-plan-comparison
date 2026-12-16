@@ -47,7 +47,7 @@ html[data-theme="dark"] .scroll-progress span { background: var(--brand); }
 .brand:hover { text-decoration: none; }
 .brand-mark {
   display: inline-grid; place-items: center; width: 32px; height: 32px;
-  background: var(--brand-button); color: var(--on-brand-button);
+  background: linear-gradient(140deg, var(--brand-button), var(--brand-button-hover)); color: var(--on-brand-button);
   border-radius: 9px; font: 600 13px var(--mono); letter-spacing: -.06em;
 }
 .header-task { display: inline-flex; gap: 5px; align-items: center; min-height: 40px; padding: 0 5px; font-weight: 600; font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
@@ -65,12 +65,12 @@ html:is([data-theme-mode="dark"], [data-theme-mode="light"]) .icon-system { disp
 .primary-nav { display: flex; align-items: stretch; gap: clamp(18px, 2.4vw, 38px); margin-right: auto; }
 .primary-nav a {
   display: flex; position: relative; align-items: center; min-height: 64px;
-  color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none;
+  color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none;
 }
-.primary-nav a:hover, .primary-nav a[aria-current] { color: var(--ink); text-decoration: none; }
+.primary-nav a:hover, .primary-nav a[aria-current] { color: var(--accent); text-decoration: none; }
 .primary-nav a[aria-current] { font-weight: 700; }
 .primary-nav a[aria-current]::after {
-  content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--brand-button);
+  content: ""; position: absolute; inset: auto 0 -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--brand-button);
 }
 .nav-badge { display: inline-block; min-width: 16px; margin-left: 4px; padding: 0 5px; border-radius: 8px; background: var(--red); color: var(--panel); font-size: 12px; font-weight: 700; line-height: 16px; text-align: center; vertical-align: 1px; }
 .nav-badge[hidden] { display: none; }
@@ -88,13 +88,13 @@ html:is([data-theme-mode="dark"], [data-theme-mode="light"]) .icon-system { disp
 .theme-btn:hover, .github-link:hover { color: var(--ink); background: var(--hover); }
 
 /* ---------- Hero ---------- */
-.hero-inner { max-width: 1280px; margin: 0 auto; padding: 32px 24px 28px; }
+.hero-inner { max-width: 1280px; margin: 0 auto; padding: 26px 24px 18px; }
 .hero h1 {
   font-size: clamp(32px, 3vw, 42px); line-height: 1.2; letter-spacing: -.032em; font-weight: 800;
   color: var(--ink);
 }
-.hero h1 span { letter-spacing: -.015em; }
-.hero-intro { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.hero h1 span { letter-spacing: -.025em; color: var(--brand-button); }
+.hero-intro { margin-top: 6px; font-size: 15px; color: var(--muted); }
 .hero-meta { margin: 14px 0 0; color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
 .hero-meta strong { color: var(--muted); font-weight: 600; }
 
@@ -114,13 +114,6 @@ html:is([data-theme-mode="dark"], [data-theme-mode="light"]) .icon-system { disp
   display: flex; align-items: center; gap: 7px; margin-bottom: 4px;
   color: var(--muted); font: 600 12px var(--sans); letter-spacing: 0;
 }
-.stats-row dt i { font-size: 15px; }
-.stats-row > div:nth-child(1) dt i { color: var(--cat-official); }
-.stats-row > div:nth-child(2) dt i { color: var(--cat-tool); }
-.stats-row > div:nth-child(3) dt i { color: var(--cat-cloud); }
-.stats-row > div:nth-child(4) dt i { color: var(--cat-team); }
-.stats-row > div:nth-child(5) dt i { color: var(--green); }
-.stats-row > div:nth-child(6) dt i { color: var(--gold); }
 .stats-row dd { color: var(--ink); font: 600 24px var(--mono); font-variant-numeric: tabular-nums; font-synthesis-weight: none; letter-spacing: -.02em; }
 .stats-row dd small {
   display: block; margin-top: 3px; color: var(--faint); font: 500 11.5px var(--sans); letter-spacing: 0;

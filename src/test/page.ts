@@ -13,7 +13,7 @@ import { flushPromises } from "@vue/test-utils";
 type Runtime = typeof import("./runtime");
 /** 测试可替换导出的业务模块：启动代码与组件经这些模块导入时看到替换值，模块内部的直接调用不受影响。 */
 type MockableModules = {
-  "@app/picker": typeof import("@app/picker");
+  "@app/picker-audit": typeof import("@app/picker-audit");
   "@app/tables": typeof import("@app/tables");
   "@browser/charts/host": typeof import("@browser/charts/host");
 };

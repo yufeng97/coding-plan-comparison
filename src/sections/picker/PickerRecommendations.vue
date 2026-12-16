@@ -1,17 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
 import { dataRevision } from "@state/maintenance";
-import { APP_DEFAULTS, pickerState, tableState } from "@state/app";
+import { APP_DEFAULTS, CMP_MAX, cmpState, pickerState, tableState } from "@state/app";
 import { setPicker } from "@app/picker";
-import ChipRadioGroup from "../../components/ChipRadioGroup.vue";
 import { focusTableControl } from "@browser/interaction";
 import { openWorkloadCalculator } from "@app/calculator";
 import { navigateToSection } from "@app/navigation";
 import { copyPickerSummary } from "@app/service-actions";
 import { updateAppState } from "@browser/url-state";
-import { renderTable } from "@app/tables";
+import { openCmpModal, renderTable } from "@app/tables";
 import PickerCard from "./PickerCard.vue";
-import PickerProtocolSelect from "./PickerProtocolSelect.vue";
 import PickerApiRouteCard from "./PickerApiRouteCard.vue";
 import PickerTierGuide from "./PickerTierGuide.vue";
 import ServiceActions from "./ServiceActions.vue";
@@ -23,8 +21,18 @@ const view = computed(() => {
   return pickerRouteView();
 });
 
+// 一次只合并完整的推荐组。手选项保留在前，超预算或地区外的参考档不自动加入。
+const recommendations = computed(() => view.value.cards.filter(card => !card.reference).map(card => card.plan));
+const combined = computed(() => [...cmpState.items, ...recommendations.value.filter(plan =>
+  !cmpState.items.some(item => item.id === plan.id))]);
+const canCompare = computed(() => recommendations.value.length >= 2 && combined.value.length <= CMP_MAX);
+function compareRecommendations(event: MouseEvent) {
+  if (!canCompare.value) return;
+  updateAppState(() => { cmpState.items = combined.value; });
+  (event.currentTarget as HTMLButtonElement).focus({ preventScroll: true });
+  openCmpModal();
+}
 const grid = ref<HTMLElement | null>(null);
-const priorities = [["quota", "额度优先"], ["price", "低价优先"], ["ability", "评测优先"]] as const;
 let focusedPlan = "";
 function rememberFocus(event: FocusEvent) {
   const target = event.target as HTMLElement | null;
@@ -55,15 +63,13 @@ watch(view, async () => {
 </script>
 
 <template>
-  <div class="picker-status-bar">
-    <ChipRadioGroup class="picker-priority" label="选购偏好" show-label :options="priorities" :model-value="pickerState.priority" @select="setPicker('priority', $event)" />
-    <PickerProtocolSelect />
-  </div>
-
   <div class="picker-results">
     <p id="pickerNote" class="chart-note" role="status" aria-live="polite" aria-atomic="true">{{ view.note }}
       <button v-if="view.alternativeProtocol" type="button" class="linkish" @click="switchProtocol(view.alternativeProtocol[0])">改用 {{ view.alternativeProtocol[1] }}</button>
     </p>
+    <button v-if="canCompare" type="button" class="chip compare-recommended" @click="compareRecommendations">
+      {{ combined.length === recommendations.length ? '对比推荐' : '连同已选对比' }} {{ combined.length }} 档
+    </button>
     <button v-if="view.poolCount > 0" type="button" class="linkish picker-all-link" @click="openAllMatchingPlans">{{ pickerState.budget === "0" ? "浏览免费入口" : `查看全部 ${view.poolCount} 档` }} →</button>
     <PickerTierGuide />
   </div>
@@ -73,6 +79,7 @@ watch(view, async () => {
       <p><a href="#free" @click.prevent="navigateToSection('#free')">浏览免费入口</a> · <a href="#table" @click.prevent="navigateToSection('#table')">查看完整价格表</a></p>
     </div>
     <template v-for="(card, index) in view.cards" :key="card.reference ? `reference:${card.plan.id}` : card.plan.id">
+      <h2 v-if="index === 1" class="other-plans">其他选择</h2>
       <PickerCard :model="card" />
       <PickerApiRouteCard v-if="index === 0" :api-ref="view.apiRef" :protocol-name="view.protocolName" />
     </template>

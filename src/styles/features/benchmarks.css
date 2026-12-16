@@ -1,4 +1,12 @@
 /* 公开评测按协议独立比较，贡献者任务工具保留在可选折叠区。 */
+.benchmark-preview {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 20px; padding: 15px 18px; background: var(--panel-2); border-radius: var(--radius);
+  font-size: 13px; color: var(--muted);
+}
+.benchmark-preview strong { display: block; margin-block: 3px; font-size: 19px; color: var(--ink); }
+.benchmark-preview b { color: var(--accent); font: 600 21px var(--mono); white-space: nowrap; }
+.benchmark-preview button { background: var(--panel); color: var(--accent); }
 .public-benchmark-controls {
   display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1.1fr) auto;
   gap: 14px; align-items: end; margin-bottom: 18px;

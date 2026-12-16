@@ -19,11 +19,11 @@ async function type(page: Page, id: string, value: string) {
 test("完整启动恢复 URL，debug 仅运行一次、保留筛选并清除退役country参数", async () => {
   const page = await openPage({
     url: "/index.html?debug=1&country=IN&region=intl&budget=500&tool=cursor&task=daily&plimit=all&cmp=Anthropic%7CClaude+Pro%3BAnthropic%7CClaude+Pro%3BAnthropic%7CClaude+Max+5x",
-    mock: { "@app/picker": (original) => ({ auditProfiles: vi.fn(original.auditProfiles) }) },
+    mock: { "@app/picker-audit": (original) => ({ auditProfiles: vi.fn(original.auditProfiles) }) },
   });
   const app = page.runtime;
   page.healthy();
-  assert.equal(vi.mocked(app.auditProfiles).mock.calls.length, 1);
+  await vi.waitFor(() => assert.equal(vi.mocked(app.auditProfiles).mock.calls.length, 1));
   const params = new URLSearchParams(location.search);
   for (const [key, value] of Object.entries({ debug: "1", region: "intl", budget: "500", tool: "cursor", task: "daily", plimit: "all" })) assert.equal(params.get(key), value, key);
   assert.equal(params.has("country"), false, "旧购买资格参数不应继续分享");

@@ -15,6 +15,10 @@
 .guide-note { margin: 10px 0 16px; font-size: 14px; }
 .guide-action { display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 10px; background: var(--brand-button); color: var(--on-brand-button); font-size: 15px; font-weight: 650; padding: 10px 18px; min-height: 44px; text-decoration: none; cursor: pointer; }
 .guide-action:hover { background: var(--brand-button-hover); }
+#guideCategories { display: flex; flex-wrap: wrap; gap: 8px; }
+#guideCategories button { background: var(--panel); color: var(--ink); min-height: 40px; }
+#guideCategories button:hover { border-color: var(--accent); color: var(--accent); }
+#guideCategories span { color: var(--accent); font: 600 13px var(--mono); margin-left: 4px; }
 .guide-find { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin-top: 26px; }
 .guide :is(input:not([type=checkbox]), select) { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--control-border); border-radius: 10px; min-width: 0; max-width: 100%; padding: 10px 12px; min-height: 44px; }
 .guide-grid, .guide-links, .guide-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; }
@@ -26,7 +30,8 @@
 .guide-grid .topic:hover { border-color: var(--accent); background: var(--brand-soft); }
 .guide-links { gap: 0 18px; }
 .guide-links li { padding: 9px 0; border-bottom: 1px solid var(--line); }
-.guide-links a { display: block; }
+.guide-links a { display: block; text-decoration: none; padding-block: 4px; }
+.guide-links a:hover { text-decoration: underline; }
 .guide-steps { margin: 24px 0; counter-reset: guide; }
 .guide-steps li::before { counter-increment: guide; content: counter(guide, decimal-leading-zero); display: block; margin-bottom: 6px; font: 600 20px var(--mono); color: var(--accent); }
 .guide-split { justify-content: space-between; }

@@ -27,6 +27,8 @@ describe("PickerControls & PickerRecommendations (multi-route Plan B)", () => {
     expect(text).not.toContain("公开评测领先");
     expect(text).toContain("公开额度最大");
     expect(text).toContain("按量计费");
+    expect(wrapper.get("#pickerNote").text()).toContain("0 档有 CursorBench 4.1 成绩");
+    await wrapper.findAll('.picker-priority [role="radio"]').find(button => button.text() === "评测优先")!.trigger("click");
     expect(wrapper.get("#pickerNote").text()).toContain("CursorBench 4.1 暂无匹配成绩");
     expect(wrapper.findAll(".qc-kpis").length).toBeGreaterThanOrEqual(2);
     wrapper.unmount();

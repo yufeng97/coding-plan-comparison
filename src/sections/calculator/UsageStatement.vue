@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../../styles/features/statement.css";
 import { computed, onMounted, ref, watch } from "vue";
 import { MIMO_TOKEN_RATES, PLANS, PRICE_CHECKS, priceCheckOf, isPersonalMonthly } from "@generated/catalog";
 import { parseUsageExport, type UsageSummary } from "@domain/usage-import";

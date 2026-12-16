@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { DYNAMICS } from '@generated/dynamics';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import curatedIndex from '../../../data/news/curated.json';
-import { safeLink } from '@domain/core';
+import { siteViewState } from '@state/app';
+import { foldSearch, safeLink, searchMatcher } from '@domain/core';
 import { timeline } from '@domain/news.mjs';
 import { dynamicStatus, dynamicText } from '@domain/table-format';
 
@@ -92,7 +93,20 @@ function display(entry: Event): TimelineRow {
 }
 
 const past = computed(() => announcements.filter(row => row.date <= props.day));
-const groups = computed(() => [
+const query = ref('');
+const searchBox = ref<HTMLInputElement>();
+const matches = computed(() => searchMatcher(query.value));
+const found = computed(() => {
+  const match = matches.value;
+  if (!match) return [];
+  return past.value.map(display).filter(row =>
+    match(foldSearch([row.title, row.text, row.fullText, row.note, row.source, row.date, row.status.label].join(' '))));
+});
+// 从首页的最新动态再次进入时，首条应与预览一致。
+watch(() => [siteViewState.current, siteViewState.newsTab], () => { query.value = ''; });
+const groups = computed(() => matches.value ? [
+  { id: 'matchedNews', title: '匹配已发布动态 · ' + found.value.length + ' 条', rows: found.value, expanded: true },
+] : [
   { id: 'dynamicsList', title: '最近公告', rows: past.value.slice(0, 8).map(display), expanded: true },
   { id: 'upcomingList', title: '即将生效', rows: announcements.filter(row => row.kind !== 'official' && row.date > props.day)
     .sort((a, b) => a.date.localeCompare(b.date)).map(display) },
@@ -103,8 +117,14 @@ const groups = computed(() => [
 const news = computed(() => past.value.slice(8).flatMap(row => row.kind === 'official' ? [row.item] : []));
 </script>
 <template>
+  <div class="news-search" role="search">
+    <input type="search" class="search-input" ref="searchBox" v-model="query" :disabled="!mounted" maxlength="100"
+      aria-label="搜索已发布动态" placeholder="搜索全部已发布动态，如 Copilot、涨价" />
+    <button v-if="query" type="button" class="chip" @click="query = ''; searchBox?.focus()">清除搜索</button>
+  </div>
+  <p v-if="matches && !found.length" class="maintenance-meta" role="status">试试厂商名、工具名或更短的关键词。</p>
   <component v-for="group in groups" :key="group.id" :is="group.expanded ? 'div' : 'details'" :class="{ 'method-box': !group.expanded }">
-    <h3 v-if="group.expanded" class="dyn-heading">{{ group.title }}</h3>
+    <h3 v-if="group.expanded" class="dyn-heading" aria-live="polite">{{ group.title }}</h3>
     <summary v-else>{{ group.title }} · {{ group.rows.length }} 条</summary>
     <ul class="dynamics-list" :id="group.id">
       <li v-for="row in mounted || group.expanded ? group.rows : group.rows.slice(0, 1)" :key="row.key" :class="row.status.key ? `dyn-${row.status.key}` : undefined">
@@ -125,7 +145,7 @@ const news = computed(() => past.value.slice(8).flatMap(row => row.kind === 'off
       </li>
     </ul>
   </component>
-  <details v-if="news.length" class="method-box" id="officialNews">
+  <details v-if="!matches && news.length" class="method-box" id="officialNews">
     <summary>更多官方编程新闻 · {{ news.length }} 条</summary>
     <p class="maintenance-meta">以下为官方公告索引，保留原文标题、发布日期与发布来源。最近公告已展示的条目不再重复。</p>
     <ul>

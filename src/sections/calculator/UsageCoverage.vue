@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../../styles/features/coverage.css";
 import { computed, ref, watch } from "vue";
 import { displayModelName, planTitle } from "@domain/core";
 import { fmtTok } from "@domain/metrics";

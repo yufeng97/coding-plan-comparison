@@ -40,7 +40,10 @@ const rows = computed(() => {
       </div>
     </div>
     <div class="bill-basis">{{ state.requests }} 次/天 × {{ Number(state.tokens).toLocaleString('zh-CN') }} tokens × {{ state.days }} 天 · {{ bill.basis }}</div>
-    <div class="bill-limit">{{ bill.noCache }}{{ bill.crossover }}{{ bill.limit }}</div>
+    <div class="bill-limit">
+      <strong v-if="bill.crossover">{{ bill.crossover }}</strong>
+      {{ bill.noCache }}{{ bill.limit }}
+    </div>
     <div class="bill-basis bill-source">仅比标价，不含工具与附加费 ·
       <a v-if="safeLink(bill.source.url)" :href="safeLink(bill.source.url)" target="_blank" rel="noopener">{{ bill.source.vendor }} API 核价 {{ checked || '未核实' }} ↗</a>
       <span v-else>{{ bill.source.vendor }} API 核价 {{ checked || '未核实' }}</span>

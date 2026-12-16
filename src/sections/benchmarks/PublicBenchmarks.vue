@@ -2,6 +2,7 @@
 /* 模型公开评测：筛选、协议说明、排名图表、成绩表与导出。
  * 状态（publicBenchmarkState / publicBenchmarkChartState）在 state/maintenance，筛选与导出在 application/maintenance，模型匹配在 domain/benchmarks，
  * 与推荐区共享计算；本组件负责渲染与交互。 */
+import "../../styles/features/benchmarks.css";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { publicBenchmarkConfiguration, publicBenchmarkDate, publicChartAxisName, publicChartFamily, publicCostText, publicModelDisplayName, publicModelPlans, publicNewerVersion, publicScoreText, publicUncertaintyLabel } from "@domain/benchmarks";
 import { esc } from "@domain/core";
@@ -63,6 +64,13 @@ const tableRows = computed(() => rows.value.map((r) => {
     checkedDate: publicBenchmarkDate(r.checkedAt),
   };
 }));
+const firstMatch = computed(() => tableRows.value[0]);
+function showScores() {
+  const target = document.getElementById("publicBenchmarkWrap");
+  if (target) target.scrollTop = 0;
+  target?.scrollIntoView({ block: "start" });
+  target?.focus({ preventScroll: true });
+}
 const countText = computed(() => selected.value
   ? `${rows.value.length} 条匹配记录 · ${state.mode === "all" ? "全部已公布配置" : "每模型最佳已公布配置"} · 本协议分数降序`
   : loaded.value ? "暂无公开记录" : "");
@@ -183,6 +191,14 @@ function downloadJson() {
 </script>
 
 <template>
+  <div v-if="firstMatch && selected" class="benchmark-preview">
+    <div>
+      <span>{{ selected.name }} · {{ state.search.trim() ? '匹配结果中最高分' : '本协议最高分' }}</span>
+      <strong>第 {{ firstMatch.rank }} 名 · {{ firstMatch.name }} <b>{{ firstMatch.scoreText }}</b></strong>
+      <span>{{ firstMatch.configSummary }} · {{ firstMatch.uncertaintyLabel }}</span>
+    </div>
+    <button type="button" class="chip" @click="showScores">查看成绩与适用套餐 ↓</button>
+  </div>
   <div class="public-benchmark-controls">
     <label class="maintenance-select" for="publicBenchmarkFamily">评测用途<select id="publicBenchmarkFamily" :value="state.family" @change="chooseFamily(targetValue($event))">
       <option v-for="family in families" :key="family" :value="family">{{ publicBenchmarkFamilyLabel(family) }}</option>

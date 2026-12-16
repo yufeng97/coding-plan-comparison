@@ -1,5 +1,15 @@
 /* 桌面端条件、偏好、评测共用一行，所有视口沿用 DOM 的键盘顺序。 */
 #quick { padding-top: 0; }
+.picker-panel {
+  background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-hover);
+  border-radius: var(--radius-l); padding: 18px 22px; min-width: 0;
+}
+.budget-heading, .budget-editor { display: flex; align-items: center; gap: 6px; }
+.budget-heading button { font-size: 13px; margin-inline-start: 4px; }
+.budget-editor input { width: 0; flex: 1; min-height: 42px; }
+.budget-editor .chip { padding-inline: 9px; min-height: 42px; }
+.picker-panel select { font-weight: 600; }
+.picker-panel select:hover { border-color: var(--accent); }
 .picker, .picker-fields, .picker-status-bar { display: grid; gap: 16px; }
 .picker { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 16px; }
 .picker-fields { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
@@ -24,13 +34,14 @@
 }
 .picker-priority .chip, .bill-presets .chip { flex: 1 0 auto; border: 0; min-height: 36px; padding: 6px 14px; font-size: 14px; }
 .picker-priority .chip.active { color: var(--on-brand-button); background: var(--brand-button); }
-.picker-results { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 24px; margin: 10px 0 16px; }
-.picker-results .chart-note { margin: 0; text-wrap: balance; font-size: 13px; }
+.picker-results { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px 24px; margin: 16px 0; }
+.picker-results .chart-note { margin: 0; font-size: 13px; }
+.compare-recommended { background: var(--brand-soft); color: var(--accent); border-color: transparent; font-weight: 700; }
+.other-plans { grid-column: 1 / -1; font-size: 20px; margin: 10px 0 -8px; }
 button.picker-all-link { justify-self: start; min-height: 32px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 button.picker-all-link:hover { text-decoration: underline; }
 @media (min-width: 1080px) {
-  #quick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(180px, .32fr); column-gap: 20px; }
-  #quick > :not(.picker) { grid-column: 1 / -1; min-width: 0; }
+  .picker-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(180px, .3fr); column-gap: 20px; }
   .picker-status-bar { display: contents; }
   .picker, .picker-fields { gap: 20px; margin-bottom: 0; }
   .picker:has(#pickerMore[open]) { grid-column: 1 / -1; margin-bottom: 16px; }
@@ -52,8 +63,8 @@ button.picker-all-link:hover { text-decoration: underline; }
 }
 /* 只给报价区染色。展开核查时渐变范围不变，文字与控件仍继承页面主题。 */
 .quick-card.is-primary {
-  background: var(--panel) linear-gradient(155deg, var(--brand-soft), transparent 50%) no-repeat 0 0 / 100% 360px;
-  border-color: color-mix(in srgb, var(--brand-button) 65%, var(--line));
+  background: var(--panel) radial-gradient(ellipse 88% 275px at 0 0, var(--brand-soft), transparent);
+  border-color: color-mix(in srgb, var(--brand-button) 52%, var(--line));
   box-shadow: var(--shadow-hover);
 }
 .qc-title-label strong, .qc-extra-badge { padding: 4px 9px; background: var(--panel-2); color: var(--gold); border-radius: 6px; font-size: 12px; }
@@ -183,11 +194,18 @@ button.picker-all-link:hover { text-decoration: underline; }
 
 @media (max-width: 1079px) {
   .quick-card { padding: 20px; }
+  .picker-results { column-gap: 14px; }
+  .compare-recommended { justify-self: start; }
+  .picker-results .chart-note { grid-column: 1 / -1; }
   .bill-presets .chip { padding-inline: 5px; }
   .quick-card.is-primary .qc-plan, .quick-card-api .qc-plan { font-size: 21px; }
 }
 @media (max-width: 700px) {
   .picker, .picker-fields, #pickerMore[open] .picker-fields, .quick-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picker-panel { padding: 10px 12px; }
+  .budget-heading { flex-direction: column; align-items: start; gap: 0; }
+  .budget-heading button { margin: 0; min-width: 48px; text-align: start; line-height: 26px; }
+  .picker-panel:not(:has(#pickerMore[open])) .picker-status-bar:not(.uses-score) .picker-protocol { display: none; }
   .picker { margin-bottom: 6px; }
   .picker-field { grid-template-columns: 4.5em minmax(0, 1fr); align-items: center; }
   .picker-field .select { min-height: 44px; font-size: 16px; }
@@ -196,7 +214,10 @@ button.picker-all-link:hover { text-decoration: underline; }
   .picker-status-bar { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .picker-priority .filter-caption { display: none; }
   .picker-results { grid-template-columns: minmax(0, 1fr) auto; margin: 8px 0 10px; gap: 2px 8px; }
-  .picker-results .chart-note { grid-column: 1 / -1; font-size: 12px; word-break: keep-all; overflow-wrap: anywhere; }
+  .picker-results .chart-note { grid-column: 1 / -1; font-size: 12px; overflow-wrap: anywhere; }
+  .picker-results:has(.compare-recommended) .chart-note { grid-column: 1; }
+  .compare-recommended { justify-self: end; min-height: 34px; padding: 4px 8px; }
+  .other-plans { font-size: 18px; }
   button.picker-all-link, #picker-tier-guide > summary, .quick-card .qc-title { font-size: 13px; }
   .picker-priority .chip { padding-inline: 5px; }
   .quick-grid { gap: 14px; }

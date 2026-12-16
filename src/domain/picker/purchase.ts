@@ -8,6 +8,11 @@ import {
 import { pickerPlanForMetric, TOOL_OWN_VENDOR, TOOL_NAMES, recommendablePlan, matchesTool, planProfile, type PlanProfile } from './profile';
 import type { PickerCriteria } from './rules';
 
+/** 以整元保存，0 仅表示免费入口。表单与旧链接共用同一校验。 */
+export function validBudget(value: string) {
+    return value === "any" || /^(0|[1-9]\d{0,5})$/.test(value);
+}
+
 export function budgetLimit(budget: string) {
     return budget === "any" ? Infinity : Number(budget);
 }

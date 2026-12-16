@@ -102,7 +102,8 @@ function clear() {
   onlyDiff.value = false;
   syncUrl(); feedback.value = "";
   modal.close();
-  if (focusInBar) focusTableControl(document.getElementById("searchInput"));
+  if (focusInBar && !focusTableControl(document.getElementById("searchInput")))
+    focusTableControl(document.querySelector(".compare-recommended") ?? document.getElementById("pickerBudget"));
   notify("已清空对比选择。");
 }
 /* 「清空」同步清空选择后再关窗口：打开按钮将随之停用，而 Vue 的 DOM 更新在同步关闭之后；
@@ -122,6 +123,7 @@ function closeModal() { onlyDiff.value = false; modal.close(); }
 function finishCloseModal() { onlyDiff.value = false; modal.finishClose(); }
 function open() {
   if (count.value < 2) return;
+  feedback.value = "";
   modal.open();
   syncColumns();
 }

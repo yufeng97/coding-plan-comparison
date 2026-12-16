@@ -50,6 +50,9 @@ const label = page.risk ? "查看厂商风险档案" : page.group === "模型" ?
         <button id="resetGuide" type="button" class="chip">清除搜索</button>
       </div>
       <p id="guideCount" role="status" class="guide-note">可按类别浏览全部 {{ pages.length }} 个条目</p>
+      <div id="guideCategories" role="group" aria-label="按类别浏览" hidden>
+        <button type="button" class="chip" v-for="g in groups" :key="g" :data-category="g">{{ g }} <span>{{ pages.filter(p => p.group === g).length }}</span></button>
+      </div>
       <section id="featuredGuides">
         <h2>从常见问题开始</h2>
         <div class="guide-grid">

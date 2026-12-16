@@ -19,6 +19,7 @@ export * from '../browser/page-navigation';
 export * from '../browser/url-state';
 export * from '../state/app';
 export * from '../application/picker';
+export * from '../application/picker-audit';
 export * from '../application/tables';
 export * from '../application/metrics-table';
 export * from '../browser/interaction';

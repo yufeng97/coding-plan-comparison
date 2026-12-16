@@ -11,5 +11,5 @@
 @import "./features/comparison.css";
 @import "./features/site.css";
 @import "./features/follow.css";
-@import "./features/benchmarks.css";
+/* 评测样式随 PublicBenchmarks 按需加载。 */
 @import "./responsive.css";

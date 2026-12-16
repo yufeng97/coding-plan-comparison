@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { META, RATE_INR_CNY } from "@generated/catalog";
-import { RATE, safeLink } from "@domain/core";
+import { fmtCNY, planTitle, RATE, safeLink } from "@domain/core";
 import { APP_DEFAULTS, boundedSearch, PERSONAL_DEFAULT_LIMIT, personalState, pickerState, tableState } from "@state/app";
 import { chartCache, queuedChartRenders } from "@browser/charts/host";
-import { personalView, personalViewHooks, renderPersonalChart } from "@browser/charts/personal";
+import { showPlanDetails } from "@app/plan-details";
+import { personalChartPrice, personalView, personalViewHooks, renderPersonalChart } from "@browser/charts/personal";
 import { updateAppState } from "@browser/url-state";
 import { navigateToSection } from "@app/navigation";
 import { applyPickerScope } from "@app/picker";
@@ -22,6 +23,7 @@ const billings = [["M", "月付"], ["Y", "年付（折月）"]] as const;
 const searchText = ref(state.q), searchInput = ref<HTMLInputElement | null>(null);
 const displayedSearch = ref(state.q);
 const model = computed(() => personalView(displayedSearch.value));
+const lowest = computed(() => model.value.rows[0]);
 let timer: ReturnType<typeof setTimeout> | undefined;
 function cancelSearch() { clearTimeout(timer); timer = undefined; searchText.value = state.q; displayedSearch.value = state.q; }
 watch(() => state.q, (value) => { searchText.value = value; if (timer === undefined) displayedSearch.value = value; });
@@ -59,7 +61,15 @@ function showExcluded() {
 }
 </script>
 <template>
+  <div class="section-head">
+    <h1>个人订阅价格全景</h1>
+    <p>按人民币月均价排序，点价格柱看额度。预付、每 4 周计费和仅限续费的套餐见<a href="#table">完整标价表</a>。</p>
+  </div>
   <div class="controls filter-toolbar">
+    <div v-if="lowest" class="price-preview">
+      <span>{{ model.rows.length }} 档 · 月均低至 <strong>{{ fmtCNY(personalChartPrice(lowest)) }}</strong></span>
+      <button type="button" class="linkish" @click="showPlanDetails(lowest.id, $event.currentTarget as HTMLElement)">{{ planTitle(lowest) }} →</button>
+    </div>
     <input type="search" id="chartSearch" ref="searchInput" class="search-input" maxlength="200" placeholder="搜索厂商 / 计划 / 模型…" aria-label="搜索个人订阅图表" :value="searchText" @input="search(targetValue($event))">
     <button type="button" class="chip" id="personalResetBtn" @click.stop="reset">清除筛选</button>
     <PickerScope name="personal" />

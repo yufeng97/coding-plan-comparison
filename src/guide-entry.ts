@@ -27,6 +27,7 @@ document.documentElement.classList.remove("js-pending", "has-query");
 const search = document.querySelector<HTMLInputElement>("#guideQuery");
 if (search) {
   const group = document.querySelector<HTMLSelectElement>("#guideGroup")!;
+  const categories = document.getElementById("guideCategories")!;
   const count = document.querySelector<HTMLElement>("#guideCount")!;
   const normalize = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[\s._-]/g, "");
   const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-guide-group]"), section => ({
@@ -36,6 +37,7 @@ if (search) {
   function apply(query: HTMLInputElement, update: boolean) {
     const words = query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     const filtering = !!group.value || !!words.length;
+    categories.hidden = filtering;
     document.getElementById("featuredGuides")!.hidden = filtering;
     let total = 0;
     for (const {section, rows} of sections) {
@@ -45,9 +47,10 @@ if (search) {
         li.hidden = !include || !words.every(word => key.includes(word));
         if (!li.hidden) total++;
       }
-      section.hidden = before === total;
+      // 首次浏览按类别进入。HTML 默认包含全部链接，脚本不可用时仍能逐项查阅。
+      section.hidden = !filtering || before === total;
     }
-    count.textContent = total ? "共 " + total + " 个条目" : "没有匹配结果。请尝试型号、厂商或工具的简称，或清除类别限制。";
+    count.textContent = !filtering ? "按类别浏览 " + total + " 个条目" : total ? "找到 " + total + " 个条目" : "没有匹配结果。请尝试型号、厂商或工具的简称，或清除类别限制。";
     if (update) {
       const params = new URLSearchParams();
       if (query.value.trim()) params.set("find", query.value.trim());
@@ -65,6 +68,13 @@ if (search) {
   window.addEventListener("pageshow", restore);
   search.addEventListener("input", () => apply(search, true));
   group.addEventListener("change", () => apply(search, true));
+  for (const button of categories.querySelectorAll<HTMLButtonElement>("button[data-category]")) {
+    button.addEventListener("click", () => {
+      group.value = button.dataset.category!;
+      apply(search, true);
+      group.focus();
+    });
+  }
   document.getElementById("resetGuide")!.addEventListener("click", () => {
     group.value = search.value = "";
     apply(search, true);

@@ -200,7 +200,6 @@ async function importFile(event: Event) {
 <template>
   <details class="method-box cost-calculator" id="costCalculator" open>
     <summary>按用量估算月费</summary>
-    <p class="maintenance-meta"><a href="./subscriptions/">管理多笔订阅与 API 支出，生成消费体检报告 →</a></p>
     <p id="costFeedback" class="table-feedback" role="status" aria-live="polite">{{ calcUiState.feedback }}</p>
     <p id="costDefaultPlan" v-if="pickerDefault">选购默认方案 · {{ planTitle(pickerDefault.plan) }} · {{ pickerDefault.modelLabel }} · {{ pickerDefault.terms }}</p>
     <p v-else id="costDefaultPlan">当前选购条件没有默认套餐，可选择 API 模型单独算账。</p>
@@ -218,7 +217,6 @@ async function importFile(event: Event) {
     <button v-if="!statement" type="button" class="linkish statement-example" @click="statement = 'sample'">试看一份双模型账单与降档建议 →</button>
     <UsageStatement v-else :source="statement" @close="closeStatement" @choose="applyUsage($event, true)" />
     <h3 class="single-trial" v-if="statement">单型号试算 · {{ draft.model.split('|').at(-1) || "请选择型号" }}</h3>
-    <MonthlyComparison v-if="!prerender && !invalidKeys.size && !cacheTooHigh" :state="draft" />
     <div class="cost-choices">
       <fieldset id="costPresets">
         <legend>工作量预设</legend>
@@ -233,6 +231,7 @@ async function importFile(event: Event) {
         </div>
       </fieldset>
     </div>
+    <MonthlyComparison v-if="!prerender && !invalidKeys.size && !cacheTooHigh" :state="draft" />
     <form id="costForm" class="cost-form" @submit.prevent>
       <label class="cost-model">API 模型<select id="costModel" class="select" :value="draft.model" @change="input('model', targetValue($event))"><option v-if="!draft.model" value="" disabled selected>暂无匹配报价，可选择对照模型</option><option v-for="api in models" :key="api.vendor + api.model" :selected="draft.model === api.vendor + '|' + api.model" :value="api.vendor + '|' + api.model">{{ api.vendor }} · {{ displayModelName(apiModelId(api)) }}</option></select></label>
       <label v-for="item in workloadFields" :key="item.key">{{ item.label }}<input :id="COST_CONTROLS[item.key]" type="number" :min="item.min" :max="item.max" :step="item.step" :value="draft[item.key]" :aria-invalid="invalid(item.key) ? 'true' : undefined" @input="input(item.key, targetValue($event))"></label>
@@ -296,4 +295,5 @@ async function importFile(event: Event) {
       <p v-else-if="!prerender" class="cost-error">{{ errorText }}</p>
     </div>
   </details>
+  <p class="maintenance-meta"><a href="./subscriptions/">管理多笔订阅与 API 支出，生成消费体检报告 →</a></p>
 </template>
