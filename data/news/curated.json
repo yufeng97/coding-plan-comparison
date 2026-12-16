@@ -2,6 +2,102 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-16-copilot-cli-1-0-128",
+      "date": "2026-12-16",
+      "title": "Copilot CLI 1.0.128 支持 Agent Plugins 1.1",
+      "summary": "正式版支持可移植 hooks、skills、MCP profiles 和扩展。现用模型退役或被账号策略禁用时，CLI 会切换到可用的 Copilot 模型。远程会话遵循主机的审批与插件策略。使用 GPT‑6.3 Astra 时可向提示附加音频。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub Copilot CLI 发布记录",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "2026-12-15-codex-cli-0-178-0",
+      "date": "2026-12-15",
+      "title": "Codex CLI 0.178.0 更新新会话默认模型与 Windows 云端入口",
+      "summary": "对符合资格且未配置模型的个人用户和商业工作区，新会话默认使用 GPT‑6.3 Astra。Windows 上的 /agents 云会话入口仍为实验功能。/status 可为受支持的提供方或网关显示月度支出。",
+      "category": "tool-update",
+      "vendor": "OpenAI",
+      "source": "OpenAI Codex CLI 发布记录",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "2026-12-15-copilot-kimi-k31-pro",
+      "date": "2026-12-15",
+      "title": "GitHub Copilot 正式开放 Kimi K3.1 Pro",
+      "summary": "GitHub 通过 Fireworks AI 托管 Kimi K3.1 Pro，向用量计费制的 Pro、Pro+、Max、Business 和 Enterprise 分批开放。沿用高级请求的年付订阅不包含该模型。Business 和 Enterprise 管理员须先启用，调用按 Moonshot 的每 Token 刊例价扣除 GitHub AI Credits。",
+      "category": "model-release",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "2026-12-15-copilot-five-model-retirements",
+      "date": "2026-12-15",
+      "title": "Copilot 确认五款模型退役，Kimi K3 改至 12 月 18 日",
+      "summary": "GitHub 确认多数 Copilot 入口从 12 月 14 日起退役 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon 和 Grok 4.6。个人年付订阅者仍可使用 Claude Haiku 4.5。Kimi K3 的退役改为 12 月 18 日。",
+      "category": "deprecation",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方退役更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+      "evidenceUrls": [
+        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "2026-12-15-google-gemini-decision-2",
+      "date": "2026-12-15",
+      "title": "Google 发布面向分类与路由的 Gemini Decision 2",
+      "summary": "模型 ID 为 gemini-decision-2。Google AI Studio 已开放经 Decisions API 调用，Google Cloud 的 Gemini for business 提供公开预览。模型对文本、图像、音频、视频和 PDF 回答预设分类或评分题并返回概率，可用于给编程代理分派工具或工单。",
+      "category": "model-release",
+      "vendor": "Google",
+      "source": "Google 官方发布公告",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "evidenceUrls": [
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/decision"
+      ],
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "2026-12-15-nvidia-nemotron-35-decision-8b",
+      "date": "2026-12-15",
+      "title": "NVIDIA 开放 Nemotron 3.5 Decision 8B 权重",
+      "summary": "NVIDIA 公布 1.0 版 BF16 与 NVFP4 检查点，可下载自托管。NVIDIA API Catalog 同日开放 1.0 Preview，以 FP8 提供 nvidia/nemotron-3.5-decision-8b。它返回结构化分类与评分，可用于编程代理的工具选择和任务分流。",
+      "category": "model-release",
+      "vendor": "NVIDIA",
+      "source": "NVIDIA 官方模型卡",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "2026-12-15-claude-code-2-1-348",
+      "date": "2026-12-15",
+      "title": "Claude Code 2.1.348 修复 MCP 断线和代理网关回归",
+      "summary": "正式版修复 2.1.347 引入的两类问题，包含短暂断线后部分 HTTP MCP 工具丢失，以及拒绝新 beta 请求头的代理网关导致较新模型每条消息失败。UserPromptSubmit hooks 同时增加了提示内图片和文档的附件信息。",
+      "category": "tool-update",
+      "vendor": "Anthropic",
+      "source": "Anthropic Claude Code 发布记录",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "2026-12-15-qwen-code-0-30-3",
+      "date": "2026-12-15",
+      "title": "Qwen Code 0.30.3 新增会话内 PR 操作",
+      "summary": "正式版支持在会话的 PR 卡片更新分支、解除要求更改状态及按单个 PR 刷新。部分提供方因重复工具调用拒绝请求时，会压缩一次上下文并重试。ACP 将 hook 的系统消息单独发送。",
+      "category": "tool-update",
+      "vendor": "Qwen",
+      "source": "Qwen Code 官方发布记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3",
+      "checkedAt": "2026-12-17"
+    },
+    {
       "id": "2026-12-15-copilot-agent-merge-cloud",
       "date": "2026-12-15",
       "title": "云端 Agent Merge 可自动处理审查意见",
@@ -303,6 +399,17 @@
       "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-01-amazon-ergo-1-0",
+      "date": "2026-12-01",
+      "title": "Amazon 发布面向软件工程的 Ergo‑1.0 开放权重",
+      "summary": "Amazon 12 月 1 日发布 Ergo‑1.0。Bedrock 提供托管 Responses API；Hugging Face 提供自托管权重。模型卡列出 1.1 万亿参数、每 Token 激活 550 亿，最长上下文 100 万 Token，面向长程编程任务和代理工作流。",
+      "category": "model-release",
+      "vendor": "Amazon",
+      "source": "Amazon Bedrock 官方模型卡",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "checkedAt": "2026-12-17"
     },
     {
       "id": "2026-12-01-copilot-org-model-rules",
