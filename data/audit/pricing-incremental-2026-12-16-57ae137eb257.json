@@ -1,0 +1,262 @@
+{
+  "checkedAt": "2026-12-16",
+  "incremental": true,
+  "totals": {
+    "plans": 277,
+    "api": 52,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "codearts-personal-20261216",
+      "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+      "evidence": "个人体验、轻享、畅享、优享、尊享五档的月价依次为 0、39、98、198、898 元，基础积分分别为 0、800、2000、4000、18000，云端 Agent 并发上限为 1、2、5、25、25。签到赠送积分当日有效。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "codearts-enterprise-20261216",
+      "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0030.html",
+      "evidence": "企业专业版每席月付 198 元，1 至 1,000 席。每席含 2,000 积分、10 个并发任务及 2 GB 组织共享空间。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "codearts-announcement-20261216",
+      "url": "https://www.huaweicloud.com/notice/20261120184415441.html",
+      "evidence": "华为云明确原个人标准版、个人高级版到期续费按新版享受权益，原旗舰版已不提供新购，退订后不能重新购买。",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0150",
+      "vendor": "华为云",
+      "name": "CodeArts 代码智能体（原 CodeArts Snap）",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "codearts-personal-20261216"
+      ],
+      "reason": "原个人体验入口现有独立价目表。每月基础积分为零，签到奖励和试用功能不计作固定推理额度。",
+      "old": {
+        "plan": "CodeArts 代码智能体（原 CodeArts Snap）",
+        "priceM": null,
+        "seat": true,
+        "quota": "限时免费体验（限个人认证用户）",
+        "models": "盘古系列",
+        "tools": "CodeArts 研发平台集成",
+        "note": "独立定价页已下线（404）；CodeArts 套餐（基础 ¥60 / 专业 ¥200 / 企业 ¥600/人/月）为 DevOps 全套服务价",
+        "freeCodingEntry": null,
+        "includedModelQuota": null,
+        "url": "https://www.huaweicloud.com/product/codearts.html"
+      },
+      "patch": {
+        "plan": "CodeArts 个人体验版",
+        "priceM": 0,
+        "seat": false,
+        "quota": "每月基础积分为 0。云端 Agent 并发 1 个，会话并发 3 个。部分定时和扩展功能可试用 14 天。",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "note": "体验版不能购买个人积分包。签到赠送积分当日有效，活动截至 2026-12-31，未承诺每月免费模型用量。",
+        "freeCodingEntry": false,
+        "includedModelQuota": false,
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      },
+      "current": {
+        "vendor": "华为云",
+        "plan": "CodeArts 个人体验版",
+        "priceM": 0,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0278",
+      "vendor": "华为云",
+      "name": "CodeArts 个人轻享版",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "codearts-personal-20261216"
+      ],
+      "reason": "按个人版规格表核对单月标价、套餐积分和云端并发，排除活动福利积分。",
+      "new": {
+        "id": "plan-0278",
+        "vendor": "华为云",
+        "cat": "cloud",
+        "region": "cn",
+        "cur": "CNY",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "priceY": null,
+        "plan": "CodeArts 个人轻享版",
+        "priceM": 39,
+        "quota": "每月 800 基础积分，云端 Agent 并发 2 个，会话并发 5 个。",
+        "note": "每日赠送积分仅当日有效，个人积分包另购。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "华为云",
+        "plan": "CodeArts 个人轻享版",
+        "priceM": 39,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0279",
+      "vendor": "华为云",
+      "name": "CodeArts 个人畅享版",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "codearts-personal-20261216",
+        "codearts-announcement-20261216"
+      ],
+      "reason": "按个人版规格表核对单月标价、套餐积分和云端并发，排除活动福利积分。",
+      "new": {
+        "id": "plan-0279",
+        "vendor": "华为云",
+        "cat": "cloud",
+        "region": "cn",
+        "cur": "CNY",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "priceY": null,
+        "plan": "CodeArts 个人畅享版",
+        "priceM": 98,
+        "quota": "每月 2,000 基础积分，云端 Agent 并发 5 个，会话并发 5 个。",
+        "note": "每日赠送积分仅当日有效，个人积分包另购。原个人标准版到期续费后按新版权益执行。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "华为云",
+        "plan": "CodeArts 个人畅享版",
+        "priceM": 98,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0280",
+      "vendor": "华为云",
+      "name": "CodeArts 个人优享版",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "codearts-personal-20261216",
+        "codearts-announcement-20261216"
+      ],
+      "reason": "按个人版规格表核对单月标价、套餐积分和云端并发，排除活动福利积分。",
+      "new": {
+        "id": "plan-0280",
+        "vendor": "华为云",
+        "cat": "cloud",
+        "region": "cn",
+        "cur": "CNY",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "priceY": null,
+        "plan": "CodeArts 个人优享版",
+        "priceM": 198,
+        "quota": "每月 4,000 基础积分，云端 Agent 并发 25 个，会话并发 25 个。",
+        "note": "每日赠送积分仅当日有效，个人积分包另购。原个人高级版到期续费后按新版权益执行。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "华为云",
+        "plan": "CodeArts 个人优享版",
+        "priceM": 198,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0281",
+      "vendor": "华为云",
+      "name": "CodeArts 个人尊享版",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "codearts-personal-20261216"
+      ],
+      "reason": "按个人版规格表核对单月标价、套餐积分和云端并发，排除活动福利积分。",
+      "new": {
+        "id": "plan-0281",
+        "vendor": "华为云",
+        "cat": "cloud",
+        "region": "cn",
+        "cur": "CNY",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "priceY": null,
+        "plan": "CodeArts 个人尊享版",
+        "priceM": 898,
+        "quota": "每月 18,000 基础积分，云端 Agent 并发 25 个，会话并发 25 个。",
+        "note": "每日赠送积分仅当日有效，个人积分包另购。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "华为云",
+        "plan": "CodeArts 个人尊享版",
+        "priceM": 898,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0282",
+      "vendor": "华为云",
+      "name": "CodeArts 企业专业版",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "codearts-enterprise-20261216"
+      ],
+      "reason": "按企业专业版单席月费、积分及并发计。",
+      "new": {
+        "id": "plan-0282",
+        "vendor": "华为云",
+        "cat": "team",
+        "region": "cn",
+        "cur": "CNY",
+        "seat": true,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0030.html",
+        "priceY": null,
+        "plan": "CodeArts 企业专业版",
+        "priceM": 198,
+        "quota": "每席 2,000 积分，云端 Agent 并发 10 个。知识空间每席 2 GB，按组织共享。",
+        "note": "1 至 1,000 席，企业积分包另购。个人活动赠额不计入基础权益。"
+      },
+      "patch": {},
+      "current": {
+        "vendor": "华为云",
+        "plan": "CodeArts 企业专业版",
+        "priceM": 198,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "sources": [
+    {
+      "id": "trae-intl-20261216",
+      "url": "https://www.trae.ai/pricing",
+      "evidence": "官网未登录访问，切换 Monthly 与 Yearly 后对照同页 sellable_product_list 的 7 个商品。Free 为 0 美元。Pro、Pro+、Ultra 连续包月依次为 20、60、200 美元，年付折月为 16.67、50、166.67 美元。未公开精确年付合计或单月单次购买价。月用量分别为 20、60、200 美元，云端并发上限分别为 10、15、20。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "amp-tiers-20261216",
+      "url": "https://ampcode.com/pricing",
+      "evidence": "依次选择 Megawatt 20、50、100 和 Gigawatt，月价和所含 Amp credits 均为 20、50、100、200 美元。每月托管 Orb 分钟数分别为 45,000、112,500、225,000、480,000，自托管免费。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "qianfan-prices-20261216",
+      "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "evidence": "套餐定价表按月列明 Mini 9.9、Lite 39、Standard 100、Pro 200、Max 600 元。积分制每月分别为 1,400、11,500、22,000、45,000、165,000 积分。双十二首购、续费和赠额另列，不能覆盖常规月费。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "bolt-year-20261216",
+      "url": "https://bolt.new/pricing",
+      "evidence": "按月和按年切换后核对起步档。Pro 月付 25 美元，年付 216 美元。Teams 每个付费席位月付 30 美元，年付 324 美元。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "devin-team-20261216",
+      "url": "https://docs.devin.ai/admin/billing/self-serve.md",
+      "evidence": "自助版 Teams 为每个团队每月 80 美元预付共享额度，覆盖云端、CLI 与 Desktop，允许管理员追加购买。不按成员数乘算月费，未找到旧版 full seat 的单人续费依据。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "aliyun-team-20261216",
+      "url": "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md",
+      "evidence": "团队版按席位每月计费。标准、高级、尊享分别为 150、550、1,298 元，分别含 25,000、100,000、250,000 Credits。加油包另购，按团队跨席位共享。",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0266",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Free",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "trae-intl-20261216"
+      ],
+      "reason": "核对免费档补全次数、云端并发和一次性用量。",
+      "new": {
+        "id": "plan-0266",
+        "vendor": "字节跳动 Trae（国际版）",
+        "cat": "tool",
+        "region": "intl",
+        "cur": "USD",
+        "seat": false,
+        "tools": "Trae IDE（TraeCode）、TraeWork",
+        "models": "仅 Auto 模式",
+        "url": "https://www.trae.ai/pricing",
+        "priceY": 0,
+        "plan": "Trae Free",
+        "priceM": 0,
+        "quota": "一次性试用额度，不按月重置。每月 5,000 次自动补全，最多并发 2 个云端任务。",
+        "note": "限标准队列，不能指定付费档模型。"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0197",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "trae-intl-20261216"
+      ],
+      "reason": "新版商品清单确认自动续费月价与年付折月价，撤下无现行证据的 $15 单买价。",
+      "old": {
+        "priceM": 10,
+        "autoRenewMonthly": 10,
+        "priceY": 7.5,
+        "quota": "2026-04 起改为 usage 额度制（社区反映约等值 $20 的 Basic 额度）",
+        "models": "Claude、GPT 系列等海外模型",
+        "note": "官网连续包月 $10/月，单月一次购买 $15，年付 $7.5/月；部分用户可有 Pro 试用，试用不作为续费金额。",
+        "singleMonthPrice": 15
+      },
+      "patch": {
+        "priceM": 20,
+        "autoRenewMonthly": 20,
+        "priceY": 16.67,
+        "quota": "每月含 $20 基础用量，自动补全不限次，最多并发 10 个云端任务。",
+        "models": "Auto 及当前套餐可用模型，官网未逐一列明版本。",
+        "note": "连续包月自动续费。年付按官网折月价展示，全年实付未单列。",
+        "singleMonthPrice": null
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0267",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Pro+",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "trae-intl-20261216"
+      ],
+      "reason": "按当前月付及年付商品分别核对额度与价格。",
+      "new": {
+        "id": "plan-0267",
+        "vendor": "字节跳动 Trae（国际版）",
+        "cat": "tool",
+        "region": "intl",
+        "cur": "USD",
+        "seat": false,
+        "tools": "Trae IDE（TraeCode）、TraeWork",
+        "models": "Auto 及当前套餐可用模型，官网未逐一列明版本。",
+        "url": "https://www.trae.ai/pricing",
+        "priceY": 50,
+        "plan": "Trae Pro+",
+        "priceM": 60,
+        "autoRenewMonthly": 60,
+        "quota": "每月含 $60 基础用量，自动补全不限次，最多并发 15 个云端任务。",
+        "note": "连续包月自动续费。年付按官网折月价展示，全年实付未单列。"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0268",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Ultra",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "trae-intl-20261216"
+      ],
+      "reason": "按当前月付及年付商品分别核对额度与价格。",
+      "new": {
+        "id": "plan-0268",
+        "vendor": "字节跳动 Trae（国际版）",
+        "cat": "tool",
+        "region": "intl",
+        "cur": "USD",
+        "seat": false,
+        "tools": "Trae IDE（TraeCode）、TraeWork",
+        "models": "Auto 及当前套餐可用模型，官网未逐一列明版本。",
+        "url": "https://www.trae.ai/pricing",
+        "priceY": 166.67,
+        "plan": "Trae Ultra",
+        "priceM": 200,
+        "autoRenewMonthly": 200,
+        "quota": "每月含 $200 基础用量，自动补全不限次，最多并发 20 个云端任务。",
+        "note": "连续包月自动续费。年付按官网折月价展示，全年实付未单列。含新模型抢先体验。"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0269",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt 50）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "amp-tiers-20261216"
+      ],
+      "reason": "切换个人订阅选项后核对月价、托管时长和模型额度。",
+      "new": {
+        "id": "plan-0269",
+        "vendor": "Sourcegraph Amp",
+        "cat": "tool",
+        "region": "intl",
+        "cur": "USD",
+        "seat": false,
+        "tools": "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
+        "models": "Amp 可用模型，具体版本随模型选择器调整。",
+        "url": "https://ampcode.com/pricing",
+        "priceY": null,
+        "plan": "Individual（Megawatt 50）",
+        "priceM": 50,
+        "quota": "每月含 $50 Amp credits 和 112,500 分钟托管 Orb。自托管 Orb 与 runner 免费。",
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0270",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt 100）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "amp-tiers-20261216"
+      ],
+      "reason": "切换个人订阅选项后核对月价、托管时长和模型额度。",
+      "new": {
+        "id": "plan-0270",
+        "vendor": "Sourcegraph Amp",
+        "cat": "tool",
+        "region": "intl",
+        "cur": "USD",
+        "seat": false,
+        "tools": "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
+        "models": "Amp 可用模型，具体版本随模型选择器调整。",
+        "url": "https://ampcode.com/pricing",
+        "priceY": null,
+        "plan": "Individual（Megawatt 100）",
+        "priceM": 100,
+        "quota": "每月含 $100 Amp credits 和 225,000 分钟托管 Orb。自托管 Orb 与 runner 免费。",
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0271",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Gigawatt）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "amp-tiers-20261216"
+      ],
+      "reason": "切换个人订阅选项后核对月价、托管时长和模型额度。",
+      "new": {
+        "id": "plan-0271",
+        "vendor": "Sourcegraph Amp",
+        "cat": "tool",
+        "region": "intl",
+        "cur": "USD",
+        "seat": false,
+        "tools": "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
+        "models": "Amp 可用模型，具体版本随模型选择器调整。",
+        "url": "https://ampcode.com/pricing",
+        "priceY": null,
+        "plan": "Individual（Gigawatt）",
+        "priceM": 200,
+        "quota": "每月含 $200 Amp credits 和 480,000 分钟托管 Orb。自托管 Orb 与 runner 免费。",
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0179",
+      "vendor": "百度千帆",
+      "name": "Token Plan Lite",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "qianfan-prices-20261216"
+      ],
+      "reason": "按常规定价表核对月价与积分，首购和老客活动价单列。",
+      "old": {
+        "priceM": 40,
+        "quota": "11,500 积分/月（当前活动表，含加赠，结束后待核）",
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。"
+      },
+      "patch": {
+        "priceM": 39,
+        "quota": "11,500 积分/月，或 Token 制每月 4,200 万 Tokens。",
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0180",
+      "vendor": "百度千帆",
+      "name": "Token Plan Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "qianfan-prices-20261216"
+      ],
+      "reason": "按常规定价表核对月价与积分，首购和老客活动价单列。",
+      "old": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。"
+      },
+      "patch": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0181",
+      "vendor": "百度千帆",
+      "name": "Token Plan Max",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "qianfan-prices-20261216"
+      ],
+      "reason": "按常规定价表核对月价与积分，首购和老客活动价单列。",
+      "old": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。"
+      },
+      "patch": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0272",
+      "vendor": "百度千帆",
+      "name": "Token Plan Standard",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "qianfan-prices-20261216"
+      ],
+      "reason": "新增的积分制档位有独立定价，保留新老用户活动条件。",
+      "new": {
+        "id": "plan-0272",
+        "vendor": "百度千帆",
+        "cat": "cloud",
+        "region": "cn",
+        "cur": "CNY",
+        "seat": false,
+        "tools": "Cursor、Windsurf、Cline 等；兼容 OpenAI 与 Anthropic 协议",
+        "models": "GLM、DeepSeek、Kimi 等主流国产模型（页面未列完整模型 ID）",
+        "url": "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html",
+        "priceY": null,
+        "plan": "Token Plan Standard",
+        "priceM": 100,
+        "quota": "每月 22,000 积分，仅提供积分制。",
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥49.9，首月加赠 1,760 积分。套餐失效时间早于 2027-12-31 23:59 的老客活动续费 ¥69.9。仅限交互式编程和智能体工具。"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0138",
+      "vendor": "Bolt.new",
+      "name": "Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "bolt-year-20261216"
+      ],
+      "reason": "按年付卡片展示的整年金额替代折月估算。",
+      "old": {
+        "annualTotal": null
+      },
+      "patch": {
+        "annualTotal": 216
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0139",
+      "vendor": "Bolt.new",
+      "name": "Teams",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "bolt-year-20261216"
+      ],
+      "reason": "按年付卡片展示的整年金额替代折月估算。",
+      "old": {
+        "annualTotal": null
+      },
+      "patch": {
+        "annualTotal": 324
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0107",
+      "vendor": "Cognition Devin Desktop（原 Windsurf）",
+      "name": "Teams（full seat）",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "devin-team-20261216"
+      ],
+      "reason": "旧 full seat 价格仍未获确认，补充当前团队口径。",
+      "old": {
+        "note": "$80/月底价：也可用 flex seat（免费）+ 共享按需 credits 组合"
+      },
+      "entitlementsOnly": true,
+      "patch": {
+        "note": "旧版单席价格待核实。当前自助 Teams 每个团队每月 $80 共享预付额度，不等于每席 $40。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0273",
+      "vendor": "Cognition Devin（云 agent）",
+      "name": "Teams（团队共享）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "devin-team-20261216"
+      ],
+      "reason": "核实整队月费及共享方式，保留旧版单席记录。",
+      "new": {
+        "id": "plan-0273",
+        "vendor": "Cognition Devin（云 agent）",
+        "cat": "team",
+        "region": "intl",
+        "cur": "USD",
+        "seat": false,
+        "tools": "Devin 云端、Devin CLI、Devin Desktop",
+        "models": "按 Devin 可用模型计费，未承诺固定版本。",
+        "url": "https://docs.devin.ai/admin/billing/self-serve.md",
+        "priceY": null,
+        "plan": "Teams（团队共享）",
+        "priceM": 80,
+        "quota": "每个团队每月预付 $80，计入全队共享的按量额度。管理员可追加购买。",
+        "note": "按团队整体收费，仅提供月付。管理员可以设置成员用量上限。",
+        "quotaSharing": "shared"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0274",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（高级座席）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "aliyun-team-20261216"
+      ],
+      "reason": "核对团队席位月费和每席额度，额外加油包单独计费。",
+      "new": {
+        "id": "plan-0274",
+        "vendor": "阿里云百炼",
+        "cat": "cloud",
+        "region": "cn",
+        "cur": "CNY",
+        "seat": true,
+        "tools": "Qwen Code、Claude Code、Qoder、OpenClaw 等。",
+        "models": "Auto、Qwen4-Max、DeepSeek-V4.1-Flash 等，具体范围以团队版列表为准。",
+        "url": "https://help.aliyun.com/zh/model-studio/token-plan-overview",
+        "priceY": null,
+        "plan": "Token Plan 团队版（高级座席）",
+        "priceM": 550,
+        "quota": "每席每月 100,000 Credits。",
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0275",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（尊享座席）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "aliyun-team-20261216"
+      ],
+      "reason": "核对团队席位月费和每席额度，额外加油包单独计费。",
+      "new": {
+        "id": "plan-0275",
+        "vendor": "阿里云百炼",
+        "cat": "cloud",
+        "region": "cn",
+        "cur": "CNY",
+        "seat": true,
+        "tools": "Qwen Code、Claude Code、Qoder、OpenClaw 等。",
+        "models": "Auto、Qwen4-Max、DeepSeek-V4.1-Flash 等，具体范围以团队版列表为准。",
+        "url": "https://help.aliyun.com/zh/model-studio/token-plan-overview",
+        "priceY": null,
+        "plan": "Token Plan 团队版（尊享座席）",
+        "priceM": 1298,
+        "quota": "每席每月 250,000 Credits。",
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。"
+      },
+      "patch": {}
+    }
+  ]
+}

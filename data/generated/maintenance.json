@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-16",
-  "checkedThrough": "2026-12-15",
+  "checkedThrough": "2026-12-16",
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "77954428370ffb0efa86243d88c7dc5bf5f90232d1bd5891e86c44a98632d88e",
-    "history": "456ea4f4a47df053f3162583d8f0315ce0a233329848aa8c20f749e8c49466af",
-    "calendar": "c375d37eb344cb4d48c3508b073f73e0010ae91afec8e0de1d39e60bcf121423"
+    "data": "c3b083348230bff8ef9b019fcce6d46ec5f18930b121dbc110ab4e79186eecb3",
+    "history": "d28a5a1dccd1dde3aa1b3200c3aed64b848828d0792ac0f7941bcb4a5eccd3d1",
+    "calendar": "46577f4fe5de067eb46c2dbd9aab5c2719add72598019e65011bcd12556340f0"
   },
   "summary": {
-    "total": 322,
-    "verified": 280,
-    "unverified": 24,
-    "stale": 254
+    "total": 339,
+    "verified": 295,
+    "unverified": 26,
+    "stale": 246
   },
   "records": [
     {
@@ -379,6 +379,32 @@
         "https://one.google.com/about/plans?gl=US&hl=en"
       ],
       "ageDays": 3,
+      "stale": false
+    },
+    {
+      "id": "plan-0276",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Team Standard",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://antigravity.google/pricing/"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0277",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Team Premium",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://antigravity.google/pricing/"
+      ],
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -1803,6 +1829,19 @@
       "stale": true
     },
     {
+      "id": "plan-0273",
+      "kind": "plan",
+      "vendor": "Cognition Devin（云 agent）",
+      "name": "Teams（团队共享）",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.devin.ai/admin/billing/self-serve.md"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
       "id": "plan-0112",
       "kind": "plan",
       "vendor": "Zed",
@@ -1911,14 +1950,15 @@
       "id": "plan-0120",
       "kind": "plan",
       "vendor": "Roo Code（Roomote）",
-      "name": "自托管（≤10 用户）",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "name": "自托管（开源版）",
+      "checkedAt": "2026-12-16",
+      "status": "changed",
       "sourceUrls": [
+        "https://github.com/RooCodeInc/Roomote/releases/tag/v1.22.0",
         "https://roomote.dev/"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0121",
@@ -1926,7 +1966,7 @@
       "vendor": "Roo Code（Roomote）",
       "name": "Roomote ≤10 users",
       "checkedAt": "2026-10-04",
-      "status": "verified",
+      "status": "unverified",
       "sourceUrls": [
         "https://roomote.dev/"
       ],
@@ -1939,7 +1979,7 @@
       "vendor": "Roo Code（Roomote）",
       "name": "Roomote 11–50 users",
       "checkedAt": "2026-10-04",
-      "status": "verified",
+      "status": "unverified",
       "sourceUrls": [
         "https://roomote.dev/"
       ],
@@ -1952,7 +1992,7 @@
       "vendor": "Roo Code（Roomote）",
       "name": "Roomote 51–100 users",
       "checkedAt": "2026-10-04",
-      "status": "verified",
+      "status": "unverified",
       "sourceUrls": [
         "https://roomote.dev/"
       ],
@@ -2009,6 +2049,45 @@
         "https://ampcode.com/pricing"
       ],
       "ageDays": 10,
+      "stale": false
+    },
+    {
+      "id": "plan-0269",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt 50）",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://ampcode.com/pricing"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0270",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt 100）",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://ampcode.com/pricing"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0271",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Gigawatt）",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://ampcode.com/pricing"
+      ],
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -2150,26 +2229,26 @@
       "kind": "plan",
       "vendor": "Bolt.new",
       "name": "Pro",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-16",
       "status": "changed",
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0139",
       "kind": "plan",
       "vendor": "Bolt.new",
       "name": "Teams",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-16",
       "status": "changed",
       "sourceUrls": [
         "https://bolt.new/pricing"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0140",
@@ -2307,14 +2386,81 @@
       "id": "plan-0150",
       "kind": "plan",
       "vendor": "华为云",
-      "name": "CodeArts 代码智能体（原 CodeArts Snap）",
-      "checkedAt": "2026-10-04",
-      "status": "unverified",
+      "name": "CodeArts 个人体验版",
+      "checkedAt": "2026-12-16",
+      "status": "changed",
       "sourceUrls": [
-        "https://www.huaweicloud.com/product/codearts.html"
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0278",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人轻享版",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0279",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人畅享版",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "https://www.huaweicloud.com/notice/20261120184415441.html"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0280",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人优享版",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "https://www.huaweicloud.com/notice/20261120184415441.html"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0281",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人尊享版",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0282",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 企业专业版",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0030.html"
+      ],
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0151",
@@ -2758,39 +2904,52 @@
       "kind": "plan",
       "vendor": "百度千帆",
       "name": "Token Plan Lite",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "status": "changed",
       "sourceUrls": [
-        "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0180",
       "kind": "plan",
       "vendor": "百度千帆",
       "name": "Token Plan Pro",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "status": "changed",
       "sourceUrls": [
-        "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0181",
       "kind": "plan",
       "vendor": "百度千帆",
       "name": "Token Plan Max",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-16",
+      "status": "changed",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0272",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Standard",
+      "checkedAt": "2026-12-16",
       "status": "verified",
       "sourceUrls": [
-        "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0182",
@@ -2992,13 +3151,52 @@
       "kind": "plan",
       "vendor": "字节跳动 Trae（国际版）",
       "name": "Trae Pro",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-16",
       "status": "changed",
       "sourceUrls": [
         "https://www.trae.ai/pricing"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0266",
+      "kind": "plan",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Free",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://www.trae.ai/pricing"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0267",
+      "kind": "plan",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Pro+",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://www.trae.ai/pricing"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0268",
+      "kind": "plan",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Ultra",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://www.trae.ai/pricing"
+      ],
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0198",
@@ -3226,6 +3424,32 @@
       ],
       "ageDays": 73,
       "stale": true
+    },
+    {
+      "id": "plan-0274",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（高级座席）",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0275",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（尊享座席）",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md"
+      ],
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0210",
@@ -4470,12 +4694,31 @@
       "planIds": [
         "plan-0179",
         "plan-0180",
-        "plan-0181"
+        "plan-0181",
+        "plan-0272"
       ],
       "reviewOn": "2026-12-22",
       "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
       "note": "核对积分制续费、首月赠额和常规价格，保留活动限制。",
       "daysUntil": 6,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "codearts-personal-checkin",
+      "title": "复核华为云码道个人订阅签到积分",
+      "vendor": "华为云",
+      "planIds": [
+        "plan-0150",
+        "plan-0278",
+        "plan-0279",
+        "plan-0280",
+        "plan-0281"
+      ],
+      "reviewOn": "2027-01-01",
+      "source": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+      "note": "核对签到活动是否续期，活动赠额与每月基础积分分开。",
+      "daysUntil": 16,
       "overdue": false,
       "due": false
     },
@@ -4497,7 +4740,9 @@
         "plan-0243",
         "plan-0244",
         "plan-0245",
-        "plan-0246"
+        "plan-0246",
+        "plan-0276",
+        "plan-0277"
       ],
       "daysUntil": 16,
       "overdue": false,
@@ -4555,6 +4800,1218 @@
     }
   ],
   "changes": [
+    {
+      "changeId": "change-11b9cd6942256ad23a7a8448",
+      "id": "plan-0122",
+      "kind": "plan",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote 11–50 users",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://github.com/RooCodeInc/Roomote/releases/tag/v1.22.0",
+        "https://roomote.dev/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": ""
+      },
+      "after": {
+        "note": "原 Cloud 团队档，当前价格和试用条件待核。1.22.0 起自托管版已取消 10 人上限，托管与推理另计。"
+      },
+      "plan": "Roomote 11–50 users"
+    },
+    {
+      "changeId": "change-213efe53fc384a68dc710e69",
+      "id": "plan-0107",
+      "kind": "plan",
+      "vendor": "Cognition Devin Desktop（原 Windsurf）",
+      "name": "Teams（full seat）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://docs.devin.ai/admin/billing/self-serve.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "$80/月底价：也可用 flex seat（免费）+ 共享按需 credits 组合"
+      },
+      "after": {
+        "note": "旧版单席价格待核实。当前自助 Teams 每个团队每月 $80 共享预付额度，不等于每席 $40。"
+      },
+      "plan": "Teams（full seat）"
+    },
+    {
+      "changeId": "change-22bfbf1b52cb13f8391073c5",
+      "id": "plan-0272",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Standard",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "GLM、DeepSeek、Kimi 等主流国产模型（页面未列完整模型 ID）",
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥49.9，首月加赠 1,760 积分。套餐失效时间早于 2027-12-31 23:59 的老客活动续费 ¥69.9。仅限交互式编程和智能体工具。",
+        "plan": "Token Plan Standard",
+        "priceM": 100,
+        "quota": "每月 22,000 积分，仅提供积分制。",
+        "region": "cn",
+        "seat": false,
+        "tools": "Cursor、Windsurf、Cline 等；兼容 OpenAI 与 Anthropic 协议",
+        "url": "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
+      },
+      "plan": "Token Plan Standard"
+    },
+    {
+      "changeId": "change-2ea68bacda12eccf3783b32e",
+      "id": "plan-0180",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Pro",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。"
+      },
+      "after": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。"
+      },
+      "plan": "Token Plan Pro"
+    },
+    {
+      "changeId": "change-327c96e710be93d1443bbdcc",
+      "id": "plan-0275",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（尊享座席）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "Auto、Qwen4-Max、DeepSeek-V4.1-Flash 等，具体范围以团队版列表为准。",
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。",
+        "plan": "Token Plan 团队版（尊享座席）",
+        "priceM": 1298,
+        "quota": "每席每月 250,000 Credits。",
+        "region": "cn",
+        "seat": true,
+        "tools": "Qwen Code、Claude Code、Qoder、OpenClaw 等。",
+        "url": "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+      },
+      "plan": "Token Plan 团队版（尊享座席）"
+    },
+    {
+      "changeId": "change-3b04a59c65ba5e89404eb10b",
+      "id": "plan-0282",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 企业专业版",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0030.html"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "team",
+        "cur": "CNY",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "note": "1 至 1,000 席，企业积分包另购。个人活动赠额不计入基础权益。",
+        "plan": "CodeArts 企业专业版",
+        "priceM": 198,
+        "quota": "每席 2,000 积分，云端 Agent 并发 10 个。知识空间每席 2 GB，按组织共享。",
+        "region": "cn",
+        "seat": true,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0030.html"
+      },
+      "plan": "CodeArts 企业专业版"
+    },
+    {
+      "changeId": "change-40d9530834cf3c311ac3bdc7",
+      "id": "plan-0278",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人轻享版",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "note": "每日赠送积分仅当日有效，个人积分包另购。",
+        "plan": "CodeArts 个人轻享版",
+        "priceM": 39,
+        "quota": "每月 800 基础积分，云端 Agent 并发 2 个，会话并发 5 个。",
+        "region": "cn",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      },
+      "plan": "CodeArts 个人轻享版"
+    },
+    {
+      "changeId": "change-53505dee53bb5779aaa456d0",
+      "id": "plan-0270",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt 100）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ampcode.com/pricing"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "tool",
+        "cur": "USD",
+        "models": "Amp 可用模型，具体版本随模型选择器调整。",
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。",
+        "plan": "Individual（Megawatt 100）",
+        "priceM": 100,
+        "quota": "每月含 $100 Amp credits 和 225,000 分钟托管 Orb。自托管 Orb 与 runner 免费。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
+        "url": "https://ampcode.com/pricing"
+      },
+      "plan": "Individual（Megawatt 100）"
+    },
+    {
+      "changeId": "change-56062763cd36d57b6e564a27",
+      "id": "plan-0123",
+      "kind": "plan",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote 51–100 users",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://github.com/RooCodeInc/Roomote/releases/tag/v1.22.0",
+        "https://roomote.dev/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": ">100 用户另询"
+      },
+      "after": {
+        "note": "原 Cloud 团队档，当前价格和试用条件待核。1.22.0 起自托管版已取消 10 人上限，托管与推理另计。"
+      },
+      "plan": "Roomote 51–100 users"
+    },
+    {
+      "changeId": "change-68235950861382197429c1a7",
+      "id": "plan-0138",
+      "kind": "plan",
+      "vendor": "Bolt.new",
+      "name": "Pro",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://bolt.new/pricing"
+      ],
+      "fields": [
+        "annualTotal"
+      ],
+      "before": {
+        "annualTotal": null
+      },
+      "after": {
+        "annualTotal": 216
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-6b611e9b648d7373c53dc1b1",
+      "id": "plan-0281",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人尊享版",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "note": "每日赠送积分仅当日有效，个人积分包另购。",
+        "plan": "CodeArts 个人尊享版",
+        "priceM": 898,
+        "quota": "每月 18,000 基础积分，云端 Agent 并发 25 个，会话并发 25 个。",
+        "region": "cn",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      },
+      "plan": "CodeArts 个人尊享版"
+    },
+    {
+      "changeId": "change-6fbb3fa3c86fb8121e616082",
+      "id": "plan-0120",
+      "kind": "plan",
+      "vendor": "Roo Code（Roomote）",
+      "name": "自托管（开源版）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://github.com/RooCodeInc/Roomote/releases/tag/v1.22.0",
+        "https://roomote.dev/"
+      ],
+      "fields": [
+        "note",
+        "plan",
+        "quota"
+      ],
+      "before": {
+        "note": "Roo Code 扩展的后继产品。Cloud 为 7 天试用后付费；自托管 ≤10 用户不需要许可证",
+        "plan": "自托管（≤10 用户）",
+        "quota": "自托管免费，最多 10 个注册用户；推理需自备模型 Key"
+      },
+      "after": {
+        "note": "Apache 2.0。自行承担托管、沙箱和模型推理费用，也可使用受支持的已有模型订阅。",
+        "plan": "自托管（开源版）",
+        "quota": "自托管软件免费。1.22.0 起取消 10 人上限，无需许可证密钥。"
+      },
+      "plan": "自托管（开源版）"
+    },
+    {
+      "changeId": "change-75bf719960e1be8cedee1a6e",
+      "id": "plan-0273",
+      "kind": "plan",
+      "vendor": "Cognition Devin（云 agent）",
+      "name": "Teams（团队共享）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://docs.devin.ai/admin/billing/self-serve.md"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "team",
+        "cur": "USD",
+        "models": "按 Devin 可用模型计费，未承诺固定版本。",
+        "note": "按团队整体收费，仅提供月付。管理员可以设置成员用量上限。",
+        "plan": "Teams（团队共享）",
+        "priceM": 80,
+        "quota": "每个团队每月预付 $80，计入全队共享的按量额度。管理员可追加购买。",
+        "quotaSharing": "shared",
+        "region": "intl",
+        "seat": false,
+        "tools": "Devin 云端、Devin CLI、Devin Desktop",
+        "url": "https://docs.devin.ai/admin/billing/self-serve.md"
+      },
+      "plan": "Teams（团队共享）"
+    },
+    {
+      "changeId": "change-7858ca53712daea705046e63",
+      "id": "plan-0277",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Team Premium",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://antigravity.google/pricing/"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "team",
+        "cur": "USD",
+        "models": "Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Orchestrator。合作模型按量另付。",
+        "note": "最多 200 席，分批开放。年付折月为起价。合作模型默认关闭，须管理员开启并预付费，试用期不可用。",
+        "ownClient": true,
+        "plan": "Gemini Team Premium",
+        "priceM": 125,
+        "priceY": 100,
+        "quota": "按人限额，官方标为 Standard 的 5 倍。未公布固定请求数。",
+        "region": "intl",
+        "seat": true,
+        "tools": "Google Antigravity",
+        "url": "https://antigravity.google/pricing/"
+      },
+      "plan": "Gemini Team Premium"
+    },
+    {
+      "changeId": "change-7f33c9711fe37678bb43d801",
+      "id": "plan-0121",
+      "kind": "plan",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote ≤10 users",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://github.com/RooCodeInc/Roomote/releases/tag/v1.22.0",
+        "https://roomote.dev/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "Cloud 价。7 天试用、免信用卡；自托管 ≤10 用户免费"
+      },
+      "after": {
+        "note": "原 Cloud 团队档，当前价格和试用条件待核。1.22.0 起自托管版已取消 10 人上限，托管与推理另计。"
+      },
+      "plan": "Roomote ≤10 users"
+    },
+    {
+      "changeId": "change-86d03eb370c062311d5b63ed",
+      "id": "plan-0271",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Gigawatt）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ampcode.com/pricing"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "tool",
+        "cur": "USD",
+        "models": "Amp 可用模型，具体版本随模型选择器调整。",
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。",
+        "plan": "Individual（Gigawatt）",
+        "priceM": 200,
+        "quota": "每月含 $200 Amp credits 和 480,000 分钟托管 Orb。自托管 Orb 与 runner 免费。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
+        "url": "https://ampcode.com/pricing"
+      },
+      "plan": "Individual（Gigawatt）"
+    },
+    {
+      "changeId": "change-89a7d27c6b3409ab04d436c1",
+      "id": "plan-0150",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人体验版",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      ],
+      "fields": [
+        "freeCodingEntry",
+        "includedModelQuota",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "freeCodingEntry": null,
+        "includedModelQuota": null,
+        "models": "盘古系列",
+        "note": "独立定价页已下线（404）；CodeArts 套餐（基础 ¥60 / 专业 ¥200 / 企业 ¥600/人/月）为 DevOps 全套服务价",
+        "plan": "CodeArts 代码智能体（原 CodeArts Snap）",
+        "priceM": null,
+        "quota": "限时免费体验（限个人认证用户）",
+        "seat": true,
+        "tools": "CodeArts 研发平台集成",
+        "url": "https://www.huaweicloud.com/product/codearts.html"
+      },
+      "after": {
+        "freeCodingEntry": false,
+        "includedModelQuota": false,
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "note": "体验版不能购买个人积分包。签到赠送积分当日有效，活动截至 2026-12-31，未承诺每月免费模型用量。",
+        "plan": "CodeArts 个人体验版",
+        "priceM": 0,
+        "quota": "每月基础积分为 0。云端 Agent 并发 1 个，会话并发 3 个。部分定时和扩展功能可试用 14 天。",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      },
+      "plan": "CodeArts 个人体验版"
+    },
+    {
+      "changeId": "change-8a43f32dff4ccce7499bbac1",
+      "id": "plan-0267",
+      "kind": "plan",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Pro+",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://www.trae.ai/pricing"
+      ],
+      "fields": [
+        "autoRenewMonthly",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "autoRenewMonthly": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "autoRenewMonthly": 60,
+        "cat": "tool",
+        "cur": "USD",
+        "models": "Auto 及当前套餐可用模型，官网未逐一列明版本。",
+        "note": "连续包月自动续费。年付按官网折月价展示，全年实付未单列。",
+        "plan": "Trae Pro+",
+        "priceM": 60,
+        "priceY": 50,
+        "quota": "每月含 $60 基础用量，自动补全不限次，最多并发 15 个云端任务。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Trae IDE（TraeCode）、TraeWork",
+        "url": "https://www.trae.ai/pricing"
+      },
+      "plan": "Trae Pro+"
+    },
+    {
+      "changeId": "change-a9f6846718ea1aaa65e43f63",
+      "id": "plan-0139",
+      "kind": "plan",
+      "vendor": "Bolt.new",
+      "name": "Teams",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://bolt.new/pricing"
+      ],
+      "fields": [
+        "annualTotal"
+      ],
+      "before": {
+        "annualTotal": null
+      },
+      "after": {
+        "annualTotal": 324
+      },
+      "plan": "Teams"
+    },
+    {
+      "changeId": "change-c338d65f1833b791ee00544e",
+      "id": "plan-0280",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人优享版",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "https://www.huaweicloud.com/notice/20261120184415441.html"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "note": "每日赠送积分仅当日有效，个人积分包另购。原个人高级版到期续费后按新版权益执行。",
+        "plan": "CodeArts 个人优享版",
+        "priceM": 198,
+        "quota": "每月 4,000 基础积分，云端 Agent 并发 25 个，会话并发 25 个。",
+        "region": "cn",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      },
+      "plan": "CodeArts 个人优享版"
+    },
+    {
+      "changeId": "change-c679ce5d9e2e2abe079f0803",
+      "id": "plan-0179",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Lite",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note",
+        "priceM",
+        "quota"
+      ],
+      "before": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。",
+        "priceM": 40,
+        "quota": "11,500 积分/月（当前活动表，含加赠，结束后待核）"
+      },
+      "after": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。",
+        "priceM": 39,
+        "quota": "11,500 积分/月，或 Token 制每月 4,200 万 Tokens。"
+      },
+      "plan": "Token Plan Lite"
+    },
+    {
+      "changeId": "change-c7ae84bdc1393a9622041dba",
+      "id": "plan-0268",
+      "kind": "plan",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Ultra",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://www.trae.ai/pricing"
+      ],
+      "fields": [
+        "autoRenewMonthly",
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "autoRenewMonthly": null,
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "autoRenewMonthly": 200,
+        "cat": "tool",
+        "cur": "USD",
+        "models": "Auto 及当前套餐可用模型，官网未逐一列明版本。",
+        "note": "连续包月自动续费。年付按官网折月价展示，全年实付未单列。含新模型抢先体验。",
+        "plan": "Trae Ultra",
+        "priceM": 200,
+        "priceY": 166.67,
+        "quota": "每月含 $200 基础用量，自动补全不限次，最多并发 20 个云端任务。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Trae IDE（TraeCode）、TraeWork",
+        "url": "https://www.trae.ai/pricing"
+      },
+      "plan": "Trae Ultra"
+    },
+    {
+      "changeId": "change-ca729a218775ea1dff93ed42",
+      "id": "plan-0276",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Team Standard",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://antigravity.google/pricing/"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "team",
+        "cur": "USD",
+        "models": "Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Orchestrator。合作模型按量另付。",
+        "note": "最多 200 席，分批开放。年付折月为起价。合作模型默认关闭，须管理员开启并预付费，试用期不可用。",
+        "ownClient": true,
+        "plan": "Gemini Team Standard",
+        "priceM": 25,
+        "priceY": 20,
+        "quota": "按人分配用量，未公布固定请求数。",
+        "region": "intl",
+        "seat": true,
+        "tools": "Google Antigravity",
+        "url": "https://antigravity.google/pricing/"
+      },
+      "plan": "Gemini Team Standard"
+    },
+    {
+      "changeId": "change-cb8fab0af6af9e8fd83f71de",
+      "id": "plan-0279",
+      "kind": "plan",
+      "vendor": "华为云",
+      "name": "CodeArts 个人畅享版",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+        "https://www.huaweicloud.com/notice/20261120184415441.html"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "支持主流模型，计费表未逐个列明模型版本。",
+        "note": "每日赠送积分仅当日有效，个人积分包另购。原个人标准版到期续费后按新版权益执行。",
+        "plan": "CodeArts 个人畅享版",
+        "priceM": 98,
+        "quota": "每月 2,000 基础积分，云端 Agent 并发 5 个，会话并发 5 个。",
+        "region": "cn",
+        "seat": false,
+        "tools": "华为云码道 CodeArts 代码智能体、云端 Agent",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
+      },
+      "plan": "CodeArts 个人畅享版"
+    },
+    {
+      "changeId": "change-cbf451954c4b518aab91eed4",
+      "id": "plan-0269",
+      "kind": "plan",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt 50）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ampcode.com/pricing"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "tool",
+        "cur": "USD",
+        "models": "Amp 可用模型，具体版本随模型选择器调整。",
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。",
+        "plan": "Individual（Megawatt 50）",
+        "priceM": 50,
+        "quota": "每月含 $50 Amp credits 和 112,500 分钟托管 Orb。自托管 Orb 与 runner 免费。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Amp Web/macOS/iOS/CLI、orbs/自建 runner；Claude Code 模式（Claude Agent SDK）",
+        "url": "https://ampcode.com/pricing"
+      },
+      "plan": "Individual（Megawatt 50）"
+    },
+    {
+      "changeId": "change-e9c7929dd7d071dd5618169a",
+      "id": "plan-0197",
+      "kind": "plan",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Pro",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://www.trae.ai/pricing"
+      ],
+      "fields": [
+        "autoRenewMonthly",
+        "models",
+        "note",
+        "priceM",
+        "priceY",
+        "quota",
+        "singleMonthPrice"
+      ],
+      "before": {
+        "autoRenewMonthly": 10,
+        "models": "Claude、GPT 系列等海外模型",
+        "note": "官网连续包月 $10/月，单月一次购买 $15，年付 $7.5/月；部分用户可有 Pro 试用，试用不作为续费金额。",
+        "priceM": 10,
+        "priceY": 7.5,
+        "quota": "2026-04 起改为 usage 额度制（社区反映约等值 $20 的 Basic 额度）",
+        "singleMonthPrice": 15
+      },
+      "after": {
+        "autoRenewMonthly": 20,
+        "models": "Auto 及当前套餐可用模型，官网未逐一列明版本。",
+        "note": "连续包月自动续费。年付按官网折月价展示，全年实付未单列。",
+        "priceM": 20,
+        "priceY": 16.67,
+        "quota": "每月含 $20 基础用量，自动补全不限次，最多并发 10 个云端任务。",
+        "singleMonthPrice": null
+      },
+      "plan": "Trae Pro"
+    },
+    {
+      "changeId": "change-ef23988dd292a918dfe11477",
+      "id": "plan-0274",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（高级座席）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview.md"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "cloud",
+        "cur": "CNY",
+        "models": "Auto、Qwen4-Max、DeepSeek-V4.1-Flash 等，具体范围以团队版列表为准。",
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。",
+        "plan": "Token Plan 团队版（高级座席）",
+        "priceM": 550,
+        "quota": "每席每月 100,000 Credits。",
+        "region": "cn",
+        "seat": true,
+        "tools": "Qwen Code、Claude Code、Qoder、OpenClaw 等。",
+        "url": "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+      },
+      "plan": "Token Plan 团队版（高级座席）"
+    },
+    {
+      "changeId": "change-f67466264ec0f593a8ea4540",
+      "id": "plan-0266",
+      "kind": "plan",
+      "vendor": "字节跳动 Trae（国际版）",
+      "name": "Trae Free",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://www.trae.ai/pricing"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null
+      },
+      "after": {
+        "cat": "tool",
+        "cur": "USD",
+        "models": "仅 Auto 模式",
+        "note": "限标准队列，不能指定付费档模型。",
+        "plan": "Trae Free",
+        "priceM": 0,
+        "priceY": 0,
+        "quota": "一次性试用额度，不按月重置。每月 5,000 次自动补全，最多并发 2 个云端任务。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Trae IDE（TraeCode）、TraeWork",
+        "url": "https://www.trae.ai/pricing"
+      },
+      "plan": "Trae Free"
+    },
+    {
+      "changeId": "change-fd54f821becb46e5e5b9e510",
+      "id": "plan-0181",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Max",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。常规月费待复核。"
+      },
+      "after": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。"
+      },
+      "plan": "Token Plan Max"
+    },
     {
       "changeId": "change-3ce10b35ae086f7c1f125f1f",
       "id": "plan-0018",
@@ -16039,7 +17496,7 @@
     {
       "vendor": "Bolt.new",
       "path": "feeds/bolt-new-8d21d8cc.xml",
-      "changes": 2
+      "changes": 4
     },
     {
       "vendor": "Canopy Wave",
@@ -16059,12 +17516,12 @@
     {
       "vendor": "Cognition Devin Desktop（原 Windsurf）",
       "path": "feeds/cognition-devin-desktop-51cb2f99.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "Cognition Devin（云 agent）",
       "path": "feeds/cognition-devin-agent-b620dea1.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "Command Code",
@@ -16109,7 +17566,7 @@
     {
       "vendor": "Google",
       "path": "feeds/google-ce770667.xml",
-      "changes": 40
+      "changes": 42
     },
     {
       "vendor": "HumanLayer",
@@ -16194,12 +17651,12 @@
     {
       "vendor": "Roo Code（Roomote）",
       "path": "feeds/roo-code-roomote-443b4b94.xml",
-      "changes": 0
+      "changes": 4
     },
     {
       "vendor": "Sourcegraph Amp",
       "path": "feeds/sourcegraph-amp-32d9877a.xml",
-      "changes": 7
+      "changes": 10
     },
     {
       "vendor": "Z.ai",
@@ -16229,7 +17686,7 @@
     {
       "vendor": "华为云",
       "path": "feeds/vendor-4f5d0b82.xml",
-      "changes": 0
+      "changes": 6
     },
     {
       "vendor": "字节跳动 Trae（国内版）",
@@ -16239,7 +17696,7 @@
     {
       "vendor": "字节跳动 Trae（国际版）",
       "path": "feeds/trae-f85a0f72.xml",
-      "changes": 1
+      "changes": 5
     },
     {
       "vendor": "小米 MiMo",
@@ -16274,7 +17731,7 @@
     {
       "vendor": "百度千帆",
       "path": "feeds/vendor-6dae25f8.xml",
-      "changes": 4
+      "changes": 8
     },
     {
       "vendor": "百度文心快码 Comate",
@@ -16319,7 +17776,7 @@
     {
       "vendor": "阿里云百炼",
       "path": "feeds/vendor-d747d6f5.xml",
-      "changes": 6
+      "changes": 8
     }
   ]
 }

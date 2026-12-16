@@ -132,6 +132,20 @@ function anthropicApi(md) {
     );
   });
 }
+// AI Studio 同时存在旧版文档标签和新版 Markdown 内嵌表格。只读当前型号的标准费率。
+function googleStandardRows(section) {
+  if (section.includes("<table>")) {
+    const html = one(section, /^Standard\s*<table>([\s\S]*?)<\/table>/m)[1];
+    return [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, row]) =>
+      [...row.matchAll(/<(th|td)>([\s\S]*?)<\/\1>/g)].map(([, , cell]) => cell.trim()),
+    );
+  }
+  const tab = one(section, /\{% tab title="Standard" %\}([\s\S]*?)\{% \/tab %\}/)[1];
+  return one(tab, /\{% table %\}([\s\S]*?)\{% \/table %\}/)[1]
+    .trim().split(/\n\s*---\s*\n/)
+    .map(block => block.trim().split(/^\s*\* /m).slice(1).map(s => s.trim()));
+}
+
 function googleApi(md, now) {
   const date = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Los_Angeles",
@@ -155,33 +169,13 @@ function googleApi(md, now) {
   };
   return ["Carbon", "Hydrogen", "Neon", "Argon"].map((tier) => {
     const name = "Gemini 4 " + tier;
-    const match = one(
-      md,
-      new RegExp(
-        "^## " +
-          name +
-          ' +\\{% id="gemini-4-' +
-          tier.toLowerCase() +
-          '" %\\}([\\s\\S]*?)(?=^## |(?![\\s\\S]))',
-        "m",
-      ),
-    );
-    const section = one(
-      match[1],
-      /\{% tab title="Standard" %\}([\s\S]*?)\{% \/tab %\}/,
-    )[1];
-    const parts = one(section, /\{% table %\}([\s\S]*?)\{% \/table %\}/)[1]
-      .trim()
-      .split(/\n\s*---\s*\n/)
-      .map((block) =>
-        block
-          .trim()
-          .split(/^\s*\* /m)
-          .slice(1)
-          .map((s) => s.trim()),
-      );
+    const slug = "gemini-4-" + tier.toLowerCase();
+    const match = one(md, new RegExp(
+      "^## " + name + ' +(?:\\{% id="' + slug + '" %\\}|\\{#' + slug + '\\})([\\s\\S]*?)(?=^## |(?![\\s\\S]))', "m",
+    ));
+    const parts = googleStandardRows(match[1]);
     if (
-      parts[0].join("|") !== "Feature|Free Tier|Paid Tier, per 1M tokens in USD"
+      parts[0]?.join("|") !== "Feature|Free Tier|Paid Tier, per 1M tokens in USD"
     )
       throw new Error("Google 价格表头有变");
     const cells = [

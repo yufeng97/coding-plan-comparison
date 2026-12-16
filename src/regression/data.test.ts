@@ -245,7 +245,7 @@ test("国家限定档默认不满足，印度明确满足；BYOK不计免费推�
   assert.equal(d.isPurchaseCountryAllowed(start, "in"), true);
   assert.equal(d.isPurchaseCountryAllowed(plan(d, "xAI", "X Subscription Premium"), undefined), true);
   assert.equal(d.hasIncludedModelQuota(plan(d, "Kilo Code", "Free（BYOK/零加价）")), false);
-  for (const [vendor, name] of [["Zed", "Free"], ["Cline", "开源版 + 按量充值"], ["Roo Code（Roomote）", "自托管（≤10 用户）"]]) {
+  for (const [vendor, name] of [["Zed", "Free"], ["Cline", "开源版 + 按量充值"], ["Roo Code（Roomote）", "自托管（开源版）"]]) {
     assert.equal(d.hasIncludedModelQuota(plan(d, vendor, name)), false, vendor);
   }
   assert.equal(d.hasIncludedModelQuota(plan(d, "OpenAI", "ChatGPT Plus")), true);
@@ -420,6 +420,29 @@ test("核查说明改写去掉字段名与「库存」术语，保留真实商�
   for (const row of Object.values(PRICE_CHECKS.rows)) assert.doesNotMatch(displayPriceReason(row.reason), INTERNAL_TEXT_RE);
 });
 
+test("逐档复核分清促销、团队整包、按席位和仅供体验的免费资格", async () => {
+  const d = await load();
+  const byId = (id: string) => { const p = d.PLANS.find(row => row.id === id); assert.ok(p); return p; };
+  assert.equal(byId("plan-0179").priceM, 39);
+  assert.equal(byId("plan-0272").priceM, 100);
+  assert.match(byId("plan-0272").note!, /首购 ¥49\.9/);
+  assert.equal(byId("plan-0273").seat, false);
+  assert.equal(byId("plan-0273").priceM, 80);
+  assert.equal(d.isPriceConfirmed(byId("plan-0107")), false);
+  assert.match(byId("plan-0120").quota, /取消 10 人上限/);
+  for (const id of ["plan-0121", "plan-0122", "plan-0123"]) {
+    assert.equal(d.isPriceConfirmed(byId(id)), false, id);
+    assert.equal(d.priceCheckOf(byId(id))?.checkedAt, "2026-10-04", id);
+  }
+  assert.equal(d.isFreeCodingEntry(byId("plan-0150")), false);
+  assert.equal(d.isFreeCodingEntry(byId("plan-0266")), true);
+  assert.deepEqual(["plan-0278", "plan-0279", "plan-0280", "plan-0281"].map(key => byId(key).priceM), [39, 98, 198, 898]);
+  assert.equal(byId("plan-0282").seat, true);
+  assert.equal(d.isPersonalMonthly(byId("plan-0282")), false);
+  assert.equal(byId("plan-0138").annualTotal, 216);
+  assert.equal(byId("plan-0139").annualTotal, 324);
+});
+
 test("同一订阅的重复条目、售罄预付包与已停止的 Gemini CLI 免费档不再作为可购或免费入口", async () => {
   const d = await load();
   const byId = (id: string) => { const row = d.PLANS.find((p) => p.id === id); assert.ok(row); return row; };
@@ -436,7 +459,7 @@ test("同一订阅的重复条目、售罄预付包与已停止的 Gemini CLI �
   assert.equal(byId("plan-0263").priceM, null);
   assert.equal(byId("plan-0263").annualTotal, 2500);
   assert.ok(d.isRetiredPlan(byId("plan-0020")) && !d.isFreeCodingEntry(byId("plan-0020")), "Gemini CLI 个人免费档 2026-06-18 已停止服务");
-  assert.equal(byId("plan-0197").singleMonthPrice, 15);
+  assert.equal(byId("plan-0197").singleMonthPrice, null);
 });
 
 test("核查日期容差按北京时间跨日，注入无效时间报告校验错误", async () => {

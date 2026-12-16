@@ -380,8 +380,9 @@ function amp(raw) {
   const text = visible(raw);
   const m = one(
     text,
-    /Individual \$([\d.]+) ∕ mo\. Megawatt Gigawatt Everything in Hobby, plus: Use tokens from anywhere Use your ChatGPT, Claude & other subs Bring your own keys \(BYOK\) \$([\d.]+) of Amp credits each month ([\d,]+) Orb minutes each month\b/,
+    /Individual \$([\d.]+) ∕ mo\. Megawatt(?: 20 Megawatt 50 50 Megawatt 100 100)? Gigawatt Everything in Hobby, plus: Use tokens from anywhere Use your ChatGPT, Claude & other subs Bring your own keys \(BYOK\) \$([\d.]+) of Amp credits each month ([\d,]+) Orb minutes each month\b/,
   );
+  if (text.includes("Megawatt 20") && (amount(m[1]) !== 20 || amount(m[2]) !== 20)) throw Error("Amp 当前选中档与 Megawatt 20 不符");
   amount(m[3]);
   one(text, /Unlimited self-hosted Orbs & runners, free/);
   one(text, /Get Megawatt/);

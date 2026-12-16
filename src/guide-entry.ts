@@ -1,5 +1,26 @@
 import "./styles/guides.css";
 import { watchSiteVersion } from "@browser/site-update";
+import { nextTheme, readThemeMode, setPageTheme, themeLabel } from "./browser/theme-preference";
+
+// 预渲染的专题只激活主题控件，不加载主应用或图表。
+const button = document.querySelector<HTMLButtonElement>("#themeBtn");
+if (button) {
+  let mode = readThemeMode();
+  const refresh = (persist = false) => {
+    const { effective } = setPageTheme(mode, persist);
+    button.title = themeLabel(mode, effective);
+    button.setAttribute("aria-label", button.title);
+  };
+  const restore = () => { mode = readThemeMode(); refresh(); };
+  refresh();
+  button.hidden = false;
+  button.addEventListener("click", () => { mode = nextTheme(mode); refresh(true); });
+  window.addEventListener("pageshow", restore);
+  window.addEventListener("storage", event => {
+    if (event.key === "cp-theme" || event.key === null) restore();
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => refresh());
+}
 
 watchSiteVersion();
 document.documentElement.classList.remove("js-pending", "has-query");

@@ -2,12 +2,15 @@
 import { META, priceCheckOf, isRetiredPlan } from "@generated/catalog";
 import { RISK_GROUP, safeLink } from "@domain/core";
 import { historyPath, planSummary, type Guide } from "@domain/guides";
+import SiteHeader from "../../components/SiteHeader.vue";
 import PriceHistory from "./PriceHistory.vue";
 import type { ChangeNotice } from "@domain/plan-history";
 import ModelEvidence from "./ModelEvidence.vue";
 
 const { page, pages, root } = defineProps<{ page: Guide; pages: Guide[]; root: string; through: string; notices?: Record<string, ChangeNotice[]> }>();
 const discovery = page.path === "discover/";
+const section = discovery ? "search" : page.path === "subscriptions/" ? "subscriptions"
+  : page.group === "模型" ? "benchmarks" : page.risk || ["套餐", "厂商", "免费", "对比"].includes(page.group) ? "explore" : "compare";
 const rows = page.plans.map(p => planSummary(p, page.tool));
 const groups = [...new Set(pages.map(g => g.group))];
 const related = pages.filter(g => g !== page && g.group !== "套餐" && g.plans.some(p => page.plans.includes(p)))
@@ -21,21 +24,23 @@ const label = page.risk ? "查看厂商风险档案" : page.group === "模型" ?
 </script>
 
 <template>
-  <header class="guide-bar">
-    <a :href="root" class="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>Coding Plan</a>
-    <a :href="root + 'discover/'" :aria-current="discovery ? 'page' : undefined">搜索与专题</a>
-    <a :href="root + 'subscriptions/'">我的订阅</a>
-  </header>
+  <SiteHeader :root="root" :current="section" />
   <main class="guide">
     <div class="guide-intro">
       <div>
-        <p class="eyebrow">{{ discovery ? '选购指南' : page.group }} · 目录 {{ META.updated }}</p>
+        <nav v-if="page.risk" class="guide-trail" aria-label="当前位置">
+          <a :href="root + '#table'">完整标价表</a><span aria-hidden="true">/</span>
+          <a v-if="page.changes" :href="root + page.risk.path">{{ page.risk.vendor }} 风险档案</a>
+          <span v-else>{{ page.group }}</span>
+        </nav>
+        <p v-else class="eyebrow">{{ discovery ? '选购指南' : page.group }} · 目录 {{ META.updated }}</p>
         <h1>{{ page.title }}</h1>
         <p>{{ page.description }}</p>
         <a v-if="page.changes" class="guide-jump" href="#timeline">价格与权益历史 ↓</a>
         <a v-if="page.model && rows.length" class="guide-jump" href="#offers">直接看 {{ rows.length }} 档套餐 ↓</a>
       </div>
-      <a v-if="page.action" class="guide-action" :href="root + page.action">{{ label }} →</a>
+      <a v-if="page.risk && !page.changes" class="guide-action" href="#offers">查看 {{ rows.length }} 档历史记录 ↓</a>
+      <a v-else-if="page.action" class="guide-action" :href="root + page.action">{{ label }} →</a>
     </div>
     <div v-if="page.path === 'subscriptions/'" id="subscriptionsApp" :data-notices="JSON.stringify(notices)" :data-through="through"><p role="status">正在加载本机账单…</p><noscript>请启用 JavaScript 读取本机账单。</noscript></div>
     <template v-else-if="discovery">
@@ -71,13 +76,21 @@ const label = page.risk ? "查看厂商风险档案" : page.group === "模型" ?
           <h2 id="risk-title">高风险 · 停运未证实</h2>
           <small>风险复核 {{ page.risk.reviewedAt }}</small>
         </div>
-        <p>{{ page.risk.observation }}</p>
-        <p class="guide-note">访问结果只代表本次网络环境。未核实登录、模型调用和退款能否完成，也未找到正式停服公告。</p>
-        <ul>
-          <li v-for="source in page.risk.evidence" :key="source.url">
-            <a :href="safeLink(source.url)" rel="noopener" target="_blank">{{ source.label }} ↗</a>
-          </li>
-        </ul>
+        <div class="risk-sources">
+          <div>
+            <h3>本次访问</h3>
+            <p>{{ page.risk.observation }}</p>
+            <p class="guide-note">结果仅代表本次网络环境。登录、模型调用和退款均未实测，尚未找到正式停服公告。</p>
+          </div>
+          <div>
+            <h3>社区反馈</h3>
+            <ul>
+              <li v-for="source in page.risk.evidence" :key="source.url">
+                <a :href="safeLink(source.url)" rel="noopener" target="_blank">{{ source.label }} ↗</a>
+              </li>
+            </ul>
+          </div>
+        </div>
         <p class="guide-risk">建议暂停充值和续费，保留订单、余额截图和售后记录。请勿跳过证书警告。</p>
       </section>
       <section>
