@@ -2,6 +2,14 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-16 每日巡检
+
+- 方舟活动表写出抵扣系数。deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 为 0.75，长期系数为 1.25。minimax-m4 自 2026-12-08 至 2026-12-21 为 1.6。glm-5.4 自 2026-11-23 起为 3.6。Coding Plan 概览写 flash 已更新至 1214，并增加 WorkBuddy、ZCode、Hermes Agent。Agent Plan 目录月价仍为 ¥40 / ¥200 / ¥500 / ¥1,000。勾选自动续费后每次续 1 个月。[Agent Plan 模型表](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md)已将 Flash 更新为 1214，四档均可使用。Small 仍不含 Kimi K3。[抵扣活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md)
+- 千问 Token Plan 个人版和团队版上线 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。[更新日志](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates)
+- GitHub Copilot 在太平洋时间 2026-12-31 23:59 前，对 Adaptive 自动代码审查给予七折。手动审查以及其他力度不含。2027-01-14 起，无其他设置时的默认力度改为 Adaptive。月费未改。[更新日志](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/)
+- MiniMax-M4-Highspeed 仅按量付费。国际价为每百万 tokens 输入 $1.60、缓存读取 $0.10、输出 $6.20。M Plan 四档未列入该型号。[价目](https://platform.minimax.io/docs/pricing/overview)
+- 新增 Proton Lumo。Free $0。Basic、Plus、Ultra 月付 $12.99 / $24.99 / $49.99，年付折月 $9.99 / $19.99 / $39.99。Ultra 含每月 $50 API credits。Professional 每用户月付 $14.99。用量条数未公布。Free、Basic 和 Plus 使用 Lumo Code 需自备第三方 API 密钥。[定价页](https://proton.me/lumo/pricing)
+
 ## 2026-12-15 每日巡检
 
 - 首页最新动态与公告列表按同一日期排序。历史公告按需加载。精选合并前核对 AI 审核记录、基线与讨论状态。

@@ -153,6 +153,78 @@
       "reviewOn": "2027-01-01",
       "source": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
       "note": "核实 Lite 和 Essential 折扣是否结束。"
+    },
+    {
+      "id": "ark-minimax-m4-coeff-20261221",
+      "title": "复核方舟 minimax-m4 抵扣系数是否恢复",
+      "vendor": "火山引擎方舟（字节）",
+      "planIds": [
+        "plan-0212",
+        "plan-0255",
+        "plan-0256",
+        "plan-0257"
+      ],
+      "reviewOn": "2026-12-22",
+      "source": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
+      "note": "活动写明 2026-12-21 23:59:59 结束，期间系数 1.6。到期后核对是否恢复系数 2，不要提前改目录月价。"
+    },
+    {
+      "id": "ark-invite-20261231",
+      "title": "复核方舟 Small 与 Medium 邀请首单 9.5 折",
+      "vendor": "火山引擎方舟（字节）",
+      "planIds": [
+        "plan-0212",
+        "plan-0255"
+      ],
+      "reviewOn": "2027-01-01",
+      "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "note": "邀请活动写至 2026-12-31，只作用于符合条件的首单应付金额，不是目录月价。"
+    },
+    {
+      "id": "copilot-adaptive-discount-20261231",
+      "title": "复核 Copilot Adaptive 自动审查七折是否结束",
+      "vendor": "GitHub Copilot",
+      "planIds": [
+        "plan-0091",
+        "plan-0092",
+        "plan-0093",
+        "plan-0094",
+        "plan-0095"
+      ],
+      "reviewOn": "2027-01-02",
+      "source": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+      "note": "促销写至太平洋时间 2026-12-31 23:59（北京时间 2027-01-01 15:59）。只覆盖 Adaptive 自动审查，不改月费。"
+    },
+    {
+      "id": "copilot-default-effort-20270114",
+      "title": "复核 Copilot 默认审查力度是否改为 Adaptive",
+      "vendor": "GitHub Copilot",
+      "planIds": [
+        "plan-0091",
+        "plan-0092",
+        "plan-0093",
+        "plan-0094",
+        "plan-0095"
+      ],
+      "reviewOn": "2027-01-14",
+      "source": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+      "note": "仅在没有其他力度设置时，内置默认从 Balanced 改为 Adaptive。已保存的设置不受影响。"
+    },
+    {
+      "id": "ark-flash-1214-coeff-20270131",
+      "title": "复核方舟 flash-1214 与 glm-5.4 限时系数",
+      "vendor": "火山引擎方舟（字节）",
+      "planIds": [
+        "plan-0210",
+        "plan-0211",
+        "plan-0212",
+        "plan-0255",
+        "plan-0256",
+        "plan-0257"
+      ],
+      "reviewOn": "2027-02-01",
+      "source": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
+      "note": "两档限时系数写至 2027-01-31 23:59:59。长期行系数 1.25 是否继续，到期后再核对，不提前改月价。"
     }
   ]
 }

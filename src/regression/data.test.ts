@@ -269,6 +269,20 @@ test("明确附赠编码工具的计划保持编程入口资格", async () => {
   assert.notEqual(plan(d, "xAI", "SuperGrok Lite").codingSurface, true);
 });
 
+test("Lumo Code 的自备密钥档与内含 API 额度档分开计算", async () => {
+  const d = await load();
+  for (const name of ["Lumo Free", "Lumo Basic", "Lumo Plus"]) {
+    const tier = plan(d, "Proton", name);
+    assert.equal(tier.modelAccess, "byok", name);
+    assert.equal(d.hasIncludedModelQuota(tier), false, name);
+  }
+  for (const name of ["Lumo Ultra", "Lumo Professional"]) {
+    const tier = plan(d, "Proton", name);
+    assert.equal(d.hasIncludedModelQuota(tier), true, name);
+    assert.match(tier.quota, /API credits/);
+  }
+});
+
 test("模型继承展开可检索，局部排除不混淆模型可用性", async () => {
   const d = await load();
   for (const name of ["Pro+", "Max"]) {
@@ -279,7 +293,9 @@ test("模型继承展开可检索，局部排除不混淆模型可用性", async
   }
   const small = plan(d, "火山引擎方舟（字节）", "方舟 Agent Plan（Small）");
   assert.ok(!d.matchModelRoles(small.models).some((r) => r.id === "kimi-k3"));
-  assert.deepEqual(small.modelExcludes, ["Kimi-K3", "DeepSeek-V4.1-Flash-1214"]);
+  assert.deepEqual(small.modelExcludes, ["Kimi-K3"]);
+  assert.ok(small.modelIncludes?.includes("DeepSeek-V4.1-Flash-1214"));
+  assert.ok(!small.modelIncludes?.includes("DeepSeek-V4.1-Flash"));
   for (const id of ["plan-0212", "plan-0255", "plan-0256", "plan-0257"]) {
     const tier = d.PLANS.find(p => p.id === id)!;
     // 展示文本也包含排除项，资格应按各档明确列出的模型核对。
@@ -288,7 +304,8 @@ test("模型继承展开可检索，局部排除不混淆模型可用性", async
     for (const model of ["Doubao-Embedding-Vision", "Doubao-Seed-TTS-2.0", "Doubao-Seed-ASR-2.0"]) {
       assert.ok(models.includes(model), id + " 应包含 " + model);
     }
-    assert.equal(models.includes("DeepSeek-V4.1-Flash-1214"), id !== "plan-0212");
+    const versions = models.split("、").filter(m => m === "DeepSeek-V4.1-Flash" || m === "DeepSeek-V4.1-Flash-1214");
+    assert.deepEqual(versions, ["DeepSeek-V4.1-Flash-1214"], id);
     assert.equal(models.includes("Doubao-Seedance"), id === "plan-0256" || id === "plan-0257");
   }
   for (const name of ["SuperGrok（老用户续费）", "SuperGrok Plus（老用户续费）", "X Subscription Plus"]) assert.ok(d.hasOwnClient(plan(d, "xAI", name)));
