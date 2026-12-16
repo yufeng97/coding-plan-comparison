@@ -89,7 +89,7 @@ html:is([data-theme-mode="dark"], [data-theme-mode="light"]) .icon-system { disp
 .theme-btn:hover, .github-link:hover { color: var(--ink); background: var(--hover); }
 
 /* ---------- Hero ---------- */
-.hero-inner { max-width: 1280px; margin: 0 auto; padding: 38px 24px 28px; }
+.hero-inner { max-width: 1280px; margin: 0 auto; padding: 32px 24px 28px; }
 .hero h1 {
   font-size: clamp(32px, 3vw, 42px); line-height: 1.2; letter-spacing: -.032em; font-weight: 800;
   color: var(--ink);

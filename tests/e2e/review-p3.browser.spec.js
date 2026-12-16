@@ -35,6 +35,22 @@ async function textContrast(locator) {
 }
 
 for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"])) {
+  test(`${colorScheme} 首选和按量卡使用同一主题，报价与月费图的订阅颜色一致`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("/");
+    await waitForApp(page);
+    const primary = page.locator("#quickGrid .quick-card").filter({ has: page.locator("[data-picker-default]") });
+    const api = page.locator(".quick-card-api");
+    await expect(primary).toHaveCSS("color-scheme", colorScheme);
+    await expect(primary).toHaveCSS("background-color", await api.evaluate(el => getComputedStyle(el).backgroundColor));
+    const price = await primary.locator(".qc-value em").evaluate(el => getComputedStyle(el).color);
+    const bar = label => api.locator(".bill-row").filter({ hasText: label }).locator(".bill-track span");
+    await expect(bar("首选月均")).toHaveCSS("background-color", price);
+    await expect(bar("按量 API")).not.toHaveCSS("background-color", price);
+    const content = primary.locator(".qc-title-label strong, .qc-plan, .qc-value em, .qc-body > .qc-payment-summary, .qc-reasons, .qc-kpi-label, .qc-source span");
+    expect((await textContrast(content)).filter(result => result.ratio < 4.5)).toEqual([]);
+  });
+
   test(`${colorScheme} 推荐主动作在普通和悬停状态保持实心、高对比，与次要动作区分`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto("/");

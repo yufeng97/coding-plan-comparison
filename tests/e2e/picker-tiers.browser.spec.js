@@ -70,11 +70,17 @@ for (const width of [375, 1280]) {
   test(`${width}px 厂商建议的价格紧邻套餐，金额与单位不拆行`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/?region=all#quick");
-    const entry = page.locator("#picker-tier-guide summary");
+    const entry = page.locator("#tierGuideSummary");
     await expect(entry).toBeInViewport();
-    expect((await entry.boundingBox()).y).toBeLessThan((await page.locator("#quickGrid").boundingBox()).y);
+    await page.evaluate(() => document.fonts.ready);
+    const before = await entry.boundingBox();
+    expect(before.y).toBeLessThan((await page.locator("#quickGrid").boundingBox()).y);
     await entry.click();
     await page.selectOption("#tierGuideVendor", "OpenAI");
+    // 展开后原点击位置仍在同一个摘要上，可再次点击收起。
+    expect(await entry.evaluate((el, box) => el.contains(document.elementFromPoint(
+      box.x + box.width / 2, box.y + box.height / 2,
+    )), before)).toBe(true);
     const plan = page.locator("#tierGuidePlan");
     const price = page.locator(".tier-guide-price");
     await plan.selectOption("plan-0013");

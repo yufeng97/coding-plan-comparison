@@ -164,6 +164,9 @@ onBeforeUnmount(() => { release(); timers.forEach(clearTimeout); clearTimeout(to
           <template v-if="row.id === 'position'"><span class="tag" :class="`tag-${plan.cat}`">{{ CAT_LABEL[plan.cat] || plan.cat }}</span> {{ REGION_LABEL[plan.region] || "" }}<div v-if="planBadges(plan).length" class="badge-row"><PlanBadges :plan="plan" /></div></template>
           <template v-else-if="row.id === 'price'"><PlanPrice :plan="plan" compare /><span v-if="lowestPrice != null && cnyOf(plan, 'M') === lowestPrice" class="cmp-price-label">同周期目录最低价</span></template>
           <PriceCheck v-else-if="row.id === 'check'" :plan="plan" />
+          <template v-else-if="row.id === 'payment'">
+            <div v-for="(line, i) in row.values[index]!.split(' · ')" :key="i"><MoneyText :text="line" /></div>
+          </template>
           <MoneyText v-else :text="row.values[index]!" />
         </td></tr></tbody>
       </table></div>
