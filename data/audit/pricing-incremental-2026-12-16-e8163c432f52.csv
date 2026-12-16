@@ -1,0 +1,3 @@
+﻿"类型","ID","厂商","计划/模型","状态","核查日期","原价格","当前价格","原因","来源"
+"plan","plan-0276","Google","Gemini Team Standard","verified","2026-12-16","","{""vendor"":""Google"",""plan"":""Gemini Team Standard"",""priceM"":25,""priceY"":20,""cur"":""USD"",""seat"":true}","按官网团队方案和月付脚注分别核对，年付只列起价。","https://antigravity.google/pricing/"
+"plan","plan-0277","Google","Gemini Team Premium","verified","2026-12-16","","{""vendor"":""Google"",""plan"":""Gemini Team Premium"",""priceM"":125,""priceY"":100,""cur"":""USD"",""seat"":true}","按官网团队方案和月付脚注分别核对，年付只列起价。","https://antigravity.google/pricing/"

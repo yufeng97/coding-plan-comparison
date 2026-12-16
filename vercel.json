@@ -21,7 +21,7 @@
       ]
     },
     {
-      "source": "/(index\\.html|changes\\.xml|feeds/.*)",
+      "source": "/(index\\.html|version\\.json|changes\\.xml|feeds/.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]

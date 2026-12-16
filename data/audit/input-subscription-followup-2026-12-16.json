@@ -1,0 +1,523 @@
+{
+  "sources": [
+    {
+      "id": "codeassist-review-20261216",
+      "url": "https://cloud.google.com/products/gemini/pricing?hl=en",
+      "evidence": "将两个许可表切到 Monthly。每席月承诺为 Standard 22.80、Enterprise 54 美元，12 个月承诺分别为每月 19、45 美元，均逐月出账。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "casunset-review-20261216",
+      "url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+      "evidence": "2026-10-09 起停止新购。原合同仍可使用，自动续订受截止日期限制。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "zai-review-20261216",
+      "url": "https://z.ai/subscribe",
+      "evidence": "官网个人页切换 Monthly / Yearly。Lite、Pro、Max 月价分别为 18、80、168 美元，年付每月 12.6、56、117.6 美元。Team 页标准、高级每席月价 88、188，年付折月起价 79.2、169.2 美元，未含税。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "zaiteam-review-20261216",
+      "url": "https://docs.z.ai/devpack/teamplan.md",
+      "evidence": "标准和高级席位每 5 小时分别 15,000 和 35,000 积分，每周 66,000 和 155,000 积分。至少 2 席，不能混购，超额可另行按量计费。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "bigperson-review-20261216",
+      "url": "https://bigmodel.cn/glm-coding",
+      "evidence": "个人套餐 Lite、Pro、Max 标价分别为 118、538、1078 元。连续包月 94.4、430.4、862.4 元，连续包年折月 82.6、376.6、754.6 元。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "bigteam-review-20261216",
+      "url": "https://bigmodel.cn/glm-coding?plantype=team",
+      "evidence": "团队标准席位 598 元/月，高级席位 1,198 元/月。按年付费九折，折月低至 538.2、1,078.2 元。每周对应 66,000 和 155,000 积分。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "bigterms-review-20261216",
+      "url": "https://docs.bigmodel.cn/cn/coding-plan/team.md",
+      "evidence": "标准和高级每席分别为每 5 小时 15,000 和 35,000 积分，每周 66,000 和 155,000 积分。两席起购，不能混购，暂不支持标准版升级到高级版。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "provider-review-20261216",
+      "url": "https://commandcode.ai/zh/provider",
+      "evidence": "Provider API 月费 15 美元，银行卡处理费 1.01 美元，调用按底层 API 费率结算。FAQ 称含 15 美元用量，但套餐摘要未明确抵扣规则，充值余额可结转。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "stepmax-review-20261216",
+      "url": "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
+      "evidence": "2026 年 11 月 20 日前订阅的旧 Max 40,000M 档月价 699 元，自动续费沿用原价。未列年价，不适用于新购。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "aliyunpro-review-20261216",
+      "url": "https://help.aliyun.com/zh/model-studio/coding-plan",
+      "evidence": "Pro 高级套餐标价 200 元/月，首购 39.9 元，额度按 5 小时 6,000、每周 45,000、每月 90,000 次列出。Lite 的停售不适用于 Pro，库存仍以控制台为准。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "volcfees-review-20261216",
+      "url": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "evidence": "Coding Plan 个人版计费单价表。Lite 40 元/月、120 元/季，Pro 200 元/月、600 元/季。与 Agent Plan 区分。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "musehelp-review-20261216",
+      "url": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
+      "evidence": "官方帮助按月列出 Everyday、High、Power、Maximum Usage，依次为 5、15、50、200 美元。权益依地区和订阅流程而定。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "replitblog-review-20261216",
+      "url": "https://replit.com/blog/pro-plan",
+      "evidence": "Replit 正式发布 Pro 并调整 Core，明确每月 20 美元和 100 美元起，Core 旧价 25 美元不再适用。本次核对月价，未从月费推定全年金额。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "clinefree-review-20261216",
+      "url": "https://cline.bot/pricing",
+      "evidence": "Open Source 个人软件免费，模型推理按成本计费或自带密钥。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "kimfree-review-20261216",
+      "url": "https://kimchi.dev/pricing",
+      "evidence": "官网比较表和开源方案常见问题说明软件可免费本地运行，不含托管推理。",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0021",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Standard（老用户续费）",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "codeassist-review-20261216",
+        "casunset-review-20261216"
+      ],
+      "reason": "已核对公开的月承诺与 12 个月承诺单席费率，仅供存量合同核对。",
+      "old": {
+        "note": "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。"
+      },
+      "patch": {
+        "note": "2026-10-09 起停止新购。12 个月承诺与月承诺均按月出账。年期合约最迟可自动续订至 2027-01-31，月期至 2027-12-31，实付以合同为准。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0022",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Enterprise（老用户续费）",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "codeassist-review-20261216",
+        "casunset-review-20261216"
+      ],
+      "reason": "已核对公开的月承诺与 12 个月承诺单席费率，仅供存量合同核对。",
+      "old": {
+        "note": "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。"
+      },
+      "patch": {
+        "note": "2026-10-09 起停止新购。12 个月承诺与月承诺均按月出账。年期合约最迟可自动续订至 2027-01-31，月期至 2027-12-31，实付以合同为准。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0031",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Lite",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "zai-review-20261216"
+      ],
+      "reason": "按个人档核实月费与年付折月，未复核季度及全年结账金额。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0032",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Pro",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "zai-review-20261216"
+      ],
+      "reason": "按个人档核实月费与年付折月，未复核季度及全年结账金额。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0033",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Max",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "zai-review-20261216"
+      ],
+      "reason": "按个人档核实月费与年付折月，未复核季度及全年结账金额。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0073",
+      "vendor": "Command Code",
+      "name": "Provider (API)",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "provider-review-20261216"
+      ],
+      "reason": "核实基础月价及银行卡处理费，实际抵扣以账单为准。",
+      "old": {
+        "quota": "Pay as you go；顶充滚存永不过期",
+        "note": "$15/month + processing fee；另有 Teams $40/mo",
+        "url": "https://commandcode.ai/pricing"
+      },
+      "patch": {
+        "quota": "调用按 API 单价结算，充值余额可结转。FAQ 称含 $15 用量，抵扣条件以账单为准。",
+        "note": "每月 $15，银行卡另收 $1.01 处理费。未将可能抵扣的用量从首笔费用扣除。",
+        "url": "https://commandcode.ai/zh/provider"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0087",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Flash Max（老用户续费）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "stepmax-review-20261216"
+      ],
+      "reason": "仅核实旧 Max 40,000M 的月价，未确认年费或个人续费资格。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0117",
+      "vendor": "Cline",
+      "name": "开源版 + 按量充值",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "clinefree-review-20261216"
+      ],
+      "reason": "免费仅指开源软件，不含推理费用。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0141",
+      "vendor": "Replit",
+      "name": "Core",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "replitblog-review-20261216"
+      ],
+      "reason": "官方发布说明核实基础月价。官网定价页在本次直接采集时返回 403，未更新年价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0142",
+      "vendor": "Replit",
+      "name": "Pro",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "replitblog-review-20261216"
+      ],
+      "reason": "官方发布说明核实基础月价。官网定价页在本次直接采集时返回 403，未更新年价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0157",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Lite",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "bigperson-review-20261216"
+      ],
+      "reason": "按个人版逐一核实标价、连续包月以及连续包年折月价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0158",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Pro",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "bigperson-review-20261216"
+      ],
+      "reason": "按个人版逐一核实标价、连续包月以及连续包年折月价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0159",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Max",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "bigperson-review-20261216"
+      ],
+      "reason": "按个人版逐一核实标价、连续包月以及连续包年折月价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0160",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding Plan 团队标准版",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "bigteam-review-20261216",
+        "bigterms-review-20261216"
+      ],
+      "reason": "按标准席位核实月价和年付折月价。",
+      "old": {
+        "note": "官网公开价 ¥598/席位/月，年付 9 折约 ¥538.2/席位/月；2 席起。超额限时按 API 刊例价 9 折；IP 白名单、集中账单。"
+      },
+      "patch": {
+        "note": "2 席起购。标准与高级席位不能混购，暂不支持直接升级。可开启超额按量付费，按成员设预算。"
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0209",
+      "vendor": "阿里云百炼",
+      "name": "Coding Plan Pro（限量抢购）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "aliyunpro-review-20261216"
+      ],
+      "reason": "对照 Pro 行核实月费及对应额度，未验证实际库存。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0210",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Lite",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "volcfees-review-20261216"
+      ],
+      "reason": "核对 Coding Plan 个人版各档常规单月与季度标价，不采用首购优惠。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0211",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Pro",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "volcfees-review-20261216"
+      ],
+      "reason": "核对 Coding Plan 个人版各档常规单月与季度标价，不采用首购优惠。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0221",
+      "vendor": "Meta",
+      "name": "Muse Code Everyday Usage",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "musehelp-review-20261216"
+      ],
+      "reason": "核对帮助中心美国美元标价，不据此确认其他地区可购或含税价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0222",
+      "vendor": "Meta",
+      "name": "Muse Code High Usage",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "musehelp-review-20261216"
+      ],
+      "reason": "核对帮助中心美国美元标价，不据此确认其他地区可购或含税价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0223",
+      "vendor": "Meta",
+      "name": "Muse Code Power Usage",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "musehelp-review-20261216"
+      ],
+      "reason": "核对帮助中心美国美元标价，不据此确认其他地区可购或含税价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0224",
+      "vendor": "Meta",
+      "name": "Muse Code Maximum Usage",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "musehelp-review-20261216"
+      ],
+      "reason": "核对帮助中心美国美元标价，不据此确认其他地区可购或含税价。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0226",
+      "vendor": "Kimchi",
+      "name": "Open source（BYOK）",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "kimfree-review-20261216"
+      ],
+      "reason": "本地开源工具免费，托管推理另付。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0283",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding Plan 团队高级版",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "bigteam-review-20261216",
+        "bigterms-review-20261216"
+      ],
+      "reason": "官网团队购买页和席位权益文档交叉核对。2 席起购，展示单席月价。",
+      "new": {
+        "id": "plan-0283",
+        "vendor": "智谱 BigModel",
+        "plan": "GLM Coding Plan 团队高级版",
+        "cat": "team",
+        "region": "cn",
+        "priceM": 1198,
+        "priceY": 1078.2,
+        "cur": "CNY",
+        "seat": true,
+        "windowPeriod": "5h",
+        "quotaSharing": "shared",
+        "quota": "每席 35,000 credits/5 小时、155,000 credits/周。",
+        "models": "GLM 系列，具体模型与积分消耗见团队版说明。",
+        "tools": "GLM Coding Plan 团队 Key 支持的编程工具",
+        "note": "2 席起购，标准与高级席位不能混购。可开启超额按量付费，年付展示折月起价。暂不支持从标准版直接升级。",
+        "url": "https://bigmodel.cn/glm-coding?plantype=team"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0284",
+      "vendor": "Z.ai",
+      "name": "GLM Coding Team Standard Seat",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "zai-review-20261216",
+        "zaiteam-review-20261216"
+      ],
+      "reason": "官网团队购买页和席位权益文档交叉核对。2 席起购，展示单席月价。",
+      "new": {
+        "id": "plan-0284",
+        "vendor": "Z.ai",
+        "plan": "GLM Coding Team Standard Seat",
+        "cat": "team",
+        "region": "intl",
+        "priceM": 88,
+        "priceY": 79.2,
+        "cur": "USD",
+        "seat": true,
+        "windowPeriod": "5h",
+        "quotaSharing": "shared",
+        "quota": "每席 15,000 credits/5 小时、66,000 credits/周。",
+        "models": "GLM 系列，具体模型与积分消耗见团队版说明。",
+        "tools": "GLM Coding Plan 团队 Key 支持的编程工具",
+        "note": "2 席起购，标准与高级席位不能混购。可开启超额按量付费，年付展示折月起价。价格未含适用税费。",
+        "url": "https://z.ai/subscribe"
+      },
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0285",
+      "vendor": "Z.ai",
+      "name": "GLM Coding Team Premium Seat",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "zai-review-20261216",
+        "zaiteam-review-20261216"
+      ],
+      "reason": "官网团队购买页和席位权益文档交叉核对。2 席起购，展示单席月价。",
+      "new": {
+        "id": "plan-0285",
+        "vendor": "Z.ai",
+        "plan": "GLM Coding Team Premium Seat",
+        "cat": "team",
+        "region": "intl",
+        "priceM": 188,
+        "priceY": 169.2,
+        "cur": "USD",
+        "seat": true,
+        "windowPeriod": "5h",
+        "quotaSharing": "shared",
+        "quota": "每席 35,000 credits/5 小时、155,000 credits/周。",
+        "models": "GLM 系列，具体模型与积分消耗见团队版说明。",
+        "tools": "GLM Coding Plan 团队 Key 支持的编程工具",
+        "note": "2 席起购，标准与高级席位不能混购。可开启超额按量付费，年付展示折月起价。价格未含适用税费。",
+        "url": "https://z.ai/subscribe"
+      },
+      "patch": {}
+    }
+  ]
+}

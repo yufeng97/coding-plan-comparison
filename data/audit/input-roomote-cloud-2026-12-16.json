@@ -1,0 +1,54 @@
+{
+  "sources": [
+    {
+      "id": "roomote-self-20261216",
+      "url": "https://roomote.dev/",
+      "evidence": "官网 FAQ 确认自托管软件免费，托管、沙箱和推理需自付或使用已有受支持订阅。当前未列出原 Cloud 三档团队费用或试用条件。",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0121",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote ≤10 users",
+      "status": "unverified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "roomote-self-20261216"
+      ],
+      "reason": "官网现列自托管方案，未能复现原 Cloud 团队分档报价。保留上次核实的历史价，暂不推荐新购。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0122",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote 11–50 users",
+      "status": "unverified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "roomote-self-20261216"
+      ],
+      "reason": "官网现列自托管方案，未能复现原 Cloud 团队分档报价。保留上次核实的历史价，暂不推荐新购。",
+      "old": {},
+      "patch": {}
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0123",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote 51–100 users",
+      "status": "unverified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "roomote-self-20261216"
+      ],
+      "reason": "官网现列自托管方案，未能复现原 Cloud 团队分档报价。保留上次核实的历史价，暂不推荐新购。",
+      "old": {},
+      "patch": {}
+    }
+  ]
+}

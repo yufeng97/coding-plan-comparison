@@ -50,7 +50,12 @@ function showDetails(event: MouseEvent) {
   <div class="quick-card" :class="{ 'is-primary': primary }" :style="{ '--qc-accent': model.accent }">
     <div class="qc-title">
       <span class="qc-title-label">
-        <strong v-if="primary">首选</strong><strong v-else-if="model.reference">仅供参考</strong>{{ model.title }}
+        <strong v-if="primary">
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="currentColor">
+            <path d="m10 1 2.8 5.7 6.3.9-4.6 4.5 1.1 6.2-5.6-3-5.6 3 1.1-6.2L.9 7.6l6.3-.9Z" />
+          </svg>首选
+        </strong>
+        <strong v-else-if="model.reference">仅供参考</strong>{{ model.title }}
         <span v-for="extra in model.extraBadges" :key="extra" class="qc-extra-badge">{{ extra }}</span>
       </span>
       <WatchButton :plan="plan" class="qc-watch" />
@@ -60,7 +65,10 @@ function showDetails(event: MouseEvent) {
       <div class="qc-value">
         <em v-if="plan.priceM === 0">免费</em>
         <em v-else-if="!quote.available">未列公开{{ quote.label }}价</em>
-        <template v-else><em>{{ pickerMoney(quote.monthlyNative, plan.cur) }}</em>/月<template v-if="quote.mode === 'Y'">（年付折月）</template><small v-if="plan.cur !== 'CNY'" class="qc-converted">约 {{ fmtCNY(quote.monthlyCNY) }}/月</small></template>
+        <template v-else>
+          <span class="nowrap"><em>{{ pickerMoney(quote.monthlyNative, plan.cur) }}</em>/月<template v-if="quote.mode === 'Y'">（年付折月）</template></span>
+          <small v-if="plan.cur !== 'CNY'" class="qc-converted">约 {{ fmtCNY(quote.monthlyCNY) }}/月</small>
+        </template>
       </div>
       <p v-if="compactPayment.length" class="qc-payment-summary">{{ compactPayment[0] }}</p>
 

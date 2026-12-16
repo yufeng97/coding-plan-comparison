@@ -87,7 +87,7 @@ export async function guideTopics(root) {
     const patterns = new Map(toolGroups.flatMap(group => group.tools).map(tool => [tool.id,tool.pattern]));
     return Array.from(byPath.values(), p => ({
       path:p.path, title:p.title, group:p.group === "专题" ? "选购指南" : p.group, featured:p.featured,
-      vendor:p.group === "厂商" ? p.plans[0]?.vendor : undefined,
+      vendor:p.group === "厂商" ? p.plans[0]?.vendor : p.risk && !p.changes ? p.risk.vendor : undefined,
       model:p.model && publicModelExactPattern(p.model.name), tool:patterns.get(p.tool),
     }));
   } finally { await server.close(); }

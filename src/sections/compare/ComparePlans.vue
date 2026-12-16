@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { findPlanReference } from "@generated/catalog";
+import { findPlanReference, serviceRisk } from "@generated/catalog";
 import { CAT_LABEL, cnyOf, planBadges, planTitle, REGION_LABEL, safeLink } from "@domain/core";
 import { comparisonRows, lowestComparablePrice } from "@domain/plan-comparison";
 import { pickerPaymentQuote } from "@state/picker";
@@ -155,13 +155,18 @@ onBeforeUnmount(() => { release(); timers.forEach(clearTimeout); clearTimeout(to
         <button class="chip" type="button" aria-controls="cmpTable" :aria-disabled="firstColumn === lastStart" @click="moveColumn(1)">下一档 →</button>
       </div>
       <div ref="viewport" class="table-wrap cmp-wrap" @scroll.passive="syncColumns" tabindex="0" role="region" aria-label="套餐并排对比，可横向滚动"><table id="cmpTable">
-        <thead><tr><th scope="col">厂商 · 计划</th><th v-for="plan in items" :key="plan.id" scope="col"><b>{{ plan.vendor }}</b><br>{{ plan.plan }}<div class="cmp-col-actions"><button type="button" class="chip cmp-remove" :data-plan-id="plan.id" :data-vendor="plan.vendor" :data-plan="plan.plan" data-cmp-scope="cmpTable" :aria-label="`移出 ${planTitle(plan)}`" @click.stop="updateAppState(() => { void remove(plan.id); })">移出对比</button><a v-if="safeLink(plan.url)" class="chip cmp-col-link" :href="safeLink(plan.url)" target="_blank" rel="noopener" :aria-label="`打开 ${planTitle(plan)} 官网`">去官网 ↗</a></div></th></tr></thead>
+        <thead><tr><th scope="col">厂商 · 计划</th><th v-for="plan in items" :key="plan.id" scope="col"><b>{{ plan.vendor }}</b><br>{{ plan.plan }}<div class="cmp-col-actions"><button type="button" class="chip cmp-remove" :data-plan-id="plan.id" :data-vendor="plan.vendor" :data-plan="plan.plan" data-cmp-scope="cmpTable" :aria-label="`移出 ${planTitle(plan)}`" @click.stop="updateAppState(() => { void remove(plan.id); })">移出对比</button>
+          <a v-if="serviceRisk(plan)" class="chip cmp-col-link" :href="'./' + serviceRisk(plan)?.path" :aria-label="`查看 ${planTitle(plan)} 风险档案`">风险档案 →</a>
+          <a v-else-if="safeLink(plan.url)" class="chip cmp-col-link" :href="safeLink(plan.url)" target="_blank" rel="noopener" :aria-label="`打开 ${planTitle(plan)} 官网`">去官网 ↗</a></div></th></tr></thead>
         <tbody>
           <tr v-if="!visibleRows.length"><td :colspan="items.length + 1" class="cmp-no-diff">已选方案在可比较字段上没有差异，可关闭「仅看差异行」查看全部明细。</td></tr>
           <tr v-for="row in visibleRows" :key="row.id" :data-cmp-row="row.id" :class="{ 'cmp-diff-row': row.differs }"><th scope="row">{{ row.label }}<span v-if="row.differs" class="cmp-diff-label">有差异</span></th><td v-for="(plan, index) in items" :key="plan.id" :class="{ 'cmp-best-price': row.id === 'price' && lowestPrice != null && cnyOf(plan, 'M') === lowestPrice }">
           <template v-if="row.id === 'position'"><span class="tag" :class="`tag-${plan.cat}`">{{ CAT_LABEL[plan.cat] || plan.cat }}</span> {{ REGION_LABEL[plan.region] || "" }}<div v-if="planBadges(plan).length" class="badge-row"><PlanBadges :plan="plan" /></div></template>
           <template v-else-if="row.id === 'price'"><PlanPrice :plan="plan" compare /><span v-if="lowestPrice != null && cnyOf(plan, 'M') === lowestPrice" class="cmp-price-label">同周期目录最低价</span></template>
           <PriceCheck v-else-if="row.id === 'check'" :plan="plan" />
+          <template v-else-if="row.id === 'payment'">
+            <div v-for="(line, i) in row.values[index]!.split(' · ')" :key="i"><MoneyText :text="line" /></div>
+          </template>
           <MoneyText v-else :text="row.values[index]!" />
         </td></tr></tbody>
       </table></div>

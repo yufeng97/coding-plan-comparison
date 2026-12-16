@@ -52,6 +52,10 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
   border-radius: 9px; font: 600 13px var(--mono); letter-spacing: -.06em;
 }
 .header-task { display: inline-flex; gap: 5px; align-items: center; min-height: 40px; padding: 0 5px; font-weight: 600; font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.header-task[aria-current] { color: var(--accent); background: var(--hover); border-radius: 8px; }
+html:not([data-theme-mode="dark"]) .icon-dark,
+html:not([data-theme-mode="light"]) .icon-light,
+html:is([data-theme-mode="dark"], [data-theme-mode="light"]) .icon-system { display: none; }
 .header-task:hover { color: var(--accent); text-decoration: underline; }
 @media (max-width: 400px), (min-width: 961px) and (max-width: 1100px) { .header-task span { display: none; } .header-task { min-width: 36px; justify-content: center; } }
 .header-actions { display: flex; align-items: center; gap: 4px; }
@@ -85,7 +89,7 @@ html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
 .theme-btn:hover, .github-link:hover { color: var(--ink); background: var(--hover); }
 
 /* ---------- Hero ---------- */
-.hero-inner { max-width: 1280px; margin: 0 auto; padding: 38px 24px 28px; }
+.hero-inner { max-width: 1280px; margin: 0 auto; padding: 32px 24px 28px; }
 .hero h1 {
   font-size: clamp(32px, 3vw, 42px); line-height: 1.2; letter-spacing: -.032em; font-weight: 800;
   color: var(--ink);

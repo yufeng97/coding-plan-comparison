@@ -1,4 +1,4 @@
-import { findPlanReference } from '../generated/catalog';
+import { SERVICE_RISKS, findPlanReference } from '../generated/catalog';
 import { toolOptions } from '../domain/picker/tools';
 import { rankVendorValues } from '../domain/rank';
 import { DEFAULT_PROTOCOL_ID, ROUTE_PROTOCOLS } from '../domain/benchmark-protocols';
@@ -195,7 +195,7 @@ export function applyUrlState(search: string = location.search) {
     pick("tregion", URL_VALID.tregion, tableState, "region");
     tableState.extra = p.get("tall") === "1";
     /* 只接受价格表里确有记录的厂商。 */
-    pick("tvendor", new Set(["all", ...tableVendors()]), tableState, "vendor");
+    pick("tvendor", new Set(["all", ...tableVendors(), ...SERVICE_RISKS.map(r => r.vendor)]), tableState, "vendor");
     const ts = p.get("tsort");
     if (ts) {
         const [key = "", dir] = ts.split(":");

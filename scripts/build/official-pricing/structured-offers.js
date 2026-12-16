@@ -219,7 +219,7 @@ function catalogJobs(data, now, read, audit) {
               vendor,
               target,
             );
-            const verified = { records: [], sources: [], count: 0 };
+            const verified = { records: [], sources: [], observations: [], count: 0 };
             for (const item of facts) {
               const selected = items.find((p) => p.id === item.id);
               const report = audit(
@@ -230,6 +230,7 @@ function catalogJobs(data, now, read, audit) {
               );
               verified.records.push(...report.records);
               verified.sources.push(...report.sources);
+              verified.observations.push({ id: item.id, url: target, fields: item.patch, availability: "listed" });
               verified.count++;
             }
             return { ...verified, pending: items.length - verified.count };
@@ -240,4 +241,4 @@ function catalogJobs(data, now, read, audit) {
   );
 }
 
-module.exports = { structuredFacts, catalogJobs, registry };
+module.exports = { products, structuredFacts, catalogJobs, registry };

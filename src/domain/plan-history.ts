@@ -1,4 +1,4 @@
-import { changeDisplay, isAdditionChange, isPriceConfirmed, isRetiredPlan } from "../generated/catalog";
+import { serviceRisk, changeDisplay, isAdditionChange, isPriceConfirmed, isRetiredPlan } from "../generated/catalog";
 
 const types = [
   ["价格", ["priceM","priceY","annualTotal","autoRenewMonthly","singleMonthPrice","cur","billingUnit","seat"]],
@@ -34,7 +34,7 @@ export function historySummary(plan: Plan, changes: MaintenanceChange[], through
   const events = changes.filter(c => c.kind === "plan" && c.id === plan.id && c.checkedAt <= through)
     .sort((a,b) => b.checkedAt.localeCompare(a.checkedAt))
     .map(c => ({...c, display: changeDisplay(c), tags: changeTags(c), age:calendarGap(c.checkedAt,through)}));
-  const current = isPriceConfirmed(plan) && !isRetiredPlan(plan) ? plan.priceM ?? null : null;
+  const current = !serviceRisk(plan) && isPriceConfirmed(plan) && !isRetiredPlan(plan) ? plan.priceM ?? null : null;
   const prices: {date:string; before:number; after:number}[] = [];
   let expected = current;
   let gap = false;

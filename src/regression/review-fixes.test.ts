@@ -165,6 +165,34 @@ test("复制推荐摘要为纯文本，含条件、主计划、候选与当前�
   page.healthy();
 });
 
+test("风险档案可查原价，不进选购、扩展表或标价导出，旧对比保留警示", async () => {
+  const page = await openPage();
+  const app = page.runtime;
+  const archived = app.PLANS.filter(p => p.vendor === "88code");
+  assert.deepEqual(archived.map(p => p.id).sort(), ["plan-0056", "plan-0057", "plan-0058", "plan-0059", "plan-0060", "plan-0061"]);
+  for (const plan of archived) {
+    assert.equal(app.isOnSalePlan(plan) || app.offerable(plan) || app.isFreeCodingEntry(plan) || app.isPersonalMonthly(plan), false);
+    assert.ok(badges(page, plan.id).some(label => label.includes("高风险")));
+  }
+  Object.assign(app.tableState, { search: "", extra: true });
+  const rows = app.computeTableRows();
+  assert.ok(rows.some(p => p.vendor === "AICodeMirror"));
+  assert.doesNotMatch(app.tableRowsCsv(rows), /88code/i);
+  assert.doesNotMatch(app.tableRowsMarkdown(rows), /88code/i);
+  const old = app.findPlanReference("plan-0058")!;
+  assert.equal(app.isRetiredPlan(old), false, "服务风险不能当作正式停售");
+  assert.match(app.tableRowsMarkdown([old], true), /历史价 ¥198\/月/);
+  assert.match(app.tableRowsCsv([old], true), /高风险/);
+  page.healthy();
+});
+
+test("风险复核必须保留有效的证据地址和日期", () => {
+  const changed = dataSource.replace("https://rate.linux.do/merchant/5", "javascript:void(0)");
+  assert.ok(validate(changed).errors.some(message => message.includes("风险档案缺少有效证据")));
+  const invalid = dataSource.replace(/reviewedAt: "\d{4}-\d{2}-\d{2}"/, 'reviewedAt: "2026-02-30"');
+  assert.ok(validate(invalid).errors.some(message => message.includes("风险档案日期")));
+});
+
 test("表默认收起中转站与待核价格，开关可分享、重置与空态显示入口有效", async () => {
   let page = await openPage();
   const app = page.runtime, hidden = app.PLANS.filter(app.isOnSalePlan).filter(app.tableExtraHidden).length;
@@ -183,7 +211,7 @@ test("表默认收起中转站与待核价格，开关可分享、重置与空�
   page.fire(page.byId("tableResetBtn"), "click");
   await page.settle();
   assert.equal(app.tableState.extra, false);
-  app.tableState.search = "88code";
+  app.tableState.search = "AICodeMirror";
   await page.settle();
   assert.equal(app.computeTableRows().length, 0);
   page.fire(query("#tableBody [data-table-extra]"), "click");

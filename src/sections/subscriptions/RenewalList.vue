@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { PLANS, serviceRisk } from "@generated/catalog";
 import { scheduledRenewals, nextRenewal, renewalCalendar } from "@domain/renewals";
 import type { Subscription } from "@domain/subscriptions";
 import type { ChangeNotice } from "@domain/plan-history";
@@ -8,6 +9,7 @@ import { downloadFile } from "@browser/subscription-files";
 const props = defineProps<{ items: Subscription[]; today: string; busy: boolean; notices: Record<string,ChangeNotice[]>; through: string }>();
 const emit = defineEmits<{ advance: [item:Subscription] }>();
 const lead = ref(3);
+const riskByPlan = new Map(PLANS.map(plan => [plan.id, serviceRisk(plan)]));
 const entries = computed(() => scheduledRenewals(props.items,props.today));
 const upcoming = computed(() => entries.value.filter(r => r.days >= 0));
 const pending = computed(() => entries.value.filter(r => r.days < 0));
@@ -33,6 +35,9 @@ function calendar() {
         </div>
         <button v-if="nextRenewal(item)" class="chip" type="button" :disabled="busy" @click="emit('advance',item)">确认已付，顺延至 {{ nextRenewal(item) }}</button>
       </div>
+      <p v-if="riskByPlan.get(item.planId)" class="guide-risk">
+        高风险 · 先核对扣款，建议暂停续费。<a :href="'../' + riskByPlan.get(item.planId)?.path">风险档案</a>
+      </p>
       <a v-if="notices[item.planId]?.length" :href="'../history/' + item.planId + '/#timeline'">
         {{ notices[item.planId].length }} 条变更 · 最近 {{ notices[item.planId][0].date }} 调整{{ notices[item.planId][0].labels.join('、') }} →
       </a>

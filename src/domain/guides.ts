@@ -1,6 +1,6 @@
-import { API_PRICES, PLANS, DYNAMICS, isFreeCodingEntry, isPriceConfirmed, isRetiredPlan, hasIncludedModelQuota, priceCheckOf, resolvedField } from "../generated/catalog";
+import { SERVICE_RISKS, serviceRisk, API_PRICES, PLANS, DYNAMICS, isFreeCodingEntry, isPriceConfirmed, isRetiredPlan, hasIncludedModelQuota, priceCheckOf, resolvedField } from "../generated/catalog";
 import { timeline } from "./news.mjs";
-import { mainlandAccessText, planTitle } from "./core";
+import { mainlandAccessText, planPriceLabel, planTitle, RISK_GROUP } from "./core";
 import { publicModelDisplayName, publicModelExactPattern, publicModelPlans } from "./benchmarks";
 import { createPurchaseRules, paymentQuote } from "./picker/purchase";
 import { bestPlanTokenEvidence } from "./picker/routes";
@@ -15,16 +15,18 @@ export function planSummary(p: Plan, tool = "any") {
   const criteria = { ...defaults, tool };
   const { price, notes } = guideOffer(p, criteria, paymentQuote(p, "M"));
   const auto = paymentQuote(p, "A");
-  const verified = isPriceConfirmed(p) && !isRetiredPlan(p);
+  const risk = serviceRisk(p);
+  const verified = !risk && isPriceConfirmed(p) && !isRetiredPlan(p);
   const renewal = verified && auto.available && auto.monthlyNative > 0
     ? (auto.inferred ? "续费按标价估算 " : "连续包月 ") + pickerMoney(auto.renewalNative, auto.cur)
     : "";
   const [fit, , check] = verified ? catalogGuideReasons(p) : [];
   return {
-    fit, check, p, name: planTitle(p), price: isRetiredPlan(p) ? "已停售" : price, section: guideSection(p),
+    fit, check, p, name: planTitle(p), price: isRetiredPlan(p) ? "已停售" : risk ? planPriceLabel(p) : price,
+    section: risk ? "历史档案" : guideSection(p),
     checked: priceCheckOf(p)?.checkedAt || "未核实", renewal, annual: verified && p.priceY != null ? annualPaymentText(p) : "",
     tools: resolvedField(p, "tools"), models: resolvedField(p, "models"), quota: resolvedField(p, "quota"), note: resolvedField(p, "note"),
-    conditions: [...notes, mainlandAccessText(p), createPurchaseRules(criteria).pickerToolRelationship(p)].filter(Boolean),
+    conditions: risk ? [] : [...notes, mainlandAccessText(p), createPurchaseRules(criteria).pickerToolRelationship(p)].filter(Boolean),
   };
 }
 
@@ -87,10 +89,11 @@ export function apiRates(api: ApiPrice) {
   return "每百万 tokens 输入 " + amount(input) + " · 输出 " + amount(output);
 }
 
-type Group = "工具" | "预算" | "厂商" | "模型" | "对比" | "指南" | "免费" | "套餐" | "专题";
+type Group = typeof RISK_GROUP | "工具" | "预算" | "厂商" | "模型" | "对比" | "指南" | "免费" | "套餐" | "专题";
 export interface Guide {
   path: string; title: string; group: Group; description: string;
   plans: Plan[]; action: string; featured?: boolean; keywords?: string; tool?: string;
+  risk?: (typeof SERVICE_RISKS)[number];
   model?: ReturnType<typeof modelGuide>; steps?: string[]; changes?: MaintenanceChange[];
 }
 
@@ -125,6 +128,12 @@ export function makeDirectory(benchmarks: BenchmarkSnapshot, changes: Maintenanc
       description: `比较 ${vendor} 的 ${plans.length} 档的周期价、可用模型和购买限制。先找适合自己的个人或团队档，再核对原始额度。`,
       action: "?tvendor=" + encodeURIComponent(vendor) + "#table", featured: !!featuredVendors[vendor] });
   }
+  for (const risk of SERVICE_RISKS) {
+    const plans = PLANS.filter(p => p.vendor === risk.vendor);
+    pages.push({ path: risk.path, title: risk.vendor + " 风险档案", group: RISK_GROUP, plans, risk,
+      description: "暂停充值和续费，先核对实际扣款。这里保留 " + plans.length + " 档旧记录，供已有用户查账。",
+      action: "" });
+  }
   for (const [key, title, left, right, description] of [
     ["kimi-vs-glm", "Kimi Plus 和 GLM V3 Lite", "plan-0161", "plan-0157", "对照两个入门档的短时限制与可用模型，避免把请求次数和模型积分直接相除。"],
     ["mimo-lite-vs-standard", "MiMo Lite 和 Standard", "plan-0167", "plan-0168", "先看两档共用哪些模型，再用高峰月份的消耗量判断能否降档。"],
@@ -155,6 +164,13 @@ export function makeDirectory(benchmarks: BenchmarkSnapshot, changes: Maintenanc
   }
   for (const p of PLANS) {
     const records = changes.filter(c => c.id === p.id);
+    const risk = serviceRisk(p);
+    if (risk) {
+      pages.push({ path: historyPath(p.id), group: RISK_GROUP, title: planTitle(p) + " · 历史记录", plans: [p],
+        changes: records, keywords: p.id, risk, action: risk.path,
+        description: "服务存在较高风险，尚未证实已停运。旧价格与权益仅供对照历史账单。" });
+      continue;
+    }
     pages.push({ path: historyPath(p.id), group: "套餐", title: planTitle(p), plans: [p], changes: records, keywords: p.id,
       description: `${p.vendor} · ${p.plan} 的报价与权益历史，核对续费、额度、模型和工具变化。`, action: "?q=" + encodeURIComponent(p.plan) + "&tall=1#table" });
   }

@@ -214,6 +214,10 @@ table.is-empty thead { display: none; }
   #planTable thead .sort-btn, #metricsTable thead .sort-btn { padding: 8px 10px; }
   #metricsTable.is-compact thead th.col-more { display: none; }
   #planTable tbody, #metricsTable tbody { display: grid; gap: 12px; }
+  #planTable.is-empty thead { display: none; }
+  #planTable tbody td.table-empty { grid-column: 1 / -1; padding: 4px; font-size: 14px; }
+  #planTable .table-empty b { color: var(--ink); }
+  #planTable .table-empty p { margin-top: 6px; }
   #planTable tbody tr, #metricsTable tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; padding: 12px; background: var(--panel); gap: 10px 12px; }
   #planTable tbody td, #metricsTable tbody td, #metricsTable tbody td:first-child,
   #planTable tbody .td-vendor, #planTable tbody .td-plan, #metricsTable td.model-cell { display: block; position: static; width: auto; max-width: none; min-width: 0; border: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; background: transparent; box-shadow: none; text-align: left; }

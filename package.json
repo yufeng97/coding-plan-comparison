@@ -22,6 +22,7 @@
     "news:feed": "node scripts/news/export-feed.js",
     "news:review": "node scripts/news/review-news.js",
     "news:validate-curated": "node scripts/news/validate-curated.js",
+    "pricing:weekly": "node scripts/subscriptions/weekly.js",
     "pricing:official": "node scripts/build/update-official-pricing.js",
     "pricing:sync": "node scripts/build/sync-pricing-audit.js",
     "maintenance:build": "node scripts/maintenance/build-maintenance.js",

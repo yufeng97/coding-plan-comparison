@@ -19,6 +19,39 @@ async function paymentText(p: Plan) {
   return paymentSummary(p).join("\n");
 }
 
+test("Code Assist 存量席位按月出账，不能把年约总额或单月价填作年度扣款", async () => {
+  const { annualPaymentText } = await import("../domain/picker/payment");
+  const { paymentQuote } = await import("../domain/picker/purchase");
+  const { suggestedPayment } = await import("../domain/subscriptions");
+  const { planPriceLabel } = await import("../domain/core");
+  const { PLANS } = await import("../generated/catalog");
+  for (const id of ["plan-0021", "plan-0022"]) {
+    const p = PLANS.find(plan => plan.id === id)!;
+    const quote = paymentQuote(p, "Y");
+    assert.equal(quote.periodMonths, 1);
+    assert.equal(quote.firstNative, p.priceY);
+    assert.equal(quote.renewalNative, p.priceY);
+    assert.equal(quote.annualNative, p.priceY! * 12);
+    assert.equal(suggestedPayment(p, "year"), null);
+    assert.match(planPriceLabel(p, "Y"), /年约月付/);
+    assert.match(annualPaymentText(p), /按月出账/);
+  }
+});
+
+test("银行卡处理费随报价提示，按量结算与最少席位单独列出", async () => {
+  const { additionalFeeNotes } = await import("../domain/picker/payment");
+  const { PLANS } = await import("../generated/catalog");
+  const item = (id: string) => PLANS.find(p => p.id === id)!;
+  assert.equal(item("plan-0073").priceM, 15);
+  assert.match(additionalFeeNotes(item("plan-0073")).join(" "), /\$1\.01/);
+  assert.equal(item("plan-0051").priceM, null);
+  assert.equal(item("plan-0062").priceM, null);
+  for (const id of ["plan-0283", "plan-0284", "plan-0285"]) {
+    assert.equal(item(id).seat, true);
+    assert.match(item(id).note!, /2 席起购/);
+  }
+});
+
 test("自动续费金额与对应官方证据、目录价和各批核查日期一致", async () => {
   const page = await openPage();
   const app = page.runtime;
@@ -39,9 +72,6 @@ test("自动续费金额与对应官方证据、目录价和各批核查日期�
     { id: "plan-0191", amount: 700, priceM: 999, priceY: 560, cur: "CNY", sources: [codebuddy] },
     { id: "plan-0195", amount: 219, priceM: 239, priceY: null, cur: "CNY", sources: [traeCN] },
     { id: "plan-0196", amount: 629, priceM: 699, priceY: null, cur: "CNY", sources: [traeCN] },
-    { id: "plan-0197", amount: 10, priceM: 10, priceY: 7.5, cur: "USD", sources: [
-      { id: "cn-trae-global", url: "https://www.trae.ai/pricing", evidence: /自动续费10美元\/月/ },
-    ] },
   ];
   for (const { id, amount, priceM, priceY, cur, sources } of fixtures) {
     const p = plan(page, id);
@@ -237,27 +267,33 @@ test("推荐卡对比与权益动作可直接访问，无需展开购买详情",
   page.healthy();
 });
 
-test("TRAE Pro 单月购买、自动续费与年付按各自价格参与预算和表格", async () => {
+test("TRAE 国际版保留年付折月估算，未公布的单次购买价不进预算和表格", async () => {
   const page = await openPage();
   const app = page.runtime;
   const trae = plan(page, "plan-0197");
   const quote = (billing: string) => app.pickerPaymentQuote(trae, billing);
-  assert.equal(quote("M").monthlyNative, 15);
-  assert.equal(quote("M").firstNative, 15);
-  assert.equal(quote("M").annualNative, 180);
-  assert.equal(quote("A").monthlyNative, 10);
-  assert.equal(quote("Y").annualNative, 90);
-  near(quote("M").monthlyCNY, 15 * app.RATE_USD_CNY);
-  near(quote("A").monthlyCNY, 10 * app.RATE_USD_CNY);
-  /* 人民币预算明确落在 $10 续费与 $15 单月价之间，避免汇率变化使固定 ¥100 落入比较容差。 */
-  const budgetCNY = 12.5 * app.RATE_USD_CNY;
-  Object.assign(app.pickerState, { billing: "M", budget: String(budgetCNY), region: "all" });
-  assert.equal(app.withinBudget(trae), false, "单月 $15 超过按 $12.50 换算的人民币预算");
+  assert.equal(quote("M").monthlyNative, 20);
+  assert.equal(quote("A").firstNative, 20);
+  assert.equal(quote("A").renewalNative, 20);
+  assert.equal(quote("A").inferred, false);
+  assert.equal(quote("Y").monthlyNative, 16.67);
+  assert.equal(quote("Y").annualApprox, true);
+  assert.equal(trae.annualTotal, undefined);
+  const check = app.priceCheckOf(trae)!;
+  assert.equal(check.checkedAt, "2026-12-16");
+  assert.ok(check.sourceIds.includes("trae-intl-20261216"));
+  assert.equal(app.pickerPaymentQuote(plan(page,"plan-0267"),"A").firstNative, 60);
+  assert.equal(app.pickerPaymentQuote(plan(page,"plan-0268"),"Y").monthlyNative, 166.67);
+  Object.assign(app.pickerState, { billing: "M", budget: String(18 * app.RATE_USD_CNY), region: "all" });
+  assert.equal(app.withinBudget(trae), false);
   app.pickerState.billing = "A";
-  assert.equal(app.withinBudget(trae), true, "$10 连续续费在同一人民币预算内");
+  assert.equal(app.withinBudget(trae), false);
+  app.pickerState.billing = "Y";
+  assert.equal(app.withinBudget(trae), true);
   const { default: PlanPrice } = await import("../components/PlanPrice.vue");
   const cell = mount(PlanPrice, { props: { plan: trae } });
-  assert.match(cell.text(), /连续包月价；单月一次购买 \$15/);
+  assert.match(cell.text(), /\$20/);
+  assert.doesNotMatch(cell.text(), /单月一次购买|\$15/);
   cell.unmount();
   await page.settle();
   page.healthy();

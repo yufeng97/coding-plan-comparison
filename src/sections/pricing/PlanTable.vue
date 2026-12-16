@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, reactive, ref, toRefs, watch } from "vue";
-import { CAT_LABEL, REGION_LABEL, planTitle, tableVendors } from "@domain/core";
+import { SERVICE_RISKS } from "@generated/catalog";
+import { RISK_GROUP, CAT_LABEL, REGION_LABEL, planTitle, tableVendors } from "@domain/core";
 import { APP_DEFAULTS, boundedSearch, cmpState, pickerState, tableState } from "@state/app";
 import { focusTableControl, revealAndFocusTableControl } from "@browser/interaction";
 import { updateAppState, URL_VALID } from "@browser/url-state";
@@ -154,7 +155,11 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
           <select id="selectRegion" class="select" aria-label="按地区筛选数据表" :value="state.region" @change.stop="change(() => { state.region = targetValue($event); })"><option value="all">全部地区</option><option value="cn">国内</option><option value="intl">国际</option></select>
         </label>
         <label for="selectVendor"><span class="filter-caption">厂商</span>
-          <select id="selectVendor" class="select" aria-label="按厂商筛选数据表" :value="state.vendor" @change.stop="change(() => { state.vendor = targetValue($event); })"><option value="all">全部厂商</option><option v-for="vendor in vendors" :key="vendor" :value="vendor">{{ vendor }}</option></select>
+          <select id="selectVendor" class="select" aria-label="按厂商筛选数据表" :value="state.vendor" @change.stop="change(() => { state.vendor = targetValue($event); })"><option value="all">全部厂商</option><option v-for="vendor in vendors" :key="vendor" :value="vendor">{{ vendor }}</option>
+            <optgroup v-if="SERVICE_RISKS.length" :label="RISK_GROUP">
+              <option v-for="risk in SERVICE_RISKS" :key="risk.vendor" :value="risk.vendor">{{ risk.vendor }} · 仅查历史</option>
+            </optgroup>
+          </select>
         </label>
       </div>
       <button id="tableExtraToggle" type="button" class="chip" :class="{ active: state.extra }" :aria-pressed="state.extra" :title="state.extra ? '隐藏中转站和价格待核实的历史记录' : `显示中转站和价格待核实的历史记录${hiddenExtra ? `（当前筛选下 ${hiddenExtra} 档）` : ''}`" @click.stop="change(() => { state.extra = !state.extra; })">含中转与待核价</button>
@@ -204,7 +209,13 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
           </td>
         </tr>
         <tr v-if="!rows.length"><td :colspan="columns.length" class="table-empty">
-          <template v-if="state.fromPicker && freePickerBudget"><b>选购预算为「免费」，公开标价表不含免费档</b><p>免费档在<a href="#free">免费 Coding 入口</a>；取消选购条件可查看全部标价记录。</p><button type="button" class="chip" data-apply-picker="table" @click.stop="applyPickerScope('table')">取消选购条件</button></template>
+          <template v-if="result.risks.length">
+            <b>{{ RISK_GROUP }}</b>
+            <p>已移出在售清单，建议暂停充值和续费。停运情况尚未证实。</p>
+            <p v-for="risk in result.risks" :key="risk.vendor"><a :href="'./' + risk.path">{{ risk.vendor }} 风险档案与历史价格 →</a></p>
+            <button type="button" class="chip" data-reset-table @click.stop="change(reset)">清除筛选</button>
+          </template>
+          <template v-else-if="state.fromPicker && freePickerBudget"><b>选购预算为「免费」，公开标价表不含免费档</b><p>免费档在<a href="#free">免费 Coding 入口</a>；取消选购条件可查看全部标价记录。</p><button type="button" class="chip" data-apply-picker="table" @click.stop="applyPickerScope('table')">取消选购条件</button></template>
           <template v-else><b>没有匹配的公开标价记录</b><p>{{ filterText }}没有结果{{ hiddenExtra ? `，另有 ${hiddenExtra} 档中转站或待核价格未显示` : "" }}。可以{{ state.fromPicker ? "调整「帮我选」条件、" : "" }}调整关键词或清除筛选。{{ cmpState.items.length ? "已选的对比方案仍保留。" : "" }}</p><button v-if="hiddenExtra" type="button" class="chip" data-table-extra @click.stop="change(() => { state.extra = true; })">显示中转站与待核价格</button> <button id="tableEmptyResetBtn" type="button" class="chip" data-reset-table @click.stop="change(reset)">清除筛选</button></template>
         </td></tr>
       </tbody>
@@ -214,4 +225,8 @@ onBeforeUnmount(() => { release(); clearTimeout(searchTimer); flashTimers.forEac
     <button id="tableMoreBtn" type="button" class="chip" :hidden="visibleRows.length >= rows.length" aria-controls="tableBody" @click.stop="more()">显示更多记录（还有 {{ rows.length - visibleRows.length }} 条）</button>
     <button id="tableAllBtn" type="button" class="chip" :hidden="rows.length - visibleRows.length <= pageSize" aria-controls="tableBody" @click.stop="more(true)">显示全部 {{ rows.length }} 条</button>
   </div>
+  <aside v-if="SERVICE_RISKS.length && (rows.length || !result.risks.length)" class="maintenance-plan-actions" :aria-label="RISK_GROUP">
+    <strong>{{ RISK_GROUP }}</strong>
+    <a v-for="risk in SERVICE_RISKS" :key="risk.vendor" :href="'./' + risk.path">{{ risk.vendor }} 风险档案与历史价格 →</a>
+  </aside>
 </template>

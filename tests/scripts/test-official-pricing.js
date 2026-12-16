@@ -77,6 +77,10 @@ for (const ambiguous of [
 ])
   assert.throws(() => auditFeed(feed, ambiguous, data, now));
 const ampCard = "Unlimited self-hosted Orbs & runners, free Individual $21 ∕ mo. Megawatt Gigawatt Everything in Hobby, plus: Use tokens from anywhere Use your ChatGPT, Claude & other subs Bring your own keys (BYOK) $18 of Amp credits each month 45,000 Orb minutes each month Get Megawatt";
+const ampTiers = ampCard.replace("Megawatt Gigawatt", "Megawatt 20 Megawatt 50 50 Megawatt 100 100 Gigawatt")
+  .replace("$21", "$20").replace("$18", "$20");
+assert.equal(amp(ampTiers)[0].patch.priceM, 20);
+assert.throws(() => amp(ampTiers.replace("$20", "$50")), /选中档/);
 assert.equal(amp(ampCard)[0].patch.priceM, 21);
 assert.match(amp(ampCard)[0].patch.quota, /\$18 Amp credits.*45,000 分钟/);
 assert.throws(() => amp(ampCard.replace("each month", "each year")));
@@ -116,6 +120,16 @@ function priceDoc(rate) {
     )
     .join("\n");
 }
+const markup = ["Carbon", "Hydrogen", "Neon", "Argon"].map(name =>
+  '## Gemini 4 ' + name + ' {#gemini-4-' + name.toLowerCase() + '}\nStandard\n\n<table>\n' +
+  [["Feature","Free Tier","Paid Tier, per 1M tokens in USD"], ["Input price","Free","$4.00"],
+    ["Output price (including thinking tokens)","Free","$20.00"], ["Context caching price","Free","$0.20"]]
+    .map(row => "<tr>" + row.map(value => "<td>" + value + "</td>").join("") + "</tr>").join("\n") + "</table>"
+).join("\n");
+assert.deepEqual(googleApi(markup, now)[0].patch, { inUSD: 4, outUSD: 20, apiCache: 0.2 });
+assert.throws(() => googleApi(markup.replace("Standard", "Batch"), now));
+assert.throws(() => googleApi(markup.replace("in USD", "in CAD"), now));
+assert.throws(() => googleApi(markup + "\n" + markup, now));
 const dated = priceDoc(
   "$1 through November 30, 2026. $2 starting December 1, 2026.",
 );

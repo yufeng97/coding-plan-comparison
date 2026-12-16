@@ -244,7 +244,12 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
     else patchObject(declaration.initializer.elements[index], record.patch);
     if (originalKey !== key) delete rows[originalKey];
     // 权益公告进入变更历史，不能用它替换原币月费的来源、状态及复核日期。
-    if (!record.entitlementsOnly) rows[key] = { status: record.status, checkedAt: rowDate, sourceIds: record.sourceIds, reason: record.reason };
+    if (!record.entitlementsOnly) {
+      // 增量复核未能确认原价时，只撤下现行报价。失败原因和尝试日期另见增量台账。
+      rows[key] = options.incremental && previous && record.status === "unverified"
+        ? { ...previous, status: record.status, reason: record.reason }
+        : { status: record.status, checkedAt: rowDate, sourceIds: record.sourceIds, reason: record.reason };
+    }
     identity.set(record, { key, name, id: record.kind === "plan" ? record.id : originalKey.slice(record.kind.length + 1) });
     /* 任何状态只要改变事实都要进入真实变更历史（custom 也可能把价格改为询价）；无差异时 changeOf 返回 null。
      * unverified 已在上方禁止修改事实。 */
@@ -283,7 +288,7 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
   const expected = data.PLANS.length + data.API_PRICES.length + data.PAYG_REFERENCES.length + newPlans.length + newApis.length;
   if (!options.incremental && records.length !== expected) throw new Error(`审计覆盖不完整：${records.length}/${expected}`);
   const batchDate = options.incremental ? records.map((record) => record.checkedAt).sort().at(-1) : checkedAt;
-  const priceDate = options.incremental ? records.filter(r => !r.entitlementsOnly).map(r => r.checkedAt).sort().at(-1) : batchDate;
+  const priceDate = options.incremental ? records.filter(r => !r.entitlementsOnly && r.status !== "unverified").map(r => r.checkedAt).sort().at(-1) : batchDate;
   checkedAt = priceDate && priceDate > data.PRICE_CHECKS.checkedAt ? priceDate : data.PRICE_CHECKS.checkedAt;
   const priceDeclaration = declarations.get("PRICE_CHECKS");
   if (!priceDeclaration || !priceDeclaration.initializer) throw new Error("缺 PRICE_CHECKS");

@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-12-16",
+  "incremental": true,
+  "totals": {
+    "plans": 272,
+    "api": 52,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "gemini-team-20261216",
+      "url": "https://antigravity.google/pricing/",
+      "evidence": "Gemini Team Standard 与 Premium 月付为每席 25 和 125 美元，年付折月起价分别为 20 和 100 美元。最多 200 席，按人分配用量。合作模型需管理员启用并预付按量使用，试用期不可用。",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0276",
+      "vendor": "Google",
+      "name": "Gemini Team Standard",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "gemini-team-20261216"
+      ],
+      "reason": "按官网团队方案和月付脚注分别核对，年付只列起价。",
+      "new": {
+        "id": "plan-0276",
+        "vendor": "Google",
+        "cat": "team",
+        "region": "intl",
+        "cur": "USD",
+        "seat": true,
+        "tools": "Google Antigravity",
+        "models": "Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Orchestrator。合作模型按量另付。",
+        "url": "https://antigravity.google/pricing/",
+        "priceY": 20,
+        "plan": "Gemini Team Standard",
+        "priceM": 25,
+        "quota": "按人分配用量，未公布固定请求数。",
+        "note": "最多 200 席，分批开放。年付折月为起价。合作模型默认关闭，须管理员开启并预付费，试用期不可用。",
+        "ownClient": true
+      },
+      "patch": {},
+      "current": {
+        "vendor": "Google",
+        "plan": "Gemini Team Standard",
+        "priceM": 25,
+        "priceY": 20,
+        "cur": "USD",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0277",
+      "vendor": "Google",
+      "name": "Gemini Team Premium",
+      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "gemini-team-20261216"
+      ],
+      "reason": "按官网团队方案和月付脚注分别核对，年付只列起价。",
+      "new": {
+        "id": "plan-0277",
+        "vendor": "Google",
+        "cat": "team",
+        "region": "intl",
+        "cur": "USD",
+        "seat": true,
+        "tools": "Google Antigravity",
+        "models": "Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Orchestrator。合作模型按量另付。",
+        "url": "https://antigravity.google/pricing/",
+        "priceY": 100,
+        "plan": "Gemini Team Premium",
+        "priceM": 125,
+        "quota": "按人限额，官方标为 Standard 的 5 倍。未公布固定请求数。",
+        "note": "最多 200 席，分批开放。年付折月为起价。合作模型默认关闭，须管理员开启并预付费，试用期不可用。",
+        "ownClient": true
+      },
+      "patch": {},
+      "current": {
+        "vendor": "Google",
+        "plan": "Gemini Team Premium",
+        "priceM": 125,
+        "priceY": 100,
+        "cur": "USD",
+        "seat": true
+      }
+    }
+  ]
+}

@@ -57,6 +57,7 @@
   --chart-cn: #0d7a5c;
   --chart-official: var(--green);
   --chart-estimate: var(--gold);
+  --bill-api: #566e8b;
   --card-main: #49745f;
   --card-daily: #b46924;
   --card-upgrade: #4361a8;
@@ -99,8 +100,7 @@
   --sans: "Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
 }
 
-/* 首选套餐采用深松绿底，与暗色主题共用前景、状态和数据色。 */
-html[data-theme="dark"], .quick-card.is-primary {
+html[data-theme="dark"] {
   color-scheme: dark;
   --paper: #151c18;
   --panel: #1c241f;
@@ -146,6 +146,7 @@ html[data-theme="dark"], .quick-card.is-primary {
   --chart-cn: #34d399;
   --chart-official: var(--green);
   --chart-estimate: var(--gold);
+  --bill-api: #9cb7d9;
   --card-main: #2fd4bd;
   --card-daily: #e6b85c;
   --card-upgrade: #8ba1ff;

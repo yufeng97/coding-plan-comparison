@@ -43,6 +43,7 @@
   position: sticky; left: 0; z-index: 2; background: var(--panel-2);
 }
 #cmpTable td { min-width: 210px; max-width: 330px; color: var(--text); }
+#cmpTable [data-cmp-row="payment"] td { text-wrap: balance; }
 #cmpTable td b { color: var(--ink); }
 .cmp-diff-row td { background: var(--surface); }
 .cmp-best-price { box-shadow: inset 3px 0 0 var(--green); }

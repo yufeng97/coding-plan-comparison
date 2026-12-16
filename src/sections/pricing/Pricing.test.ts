@@ -67,6 +67,16 @@ test("价格图的搜索去向区分可用免费入口、其他免费档和重�
   expect([...devin.free, ...devin.otherFree, ...devin.quote, ...devin.inTable].some((p) => p.sameAs)).toBe(false);
 });
 
+test("风险厂商只在个人图展示档案入口，不归入询价或免费档", () => {
+  const archived = app.personalView("88code");
+  expect(archived.risks.map(r => r.vendor)).toEqual(["88code"]);
+  expect(archived.rows).toHaveLength(0);
+  expect(archived.excludedCount).toBe(0);
+  expect(app.personalView("88 code").risks.map(r => r.vendor)).toEqual(["88code"]);
+  expect(app.personalView("plan-0058").risks.map(r => r.vendor)).toEqual(["88code"]);
+  for (const term of ["Claude Code", "Code", "PRO"]) expect(app.personalView(term).risks).toHaveLength(0);
+});
+
 test("个人图只给同屏跨地区的同名套餐补充地区，原名与提示信息保留", async () => {
   await personal.render();
   const local = app.PLANS.find(p => p.id === "plan-0193")!;

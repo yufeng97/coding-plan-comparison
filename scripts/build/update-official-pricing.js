@@ -194,8 +194,8 @@ async function downloadCatalog(url) {
         "CodingPlanComparison/1.0 (+https://github.com/yufeng97/coding-plan-comparison)",
     },
   });
-  if (result.response.status !== 200 || result.finalURL !== url)
-    throw Error("官方页面重定向或访问受限：" + result.finalURL);
+  if (result.response.status !== 200) throw Error(`官方响应状态异常（HTTP ${result.response.status}）`);
+  if (result.finalURL !== url) throw Error("官方页面重定向：" + result.finalURL);
   if (!result.text.trim()) throw Error("官方响应正文为空");
   return result.text;
 }
@@ -209,6 +209,7 @@ function auditFeed(feed, raw, data, now) {
   const records = [],
     sources = [];
   const seen = new Set();
+  const observations = [];
   for (const fact of feed.parse(raw, now)) {
     const isPlan = fact.kind === "plan",
       key = isPlan ? fact.id : feed.vendor + "|" + fact.name;
@@ -267,6 +268,9 @@ function auditFeed(feed, raw, data, now) {
         throw Error("现有字段不能独立替换，须复核：" + key + "/" + field);
       fact.patch[field] += item[field].slice(prefix[0].length);
     }
+    // 周报需要保留未发生变化的核对字段，不能用增量写入数代替核查范围。
+    if (isPlan) observations.push({ id: item.id, url: feed.url, fields: fact.patch,
+      ...(feed.renewalOnly ? { availability: "renewal" } : {}) });
     const changes = Object.entries(fact.patch).filter(
       ([k, v]) => item[k] !== v,
     );
@@ -299,7 +303,7 @@ function auditFeed(feed, raw, data, now) {
     });
   }
   if (!seen.size) throw new Error("未读取到已登记的套餐或模型");
-  return { records, sources, count: seen.size };
+  return { records, sources, observations, count: seen.size };
 }
 async function collect(
   data,
@@ -360,6 +364,7 @@ async function collect(
   await Promise.all(Array.from({ length: 6 }, worker));
   const successful = results.filter((r) => !r.error);
   return {
+    observations: successful.flatMap(r => r.observations || []),
     coverage: jobs.map((job, i) => ({
       name: job.name,
       count: results[i].count || 0,
@@ -461,4 +466,4 @@ if (require.main === module)
     console.error(e.message);
     process.exitCode = 1;
   });
-module.exports = { feeds, auditFeed, collect };
+module.exports = { feeds, auditFeed, collect, download, downloadCatalog };
