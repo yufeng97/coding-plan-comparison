@@ -39,13 +39,14 @@
       "id": "2026-12-15-copilot-five-model-retirements",
       "date": "2026-12-15",
       "title": "Copilot 确认五款模型退役，Kimi K3 改至 12 月 18 日",
-      "summary": "GitHub 确认多数 Copilot 入口从 12 月 14 日起退役 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon 和 Grok 4.6。个人年付订阅者仍可使用 Claude Haiku 4.5。Kimi K3 的退役改为 12 月 18 日。",
+      "summary": "GitHub 确认多数 Copilot 入口从 12 月 14 日起退役 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon 和 Grok 4.6。Claude Haiku 4.5 仅保留给个人年付 Pro、Pro+ 订阅者。Kimi K3 的退役改为 12 月 18 日。",
       "category": "deprecation",
       "vendor": "GitHub Copilot",
       "source": "GitHub 官方退役更新日志",
       "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
       "evidenceUrls": [
-        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/"
+        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "https://docs.github.com/en/copilot/get-started/plans"
       ],
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-17"
@@ -79,7 +80,7 @@
       "id": "2026-12-15-claude-code-2-1-348",
       "date": "2026-12-15",
       "title": "Claude Code 2.1.348 修复 MCP 断线和代理网关回归",
-      "summary": "正式版修复 2.1.347 引入的两类问题，包含短暂断线后部分 HTTP MCP 工具丢失，以及拒绝新 beta 请求头的代理网关导致较新模型每条消息失败。UserPromptSubmit hooks 同时增加了提示内图片和文档的附件信息。",
+      "summary": "正式版修复 2.1.347 的两处回归。HTTP MCP 短暂断线后不会丢失工具，较新模型经网关或云代理调用时，也修复了代理返回点名新 beta 请求头的 403 所导致的逐条消息失败。UserPromptSubmit hooks 新增图片与文档的附件信息。",
       "category": "tool-update",
       "vendor": "Anthropic",
       "source": "Anthropic Claude Code 发布记录",
@@ -323,6 +324,21 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "2026-12-07-meta-muse-ember-1-1",
+      "date": "2026-12-07",
+      "title": "Meta 发布用于编程子任务的 Muse Ember 1.1",
+      "summary": "Meta 12 月 7 日发布 Muse Ember 1.1，面向高频编程子任务、工具调用和多模态输入。Model API 的 muse-ember-1.1 使用 Standard 模式；Muse Code 按量入口及所有订阅档均可选。1.1 的按量价格不随上下文长度分档。",
+      "category": "model-release",
+      "vendor": "Meta",
+      "source": "Meta 官方发布公告",
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "evidenceUrls": [
+        "https://dev.meta.ai/docs/muse-ember"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-17"
+    },
+    {
       "id": "2026-12-07-copilot-visual-studio-november",
       "date": "2026-12-07",
       "title": "Visual Studio 11 月更新默认启用新 Copilot 对话",
@@ -404,7 +420,7 @@
       "id": "2026-12-01-amazon-ergo-1-0",
       "date": "2026-12-01",
       "title": "Amazon 发布面向软件工程的 Ergo‑1.0 开放权重",
-      "summary": "Amazon 12 月 1 日发布 Ergo‑1.0。Bedrock 提供托管 Responses API；Hugging Face 提供自托管权重。模型卡列出 1.1 万亿参数、每 Token 激活 550 亿，最长上下文 100 万 Token，面向长程编程任务和代理工作流。",
+      "summary": "Amazon 12 月 1 日发布 Ergo‑1.0。Bedrock 的托管 Responses API 使用美国或全球跨区域推理，中国区域不可用。Hugging Face 提供自托管权重。模型卡列出 1.1 万亿参数、每 Token 激活 550 亿、最长上下文 100 万 Token，面向长程编程与代理工作。",
       "category": "model-release",
       "vendor": "Amazon",
       "source": "Amazon Bedrock 官方模型卡",

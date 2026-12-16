@@ -34,7 +34,7 @@
       "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
       "status": "published",
       "reviewedAt": "2026-12-17",
-      "reason": "12 月 15 日正式确认五款于前一日退役，Kimi K3 从旧预告延期至 12 月 18 日。年付个人 Haiku 4.5 例外由公告和原预告复核。",
+      "reason": "12 月 15 日正式确认五款于前一日退役，Kimi K3 改至 12 月 18 日。计划文档脚注明确 Haiku 4.5 只保留给个人年付 Pro 和 Pro+，月付不含。",
       "contentHash": "4ee993f055f150dec86f46d640162a0e35afec0f43d0d16896cac24a87b25ed6",
       "curatedId": "2026-12-15-copilot-five-model-retirements",
       "needsPricingFollowUp": true
@@ -83,6 +83,16 @@
       "reason": "Amazon 原厂发布和 Bedrock 正式模型卡都给出 12 月 1 日首发，明确托管与自托管入口。12 月 16 日报道作为发现线索；续上先前未发布草稿。",
       "contentHash": "3bf7adfa46643233f228b90b14ef1ececc76005c2a2d69551c95593fc8fa8603",
       "curatedId": "2026-12-01-amazon-ergo-1-0"
+    },
+    {
+      "id": "1f274524eee0b8d32f9277f09a729fc0d9f40121953b028f0edfb2b8ab869747",
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "Meta 一手博文明确 12 月 7 日首发，模型规格页确认 Standard Model API 与全部 Muse Code 订阅。各平台限免细节和具体账单另按独立证据核查。",
+      "contentHash": "43b50df2d8159ea24716cd81f8606b9792f7ad391715829d9e393e1eccc3b982",
+      "curatedId": "2026-12-07-meta-muse-ember-1-1",
+      "needsPricingFollowUp": true
     },
     {
       "id": "e86aae62215a24bc76a7862cd15a735f9bd214f565c5b86e64468bb6043a84b7",
