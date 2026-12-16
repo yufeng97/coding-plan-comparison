@@ -107,11 +107,17 @@ test("credits 额度按当前输入缓存比例重算，其余套餐明确标为
   Object.assign(app.pickerState, { region: "all", budget: "any" });
   Object.assign(app.calcState, { requests: "100", tokens: "7500", days: "20" });
   await calculator.render();
-  expect(app.usageCoverageRows(15).some((row) => row.p.id === "plan-0091")).toBe(true);
+  const planId = "plan-0091";
+  const currentModel = "Claude Sonnet 5";
+  const workloadM = 5;
+  const hasCopilotRow = (model: string) => app.usageCoverageRows(workloadM, app.calcState, model)
+    .some((row) => row.p.id === planId);
+  expect(hasCopilotRow(currentModel)).toBe(true);
+  expect(app.usageCoverageRows(0, app.calcState, "Gemini 3.8 Flash").some((row) => row.p.id === planId)).toBe(false);
   await calculator.wrapper.get("#costInput").setValue("0");
   await calculator.wrapper.get("#costCache").setValue("0");
-  expect(app.usageCoverageRows(15).some((row) => row.p.id === "plan-0091")).toBe(false);
-  const smaller = app.usageCoverageRows(1).find((row) => row.p.id === "plan-0091")!;
+  expect(hasCopilotRow(currentModel)).toBe(false);
+  const smaller = app.usageCoverageRows(1, app.calcState, currentModel).find((row) => row.p.id === planId)!;
   expect(smaller.m.model).toBe("Claude Sonnet 5");
   expect(smaller.c.moLow).toBeCloseTo(15 / 10);
   expect(smaller.quotaBasis).toBe("workload");
