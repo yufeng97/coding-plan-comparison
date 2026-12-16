@@ -54,7 +54,7 @@ test("手机首屏直达近期变化，历史公告可用键盘展开，已拒�
   const earlier = page.locator("details").filter({ has: page.locator("#earlierList") });
   if (await earlier.count()) {
     await expect(earlier.locator("li").first()).toBeHidden();
-    await earlier.locator("summary").focus();
+    await earlier.locator(":scope > summary").focus();
     await page.keyboard.press("Enter");
     await expect(earlier.locator("li").first()).toBeVisible();
   }
@@ -112,7 +112,7 @@ test("生成当天打开动态后补齐历史，下载期间展开的折叠和�
   await page.route("**/SiteDynamics-*.js", async route => { await hold; await route.continue(); });
   await page.goto("/");
   const earlier = page.locator("details").filter({ has: page.locator("#earlierList") });
-  const summary = earlier.locator("summary");
+  const summary = earlier.locator(":scope > summary");
   await expect(earlier.locator("li")).toHaveCount(1);
   await tab(page, "动态与关注").click();
   await summary.focus();
