@@ -2,6 +2,30 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-15-copilot-agent-merge-cloud",
+      "date": "2026-12-15",
+      "title": "云端 Agent Merge 可自动处理审查意见",
+      "summary": "12 月 15 日 GitHub 写明，云端 Agent Merge 除失败的 Actions 和合并冲突外，还可自动处理 Copilot 审查、人工审查和 Advanced Security 代码扫描告警。仓库管理员和组织所有者可用拉取请求策略批量开启。用量记在打开该 PR 的用户名下，没有 Copilot 许可的用户和机器人不会自动加入。公告称所有付费套餐可用。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-15-copilot-automations-sharing",
+      "date": "2026-12-15",
+      "title": "Copilot Automations 支持复制分享与切换分支",
+      "summary": "12 月 15 日 GitHub 写明，自动化可复制到有写权限的其他仓库，或用链接分享创建当时的触发器、工具和提示词快照。自动化可读写议题与 PR 附件，并可用 Change branch 工具切换分支。仅私有和内部仓库、所有付费套餐可用，可在 github.com、Copilot 应用和 VS Code 中管理。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
       "id": "2026-12-15-copilot-cloud-testing",
       "date": "2026-12-15",
       "title": "Copilot 云端会话开放终端、文件与桌面操作",
@@ -25,6 +49,18 @@
       "vendor": "GitHub Copilot",
       "source": "GitHub 官方更新日志",
       "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-15-qianwen-token-plan-flash-1214",
+      "date": "2026-12-15",
+      "title": "千问 Token Plan 接入 Flash 1214 并限时夜间五折",
+      "summary": "12 月 15 日更新日志写明 deepseek-v4.1-flash-1214 进入个人版和团队版，支持推理、视觉理解和文本生成，并限时夜间五折；该条没有写明折扣时段。同页还记录 12 月 8 日团队版上线 Kimi K3.1 Pro，个人版和团队版上线 happywan 视频生成；12 月 4 日 GLM-5.4、12 月 2 日 decision-model 进入个人版和团队版，后者调用消耗 Credits。",
+      "category": "pricing-change",
+      "vendor": "千问 AI 平台",
+      "source": "千问 Token Plan 官方更新日志",
+      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
     },
@@ -128,6 +164,30 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "2026-12-10-github-desktop-4-copilot-commits",
+      "date": "2026-12-10",
+      "title": "GitHub Desktop 4.0 按账号提交并拆分 Copilot 提交",
+      "summary": "12 月 10 日 GitHub Desktop 4.0 为每个登录账号单独设置提交姓名和邮箱，仓库按所属账号提交，不再沿用全局 Git 身份；与外部 Git 程序共享身份默认关闭。Copilot 可把选中改动拆成多次提交并生成说明，官方写明所有 Copilot 套餐可用。Desktop 本身可免费下载。",
+      "category": "tool-update",
+      "vendor": "GitHub",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-10-kimi-code-v17-v210",
+      "date": "2026-12-10",
+      "title": "Kimi Code 12 月 10 日更新会话导航与实验性 Tower",
+      "summary": "官方更新日志在 12 月 10 日记录 v1.7.0 与 v2.10.0。v1.7.0 可按浏览顺序在会话间前进和后退，并在工具行查看图片。v2.10.0 在开启文件监听时，保存 Hooks 后对运行中的会话立即生效。实验性 Tower 用 /tower on 开启，由 TowerExec 脚本批量调度子 Agent。日志未改会员价格或额度。",
+      "category": "tool-update",
+      "vendor": "月之暗面 Kimi",
+      "source": "Kimi Code 官方更新日志",
+      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
+      "needsPricingFollowUp": false,
+      "checkedAt": "2026-12-16"
+    },
+    {
       "id": "2026-12-10-proton-lumo-code",
       "date": "2026-12-10",
       "title": "Proton 公开发布 Lumo Code 与 Lumo API",
@@ -155,6 +215,42 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "2026-12-09-copilot-app-office-preview",
+      "date": "2026-12-09",
+      "title": "Copilot 应用公开预览 Office 文件画布",
+      "summary": "12 月 9 日 GitHub 宣布 Copilot 应用公开预览 Word、Excel 和 PowerPoint。个人套餐默认开启，Business 与 Enterprise 默认关闭，由 Copilot 策略控制。在画布中新建或修改文件需要 Microsoft 365 Copilot 许可，权限遵循 Microsoft 365，新文件保存到 OneDrive。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-07-copilot-visual-studio-november",
+      "date": "2026-12-07",
+      "title": "Visual Studio 11 月更新默认启用新 Copilot 对话",
+      "summary": "12 月 7 日更新写明，Visual Studio 2026 的新 Copilot 对话已成为符合条件账号的默认体验，并可管理指令、技能和 MCP。还能用 Copilot 分析崩溃转储、自动解决 Git 冲突，以及按变更组审查 PR。公告列出 Free、Student、Pro、Pro+、Max、Business 和 Enterprise。下载 Visual Studio 2026 即可使用这些更新，Insiders 渠道可体验更新的版本。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-07-github-copilot-in-visual-studio-november-update-2/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-04-copilot-vscode-november",
+      "date": "2026-12-04",
+      "title": "VS Code 11 月代理更新含多项预览能力",
+      "summary": "12 月 4 日日志汇总 VS Code 1.145 至 1.148。Browser Use 仍在预览，代理可操作设为默认浏览器的 Chrome 或 Edge，并沿用已登录的会话。远程 HTML 预览、聊天独立窗口和为代理创建 Dev Container 均处于预览或实验阶段，需分别开启设置。Inbox 模式也是实验功能。公告没有调整套餐价格或额度。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+      "needsPricingFollowUp": false,
+      "checkedAt": "2026-12-16"
+    },
+    {
       "id": "2026-12-04-qwen4-35b-a3b-open-weights",
       "date": "2026-12-04",
       "title": "Qwen4-35B-A3B 发布可自托管权重",
@@ -170,6 +266,45 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "2026-11-23-glm-5-4-autoclaw-quota",
+      "date": "2026-12-03",
+      "title": "GLM-5.4 的 AutoClaw 说明改为周额度 1.5 倍",
+      "summary": "12 月 3 日正文写明 GLM-5.4 在 AutoClaw 可处理图像、视频、文件和文本，上下文 100 万 token，输出上限 12.8 万 token。有周额度的套餐使用 GLM-5.4 时，额度为 GLM-5.3 的 1.5 倍。11 月 23 日固定链接仍写 V2、V3 与 Team 获得 1.5 倍用量。两处口径不同，月费是否变化交巡检。",
+      "category": "pricing-change",
+      "vendor": "Z.ai",
+      "source": "AutoClaw 官方模型博客",
+      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
+      "checkedAt": "2026-12-16",
+      "needsPricingFollowUp": true,
+      "evidenceUrls": [
+        "https://autoclaw.z.ai/en/blog/model/fdbcf670-a0a2-4aed-8e9b-7f1ccca63027/"
+      ]
+    },
+    {
+      "id": "2026-12-03-copilot-connectors-preview",
+      "date": "2026-12-03",
+      "title": "Copilot 公开预览 17 个新连接器",
+      "summary": "12 月 3 日 GitHub 以公开预览新增 17 个连接器，包括 Azure DevOps、Trello、Cypress、Semgrep 和 PlanetScale。所有 Copilot 套餐可用。Business 和 Enterprise 需要管理员开启 Editor preview features；若企业 MCP 允许名单逐个列出而非通配，还要加入新连接器。部分服务另有自家前提。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-03-copilot-s2s-auth-ga",
+      "date": "2026-12-03",
+      "title": "Copilot SDK 服务到服务认证正式可用",
+      "summary": "12 月 3 日 GitHub 宣布该能力正式可用。服务可用 GitHub App 的短期安装令牌代表组织调用，无需登录用户的凭据。用量归属并计费到安装应用的组织，组织的模型策略、预算和支出控制仍然生效。已在用公开预览的配置无需修改。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
+    },
+    {
       "id": "2026-12-01-copilot-org-model-rules",
       "date": "2026-12-01",
       "title": "GitHub 将关闭 Copilot 组织定向模型规则预览",
@@ -182,16 +317,16 @@
       "needsPricingFollowUp": false
     },
     {
-      "id": "2026-11-23-glm-5-4-autoclaw-quota",
-      "date": "2026-11-23",
-      "title": "GLM-5.4 在 AutoClaw 对部分 Coding Plan 提供 1.5 倍额度",
-      "summary": "AutoClaw 官方博客写明 GLM-5.4 已接入 AutoClaw，并可经 GLM Coding Plan 使用。V2、V3 与 Team 用户在 AutoClaw 中调用 GLM-5.4 时获得 1.5 倍用量。月费是否变化需另核套餐数据。",
-      "category": "pricing-change",
-      "vendor": "Z.ai",
-      "source": "AutoClaw 官方模型博客",
-      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
-      "checkedAt": "2026-12-02",
-      "needsPricingFollowUp": true
+      "id": "2026-11-30-grok-build-2-0-5",
+      "date": "2026-11-30",
+      "title": "Grok Build 2.0.5 合并终端与代理框架",
+      "summary": "11 月 30 日发布的 2.0.5 将终端界面与代理框架合成同一 CLI，可用 grok update --channel unified 或 cursor-agent update --channel grok 切换，并保留设置、MCP、技能、钩子和会话。/model 可使用第三方和开放权重模型，Anthropic、Google 与 OpenAI 是否可用取决于套餐，公告未列各档名单。12 月 1、2、3、5 日分别发布了 2.0.6、2.0.7、2.0.9、2.0.13。",
+      "category": "tool-update",
+      "vendor": "Grok",
+      "source": "Grok Build 官方更新日志",
+      "url": "https://grok.com/product/build/changelog",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-16"
     }
   ]
 }
