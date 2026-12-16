@@ -2947,12 +2947,6 @@ const METRICS_RAW = [
     note: "同一 $87 usage，按 Claude Sonnet 5 官价 $2/$10、缓存 $0.20 折 tokens。premium 模型另有周公平使用上限" },
 
   /* ---- GitHub Copilot Pro：1,500 credits = $15，按 Copilot 官方逐模型牌价折算 ---- */
-  { vendor: "GitHub Copilot", plan: "Pro", ver: "—", model: "Gemini 3.8 Flash",
-    region: "intl",
-    ref: "plan-0091",
-    creditUSD: 15, apiIn: 0.75, apiOut: 3.75, apiCache: 0.075,
-    tps: "未公布", source: "docs.github.com/copilot models-and-pricing",
-    note: "Gemini 3.5 Flash 已于 2026-10-02 在 Copilot 弃用，改按 Gemini 3.8 Flash 的 Copilot 促销价折算：输入 $0.75、缓存 $0.075、输出 $3.75（官方写明至 2026-12-31）。Pro 的 1,500 AI credits = $15" },
   { vendor: "GitHub Copilot", plan: "Pro", ver: "—", model: "Claude Sonnet 5",
     region: "intl",
     ref: "plan-0091",
