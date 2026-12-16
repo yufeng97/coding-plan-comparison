@@ -1,6 +1,6 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { catalog, goToSection } = require("./helpers");
+const { catalog, goToSection, waitForApp } = require("./helpers");
 /** ECharts 精简包已加载（库脚本定义的全局）。 */
 const chartLibraryLoaded = () => typeof window["echarts"]?.init === "function";
 
@@ -254,6 +254,9 @@ test("无原生dialog时完整权益可循环焦点并还原背景", async ({ pa
     Object.defineProperty(HTMLDialogElement.prototype,"close",{ value:undefined,configurable:true });
   });
   await page.goto("/");
+  await waitForApp(page);
+  // 入口和首尾控件必须随弹窗一起出现，即使后续脚本无法下载。
+  await page.route("**/js/*.js", route => route.abort());
   await page.locator("#quickGrid > .quick-card").first().locator(".qc-details > summary").click();
   const button = page.locator("#quickGrid [data-view-plan]").first();
   await button.click();

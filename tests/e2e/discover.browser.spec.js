@@ -29,7 +29,10 @@ test("从首页搜索版本，返回仍保留查询，可按工具和厂商反�
   await expect(page.locator("#pickerTool")).toHaveValue("claude");
   await page.goBack();
   await expect(page).toHaveURL(/\/tools\/claude-code\/$/);
-  await page.goForward();
+  // 从浏览器前进后退缓存恢复时，页面可能不会再次触发 load。
+  await page.goForward({waitUntil:"commit"});
+  await expect(page).toHaveURL(/tool=claude.*#quick$/);
+  await waitForApp(page);
   await expect(page.locator("#pickerTool")).toHaveValue("claude");
   await page.goto("/discover/");
   await search.fill("kimi");

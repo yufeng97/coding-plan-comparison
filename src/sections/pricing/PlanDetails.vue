@@ -9,11 +9,10 @@ import { useModalDialog } from "../../composables/useModalDialog";
 import { planDetailsView } from "@app/plan-details";
 import { navigateToSection } from "@app/section-navigation";
 import { closeCmpModal, PLAN_COLUMNS } from "@app/tables";
-import { asyncPanel } from "../../components/async-panel";
+// 历史摘要是弹窗焦点循环的最后一站，随弹窗挂载。展开后才加载历史数据。
+import PlanHistory from "../follow/PlanHistory.vue";
 import WatchButton from "../../components/WatchButton.vue";
 import CompareButton from "../../components/CompareButton.vue";
-// 只有用户查看完整权益时才需要历史面板。历史数据依旧在展开后获取。
-const PlanHistory = asyncPanel("价格与权益历史", () => import("../follow/PlanHistory.vue"));
 const planId = ref(""), dialog = ref<HTMLDialogElement | null>(null), backdrop = ref<HTMLElement | null>(null);
 const followFeedback = ref("");
 const modal = useModalDialog({
