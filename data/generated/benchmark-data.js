@@ -35,7 +35,7 @@ var BENCHMARKS = {
   "generatedAt": "2026-10-08",
   "public": {
     "schemaVersion": 1,
-    "checkedAt": "2026-12-13T12:28:45.404Z",
+    "checkedAt": "2026-12-15T19:38:01.063Z",
     "benchmarks": [
       {
         "id": "deepswe-v1-1",
@@ -50,7 +50,7 @@ var BENCHMARKS = {
         "scope": "113 个任务；70 个模型/推理配置；tokens 为每次计分尝试的平均输出 token，steps 为平均 agent 步数。",
         "sourceUrl": "https://deepswe.datacurve.ai/",
         "sourceUpdatedAt": "2026-09-22",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "deepswe-v1",
@@ -65,7 +65,7 @@ var BENCHMARKS = {
         "scope": "113 个任务；29 个模型/推理配置；tokens 为每次计分尝试的平均输出 token，steps 为平均 agent 步数。",
         "sourceUrl": "https://deepswe.datacurve.ai/",
         "sourceUpdatedAt": "2026-06-20",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "cursorbench-4-1",
@@ -80,7 +80,7 @@ var BENCHMARKS = {
         "scope": "90 个模型/推理配置；tokens 为平均输出 token，steps 为平均 agent 步数；完整公开数组包含页面默认隐藏的模型。",
         "sourceUrl": "https://cursor.com/evals",
         "sourceUpdatedAt": "2026-11-18",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "cursorbench-3-0-release",
@@ -95,7 +95,7 @@ var BENCHMARKS = {
         "scope": "历史发布节选：3 个模型，仅覆盖 Composer 2 发布文章表格，非完整榜单；未公开费用、输出 tokens 与步数。",
         "sourceUrl": "https://cursor.com/blog/composer-2",
         "sourceUpdatedAt": "2026-03-19",
-        "checkedAt": "2026-12-13T12:28:22.129Z"
+        "checkedAt": "2026-12-15T19:37:59.692Z"
       },
       {
         "id": "osworld-verified-757be6354f1b5f7e",
@@ -110,7 +110,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-10-01",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-631695ae72973eae",
@@ -125,7 +125,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-08-11",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-91fc36fe951f4395",
@@ -140,7 +140,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-10-01",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-140d9d6cdbd8e72a",
@@ -155,7 +155,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-10-31",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-a05e850e649155e6",
@@ -170,7 +170,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-01-13",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-cfd23976c5496a60",
@@ -185,7 +185,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-07-09",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-94f038dd80bb374f",
@@ -200,7 +200,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 357/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-2b931f9ce890e9e9",
@@ -215,7 +215,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-12-18",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-3f04b2fc54a5222e",
@@ -230,7 +230,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-10b92c8585dc2806",
@@ -245,7 +245,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-f9864779b452f55d",
@@ -260,7 +260,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-61bdfbd8f96f71bb",
@@ -275,7 +275,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 358/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-f510bc2779ec69f8",
@@ -290,7 +290,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-10-31",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-4d21dd43a4d4f5fa",
@@ -305,7 +305,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-08-11",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-74c1e9ab7dff1892",
@@ -320,7 +320,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 357/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-4f0295ab445ec436",
@@ -335,7 +335,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 358/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-10-01",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-16244be1e031e1e7",
@@ -350,7 +350,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-04-20",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-e07b4ef5756bac67",
@@ -365,7 +365,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 357/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-1facf9821ad3e017",
@@ -380,7 +380,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-68d7cf8052be1d9a",
@@ -395,7 +395,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-08-01",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-fe935b04b0aaa6ac",
@@ -410,7 +410,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 369/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-31",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-8bf58272d175d191",
@@ -425,7 +425,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 369/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-31",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-ca9584637809f4a7",
@@ -440,7 +440,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 369/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-31",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-db5b2741fd49cbc2",
@@ -455,7 +455,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-bcd30f92eca27676",
@@ -470,7 +470,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-033035aba0e121ec",
@@ -485,7 +485,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-c66cec064861a497",
@@ -500,7 +500,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-07-28",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-d93e3a1e38fa66c8",
@@ -515,7 +515,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-09-14",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-5e69cee66b9f804b",
@@ -530,7 +530,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-09-18",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-da36e998ab6b9705",
@@ -545,7 +545,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-07-25",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-6ef31cbfe9a718f8",
@@ -560,7 +560,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-08-04",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-87c9c83ffb8a18c7",
@@ -575,7 +575,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-08-04",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-4d224986e3dba520",
@@ -590,7 +590,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-08-18",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-b72ef31bc1214b19",
@@ -605,7 +605,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-08-18",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-a55cfe67e54e9609",
@@ -620,7 +620,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-09-03",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-6d9f61eb2d5e52b5",
@@ -635,7 +635,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-01-04",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-355123dfc296be3e",
@@ -650,7 +650,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-05-21",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-e7f952b3d643b82b",
@@ -665,7 +665,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-09-25",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-d50a41eed1bf0738",
@@ -680,7 +680,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-09-25",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-cec19598d513eb9f",
@@ -695,7 +695,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-12-11",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-fa77ded21eac1927",
@@ -710,7 +710,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-11-25",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-42b44d8af6457205",
@@ -725,7 +725,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-12-24",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-83bec4130d6ed88b",
@@ -740,7 +740,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 357/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2025-12-24",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-d6ff3e87acf28acc",
@@ -755,7 +755,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 360/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-01-06",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-5792405bb7f02f30",
@@ -770,7 +770,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 361/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-01-23",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-2de60bf5fca9b99c",
@@ -785,7 +785,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 358/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-02-25",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-453d93b8974f0931",
@@ -800,7 +800,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 356/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-03-08",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-d81c59493316e83a",
@@ -815,7 +815,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 356/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-03-27",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-2b59d1b04672aa4a",
@@ -830,7 +830,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 358/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-08-01",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-3485e5ec2a29a523",
@@ -845,7 +845,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 357/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-04-20",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-verified-a089a60b10d69f9f",
@@ -860,7 +860,7 @@ var BENCHMARKS = {
         "scope": "官方 Verified 文件；实际 359/369 项。不同样本数、步数与工具配置分表，Agent 成绩不是裸模型分数；不混入 self-reported 或原版 2024 结果。",
         "sourceUrl": "https://osworld-v1.xlang.ai/",
         "sourceUpdatedAt": "2026-07-01",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "osworld-2-25443e96866dc9ce",
@@ -875,7 +875,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-cc0dac940a1dcc9d",
@@ -890,7 +890,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-ab7e6a145c2df2f8",
@@ -905,7 +905,7 @@ var BENCHMARKS = {
         "scope": "官方 offline 子集；入口未公布该版本子集分母，不推定为 108 项。相同版本与配置分表，未注明 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-a38c6acc4d9766a1",
@@ -920,7 +920,7 @@ var BENCHMARKS = {
         "scope": "官方 offline 子集；入口未公布该版本子集分母，不推定为 108 项。相同版本与配置分表，未注明 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-3b7aa1e55bebdb70",
@@ -935,7 +935,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-7381604047e9053e",
@@ -950,7 +950,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-52a8a53d455a1927",
@@ -965,7 +965,7 @@ var BENCHMARKS = {
         "scope": "官方 offline 子集；入口未公布该版本子集分母，不推定为 108 项。相同版本与配置分表，未注明 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-1b6f50d4a24a1a80",
@@ -980,7 +980,7 @@ var BENCHMARKS = {
         "scope": "官方 offline 子集；入口未公布该版本子集分母，不推定为 108 项。相同版本与配置分表，未注明 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-f49d5e77437e60a3",
@@ -995,7 +995,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-7129fd69f530a13b",
@@ -1010,7 +1010,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-32d491d47ebfd028",
@@ -1025,7 +1025,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-c33484a37c2c3fbb",
@@ -1040,7 +1040,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-aa84d6c2196c4a9d",
@@ -1055,7 +1055,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-9f3cf4d55e6e3268",
@@ -1070,7 +1070,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-778056e11309cc5a",
@@ -1085,7 +1085,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-20acea07565b95be",
@@ -1100,7 +1100,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-3db74c47ad0ee704",
@@ -1115,7 +1115,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-07b5349c1b71cd8e",
@@ -1130,7 +1130,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-6f40ebafe931dafd",
@@ -1145,7 +1145,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-e71e22a39d696665",
@@ -1160,7 +1160,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-107dc6aef203ddd5",
@@ -1175,7 +1175,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-0ec1335e759840d8",
@@ -1190,7 +1190,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-060ce778fbef6e3d",
@@ -1205,7 +1205,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-7ad3e8297a2cf43a",
@@ -1220,7 +1220,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-84961eceeb18d7ca",
@@ -1235,7 +1235,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-caa5d5791382e24d",
@@ -1250,7 +1250,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-6feebb5dcbe6d216",
@@ -1265,7 +1265,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-746a4d35ad8735cc",
@@ -1280,7 +1280,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-2ba802002d08cbb0",
@@ -1295,7 +1295,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "osworld-2-a10b712ddcaab217",
@@ -1310,7 +1310,7 @@ var BENCHMARKS = {
         "scope": "官方全套 108 项；同版本与配置分表。Agent 条目为公开投稿，并附复现入口，不能视为官方团队独立实跑；官网未声明每条 trial 数。",
         "sourceUrl": "https://osworld-v2.xlang.ai/",
         "sourceUpdatedAt": "2026-12-01",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "hle-cais-2025-multimodal",
@@ -1323,9 +1323,9 @@ var BENCHMARKS = {
         "description": "专家知识与推理的闭卷问答，o3-mini 判卷；仅该站现有量化示例，未声称覆盖最新全部模型。",
         "configuration": "CAIS 公布量化表；无工具闭卷；模型精确 API ID、推理档位及 trials 未全部注明；显示值保留官网一位小数精度",
         "scope": "2,500 项公开多模态题；不含私有保留集，不与 Preview、Rolling 或 Diamond 混合。2025-04-03 为试题更新日期，非每个模型运行日期或榜单更新时间。",
-        "sourceUrl": "https://www.lastexam.ai/",
+        "sourceUrl": "https://lastexam.ai/",
         "sourceUpdatedAt": null,
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "hle-cais-2025-text-only",
@@ -1338,9 +1338,9 @@ var BENCHMARKS = {
         "description": "专家知识与推理的闭卷问答，o3-mini 判卷；仅该站现有量化示例，未声称覆盖最新全部模型。",
         "configuration": "CAIS 公布量化表；无工具闭卷；模型精确 API ID、推理档位及 trials 未全部注明；显示值保留官网一位小数精度",
         "scope": "仅文本子集，不能与 2,500 项多模态全集横比；官网未在表中注明分母。2025-04-03 为试题版本日期，并非榜单更新时间。",
-        "sourceUrl": "https://www.lastexam.ai/",
+        "sourceUrl": "https://lastexam.ai/",
         "sourceUpdatedAt": null,
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "hle-diamond-2026-high-closed-book-multimodal",
@@ -1353,9 +1353,9 @@ var BENCHMARKS = {
         "description": "公开清洗题集，500 道推理题和 500 道知识题；high / max 和 web+code 独立协议。",
         "configuration": "reasoning high；closed-book；无工具；high 取客户端 JSON，max 取原始 SSR 的切换表；官网未声明 pass@k / 重复 trials",
         "scope": "1,000 道公开多模态题，不含私有保留集；不是 HLE 原版 2,500 题或 Rolling。费用未公布；官网 tokens 部分来自不同批次并含重试，未绑定为本表 tokens。发布日不是已知的成绩更新日。",
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
         "sourceUpdatedAt": null,
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "hle-diamond-2026-high-closed-book-text",
@@ -1368,9 +1368,9 @@ var BENCHMARKS = {
         "description": "公开清洗题集，500 道推理题和 500 道知识题；high / max 和 web+code 独立协议。",
         "configuration": "reasoning high；closed-book；无工具；high 取客户端 JSON，max 取原始 SSR 的切换表；官网未声明 pass@k / 重复 trials",
         "scope": "官方显式 textOnly 模型，仅文本子集，分母未注明；不能与 1,000 道多模态题横比。",
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
         "sourceUpdatedAt": null,
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "hle-diamond-2026-max-closed-book-multimodal",
@@ -1383,9 +1383,9 @@ var BENCHMARKS = {
         "description": "公开清洗题集，500 道推理题和 500 道知识题；high / max 和 web+code 独立协议。",
         "configuration": "reasoning max；closed-book；无工具；high 取客户端 JSON，max 取原始 SSR 的切换表；官网未声明 pass@k / 重复 trials",
         "scope": "1,000 道公开多模态题，不含私有保留集；不是 HLE 原版 2,500 题或 Rolling。费用未公布；官网 tokens 部分来自不同批次并含重试，未绑定为本表 tokens。发布日不是已知的成绩更新日。",
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
         "sourceUpdatedAt": null,
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "hle-diamond-2026-max-closed-book-text",
@@ -1398,9 +1398,9 @@ var BENCHMARKS = {
         "description": "公开清洗题集，500 道推理题和 500 道知识题；high / max 和 web+code 独立协议。",
         "configuration": "reasoning max；closed-book；无工具；high 取客户端 JSON，max 取原始 SSR 的切换表；官网未声明 pass@k / 重复 trials",
         "scope": "官方显式 textOnly 模型，仅文本子集，分母未注明；不能与 1,000 道多模态题横比。",
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
         "sourceUpdatedAt": null,
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "hle-diamond-2026-high-web-code-multimodal",
@@ -1413,9 +1413,9 @@ var BENCHMARKS = {
         "description": "公开清洗题集，500 道推理题和 500 道知识题；high / max 和 web+code 独立协议。",
         "configuration": "reasoning high；web_search + web_fetch + Python；限制检索答案与沙箱网络；厂商 CLI/version 随行显示；官网未声明 pass@k / 重复 trials",
         "scope": "1,000 道公开多模态题，不含私有保留集；不是 HLE 原版 2,500 题或 Rolling。费用未公布；官网 tokens 部分来自不同批次并含重试，未绑定为本表 tokens。发布日不是已知的成绩更新日。",
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
         "sourceUpdatedAt": null,
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "swebench-verified-bash-only",
@@ -1430,7 +1430,7 @@ var BENCHMARKS = {
         "scope": "500 项 Verified 任务；不混入其他 Agent、多次尝试、Lite、Full 或未获团队核验的投稿。官方标注日期取最后一条运行/投稿记录的 date，不代表榜单更新时间。",
         "sourceUrl": "https://www.swebench.com/",
         "sourceUpdatedAt": "2025-12-10",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "arena-webdev",
@@ -1444,8 +1444,8 @@ var BENCHMARKS = {
         "configuration": "WebDev overall，Bradley-Terry 评分。按原始分数排名，区间与样本量来自 Arena 官方数据集（CC BY 4.0），显示值已四舍五入。",
         "scope": "网页开发前 100 名节选。仅限本榜比较，分数不表示通过率。",
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "sourceUpdatedAt": "2026-12-10",
-        "checkedAt": "2026-12-13T12:28:16.318Z"
+        "sourceUpdatedAt": "2026-12-13",
+        "checkedAt": "2026-12-15T19:37:58.320Z"
       },
       {
         "id": "arena-agent-code",
@@ -1460,7 +1460,7 @@ var BENCHMARKS = {
         "scope": "编程 · 76 个配置。仅限本榜比较，分数不表示通过率。",
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
         "sourceUpdatedAt": "2026-12-12",
-        "checkedAt": "2026-12-13T12:28:20.648Z"
+        "checkedAt": "2026-12-15T19:37:59.975Z"
       },
       {
         "id": "arena-agent",
@@ -1475,7 +1475,7 @@ var BENCHMARKS = {
         "scope": "综合 · 76 个配置。仅限本榜比较，分数不表示通过率。",
         "sourceUrl": "https://arena.ai/leaderboard/agent",
         "sourceUpdatedAt": "2026-12-12",
-        "checkedAt": "2026-12-13T12:28:20.648Z"
+        "checkedAt": "2026-12-15T19:37:59.975Z"
       }
     ],
     "scores": [
@@ -1492,7 +1492,7 @@ var BENCHMARKS = {
         "tokens": 29557.327433628318,
         "steps": 28.754424778761063,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-821aa6752de3605e513a1f9a",
@@ -1507,7 +1507,7 @@ var BENCHMARKS = {
         "tokens": 143242.6644295302,
         "steps": 166.3131991051454,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-719fcf170866caa0799a8b84",
@@ -1522,7 +1522,7 @@ var BENCHMARKS = {
         "tokens": 117565.6936936937,
         "steps": 99.0427927927928,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-e2f3c873f8b8533a60d74c94",
@@ -1537,7 +1537,7 @@ var BENCHMARKS = {
         "tokens": 26505.853982300883,
         "steps": 27.424778761061948,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-5938858cb741d6e86deb04a6",
@@ -1552,7 +1552,7 @@ var BENCHMARKS = {
         "tokens": 61148.50663716814,
         "steps": 28.45353982300885,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-bdebe684cb3836cb2b322337",
@@ -1567,7 +1567,7 @@ var BENCHMARKS = {
         "tokens": 91672.01565995526,
         "steps": 88.7248322147651,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-5b5e7cc70be43f79366f1500",
@@ -1582,7 +1582,7 @@ var BENCHMARKS = {
         "tokens": 64207.43429844098,
         "steps": 72.92204899777283,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-20cb049d020c4caf9c99d799",
@@ -1597,7 +1597,7 @@ var BENCHMARKS = {
         "tokens": 20361.809734513274,
         "steps": 26.030973451327434,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-c0812755d039b2a3c6dc3aec",
@@ -1612,7 +1612,7 @@ var BENCHMARKS = {
         "tokens": 60013.64444444444,
         "steps": 61.25333333333333,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-0b22b7952607f75fff80b5e2",
@@ -1627,7 +1627,7 @@ var BENCHMARKS = {
         "tokens": 124684.36283185841,
         "steps": 147.30088495575222,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-783534f361989d4d3d510f9b",
@@ -1642,7 +1642,7 @@ var BENCHMARKS = {
         "tokens": 40744.59201773836,
         "steps": 44,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-a3388ff69af07d028d2d6232",
@@ -1657,7 +1657,7 @@ var BENCHMARKS = {
         "tokens": 80352.1703539823,
         "steps": 68.40044247787611,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-e57f584b6edb21fbe0e1a0f4",
@@ -1672,7 +1672,7 @@ var BENCHMARKS = {
         "tokens": 118592.77293577982,
         "steps": 88.4288990825688,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-fe84a7acea381b0409a27653",
@@ -1687,7 +1687,7 @@ var BENCHMARKS = {
         "tokens": 71938.62527716186,
         "steps": 75.9290465631929,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-4028e2f15ecc388ca5d71b35",
@@ -1702,7 +1702,7 @@ var BENCHMARKS = {
         "tokens": 28450.31929046563,
         "steps": 36.889135254988915,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-9034df416f0dc69f4ab4e70a",
@@ -1717,7 +1717,7 @@ var BENCHMARKS = {
         "tokens": 80435.60975609756,
         "steps": 124.47228381374723,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-5b8c3460ca2b61cf1838a632",
@@ -1732,7 +1732,7 @@ var BENCHMARKS = {
         "tokens": 36981.530201342284,
         "steps": 52.29530201342282,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-e8d62c34d3c04584606f776f",
@@ -1747,7 +1747,7 @@ var BENCHMARKS = {
         "tokens": 57287.06976744186,
         "steps": 58.73720930232558,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-b61492ef72a225d46517f8cd",
@@ -1762,7 +1762,7 @@ var BENCHMARKS = {
         "tokens": 81499.84257206209,
         "steps": 97.58758314855876,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-9a457f58588b6559c5c1be72",
@@ -1777,7 +1777,7 @@ var BENCHMARKS = {
         "tokens": 49763.99778761062,
         "steps": 70.28982300884955,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-dccd9aeebcd35271ee494599",
@@ -1792,7 +1792,7 @@ var BENCHMARKS = {
         "tokens": 73399.70758928571,
         "steps": 101.68080357142857,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-ffbce4cf6a1eb9c56c57299e",
@@ -1807,7 +1807,7 @@ var BENCHMARKS = {
         "tokens": 46294.72345132743,
         "steps": 82.01548672566372,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-3d083ab73787ab389b36896c",
@@ -1822,7 +1822,7 @@ var BENCHMARKS = {
         "tokens": 10579.53982300885,
         "steps": 19.537610619469028,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-93ddd88858b9d57b6e9f08d3",
@@ -1837,7 +1837,7 @@ var BENCHMARKS = {
         "tokens": 71403.54323725056,
         "steps": 87.21951219512195,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-4dc396a40173b2dd0045e55f",
@@ -1852,7 +1852,7 @@ var BENCHMARKS = {
         "tokens": 93990.8517699115,
         "steps": 117.36946902654867,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-6885d6a16b4541a3d483cf48",
@@ -1867,7 +1867,7 @@ var BENCHMARKS = {
         "tokens": 40201.35321100918,
         "steps": 48.36697247706422,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-19d5812b61896d7295d8d4df",
@@ -1882,7 +1882,7 @@ var BENCHMARKS = {
         "tokens": 107248.30309734514,
         "steps": 124.51548672566372,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-a7fb24fdd2c7df4394e556dd",
@@ -1897,7 +1897,7 @@ var BENCHMARKS = {
         "tokens": 61160.94456762749,
         "steps": 78.960088691796,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-55d860054d96f0c69971faff",
@@ -1912,7 +1912,7 @@ var BENCHMARKS = {
         "tokens": 31159.49778761062,
         "steps": 61.924778761061944,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-d96de96da682f6bc95f462c2",
@@ -1927,7 +1927,7 @@ var BENCHMARKS = {
         "tokens": 72829.77008928571,
         "steps": 122.890625,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-493957d76d720c54b3427969",
@@ -1942,7 +1942,7 @@ var BENCHMARKS = {
         "tokens": 105998.91814159292,
         "steps": 154.71238938053096,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-d0d13a0094ac521edd9f4b82",
@@ -1957,7 +1957,7 @@ var BENCHMARKS = {
         "tokens": 18425.216814159292,
         "steps": 30.913716814159294,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-80ed32afbcce3b4a7ad14fcd",
@@ -1972,7 +1972,7 @@ var BENCHMARKS = {
         "tokens": 39616.53982300885,
         "steps": 43.06637168141593,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-bb504af23d2b2d90003c0ece",
@@ -1987,7 +1987,7 @@ var BENCHMARKS = {
         "tokens": 25242.833718244805,
         "steps": 37.79907621247113,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-6c223d3ef2318cb981b2e673",
@@ -2002,7 +2002,7 @@ var BENCHMARKS = {
         "tokens": 135031.67132867133,
         "steps": 120,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-330a6dc2a0d23a7917904556",
@@ -2017,7 +2017,7 @@ var BENCHMARKS = {
         "tokens": 19884.3140311804,
         "steps": 35.641425389755014,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-44b17388f8488d3fb2c7e84d",
@@ -2032,7 +2032,7 @@ var BENCHMARKS = {
         "tokens": 95075.18262806236,
         "steps": 111.33853006681514,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-a509c6c4c6f663a30fd9779b",
@@ -2047,7 +2047,7 @@ var BENCHMARKS = {
         "tokens": 44677.900442477876,
         "steps": 71.09955752212389,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-0c3597c16b7ec03b04e9be0d",
@@ -2062,7 +2062,7 @@ var BENCHMARKS = {
         "tokens": 99226.38053097345,
         "steps": 100.75884955752213,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-ef599b2a565bb9df84db6dd2",
@@ -2077,7 +2077,7 @@ var BENCHMARKS = {
         "tokens": 86088.7874720358,
         "steps": 94.64429530201342,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-e9538e03fe70a637d46cdf77",
@@ -2092,7 +2092,7 @@ var BENCHMARKS = {
         "tokens": 19625.433628318584,
         "steps": 45.982300884955755,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-d4fa1d64ebb31c77438ff443",
@@ -2107,7 +2107,7 @@ var BENCHMARKS = {
         "tokens": 214117.54977375566,
         "steps": 268.4547511312217,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-6bf57b452a067a82659df94e",
@@ -2122,7 +2122,7 @@ var BENCHMARKS = {
         "tokens": 73364.9557522124,
         "steps": 130.37610619469027,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-ee7b48c75f44e9bda919f32e",
@@ -2137,7 +2137,7 @@ var BENCHMARKS = {
         "tokens": 21517.03982300885,
         "steps": 33.51327433628319,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-538b2f5542014fd22cca3a8d",
@@ -2152,7 +2152,7 @@ var BENCHMARKS = {
         "tokens": 35525.33185840708,
         "steps": 61.33185840707964,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-c223d96bc6da124fd8ff6eb6",
@@ -2167,7 +2167,7 @@ var BENCHMARKS = {
         "tokens": 107687.02212389381,
         "steps": 152.87610619469027,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-6d309118d4486d85027da920",
@@ -2182,7 +2182,7 @@ var BENCHMARKS = {
         "tokens": 74008.4203539823,
         "steps": 95.82522123893806,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-c0abb5a95004871b076ea192",
@@ -2197,7 +2197,7 @@ var BENCHMARKS = {
         "tokens": 50063.52654867257,
         "steps": 72.5,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-98bcf3f1da22284ee6a617ef",
@@ -2212,7 +2212,7 @@ var BENCHMARKS = {
         "tokens": 71408.87389380531,
         "steps": 70.47123893805309,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-c1b6544b97fef60dafe05ff8",
@@ -2227,7 +2227,7 @@ var BENCHMARKS = {
         "tokens": 120698.59201773835,
         "steps": 185.53215077605321,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-e9af3c644bdaa5312b7421a9",
@@ -2242,7 +2242,7 @@ var BENCHMARKS = {
         "tokens": 41313.45132743363,
         "steps": 65.57300884955752,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-5ba003c0f322a1ed36eeff22",
@@ -2257,7 +2257,7 @@ var BENCHMARKS = {
         "tokens": 87294.75609756098,
         "steps": 146.57649667405764,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-af14deec00ac5abad542e769",
@@ -2272,7 +2272,7 @@ var BENCHMARKS = {
         "tokens": 95844.86222222222,
         "steps": 116.73333333333333,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-0db1c543adfbc9078a208ad3",
@@ -2287,7 +2287,7 @@ var BENCHMARKS = {
         "tokens": 10579.141592920354,
         "steps": 23.358407079646017,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-5931f3f95a2f3a678cbf8641",
@@ -2302,7 +2302,7 @@ var BENCHMARKS = {
         "tokens": 25778.274336283186,
         "steps": 49.02212389380531,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-e7c9117dc29739a514f04b2f",
@@ -2317,7 +2317,7 @@ var BENCHMARKS = {
         "tokens": 78175.30666666667,
         "steps": 129.12666666666667,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-35646f1b0e30c6001d4e1b8a",
@@ -2332,7 +2332,7 @@ var BENCHMARKS = {
         "tokens": 16458.3429844098,
         "steps": 44.18708240534521,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-12e60efa06a3d609ca6ed54c",
@@ -2347,7 +2347,7 @@ var BENCHMARKS = {
         "tokens": 28922.736141906873,
         "steps": 53.97782705099778,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-c1389bc1a5014a60365e7016",
@@ -2362,7 +2362,7 @@ var BENCHMARKS = {
         "tokens": 56816.753333333334,
         "steps": 107.61111111111111,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-ec15ca14566eff9f09654cf4",
@@ -2377,7 +2377,7 @@ var BENCHMARKS = {
         "tokens": 54245.50442477876,
         "steps": 121.88274336283186,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-5b8e46fc12089f688094f88b",
@@ -2392,7 +2392,7 @@ var BENCHMARKS = {
         "tokens": 75730.19290465632,
         "steps": 105.30376940133037,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-8c209e18b8284b0e49158ba7",
@@ -2407,7 +2407,7 @@ var BENCHMARKS = {
         "tokens": 11746.56,
         "steps": 25.14666666666667,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-fb3a77cbbcefa707778b20de",
@@ -2422,7 +2422,7 @@ var BENCHMARKS = {
         "tokens": 59297.24778761062,
         "steps": 149.1150442477876,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-b4080eb94b2da621055396cc",
@@ -2437,7 +2437,7 @@ var BENCHMARKS = {
         "tokens": 35595.08240534521,
         "steps": 76.88864142538975,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-4de7165df5633e90d8937d1f",
@@ -2452,7 +2452,7 @@ var BENCHMARKS = {
         "tokens": 76160.31263858093,
         "steps": 133.65853658536585,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-69141c437d4d93b35ccd0686",
@@ -2467,7 +2467,7 @@ var BENCHMARKS = {
         "tokens": 9442.774336283186,
         "steps": 28.06637168141593,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-70467814bd9dce0b3278b577",
@@ -2482,7 +2482,7 @@ var BENCHMARKS = {
         "tokens": 8572.26280623608,
         "steps": 21.456570155902003,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-58ae660556dd0a7814155a27",
@@ -2497,7 +2497,7 @@ var BENCHMARKS = {
         "tokens": 28368.884444444444,
         "steps": 75.56444444444445,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-c20e329d85aee549de1665b9",
@@ -2512,7 +2512,7 @@ var BENCHMARKS = {
         "tokens": 8179.570796460177,
         "steps": 23.67699115044248,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-9e03b3b5464aee8312d6f714",
@@ -2527,7 +2527,7 @@ var BENCHMARKS = {
         "tokens": 3127.754424778761,
         "steps": 12.464601769911505,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "id": "score-f20e84a818ed42973b185eb5",
@@ -2542,7 +2542,7 @@ var BENCHMARKS = {
         "tokens": 46977.0472972973,
         "steps": 78.96396396396396,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-c0d7c3134b7fec25bb514ca1",
@@ -2557,7 +2557,7 @@ var BENCHMARKS = {
         "tokens": 30784.19690265487,
         "steps": 58.27433628318584,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-111f6377e2db6f81d4ee61e1",
@@ -2572,7 +2572,7 @@ var BENCHMARKS = {
         "tokens": 136262.3738938053,
         "steps": 108.19026548672566,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-1123887286434bcee49e43a5",
@@ -2587,7 +2587,7 @@ var BENCHMARKS = {
         "tokens": 85553.93805309734,
         "steps": 87.17699115044248,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-3cef1c2c33879247ba151c7c",
@@ -2602,7 +2602,7 @@ var BENCHMARKS = {
         "tokens": 71059.83849557523,
         "steps": 68.67699115044248,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-586f12e7d6754af46b168470",
@@ -2617,7 +2617,7 @@ var BENCHMARKS = {
         "tokens": 103427.95343680709,
         "steps": 202.83813747228382,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-013b8c61320ac0bdff75416c",
@@ -2632,7 +2632,7 @@ var BENCHMARKS = {
         "tokens": 48188.20575221239,
         "steps": 66.10619469026548,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-42cd795a05af88fa719b6310",
@@ -2647,7 +2647,7 @@ var BENCHMARKS = {
         "tokens": 18643.477876106193,
         "steps": 41.73672566371681,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-2dba095de3d9df8ba37afdf9",
@@ -2662,7 +2662,7 @@ var BENCHMARKS = {
         "tokens": 40208.9092920354,
         "steps": 60.347345132743364,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-71b9324794c8d2322385d236",
@@ -2677,7 +2677,7 @@ var BENCHMARKS = {
         "tokens": 65620.80530973451,
         "steps": 125.90929203539822,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-64dc480603e44e0cd9a61c04",
@@ -2692,7 +2692,7 @@ var BENCHMARKS = {
         "tokens": 81512.77232142857,
         "steps": 125.48660714285714,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-854dcea0b9a1a269f2c85e55",
@@ -2707,7 +2707,7 @@ var BENCHMARKS = {
         "tokens": 45735.96460176991,
         "steps": 87.15265486725664,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-04134813dfae0cc9480cf953",
@@ -2722,7 +2722,7 @@ var BENCHMARKS = {
         "tokens": 76182.25950782998,
         "steps": 128.78299776286354,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-5d124d7258c8191afa489785",
@@ -2737,7 +2737,7 @@ var BENCHMARKS = {
         "tokens": 27445.17699115044,
         "steps": 55.39601769911504,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-f01757b014a997602720feb8",
@@ -2752,7 +2752,7 @@ var BENCHMARKS = {
         "tokens": 189024.15707964601,
         "steps": 75.13938053097345,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-5ceeedf061e386cb540e08c6",
@@ -2767,7 +2767,7 @@ var BENCHMARKS = {
         "tokens": 44481.24886877828,
         "steps": 102.98642533936652,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-5f5612e0300ffcbc8533f33b",
@@ -2782,7 +2782,7 @@ var BENCHMARKS = {
         "tokens": 134515.6261061947,
         "steps": 85.89159292035399,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-fb5a09a7aaa4754687b837a5",
@@ -2797,7 +2797,7 @@ var BENCHMARKS = {
         "tokens": 84415.54646017699,
         "steps": 146.7986725663717,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-a67bd2578d90bf8be0155218",
@@ -2812,7 +2812,7 @@ var BENCHMARKS = {
         "tokens": 97541.98444444445,
         "steps": 314.2288888888889,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-c059ab9485b550e0e29f757c",
@@ -2827,7 +2827,7 @@ var BENCHMARKS = {
         "tokens": 49321.347345132745,
         "steps": 121.49115044247787,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-f7ef8d5c1e410b5e822e89c9",
@@ -2842,7 +2842,7 @@ var BENCHMARKS = {
         "tokens": 42446.92256637168,
         "steps": 110.30309734513274,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-e8af582f6e142316b9af6cd7",
@@ -2857,7 +2857,7 @@ var BENCHMARKS = {
         "tokens": 49157.29268292683,
         "steps": 176.60088691796008,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-5c0efa229d76be7b2ed4ee9c",
@@ -2872,7 +2872,7 @@ var BENCHMARKS = {
         "tokens": 51896.41019955654,
         "steps": 176.1330376940133,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-3bd3a7e6a3840b7e6c69aaf6",
@@ -2887,7 +2887,7 @@ var BENCHMARKS = {
         "tokens": 52991.00452488688,
         "steps": 74.13348416289593,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-c1fe537eacffb81cfe6e8808",
@@ -2902,7 +2902,7 @@ var BENCHMARKS = {
         "tokens": 49949.31194690266,
         "steps": 111.33628318584071,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-703862bcc72faabfc513b53e",
@@ -2917,7 +2917,7 @@ var BENCHMARKS = {
         "tokens": 233061.65420560748,
         "steps": 70.82943925233644,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-a57a108a876568988f7138b1",
@@ -2932,7 +2932,7 @@ var BENCHMARKS = {
         "tokens": 66892.56637168142,
         "steps": 164.391592920354,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-c49f1c9c6432cdaca27d4102",
@@ -2947,7 +2947,7 @@ var BENCHMARKS = {
         "tokens": 39188.00442477876,
         "steps": 109.25442477876106,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-d3750db599a55fb1e068eeb9",
@@ -2962,7 +2962,7 @@ var BENCHMARKS = {
         "tokens": 60022.76991150442,
         "steps": 135.57743362831857,
         "sourceUrl": "https://deepswe.datacurve.ai/",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "id": "score-f2b4bebbf05f248f8f83c180",
@@ -2977,7 +2977,7 @@ var BENCHMARKS = {
         "tokens": 541003,
         "steps": 295.3,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-001e7da71fa4bbc862ea04da",
@@ -2992,7 +2992,7 @@ var BENCHMARKS = {
         "tokens": 194918,
         "steps": 121.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-ee9f60290e75ff6b616e067a",
@@ -3007,7 +3007,7 @@ var BENCHMARKS = {
         "tokens": 108213,
         "steps": 76.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-4ff9c8be90005ceb5b73b162",
@@ -3022,7 +3022,7 @@ var BENCHMARKS = {
         "tokens": 47678,
         "steps": 39.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-2d30be0826a4b406ea1aafe1",
@@ -3037,7 +3037,7 @@ var BENCHMARKS = {
         "tokens": 40384,
         "steps": 34.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-2e72547792c496c17cd77001",
@@ -3052,7 +3052,7 @@ var BENCHMARKS = {
         "tokens": 213070,
         "steps": 144.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-8b0fe9f6140333ba44fc6608",
@@ -3067,7 +3067,7 @@ var BENCHMARKS = {
         "tokens": 104901,
         "steps": 95,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-6695f3021badb02e9fb51d94",
@@ -3082,7 +3082,7 @@ var BENCHMARKS = {
         "tokens": 56162,
         "steps": 64.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-b02e96e6d52abf0f9b2994e9",
@@ -3097,7 +3097,7 @@ var BENCHMARKS = {
         "tokens": 39736,
         "steps": 51.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-de51c750c7461ef11c17b358",
@@ -3112,7 +3112,7 @@ var BENCHMARKS = {
         "tokens": 19497,
         "steps": 31.5,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-7e6db4bab9f5142f80c2439b",
@@ -3127,7 +3127,7 @@ var BENCHMARKS = {
         "tokens": 90268,
         "steps": 110.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-88e58cc569a5b832cd3472b5",
@@ -3142,7 +3142,7 @@ var BENCHMARKS = {
         "tokens": 65850,
         "steps": 84.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-702f92d23560ad2a5a7e556a",
@@ -3157,7 +3157,7 @@ var BENCHMARKS = {
         "tokens": 41173,
         "steps": 69.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-866a6a70d94de70715663eea",
@@ -3172,7 +3172,7 @@ var BENCHMARKS = {
         "tokens": 14493,
         "steps": 42.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-7de6aec3849266bf769dd6d9",
@@ -3187,7 +3187,7 @@ var BENCHMARKS = {
         "tokens": 58554,
         "steps": 62.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-6afd5492b52ff997bfd6ee22",
@@ -3202,7 +3202,7 @@ var BENCHMARKS = {
         "tokens": 46330,
         "steps": 52,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-7b38be0260d1835c19303650",
@@ -3217,7 +3217,7 @@ var BENCHMARKS = {
         "tokens": 26374,
         "steps": 39.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-9975a6e6b24889be47283071",
@@ -3232,7 +3232,7 @@ var BENCHMARKS = {
         "tokens": 16863,
         "steps": 33.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-b0fedf16ccc2cd2156401f20",
@@ -3247,7 +3247,7 @@ var BENCHMARKS = {
         "tokens": 57249,
         "steps": 85.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-6862c0ebe602b83eaaf9416a",
@@ -3262,7 +3262,7 @@ var BENCHMARKS = {
         "tokens": 22159,
         "steps": 59.5,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-fe6a8a10eb5b45a5a5078a80",
@@ -3277,7 +3277,7 @@ var BENCHMARKS = {
         "tokens": 15757,
         "steps": 49.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-b160847a2833e820748dedb8",
@@ -3292,7 +3292,7 @@ var BENCHMARKS = {
         "tokens": 7355,
         "steps": 37.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-141de4121cdc7516602aa59a",
@@ -3307,7 +3307,7 @@ var BENCHMARKS = {
         "tokens": 2948,
         "steps": 33,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-dc9d649d4c020d3bba0abd2f",
@@ -3322,7 +3322,7 @@ var BENCHMARKS = {
         "tokens": 44536,
         "steps": 79.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-e10116bcf421ec0fe7bae7fb",
@@ -3337,7 +3337,7 @@ var BENCHMARKS = {
         "tokens": 30190,
         "steps": 65.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-6b3d02ac4fcaee8e274ff132",
@@ -3352,7 +3352,7 @@ var BENCHMARKS = {
         "tokens": 23886,
         "steps": 60.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-fb1042a196749765e9251876",
@@ -3367,7 +3367,7 @@ var BENCHMARKS = {
         "tokens": 13362,
         "steps": 46.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-9b424c2cfb48edc6bae39ad9",
@@ -3382,7 +3382,7 @@ var BENCHMARKS = {
         "tokens": 5407,
         "steps": 42.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-d4bca47d621661021ac24f1d",
@@ -3397,7 +3397,7 @@ var BENCHMARKS = {
         "tokens": 37923,
         "steps": 78.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-4dcf812f3c47a88cdbaceb35",
@@ -3412,7 +3412,7 @@ var BENCHMARKS = {
         "tokens": 24471,
         "steps": 54,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-61706bab72a20d7c623abceb",
@@ -3427,7 +3427,7 @@ var BENCHMARKS = {
         "tokens": 20196,
         "steps": 52.4,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-fdf961ffdfc66e07e3cfe737",
@@ -3442,7 +3442,7 @@ var BENCHMARKS = {
         "tokens": 14394,
         "steps": 46.3,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-dd4548469ab97f91a6748440",
@@ -3457,7 +3457,7 @@ var BENCHMARKS = {
         "tokens": 5498,
         "steps": 43.5,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-5af70e9e64d127709f31e018",
@@ -3472,7 +3472,7 @@ var BENCHMARKS = {
         "tokens": 26786,
         "steps": 37.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-7f5fe6308588f98d3e35a740",
@@ -3487,7 +3487,7 @@ var BENCHMARKS = {
         "tokens": 16963,
         "steps": 35.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-9d3a2b3404b7ff881f1c9c27",
@@ -3502,7 +3502,7 @@ var BENCHMARKS = {
         "tokens": 15429,
         "steps": 35.4,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-b169cdf21a4f447a9035ddc3",
@@ -3517,7 +3517,7 @@ var BENCHMARKS = {
         "tokens": 11878,
         "steps": 37.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-ab90ab2f56ed91aef1b28ab9",
@@ -3532,7 +3532,7 @@ var BENCHMARKS = {
         "tokens": 6377,
         "steps": 34.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-b1262d7e91f6c17249a99795",
@@ -3547,7 +3547,7 @@ var BENCHMARKS = {
         "tokens": 61488,
         "steps": 163.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-0bab9c45a1f03936dbee39d4",
@@ -3562,7 +3562,7 @@ var BENCHMARKS = {
         "tokens": 25362,
         "steps": 68.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-7c8cd5d44c42bb2895e25a94",
@@ -3577,7 +3577,7 @@ var BENCHMARKS = {
         "tokens": 16969,
         "steps": 52.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-7842b42c0f7d2f5ba537a5fc",
@@ -3592,7 +3592,7 @@ var BENCHMARKS = {
         "tokens": 11023,
         "steps": 38.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-d72de937cc1d188357c093dc",
@@ -3607,7 +3607,7 @@ var BENCHMARKS = {
         "tokens": 4826,
         "steps": 22.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-a416db863d3d33a4ad284094",
@@ -3622,7 +3622,7 @@ var BENCHMARKS = {
         "tokens": 7070,
         "steps": 54.4,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-c83c30f4100ea4a8522b3a2f",
@@ -3637,7 +3637,7 @@ var BENCHMARKS = {
         "tokens": 71153,
         "steps": 74.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-76e2a834012e0f20e84e013b",
@@ -3652,7 +3652,7 @@ var BENCHMARKS = {
         "tokens": 40859,
         "steps": 61.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-cf96c293add401a8aa7fcd00",
@@ -3667,7 +3667,7 @@ var BENCHMARKS = {
         "tokens": 33026,
         "steps": 55.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-f7869ca2535a0264e622c858",
@@ -3682,7 +3682,7 @@ var BENCHMARKS = {
         "tokens": 20108,
         "steps": 45.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-7b08e79d92f989cbfe0edbcf",
@@ -3697,7 +3697,7 @@ var BENCHMARKS = {
         "tokens": 4638,
         "steps": 21.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-72d8a8fb640feb8a41702dc7",
@@ -3712,7 +3712,7 @@ var BENCHMARKS = {
         "tokens": 8001,
         "steps": 96,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-76d614bed8396a95add6c447",
@@ -3727,7 +3727,7 @@ var BENCHMARKS = {
         "tokens": 40466,
         "steps": 100.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-66fdac4dcf98af768b2296f5",
@@ -3742,7 +3742,7 @@ var BENCHMARKS = {
         "tokens": 23921,
         "steps": 57.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-5a7d894d62fae5a5110769ef",
@@ -3757,7 +3757,7 @@ var BENCHMARKS = {
         "tokens": 16319,
         "steps": 44.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-ff1cbfa91e827038ea7413b2",
@@ -3772,7 +3772,7 @@ var BENCHMARKS = {
         "tokens": 10554,
         "steps": 34.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-3c849ce6b421dddb7b391b53",
@@ -3787,7 +3787,7 @@ var BENCHMARKS = {
         "tokens": 5206,
         "steps": 22.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-de1d2ec44d844c8d214e6ec1",
@@ -3802,7 +3802,7 @@ var BENCHMARKS = {
         "tokens": 342273,
         "steps": 198.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-d405937b1020c5d1bd0fff20",
@@ -3817,7 +3817,7 @@ var BENCHMARKS = {
         "tokens": 112299,
         "steps": 86.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-932b415d825f3b9fa800fa7d",
@@ -3832,7 +3832,7 @@ var BENCHMARKS = {
         "tokens": 43088,
         "steps": 48.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-97aae14605e6c2c27f0511c5",
@@ -3847,7 +3847,7 @@ var BENCHMARKS = {
         "tokens": 19144,
         "steps": 26.3,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-9c397bd0ddf1ee27776afa6d",
@@ -3862,7 +3862,7 @@ var BENCHMARKS = {
         "tokens": 13798,
         "steps": 20.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-2768c224ee6eb36d48e2b0a3",
@@ -3877,7 +3877,7 @@ var BENCHMARKS = {
         "tokens": 344890,
         "steps": 166.4,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-c469d833930da535d8c1b55c",
@@ -3892,7 +3892,7 @@ var BENCHMARKS = {
         "tokens": 149314,
         "steps": 94.3,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-4e022ef3204ea5dc69882c83",
@@ -3907,7 +3907,7 @@ var BENCHMARKS = {
         "tokens": 77196,
         "steps": 60.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-763cd3700d66257462f95165",
@@ -3922,7 +3922,7 @@ var BENCHMARKS = {
         "tokens": 43441,
         "steps": 41,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-54a1a49226a4c8d204030a18",
@@ -3937,7 +3937,7 @@ var BENCHMARKS = {
         "tokens": 23673,
         "steps": 26.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-78ad89eaab630a17efd497d5",
@@ -3952,7 +3952,7 @@ var BENCHMARKS = {
         "tokens": 136273,
         "steps": 72.5,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-608884575ac924aff2586d7f",
@@ -3967,7 +3967,7 @@ var BENCHMARKS = {
         "tokens": 88596,
         "steps": 55.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-f21eae5d94eb34b5e52eeb71",
@@ -3982,7 +3982,7 @@ var BENCHMARKS = {
         "tokens": 47059,
         "steps": 40.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-0b6b77bf6fcd85595027b89d",
@@ -3997,7 +3997,7 @@ var BENCHMARKS = {
         "tokens": 19580,
         "steps": 25.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-4572dd7e8dd1006e38ba2775",
@@ -4012,7 +4012,7 @@ var BENCHMARKS = {
         "tokens": 205981,
         "steps": 112.5,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-c9276231d3c128198ae4af13",
@@ -4027,7 +4027,7 @@ var BENCHMARKS = {
         "tokens": 113807,
         "steps": 76.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-f4c82b13dbeca0499ffa515b",
@@ -4042,7 +4042,7 @@ var BENCHMARKS = {
         "tokens": 43606,
         "steps": 44.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-44603a9daa4d2f071c3c6ebc",
@@ -4057,7 +4057,7 @@ var BENCHMARKS = {
         "tokens": 10497,
         "steps": 21.5,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-477c0adc561d3e30a001d43c",
@@ -4072,7 +4072,7 @@ var BENCHMARKS = {
         "tokens": 114518,
         "steps": 96.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-6725002503b4d5cbbd18e52e",
@@ -4087,7 +4087,7 @@ var BENCHMARKS = {
         "tokens": 103189,
         "steps": 83.3,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-6292d5b96eb3cfe4356d9ea5",
@@ -4102,7 +4102,7 @@ var BENCHMARKS = {
         "tokens": 48526,
         "steps": 127.4,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-e008d02a9566a29818d1a764",
@@ -4117,7 +4117,7 @@ var BENCHMARKS = {
         "tokens": 135038,
         "steps": 117.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-cb6905f5a65da0af9f03d1c0",
@@ -4132,7 +4132,7 @@ var BENCHMARKS = {
         "tokens": 128231,
         "steps": 100.7,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-9cc8839ad75f55bfc58bbb94",
@@ -4147,7 +4147,7 @@ var BENCHMARKS = {
         "tokens": 40541,
         "steps": 121.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-88d80acf06e45146f8b278e8",
@@ -4162,7 +4162,7 @@ var BENCHMARKS = {
         "tokens": 54930,
         "steps": 112.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-9bf24bb0dc6a9261e72d653f",
@@ -4177,7 +4177,7 @@ var BENCHMARKS = {
         "tokens": 45276,
         "steps": 97.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-04277b6c65a1b1051e52f9be",
@@ -4192,7 +4192,7 @@ var BENCHMARKS = {
         "tokens": 36704,
         "steps": 86.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-5d59f4dc9c181c0511a1573c",
@@ -4207,7 +4207,7 @@ var BENCHMARKS = {
         "tokens": 28416,
         "steps": 72,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-5810972a207a21a0465f34c3",
@@ -4222,7 +4222,7 @@ var BENCHMARKS = {
         "tokens": 20240,
         "steps": 57.1,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-3eee74f3b15ac1d026c922fe",
@@ -4237,7 +4237,7 @@ var BENCHMARKS = {
         "tokens": 56572,
         "steps": 112.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-45bc2cd9281d93b3bfa18d31",
@@ -4252,7 +4252,7 @@ var BENCHMARKS = {
         "tokens": 47142,
         "steps": 95.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-1e461ce0f12388842aa5561e",
@@ -4267,7 +4267,7 @@ var BENCHMARKS = {
         "tokens": 36562,
         "steps": 84.6,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-6771eb7b4b2fc61ffa4fccfa",
@@ -4282,7 +4282,7 @@ var BENCHMARKS = {
         "tokens": 32034,
         "steps": 77.2,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-d45d5d2e048c446536e4c45d",
@@ -4297,7 +4297,7 @@ var BENCHMARKS = {
         "tokens": 20673,
         "steps": 57.8,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-425d333ab05e35851e96db77",
@@ -4312,7 +4312,7 @@ var BENCHMARKS = {
         "tokens": 12789,
         "steps": 41.9,
         "sourceUrl": "https://cursor.com/evals",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "id": "score-34d85cefd965b3e2fe6a91b2",
@@ -4327,7 +4327,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://cursor.com/blog/composer-2",
-        "checkedAt": "2026-12-13T12:28:22.129Z"
+        "checkedAt": "2026-12-15T19:37:59.692Z"
       },
       {
         "id": "score-6a7de7076f2c2e993630481b",
@@ -4342,7 +4342,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://cursor.com/blog/composer-2",
-        "checkedAt": "2026-12-13T12:28:22.129Z"
+        "checkedAt": "2026-12-15T19:37:59.692Z"
       },
       {
         "id": "score-40d034c9c1dd5fb275dbb349",
@@ -4357,7 +4357,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://cursor.com/blog/composer-2",
-        "checkedAt": "2026-12-13T12:28:22.129Z"
+        "checkedAt": "2026-12-15T19:37:59.692Z"
       },
       {
         "id": "score-e51bbfbc326ecb7a15a72c46",
@@ -4372,7 +4372,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-812ab53e606153900d2c143e",
@@ -4387,7 +4387,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-815c9218a8634485f4faa53e",
@@ -4402,7 +4402,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-7abd5c53ed7d78fb4df66458",
@@ -4417,7 +4417,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-8b167f3dacf2615eb6994541",
@@ -4432,7 +4432,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-b29ca113db39f93282620176",
@@ -4447,7 +4447,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-3a72064240c9c9394e6a011e",
@@ -4462,7 +4462,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-a90be7f2f4b59a6dcbbb7dbb",
@@ -4477,7 +4477,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-d44d189eceb5696c1d88d6c4",
@@ -4492,7 +4492,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-bc8943fcdd54fb0c6d559647",
@@ -4507,7 +4507,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-8da3d7e588b1e72de7227ab3",
@@ -4522,7 +4522,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-2737f5611475473a870e88e4",
@@ -4537,7 +4537,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-bcf8e5d4a734f8a2c8874b4f",
@@ -4552,7 +4552,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-e1a8e3fe3f2a7cc836d89e87",
@@ -4567,7 +4567,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-786d2725528e46aadbea90af",
@@ -4582,7 +4582,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-d2e5f6c7e640bf233436f6b2",
@@ -4597,7 +4597,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-51463bd276e199e6a258cb27",
@@ -4612,7 +4612,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-9d6ba0d11371d47e20089366",
@@ -4627,7 +4627,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-db9d9f6e4b8006aa7c776cb8",
@@ -4642,7 +4642,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-611e720c740a2c4d6272fdde",
@@ -4657,7 +4657,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-b788a78c2fcebfaa8f8ff822",
@@ -4672,7 +4672,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-d1bec9eb7bae3062a35fe025",
@@ -4687,7 +4687,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-7225f496bf0c973af921710e",
@@ -4702,7 +4702,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-ba19e386feff197fa1cfe5f0",
@@ -4717,7 +4717,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-83359a34e311c3075f742ac8",
@@ -4732,7 +4732,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-b0b95f7fac76abbaf28a8efc",
@@ -4747,7 +4747,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-bd6f63dbd2098d8ddac9dd2e",
@@ -4762,7 +4762,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-449dc7845b8545454dd5f4b5",
@@ -4777,7 +4777,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-916fa6e0b046a8cb8908e391",
@@ -4792,7 +4792,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-4f03841fe48d7a9255c8c1b1",
@@ -4807,7 +4807,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-347a38fc5b51a6b052df0fdd",
@@ -4822,7 +4822,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-a1f3d34d2486d1acda7f4280",
@@ -4837,7 +4837,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-60dd8ddcb6ab2dca5009cf45",
@@ -4852,7 +4852,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-16a66bb716e5cadacf32955a",
@@ -4867,7 +4867,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-5daa3040dcee15fdbe0f8811",
@@ -4882,7 +4882,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-7ffa98050234e3370fd7fc74",
@@ -4897,7 +4897,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-10e0f781b9ed86abe1d19b4b",
@@ -4912,7 +4912,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-3b2bb4f75bc3df2fef4f9d54",
@@ -4927,7 +4927,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-e6255a8dca194698e32cef5b",
@@ -4942,7 +4942,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-004d5a69ce0dadd82d499760",
@@ -4957,7 +4957,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-bd4bd08335c0f04be06dba73",
@@ -4972,7 +4972,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-782ba80c6d6c05a2b9fe1265",
@@ -4987,7 +4987,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-c6cc86d3d2912cba3cd42c05",
@@ -5002,7 +5002,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-275ab22d62da6f2ec9d17394",
@@ -5017,7 +5017,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-f28c453dbd8fe6aaafa4f69a",
@@ -5032,7 +5032,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-6f19dfa3365d788f7260be22",
@@ -5047,7 +5047,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-55fd127bf3dddb9c6cb0bbe2",
@@ -5062,7 +5062,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-350cf056d0301a4e578c9bce",
@@ -5077,7 +5077,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-b2a4498962f0ee9b7f9b4030",
@@ -5092,7 +5092,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-8d4d36f4ca729c7ed1a2a939",
@@ -5107,7 +5107,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-56c0a3c29ba704fec385d8c9",
@@ -5122,7 +5122,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-5d6c02c4a6f9a599c0aae912",
@@ -5137,7 +5137,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-79fe903461b029b802519e92",
@@ -5152,7 +5152,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-f8d8996b754d814306b991fa",
@@ -5167,7 +5167,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-362716798bffb5081e2a5594",
@@ -5182,7 +5182,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-f2fdfa5e7f6f958ceee696c3",
@@ -5197,7 +5197,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-aa434b7815afd10b779dcd6c",
@@ -5212,7 +5212,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-53928b84166aade2662678e5",
@@ -5227,7 +5227,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-aed90db83a2f70a83928c380",
@@ -5242,7 +5242,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-9d5db83cd9a42c95fad294b1",
@@ -5257,7 +5257,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-5a4438234ee193fc202583cb",
@@ -5272,7 +5272,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-f2717d66bb9ad99879514ece",
@@ -5287,7 +5287,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-055c3dcb15ca52de1b5b44c3",
@@ -5302,7 +5302,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-b77c6abc98042ef534ab6a80",
@@ -5317,7 +5317,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-41dd306cb3e56fa60b90e028",
@@ -5332,7 +5332,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-42fdacc96d40635e3e27f236",
@@ -5347,7 +5347,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-a96cebc406b15d08430bfc2b",
@@ -5362,7 +5362,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-0e0cbd670f8925681da04d3c",
@@ -5377,7 +5377,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-bb509b33ea291c594abba90e",
@@ -5392,7 +5392,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-c01bc457c54f748c560392b4",
@@ -5407,7 +5407,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-c48371febf115ff019e6ea80",
@@ -5422,7 +5422,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-5f7537042c64e58d89d03b95",
@@ -5437,7 +5437,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-714be9a1b5ba2f3a9ec33d79",
@@ -5452,7 +5452,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-c3a06d33b785320bd7ee265f",
@@ -5467,7 +5467,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-6baacb3291689a30c3cf0f4a",
@@ -5482,7 +5482,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-87c8e62e687d39895c82690e",
@@ -5497,7 +5497,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-8840d9533197570c2b1d131a",
@@ -5512,7 +5512,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-3ba0085a3213dc812b696217",
@@ -5527,7 +5527,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-54f6450089915240b0eb7698",
@@ -5542,7 +5542,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-b201509e631f58f6898e51f9",
@@ -5557,7 +5557,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-ea22205d4761ec5eeaac24cc",
@@ -5572,7 +5572,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-b2c91d184c05646b30f024ae",
@@ -5587,7 +5587,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-7d9867e29aaaa9c8f8cfd272",
@@ -5602,7 +5602,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-4d1ede251e4b497055126662",
@@ -5617,7 +5617,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-ecd868a241cb394b218df6a2",
@@ -5632,7 +5632,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-a235295168c81db2531fc510",
@@ -5647,7 +5647,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-20108a8ec5925183ec0db45c",
@@ -5662,7 +5662,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-41a96122b280441b4ea7b7bf",
@@ -5677,7 +5677,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-a7d8ac44cc99efe763547c22",
@@ -5692,7 +5692,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-753110978f67a62486b2b14c",
@@ -5707,7 +5707,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-0a5c206391a5b4466059c543",
@@ -5722,7 +5722,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-f013d83882abc1204c81e72e",
@@ -5737,7 +5737,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-96334075c8d38611be6f4b54",
@@ -5752,7 +5752,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-3c0e6a4a3a8cf1171f9bc159",
@@ -5767,7 +5767,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-f1c097157ea703e0a5d2a8e9",
@@ -5782,7 +5782,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-88d187bf9e534b956ea75e44",
@@ -5797,7 +5797,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-5d0529a64a043d1f64b22443",
@@ -5812,7 +5812,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 15,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-5501a1325bd4f73a8afd82a9",
@@ -5827,7 +5827,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-bfbf27412aa90ed31986eaaa",
@@ -5842,7 +5842,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-4cdcf666beda871f656346d7",
@@ -5857,7 +5857,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-0798157d1d59cc83bdcced98",
@@ -5872,7 +5872,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-ea5ca0ef2b25e6e1f8318a8d",
@@ -5887,7 +5887,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-4b57024e6244883723029877",
@@ -5902,7 +5902,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-367f7d618336c0f44c769499",
@@ -5917,7 +5917,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-37476126e83937155121b302",
@@ -5932,7 +5932,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 30,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-80b6a19ff27e25903f3ffc0b",
@@ -5947,7 +5947,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-68d045e663515ece4e49e9fb",
@@ -5962,7 +5962,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-70bb4340254cd1dc16fdf2c2",
@@ -5977,7 +5977,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-92959bec425421c75226bc30",
@@ -5992,7 +5992,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 50,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-9d1351e267592baaecec9a2c",
@@ -6007,7 +6007,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-d644948e091de1fe9d9a0950",
@@ -6022,7 +6022,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-e94adb9671923677438a9e9e",
@@ -6037,7 +6037,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-ad96b1de2ff2fa63758184ea",
@@ -6052,7 +6052,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-500409b360e0d50dfc3db9b3",
@@ -6067,7 +6067,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-b31f796067e511f324deb75a",
@@ -6082,7 +6082,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-02b3da22b4409a3318b9ac18",
@@ -6097,7 +6097,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-0aa0f2a400a3da504daebc8c",
@@ -6112,7 +6112,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-19def501a52cd823a66d5b84",
@@ -6127,7 +6127,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-f617651415eac68a4ba958db",
@@ -6142,7 +6142,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-601534a9e342d5171cc6f638",
@@ -6157,7 +6157,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-7e3a1fa0f62729927fe6107d",
@@ -6172,7 +6172,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-37e7b56f9c495374bb79cee2",
@@ -6187,7 +6187,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 100,
         "sourceUrl": "https://osworld-v1.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
+        "checkedAt": "2026-12-15T19:37:59.478Z"
       },
       {
         "id": "score-051cd2864e6fb59a53fae95b",
@@ -6202,7 +6202,7 @@ var BENCHMARKS = {
         "tokens": 29242,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-c0914a8032b4bc6ad98df1d2",
@@ -6217,7 +6217,7 @@ var BENCHMARKS = {
         "tokens": 29242,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-57bec464913aa62e0553067e",
@@ -6232,7 +6232,7 @@ var BENCHMARKS = {
         "tokens": 48645,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-37c41688e06cc1b388671b33",
@@ -6247,7 +6247,7 @@ var BENCHMARKS = {
         "tokens": 48645,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-6056cfccaf602b64851e25f3",
@@ -6262,7 +6262,7 @@ var BENCHMARKS = {
         "tokens": 65555,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-0093f478ed7904ab3f78bcee",
@@ -6277,7 +6277,7 @@ var BENCHMARKS = {
         "tokens": 65555,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-6df259108ef1e7817cfbabf5",
@@ -6292,7 +6292,7 @@ var BENCHMARKS = {
         "tokens": 88387,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-540547f7099e9103a4415a87",
@@ -6307,7 +6307,7 @@ var BENCHMARKS = {
         "tokens": 88387,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-414e46c7a8f6333f1fc26edd",
@@ -6322,7 +6322,7 @@ var BENCHMARKS = {
         "tokens": 107919,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-3a33c094f565b67050b3eb78",
@@ -6337,7 +6337,7 @@ var BENCHMARKS = {
         "tokens": 107919,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-040235bbd4cc74037e175763",
@@ -6352,7 +6352,7 @@ var BENCHMARKS = {
         "tokens": 28902,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-4dc9f9b28a7c333eba086e21",
@@ -6367,7 +6367,7 @@ var BENCHMARKS = {
         "tokens": 28902,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-d8676da056035860c118d5a3",
@@ -6382,7 +6382,7 @@ var BENCHMARKS = {
         "tokens": 51770,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-7d688c8f42621f376ede28d1",
@@ -6397,7 +6397,7 @@ var BENCHMARKS = {
         "tokens": 51770,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-7e7cbe50f77b863f05c00722",
@@ -6412,7 +6412,7 @@ var BENCHMARKS = {
         "tokens": 63098,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-93558135d068198f904dc711",
@@ -6427,7 +6427,7 @@ var BENCHMARKS = {
         "tokens": 63098,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-93f2ab53c21fc21adbfe1bca",
@@ -6442,7 +6442,7 @@ var BENCHMARKS = {
         "tokens": 88228,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-1b311e03dde826f7afce0d6a",
@@ -6457,7 +6457,7 @@ var BENCHMARKS = {
         "tokens": 88228,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-64f49834585e3dab1102fc90",
@@ -6472,7 +6472,7 @@ var BENCHMARKS = {
         "tokens": 113319,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-ae58430c2df34d275da69d78",
@@ -6487,7 +6487,7 @@ var BENCHMARKS = {
         "tokens": 113319,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-2062832bc065469b3ac6afbe",
@@ -6502,7 +6502,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-170888379aca46c0fea56a53",
@@ -6517,7 +6517,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-56ef5a1e90648dac6e5bf03d",
@@ -6532,7 +6532,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-ad12aa12c27e8a46dbfaf593",
@@ -6547,7 +6547,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-b0dcc3f3e2c4be30bde04e82",
@@ -6562,7 +6562,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-12a1e4675a3ac879e1f51eeb",
@@ -6577,7 +6577,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-6d8e4c8a2480a261ae86d8e7",
@@ -6592,7 +6592,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-4203a8673ee78a1c0ed0e1c7",
@@ -6607,7 +6607,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-9069d453f9fe68a8c908a9fd",
@@ -6622,7 +6622,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-f53e2ba307d2900813547834",
@@ -6637,7 +6637,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-d57c5a39a55552ff2e98a42a",
@@ -6652,7 +6652,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-a9bacb0a797f463f21287a30",
@@ -6667,7 +6667,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-7cd759b91ae07b484f97108d",
@@ -6682,7 +6682,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-a78a2fe0c7a8cd2d9c0294e6",
@@ -6697,7 +6697,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-ec676048f51e39fb3ccce024",
@@ -6712,7 +6712,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-9e1697fd84ec8acad35d39ee",
@@ -6727,7 +6727,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-beef3af4668835f04d6d2861",
@@ -6742,7 +6742,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-3fda75df4034cf409a2db2ef",
@@ -6757,7 +6757,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-cc25a00606796ca663e5a552",
@@ -6772,7 +6772,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-bfd7f658ad314955a7a5e7fe",
@@ -6787,7 +6787,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-dbb56f17db3cc0b7cb05544c",
@@ -6802,7 +6802,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-80b815aee8423be7cd6e4416",
@@ -6817,7 +6817,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-546e21831b2dd9eef2dba95a",
@@ -6832,7 +6832,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-59361f214a733b7f961dc914",
@@ -6847,7 +6847,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-8d6974da6959d31dfb371069",
@@ -6862,7 +6862,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-a04a564ec8773ea2bf6e0218",
@@ -6877,7 +6877,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-72a137d4aea7d4fec1aa6bc0",
@@ -6892,7 +6892,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-f4993803acf4818bb92f2da1",
@@ -6907,7 +6907,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-66cf6907c2ff036d14d0086b",
@@ -6922,7 +6922,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-64420d09b56acef0344a7465",
@@ -6937,7 +6937,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-690637774dd4686f023ef048",
@@ -6952,7 +6952,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-1144b4b4b7a845550e79009c",
@@ -6967,7 +6967,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-8fd8cd26545a39ce6ce160b1",
@@ -6982,7 +6982,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-27720e7c7c4a995aad99af83",
@@ -6997,7 +6997,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-d7fb290ef8fbc7b8c60dde20",
@@ -7012,7 +7012,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-7bcc38b8e0a423fec54d8b81",
@@ -7027,7 +7027,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-4769baf445ca6993833a1847",
@@ -7042,7 +7042,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-b03293715e72c5a674dff685",
@@ -7057,7 +7057,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-c72a7e45ea7741eca65a5fe7",
@@ -7072,7 +7072,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-54b6d54585e6963b89b15394",
@@ -7087,7 +7087,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-232a7d307cb48e45dbdd868b",
@@ -7102,7 +7102,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-adb6cb82116e049f41ebe2f1",
@@ -7117,7 +7117,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-4bdc9e815f33e7f639ab6627",
@@ -7132,7 +7132,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-9f76b4281c243847cdc3fe85",
@@ -7147,7 +7147,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-5035cdff6e0b6fca0522f40a",
@@ -7162,7 +7162,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-73253ab2f84993326a424781",
@@ -7177,7 +7177,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-0b1d89943f5934b60dcb244b",
@@ -7192,7 +7192,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-47ce71d7be8618e965faa5e8",
@@ -7207,7 +7207,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-8f3a793c5cf269d7d45864de",
@@ -7222,7 +7222,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-a03ad38290b734291c020f31",
@@ -7237,7 +7237,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-2c3e10cf01ead655d34373f9",
@@ -7252,7 +7252,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-958b2173e7d7496fc62ac9d5",
@@ -7267,7 +7267,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-7398a7553e62a80ed83d1034",
@@ -7282,7 +7282,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-13be29be21d9b3912df7fe67",
@@ -7297,7 +7297,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-d2719c00fecb065909113875",
@@ -7312,7 +7312,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-4fe1b4ef10c604dc4892b706",
@@ -7327,7 +7327,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-65a589195cd97e52ef66fbaa",
@@ -7342,7 +7342,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-676e18318da25b1fb008c686",
@@ -7357,7 +7357,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-a93daf6b71986e5d79e15b2d",
@@ -7372,7 +7372,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-eae9257948d756cf8830a7e6",
@@ -7387,7 +7387,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-93cee91be67483cfb3352a72",
@@ -7402,7 +7402,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-6ca97ac749beedbad04ddf8d",
@@ -7417,7 +7417,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-a0ee67a052141e4c933d748f",
@@ -7432,7 +7432,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-52ad8e68c5e4852a9b2c0f42",
@@ -7447,7 +7447,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-bd7a062aa7b723e61c348dab",
@@ -7462,7 +7462,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-2da5b02ddf9bd1b6353c6b1b",
@@ -7477,7 +7477,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-bb79f81afe6b72ba74103b33",
@@ -7492,7 +7492,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-0eb1e247a74f73455bc5da7c",
@@ -7507,7 +7507,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-7db784b54af4545a3c3b022c",
@@ -7522,7 +7522,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-bcbacab160ee893b29174b0b",
@@ -7537,7 +7537,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-608abff8fb6e7f2df8b0022c",
@@ -7552,7 +7552,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-ed0c3590845559f2011b42fc",
@@ -7567,7 +7567,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-8c2982cb6641ad5cdbe04e3e",
@@ -7582,7 +7582,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-699a5187da47b499dc2188a0",
@@ -7597,7 +7597,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-86b7cdb0f71e445ecbe85049",
@@ -7612,7 +7612,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-1735ef1a243a6520d33917c4",
@@ -7627,7 +7627,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 150,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-9117525e70a3f466d5e0ba95",
@@ -7642,7 +7642,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-f745064cccdbad0121759399",
@@ -7657,7 +7657,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 300,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-6f00c66858e820a56e504379",
@@ -7672,7 +7672,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-a5169dbc60c4ba4ef620e771",
@@ -7687,7 +7687,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-39bd484376a0440111541eab",
@@ -7702,7 +7702,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-2b74d4634156277d4967e246",
@@ -7717,7 +7717,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-751a39c4ede228145fc36b6a",
@@ -7732,7 +7732,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 450,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-8da7b817615e628b80d87956",
@@ -7747,7 +7747,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 450,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-5c01018a60a762a3ee9d1823",
@@ -7762,7 +7762,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 450,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-4a2f62f99bf05a865c3114e6",
@@ -7777,7 +7777,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 450,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-2ebb1588b2cf49e910b594a5",
@@ -7792,7 +7792,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-b2cebf6861a9ff56f22d5abc",
@@ -7807,7 +7807,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-750e9425b4d8a9ac541ab01a",
@@ -7822,7 +7822,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-f25a207a3a66d9f22b1a5c2c",
@@ -7837,7 +7837,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": 500,
         "sourceUrl": "https://osworld-v2.xlang.ai/",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "checkedAt": "2026-12-15T19:37:59.713Z"
       },
       {
         "id": "score-a82fdb7a51bd1220e082ca27",
@@ -7851,8 +7851,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=57.2%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-be6f3dccb812b52f86a272b2",
@@ -7866,8 +7866,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=50%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-9b0ed8533ce86a6383db6315",
@@ -7881,8 +7881,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=56.4%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-d05eccb66ac549de6af35c12",
@@ -7896,8 +7896,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=72%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-b6363e94c290810e1125f480",
@@ -7911,8 +7911,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=65%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-35de60b986c5ca5967ec937a",
@@ -7926,8 +7926,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=65%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-3530d1b1f81f723d3eae743d",
@@ -7941,8 +7941,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=80%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-28ae4b996f8b7e8166fceea2",
@@ -7956,8 +7956,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=73%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-56f2b7ad9d98e9f60bd72b39",
@@ -7971,8 +7971,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=83%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-65d063d923a3109c3e20d655",
@@ -7986,8 +7986,8 @@ var BENCHMARKS = {
         "uncertainty": "官网显示为一位小数；RMS Calibration Error=89%（不是正确率的置信区间）；未提供日期与推理档位。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
+        "sourceUrl": "https://lastexam.ai/",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
         "id": "score-736b9a12f448f7a71e4bb2fb",
@@ -8001,8 +8001,23 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
+      },
+      {
+        "id": "score-09fd91ee11a5831d46515d04",
+        "benchmarkId": "hle-diamond-2026-high-closed-book-multimodal",
+        "model": "GPT-6.3 Astra",
+        "reasoning": "high",
+        "agent": null,
+        "score": 66.3,
+        "costUSD": null,
+        "costNote": null,
+        "uncertainty": null,
+        "tokens": null,
+        "steps": null,
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-3e4f8a3a895b73e043f8699b",
@@ -8016,8 +8031,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-6cca4a93dcbb09563279ff44",
@@ -8031,8 +8046,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-dc559809f3fc834c3a404e46",
@@ -8046,8 +8061,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-93ad8f2ef8fa2976e5926e1f",
@@ -8061,8 +8076,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-dd946f9304cd00d7f2f16752",
@@ -8076,8 +8091,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-8117390fc1d2e58f8156d887",
@@ -8091,8 +8106,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-35a98f12716b475cf5be8260",
@@ -8106,8 +8121,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-b4bc8de2006fed08bec5e1d4",
@@ -8121,8 +8136,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-53b1c6a7c958242e79d0f518",
@@ -8136,8 +8151,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-783b2ccd4d2ffb2696dce4e2",
@@ -8151,8 +8166,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-b2e546887a294afae96cd744",
@@ -8166,8 +8181,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-71e0c62f9902dbbbc731d2c7",
@@ -8181,8 +8196,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-d77b1f6f38c9d424dd852be5",
@@ -8196,8 +8211,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-768a2b8e9aeaedcde259d1ba",
@@ -8211,8 +8226,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-f31f7e4c12ee32c1987acde6",
@@ -8226,8 +8241,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-8acafbc4db48429d1f6184a5",
@@ -8241,8 +8256,23 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
+      },
+      {
+        "id": "score-7f5d63c0778cbcc3033a371a",
+        "benchmarkId": "hle-diamond-2026-high-closed-book-multimodal",
+        "model": "Inkling 2 Small",
+        "reasoning": "high",
+        "agent": null,
+        "score": 24,
+        "costUSD": null,
+        "costNote": null,
+        "uncertainty": null,
+        "tokens": null,
+        "steps": null,
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-5f6ccd10e0ded13a815aa94a",
@@ -8256,8 +8286,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-5048323faded7cf7a02de878",
@@ -8271,8 +8301,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-21ab8139739ad9906487039b",
@@ -8286,8 +8316,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-5ce3a415d325f474cb509052",
@@ -8301,8 +8331,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-f0073d398d6cc68a17d39517",
@@ -8316,8 +8346,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-c4fb0bce6bffae1523ed9da0",
@@ -8331,8 +8361,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-87d957a14230f929276b6f6f",
@@ -8346,8 +8376,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-0ab1d4d1c0f76dafb718fc23",
@@ -8361,8 +8391,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-b12832f5e878816a5b028447",
@@ -8376,8 +8406,23 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
+      },
+      {
+        "id": "score-cf6bd20c21705969c3ef032f",
+        "benchmarkId": "hle-diamond-2026-max-closed-book-multimodal",
+        "model": "GPT-6.3 Astra",
+        "reasoning": "max",
+        "agent": null,
+        "score": 74.1,
+        "costUSD": null,
+        "costNote": null,
+        "uncertainty": null,
+        "tokens": null,
+        "steps": null,
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-015d2950ab3dabc41492bf39",
@@ -8391,8 +8436,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-f2e1d67bb9a7c83b8a5f46b8",
@@ -8406,8 +8451,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-0a207e54c14fa88a49fce3c8",
@@ -8421,8 +8466,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-d92877dbe76abc63fd4e947f",
@@ -8436,8 +8481,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-7e6f0eb546b9a7e494c63d34",
@@ -8451,8 +8496,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-98e846728c929e0579d2f503",
@@ -8466,8 +8511,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-6955508cc6310af1e9eb22a6",
@@ -8481,8 +8526,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-6cea3bc3a39556ee20bb235a",
@@ -8496,8 +8541,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-acf602d250695a84dac0c098",
@@ -8511,8 +8556,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-cfc4b3669d8177638444efa3",
@@ -8526,8 +8571,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-0e64d9bdf9e16ef24f5f93fc",
@@ -8541,8 +8586,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-72d5072a1b6b6aa1db8451da",
@@ -8556,8 +8601,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-3a955a2fcc588a69684f783f",
@@ -8571,8 +8616,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-f5d3c6af56dcb46a55cd1ec8",
@@ -8586,8 +8631,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-835dd3994c607c7fb06747f8",
@@ -8601,8 +8646,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-a2cd4c2175e28003d6b719fb",
@@ -8616,8 +8661,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-46b763a044331dc607f492d0",
@@ -8631,8 +8676,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-2d8de401fefec06f49ab1a24",
@@ -8646,8 +8691,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-ad22b956010e399a630cc6d9",
@@ -8661,8 +8706,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-be117dc504fe5430e876c80f",
@@ -8676,8 +8721,23 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
+      },
+      {
+        "id": "score-a1d229896136708cc43119db",
+        "benchmarkId": "hle-diamond-2026-max-closed-book-multimodal",
+        "model": "Inkling 2 Small",
+        "reasoning": "max",
+        "agent": null,
+        "score": 26.6,
+        "costUSD": null,
+        "costNote": null,
+        "uncertainty": null,
+        "tokens": null,
+        "steps": null,
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-607a8079d8ead64bbbb7526a",
@@ -8691,8 +8751,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-43e6b1df610ce3180e855306",
@@ -8706,8 +8766,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-f74fc96eda2b6536ab5330a0",
@@ -8721,8 +8781,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-c450dbf3b8a021caf2242c4b",
@@ -8736,8 +8796,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-664a57105cef142366a23f0d",
@@ -8751,8 +8811,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-f7751041852206c39f28b854",
@@ -8766,8 +8826,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-fd30702bf8da3ba7e269b617",
@@ -8781,8 +8841,8 @@ var BENCHMARKS = {
         "uncertainty": "官方榜单提供工具成绩，工具文档尚未列出该型号的 Harness 及版本。",
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-913b5a69061ed92cc58ceb81",
@@ -8796,8 +8856,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-c147930d7efbf2e0a47b76d4",
@@ -8811,8 +8871,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-a93661039ce90e6734953aab",
@@ -8826,8 +8886,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-adc6b3c6481f7af351c40ed4",
@@ -8841,8 +8901,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-8928481f2a2992ada645d90d",
@@ -8856,8 +8916,8 @@ var BENCHMARKS = {
         "uncertainty": null,
         "tokens": null,
         "steps": null,
-        "sourceUrl": "https://www.lastexam.ai/blog/hle-diamond",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
+        "sourceUrl": "https://lastexam.ai/blog/hle-diamond",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
         "id": "score-863431d91503ee83a12f72da",
@@ -8872,7 +8932,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-0623ae2a7cb57cccc9d0bff2",
@@ -8887,7 +8947,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-263cc8df44efbfceafa570ec",
@@ -8902,7 +8962,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-8a8c5285ed0aa4517a79a24f",
@@ -8917,7 +8977,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-1af1ce2d57fedf98e1a2a6f1",
@@ -8932,7 +8992,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-a85c5dc50736ae0c1d88f3ce",
@@ -8947,7 +9007,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-98d1ade8fc8f588d98b1aee9",
@@ -8962,7 +9022,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-84925d47bb735a510fedf373",
@@ -8977,7 +9037,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-c7e7e8d0e25f807ff8b2bb2a",
@@ -8992,7 +9052,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-1216133e04aeee1c165441e4",
@@ -9007,7 +9067,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-46e58a1591c3cb4f9195cd0a",
@@ -9022,7 +9082,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-27a633501e5b37e68346dc2f",
@@ -9037,7 +9097,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-b5916f3388c3f9119a50a00a",
@@ -9052,7 +9112,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-48e15ef65e90f0f4fd139f5a",
@@ -9067,7 +9127,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-81307290e8ffb64c6654540a",
@@ -9082,7 +9142,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-24ef8e8a01ab3e4df61c9608",
@@ -9097,7 +9157,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-de267ab9a2892f3308a1026a",
@@ -9112,7 +9172,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-e2563e1002f24b371365aae9",
@@ -9127,7 +9187,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-1f24288dd07c129f6e788275",
@@ -9142,7 +9202,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-65bbcacb4cb700c9873b5d09",
@@ -9157,7 +9217,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-ee01b40424e797505b9a6e70",
@@ -9172,7 +9232,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-79878622c506584d34677bb0",
@@ -9187,7 +9247,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-ae610b30547f83078b0e2cd4",
@@ -9202,7 +9262,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-d4ef3c2808155a1fe56802cd",
@@ -9217,7 +9277,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-20592b188bf32dc1713a99dc",
@@ -9232,7 +9292,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-e29cb26f021ce632e2d98646",
@@ -9247,7 +9307,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-2c6b11863299c0462d34f3c3",
@@ -9262,7 +9322,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-0a587953b8a3e2eb7f7840da",
@@ -9277,7 +9337,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-961d75508c9819223c2c9a17",
@@ -9292,7 +9352,7 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "id": "score-2e90255896e2b7d8c967b686",
@@ -9307,23 +9367,40 @@ var BENCHMARKS = {
         "tokens": null,
         "steps": null,
         "sourceUrl": "https://www.swebench.com/",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.471Z"
       },
       {
         "benchmarkId": "arena-webdev",
-        "model": "Claude Opus 5.5",
+        "model": "GPT-6.3 Astra",
         "reasoning": "Max",
         "agent": null,
-        "score": 1817.3623296783314,
-        "uncertainty": "来源区间 1807.6–1827.1 分",
-        "sampleCount": 6167,
+        "score": 1951.279963333168,
+        "uncertainty": "来源区间 1929.5–1973.1 分",
+        "sampleCount": 1576,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-664abefe8b8ed036fc9e50b0"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "Claude Opus 5.5",
+        "reasoning": "Max",
+        "agent": null,
+        "score": 1817.6679250130092,
+        "uncertainty": "来源区间 1808.0–1827.4 分",
+        "sampleCount": 6292,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-019133a9326dfcbb2a2079a1"
       },
       {
@@ -9331,16 +9408,16 @@ var BENCHMARKS = {
         "model": "Claude Fable 5.2",
         "reasoning": "xHigh",
         "agent": null,
-        "score": 1815.4926677047265,
-        "uncertainty": "来源区间 1802.6–1828.4 分",
-        "sampleCount": 3113,
+        "score": 1816.7024224471493,
+        "uncertainty": "来源区间 1804.1–1829.3 分",
+        "sampleCount": 3259,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-b4246bd404d52591aa529442"
       },
       {
@@ -9348,16 +9425,16 @@ var BENCHMARKS = {
         "model": "GPT-6.2 Astra",
         "reasoning": "Max",
         "agent": null,
-        "score": 1772.242950648959,
-        "uncertainty": "来源区间 1760.9–1783.6 分",
-        "sampleCount": 3787,
+        "score": 1773.9986993061798,
+        "uncertainty": "来源区间 1763.0–1785.0 分",
+        "sampleCount": 4001,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-801b1cd4aae09c7c8f42ced0"
       },
       {
@@ -9365,16 +9442,16 @@ var BENCHMARKS = {
         "model": "Claude Sonnet 5.5",
         "reasoning": "xHigh",
         "agent": null,
-        "score": 1771.628425648415,
-        "uncertainty": "来源区间 1763.2–1780.1 分",
-        "sampleCount": 8278,
+        "score": 1770.9894930053324,
+        "uncertainty": "来源区间 1762.6–1779.4 分",
+        "sampleCount": 8432,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-3d420dc31f5c254fd6fd6e4a"
       },
       {
@@ -9382,67 +9459,67 @@ var BENCHMARKS = {
         "model": "GPT-6 Astra",
         "reasoning": "Max",
         "agent": null,
-        "score": 1764.6781412533594,
-        "uncertainty": "来源区间 1757.1–1772.3 分",
-        "sampleCount": 10857,
+        "score": 1765.230652399312,
+        "uncertainty": "来源区间 1757.7–1772.8 分",
+        "sampleCount": 10981,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-ec120a251321a6453c6701a7"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "Gemini 4 Neon",
-        "reasoning": "xHigh",
-        "agent": null,
-        "score": 1761.012838847995,
-        "uncertainty": "来源区间 1750.7–1771.3 分",
-        "sampleCount": 4311,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-b75c2970e1ee260304e3b9d2"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "Gemini 4 Carbon",
         "reasoning": "High",
         "agent": null,
-        "score": 1758.3277684907805,
-        "uncertainty": "来源区间 1748.0–1768.7 分",
-        "sampleCount": 4592,
+        "score": 1759.154927529791,
+        "uncertainty": "来源区间 1748.9–1769.4 分",
+        "sampleCount": 4719,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-bbd515d1ebed5f0746036a35"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "Gemini 4 Neon",
+        "reasoning": "xHigh",
+        "agent": null,
+        "score": 1757.013577256472,
+        "uncertainty": "来源区间 1747.0–1767.0 分",
+        "sampleCount": 4572,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-b75c2970e1ee260304e3b9d2"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "GPT-6.2 Sol",
         "reasoning": "Max",
         "agent": null,
-        "score": 1752.6180143024728,
-        "uncertainty": "来源区间 1741.4–1763.8 分",
-        "sampleCount": 3830,
+        "score": 1753.9094156521865,
+        "uncertainty": "来源区间 1742.9–1764.9 分",
+        "sampleCount": 4016,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-6331b7bad2f416599f9bdf03"
       },
       {
@@ -9450,16 +9527,16 @@ var BENCHMARKS = {
         "model": "GPT-6.1 Sol",
         "reasoning": "Max",
         "agent": null,
-        "score": 1748.2810778996247,
-        "uncertainty": "来源区间 1739.9–1756.7 分",
-        "sampleCount": 7897,
+        "score": 1749.0959202079487,
+        "uncertainty": "来源区间 1740.7–1757.4 分",
+        "sampleCount": 8041,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-47188ef8413916c4df14096b"
       },
       {
@@ -9467,16 +9544,16 @@ var BENCHMARKS = {
         "model": "Claude Fable 5.1",
         "reasoning": "Max",
         "agent": null,
-        "score": 1742.4537349562445,
-        "uncertainty": "来源区间 1735.3–1749.6 分",
-        "sampleCount": 11903,
+        "score": 1742.7704632332516,
+        "uncertainty": "来源区间 1735.6–1749.9 分",
+        "sampleCount": 12024,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-0063c15feae5f0a09008ee29"
       },
       {
@@ -9484,16 +9561,16 @@ var BENCHMARKS = {
         "model": "Qwen4-Max",
         "reasoning": "xHigh",
         "agent": null,
-        "score": 1740.9468341694271,
-        "uncertainty": "来源区间 1727.8–1754.1 分",
-        "sampleCount": 2481,
+        "score": 1740.8449593947003,
+        "uncertainty": "来源区间 1728.1–1753.6 分",
+        "sampleCount": 2669,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-e79aabe34cefaa3b0832e442"
       },
       {
@@ -9501,33 +9578,50 @@ var BENCHMARKS = {
         "model": "MiniMax-M4",
         "reasoning": null,
         "agent": null,
-        "score": 1732.3468855319468,
-        "uncertainty": "来源区间 1719.3–1745.4 分",
-        "sampleCount": 2459,
+        "score": 1732.824110134534,
+        "uncertainty": "来源区间 1720.0–1745.6 分",
+        "sampleCount": 2589,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-85347cc633ce81afb029cc6d"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "MAI-Code-2.1",
+        "reasoning": null,
+        "agent": null,
+        "score": 1726.4948710571518,
+        "uncertainty": "来源区间 1701.6–1751.4 分",
+        "sampleCount": 645,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-064d0a3533f539178c141dd5"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "Muse Wonder Full",
         "reasoning": "Max",
         "agent": null,
-        "score": 1722.5910485691238,
-        "uncertainty": "来源区间 1708.1–1737.1 分",
-        "sampleCount": 2031,
+        "score": 1722.1896301460022,
+        "uncertainty": "来源区间 1707.7–1736.7 分",
+        "sampleCount": 2026,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-920be7fdb17822a4ab6f060a"
       },
       {
@@ -9535,16 +9629,16 @@ var BENCHMARKS = {
         "model": "Claude Sonnet 5.5",
         "reasoning": "High",
         "agent": null,
-        "score": 1711.383916123169,
-        "uncertainty": "来源区间 1704.0–1718.8 分",
-        "sampleCount": 10366,
+        "score": 1711.0377649962224,
+        "uncertainty": "来源区间 1703.7–1718.4 分",
+        "sampleCount": 10499,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-495c074855ea7adcc9c51239"
       },
       {
@@ -9552,84 +9646,84 @@ var BENCHMARKS = {
         "model": "Gemini 4 Hydrogen",
         "reasoning": "xHigh",
         "agent": null,
-        "score": 1700.480591867182,
-        "uncertainty": "来源区间 1690.0–1710.9 分",
-        "sampleCount": 3982,
+        "score": 1701.4998724936272,
+        "uncertainty": "来源区间 1691.2–1711.8 分",
+        "sampleCount": 4144,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-4a9960c325b73f27e71bd376"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "Claude Opus 5",
-        "reasoning": "Max",
-        "agent": null,
-        "score": 1692.1918302536774,
-        "uncertainty": "来源区间 1686.1–1698.3 分",
-        "sampleCount": 19384,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-629efdc7ce061d66de83cff5"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "GPT-6.1 Terra",
-        "reasoning": "Max",
-        "agent": null,
-        "score": 1692.1327902911673,
-        "uncertainty": "来源区间 1683.6–1700.6 分",
-        "sampleCount": 6923,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-f587bcd9ff0050d1201425e8"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "GLM-5.4",
         "reasoning": "Max",
         "agent": null,
-        "score": 1690.506196113254,
-        "uncertainty": "来源区间 1679.4–1701.7 分",
-        "sampleCount": 3213,
+        "score": 1692.6631929388261,
+        "uncertainty": "来源区间 1681.7–1703.6 分",
+        "sampleCount": 3351,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-6652355302a71346e50989f3"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "GPT-6.1 Terra",
+        "reasoning": "Max",
+        "agent": null,
+        "score": 1692.3075944065324,
+        "uncertainty": "来源区间 1683.9–1700.8 分",
+        "sampleCount": 7052,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-f587bcd9ff0050d1201425e8"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "Claude Opus 5",
+        "reasoning": "Max",
+        "agent": null,
+        "score": 1692.0983302756083,
+        "uncertainty": "来源区间 1686.0–1698.2 分",
+        "sampleCount": 19348,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-629efdc7ce061d66de83cff5"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "Gemini 4 Argon",
         "reasoning": "High",
         "agent": null,
-        "score": 1684.8234526720976,
-        "uncertainty": "来源区间 1676.8–1692.9 分",
-        "sampleCount": 7736,
+        "score": 1684.9622124281293,
+        "uncertainty": "来源区间 1676.9–1693.0 分",
+        "sampleCount": 7872,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-705ae88363f7af9fa5999137"
       },
       {
@@ -9637,16 +9731,16 @@ var BENCHMARKS = {
         "model": "Kimi K3.1 Pro",
         "reasoning": "Max",
         "agent": null,
-        "score": 1681.3744236907082,
-        "uncertainty": "来源区间 1673.2–1689.6 分",
-        "sampleCount": 7509,
+        "score": 1682.333265285897,
+        "uncertainty": "来源区间 1674.2–1690.5 分",
+        "sampleCount": 7626,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-e58ced29e7e9788be9b5d99e"
       },
       {
@@ -9654,16 +9748,16 @@ var BENCHMARKS = {
         "model": "GPT-6 Sol",
         "reasoning": "Max",
         "agent": null,
-        "score": 1673.5403707365401,
-        "uncertainty": "来源区间 1666.2–1680.9 分",
-        "sampleCount": 9875,
+        "score": 1673.339902004352,
+        "uncertainty": "来源区间 1666.0–1680.6 分",
+        "sampleCount": 9998,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-889d5b2be3b87ae6caecdf9a"
       },
       {
@@ -9671,16 +9765,16 @@ var BENCHMARKS = {
         "model": "Qwen3.8-Max",
         "reasoning": null,
         "agent": null,
-        "score": 1670.6943239936218,
-        "uncertainty": "来源区间 1658.6–1682.8 分",
-        "sampleCount": 3341,
+        "score": 1671.0962895347634,
+        "uncertainty": "来源区间 1659.0–1683.2 分",
+        "sampleCount": 3340,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-5d8b1f5aea1e7bd38349bfeb"
       },
       {
@@ -9688,16 +9782,16 @@ var BENCHMARKS = {
         "model": "Qwen3.8-Max (0902)",
         "reasoning": null,
         "agent": null,
-        "score": 1669.5033928478072,
-        "uncertainty": "来源区间 1664.1–1674.9 分",
-        "sampleCount": 30218,
+        "score": 1668.312725423195,
+        "uncertainty": "来源区间 1662.9–1673.7 分",
+        "sampleCount": 31304,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-40c94383a77d348aee1fe732"
       },
       {
@@ -9705,67 +9799,67 @@ var BENCHMARKS = {
         "model": "Kimi K3",
         "reasoning": "Max",
         "agent": null,
-        "score": 1659.7634960569173,
-        "uncertainty": "来源区间 1654.3–1665.2 分",
-        "sampleCount": 24685,
+        "score": 1659.8025884549936,
+        "uncertainty": "来源区间 1654.4–1665.2 分",
+        "sampleCount": 24814,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-9926502cfdad4286cb1ae101"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "DeepSeek-V4.1-Flash-20261017",
-        "reasoning": "Max",
-        "agent": null,
-        "score": 1657.3595813963607,
-        "uncertainty": "来源区间 1651.6–1663.2 分",
-        "sampleCount": 23114,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-b2efa4cf1fa498a53dcb51de"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "Claude Opus 5",
         "reasoning": "High",
         "agent": null,
-        "score": 1656.908594157353,
-        "uncertainty": "来源区间 1651.7–1662.2 分",
-        "sampleCount": 26637,
+        "score": 1656.6816696402936,
+        "uncertainty": "来源区间 1651.4–1661.9 分",
+        "sampleCount": 26583,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-33fb9b68fe5c80daf424d139"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "DeepSeek-V4.1-Flash-20261017",
+        "reasoning": "Max",
+        "agent": null,
+        "score": 1655.8759779539305,
+        "uncertainty": "来源区间 1650.3–1661.5 分",
+        "sampleCount": 25011,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-b2efa4cf1fa498a53dcb51de"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "Hy4",
         "reasoning": null,
         "agent": null,
-        "score": 1654.8010080994547,
-        "uncertainty": "来源区间 1645.8–1663.8 分",
-        "sampleCount": 5611,
+        "score": 1653.2943168069223,
+        "uncertainty": "来源区间 1644.4–1662.2 分",
+        "sampleCount": 5749,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-13a343d3924b7c6df06078fa"
       },
       {
@@ -9773,16 +9867,16 @@ var BENCHMARKS = {
         "model": "Muse Spark 1.3",
         "reasoning": "Max",
         "agent": null,
-        "score": 1651.6468349553008,
+        "score": 1651.6320108529685,
         "uncertainty": "来源区间 1645.3–1658.0 分",
-        "sampleCount": 15138,
+        "sampleCount": 15260,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-9c64b6cbaae485d7cc4fd4ca"
       },
       {
@@ -9790,16 +9884,16 @@ var BENCHMARKS = {
         "model": "Muse Ember 1.1",
         "reasoning": "Max",
         "agent": null,
-        "score": 1645.542930090377,
-        "uncertainty": "来源区间 1630.0–1661.1 分",
-        "sampleCount": 1650,
+        "score": 1646.1795082751273,
+        "uncertainty": "来源区间 1630.6–1661.8 分",
+        "sampleCount": 1645,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-98fdbf2d7b8251b4eb19cb02"
       },
       {
@@ -9807,16 +9901,16 @@ var BENCHMARKS = {
         "model": "Muse Wonder",
         "reasoning": "Max",
         "agent": null,
-        "score": 1642.7570880343776,
-        "uncertainty": "来源区间 1635.0–1650.5 分",
-        "sampleCount": 8278,
+        "score": 1642.02882559052,
+        "uncertainty": "来源区间 1634.3–1649.8 分",
+        "sampleCount": 8398,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-73bf9608392b948a0dedfae0"
       },
       {
@@ -9824,16 +9918,16 @@ var BENCHMARKS = {
         "model": "Grok 4.7",
         "reasoning": "xHigh",
         "agent": null,
-        "score": 1640.1594772450867,
+        "score": 1640.1436979910588,
         "uncertainty": "来源区间 1633.1–1647.2 分",
-        "sampleCount": 10841,
+        "sampleCount": 10946,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-d35dbf359137e57e3f5b5f30"
       },
       {
@@ -9841,16 +9935,16 @@ var BENCHMARKS = {
         "model": "Inkling 2 Small",
         "reasoning": null,
         "agent": null,
-        "score": 1639.4691341312964,
-        "uncertainty": "来源区间 1622.0–1656.9 分",
-        "sampleCount": 1238,
+        "score": 1638.8152697692533,
+        "uncertainty": "来源区间 1621.3–1656.4 分",
+        "sampleCount": 1225,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-67e6cc82233321c1c4239919"
       },
       {
@@ -9858,16 +9952,16 @@ var BENCHMARKS = {
         "model": "MiMo-V2.6-Flash",
         "reasoning": null,
         "agent": null,
-        "score": 1636.2558671209956,
-        "uncertainty": "来源区间 1629.3–1643.2 分",
-        "sampleCount": 11426,
+        "score": 1635.7434137555097,
+        "uncertainty": "来源区间 1628.8–1642.7 分",
+        "sampleCount": 11528,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-28b47e81e53caac7fe99a3a5"
       },
       {
@@ -9875,16 +9969,16 @@ var BENCHMARKS = {
         "model": "Hy4 preview",
         "reasoning": null,
         "agent": null,
-        "score": 1631.6391978506622,
-        "uncertainty": "来源区间 1621.8–1641.4 分",
-        "sampleCount": 4548,
+        "score": 1631.5172518972172,
+        "uncertainty": "来源区间 1621.7–1641.3 分",
+        "sampleCount": 4544,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-89624bf0a38ae6b6fb2019a0"
       },
       {
@@ -9892,67 +9986,67 @@ var BENCHMARKS = {
         "model": "MiMo-V2.6-Pro",
         "reasoning": null,
         "agent": null,
-        "score": 1626.4724894908704,
-        "uncertainty": "来源区间 1619.6–1633.3 分",
-        "sampleCount": 12064,
+        "score": 1626.2979180218986,
+        "uncertainty": "来源区间 1619.5–1633.1 分",
+        "sampleCount": 12307,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-297c3ccc3f6489c0b72f83c3"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "Claude Fable 5",
-        "reasoning": "High",
-        "agent": null,
-        "score": 1625.7536131767074,
-        "uncertainty": "来源区间 1619.8–1631.7 分",
-        "sampleCount": 16781,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-0bb765bfb003691d7d3b4793"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "Qwen3.8-Flash-Next",
         "reasoning": null,
         "agent": null,
-        "score": 1625.4581577441875,
-        "uncertainty": "来源区间 1618.9–1632.0 分",
-        "sampleCount": 13693,
+        "score": 1625.9213979952585,
+        "uncertainty": "来源区间 1619.4–1632.5 分",
+        "sampleCount": 13806,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-0d98f69286ca509cd7c6e01c"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "Claude Fable 5",
+        "reasoning": "High",
+        "agent": null,
+        "score": 1625.4488331958482,
+        "uncertainty": "来源区间 1619.5–1631.4 分",
+        "sampleCount": 16742,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-0bb765bfb003691d7d3b4793"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "GLM-5.3",
         "reasoning": "Max",
         "agent": null,
-        "score": 1621.872408011038,
-        "uncertainty": "来源区间 1615.6–1628.2 分",
-        "sampleCount": 15395,
+        "score": 1621.5112277886906,
+        "uncertainty": "来源区间 1615.2–1627.8 分",
+        "sampleCount": 15530,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-2be6341b71138402bdbeeac3"
       },
       {
@@ -9960,16 +10054,16 @@ var BENCHMARKS = {
         "model": "Grok 4.6",
         "reasoning": "High",
         "agent": null,
-        "score": 1618.4283831759833,
-        "uncertainty": "来源区间 1611.5–1625.4 分",
-        "sampleCount": 12032,
+        "score": 1618.6008361569802,
+        "uncertainty": "来源区间 1611.7–1625.5 分",
+        "sampleCount": 12020,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-a8ee29d77967bf032ce86533"
       },
       {
@@ -9977,16 +10071,16 @@ var BENCHMARKS = {
         "model": "Muse Spark 1.3",
         "reasoning": "xHigh",
         "agent": null,
-        "score": 1617.7640138491497,
-        "uncertainty": "来源区间 1611.4–1624.1 分",
-        "sampleCount": 14599,
+        "score": 1617.7674308709209,
+        "uncertainty": "来源区间 1611.5–1624.1 分",
+        "sampleCount": 14709,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-e1cc2bf4d67daabdc058009c"
       },
       {
@@ -9994,16 +10088,16 @@ var BENCHMARKS = {
         "model": "Ernie 5.5 Flash Preview",
         "reasoning": null,
         "agent": null,
-        "score": 1616.013512773598,
-        "uncertainty": "来源区间 1599.1–1633.0 分",
-        "sampleCount": 1361,
+        "score": 1616.5107761054626,
+        "uncertainty": "来源区间 1599.6–1633.4 分",
+        "sampleCount": 1358,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-1de34c4cad17d606f726d2e4"
       },
       {
@@ -10011,16 +10105,16 @@ var BENCHMARKS = {
         "model": "GPT-5.6 Sol",
         "reasoning": "xHigh",
         "agent": "Codex Harness",
-        "score": 1615.693294398907,
-        "uncertainty": "来源区间 1610.0–1621.4 分",
-        "sampleCount": 18693,
+        "score": 1615.571974202513,
+        "uncertainty": "来源区间 1609.9–1621.3 分",
+        "sampleCount": 18656,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-e33d497f4da1ece70da55256"
       },
       {
@@ -10028,16 +10122,16 @@ var BENCHMARKS = {
         "model": "Ergo",
         "reasoning": null,
         "agent": null,
-        "score": 1615.5140075130244,
-        "uncertainty": "来源区间 1601.0–1630.0 分",
-        "sampleCount": 1784,
+        "score": 1614.6332347228245,
+        "uncertainty": "来源区间 1600.6–1628.7 分",
+        "sampleCount": 1928,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-591b78082341c28ce9279c92"
       },
       {
@@ -10045,16 +10139,16 @@ var BENCHMARKS = {
         "model": "GLM-5.3-Flash",
         "reasoning": null,
         "agent": null,
-        "score": 1612.0122871272201,
-        "uncertainty": "来源区间 1606.2–1617.8 分",
-        "sampleCount": 26429,
+        "score": 1613.4048157152374,
+        "uncertainty": "来源区间 1607.6–1619.2 分",
+        "sampleCount": 26673,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-b5e161b828d486129c7f4536"
       },
       {
@@ -10062,16 +10156,16 @@ var BENCHMARKS = {
         "model": "GLM-5.2",
         "reasoning": "Max",
         "agent": null,
-        "score": 1607.7209992046542,
-        "uncertainty": "来源区间 1601.8–1613.6 分",
-        "sampleCount": 17773,
+        "score": 1607.8424209252785,
+        "uncertainty": "来源区间 1602.0–1613.7 分",
+        "sampleCount": 17742,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-9a3e057c7ba90267e2ae3a84"
       },
       {
@@ -10079,16 +10173,16 @@ var BENCHMARKS = {
         "model": "U2 Flash",
         "reasoning": null,
         "agent": null,
-        "score": 1605.6214079460935,
-        "uncertainty": "来源区间 1589.1–1622.2 分",
-        "sampleCount": 1480,
+        "score": 1605.5167499778158,
+        "uncertainty": "来源区间 1589.0–1622.0 分",
+        "sampleCount": 1482,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-c602383ffae93fc4a85d6f45"
       },
       {
@@ -10096,16 +10190,16 @@ var BENCHMARKS = {
         "model": "Claude Haiku 5.5",
         "reasoning": "High",
         "agent": null,
-        "score": 1594.7467738731896,
-        "uncertainty": "来源区间 1587.7–1601.8 分",
-        "sampleCount": 10957,
+        "score": 1595.067009893225,
+        "uncertainty": "来源区间 1588.1–1602.0 分",
+        "sampleCount": 11496,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-e8f37d9c48c0f8a6fbda400f"
       },
       {
@@ -10113,16 +10207,16 @@ var BENCHMARKS = {
         "model": "Qwen3.8-27B",
         "reasoning": null,
         "agent": null,
-        "score": 1590.3387236780081,
-        "uncertainty": "来源区间 1584.6–1596.1 分",
-        "sampleCount": 23327,
+        "score": 1590.7613020770202,
+        "uncertainty": "来源区间 1585.0–1596.5 分",
+        "sampleCount": 23300,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-6cbf84a5678f76e4bcf8c7d9"
       },
       {
@@ -10130,16 +10224,16 @@ var BENCHMARKS = {
         "model": "Gemini 3.7 Flash",
         "reasoning": "High",
         "agent": null,
-        "score": 1588.9590784205648,
-        "uncertainty": "来源区间 1582.5–1595.4 分",
-        "sampleCount": 14430,
+        "score": 1589.1813436936977,
+        "uncertainty": "来源区间 1582.7–1595.6 分",
+        "sampleCount": 14401,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-366ef1f2b5e91bb8c7d9ee29"
       },
       {
@@ -10147,101 +10241,101 @@ var BENCHMARKS = {
         "model": "Gemini 3.8 Flash",
         "reasoning": "High",
         "agent": null,
-        "score": 1584.1219215525,
-        "uncertainty": "来源区间 1578.0–1590.2 分",
-        "sampleCount": 16823,
+        "score": 1584.7658714547897,
+        "uncertainty": "来源区间 1578.7–1590.8 分",
+        "sampleCount": 16946,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-ba169b5a05029483ee069a13"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "MiniMax-M3.1-Flash",
-        "reasoning": null,
-        "agent": null,
-        "score": 1582.967215427919,
-        "uncertainty": "来源区间 1574.9–1591.0 分",
-        "sampleCount": 7579,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-4db412c1e4c1272166d03361"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "DeepSeek-V4-Flash",
         "reasoning": "High",
         "agent": null,
-        "score": 1582.4465201473477,
+        "score": 1582.4515551816457,
         "uncertainty": "来源区间 1573.0–1591.9 分",
-        "sampleCount": 4789,
+        "sampleCount": 4786,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-8b1e4d2501dc751d08f3db2b"
       },
       {
         "benchmarkId": "arena-webdev",
-        "model": "Muse Ember",
-        "reasoning": "Max",
+        "model": "MiniMax-M3.1-Flash",
+        "reasoning": null,
         "agent": null,
-        "score": 1581.982452867006,
-        "uncertainty": "来源区间 1574.8–1589.1 分",
-        "sampleCount": 10370,
+        "score": 1582.0262966858859,
+        "uncertainty": "来源区间 1574.0–1590.0 分",
+        "sampleCount": 7680,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-42762f648e2bf18a294c7872"
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-4db412c1e4c1272166d03361"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "DeepSeek-V4-Pro (High, 20260813)",
         "reasoning": null,
         "agent": null,
-        "score": 1581.4798378114683,
-        "uncertainty": "来源区间 1572.0–1591.0 分",
-        "sampleCount": 4582,
+        "score": 1581.647278602685,
+        "uncertainty": "来源区间 1572.1–1591.2 分",
+        "sampleCount": 4578,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-ede70bcfee26f8674768147b"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "Muse Ember",
+        "reasoning": "Max",
+        "agent": null,
+        "score": 1581.441829244559,
+        "uncertainty": "来源区间 1574.6–1588.3 分",
+        "sampleCount": 12322,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-42762f648e2bf18a294c7872"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "GPT-6 Luna",
         "reasoning": "Max",
         "agent": null,
-        "score": 1577.7266390410168,
-        "uncertainty": "来源区间 1572.1–1583.3 分",
-        "sampleCount": 34719,
+        "score": 1578.9207917085473,
+        "uncertainty": "来源区间 1573.3–1584.5 分",
+        "sampleCount": 35196,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-2fc418b91af2a4c6946c2bf4"
       },
       {
@@ -10249,16 +10343,16 @@ var BENCHMARKS = {
         "model": "Step 5 Preview",
         "reasoning": "High",
         "agent": null,
-        "score": 1575.8265242386606,
-        "uncertainty": "来源区间 1568.4–1583.2 分",
-        "sampleCount": 9525,
+        "score": 1577.0489141085689,
+        "uncertainty": "来源区间 1569.7–1584.4 分",
+        "sampleCount": 9613,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-477d92a1741f5e8d2cb2ce8a"
       },
       {
@@ -10266,16 +10360,16 @@ var BENCHMARKS = {
         "model": "Mistral Large 4",
         "reasoning": null,
         "agent": null,
-        "score": 1570.5660491868202,
-        "uncertainty": "来源区间 1560.3–1580.9 分",
-        "sampleCount": 4289,
+        "score": 1570.1306425807322,
+        "uncertainty": "来源区间 1559.9–1580.3 分",
+        "sampleCount": 4440,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-9a9e59430bf105167368dc8c"
       },
       {
@@ -10283,16 +10377,16 @@ var BENCHMARKS = {
         "model": "Qwen4-35B-A3B",
         "reasoning": null,
         "agent": null,
-        "score": 1565.2181925660714,
-        "uncertainty": "来源区间 1546.5–1583.9 分",
-        "sampleCount": 1078,
+        "score": 1564.7723143084556,
+        "uncertainty": "来源区间 1546.0–1583.5 分",
+        "sampleCount": 1074,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-c34534be61dc1fd278967a0c"
       },
       {
@@ -10300,16 +10394,16 @@ var BENCHMARKS = {
         "model": "Inkling 2 Mini",
         "reasoning": null,
         "agent": null,
-        "score": 1560.150664006355,
-        "uncertainty": "来源区间 1548.2–1572.1 分",
-        "sampleCount": 2907,
+        "score": 1561.7667042611172,
+        "uncertainty": "来源区间 1550.0–1573.6 分",
+        "sampleCount": 3040,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-be79ae310e84e8b27c4d6c77"
       },
       {
@@ -10317,67 +10411,67 @@ var BENCHMARKS = {
         "model": "Claude Opus 4.7",
         "reasoning": "High",
         "agent": null,
-        "score": 1557.6925849983966,
-        "uncertainty": "来源区间 1551.9–1563.5 分",
-        "sampleCount": 17493,
+        "score": 1557.7664518643721,
+        "uncertainty": "来源区间 1552.0–1563.6 分",
+        "sampleCount": 17427,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-ff23cd866ccab1a80a43bfbc"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "Claude Opus 4.7",
-        "reasoning": null,
-        "agent": null,
-        "score": 1555.7457721427172,
-        "uncertainty": "来源区间 1550.1–1561.4 分",
-        "sampleCount": 17840,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-7600dd372613c15c40f0dbfa"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "Claude Opus 4.8",
         "reasoning": "High",
         "agent": null,
-        "score": 1555.6107848344159,
-        "uncertainty": "来源区间 1549.8–1561.4 分",
-        "sampleCount": 17861,
+        "score": 1555.9568315154752,
+        "uncertainty": "来源区间 1550.2–1561.8 分",
+        "sampleCount": 17813,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-042b07438ce1a4ccf3d6a0d4"
+      },
+      {
+        "benchmarkId": "arena-webdev",
+        "model": "Claude Opus 4.7",
+        "reasoning": null,
+        "agent": null,
+        "score": 1555.606750026697,
+        "uncertainty": "来源区间 1549.9–1561.3 分",
+        "sampleCount": 17776,
+        "sampleUnit": "票",
+        "costUSD": null,
+        "costNote": null,
+        "steps": null,
+        "tokens": null,
+        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
+        "id": "score-7600dd372613c15c40f0dbfa"
       },
       {
         "benchmarkId": "arena-webdev",
         "model": "Grok 4.5",
         "reasoning": null,
         "agent": null,
-        "score": 1552.4013435935724,
-        "uncertainty": "来源区间 1545.7–1559.1 分",
-        "sampleCount": 10709,
+        "score": 1552.9272401983405,
+        "uncertainty": "来源区间 1546.2–1559.7 分",
+        "sampleCount": 10690,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-69d6bd06c36e2d5d6e107288"
       },
       {
@@ -10385,16 +10479,16 @@ var BENCHMARKS = {
         "model": "Claude Opus 4.6",
         "reasoning": "High",
         "agent": null,
-        "score": 1546.2952713295244,
-        "uncertainty": "来源区间 1540.8–1551.8 分",
-        "sampleCount": 18970,
+        "score": 1546.6692149295168,
+        "uncertainty": "来源区间 1541.1–1552.2 分",
+        "sampleCount": 18911,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-2f75943f7bcfb901c30729b0"
       },
       {
@@ -10402,16 +10496,16 @@ var BENCHMARKS = {
         "model": "Muse Spark 1.1",
         "reasoning": null,
         "agent": null,
-        "score": 1541.2562156502804,
-        "uncertainty": "来源区间 1533.6–1548.9 分",
-        "sampleCount": 7766,
+        "score": 1541.4425932836891,
+        "uncertainty": "来源区间 1533.7–1549.1 分",
+        "sampleCount": 7738,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-9de3e4aee703e3656d8feece"
       },
       {
@@ -10419,16 +10513,16 @@ var BENCHMARKS = {
         "model": "Claude Sonnet 5",
         "reasoning": "High",
         "agent": null,
-        "score": 1540.1309548768647,
-        "uncertainty": "来源区间 1534.3–1545.9 分",
-        "sampleCount": 16605,
+        "score": 1540.3046143308563,
+        "uncertainty": "来源区间 1534.5–1546.1 分",
+        "sampleCount": 16568,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-a7f1773d463b8938cb7f1cad"
       },
       {
@@ -10436,16 +10530,16 @@ var BENCHMARKS = {
         "model": "Gemini 3.6 Flash",
         "reasoning": "High",
         "agent": null,
-        "score": 1537.799422568153,
-        "uncertainty": "来源区间 1530.2–1545.4 分",
-        "sampleCount": 8434,
+        "score": 1537.6414250870305,
+        "uncertainty": "来源区间 1530.1–1545.2 分",
+        "sampleCount": 8424,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-14843c16bdace87eb25f1c2f"
       },
       {
@@ -10453,16 +10547,16 @@ var BENCHMARKS = {
         "model": "Claude Opus 4.6",
         "reasoning": null,
         "agent": null,
-        "score": 1536.7632585142812,
+        "score": 1536.8210973332928,
         "uncertainty": "来源区间 1531.4–1542.2 分",
-        "sampleCount": 20277,
+        "sampleCount": 20213,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-84d34f88791eba74f202c94c"
       },
       {
@@ -10470,16 +10564,16 @@ var BENCHMARKS = {
         "model": "Claude Opus 4.8",
         "reasoning": null,
         "agent": null,
-        "score": 1536.7018593699436,
-        "uncertainty": "来源区间 1531.0–1542.4 分",
-        "sampleCount": 16815,
+        "score": 1536.513727639047,
+        "uncertainty": "来源区间 1530.8–1542.2 分",
+        "sampleCount": 16785,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-b3a1bf579cdf85ddf251fcc7"
       },
       {
@@ -10487,16 +10581,16 @@ var BENCHMARKS = {
         "model": "Muse Spark 1.2",
         "reasoning": "xHigh",
         "agent": null,
-        "score": 1533.6901275031912,
-        "uncertainty": "来源区间 1519.9–1547.5 分",
-        "sampleCount": 2101,
+        "score": 1533.7732109179315,
+        "uncertainty": "来源区间 1519.9–1547.6 分",
+        "sampleCount": 2097,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-146bd5725b15ce7f35a174f6"
       },
       {
@@ -10504,16 +10598,16 @@ var BENCHMARKS = {
         "model": "Muse Spark Open",
         "reasoning": "Max",
         "agent": null,
-        "score": 1523.4706779381636,
-        "uncertainty": "来源区间 1510.1–1536.8 分",
-        "sampleCount": 2285,
+        "score": 1524.3932641534352,
+        "uncertainty": "来源区间 1511.1–1537.7 分",
+        "sampleCount": 2306,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-ff693aa3020c458f29d135ff"
       },
       {
@@ -10521,16 +10615,16 @@ var BENCHMARKS = {
         "model": "Claude Sonnet 4.6",
         "reasoning": null,
         "agent": null,
-        "score": 1521.9135459040233,
-        "uncertainty": "来源区间 1516.7–1527.1 分",
-        "sampleCount": 22460,
+        "score": 1522.1648506138163,
+        "uncertainty": "来源区间 1517.0–1527.4 分",
+        "sampleCount": 22389,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-2859b3b8f598e0e8c4ea7fc5"
       },
       {
@@ -10538,16 +10632,16 @@ var BENCHMARKS = {
         "model": "GPT-5.6 Terra",
         "reasoning": "xHigh",
         "agent": "Codex Harness",
-        "score": 1520.5665690186008,
-        "uncertainty": "来源区间 1514.5–1526.6 分",
-        "sampleCount": 15302,
+        "score": 1520.5751330050039,
+        "uncertainty": "来源区间 1514.5–1526.7 分",
+        "sampleCount": 15260,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-177ef43fde4a1817fcb3205a"
       },
       {
@@ -10555,16 +10649,16 @@ var BENCHMARKS = {
         "model": "GPT-5.6 Luna",
         "reasoning": "xHigh",
         "agent": "Codex Harness",
-        "score": 1519.5477527084022,
-        "uncertainty": "来源区间 1513.1–1526.0 分",
-        "sampleCount": 12093,
+        "score": 1519.5968101043227,
+        "uncertainty": "来源区间 1513.1–1526.1 分",
+        "sampleCount": 12071,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-216a0d16d3bf74fbea044968"
       },
       {
@@ -10572,16 +10666,16 @@ var BENCHMARKS = {
         "model": "Seed2.1 Pro Preview",
         "reasoning": null,
         "agent": null,
-        "score": 1517.6466926776463,
-        "uncertainty": "来源区间 1512.3–1523.0 分",
-        "sampleCount": 19882,
+        "score": 1517.5316114687062,
+        "uncertainty": "来源区间 1512.2–1522.8 分",
+        "sampleCount": 19976,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-46c6501623313dc40f0ad11b"
       },
       {
@@ -10589,16 +10683,16 @@ var BENCHMARKS = {
         "model": "Qwen3.7-Max (20260517)",
         "reasoning": null,
         "agent": null,
-        "score": 1516.0813012595713,
-        "uncertainty": "来源区间 1508.7–1523.5 分",
-        "sampleCount": 8702,
+        "score": 1516.3161472690708,
+        "uncertainty": "来源区间 1508.9–1523.7 分",
+        "sampleCount": 8689,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-bf585b4f50d6c372c30dbd38"
       },
       {
@@ -10606,16 +10700,16 @@ var BENCHMARKS = {
         "model": "GPT-5.5",
         "reasoning": "xHigh",
         "agent": "Codex Harness",
-        "score": 1512.5925192995107,
-        "uncertainty": "来源区间 1506.6–1518.6 分",
-        "sampleCount": 15306,
+        "score": 1512.4846055963305,
+        "uncertainty": "来源区间 1506.5–1518.5 分",
+        "sampleCount": 15246,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-9fd01be5319bd9b8672aa4ef"
       },
       {
@@ -10623,16 +10717,16 @@ var BENCHMARKS = {
         "model": "Kimi K2.6",
         "reasoning": null,
         "agent": null,
-        "score": 1508.8003146910464,
-        "uncertainty": "来源区间 1501.5–1516.1 分",
-        "sampleCount": 9971,
+        "score": 1508.8679926028478,
+        "uncertainty": "来源区间 1501.6–1516.2 分",
+        "sampleCount": 9964,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-18beb280247cde954defdf88"
       },
       {
@@ -10640,16 +10734,16 @@ var BENCHMARKS = {
         "model": "GLM-5.1",
         "reasoning": null,
         "agent": null,
-        "score": 1508.4467592708204,
-        "uncertainty": "来源区间 1501.6–1515.3 分",
-        "sampleCount": 10471,
+        "score": 1508.531072574776,
+        "uncertainty": "来源区间 1501.7–1515.4 分",
+        "sampleCount": 10455,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-4adb92f6ada6ccdbb602aa43"
       },
       {
@@ -10657,16 +10751,16 @@ var BENCHMARKS = {
         "model": "Hy3",
         "reasoning": null,
         "agent": null,
-        "score": 1506.9942416923916,
-        "uncertainty": "来源区间 1499.4–1514.5 分",
-        "sampleCount": 7997,
+        "score": 1506.8596732236845,
+        "uncertainty": "来源区间 1499.3–1514.4 分",
+        "sampleCount": 8016,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-16dec33a7b2afe698352e72c"
       },
       {
@@ -10674,16 +10768,16 @@ var BENCHMARKS = {
         "model": "Gemini 3.5 Flash",
         "reasoning": "High",
         "agent": null,
-        "score": 1500.0963698783564,
-        "uncertainty": "来源区间 1492.8–1507.4 分",
-        "sampleCount": 9093,
+        "score": 1499.9101936039362,
+        "uncertainty": "来源区间 1492.6–1507.2 分",
+        "sampleCount": 9068,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-e506e16dd41223238b141847"
       },
       {
@@ -10691,16 +10785,16 @@ var BENCHMARKS = {
         "model": "Claude Opus 4.5 (High, 32K, 20251101)",
         "reasoning": null,
         "agent": null,
-        "score": 1493.7010129719422,
-        "uncertainty": "来源区间 1485.3–1502.1 分",
-        "sampleCount": 10949,
+        "score": 1493.6206816192578,
+        "uncertainty": "来源区间 1485.3–1502.0 分",
+        "sampleCount": 10939,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-42b8ea72c0df8c99d7276d0c"
       },
       {
@@ -10708,16 +10802,16 @@ var BENCHMARKS = {
         "model": "Gemini 3.5 Flash",
         "reasoning": "Medium",
         "agent": null,
-        "score": 1490.5215294371112,
-        "uncertainty": "来源区间 1483.8–1497.2 分",
-        "sampleCount": 11817,
+        "score": 1490.7081580250729,
+        "uncertainty": "来源区间 1484.0–1497.4 分",
+        "sampleCount": 11802,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-0c00bc22755b5d77c611b694"
       },
       {
@@ -10725,16 +10819,16 @@ var BENCHMARKS = {
         "model": "GPT-5.5",
         "reasoning": "High",
         "agent": "Codex Harness",
-        "score": 1487.6385762647205,
-        "uncertainty": "来源区间 1481.7–1493.6 分",
-        "sampleCount": 17536,
+        "score": 1487.4980304203384,
+        "uncertainty": "来源区间 1481.5–1493.5 分",
+        "sampleCount": 17474,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-49603213f08d418e4809f4ef"
       },
       {
@@ -10742,16 +10836,16 @@ var BENCHMARKS = {
         "model": "Spark-X2.6",
         "reasoning": null,
         "agent": null,
-        "score": 1485.8849631664027,
-        "uncertainty": "来源区间 1466.7–1505.1 分",
-        "sampleCount": 1167,
+        "score": 1487.101774511077,
+        "uncertainty": "来源区间 1467.9–1506.3 分",
+        "sampleCount": 1164,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-82de82d390ff7d1a29a85bc5"
       },
       {
@@ -10759,16 +10853,16 @@ var BENCHMARKS = {
         "model": "MiniMax-M3",
         "reasoning": null,
         "agent": null,
-        "score": 1483.9117981874215,
-        "uncertainty": "来源区间 1478.5–1489.3 分",
-        "sampleCount": 20832,
+        "score": 1484.248089716154,
+        "uncertainty": "来源区间 1478.8–1489.7 分",
+        "sampleCount": 20822,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-b330f16e68a82200be627f84"
       },
       {
@@ -10776,16 +10870,16 @@ var BENCHMARKS = {
         "model": "Qwen3.6-Max-Preview",
         "reasoning": null,
         "agent": null,
-        "score": 1481.6048638990774,
-        "uncertainty": "来源区间 1469.0–1494.2 分",
-        "sampleCount": 2674,
+        "score": 1481.990469168933,
+        "uncertainty": "来源区间 1469.4–1494.6 分",
+        "sampleCount": 2664,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-e1ecb3fd80a1e896b439a2c0"
       },
       {
@@ -10793,16 +10887,16 @@ var BENCHMARKS = {
         "model": "MiMo-V2.5-Pro",
         "reasoning": null,
         "agent": null,
-        "score": 1479.5269957012918,
+        "score": 1479.5848764501536,
         "uncertainty": "来源区间 1474.3–1484.8 分",
-        "sampleCount": 21859,
+        "sampleCount": 21847,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-8f8e277d11508f88116aa83a"
       },
       {
@@ -10810,16 +10904,16 @@ var BENCHMARKS = {
         "model": "Kimi K2.7 Code",
         "reasoning": null,
         "agent": null,
-        "score": 1474.8095756243265,
-        "uncertainty": "来源区间 1465.3–1484.3 分",
-        "sampleCount": 4854,
+        "score": 1474.897210196142,
+        "uncertainty": "来源区间 1465.4–1484.4 分",
+        "sampleCount": 4850,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-c334f0f02b4cba7644f4f310"
       },
       {
@@ -10827,16 +10921,16 @@ var BENCHMARKS = {
         "model": "Claude Opus 4.5 (20251101)",
         "reasoning": null,
         "agent": null,
-        "score": 1468.7910814405711,
-        "uncertainty": "来源区间 1461.5–1476.1 分",
-        "sampleCount": 13304,
+        "score": 1468.9841371145058,
+        "uncertainty": "来源区间 1461.7–1476.3 分",
+        "sampleCount": 13298,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-6f947ebffad03bacee3c8fa4"
       },
       {
@@ -10844,16 +10938,16 @@ var BENCHMARKS = {
         "model": "DeepSeek-V4-Pro Preview",
         "reasoning": "High",
         "agent": null,
-        "score": 1463.7045826731965,
-        "uncertainty": "来源区间 1457.3–1470.1 分",
-        "sampleCount": 12891,
+        "score": 1463.8090207617881,
+        "uncertainty": "来源区间 1457.4–1470.2 分",
+        "sampleCount": 12868,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-348bdaf68e46dab370779118"
       },
       {
@@ -10861,16 +10955,16 @@ var BENCHMARKS = {
         "model": "Qwen3.6-Plus",
         "reasoning": null,
         "agent": null,
-        "score": 1461.9027007188918,
-        "uncertainty": "来源区间 1456.3–1467.5 分",
-        "sampleCount": 18170,
+        "score": 1462.2097990088766,
+        "uncertainty": "来源区间 1456.6–1467.8 分",
+        "sampleCount": 18155,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-019ad4d1851b2dcddd27aaa6"
       },
       {
@@ -10878,8 +10972,8 @@ var BENCHMARKS = {
         "model": "GPT-5.4",
         "reasoning": "High",
         "agent": "Codex Harness",
-        "score": 1461.6182361990009,
-        "uncertainty": "来源区间 1442.7–1480.6 分",
+        "score": 1461.765352625281,
+        "uncertainty": "来源区间 1442.8–1480.7 分",
         "sampleCount": 1335,
         "sampleUnit": "票",
         "costUSD": null,
@@ -10887,7 +10981,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-5d01665d5966c2c8637cd783"
       },
       {
@@ -10895,16 +10989,16 @@ var BENCHMARKS = {
         "model": "GPT-5.5 (Codex Harness)",
         "reasoning": null,
         "agent": null,
-        "score": 1456.1799319648737,
-        "uncertainty": "来源区间 1450.3–1462.1 分",
-        "sampleCount": 15497,
+        "score": 1455.7684350262564,
+        "uncertainty": "来源区间 1449.8–1461.7 分",
+        "sampleCount": 15445,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-294a11ea68aa547a98995aa8"
       },
       {
@@ -10912,16 +11006,16 @@ var BENCHMARKS = {
         "model": "DeepSeek-V4-Pro",
         "reasoning": null,
         "agent": null,
-        "score": 1448.64462975126,
-        "uncertainty": "来源区间 1442.3–1455.0 分",
-        "sampleCount": 13706,
+        "score": 1448.8520944325944,
+        "uncertainty": "来源区间 1442.5–1455.2 分",
+        "sampleCount": 13674,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-c5ba9403c325dfe0ddad4ae5"
       },
       {
@@ -10929,16 +11023,16 @@ var BENCHMARKS = {
         "model": "Gemini 3.1 Pro Preview",
         "reasoning": null,
         "agent": null,
-        "score": 1446.7978255405094,
-        "uncertainty": "来源区间 1441.7–1451.9 分",
-        "sampleCount": 23753,
+        "score": 1446.9579228894427,
+        "uncertainty": "来源区间 1441.8–1452.1 分",
+        "sampleCount": 23683,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-117ff84e10fe6b16642fcbb0"
       },
       {
@@ -10946,8 +11040,8 @@ var BENCHMARKS = {
         "model": "GPT-5.4",
         "reasoning": "Medium",
         "agent": "Codex Harness",
-        "score": 1441.974293372052,
-        "uncertainty": "来源区间 1423.6–1460.4 分",
+        "score": 1442.1183559797707,
+        "uncertainty": "来源区间 1423.7–1460.5 分",
         "sampleCount": 1359,
         "sampleUnit": "票",
         "costUSD": null,
@@ -10955,7 +11049,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-44785e2790e4799611be6be7"
       },
       {
@@ -10963,51 +11057,17 @@ var BENCHMARKS = {
         "model": "Gemini 3 Pro",
         "reasoning": null,
         "agent": null,
-        "score": 1441.2443236375848,
-        "uncertainty": "来源区间 1432.7–1449.8 分",
-        "sampleCount": 13944,
+        "score": 1441.3943402062814,
+        "uncertainty": "来源区间 1432.9–1449.9 分",
+        "sampleCount": 13933,
         "sampleUnit": "票",
         "costUSD": null,
         "costNote": null,
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
+        "checkedAt": "2026-12-15T19:37:58.320Z",
         "id": "score-be5631a96335a5bf56d446b6"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "Gemini 3 Flash",
-        "reasoning": null,
-        "agent": null,
-        "score": 1440.179636338853,
-        "uncertainty": "来源区间 1431.5–1448.9 分",
-        "sampleCount": 10780,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-c9987f9a17f00882729b8b0a"
-      },
-      {
-        "benchmarkId": "arena-webdev",
-        "model": "MiMo-V2.5",
-        "reasoning": null,
-        "agent": null,
-        "score": 1437.934324540221,
-        "uncertainty": "来源区间 1431.9–1444.0 分",
-        "sampleCount": 14530,
-        "sampleUnit": "票",
-        "costUSD": null,
-        "costNote": null,
-        "steps": null,
-        "tokens": null,
-        "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-        "checkedAt": "2026-12-13T12:28:16.318Z",
-        "id": "score-4e47343bc6997fe57aca23b5"
       },
       {
         "benchmarkId": "arena-agent-code",
@@ -11023,7 +11083,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-4903f1756c3d388203e79bbc"
       },
       {
@@ -11040,7 +11100,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-031d7b6580ee3c1bdcd3955d"
       },
       {
@@ -11057,7 +11117,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-171e0bc20ea851c0c54187b8"
       },
       {
@@ -11074,7 +11134,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-3879fcedf2f261c809ba2a89"
       },
       {
@@ -11091,7 +11151,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-6bd859158f6c1d31c35b8fcc"
       },
       {
@@ -11108,7 +11168,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-12bafae83651c6ede42b913a"
       },
       {
@@ -11125,7 +11185,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-c7fd7f69a3a3354a41a05985"
       },
       {
@@ -11142,7 +11202,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-57a77b216b0cae5383d37c9a"
       },
       {
@@ -11159,7 +11219,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-f8092d25e0d4f7c74e4cc2f5"
       },
       {
@@ -11176,7 +11236,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-13789e1dc514ea3876150a71"
       },
       {
@@ -11193,7 +11253,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ccbcc0d042a0d1c734a5229d"
       },
       {
@@ -11210,7 +11270,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ea8b1b1c504e89912e12d435"
       },
       {
@@ -11227,7 +11287,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-db5984160583829ca74c2f5f"
       },
       {
@@ -11244,7 +11304,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-eaf67c7d5c6ea43d570b28f2"
       },
       {
@@ -11261,7 +11321,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-fce30f9abd02c3109da85217"
       },
       {
@@ -11278,7 +11338,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-fa09ce4daedbeb92e55a3e18"
       },
       {
@@ -11295,7 +11355,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-9d164ae95445f9ea250d51e5"
       },
       {
@@ -11312,7 +11372,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-4e54dc690d0fe04429fc05ee"
       },
       {
@@ -11329,7 +11389,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-237a2ea8fe301c4bd99f9e02"
       },
       {
@@ -11346,7 +11406,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-d21d919af9cd8a628de0d75f"
       },
       {
@@ -11363,7 +11423,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-2afde26f1f4f9a014b743098"
       },
       {
@@ -11380,7 +11440,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-87549161e4ef25336cd4d88a"
       },
       {
@@ -11397,7 +11457,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-bbe09651d0c79238692bd4dc"
       },
       {
@@ -11414,7 +11474,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-8e956c5186de190c9b973611"
       },
       {
@@ -11431,7 +11491,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-4339e2a1a4ee92b0ead060e4"
       },
       {
@@ -11448,7 +11508,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-73341b8b3cdfc3a5a8da1520"
       },
       {
@@ -11465,7 +11525,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-cbad8ddc414a1bb97253b72d"
       },
       {
@@ -11482,7 +11542,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-aa0c8de37deb064e83d0ede2"
       },
       {
@@ -11499,7 +11559,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-37b2b109aa43896e0e8cf479"
       },
       {
@@ -11516,7 +11576,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-49bf7b3945fd83cde2616ef6"
       },
       {
@@ -11533,7 +11593,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-fe66453c333097898c7c515b"
       },
       {
@@ -11550,7 +11610,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-4eea4b2eb6c1bad298bdcbda"
       },
       {
@@ -11567,7 +11627,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-26db5f911b40da437bef4dde"
       },
       {
@@ -11584,7 +11644,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-8dcaeb167c7d19718667d64b"
       },
       {
@@ -11601,7 +11661,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-c2a9e5235096ba2ec88b4c17"
       },
       {
@@ -11618,7 +11678,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-17cecb956cc2671a308e4ada"
       },
       {
@@ -11635,7 +11695,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-8e56329f70808231cd3b8808"
       },
       {
@@ -11652,7 +11712,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ff554dbcdedbd1fb9b218eba"
       },
       {
@@ -11669,7 +11729,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-c91e02eb9275ec417051b554"
       },
       {
@@ -11686,7 +11746,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-afd66a69d7ba8e8e8494affc"
       },
       {
@@ -11703,7 +11763,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-272c104c8345dd59e71c3739"
       },
       {
@@ -11720,7 +11780,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ac0e1a4d0a39478a9fbeb9ac"
       },
       {
@@ -11737,7 +11797,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-22bd0340a2f2bcad34076a2f"
       },
       {
@@ -11754,7 +11814,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-62b8a9d0bcef805a100cdc99"
       },
       {
@@ -11771,7 +11831,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-f3a2e1568d087f94cd518082"
       },
       {
@@ -11788,7 +11848,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-8b75fdee4d9e9e7ed6ecfe11"
       },
       {
@@ -11805,7 +11865,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-461f88244bd0258b998cedf5"
       },
       {
@@ -11822,7 +11882,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ca2f98edbb090f998973d90e"
       },
       {
@@ -11839,7 +11899,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-b30eeac86c678d249a89f0f8"
       },
       {
@@ -11856,7 +11916,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-933a8c788301823349638da4"
       },
       {
@@ -11873,7 +11933,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-795e2fb24c9bd5c843806af1"
       },
       {
@@ -11890,7 +11950,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-5258d265a778b52b26fe81f8"
       },
       {
@@ -11907,7 +11967,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-22ae565a75cf91afb5924107"
       },
       {
@@ -11924,7 +11984,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-a91a896aeca0ea4b8d84d500"
       },
       {
@@ -11941,7 +12001,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-787afa99337a39980f583e93"
       },
       {
@@ -11958,7 +12018,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-26ffda1f1caa273afdf6fd92"
       },
       {
@@ -11975,7 +12035,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-3527d75be54024d300fc0d58"
       },
       {
@@ -11992,7 +12052,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-7b99569fe3e27a81454b99b7"
       },
       {
@@ -12009,7 +12069,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-7f5edca80222bb8f326a1af7"
       },
       {
@@ -12026,7 +12086,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-d7695fa2317d3ad664691fce"
       },
       {
@@ -12043,7 +12103,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-09826d0a530c584d86d986d2"
       },
       {
@@ -12060,7 +12120,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ddc2ff0f34fb8a4b29a8d9ff"
       },
       {
@@ -12077,7 +12137,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-29e7ec95afc7201721b1cef4"
       },
       {
@@ -12094,7 +12154,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-88fff02d8ae2dc02325ae689"
       },
       {
@@ -12111,7 +12171,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-b261a152756bcd440eab3e4d"
       },
       {
@@ -12128,7 +12188,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-5ee7cbf15801c075902189a1"
       },
       {
@@ -12145,7 +12205,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-c9b21e1d5cf87c776c9f4590"
       },
       {
@@ -12162,7 +12222,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-9ce2f20400f24a471125822c"
       },
       {
@@ -12179,7 +12239,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-a7278d42dc61e0bb629871de"
       },
       {
@@ -12196,7 +12256,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-9b71b54ff037deedd03dd358"
       },
       {
@@ -12213,7 +12273,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-316f3de014ebb8fba45d1c90"
       },
       {
@@ -12230,7 +12290,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-5c4c1b5921d4cf131610f3ff"
       },
       {
@@ -12247,7 +12307,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-b8bf0fae09d58e8a058cb7e8"
       },
       {
@@ -12264,7 +12324,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-16ea8d32a967339b7fe8313b"
       },
       {
@@ -12281,7 +12341,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-85f510f11e651e2eaa1ae31f"
       },
       {
@@ -12298,7 +12358,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-0d06eabc80dd25e3dc1120f2"
       },
       {
@@ -12315,7 +12375,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-7b5c6cf2d10072e577ef4d3b"
       },
       {
@@ -12332,7 +12392,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-67fe76085715e1c94b236bd9"
       },
       {
@@ -12349,7 +12409,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-095cb9b782c7bc5b5c5c7798"
       },
       {
@@ -12366,7 +12426,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-247541a93c0a0939d3fc80a6"
       },
       {
@@ -12383,7 +12443,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ab59a0f5abf8332b95618632"
       },
       {
@@ -12400,7 +12460,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-f0a4a944c3a2db3dcd3c5beb"
       },
       {
@@ -12417,7 +12477,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-c68e5dc1d6cf091dbf2ad2e7"
       },
       {
@@ -12434,7 +12494,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-5862eab5d2baab361400af66"
       },
       {
@@ -12451,7 +12511,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-7375f5d3e305a12dc98a633b"
       },
       {
@@ -12468,7 +12528,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-058c2a30bb51ec2ccd19106b"
       },
       {
@@ -12485,7 +12545,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-bdb9e8ae89a7d94a92913893"
       },
       {
@@ -12502,7 +12562,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-16fd6201d0131c03dc6d4622"
       },
       {
@@ -12519,7 +12579,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-a6a2c7ef9c0a7b50bd8c5639"
       },
       {
@@ -12536,7 +12596,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-f48da5a62adbf489cba23d5b"
       },
       {
@@ -12553,7 +12613,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-13f184f155d0931285313c98"
       },
       {
@@ -12570,7 +12630,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-522bab839fe3aed4ad0f34d4"
       },
       {
@@ -12587,7 +12647,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-3b6ef727417bb87db2afeda7"
       },
       {
@@ -12604,7 +12664,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-2b32cc9e22adecd0f4946315"
       },
       {
@@ -12621,7 +12681,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-6acccb423e2e18b35ce47483"
       },
       {
@@ -12638,7 +12698,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-4021beee460cb93b565262dc"
       },
       {
@@ -12655,7 +12715,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-dc0a3198a9412b725c917143"
       },
       {
@@ -12672,7 +12732,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-9baf715c08851cb55e642ed5"
       },
       {
@@ -12689,7 +12749,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-6dc2672810244846974ca6c8"
       },
       {
@@ -12706,7 +12766,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-8894626017a9bf4cd30a4eb2"
       },
       {
@@ -12723,7 +12783,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-0857c17d4d1b068953db9fcf"
       },
       {
@@ -12740,7 +12800,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-bcfad2ca573be0ad93961071"
       },
       {
@@ -12757,7 +12817,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ad4392aef4561d081c8a2a28"
       },
       {
@@ -12774,7 +12834,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-c1cf95e9f1cf868223a78129"
       },
       {
@@ -12791,7 +12851,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-7c2ecb40502a532e9dfae5ca"
       },
       {
@@ -12808,7 +12868,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-dec76729321b02c4b8b4ad6f"
       },
       {
@@ -12825,7 +12885,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-b4f8c0e1721308329540eb92"
       },
       {
@@ -12842,7 +12902,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-475f575fcd60389ddb6b36d6"
       },
       {
@@ -12859,7 +12919,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-49a24a4b3bb04a65ba22d6c7"
       },
       {
@@ -12876,7 +12936,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-354808821df0225e55e85cf4"
       },
       {
@@ -12893,7 +12953,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-2414d5c7dfd0d7506010121f"
       },
       {
@@ -12910,7 +12970,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-98c72b4cbad4fea4a400e416"
       },
       {
@@ -12927,7 +12987,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-90f87b05033021881183cdf8"
       },
       {
@@ -12944,7 +13004,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-bf70538f7fe7f72cfe8be080"
       },
       {
@@ -12961,7 +13021,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-fe4521ea0251a7c604837e08"
       },
       {
@@ -12978,7 +13038,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-f10f77ad6f1d0ca1f3682012"
       },
       {
@@ -12995,7 +13055,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-d07a37ea84e02e2338320211"
       },
       {
@@ -13012,7 +13072,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-1b8178f308b616be00519504"
       },
       {
@@ -13029,7 +13089,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ee0d08da4a316f5c53ba5c47"
       },
       {
@@ -13046,7 +13106,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-f63704c1c0e47c4bd6157d76"
       },
       {
@@ -13063,7 +13123,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-53b4c7aec83e609a90eeeb7d"
       },
       {
@@ -13080,7 +13140,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-62b505bc1436b84e8405000a"
       },
       {
@@ -13097,7 +13157,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-01e211ae9048732b1d771154"
       },
       {
@@ -13114,7 +13174,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-11ef38e91f51ad567ef5eceb"
       },
       {
@@ -13131,7 +13191,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-6ac5031b2c3c634a70df08c2"
       },
       {
@@ -13148,7 +13208,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-e71c6f5c5fc28087bd7b335b"
       },
       {
@@ -13165,7 +13225,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-675a0225dff681274b2ab6ba"
       },
       {
@@ -13182,7 +13242,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-50b3fc78216cb54dffa80de4"
       },
       {
@@ -13199,7 +13259,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-b01b96418fdfe8ff654f2dc3"
       },
       {
@@ -13216,7 +13276,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-56be971711e31267872c81b7"
       },
       {
@@ -13233,7 +13293,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-167475ee298d576e8842f70b"
       },
       {
@@ -13250,7 +13310,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ae4a9a359ff90c17d95e7358"
       },
       {
@@ -13267,7 +13327,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-ea4e8435ea66f05de5bb392f"
       },
       {
@@ -13284,7 +13344,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-2b23e2d3585fb2cbdc926043"
       },
       {
@@ -13301,7 +13361,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-bfdd5a2d0022182a1f32789f"
       },
       {
@@ -13318,7 +13378,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-441543ddaef0d100d94f7593"
       },
       {
@@ -13335,7 +13395,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-f4127ec06963d45c7ff9290c"
       },
       {
@@ -13352,7 +13412,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-75491978bc5bec205ceff58f"
       },
       {
@@ -13369,7 +13429,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-e8415f503e515df957a4d4da"
       },
       {
@@ -13386,7 +13446,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-c68f460374aceb5b76880342"
       },
       {
@@ -13403,7 +13463,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-33d63da7324609b7e535448f"
       },
       {
@@ -13420,7 +13480,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-64954fc1d6ac8dda0ba57cf1"
       },
       {
@@ -13437,7 +13497,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-888b9bfd8d9cd71538bd9415"
       },
       {
@@ -13454,7 +13514,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-62edfdce1b9421c458035da0"
       },
       {
@@ -13471,7 +13531,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-34b1d64665468c6d764b8a67"
       },
       {
@@ -13488,7 +13548,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-d74d22a19c2bc2cee21a4467"
       },
       {
@@ -13505,7 +13565,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-10602ace322a31eb9473152c"
       },
       {
@@ -13522,7 +13582,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-fe63cab2d945c9e3931778b5"
       },
       {
@@ -13539,7 +13599,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-3352ce4a87193eb3e2d28eaa"
       },
       {
@@ -13556,7 +13616,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-f34a6e09748687b40b3e8e34"
       },
       {
@@ -13573,7 +13633,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-554fa2dd450e26a8da7a80cf"
       },
       {
@@ -13590,7 +13650,7 @@ var BENCHMARKS = {
         "steps": null,
         "tokens": null,
         "sourceUrl": "https://arena.ai/leaderboard/agent",
-        "checkedAt": "2026-12-13T12:28:20.648Z",
+        "checkedAt": "2026-12-15T19:37:59.975Z",
         "id": "score-2b30c89203e14ca47fad863d"
       }
     ],
@@ -13598,169 +13658,169 @@ var BENCHMARKS = {
       {
         "url": "https://deepswe.datacurve.ai/artifacts/v1/leaderboard-live.json",
         "sha256": "6fc4a40007a7db1647b2661bed7f3c61f698ea08cb13d60de1707e108e9c2964",
-        "checkedAt": "2026-12-13T12:28:15.347Z"
+        "checkedAt": "2026-12-15T19:37:58.156Z"
       },
       {
         "url": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json",
         "sha256": "a7c15d66288fd249c020b9931c017b92d1a3b90e480b3ff34974b752bd030019",
-        "checkedAt": "2026-12-13T12:28:15.410Z"
-      },
-      {
-        "url": "https://deepswe.datacurve.ai/blog/deepswe-v1-1",
-        "sha256": "afb33e183fb058d75abbcd6c3278f4f514e7f36cce9bf7dbf03228242a7a83e1",
-        "checkedAt": "2026-12-13T12:28:15.651Z"
-      },
-      {
-        "url": "https://www.swebench.com/",
-        "sha256": "c862011a4ee1d1a7199fad6ca0905fa5c64f58216f7217ac1eddf37f28788433",
-        "checkedAt": "2026-12-13T12:28:15.669Z"
+        "checkedAt": "2026-12-15T19:37:58.194Z"
       },
       {
         "url": "https://deepswe.datacurve.ai/",
         "sha256": "4ad6365bf7625f9fe176a5c6c709855ecaa74d3c829dadfb407546d0aefcfae2",
-        "checkedAt": "2026-12-13T12:28:15.882Z"
+        "checkedAt": "2026-12-15T19:37:58.206Z"
       },
       {
-        "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=agent_capability&split=latest&offset=0&length=100",
-        "sha256": "ff73601c5f9f4880243e217e3fee80e7233e6151bc89f4fa1d4286a849c6aeae",
-        "checkedAt": "2026-12-13T12:28:16.120Z"
+        "url": "https://deepswe.datacurve.ai/blog/deepswe-v1-1",
+        "sha256": "afb33e183fb058d75abbcd6c3278f4f514e7f36cce9bf7dbf03228242a7a83e1",
+        "checkedAt": "2026-12-15T19:37:58.232Z"
       },
       {
-        "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=webdev&split=latest&offset=0&length=100",
-        "sha256": "4a0f61f535dfe432d16f29a722182c1461f7ab8c9958d1fba92830abb111f222",
-        "checkedAt": "2026-12-13T12:28:16.318Z"
-      },
-      {
-        "url": "https://deepswe.datacurve.ai/assets/index-DYZDg9jy.js",
-        "sha256": "c1cc2335c0cddce22f534b8bd3f4a4d1e6d4783d2140ceae7d2c5f6729dcfb96",
-        "checkedAt": "2026-12-13T12:28:16.759Z"
+        "url": "https://cursor.com/evals",
+        "sha256": "5ccb4fcf02bd38f0a431fe19d8b8266d92f770e68ce67dc8d18ea697d44c43b3",
+        "checkedAt": "2026-12-15T19:37:58.280Z"
       },
       {
         "url": "https://osworld-v1.xlang.ai/",
         "sha256": "bf37e00ce23e8c5472d485a6eb3b291ffa2de220b44040402516e41cbc48c516",
-        "checkedAt": "2026-12-13T12:28:17.391Z"
+        "checkedAt": "2026-12-15T19:37:58.289Z"
       },
       {
-        "url": "https://cursor.com/evals",
-        "sha256": "4d88e81be3b1b2f5aef4d99487a0000366288f9c6dec906bc2b4419215e7a652",
-        "checkedAt": "2026-12-13T12:28:17.398Z"
-      },
-      {
-        "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=agent_capability&split=latest&offset=100&length=100",
-        "sha256": "070d8d5887faa2d10e04f9e2017abcd22f2e8ee9d3db265dfa3e07be5a12f62b",
-        "checkedAt": "2026-12-13T12:28:17.887Z"
-      },
-      {
-        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/44mbpzj2ogqvk.js",
-        "sha256": "a0579fdf81b557a1dd2b20d05c32397de43181808d196f51d3f6bda6ac6e0aea",
-        "checkedAt": "2026-12-13T12:28:18.432Z"
-      },
-      {
-        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/16edrfo_d-9r9.js",
-        "sha256": "03e55ecddb4e095504abff44217fadbf7f8db40972c37673c1342931aa3574c4",
-        "checkedAt": "2026-12-13T12:28:18.656Z"
-      },
-      {
-        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/18u5fbq21thtt.js",
-        "sha256": "f89bf3e3adffc530f275aaabfbd5c726cca794c44209e462c9a8c4fec9d609a2",
-        "checkedAt": "2026-12-13T12:28:18.803Z"
-      },
-      {
-        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/2ixzeo9flzz-a.js",
-        "sha256": "abd0787ce1435e491ed4036a75a6a7ca74f83aaafb12d9a988cb47768dc95df5",
-        "checkedAt": "2026-12-13T12:28:18.890Z"
-      },
-      {
-        "url": "https://osworld-v1.xlang.ai/static/data/osworld_verified_results.xlsx",
-        "sha256": "cf6b4b67eed566ddcd5a8b7ad2d89013157978dad0eea76ea12d2377471efc09",
-        "checkedAt": "2026-12-13T12:28:18.894Z"
-      },
-      {
-        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/2_uf3hrg7haew.js",
-        "sha256": "6d39958fcb339870978a86a3235f9b0c65eb5a9fb3d350e62ceb5bfe88fa8084",
-        "checkedAt": "2026-12-13T12:28:19.051Z"
-      },
-      {
-        "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=agent_capability&split=latest&offset=200&length=100",
-        "sha256": "80489985dfd6b0d642c63f8bc85daf421b940dbfc5d48795bc3f5aec2826b77e",
-        "checkedAt": "2026-12-13T12:28:19.141Z"
+        "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=webdev&split=latest&offset=0&length=100",
+        "sha256": "b9bd00a68a0b77a5af902cf5c2a6f570f946377cc69df2404a3e07f791cb717c",
+        "checkedAt": "2026-12-15T19:37:58.320Z"
       },
       {
         "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/0pgvphigz-akw.js",
         "sha256": "ef3482553805bb4acb93c9de34c61cb4782b752733eae0b33e8a62cf76166368",
-        "checkedAt": "2026-12-13T12:28:19.201Z"
+        "checkedAt": "2026-12-15T19:37:58.385Z"
+      },
+      {
+        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/18u5fbq21thtt.js",
+        "sha256": "f89bf3e3adffc530f275aaabfbd5c726cca794c44209e462c9a8c4fec9d609a2",
+        "checkedAt": "2026-12-15T19:37:58.403Z"
+      },
+      {
+        "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=agent_capability&split=latest&offset=0&length=100",
+        "sha256": "ff73601c5f9f4880243e217e3fee80e7233e6151bc89f4fa1d4286a849c6aeae",
+        "checkedAt": "2026-12-15T19:37:58.414Z"
       },
       {
         "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/3m9ai7jgkscer.js",
         "sha256": "269b4464103ac6b65161895e835511048e4efc004eceacece84348e14de84b65",
-        "checkedAt": "2026-12-13T12:28:19.299Z"
+        "checkedAt": "2026-12-15T19:37:58.416Z"
       },
       {
-        "url": "https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json?v=leaderboard-sai-v4",
-        "sha256": "02ef3ba08c45c62e24cf95bd8612ee1d2071af23f35b252502958a4445c0dcb1",
-        "checkedAt": "2026-12-13T12:28:19.319Z"
+        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/2_uf3hrg7haew.js",
+        "sha256": "6d39958fcb339870978a86a3235f9b0c65eb5a9fb3d350e62ceb5bfe88fa8084",
+        "checkedAt": "2026-12-15T19:37:58.422Z"
       },
       {
-        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/3bid9bakmmi1x.js",
-        "sha256": "9e80296837e5da9524a6af0db3a3f1295ad08a11e8a7d089b0c0246f49802846",
-        "checkedAt": "2026-12-13T12:28:19.884Z"
-      },
-      {
-        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/33gormfo74-j0.js",
-        "sha256": "10b70aa4a13647b09cc49a408732d913152167340db61753ce0a28df0ab6e391",
-        "checkedAt": "2026-12-13T12:28:19.982Z"
-      },
-      {
-        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/3s-zlmsz28t1v.js",
-        "sha256": "a78f6788260c729855b97056acbd139ce10efcdcf2867fcec3ba20fa28768ac5",
-        "checkedAt": "2026-12-13T12:28:19.995Z"
+        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/16edrfo_d-9r9.js",
+        "sha256": "03e55ecddb4e095504abff44217fadbf7f8db40972c37673c1342931aa3574c4",
+        "checkedAt": "2026-12-15T19:37:58.425Z"
       },
       {
         "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/20x9tvtu_lval.js",
         "sha256": "1cd45e6a74cfe3f77e28ea700cfee0fa46c88eeb6df3ac4f84971637982da247",
-        "checkedAt": "2026-12-13T12:28:20.169Z"
+        "checkedAt": "2026-12-15T19:37:58.427Z"
+      },
+      {
+        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/2ixzeo9flzz-a.js",
+        "sha256": "abd0787ce1435e491ed4036a75a6a7ca74f83aaafb12d9a988cb47768dc95df5",
+        "checkedAt": "2026-12-15T19:37:58.430Z"
+      },
+      {
+        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/3bid9bakmmi1x.js",
+        "sha256": "9e80296837e5da9524a6af0db3a3f1295ad08a11e8a7d089b0c0246f49802846",
+        "checkedAt": "2026-12-15T19:37:58.433Z"
+      },
+      {
+        "url": "https://www.swebench.com/",
+        "sha256": "c862011a4ee1d1a7199fad6ca0905fa5c64f58216f7217ac1eddf37f28788433",
+        "checkedAt": "2026-12-15T19:37:58.471Z"
+      },
+      {
+        "url": "https://deepswe.datacurve.ai/assets/index-DYZDg9jy.js",
+        "sha256": "c1cc2335c0cddce22f534b8bd3f4a4d1e6d4783d2140ceae7d2c5f6729dcfb96",
+        "checkedAt": "2026-12-15T19:37:58.496Z"
+      },
+      {
+        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/3s-zlmsz28t1v.js",
+        "sha256": "a78f6788260c729855b97056acbd139ce10efcdcf2867fcec3ba20fa28768ac5",
+        "checkedAt": "2026-12-15T19:37:59.018Z"
+      },
+      {
+        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/33gormfo74-j0.js",
+        "sha256": "10b70aa4a13647b09cc49a408732d913152167340db61753ce0a28df0ab6e391",
+        "checkedAt": "2026-12-15T19:37:59.020Z"
+      },
+      {
+        "url": "https://cursor.com/marketing-static/_next/static/immutable/chunks/44mbpzj2ogqvk.js",
+        "sha256": "a0579fdf81b557a1dd2b20d05c32397de43181808d196f51d3f6bda6ac6e0aea",
+        "checkedAt": "2026-12-15T19:37:59.021Z"
+      },
+      {
+        "url": "https://osworld-v1.xlang.ai/static/data/osworld_verified_results.xlsx",
+        "sha256": "cf6b4b67eed566ddcd5a8b7ad2d89013157978dad0eea76ea12d2377471efc09",
+        "checkedAt": "2026-12-15T19:37:59.478Z"
+      },
+      {
+        "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=agent_capability&split=latest&offset=100&length=100",
+        "sha256": "070d8d5887faa2d10e04f9e2017abcd22f2e8ee9d3db265dfa3e07be5a12f62b",
+        "checkedAt": "2026-12-15T19:37:59.587Z"
+      },
+      {
+        "url": "https://cursor.com/blog/cursorbench",
+        "sha256": "30b47da0adac2b4aa9ffbe8e0b4bb067b3cfb19b088813620aa114a7fea100d4",
+        "checkedAt": "2026-12-15T19:37:59.685Z"
+      },
+      {
+        "url": "https://cursor.com/blog/composer-2",
+        "sha256": "cda489e0fec91e4e15ea7e84c4dfeffdc24fd6d8aa4871697fa3cb59b4c56781",
+        "checkedAt": "2026-12-15T19:37:59.692Z"
+      },
+      {
+        "url": "https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json?v=leaderboard-sai-v4",
+        "sha256": "02ef3ba08c45c62e24cf95bd8612ee1d2071af23f35b252502958a4445c0dcb1",
+        "checkedAt": "2026-12-15T19:37:59.713Z"
+      },
+      {
+        "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=agent_capability&split=latest&offset=200&length=100",
+        "sha256": "80489985dfd6b0d642c63f8bc85daf421b940dbfc5d48795bc3f5aec2826b77e",
+        "checkedAt": "2026-12-15T19:37:59.825Z"
       },
       {
         "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=agent_capability&split=latest&offset=300&length=100",
         "sha256": "16e1af41b137af150421f342c006a69bfe9937734e088acf779651a02afb8bcd",
-        "checkedAt": "2026-12-13T12:28:20.648Z"
+        "checkedAt": "2026-12-15T19:37:59.975Z"
       },
       {
-        "url": "https://cursor.com/blog/composer-2",
-        "sha256": "a904ecdb7763db8359bc745fe048edee8ac1c065b762f60c217d3b8e6dc9f174",
-        "checkedAt": "2026-12-13T12:28:22.129Z"
+        "url": "https://lastexam.ai/",
+        "sha256": "a06754369d925a84fde02039f6f037027bd0a435289ca01bcc3defd496e8b594",
+        "checkedAt": "2026-12-15T19:38:00.356Z"
       },
       {
-        "url": "https://cursor.com/blog/cursorbench",
-        "sha256": "04cad42b273eb7dbb6bec39b7694a558666a1a6b0875ed96685ce2df8ac1fc2d",
-        "checkedAt": "2026-12-13T12:28:22.377Z"
+        "url": "https://lastexam.ai/blog/hle-diamond",
+        "sha256": "d88a1940a350b082330a91535b014ddf3daf8539ac0b123adef2f7accbfd4aa1",
+        "checkedAt": "2026-12-15T19:38:00.640Z"
       },
       {
-        "url": "https://www.lastexam.ai/",
-        "sha256": "1ebd10077192ab689f36bdc990eda868d4014f784df0107f132bca7399b84353",
-        "checkedAt": "2026-12-13T12:28:42.116Z"
-      },
-      {
-        "url": "https://www.lastexam.ai/blog/hle-diamond",
-        "sha256": "88b7581a92114d79e5381763f1193a648969709839c2b21ae13d381bee88e2b4",
-        "checkedAt": "2026-12-13T12:28:42.979Z"
-      },
-      {
-        "url": "https://www.lastexam.ai/_next/static/chunks/app/blog/hle-diamond/page-1e1d80f9327fb7ee.js",
-        "sha256": "08e97a6982f4433f1649f4289b4cc2e5866c9a3f0a5e6f6369c45d18c16114dc",
-        "checkedAt": "2026-12-13T12:28:43.484Z"
+        "url": "https://lastexam.ai/_next/static/chunks/app/blog/hle-diamond/page-eb8bae3356c730b8.js",
+        "sha256": "783d3a3829ae53c5e9e6684a47cf701467938ea3d3b2738b3cca5563a8c39270",
+        "checkedAt": "2026-12-15T19:38:00.894Z"
       },
       {
         "url": "https://api.github.com/repos/centerforaisafety/hle/contents/docs/evaluation-with-tools.md",
         "sha256": "f549964579b87e3add7a92aedbdd65575022294541912340e3654db46116b867",
-        "checkedAt": "2026-12-13T12:28:45.377Z"
+        "checkedAt": "2026-12-15T19:38:01.054Z"
       }
     ],
     "review": {
-      "by": "Codex",
-      "reason": "核对 Arena WebDev 前 100、Agent 编程及综合指数的官方数据集、日期、原始分与区间，CursorBench 4.1 增加 37 条配置，原有成绩无变化或撤回。",
-      "reviewedAt": "2026-12-13T12:30:58.442Z",
-      "candidateHash": "e6dac0cfd988bd2d9e36c02449f1ca755dd5d9227d20e9c8915deac3477c1105"
+      "by": "GitHub Actions 每日采集（待维护者复核）",
+      "reason": "固定官方榜单采集，原始下载哈希已校验，待维护者核对",
+      "reviewedAt": "2026-12-15T19:38:04.284Z",
+      "candidateHash": "847d75469d7f2bf4dff9683d246a91c3b65addf2896b288e7c007e0075ef00ca"
     }
   },
   "publishedModels": {

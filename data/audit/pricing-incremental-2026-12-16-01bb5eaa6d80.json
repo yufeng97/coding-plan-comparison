@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-12-16",
+  "incremental": true,
+  "totals": {
+    "plans": 277,
+    "api": 52,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "roomote-self-20261216",
+      "url": "https://roomote.dev/",
+      "evidence": "官网 FAQ 确认自托管软件免费，托管、沙箱和推理需自付或使用已有受支持订阅。当前未列出原 Cloud 三档团队费用或试用条件。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "roomote-122",
+      "url": "https://github.com/RooCodeInc/Roomote/releases/tag/v1.22.0",
+      "evidence": "2026-11-17 发布的 1.22.0 起改用 Apache 2.0，取消自托管的 10 人上限和许可证密钥要求。",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0120",
+      "vendor": "Roo Code（Roomote）",
+      "name": "自托管（≤10 用户）",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "roomote-self-20261216",
+        "roomote-122"
+      ],
+      "reason": "官网确认自托管免费，版本公告明确移除用户数限制，未附赠模型用量。",
+      "old": {
+        "plan": "自托管（≤10 用户）",
+        "quota": "自托管免费，最多 10 个注册用户；推理需自备模型 Key",
+        "note": "Roo Code 扩展的后继产品。Cloud 为 7 天试用后付费；自托管 ≤10 用户不需要许可证"
+      },
+      "patch": {
+        "plan": "自托管（开源版）",
+        "quota": "自托管软件免费。1.22.0 起取消 10 人上限，无需许可证密钥。",
+        "note": "Apache 2.0。自行承担托管、沙箱和模型推理费用，也可使用受支持的已有模型订阅。"
+      },
+      "current": {
+        "vendor": "Roo Code（Roomote）",
+        "plan": "自托管（开源版）",
+        "priceM": 0,
+        "priceY": 0,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0121",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote ≤10 users",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "roomote-self-20261216",
+        "roomote-122"
+      ],
+      "reason": "区分原 Cloud 档和新版自托管条件，保留原团队月价。",
+      "old": {
+        "note": "Cloud 价。7 天试用、免信用卡；自托管 ≤10 用户免费"
+      },
+      "patch": {
+        "note": "原 Cloud 团队档，当前价格和试用条件待核。1.22.0 起自托管版已取消 10 人上限，托管与推理另计。"
+      },
+      "current": {
+        "vendor": "Roo Code（Roomote）",
+        "plan": "Roomote ≤10 users",
+        "priceM": 49,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0122",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote 11–50 users",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "roomote-self-20261216",
+        "roomote-122"
+      ],
+      "reason": "区分原 Cloud 档和新版自托管条件，保留原团队月价。",
+      "old": {
+        "note": ""
+      },
+      "patch": {
+        "note": "原 Cloud 团队档，当前价格和试用条件待核。1.22.0 起自托管版已取消 10 人上限，托管与推理另计。"
+      },
+      "current": {
+        "vendor": "Roo Code（Roomote）",
+        "plan": "Roomote 11–50 users",
+        "priceM": 249,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0123",
+      "vendor": "Roo Code（Roomote）",
+      "name": "Roomote 51–100 users",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "roomote-self-20261216",
+        "roomote-122"
+      ],
+      "reason": "区分原 Cloud 档和新版自托管条件，保留原团队月价。",
+      "old": {
+        "note": ">100 用户另询"
+      },
+      "patch": {
+        "note": "原 Cloud 团队档，当前价格和试用条件待核。1.22.0 起自托管版已取消 10 人上限，托管与推理另计。"
+      },
+      "current": {
+        "vendor": "Roo Code（Roomote）",
+        "plan": "Roomote 51–100 users",
+        "priceM": 499,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "checkedAt": "2026-12-16",
+  "incremental": true,
+  "totals": {
+    "plans": 280,
+    "api": 52,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "packy-quota-20261216",
+      "url": "https://docs.packyapi.ai/docs/register/3-quota.html",
+      "evidence": "新版官方文档钱包充值规则为 1 元人民币兑换 1 美元站内额度。未见可通用于所有账户的最低充值和折扣说明。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "packy-market-20261216",
+      "url": "https://www.packyapi.ai/pricing",
+      "evidence": "模型广场按原厂单价与分组倍率计费，能使用哪些分组由账户决定。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "duck-guide-20261216",
+      "url": "https://docs.duckcoding.ai/",
+      "evidence": "官方指南的索引版本列出 Claude Code、Codex 默认分组倍率和累计充值阶梯。直接访问价格页有地区限制，未复现可成交分组和当前倍率。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "chutes-cap-20261216",
+      "url": "https://chutes.ai/news/community-announcement-february/",
+      "evidence": "2026-02-27 公告将旧订阅改为最高 5 倍等值按量用量，并可能限制短时窗口。文中的三种月费为当时的示例。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "chutes-usage-20261216",
+      "url": "https://chutes.ai/pricing/",
+      "evidence": "公开价目表目前展示预付余额、按模型消耗计费，未核实旧包月档仍可新购。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "x-inapp-20261216",
+      "url": "https://apps.apple.com/us/app/grok/id6670324846",
+      "evidence": "美区应用内购买清单中 Lite、SuperGrok、Plus、Heavy 均有记录。未逐项列明周期，SuperGrok 有多个金额，不能确认网页续费价。",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "x-legacy-20261216",
+      "url": "https://docs.grok.com/x-subscription/pricing",
+      "evidence": "原 SuperGrok 账户可继续使用至切换或取消。新自助用户选择 X Subscription。",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0051",
+      "vendor": "PackyCode/PackyAPI",
+      "name": "主站按量充值（1元=1刀）",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "packy-quota-20261216",
+        "packy-market-20261216"
+      ],
+      "reason": "核实按量充值换算规则。未实际充值，最低金额及各账户可用倍率待核。",
+      "old": {
+        "quota": "充值制非订阅：1 元人民币 = 1 美元额度，起充 ¥50；按 token 计费 + 分组倍率（Claude CC 分组 2.5×、GLM 2×、Kimi K3 10×、GPT-5.3-Codex 0.875× 等 27+ 分组）",
+        "note": "注册赠 $1；首充 9 折码；退款收 5% 手续费；07-22 公告 Claude Max 倍率 2→2.5",
+        "url": "https://packyapi.com/"
+      },
+      "patch": {
+        "quota": "按量充值，1 元人民币兑换 1 美元站内额度。按模型单价和账户可用分组倍率扣减。",
+        "note": "旧站无法访问。最低充值额、赠金、分组折扣与退款条件未核实，请在付款前查看订单。",
+        "url": "https://www.packyapi.ai/pricing"
+      },
+      "current": {
+        "vendor": "PackyCode/PackyAPI",
+        "plan": "主站按量充值（1元=1刀）",
+        "priceM": null,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0062",
+      "vendor": "DuckCoding",
+      "name": "按量（分组倍率制）",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "duck-guide-20261216"
+      ],
+      "reason": "仅核对按分组及充值阶梯计费的规则，受地区限制，现价和开户条件待核。",
+      "old": {
+        "quota": "Claude 1.5×、GPT 0.8× 分组倍率（按 token 计费，充值制）",
+        "note": "⚠️ 6/21 起已关闭新用户注册；退款收 5% 手续费；国内开票 ¥200 起；社区口碑'稳得一批'但仅限老用户"
+      },
+      "patch": {
+        "quota": "按模型单价与分组倍率结算。指南所列默认档为 Claude Code 1.5×、Codex 0.8×，累计充值档和当前分组可能不同。",
+        "note": "价格页提示当前地区不可用。倍率、注册资格、退款和开票条件请以可用地区的账户页面为准。"
+      },
+      "current": {
+        "vendor": "DuckCoding",
+        "plan": "按量（分组倍率制）",
+        "priceM": null,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0067",
+      "vendor": "Chutes (chutes.ai)",
+      "name": "Base / Plus / Pro（$3/$10/$20）",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "chutes-cap-20261216",
+        "chutes-usage-20261216"
+      ],
+      "reason": "仅补充历史订阅调整，当前订阅销售与续费价格待核。",
+      "old": {
+        "quota": "按档每天 300 / 2,000 / 5,000 次请求",
+        "note": "去中心化（Bittensor）：节点间延迟/质量波动、无 SLA；前沿模型需 $10+ 档；排序按最低档 $3"
+      },
+      "patch": {
+        "quota": "旧订阅公告改用等值按量额度上限，可能另设短时用量限制。当前公开页面按模型消耗扣减预付余额。",
+        "note": "套餐名中三个金额为历史月价，未确认目前仍可新购或按原价续费。"
+      },
+      "current": {
+        "vendor": "Chutes (chutes.ai)",
+        "plan": "Base / Plus / Pro（$3/$10/$20）",
+        "priceM": 3,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0024",
+      "vendor": "xAI",
+      "name": "SuperGrok Lite",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "x-inapp-20261216",
+        "x-legacy-20261216"
+      ],
+      "reason": "核实原账户存续规则。App Store 内购与网页续费分渠道核查，保留上次网页核价日期。",
+      "old": {
+        "note": "历史价尚未得到本次官方确认；请以登录后的 Grok 结账页为准"
+      },
+      "patch": {
+        "note": "原 SuperGrok 账户可保留订阅，网页续费金额待核。新用户查看 X Subscription。美区 App Store 列出的内购项目未逐项标明周期，请在原渠道确认下次扣款。"
+      },
+      "current": {
+        "vendor": "xAI",
+        "plan": "SuperGrok Lite",
+        "priceM": 10,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0025",
+      "vendor": "xAI",
+      "name": "SuperGrok（老用户续费）",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "x-inapp-20261216",
+        "x-legacy-20261216"
+      ],
+      "reason": "核实原账户存续规则。App Store 内购与网页续费分渠道核查，保留上次网页核价日期。",
+      "old": {
+        "note": "2026-10-12 起不再接受新注册，现有用户可保留原价与权益或切换；新用户改购 X Subscription（Premium $30 含原 SuperGrok 权益）"
+      },
+      "patch": {
+        "note": "2026-10-12 起不再接受新注册，现有用户可保留原价与权益或切换；新用户改购 X Subscription（Premium $30 含原 SuperGrok 权益）。美区 App Store 列出的内购项目未逐项标明周期，请在原渠道确认下次扣款。"
+      },
+      "current": {
+        "vendor": "xAI",
+        "plan": "SuperGrok（老用户续费）",
+        "priceM": 30,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0026",
+      "vendor": "xAI",
+      "name": "SuperGrok Plus（老用户续费）",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "x-inapp-20261216",
+        "x-legacy-20261216"
+      ],
+      "reason": "核实原账户存续规则。App Store 内购与网页续费分渠道核查，保留上次网页核价日期。",
+      "old": {
+        "note": "2026-10-12 起不再接受新注册，现有用户可保留原价与权益或切换；新用户改购 X Subscription"
+      },
+      "patch": {
+        "note": "2026-10-12 起不再接受新注册，现有用户可保留原价与权益或切换；新用户改购 X Subscription。美区 App Store 列出的内购项目未逐项标明周期，请在原渠道确认下次扣款。"
+      },
+      "current": {
+        "vendor": "xAI",
+        "plan": "SuperGrok Plus（老用户续费）",
+        "priceM": 100,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0027",
+      "vendor": "xAI",
+      "name": "SuperGrok Heavy",
+      "status": "changed",
+      "entitlementsOnly": true,
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "x-inapp-20261216",
+        "x-legacy-20261216"
+      ],
+      "reason": "核实原账户存续规则。App Store 内购与网页续费分渠道核查，保留上次网页核价日期。",
+      "old": {
+        "note": "历史价尚未得到本次官方确认；请以登录后的 Grok 结账页为准"
+      },
+      "patch": {
+        "note": "原 SuperGrok 账户可保留订阅，网页续费金额待核。新用户查看 X Subscription。美区 App Store 列出的内购项目未逐项标明周期，请在原渠道确认下次扣款。"
+      },
+      "current": {
+        "vendor": "xAI",
+        "plan": "SuperGrok Heavy",
+        "priceM": 300,
+        "priceY": null,
+        "cur": "USD",
+        "seat": false
+      }
+    }
+  ]
+}

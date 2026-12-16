@@ -4,6 +4,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
 const { insideRoot, publicSiteFile, hiddenSegment } = require("../lib/paths");
 const { swapDirectory } = require("../lib/atomic-swap");
 
@@ -61,6 +62,25 @@ function listFiles(dir, base = dir) {
   }).sort();
 }
 
+/* 对注入版本前的公开产物求摘要。只更新专题、按需数据或样式也能提醒，重复发布相同内容不会打扰用户。 */
+function stampSiteVersion(stage) {
+  const hash = createHash("sha256");
+  const pages = [];
+  for (const rel of listFiles(stage)) {
+    const bytes = fs.readFileSync(path.join(stage, rel));
+    hash.update(JSON.stringify([rel, bytes.length])).update(bytes);
+    if (path.posix.basename(rel) === "index.html") pages.push([rel, bytes.toString("utf8")]);
+  }
+  const version = hash.digest("hex");
+  fs.writeFileSync(path.join(stage, "version.json"), JSON.stringify({ version }));
+  for (const [rel, html] of pages) {
+    if (!html.includes("</head>")) throw new Error("页面缺少版本注入位置：" + rel);
+    const url = path.posix.relative(path.posix.dirname(rel), "version.json");
+    const meta = `<meta name="site-version" content="${version}" data-url="${url}">`;
+    fs.writeFileSync(path.join(stage, rel), html.replace("</head>", meta + "\n</head>"));
+  }
+}
+
 /** @param {string} outDir @param {string} root */
 async function viteBuild(outDir, root) {
   const { writeCatalog } = await import("./catalog-types.mjs");
@@ -100,6 +120,7 @@ async function stageSite(workspace = repositoryRoot, options = {}) {
       fs.mkdirSync(path.dirname(next), { recursive: true });
       fs.copyFileSync(file, next);
     }
+    stampSiteVersion(stage);
     fs.copyFileSync(config, path.join(stage, "vercel.json"));
     const files = listFiles(stage);
     if (!options.build) {

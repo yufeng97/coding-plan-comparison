@@ -34,6 +34,18 @@ export function rerenderCharts() {
 export function initTheme() {
     applyTheme(readThemeMode());
     initPageNavigation();
+    // 从专题页回退时，浏览器可能直接恢复已缓存的主站。
+    const restore = () => {
+        const saved = readThemeMode();
+        if (saved !== themeMode) {
+            applyTheme(saved);
+            rerenderCharts();
+        }
+    };
+    window.addEventListener("pageshow", restore);
+    window.addEventListener("storage", event => {
+        if (event.key === "cp-theme" || event.key === null) restore();
+    });
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onSchemeChange = () => {
         if (themeMode === "system") {

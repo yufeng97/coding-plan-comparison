@@ -53,7 +53,7 @@ export function guideOffer(p: Plan, criteria: PickerCriteria, quote: PaymentQuot
   if (!matchesTool(p, criteria.tool)) notes.push("未确认支持当前所选工具");
   if (annual) {
     price = priceText(p, "priceY") + "/" + priceUnit(p);
-    notes.push("年付折月，" + annualPaymentText(p));
+    notes.push((quote.periodMonths === 1 && quote.mode === "Y" ? "" : "年付折月，") + annualPaymentText(p));
   } else if (quote.available && quote.monthlyNative > 0 && quote.mode !== "Y") {
     price = pickerMoney(quote.monthlyNative, p.cur) + "/" + priceUnit(p);
     if (quote.mode === "A") notes.push(quote.inferred ? "续费按标价估算" : "连续包月价");
@@ -68,7 +68,7 @@ export function guideOffer(p: Plan, criteria: PickerCriteria, quote: PaymentQuot
 
 // 只写影响选择的差异。价格、周期和额度仍由对应的目录行提供。
 const choices: Partial<Record<string, [string, string]>> = {
-  "plan-0073": ["需要在其他客户端使用兼容 API，愿意单独支付用量费。", "将月费、手续费和用量费相加，再与自带额度的编程订阅比较。"],
+  "plan-0073": ["需要在其他客户端使用兼容 API，愿意单独支付用量费。", "先核实账单能抵扣多少用量，再加上手续费和超出部分。不要把已抵扣的用量算两次。"],
   "plan-0210": ["主要使用方舟 Coding Plan 支持的文本模型，先试用较低月费的 Lite。", "去开通管理页核对短时、周和月上限。需要 M4 时，另看 Agent Plan。"],
   "plan-0211": ["已在使用 Coding Plan，Lite 的用量窗口经常不够。", "先对比管理页的实际限额。Agent Plan 使用另一套模型清单和额度单位，不能按月费等额换算。"],
   "plan-0259": ["用 Comate 做日常补全，积分耗尽后能接受切换到 Auto-Free。", "先看免费模式每小时的用量是否够用，再比较增量包和旗舰版。"],
@@ -98,6 +98,20 @@ const choices: Partial<Record<string, [string, string]>> = {
   "plan-0212": ["需要在方舟切换 M4 与 Kimi K3.1 Pro，暂时不用视频生成。", "Small 不含 Kimi K3。需要该版本或更高的短时上限，先核对 Medium。"],
   "plan-0255": ["需要比 Small 更多的 AFP，或需要使用 Kimi K3。", "分别比较 5 小时、周和月用量。短时峰值也经常超限，再看 Large。"],
   "plan-0256": ["在多个工具里并行开发，Medium 的可用 AFP 经常提前耗尽。", "先排查单模型或工具的日限额，再决定是否升到 Max。"],
+  "plan-0150": ["先试华为云码道的编辑与云端任务。", "每月基础积分为零。若不想依赖限时签到，轻享版提供固定积分。"],
+  "plan-0179": ["每月 11,500 积分足够，平时只在一个项目上写代码。", "跟踪一整个计费月。频繁补充积分时再对照 Standard，首购折扣不计入长期预算。"],
+  "plan-0197": ["需要手动选模型，或免费档的一次性用量已用完。", "月用量经常超过 20 美元再比较 Pro+。年付前核对结账总额。"],
+  "plan-0267": ["Pro 经常提前耗尽，或需要同时跑 11 到 15 个云端任务。", "每月实际用量低于 20 美元时先看 Pro。Ultra 的并发上限是 20 个。"],
+  "plan-0268": ["需要抢先试用新模型，或要同时跑 16 到 20 个任务。", "主要用量在每月 60 美元内且并发不超过 15 个时，先看 Pro+。"],
+  "plan-0272": ["Lite 的积分不够，希望把月预算控制在 100 元。", "该档只支持积分制。先核对常用模型的消耗倍率，再按整月需求比较 Pro。"],
+  "plan-0273": ["多人共用一个按量余额，需要管理员限制个人支出。", "每月 80 美元按团队预付，另算追加额度。不要再乘成员人数。"],
+  "plan-0276": ["最多 200 人，需要在 Antigravity 集中管理个人限额。", "先核对实际开放情况和每人额度。合作模型需另付费，试用期不能用。"],
+  "plan-0277": ["Standard 的个人用量已成为瓶颈，需要更高上限。", "若瓶颈是第三方模型费用，先核对额外预付预算。"],
+  "plan-0278": ["轻量编码，每月不超过 800 积分，最多两个云端任务并行。", "经常需要第 3 个并发任务时再看畅享版。"],
+  "plan-0279": ["有多个并行任务，或每月需要 800 到 2,000 积分。", "超过 5 个云端并发任务再看优享版。"],
+  "plan-0280": ["需要 6 到 25 个并发任务，4,000 积分可覆盖日常工作。", "尊享版增加月积分，并发上限仍是 25 个。"],
+  "plan-0281": ["每月经常超过 4,000 积分，需要大额固定用量。", "先比较优享版加积分包的总价，再决定是否升级。"],
+  "plan-0282": ["按组织给成员分配企业席位，需要共享知识空间。", "按 1 至 1,000 个席位计算，积分和并发限制按席位核对。"],
   "plan-0257": ["长时间并发执行任务，需要方舟个人版更高的共享额度。", "比较 Large 加实际超额账单与本档费用。未计划承担额外账单时关闭超额后付费。"],
 };
 

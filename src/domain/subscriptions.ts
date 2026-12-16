@@ -43,7 +43,7 @@ export function suggestedPayment(p: Plan, period: Subscription["period"]) {
   if (serviceRisk(p) || !priceCheckOf(p) || !isPriceConfirmed(p) || period === "api") return null;
   if (period === "month" || period === "year") {
     const quote = paymentQuote(p, period === "year" ? "Y" : "M");
-    if (quote.firstNative == null) return null;
+    if (quote.firstNative == null || (period === "year" && quote.periodMonths !== 12)) return null;
     return { amount: quote.firstNative, estimated: quote.annualApprox };
   }
   if (period !== suggestedPeriod(p) || p.priceM == null) return null;

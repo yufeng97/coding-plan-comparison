@@ -1,0 +1,192 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { audit, rules } = require("../../scripts/subscriptions/audit");
+const { probes } = require("../../scripts/subscriptions/probes");
+const { stockFacts, comparePages, pageSnapshot } = require("../../scripts/subscriptions/signals");
+const { csv, markdown } = require("../../scripts/subscriptions/weekly");
+const { loadRepoData } = require("../../scripts/lib/load-data");
+const root = path.resolve(__dirname,"../..");
+const data = loadRepoData(root,["PLANS","PRICE_CHECKS","API_PRICES","isRetiredPlan","serviceRisk"]);
+const now = new Date("2026-12-16T02:03:04Z");
+const plan = id => data.PLANS.find(p=>p.id===id);
+const getProbe = n => probes.find(s=>s.ids.includes(n));
+
+function offer(name,brand,availability) {
+  return {"@context":"https://schema.org","@type":"Product",name,brand,
+    offers:{"@type":"Offer",availability:"https://schema.org/"+availability}};
+}
+const product = {id:"plan-0001",vendor:"Demo",plan:"Basic"};
+const gone=offer(product.plan,product.vendor,"Discontinued");
+assert.equal(stockFacts(JSON.stringify(gone),[product])[0].availability,"retired");
+assert.equal(stockFacts(JSON.stringify(offer("Basic","Demo","OutOfStock")),[product])[0].availability,"soldOut");
+assert.deepEqual(stockFacts(JSON.stringify(offer("Other","Demo","InStock")),[product]),[]);
+assert.deepEqual(stockFacts(JSON.stringify([gone,gone]),[product]),[]);
+assert.throws(()=>pageSnapshot("Service unavailable and other error messages"));
+const snap = (text,plans=[])=>new Map([["source",{url:"source",plans,...pageSnapshot(text)}]]);
+const first = comparePages(snap("Example official pricing Basic $20 per month 200 credits Subscribe"),{},now.toISOString());
+assert.deepEqual(first.sources[0].changes,[]);
+const failed = comparePages(new Map([["source",{url:"source",error:"HTTP 403"}]]),first.baseline,"2026-12-23");
+assert.deepEqual(failed.baseline,first.baseline);
+assert.deepEqual(failed.sources[0].changes,[]);
+const resumed = comparePages(snap("Example official pricing Basic $20 per month 300 credits Discontinued"),failed.baseline,"2026-12-30");
+assert.deepEqual(resumed.sources[0].changes,["quota","availability"]);
+const price = comparePages(snap("Example official pricing Basic $21 per month 200 credits Subscribe"),first.baseline,"2026-12-23");
+assert.deepEqual(price.sources[0].changes,["price"]);
+const before = snap("Example official pricing Basic $20 per month 200 credits Subscribe",[product]);
+const after = snap("Example official pricing Plus $20 per month 200 credits Subscribe",[product]);
+assert.deepEqual(comparePages(after,comparePages(before,{},"day1").baseline,"day2").sources[0].changes,["availability"]);
+const promo="Lite 已停止新购。Pro 高级套餐 支持的模型 价格 ¥ 200 /月 用量限制 每 5 小时 6,000 次请求 每周 45,000 次请求 每月 90,000 次请求 新客首月特惠： 首次订阅 Pro 套餐可享首月 ¥39.90（官网目录价 ¥200/月），后续按 ¥200/月 续费，具体以下单页为准。 限量抢购";
+const aliyun=getProbe(209);
+assert.equal(aliyun.parse(promo)[0].fields.priceM,200);
+assert.throws(()=>aliyun.parse(promo.replace("价 ¥200","价 ¥80")));
+assert.throws(()=>aliyun.parse(promo+promo));
+const legacy=getProbe(87).parse("调整前已订阅 Mini 或 Max（40,000M / ¥699）的用户可继续使用。自动续费 按原套餐原价格扣款。新 Max ¥399");
+assert.equal(legacy[0].fields.priceM,undefined);
+assert.equal(legacy[1].fields.priceM,699);
+assert.equal(legacy[1].availability,"renewal");
+
+const { supplement } = require("../../scripts/subscriptions/details");
+const { coverageOf, quotaKind } = require("../../scripts/subscriptions/coverage");
+const key = n => "plan-"+String(n).padStart(4,"0");
+
+function inspectRule(n,text,source="",patch={}) {
+  const id = key(n);
+  const spec = rules.find(s=>s.ids.includes(n) && s.page.includes(source));
+  const pages = new Map([[spec.page,{url:spec.page.split(" #")[0],text}]]);
+  const byId = new Map([[id,new Set([spec.page])]]);
+  const facts = [];
+  const gaps = supplement([spec],pages,byId,[{...plan(id),...patch}],facts);
+  return { gaps, fact:facts[0] };
+}
+
+// 不把售罄判成永久停售。不唯一、售罄与按钮冲突、没有同档价格等情形都留空。
+const lite="Code Lite Sold out Monthly Quarterly $ 10 one-time $10 in USD credit Credit valid for 30d Up to 6 concurrent requests Spendable on any model in the catalog Join the waitlist";
+assert.equal(inspectRule(44,lite).fact.availability,"soldOut");
+assert.deepEqual(inspectRule(44,lite).fact.detail.actual,[10,30,6]);
+const available=lite.replace("Join the waitlist","Get started");
+assert.equal(inspectRule(44,available).fact,undefined);
+assert.equal(inspectRule(44,available.replace("Sold out","Basic")).fact.availability,"listed");
+assert.equal(inspectRule(44,available.replace("Sold out","No longer available")).fact,undefined);
+assert.equal(inspectRule(44,lite+" "+lite).fact,undefined);
+assert.equal(inspectRule(44,lite,"",{billingUnit:undefined}).fact,undefined);
+assert.equal(inspectRule(80,"Get Plus Arrow Right Icon").fact,undefined);
+const ultra="Ultra For your longest tasks $200 Per month Try Claude Everything in Max, plus: No 5-hour limit ‡ 10x Pro usage every week";
+assert.deepEqual(inspectRule(4,ultra).fact.detail.actual,[10]);
+assert.equal(inspectRule(4,ultra).fact.fields.priceM,200);
+assert.equal(inspectRule(4,ultra,"",{seat:true}).fact,undefined);
+assert.equal(inspectRule(4,ultra,"",{cur:"CNY"}).fact,undefined);
+for (const sample of [
+  "Free $0 /month Free forever with limits Start free Up to 300K tokens daily limit 1M tokens per month",
+  "Free $0 / month Build for free with usage and hosting limits. Start free 1M tokens/month 300K daily token limit"
+]) assert.deepEqual(inspectRule(137,sample).fact.detail.actual,[300,1]);
+
+const table="前往 TRAE CN 官网的定价页面 进行订阅。 会员 Lite 会员 Pro 会员 Pro+ 会员 Ultra 单月价格 ¥49 ¥99 ¥239 ¥699 连续包月价格 ¥42 ¥88 ¥199 ¥599 积分/月 2,500 积分 4000 积分 12000 积分 40000 积分 云端任务并行数量上限 3 个 10 个 10 个 20 个";
+const cn = inspectRule(193,table,"docs.trae.cn").fact;
+assert.equal(cn.fields.priceM,49);
+assert.deepEqual(cn.detail.expected,[2000,2]);
+assert.deepEqual(cn.detail.actual,[2500,3]);
+assert.equal(inspectRule(193,table.replace("会员 Pro+","会员 Plus"),"docs.trae.cn").fact,undefined);
+const noUnit = inspectRule(193,table,"docs.trae.cn",{quota:"待核"});
+assert.equal(noUnit.fact.detail,undefined);
+assert.equal(noUnit.fact.fields.priceM,49);
+assert.equal(noUnit.gaps.length,1);
+const monthlyTable="## 套餐档位 | 档位 | 月度 Credit | 月付 | 季付 | 年付 | | - | - | - | - | - | | Plus | 1,700M | ¥101 | ¥269 | ¥936 | | Pro | 8,000M | ¥199 | ¥539 | ¥1,860 | | Max | 20,000M | ¥399 | ¥1,129 | ¥4,266 | 表中 M 表示百万 Credit。季付和年付按所选周期一次性支付，Credit 仍按月发放";
+const plus=inspectRule(85,monthlyTable,"pricing.md").fact;
+assert.deepEqual(plus.fields,{priceM:101,annualTotal:936});
+assert.deepEqual(plus.detail.actual,[1700]);
+assert.equal(inspectRule(258,monthlyTable,"pricing.md").fact.fields.annualTotal,4266);
+assert.equal(inspectRule(85,monthlyTable.replace("月付 | 季付","季付 | 月付"),"pricing.md").fact,undefined);
+assert.equal(inspectRule(85,monthlyTable.replace("¥101","$101"),"pricing.md").fact,undefined);
+const api=inspectRule(53,'{"plan":"PRO","pricing":{"price":259,"availablePeriods":["monthly"],"credits":{"creditLimit":"305000"}}}',"api/pricing").fact;
+assert.deepEqual(api.detail.actual,[305000]);
+assert.deepEqual(api.fields,{});
+assert.equal(api.availability,undefined);
+const personal="AI Plans & Pricing Access AI agents. For Individual Use For Organizations Yearly billing Monthly billing AI Free AI Pro Regular workflows 10 monthly AI credits $10.00 /per user, per month Buy";
+assert.equal(inspectRule(128,personal,"JetBrains Personal").fact.fields.priceM,10);
+const localPrice=inspectRule(128,personal.replace("$10.00","82.00 CNY"),"JetBrains Personal").fact;
+assert.equal(localPrice.fields.priceM,undefined);
+assert.equal(localPrice.availability,"listed");
+assert.equal(inspectRule(128,personal.replace("per month","per year"),"JetBrains Personal").fact,undefined);
+const jetbrains=rules.find(s=>s.page.includes("/help/ai-assistant/"));
+const tableHtml='<div data-gtm="tab" data-title="Individual use">License tier Price AI credits AI Free Free AI Pro $10 USD 10 AI credits per 30-days AI Ultimate $30 USD 35 AI credits per 30-days</div>';
+const enterprise=inspectRule(143,"Replit Enterprise adds SSO/SCIM, governance, dedicated support, and unlimited seats. Upgrade from any plan").fact;
+assert.equal(enterprise.detail.expected,"定制席位上限");
+assert.equal(enterprise.detail.actual,"不限席位");
+assert.equal(quotaKind({values:[{field:"quota",actual:"每周重置，5 小时窗口"}]}),"仅限额规则");
+assert.equal(quotaKind({values:[{field:"detail",...cn.detail}]}),"含数值");
+assert.equal(quotaKind({values:[{field:"detail",...enterprise.detail}]}),"仅限额规则");
+
+async function fixture() {
+  const catalog = JSON.stringify(data.PLANS);
+  const calls = new Map();
+  const read = async url => {
+    calls.set(url,(calls.get(url)||0)+1);
+    if (url===aliyun.url) return promo;
+    if (url===jetbrains.page) return tableHtml;
+    if (url==="https://platform.stepfun.com/docs/zh/step-plan/pricing.md") return monthlyTable;
+    if (url===plan("plan-0141").url) return JSON.stringify(offer("Core","Replit","Discontinued"));
+    throw Error("HTTP 403");
+  };
+  const renderer = { render:async()=>{throw Error("页面受限");}, close:async()=>{} };
+  const report = await audit(data,now,{}, {read,createRenderer:async()=>renderer});
+  const row = id=>report.rows.find(r=>r.id===id);
+  assert.equal(report.rows.length,data.PLANS.length);
+  assert.equal(new Set(report.rows.map(r=>r.id)).size,data.PLANS.length);
+  assert.ok(report.rows.every(r=>r.links.length && r.price && r.quota && r.availability));
+  assert.ok([...calls.values()].every(n=>n===1));
+  assert.equal(row("plan-0209").price.state,"matched");
+  assert.equal(row("plan-0209").quota.state,"matched");
+  assert.equal(row("plan-0209").availability.state,"matched");
+  assert.equal(row("plan-0085").price.state,"different");
+  assert.equal(row("plan-0085").quota.state,"different");
+  assert.equal(row("plan-0086").price.state,"matched");
+  assert.equal(row("plan-0258").availability.state,"matched");
+  assert.equal(row("plan-0128").quota.state,"observed");
+  assert.equal(row("plan-0128").price.state,"pending");
+  assert.deepEqual(row("plan-0129").quota.values[0].actual,[35]);
+  assert.equal(row("plan-0130").quota.state,"pending");
+  assert.equal(row("plan-0141").availability.state,"different");
+  assert.equal(row("plan-0142").availability.state,"pending");
+  assert.equal(row("plan-0057").expected.availability,"risk");
+  assert.equal(row("plan-0057").availability.state,"pending");
+  assert.equal(row("plan-0057").price.state,"pending");
+  assert.equal(row("plan-0052").expected.availability,"retired");
+  assert.equal(JSON.stringify(data.PLANS),catalog);
+  const changed=await audit(data,now,{},{
+    read:async url=>url===aliyun.url ? promo.replaceAll("200","220").replace("6,000","8,000") : read(url),
+    createRenderer:async()=>renderer
+  });
+  const pro=changed.rows.find(r=>r.id==="plan-0209");
+  assert.equal(pro.price.state,"different");
+  assert.equal(pro.quota.state,"different");
+  assert.equal(pro.availability.state,"matched");
+  assert.equal(pro.priority,"字段差异");
+  assert.equal(pro.price.values[0].actual,220);
+  assert.equal(JSON.stringify(data.PLANS),catalog);
+  for (const spec of rules) for (const n of spec.ids) {
+    assert.ok(row(key(n)).links.includes(spec.page),key(n)+" 指定来源未接入 "+spec.page);
+  }
+  const previous = {version:1,rows:[row("plan-0141"),row("plan-0142")]};
+  const swapped = [row("plan-0209"),{...row("plan-0141"),id:"plan-0142"},{...row("plan-0142"),id:"plan-0141"}];
+  const comparison = coverageOf(swapped,previous);
+  assert.equal(comparison.comparable,2);
+  assert.equal(comparison.fields.availability.covered,2);
+  assert.deepEqual(comparison.fields.availability.gained,["plan-0142"]);
+  assert.deepEqual(comparison.fields.availability.lost,["plan-0141"]);
+  assert.throws(()=>coverageOf(swapped,{version:1,rows:previous.rows.concat(previous.rows)}));
+  assert.equal(coverageOf(swapped,null).comparable,0);
+  assert.match(markdown({...report,rows:swapped,coverage:comparison}),/上下架 \+1 \/ −1/);
+  const exported=csv(report.rows);
+  assert.equal(exported.trim().split("\r\n").length,1+data.PLANS.length);
+  assert.ok(markdown(report).includes("plan-0141"));
+  assert.match(csv([{...row("plan-0141"),plan:"=NOT_A_FORMULA"}]),/"'=NOT_A_FORMULA"/);
+  const workflow=fs.readFileSync(path.join(root,".github/workflows/weekly-subscriptions.yml"),"utf8");
+  assert.match(workflow,/cron: "37 1 \* \* 1"/);
+  assert.match(workflow,/npm run pricing:weekly/);
+  assert.doesNotMatch(workflow,/contents: write|git push|pricing:sync|pricing:official/);
+  assert.match(workflow,/actions\/upload-artifact@/);
+  console.log("订阅周检通过，覆盖全目录、来源失败、重复商品、原价与促销、上下架、跨周恢复和只读输出");
+}
+fixture().catch(error=>{console.error(error);process.exitCode=1;});

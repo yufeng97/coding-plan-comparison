@@ -46,13 +46,13 @@
       "id": "proton-pricing-20261216",
       "url": "https://proton.me/lumo/pricing",
       "checkedAt": "2026-12-16",
-      "evidence": "Free $0。Basic 划线 $12.99、年付折月 $9.99、全年 $119.88。Plus 划线 $24.99、折月 $19.99、全年 $239.88。Ultra 划线 $49.99、折月 $39.99、全年 $479.88，含每月 $50 API credits。Professional 划线每用户 $14.99、折月 $11.99、全年 $143.88。用量条数未公布。Lumo Code 全档可用但需要 API key。"
+      "evidence": "官网分别列出 1 个月和 12 个月的实付金额。Free $0。Basic 月付 $12.99、年付折月 $9.99、全年 $119.88。Plus 月付 $24.99、折月 $19.99、全年 $239.88。Ultra 月付 $49.99、折月 $39.99、全年 $479.88，含每月 $50 API credits。Professional 月付每用户 $14.99、折月 $11.99、全年 $143.88。用量条数未公布。Lumo Code 全档可用但需要 API key。"
     },
     {
       "id": "proton-blog-20261216",
       "url": "https://proton.me/blog/lumo-code-api",
       "checkedAt": "2026-12-16",
-      "evidence": "2026-12-10 博文：Lumo Lite 每百万 tokens 输入 $0.25、缓存 $0.03、输出 $1；Lumo Max 为 $1.50、$0.30、$5。Ultra 每月 $50 credits，Professional 与 Workspace Premium 每用户每月 $5。既有 Plus 用户维持原价，未写金额。"
+      "evidence": "2026-12-10 博文：Lumo Lite 每百万 tokens 输入 $0.25、缓存 $0.03、输出 $1；Lumo Max 为 $1.50、$0.30、$5。Ultra 每月 $50 credits，Professional 与 Workspace Premium 每用户每月 $5。既有 Plus 用户维持原价，未写金额。Lumo Code 支持 Agent Client Protocol。Free、Basic、Plus 须自备提供商的 API 密钥，Ultra 可用 Lumo API 密钥，编程和 API 共用余额。"
     }
   ],
   "records": [
@@ -111,16 +111,69 @@
         "ark-agent-overview-20261216",
         "ark-discount-20261216"
       ],
-      "reason": "活动表新增 flash-1214 与 minimax-m4 系数。接入工具新增 OpenAI4S。日限额仍为月限额一半，并写明每日 00:00:00 重置。目录月价未改。",
+      "reason": "概览表确认 Flash 已更新为 1214，四档均可用。活动表新增 flash-1214 与 minimax-m4 系数。接入工具新增 OpenAI4S。日限额仍为月限额一半，并写明每日 00:00:00 重置。目录月价未改。",
       "old": {
         "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等",
         "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。",
-        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 10,000 AFP）。"
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 10,000 AFP）。",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "Kimi K2.8 Preview",
+          "GLM-5.4",
+          "GLM-5.3",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash",
+          "DeepSeek-V4-Pro",
+          "Doubao-Seed-2.0-Mini",
+          "Doubao-Seed-2.1-Lite",
+          "DeepSeek-V4-Flash",
+          "DeepSeek-V4.1-Flash-Economy",
+          "Doubao-Seedream-5-0-Pro",
+          "Doubao-Seedream-5.0-Flash",
+          "Doubao-Seedream-5.5",
+          "Doubao-Embedding-Vision",
+          "Doubao-Seed-TTS-2.0",
+          "Doubao-Seed-ASR-2.0"
+        ],
+        "modelExcludes": [
+          "Kimi-K3",
+          "DeepSeek-V4.1-Flash-1214"
+        ]
       },
       "patch": {
         "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code、OpenAI4S 等",
         "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。",
-        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 10,000 AFP）。日限额每日 00:00:00 重置。"
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 10,000 AFP）。日限额每日 00:00:00 重置。",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "Kimi K2.8 Preview",
+          "GLM-5.4",
+          "GLM-5.3",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash-1214",
+          "DeepSeek-V4-Pro",
+          "Doubao-Seed-2.0-Mini",
+          "Doubao-Seed-2.1-Lite",
+          "DeepSeek-V4-Flash",
+          "DeepSeek-V4.1-Flash-Economy",
+          "Doubao-Seedream-5-0-Pro",
+          "Doubao-Seedream-5.0-Flash",
+          "Doubao-Seedream-5.5",
+          "Doubao-Embedding-Vision",
+          "Doubao-Seed-TTS-2.0",
+          "Doubao-Seed-ASR-2.0"
+        ],
+        "modelExcludes": [
+          "Kimi-K3"
+        ]
       },
       "entitlementsOnly": true
     },
@@ -135,16 +188,18 @@
         "ark-agent-overview-20261216",
         "ark-discount-20261216"
       ],
-      "reason": "活动表新增 flash-1214 与 minimax-m4 系数。接入工具新增 OpenAI4S。日限额仍为月限额一半，并写明每日 00:00:00 重置。目录月价未改。",
+      "reason": "概览表确认 Flash 已更新为 1214，四档均可用。活动表新增 flash-1214 与 minimax-m4 系数。接入工具新增 OpenAI4S。日限额仍为月限额一半，并写明每日 00:00:00 重置。目录月价未改。",
       "old": {
         "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等",
         "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。",
-        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 50,000 AFP）。"
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 50,000 AFP）。",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "patch": {
         "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code、OpenAI4S 等",
         "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。",
-        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 50,000 AFP）。日限额每日 00:00:00 重置。"
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 50,000 AFP）。日限额每日 00:00:00 重置。",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "entitlementsOnly": true
     },
@@ -159,16 +214,18 @@
         "ark-agent-overview-20261216",
         "ark-discount-20261216"
       ],
-      "reason": "活动表新增 flash-1214 与 minimax-m4 系数。接入工具新增 OpenAI4S。日限额仍为月限额一半，并写明每日 00:00:00 重置。目录月价未改。",
+      "reason": "概览表确认 Flash 已更新为 1214，四档均可用。活动表新增 flash-1214 与 minimax-m4 系数。接入工具新增 OpenAI4S。日限额仍为月限额一半，并写明每日 00:00:00 重置。目录月价未改。",
       "old": {
         "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等",
         "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
-        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 125,000 AFP）。"
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 125,000 AFP）。",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "patch": {
         "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code、OpenAI4S 等",
         "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。",
-        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 125,000 AFP）。日限额每日 00:00:00 重置。"
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 125,000 AFP）。日限额每日 00:00:00 重置。",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "entitlementsOnly": true
     },
@@ -183,16 +240,18 @@
         "ark-agent-overview-20261216",
         "ark-discount-20261216"
       ],
-      "reason": "活动表新增 flash-1214 与 minimax-m4 系数。接入工具新增 OpenAI4S。日限额仍为月限额一半，并写明每日 00:00:00 重置。目录月价未改。",
+      "reason": "概览表确认 Flash 已更新为 1214，四档均可用。活动表新增 flash-1214 与 minimax-m4 系数。接入工具新增 OpenAI4S。日限额仍为月限额一半，并写明每日 00:00:00 重置。目录月价未改。",
       "old": {
         "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等",
         "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
-        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 250,000 AFP）。"
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 250,000 AFP）。",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、DeepSeek-V4.1-Flash-1214、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "patch": {
         "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code、OpenAI4S 等",
         "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。",
-        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 250,000 AFP）。日限额每日 00:00:00 重置。"
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 250,000 AFP）。日限额每日 00:00:00 重置。",
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
       },
       "entitlementsOnly": true
     },
@@ -310,7 +369,7 @@
         "note": "$10 基础 + $5 弹性 credits；仅月付；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费"
       },
       "patch": {
-        "note": "$10 基础 + $5 弹性 credits；仅月付；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+        "note": "$10 基础 + $5 弹性 credits；仅月付；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
       },
       "entitlementsOnly": true
     },
@@ -472,7 +531,7 @@
     },
     {
       "kind": "plan",
-      "id": "plan-0266",
+      "id": "plan-0286",
       "vendor": "Proton",
       "name": "Lumo Free",
       "status": "verified",
@@ -481,9 +540,9 @@
         "proton-pricing-20261216",
         "proton-blog-20261216"
       ],
-      "reason": "定价页给出划线月价、年付折月和全年实付。用量条数未公布。",
+      "reason": "免费档为 $0，无需信用卡。对话条数未公布，Lumo Code 需自备模型密钥。",
       "new": {
-        "id": "plan-0266",
+        "id": "plan-0286",
         "vendor": "Proton",
         "plan": "Lumo Free",
         "cat": "tool",
@@ -494,19 +553,19 @@
         "seat": false,
         "codingSurface": true,
         "ownClient": true,
-        "includedModelQuota": true,
-        "modelAccess": "included",
+        "includedModelQuota": false,
+        "modelAccess": "byok",
         "windowPeriod": "unknown",
         "quota": "对话额度为 Limited，上下文 128K。条数未公布。",
         "models": "Lumo Lite、Lumo Max。用量均为 Limited。",
-        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）",
-        "note": "免费，无需信用卡。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。不能使用 Lumo API。",
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器",
+        "note": "免费，无需信用卡。Lumo Code 需自备第三方模型的 API 密钥，推理费用由提供商另计。本档不含 Lumo API，对话额度不能用于 Lumo Code。",
         "url": "https://proton.me/lumo/pricing"
       }
     },
     {
       "kind": "plan",
-      "id": "plan-0267",
+      "id": "plan-0287",
       "vendor": "Proton",
       "name": "Lumo Basic",
       "status": "verified",
@@ -515,9 +574,9 @@
         "proton-pricing-20261216",
         "proton-blog-20261216"
       ],
-      "reason": "定价页给出划线月价、年付折月和全年实付。用量条数未公布。",
+      "reason": "定价页给出月付实价、年付折月和全年实付。用量条数未公布。",
       "new": {
-        "id": "plan-0267",
+        "id": "plan-0287",
         "vendor": "Proton",
         "plan": "Lumo Basic",
         "cat": "tool",
@@ -528,20 +587,20 @@
         "seat": false,
         "codingSurface": true,
         "ownClient": true,
-        "includedModelQuota": true,
-        "modelAccess": "included",
+        "includedModelQuota": false,
+        "modelAccess": "byok",
         "windowPeriod": "unknown",
         "quota": "对话额度高于 Free，条数未公布。上下文 256K。",
         "models": "Lumo Lite、Lumo Max。用量均写 More usage，没有条数。",
-        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）",
-        "note": "定价页划线月价 $12.99，年付折月 $9.99，按年实付 $119.88，标 23% off。30 天退款保证。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。不含 Lumo API。",
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器",
+        "note": "月付 $12.99，年付折月 $9.99，按年实付 $119.88，标 23% off。30 天退款保证。Lumo Code 需自备第三方模型的 API 密钥，推理费用由提供商另计。本档不含 Lumo API，对话额度不能用于 Lumo Code。",
         "url": "https://proton.me/lumo/pricing",
         "annualTotal": 119.88
       }
     },
     {
       "kind": "plan",
-      "id": "plan-0268",
+      "id": "plan-0288",
       "vendor": "Proton",
       "name": "Lumo Plus",
       "status": "verified",
@@ -550,9 +609,9 @@
         "proton-pricing-20261216",
         "proton-blog-20261216"
       ],
-      "reason": "定价页给出划线月价、年付折月和全年实付。用量条数未公布。",
+      "reason": "定价页给出月付实价、年付折月和全年实付。用量条数未公布。",
       "new": {
-        "id": "plan-0268",
+        "id": "plan-0288",
         "vendor": "Proton",
         "plan": "Lumo Plus",
         "cat": "tool",
@@ -563,20 +622,20 @@
         "seat": false,
         "codingSurface": true,
         "ownClient": true,
-        "includedModelQuota": true,
-        "modelAccess": "included",
+        "includedModelQuota": false,
+        "modelAccess": "byok",
         "windowPeriod": "unknown",
         "quota": "Lumo Lite 与 Lumo Max 用量均为 Basic 的 2 倍，条数未公布。上下文 256K。",
         "models": "Lumo Lite、Lumo Max。",
-        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）",
-        "note": "定价页划线月价 $24.99，年付折月 $19.99，按年实付 $239.88，标 20% off。30 天退款保证。博文写既有 Lumo Plus 用户维持原价，页面未写出该原价。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。不含 Lumo API。",
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器",
+        "note": "月付 $24.99，年付折月 $19.99，按年实付 $239.88，标 20% off。30 天退款保证。博文写既有 Lumo Plus 用户维持原价，页面未写出该原价。Lumo Code 需自备第三方模型的 API 密钥，推理费用由提供商另计。本档不含 Lumo API，对话额度不能用于 Lumo Code。",
         "url": "https://proton.me/lumo/pricing",
         "annualTotal": 239.88
       }
     },
     {
       "kind": "plan",
-      "id": "plan-0269",
+      "id": "plan-0289",
       "vendor": "Proton",
       "name": "Lumo Ultra",
       "status": "verified",
@@ -585,9 +644,9 @@
         "proton-pricing-20261216",
         "proton-blog-20261216"
       ],
-      "reason": "定价页给出划线月价、年付折月和全年实付。用量条数未公布。",
+      "reason": "定价页给出月付实价、年付折月和全年实付。用量条数未公布。",
       "new": {
-        "id": "plan-0269",
+        "id": "plan-0289",
         "vendor": "Proton",
         "plan": "Lumo Ultra",
         "cat": "tool",
@@ -603,15 +662,15 @@
         "windowPeriod": "unknown",
         "quota": "Lumo Lite 与 Lumo Max 用量均为 Plus 的 5 倍，条数未公布。上下文 256K。含每月 $50 API credits，周期结束失效。",
         "models": "Lumo Lite、Lumo Max。API 每百万 tokens：Lite 输入 $0.25、缓存 $0.03、输出 $1；Max 输入 $1.50、缓存 $0.30、输出 $5。",
-        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）",
-        "note": "定价页划线月价 $49.99，年付折月 $39.99，按年实付 $479.88，标 20% off。30 天退款保证。Lumo API 与 Lumo Code 共用这 $50 credits。另购 credits 起价 $20，有效期 12 个月。博文写 Proton Visionary 含 Ultra 功能但每月只有 $5 API credits，未单列 Visionary 月费。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。",
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器",
+        "note": "月付 $49.99，年付折月 $39.99，按年实付 $479.88，标 20% off。30 天退款保证。Lumo API 与 Lumo Code 共用这 $50 credits。另购 credits 起价 $20，有效期 12 个月。博文写 Proton Visionary 含 Ultra 功能但每月只有 $5 API credits，未单列 Visionary 月费。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。",
         "url": "https://proton.me/lumo/pricing",
         "annualTotal": 479.88
       }
     },
     {
       "kind": "plan",
-      "id": "plan-0270",
+      "id": "plan-0290",
       "vendor": "Proton",
       "name": "Lumo Professional",
       "status": "verified",
@@ -620,9 +679,9 @@
         "proton-pricing-20261216",
         "proton-blog-20261216"
       ],
-      "reason": "商业附加项按席计费。定价页给出划线月价和年付总额。API 赠送额度来自官方博文。",
+      "reason": "商业附加项按席计费。定价页给出月付实价和年付总额。API 赠送额度来自官方博文。",
       "new": {
-        "id": "plan-0270",
+        "id": "plan-0290",
         "vendor": "Proton",
         "plan": "Lumo Professional",
         "cat": "team",
@@ -640,7 +699,7 @@
         "quota": "用量条数未公布。博文写每用户每月 $5 API credits。可试用 14 天。",
         "models": "Lumo Lite、Lumo Max。API 价与个人 Ultra 相同。",
         "tools": "Lumo Code、Lumo API、管理工具与 SSO",
-        "note": "加到任意 Proton Business 方案。定价页划线为每用户每月 $14.99，年付折月 $11.99，按年实付每用户 $143.88，可能另计税。Workspace Premium 划线每用户每月 $24.99、年付折月 $19.99、全年 $239.88，包含 Lumo Professional 以及其他 Proton 商务应用，本次不单列套餐。",
+        "note": "加到任意 Proton Business 方案。每用户月付 $14.99，年付折月 $11.99，按年实付每用户 $143.88，可能另计税。Workspace Premium 划线每用户每月 $24.99、年付折月 $19.99、全年 $239.88，包含 Lumo Professional 以及其他 Proton 商务应用，本次不单列套餐。",
         "url": "https://proton.me/lumo/pricing"
       }
     },

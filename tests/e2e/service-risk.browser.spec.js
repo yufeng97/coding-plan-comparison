@@ -108,3 +108,56 @@ test("关闭脚本仍能读风险证据和原始核价日期，关注详情没�
   await expect(modal.getByRole("link",{name:/官网购买|核价来源/})).toHaveCount(0);
   await expect(modal.getByRole("link",{name:/查看风险依据/})).toHaveAttribute("href","."+archive);
 });
+
+test("风险档案、历史、搜索、账单共用主站入口，主题和页面位置可恢复", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/?q=88code#table");
+  await waitForApp(page);
+  const nav = page.getByRole("navigation", { name: "主要内容" });
+  const before = await nav.getByRole("link").allTextContents();
+  const height = (await page.locator("header.topbar").boundingBox()).height;
+  await page.locator("#planTable").getByRole("link", { name: /88code 风险档案/ }).click();
+  await expect(nav.getByRole("link")).toHaveText(before);
+  await expect(nav.getByRole("link", { name: "价格与额度" })).toHaveAttribute("aria-current", "location");
+  expect((await page.locator("header.topbar").boundingBox()).height).toBeCloseTo(height, 0);
+  await page.locator("#themeBtn").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("link", { name: /查看 6 档历史记录/ }).click();
+  await expect(page).toHaveURL(/#offers$/);
+  await expect.poll(async () => (await page.locator("#offers").boundingBox()).y).toBeGreaterThanOrEqual(height - 1);
+  await page.locator('[data-plan="plan-0058"]').getByRole("link", { name: "详情与变更记录" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("navigation", { name: "当前位置" }).getByRole("link", { name: "88code 风险档案" }).click();
+  await page.getByRole("link", { name: "完整标价表", exact: true }).click();
+  await waitForApp(page);
+  await expect(page).toHaveURL(/\/#table$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.goBack();
+  await expect(nav.getByRole("link")).toHaveText(before);
+  await page.getByRole("link", { name: "全站搜索与选购专题" }).click();
+  await expect(page.getByRole("searchbox")).toBeVisible();
+  await expect(nav.getByRole("link")).toHaveText(before);
+  await page.getByRole("link", { name: "我的订阅与消费体检" }).click();
+  await expect(page.getByRole("heading", { name: "我的 AI 订阅" })).toBeVisible();
+  await expect(nav.getByRole("link")).toHaveText(before);
+  await nav.getByRole("link", { name: "用量算账" }).click();
+  await waitForApp(page);
+  await expect(page.locator("#calculator")).toBeVisible();
+});
+
+test("无脚本直达风险档案仍可使用五个主导航入口", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(archive);
+    const nav = page.getByRole("navigation", { name: "主要内容" });
+    await expect(nav.getByRole("link")).toHaveCount(5);
+    expect(await nav.locator("a").evaluateAll(links => links.map(a => new URL(a.getAttribute("href") || "", document.baseURI).hash)))
+      .toEqual(["#quick", "#s1", "#calculator", "#benchmarks", "#dynamics"]);
+    await expect(page.locator("#themeBtn")).toBeHidden();
+    await nav.getByRole("link", { name: "模型评测" }).click();
+    await expect(page).toHaveURL(/\/#benchmarks$/);
+  } finally {
+    await page.close();
+  }
+});

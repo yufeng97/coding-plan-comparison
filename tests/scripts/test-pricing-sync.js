@@ -61,6 +61,21 @@ function fixture(run) {
 let passed = 0;
 function test(name, run) { fixture(run); passed++; console.log("  ✓ " + name); }
 
+test("未能重现公开报价时转为待核，保留上次成功核价的日期和来源", ({ root, incremental, writeIncremental }) => {
+  const read = () => dataOf(fs.readFileSync(path.join(root, "data/sources/data.js"), "utf8"));
+  const before = read(), key = "plan:plan-0002";
+  const audit = incremental({}, "2026-10-08", {});
+  const reason = "原档位未列出，保留历史报价。";
+  Object.assign(audit.records[0], { status: "unverified", reason });
+  audit.sources[0].evidence = reason;
+  syncPricingAudit(root, writeIncremental(audit));
+  const after = read();
+  assert.equal(after.PRICE_CHECKS.checkedAt, before.PRICE_CHECKS.checkedAt);
+  assert.equal(JSON.stringify(after.PRICE_CHECKS.rows[key]),
+    JSON.stringify({ ...before.PRICE_CHECKS.rows[key], status: "unverified", reason }));
+  assert.equal(JSON.stringify(after.PLANS), JSON.stringify(before.PLANS));
+});
+
 test("单独核实权益时保留原核价日期和证据，并防止混入调价或倒退", ({ root, incremental, writeIncremental }) => {
   const read = () => dataOf(fs.readFileSync(path.join(root, "data/sources/data.js"), "utf8"));
   const before = read();

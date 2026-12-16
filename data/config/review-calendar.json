@@ -109,13 +109,23 @@
       "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。"
     },
     {
+      "id": "codearts-personal-checkin",
+      "title": "复核华为云码道个人订阅签到积分",
+      "vendor": "华为云",
+      "planIds": ["plan-0150", "plan-0278", "plan-0279", "plan-0280", "plan-0281"],
+      "reviewOn": "2027-01-01",
+      "source": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+      "note": "核对签到活动是否续期，活动赠额与每月基础积分分开。"
+    },
+    {
       "id": "qianfan-dec-promo",
       "title": "复核千帆双十二优惠及 Standard 常规月价",
       "vendor": "百度千帆",
       "planIds": [
         "plan-0179",
         "plan-0180",
-        "plan-0181"
+        "plan-0181",
+        "plan-0272"
       ],
       "reviewOn": "2026-12-22",
       "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
@@ -181,9 +191,9 @@
         "plan-0094",
         "plan-0095"
       ],
-      "reviewOn": "2027-01-01",
+      "reviewOn": "2027-01-02",
       "source": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
-      "note": "促销写至太平洋时间 2026-12-31 23:59。只覆盖 Adaptive 自动审查，不改月费。"
+      "note": "促销写至太平洋时间 2026-12-31 23:59（北京时间 2027-01-01 15:59）。只覆盖 Adaptive 自动审查，不改月费。"
     },
     {
       "id": "copilot-default-effort-20270114",

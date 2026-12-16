@@ -215,13 +215,18 @@ export function priceUnit(p: Plan) {
     return p.seat ? "席位/月" : "月";
 }
 
+/** Code Assist 存量席位的年约指定每月费率，不要求一次支付全年费用。 */
+export function billedMonthlyOnAnnualTerm(p: Plan) {
+    return p.id === "plan-0021" || p.id === "plan-0022";
+}
+
 export function planPriceLabel(p: Plan, billing: string = "M") {
     const key = billing === "Y" ? "priceY" : "priceM";
     if (p[key] == null)
         return billing === "Y" ? "—" : "按量/定制";
     if (p[key] === 0)
         return p.includedModelQuota === false ? "平台免费；推理另计" : "免费";
-    return (serviceRisk(p) ? "历史价 " : "") + priceText(p, key) + "/" + priceUnit(p) + (billing === "Y" ? "（年付折月）" : "");
+    return (serviceRisk(p) ? "历史价 " : "") + priceText(p, key) + "/" + priceUnit(p) + (billing === "Y" ? (billedMonthlyOnAnnualTerm(p) ? "（年约月付）" : "（年付折月）") : "");
 }
 
 const MODEL_BRANDS: [RegExp, string][] = [

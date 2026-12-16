@@ -21,7 +21,7 @@
   .section-head :is(h1, h2) { font-size: 23px; }
   .section-head { margin-bottom: 16px; }
   .section-head p { font-size: 14px; }
-  .hero-inner { padding-top: 18px; padding-bottom: 12px; }
+  .hero-inner { padding-top: 14px; padding-bottom: 8px; }
   .brand { font-size: 16px; }
   .brand-mark { width: 28px; height: 28px; font-size: 12px; }
   .hero h1 { font-size: 26px; }
@@ -59,6 +59,9 @@
   .has-compare .to-top { bottom: 110px; }
   .toast { bottom: 76px; }
   .has-compare .toast { bottom: 160px; }
+  .site-update { bottom: max(14px, env(safe-area-inset-bottom)); }
+  .has-compare .site-update { bottom: 110px; }
+  body:has(.site-update) .to-top { margin-bottom: 64px; }
   .dynamics-list li { flex-direction: column; gap: 6px; padding: 14px; min-width: 0; }
   .dyn-src { white-space: normal; overflow-wrap: anywhere; }
 }

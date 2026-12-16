@@ -15,7 +15,7 @@ const showExamples = computed(() => !pickerDefault.value?.apiKey && !calcState.m
 </script>
 
 <template>
-  <div class="quick-card quick-card-api" style="--qc-accent: var(--gold)">
+  <div class="quick-card quick-card-api" style="--qc-accent: var(--bill-api)">
     <div class="qc-title">
       <span class="qc-title-label">{{ apiRef.isFreeBudget ? '自备 Key（BYOK）' : '按量计费' }}</span>
     </div>

@@ -13,6 +13,7 @@ const suite = [
   "test-pricing-sync.js",
   "test-official-go.js",
   "test-official-pricing.js",
+  "test-subscription-weekly.js",
   "test-catalog-pricing.js",
   "test-news.js",
   "test-guide-automation.js",

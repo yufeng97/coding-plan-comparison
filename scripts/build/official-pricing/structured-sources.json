@@ -70,6 +70,13 @@
         "ids": [
           "plan-0246"
         ]
+      },
+      {
+        "url": "https://antigravity.google/pricing/",
+        "ids": [
+          "plan-0276",
+          "plan-0277"
+        ]
       }
     ]
   },
@@ -127,6 +134,13 @@
           "plan-0037",
           "plan-0038"
         ]
+      },
+      {
+        "url": "https://z.ai/subscribe",
+        "ids": [
+          "plan-0284",
+          "plan-0285"
+        ]
       }
     ]
   },
@@ -179,7 +193,7 @@
     "vendor": "PackyCode/PackyAPI",
     "sources": [
       {
-        "url": "https://packyapi.com/",
+        "url": "https://www.packyapi.ai/pricing",
         "ids": [
           "plan-0051"
         ]
@@ -284,7 +298,12 @@
           "plan-0069",
           "plan-0070",
           "plan-0071",
-          "plan-0072",
+          "plan-0072"
+        ]
+      },
+      {
+        "url": "https://commandcode.ai/zh/provider",
+        "ids": [
           "plan-0073"
         ]
       }
@@ -401,7 +420,8 @@
         "url": "https://docs.devin.ai/admin/billing/self-serve.md",
         "ids": [
           "plan-0109",
-          "plan-0110"
+          "plan-0110",
+          "plan-0273"
         ]
       },
       {
@@ -488,7 +508,10 @@
       {
         "url": "https://ampcode.com/pricing",
         "ids": [
-          "plan-0126"
+          "plan-0126",
+          "plan-0269",
+          "plan-0270",
+          "plan-0271"
         ]
       }
     ]
@@ -588,9 +611,19 @@
     "vendor": "华为云",
     "sources": [
       {
-        "url": "https://www.huaweicloud.com/product/codearts.html",
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
         "ids": [
-          "plan-0150"
+          "plan-0150",
+          "plan-0278",
+          "plan-0279",
+          "plan-0280",
+          "plan-0281"
+        ]
+      },
+      {
+        "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0030.html",
+        "ids": [
+          "plan-0282"
         ]
       }
     ]
@@ -612,6 +645,12 @@
           "plan-0154",
           "plan-0155",
           "plan-0156"
+        ]
+      },
+      {
+        "url": "https://bigmodel.cn/glm-coding?plantype=team",
+        "ids": [
+          "plan-0283"
         ]
       }
     ]
@@ -640,7 +679,8 @@
           "plan-0178",
           "plan-0179",
           "plan-0180",
-          "plan-0181"
+          "plan-0181",
+          "plan-0272"
         ]
       }
     ]
@@ -679,7 +719,10 @@
       {
         "url": "https://www.trae.ai/pricing",
         "ids": [
-          "plan-0197"
+          "plan-0197",
+          "plan-0266",
+          "plan-0267",
+          "plan-0268"
         ]
       }
     ]
@@ -723,7 +766,9 @@
           "plan-0205",
           "plan-0206",
           "plan-0207",
-          "plan-0208"
+          "plan-0208",
+          "plan-0274",
+          "plan-0275"
         ]
       },
       {

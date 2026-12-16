@@ -1,5 +1,5 @@
 import { isOneTimePlan, isFourWeekPlan, isRenewalOnly, isPersonalMonthly, isPriceConfirmed, offerable, priceCheckOf } from '../../generated/catalog';
-import { priceText } from '../core';
+import { billedMonthlyOnAnnualTerm, priceText } from '../core';
 
 /* 「帮我选」的付款口径：月付、自动续费与年付的标价、首次付款与全年金额，金额保留套餐原币。 */
 
@@ -37,7 +37,9 @@ export const PICKER_BILLING_LABELS: Record<string, string> = { M: "月付标价"
 
 export function additionalFeeNotes(p: Plan) {
     const notes: string[] = [];
-    if (/processing fee/i.test([priceCheckOf(p)?.reason, p.note].join(" ")))
+    const cardFee = p.note?.match(/银行卡另收 (\$[\d.]+) 处理费/);
+    if (cardFee) notes.push(`银行卡另收 ${cardFee[1]} 处理费，未计入标价。`);
+    else if (/processing fee/i.test([priceCheckOf(p)?.reason, p.note].join(" ")))
         notes.push("另收支付手续费，未计入标价。");
     if (p.note?.includes("开启超额后付费"))
         notes.push("开启超额后付费后，超限会自动产生额外账单。");
@@ -92,6 +94,8 @@ export function paymentComparison(plans: Plan[], quoteFor: (plan: Plan) => Payme
 export function annualPaymentText(p: Plan | null | undefined) {
     if (!p || p.priceY == null || !(p.priceY > 0))
         return "未列公开年付价。";
+    if (billedMonthlyOnAnnualTerm(p))
+        return `承诺 12 个月，每席每月支付 ${priceText(p, "priceY")}，按月出账。`;
     const exact = pickerAnnualExact(p);
     const total = exact != null ? exact : p.priceY * 12;
     return `${exact == null ? "约 " : ""}${pickerMoney(total, p.cur)}/年${p.seat ? "，每席位" : ""}，需按年支付；折月 ${priceText(p, "priceY")}/月${exact == null ? "（全年金额按折月价×12估算）" : ""}。`;
