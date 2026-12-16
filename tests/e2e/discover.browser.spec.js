@@ -96,3 +96,29 @@ test("320px 顶栏的搜索和订阅与品牌同排，任务导航独占第二�
   expect(nav.y).toBeGreaterThanOrEqual(brand.y+brand.height);
   expect(nav.y+nav.height).toBeLessThanOrEqual(96);
 });
+
+test("模型专题保留年付和客户端资格，并标出证据冲突的档位", async ({ page }) => {
+  await page.goto("/discover/");
+  await page.getByRole("searchbox").fill("GPT-5.4 nano");
+  await page.getByLabel("搜索类别").selectOption("模型");
+  await page.locator('a[href="../models/gpt-5-4-nano/"]').click();
+
+  const nano = page.getByRole("region", { name: "订阅与客户端条件" });
+  const plus = nano.getByRole("listitem").filter({ has: page.getByRole("link", { name: "GitHub Copilot Pro+", exact: true }) });
+  await expect(plus).toContainText("Codex 的 Visual Studio Code 扩展");
+  const max = nano.getByRole("listitem").filter({ has: page.getByRole("link", { name: "GitHub Copilot Max", exact: true }) });
+  await expect(max).toContainText("Max 的实际入口待核");
+  await expect(max.getByRole("link", { name: /GitHub 套餐模型表/ })).toHaveAttribute("href", "https://docs.github.com/en/copilot/get-started/plans");
+  await expect(page.locator('article[data-plan="plan-0092"], article[data-plan="plan-0093"]')).toHaveCount(0);
+
+  for (const [slug, names] of [
+    ["claude-opus-4-8", ["GitHub Copilot Pro+"]],
+    ["claude-sonnet-4-6", ["GitHub Copilot Pro", "GitHub Copilot Pro+"]],
+  ]) {
+    await page.goto("/models/" + slug + "/");
+    const annual = page.getByRole("region", { name: "订阅与客户端条件" });
+    await expect(annual).toContainText("个人年付");
+    for (const name of names) await expect(annual.getByRole("link", { name, exact: true })).toBeVisible();
+    await expect(page.locator('article[data-plan="plan-0091"], article[data-plan="plan-0092"]')).toHaveCount(0);
+  }
+});

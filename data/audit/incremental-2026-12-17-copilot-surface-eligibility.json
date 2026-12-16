@@ -4,7 +4,19 @@
       "id": "copilot-supported-model-footnotes-20261217",
       "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
       "checkedAt": "2026-12-17",
-      "evidence": "模型表脚注 1、5、6。GPT-5.4 nano 仅限 Pro+ 的 Codex VS Code 扩展。Opus 4.8 仅保留个人年付资格。Sonnet 4.6 仅保留个人年付 Pro 和 Pro+。"
+      "evidence": "脚注 1 限 nano 于 Pro+ 的 Codex VS Code 扩展。脚注 5、6 标明 Opus 4.8 及 Sonnet 4.6 的个人年付例外。"
+    },
+    {
+      "id": "copilot-plan-model-table-20261217",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "checkedAt": "2026-12-17",
+      "evidence": "Max 的 GPT-5.4 nano 在套餐表勾选，脚注 4 限 Pro+。Max 实际入口待核。Access 继承 Enterprise。"
+    },
+    {
+      "id": "copilot-kimi-k31-usage-access-20261217",
+      "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+      "checkedAt": "2026-12-17",
+      "evidence": "Kimi K3.1 Pro 向用量计费订阅分批开放。沿用高级请求的年付订阅无资格，Business 与 Enterprise 须启用。"
     }
   ],
   "records": [
@@ -24,7 +36,7 @@
         "models": "Claude Haiku 5.5、Claude Sonnet 4.6、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Hydrogen、GPT-5.3-Codex、GPT-5.6 Luna、GPT-6 Luna、GPT-6.1 Terra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。"
       },
       "patch": {
-        "note": "$10 基础 + $5 弹性 credits。当前目录列月付。HydraFusion / Max 为研究预览，须开启预览和组织模型策略。仅用本档模型，按模型扣 credits，无编排费。2026-12-15 起至 12-31 23:59（太平洋时间），仅 Adaptive 力度的自动审查可享 AI credits 七折。手动及其他力度无折扣。公告未列档位。2027-01-14 起，未设置时的默认审查力度由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放，仍用高级请求的年付订阅无资格。Kimi K3 预定 12 月 18 日退役。Claude Haiku 4.5 和 Claude Sonnet 4.6 仅保留给符合资格的个人年付订阅。",
+        "note": "月付 $10 基础 + $5 弹性 credits。HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。个人年付保留 Claude Haiku 4.5 和 Claude Sonnet 4.6。",
         "models": "Claude Haiku 5.5、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Hydrogen、GPT-5.3-Codex、GPT-5.6 Luna、GPT-6 Luna、GPT-6.1 Terra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。"
       },
       "entitlementsOnly": true
@@ -77,7 +89,7 @@
         ]
       },
       "patch": {
-        "note": "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须开启预览和组织模型策略。仅用本档模型，按模型扣 credits，无编排费。Claude Opus 4.8 (fast) 于 2026-11-30 从所有选择器下线。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例按量计费。Free、Pro 无资格。2026-12-15 起至 12-31 23:59（太平洋时间），仅 Adaptive 力度的自动审查可享 AI credits 七折。手动及其他力度无折扣。公告未列档位。2027-01-14 起，未设置时的默认审查力度由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放，仍用高级请求的年付订阅无资格。Kimi K3 预定 12 月 18 日退役。Claude Haiku 4.5 和 Claude Sonnet 4.6 仅保留给符合资格的个人年付订阅。Claude Opus 4.8 仅保留给符合资格的个人年付订阅。GPT-5.4 nano 仅限 Pro+ 的 Codex VS Code 扩展，Copilot Chat 无资格。",
+        "note": "用量为 Pro 的 4 倍以上，含审计日志。HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。个人年付保留 Claude Haiku 4.5 和 Claude Sonnet 4.6。已有个人年付资格可继续使用 Claude Opus 4.8。GPT-5.4 nano 仅限 Pro+ 的 Codex VS Code 扩展，Copilot Chat 无资格。",
         "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
         "modelIncludes": [
           "Claude Haiku 5.5",
@@ -119,9 +131,10 @@
       "status": "changed",
       "checkedAt": "2026-12-17",
       "sourceIds": [
-        "copilot-supported-model-footnotes-20261217"
+        "copilot-supported-model-footnotes-20261217",
+        "copilot-plan-model-table-20261217"
       ],
-      "reason": "按官方脚注澄清月付通用模型、个人年付例外及客户端限制。",
+      "reason": "Opus 4.8 退役。nano 的套餐表与客户端脚注冲突，Max 入口待核。",
       "old": {
         "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。2026-12-15 起向用量计费订阅分批开放 Kimi K3.1 Pro。沿用高级请求的年付订阅不含 Kimi K3.1 Pro。Kimi K3 预定 12 月 18 日退役。",
         "models": "Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.4 nano、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
@@ -158,7 +171,7 @@
         ]
       },
       "patch": {
-        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须开启预览和组织模型策略。仅用本档模型，按模型扣 credits，无编排费。Claude Opus 4.8 (fast) 于 2026-11-30 从所有选择器下线。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例按量计费。Free、Pro 无资格。2026-12-15 起至 12-31 23:59（太平洋时间），仅 Adaptive 力度的自动审查可享 AI credits 七折。手动及其他力度无折扣。公告未列档位。2027-01-14 起，未设置时的默认审查力度由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放，仍用高级请求的年付订阅无资格。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 从本档退役。",
+        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。GPT-5.4 nano 在 Max 的勾选与脚注冲突，入口待核。",
         "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
         "modelIncludes": [
           "Claude Haiku 5.5",
@@ -200,7 +213,8 @@
       "status": "changed",
       "checkedAt": "2026-12-17",
       "sourceIds": [
-        "copilot-supported-model-footnotes-20261217"
+        "copilot-supported-model-footnotes-20261217",
+        "copilot-kimi-k31-usage-access-20261217"
       ],
       "reason": "按官方脚注澄清月付通用模型、个人年付例外及客户端限制。",
       "old": {
@@ -208,7 +222,7 @@
         "models": "Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。"
       },
       "patch": {
-        "note": "2026-12-30 起，未设置的组织或企业默认将付费成员的代码审查计入仓库所属组织。提前选 Member 可维持按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 从所有选择器下线。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例按量计费。Free、Pro 无资格。2026-12-15 起至 12-31 23:59（太平洋时间），仅 Adaptive 力度的自动审查可享 AI credits 七折。手动及其他力度无折扣。公告未列档位。2027-01-14 起，未设置时的默认审查力度由 Balanced 改为 Adaptive。2026-12-15 起分批开放 Kimi K3.1 Pro，管理员须先启用。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 从本档退役。",
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费席位分批开放，管理员须启用。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。",
         "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。"
       },
       "entitlementsOnly": true
@@ -221,7 +235,8 @@
       "status": "changed",
       "checkedAt": "2026-12-17",
       "sourceIds": [
-        "copilot-supported-model-footnotes-20261217"
+        "copilot-supported-model-footnotes-20261217",
+        "copilot-kimi-k31-usage-access-20261217"
       ],
       "reason": "按官方脚注澄清月付通用模型、个人年付例外及客户端限制。",
       "old": {
@@ -229,7 +244,7 @@
         "models": "Claude Haiku 5.5、Claude Opus 4.8（fast 已于 2026-11-30 下线）、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。"
       },
       "patch": {
-        "note": "2026-12-30 起，未设置的组织或企业默认将付费成员的代码审查计入仓库所属组织。提前选 Member 可维持按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 从所有选择器下线。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例按量计费。Free、Pro 无资格。2026-12-15 起至 12-31 23:59（太平洋时间），仅 Adaptive 力度的自动审查可享 AI credits 七折。手动及其他力度无折扣。公告未列档位。2027-01-14 起，未设置时的默认审查力度由 Balanced 改为 Adaptive。2026-12-15 起分批开放 Kimi K3.1 Pro，管理员须先启用。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 从本档退役。",
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费席位分批开放，管理员须启用。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。",
         "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。"
       },
       "entitlementsOnly": true
@@ -242,14 +257,16 @@
       "status": "changed",
       "checkedAt": "2026-12-17",
       "sourceIds": [
-        "copilot-supported-model-footnotes-20261217"
+        "copilot-supported-model-footnotes-20261217",
+        "copilot-plan-model-table-20261217",
+        "copilot-kimi-k31-usage-access-20261217"
       ],
       "reason": "按 Enterprise 继承的模型资格补充退役说明。",
       "old": {
         "note": "与 Copilot Enterprise 具有相同的功能和模型资格。席位费与按量费用分别计费。按 Enterprise 的模型策略，Kimi K3.1 Pro 须由管理员启用。Kimi K3 预定 12 月 18 日退役。"
       },
       "patch": {
-        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。管理员须启用 Kimi K3.1 Pro。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 从本档退役。"
+        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro 遵循 Enterprise 的用量计费及管理员策略。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
       },
       "entitlementsOnly": true
     },
@@ -261,14 +278,16 @@
       "status": "changed",
       "checkedAt": "2026-12-17",
       "sourceIds": [
-        "copilot-supported-model-footnotes-20261217"
+        "copilot-supported-model-footnotes-20261217",
+        "copilot-plan-model-table-20261217",
+        "copilot-kimi-k31-usage-access-20261217"
       ],
       "reason": "按 Enterprise 继承的模型资格补充退役说明。",
       "old": {
         "note": "与 Copilot Enterprise 具有相同的功能和模型资格。席位费与按量费用分别计费。按 Enterprise 的模型策略，Kimi K3.1 Pro 须由管理员启用。Kimi K3 预定 12 月 18 日退役。"
       },
       "patch": {
-        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。管理员须启用 Kimi K3.1 Pro。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 从本档退役。"
+        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro 遵循 Enterprise 的用量计费及管理员策略。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
       },
       "entitlementsOnly": true
     }

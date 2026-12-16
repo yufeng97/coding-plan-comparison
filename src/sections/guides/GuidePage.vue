@@ -98,7 +98,8 @@ const label = page.risk ? "查看厂商风险档案" : page.group === "模型" ?
       </section>
       <section>
         <h2 id="offers">{{ offersHeading }}</h2>
-        <p v-if="!rows.length" class="guide-note">尚无符合条件的套餐记录。可到<a :href="root + 'discover/'">搜索页</a>查询其他版本或工具。</p>
+        <p v-if="!rows.length && page.model?.restrictions.length" class="guide-note">通用套餐匹配为 0。上方列有订阅与客户端条件。</p>
+        <p v-else-if="!rows.length" class="guide-note">尚无符合条件的套餐记录。可到<a :href="root + 'discover/'">搜索页</a>查询其他版本或工具。</p>
         <p v-else-if="page.risk" class="guide-note">下列价格、额度和条款来自旧目录，当前是否可用、可购或可退款均未核实。</p>
         <p v-else class="guide-note">价格按原币列出。额度单位、重置窗口和共享范围可能不同，核对账号资格后再购买。</p>
         <div class="guide-grid plans" :class="{ 'one-plan': rows.length === 1 }">
