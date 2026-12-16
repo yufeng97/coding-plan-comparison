@@ -26,6 +26,7 @@ interface TimelineRow {
   status: { key: string; label: string };
   title: string;
   text: string;
+  fullText?: string;
   note?: string;
   source: string;
   href: string;
@@ -65,7 +66,15 @@ const announcements = timeline(DYNAMICS, curatedNews, __OFFICIAL_NEWS__);
 type Event = typeof announcements[number];
 
 function display(entry: Event): TimelineRow {
-  if (entry.kind === 'manual') return view(entry.row);
+  if (entry.kind === 'manual') {
+    const row = view(entry.row);
+    if (entry.row.title) row.title = entry.title;
+    if (entry.row.summary) {
+      row.fullText = row.text;
+      row.text = entry.row.summary;
+    }
+    return row;
+  }
   const { item } = entry;
   const base = { key: entry.kind + ':' + item.url, date: entry.date, title: entry.title, source: item.source, href: safeLink(item.url) };
   if (entry.kind === 'official') return { ...base, text: '', status: { key: 'official', label: '官方原题' } };
@@ -102,7 +111,12 @@ const news = computed(() => past.value.slice(8).flatMap(row => row.kind === 'off
         <time class="dyn-date" :datetime="row.date" :class="{ 'is-checked': group.id === 'checkList' }">{{ group.id === 'checkList' ? '核实 ' : '' }}{{ row.date }}</time>
         <div class="dyn-body">
           <span v-if="row.status.label" class="dyn-status" :class="`dyn-${row.status.key}`">{{ row.status.label }}</span>
-          <strong v-if="row.title" class="dyn-title">{{ row.title }}</strong>{{ row.text }}
+          <strong v-if="row.title" class="dyn-title">{{ row.title }}</strong>
+          <template v-if="row.fullText">
+            <p>{{ row.text }}</p>
+            <details><summary>查看完整公告</summary><p>{{ row.fullText }}</p></details>
+          </template>
+          <template v-else>{{ row.text }}</template>
           <span v-if="row.needsPricingFollowUp" class="dyn-price-note">套餐价格与额度待复核</span>
           <a v-if="row.href" class="dyn-src" :href="row.href" target="_blank" rel="noopener" :title="`打开来源：${row.href}`">{{ row.source }} ↗</a>
           <template v-for="(url, index) in row.evidenceUrls" :key="url"><a v-if="safeLink(url)" class="dyn-src" :href="safeLink(url)" target="_blank" rel="noopener">补充来源 {{ index + 1 }} ↗</a></template>

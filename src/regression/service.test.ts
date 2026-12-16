@@ -75,8 +75,8 @@ test("推荐、摘要与计算器共用年付方案，实际月量可导致降�
   assert.equal(card.closest(".quick-card")?.querySelector<HTMLElement>("[data-plan-id]")?.dataset.planId, primary.plan.id);
   const fields = primary.modelLabel + " · " + primary.terms;
   assert.ok(card.textContent!.includes(primary.modelLabel + " · 年付"));
-  assert.match(card.closest(".quick-card")!.querySelector(".qc-value")!.textContent!, /376.6.*年付折月/);
-  assert.match(card.closest(".quick-card")!.querySelector(".qc-payment-summary")!.textContent!, /首次 约 ¥4,519.2/);
+  assert.match(card.closest(".quick-card")!.querySelector(".qc-value")!.textContent!, /首年一次付清\s*约 ¥4,519\.2/);
+  assert.match(card.closest(".quick-card")!.querySelector(".qc-payment-summary")!.textContent!, /折合 ¥376\.6\/月.*按现价续费 约 ¥4,519\.2\/年.*折月价×12估算/);
   assert.match(primary.terms, /年付.*376.6.*首付.*4,519.2/);
   page.fire(page.byId("copySummaryBtn"), "click");
   await page.settle();

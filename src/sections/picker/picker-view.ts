@@ -173,8 +173,10 @@ export function paymentSummary(p: Plan, compact = false) {
   if (q.monthlyNative === 0) return [];
   const period = q.periodMonths === 12 ? "年" : "月";
   const approx = q.annualApprox ? "约 " : "";
-  if (compact) return [`首次 ${approx}${pickerMoney(q.firstNative, q.cur)}${q.mode === "Y" ? "，一次支付全年" + (q.annualApprox ? "（折月价×12估算）" : "") : ""}；按当前价续期 ${approx}${pickerMoney(q.renewalNative, q.cur)}/${period}${q.inferred ? "（按标价估算）" : ""}。`];
-  return [`${q.label} · ${q.inferred ? "未单列连续包月价，按月付标价计（已核价的连续包月价都不高于标价）；" : ""}首次 ${approx}${pickerMoney(q.firstNative, q.cur)}；按当前价续期 ${approx}${pickerMoney(q.renewalNative, q.cur)}/${period}。`, `按当前价连续使用 12 个月 ${approx}${pickerMoney(q.annualNative, q.cur)}${q.mode === "Y" ? "，一次支付全年" + (q.annualApprox ? "（折月价×12估算）" : "") : "（费用情景）"}；续费与优惠资格以结算页为准。`];
+  const charges = `首次 ${approx}${pickerMoney(q.firstNative, q.cur)}；按当前价续期 ${approx}${pickerMoney(q.renewalNative, q.cur)}/${period}`;
+  if (compact) return [charges + (q.inferred ? "（按标价估算）。" : "。")];
+  const basis = q.periodMonths === 12 ? "，一次支付全年" + (q.annualApprox ? "（折月价×12估算）" : "") : "（费用情景）";
+  return [`${q.label} · ${q.inferred ? "未单列连续包月价，按月付标价计（已核价的连续包月价都不高于标价）；" : ""}${charges}。`, `按当前价连续使用 12 个月 ${approx}${pickerMoney(q.annualNative, q.cur)}${basis}；续费与优惠资格以结算页为准。`];
 }
 export function usageLines(p: Plan): PickerLine[] {
   const qualification = p.purchaseCountries?.length ? `仅限 ${p.purchaseCountries.join("、")}，购买前核对账号与支付资格。` : p.region === "intl" ? `国际档需自行核对所在地、账号和支付资格；地区筛选不保证每个国家可购买。中国大陆：${mainlandAccessText(p)}` : "国内档仍需核对购买账号、活动资格与续费条件。";

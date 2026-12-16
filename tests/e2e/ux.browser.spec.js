@@ -64,6 +64,29 @@ test("手机首屏直达近期变化，历史公告可用键盘展开，已拒�
   expect(await page.locator("#dynamics").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
 
+test("手工公告先给出影响与来源，键盘展开后可读完整型号和单价", async ({ page }) => {
+  await page.setViewportSize({width:320,height:812});
+  await page.goto("/#dynamics");
+  const title = "Meta 停用两个模型 ID";
+  const earlier = page.locator("details").filter({has:page.locator("#earlierList")});
+  if (await earlier.count()) await earlier.locator(":scope > summary").click();
+  const item = page.locator("#dynamicsList > li, #earlierList > li").filter({has:page.getByText(title,{exact:true})});
+  await expect(item.getByText(/订阅的 Contributor 模式不受影响/).first()).toBeVisible();
+  await expect(item.getByRole("link",{name:/Meta Model API 定价文档/})).toHaveAttribute("href","https://dev.meta.ai/docs/pricing-rate-limits");
+  const details = item.locator("details p");
+  await expect(details).toBeHidden();
+  const toggle = item.getByText("查看完整公告");
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(details).toBeVisible();
+  await expect(details).toContainText("muse-spark-1.3-contributor");
+  await expect(details).toContainText("输出 $4.25");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.keyboard.press("Space");
+  await expect(details).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
 test("首屏保留预渲染资料，来源、动态与用量解析只在对应操作后下载", async ({ page }) => {
   /** @type {string[]} */
   const requests = [];

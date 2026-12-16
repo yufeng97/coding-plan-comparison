@@ -31,8 +31,14 @@ test("手机端年付摘要与默认卡一致，导入用量后显示换档依�
   const card = page.locator(".quick-card").filter({ has: page.locator("[data-picker-default]") });
   const title = await card.locator(".qc-plan").innerText();
   await expect(card.locator("[data-picker-default]")).toContainText("GLM-5.3 · 年付");
-  await expect(card.locator(".qc-value")).toContainText("¥376.6");
-  await expect(card.locator(".qc-payment-summary").first()).toContainText("首次 约 ¥4,519.2");
+  await expect(card.locator(".qc-value")).toContainText(/首年一次付清\s*约 ¥4,519\.2/);
+  await expect(card.locator(".qc-value em")).toHaveText("¥4,519.2");
+  const payment = card.locator(".qc-body > .qc-payment-summary");
+  await expect(payment).toContainText("折合 ¥376.6/月");
+  await expect(payment).toContainText("按现价续费 约 ¥4,519.2/年");
+  await expect(payment).toContainText("折月价×12估算");
+  expect(await card.locator(".qc-value em").evaluate(el=>parseFloat(getComputedStyle(el).fontSize)))
+    .toBeGreaterThan(await payment.locator("b").evaluate(el=>parseFloat(getComputedStyle(el).fontSize)));
   await page.locator("#copySummaryBtn").click();
   await expect(page.locator("html")).toHaveAttribute("data-copied", /主计划：/);
   const summary = (await page.locator("html").getAttribute("data-copied")).split("\n").find(line => line.startsWith("主计划：")).slice("主计划：".length);

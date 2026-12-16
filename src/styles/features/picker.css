@@ -75,6 +75,15 @@ button.picker-all-link:hover { text-decoration: underline; }
 .is-primary .qc-value em { font-size: 40px; color: var(--brand-button); }
 .qc-converted { font-size: 14px; white-space: nowrap; }
 .qc-payment-summary { margin: 6px 0 0; color: var(--text); font-size: 14px; line-height: 1.6; text-wrap: balance; word-break: keep-all; }
+.quick-card .qc-annual, .is-primary .qc-annual em { color: var(--ink); }
+.qc-renewal { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.qc-renewal > span + span { border-left: 1px solid var(--line-strong); padding-left: 12px; }
+.qc-renewal b { font: 600 17px/1.25 var(--mono); color: var(--brand-button); }
+.qc-renewal .money-value { color: inherit; font-weight: 500; }
+@media (max-width: 360px) {
+  .qc-renewal { column-gap: 6px; font-size: 13px; }
+  .qc-renewal > span + span { padding-left: 6px; }
+}
 
 .qc-kpis { display: grid; gap: 12px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .qc-kpi { min-width: 0; display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 18px; align-items: baseline; font-size: 14px; }

@@ -29,8 +29,7 @@ html[data-theme="dark"] .scroll-progress span { background: var(--brand); }
 .to-top.is-on { opacity: 1; pointer-events: auto; visibility: visible; transform: none; }
 /* 底部有对比条时上移：对比条在 701–916px 会伸到按钮下方，各宽度统一避让（窄屏两行对比条见 responsive.css）。 */
 .has-compare .to-top { bottom: 84px; }
-.to-top:hover { background: var(--brand-button); color: #fff; border-color: var(--brand-button); }
-html[data-theme="dark"] .to-top:hover { color: var(--brand-ink); }
+.to-top:hover { background: var(--brand-button); color: var(--on-brand-button); border-color: var(--brand-button); }
 
 /* ---------- 顶栏 ---------- */
 .topbar {

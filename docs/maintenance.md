@@ -21,6 +21,8 @@ GitHub Actions 按北京时间定时运行下面的工作流，也都可以在 A
 
 ## 新闻候选采集
 
+[手工公告](../data/sources/data.js)的 `DYNAMICS` 可写 `title` 和 `summary`。标题用一句短话点明变化，首页与动态列表共用。摘要交代生效时间、影响对象和例外，`text` 保留完整条款，读者可展开查阅。未写摘要时正文直接展示。同日同源已有精选时沿用精选标题与原有合并规则。`checked` 核对记录不加标题或摘要。编辑后运行 `npm run catalog:build` 和 `npm run validate`。
+
 [每日资讯采集](../.github/workflows/news-collect.yml) 的 cron 为 `17 0 * * *`（UTC），即北京时间每天 08:17。将配置合入默认分支并启用 Actions 后即可定时运行，不依赖本机或 Claude/API 密钥。保留 `workflow_dispatch` 手动入口，`days` 可设为 1–365；定时触发使用 14 天滚动窗口，已有队列按 URL 去重，降低短暂延迟或失败造成漏采的风险。
 
 在 Actions 页选择「每日与手动采集 Coding Plan 资讯」并点 **Run workflow** 试运行。完成后从运行详情的 **Artifacts** 下载 `coding-plan-news-<run_id>-<run_attempt>`，里面包含 `latest.json`、`inbox.json`、`state.json`、`health.json`；如果隔离过损坏队列，还会保留 `news-corrupt/` 的原始文件。来源部分失败仍保留成功候选和报告，并把运行标为失败。

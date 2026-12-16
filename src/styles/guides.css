@@ -84,6 +84,13 @@
 .check-row input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); }
 .desk .linkish { min-height: 40px; padding-inline: 6px; }
 .desk :is(details,.usage-results,.welcome p) { margin-block: 12px; }
+.desk .guide-split > .guide-actions { margin-top: 0; }
+.welcome { background: linear-gradient(120deg, color-mix(in srgb, var(--brand-soft) 56%, var(--panel)), var(--panel) 62%); }
+.welcome > p { max-width: 42em; color: var(--text); }
+.welcome a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; }
+.desk .welcome details { margin: 6px 0 0; border-top: 1px solid var(--line); font-size: 14px; }
+.welcome summary { padding-top: 12px; min-height: 44px; }
+.desk .guide-card > p { text-wrap: pretty; }
 .desk-feedback:not(:empty) { position: sticky; top: 10px; padding: 10px 12px; margin-top: 10px; border-radius: 8px; background: var(--selected-button-bg); color: var(--selected-button-ink); }
 @media(max-width:670px){
   .spend-summary { grid-template-columns: 1fr 1fr; }
@@ -91,6 +98,8 @@
   .spend-summary > div:last-child { grid-column: 1/-1; }
   .desk .guide-card { padding: 16px; }
   .desk .guide-actions, .desk .guide-split { gap: 8px 12px; }
+  .desk .welcome .guide-actions { justify-content: center; gap: 2px 22px; }
+  .welcome .guide-action { width: 100%; }
   .sub-form { gap: 10px; }
   .bill-item .guide-price { font-size: 15px; margin: 0; }
 }

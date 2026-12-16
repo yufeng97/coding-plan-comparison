@@ -25,7 +25,7 @@ export function setPageTheme(requested: string, persist = true) {
     }
     catch (e) { /* 存储受限只影响回访记忆。 */ }
     const browserColor = (getComputedStyle(document.documentElement).getPropertyValue("--paper") || "").trim()
-        || (eff === "dark" ? "#151c18" : "#f3f4ee");
+        || (eff === "dark" ? "#121828" : "#f2f5fc");
     /* 两个带系统 media 的标签都写实际主题色，手动选择主题也能更新浏览器外观。 */
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", browserColor));
     return { mode, effective: eff } as const;

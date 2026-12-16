@@ -560,7 +560,11 @@ test("套餐卡先展示付款简句和可操作按钮，全年费用、评测�
     for (const action of card.querySelectorAll(".cmp-add, [data-view-plan], .qc-primary, .qc-watch")) assert.equal(action.closest(".qc-details"), null);
   }
   await setPicker(page, { billing: "Y" });
-  assert.match(cardOf("plan-0002")!.querySelector(".qc-payment-summary")!.textContent!, /首次 \$200，一次支付全年/);
+  const annual = cardOf("plan-0002")!;
+  assert.match(annual.querySelector(".qc-value")!.textContent!, /首年一次付清\s*\$200$/);
+  assert.equal(annual.querySelector(".qc-value em")!.textContent, "$200");
+  assert.match(annual.querySelector(".qc-payment-summary")!.textContent!, /折合 \$16\.67\/月.*约 ¥.*按现价续费 \$200\/年/);
+  assert.match(annual.querySelector(".qc-details .qc-payment-summary")!.textContent!, /首次 \$200.*一次支付全年/);
   page.healthy();
 });
 

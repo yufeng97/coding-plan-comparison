@@ -4,6 +4,11 @@ try {
   const mode = stored === 'dark' || stored === 'light' || stored === 'system' ? stored : 'system';
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.dataset.theme = mode === 'system' ? (dark ? 'dark' : 'light') : mode;
+  // 样式加载前，浏览器顶栏也使用上次手动选择的主题。
+  if (mode !== 'system') {
+    const savedColor = document.querySelector<HTMLMetaElement>(`meta[name="theme-color"][media="(prefers-color-scheme: ${mode})"]`)?.content;
+    if (savedColor) document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => { meta.content = savedColor; });
+  }
 } catch { /* Storage can be unavailable in private or restricted contexts. */ }
 
 /** 会改变首屏内容的地址参数：与 src/browser/url-state.ts 的 URL_KEYS 加关注同步 follow 一致（测试校验两边相同）。

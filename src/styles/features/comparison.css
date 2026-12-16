@@ -19,9 +19,9 @@
   background: var(--panel); color: var(--text); padding: 18px 24px; box-shadow: var(--shadow-float);
 }
 .cmp-modal:not([open]) { display: none; }
-.cmp-modal::backdrop { background: rgba(10, 22, 16, .48); backdrop-filter: blur(4px); }
+.cmp-modal::backdrop { background: rgba(12, 18, 36, .48); backdrop-filter: blur(4px); }
 .has-cmp-modal { overflow: hidden; }
-.cmp-fallback-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(10, 12, 10, .55); }
+.cmp-fallback-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(12, 18, 36, .55); }
 .cmp-modal.cmp-fallback[open] { display: block; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; z-index: 310; overflow: auto; }
 .cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 /* 窗口内容滚动时标题与关闭按钮留在顶部（手机上没有 Esc 可按）。 */

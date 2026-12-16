@@ -4,6 +4,24 @@
 
 ## 1. 现状与演进位置
 
+### 2026-12-16 · 靛蓝双主题
+
+按[设计规范](../DESIGN.md#靛蓝双主题)更新[主题变量](../src/styles/theme.css)。首选实付、订阅费用条和主操作使用靛蓝，按量 API 使用青色。标价表的金色金额、风险提示和分类色保持原有含义。首页与专题共用浏览器顶栏配色和图标，消费报告按下载时的主题绘制。运行 `npm run guides:cards` 后核对了 1 张首页分享图与 21 张专题图，尺寸均为 1200 × 630。
+
+- 首次构建时，专题链接检查拒绝了从首页复制的内嵌图标地址。将图标改为[共享 SVG](../public/img/favicon.svg)，保持链接检查规则不变。Chromium、Firefox、WebKit 的 9 项主题定向测试通过，阻止加载样式与应用脚本时也能按保存的主题设置浏览器顶栏。
+- Chromium 在 375、390、768、1440px 和亮暗两种主题下核对 5 个主入口、2 个辅助入口和 2 类弹窗，共 72 个状态，无整页横向溢出。主按钮文字、控件边框、费用条与轨道的最低对比度分别为 6.69∶1、3.59∶1、4.40∶1。
+- 对照靛蓝预览的 22 张手机和桌面截图。初次打开时有 7 张出现下拉框文字或边缘像素差异，控件尺寸和位置一致。通过顶栏切换一轮主题后，22 张截图均与预览逐像素一致。
+- Windows、Node 24.12.0、npm 11.6.2，修复后从头运行 `npm run verify -- --workers=4 --reporter=list`。语法、类型、架构、数据校验、23 套 Node 回归和 508 个 Vitest 用例通过。Chromium、Firefox、WebKit 各 218 项，共 654 项通过，零失败、零跳过。未运行远程 CI，未部署。
+- 构建校验通过 611 个专题页、19,269 条站内引用和 21 张独立专题图。首页 HTML、首屏脚本、全站样式、按需图表的 Brotli 体积分别为 48.7、179.1、15.8、149.7 KiB，均符合原预算。
+
+### 2026-12-16 · 年付首笔、首次记账与公告摘要
+
+按[设计规范](../DESIGN.md)调整三个入口。[推荐卡](../src/sections/picker/PickerCard.vue)突出一次付清的全年金额，保留折月、续费、估算依据及外币折算，年约按月出账仍按期展示。[本机账单](../src/sections/subscriptions/SubscriptionDesk.vue)按记录数区分首次记账和零元支出，保留恢复入口、已保存报告和表单焦点。5 条[手工公告](../data/sources/data.js)补了短标题和影响摘要，首页与动态共用标题，原文可展开。未改变价格、核查日期和推荐顺序。
+
+- Windows、Node 24.12.0、npm 11.6.2。运行 `npm run verify -- --workers=4 --reporter=list`，语法、类型、数据、23 套 Node 回归、508 个 Vitest 用例通过。Chromium、Firefox、WebKit 各 217 项，共 651 项通过，零失败、零跳过。未执行远程 CI 或部署。
+- 构建 611 页，校验 18,658 条站内引用和 21 张分享图。首页 HTML、首屏脚本、样式、按需图表的 Brotli 体积分别为 48.8、179.2、15.8、149.7 KiB，均符合原预算。
+- Chromium 在 320、375、390、768、1440px 和亮暗主题下检查三个入口，共 30 个状态，无整页横向溢出。375 × 812 默认条件改为年付后，首条理由下缘从 806px 提前至 784px。空账单添加按钮上缘从 600px 提前至 391px。320px 不限预算年付另核对 19 种工具与 3 种地区组合，包含外币与估算报价。
+
 ### 2026-12-16 · 首页首选卡与月费对照
 
 旧版[主题](../src/styles/theme.css)把首选卡强制设成暗色，亮色页面内的整张卡片、按钮和核查说明都会反色。对照 [Vercel 的套餐标签](https://vercel.com/pricing)、[Claude 的浅底价卡](https://claude.com/pricing)和 [Linear 的横向对齐](https://linear.app/pricing)，实测白底粗描边、局部渐变和顶部色条三种方案后，采用[局部渐变与星标](../src/styles/features/picker.css)。首选月价与订阅条同色，按量标记与 API 条同色，保留两项直接标价。套餐数据、推荐顺序和计算规则未变。
@@ -114,7 +132,7 @@
 | 额度与 API 口径（基线稳定） | 已有 `METRICS_RAW`/`ESTIMATES`、`referenceOnly` 标记与本地 `ccusage`/日志解析 | 同一额度记录继续收口原始值、可比值与不可换算原因。[额度计算](../src/domain/metrics.ts) · [来源口径](../src/domain/provenance.ts) |
 | 公开评测与厂商指标（已增强） | 已接入五大公共榜单与 9 家厂商官方模型指标（`model-reports.json` / `PublishedModelReports`） | 构建模型版本反向索引与可分享 `?modelId=…#benchmarks` 详情入口。[正式成绩快照](../data/benchmarks/public-results.json) · [评测视图](../src/sections/benchmarks/PublicBenchmarks.vue) |
 | 新闻采集与自动上线（轨道 A 已通） | 轨道 A（`auto-merge-news.yml` + `curated.json` + `decisions.json`）已实现纯新闻自动校验合并上线；xAI 定价域名已迁至 `docs.grok.com` | 为精选补受影响 `planIds`/`modelIds` 与复核关闭回链，并对精选超 100 条做长期归档。[精选校验](../scripts/news/validate-curated.js) · [官方索引](../scripts/news/official-index.js) |
-| 页面入口、视觉与 CI 门禁 | 五大主入口与两个辅助入口采用统一字体与暖灰绿主题。推荐卡先展示实付与理由，选中态有独立配色，分享锚点为子标签留出空间。工具预算测试按入口文件定位依赖组 | 跨平台整站回归随主分支 CI 执行。变更外部地址时，继续在实际采集环境单独复验网络获取与解析。[样式入口](../src/styles/index.css) · [项目说明](../README.md) |
+| 页面入口、视觉与 CI 门禁 | 五大主入口与两个辅助入口采用统一字体与靛蓝双主题。推荐卡先展示实付与理由，选中态有独立配色，分享锚点为子标签留出空间。工具预算测试按入口文件定位依赖组 | 跨平台整站回归随主分支 CI 执行。变更外部地址时，继续在实际采集环境单独复验网络获取与解析。[样式入口](../src/styles/index.css) · [项目说明](../README.md) |
 
 ## 2. 数据由谁维护，页面读什么
 

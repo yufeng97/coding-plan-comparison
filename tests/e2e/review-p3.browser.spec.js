@@ -34,6 +34,30 @@ async function textContrast(locator) {
   });
 }
 
+test("首页和专题共用靛蓝图标，浏览器顶栏随手动主题跨页切换", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  const checkTheme = async (theme, paper) => {
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const metas = page.locator('meta[name="theme-color"]');
+    await expect.poll(() => metas.evaluateAll(nodes => nodes.map(node => node.getAttribute("content")?.toLowerCase()))).toEqual([paper, paper]);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--paper").trim().toLowerCase())).toBe(paper);
+    await expect(page.locator('link[rel="icon"]')).toHaveJSProperty("href", new URL("/img/favicon.svg", page.url()).href);
+  };
+  await page.goto("/");
+  await waitForApp(page);
+  await checkTheme("light", "#f2f5fc");
+  const icon = await page.request.get("/img/favicon.svg");
+  expect(icon.ok()).toBe(true);
+  expect(await icon.text()).toMatch(/#3454bc[\s\S]*#a7beff/i);
+  await page.locator("#themeBtn").click();
+  await checkTheme("dark", "#121828");
+  await page.getByRole("link", { name: "我的订阅与消费体检" }).click();
+  await expect(page).toHaveURL(/\/subscriptions\/$/);
+  await checkTheme("dark", "#121828");
+  await page.locator("#themeBtn").click();
+  await checkTheme("light", "#f2f5fc");
+});
+
 for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"])) {
   test(`${colorScheme} 首选和按量卡使用同一主题，报价与月费图的订阅颜色一致`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
@@ -44,9 +68,11 @@ for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"]))
     await expect(primary).toHaveCSS("color-scheme", colorScheme);
     await expect(primary).toHaveCSS("background-color", await api.evaluate(el => getComputedStyle(el).backgroundColor));
     const price = await primary.locator(".qc-value em").evaluate(el => getComputedStyle(el).color);
+    const light = colorScheme === "light";
+    expect(price).toBe(light ? "rgb(52, 84, 188)" : "rgb(167, 190, 255)");
     const bar = label => api.locator(".bill-row").filter({ hasText: label }).locator(".bill-track span");
     await expect(bar("首选月均")).toHaveCSS("background-color", price);
-    await expect(bar("按量 API")).not.toHaveCSS("background-color", price);
+    await expect(bar("按量 API")).toHaveCSS("background-color", light ? "rgb(8, 119, 114)" : "rgb(96, 211, 195)");
     const content = primary.locator(".qc-title-label strong, .qc-plan, .qc-value em, .qc-body > .qc-payment-summary, .qc-reasons, .qc-kpi-label, .qc-source span");
     expect((await textContrast(content)).filter(result => result.ratio < 4.5)).toEqual([]);
   });

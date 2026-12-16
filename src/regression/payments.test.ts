@@ -20,6 +20,7 @@ async function paymentText(p: Plan) {
 }
 
 test("Code Assist 存量席位按月出账，不能把年约总额或单月价填作年度扣款", async () => {
+  const page = await openPage({ url: "/?billing=Y" });
   const { annualPaymentText } = await import("../domain/picker/payment");
   const { paymentQuote } = await import("../domain/picker/purchase");
   const { suggestedPayment } = await import("../domain/subscriptions");
@@ -35,7 +36,10 @@ test("Code Assist 存量席位按月出账，不能把年约总额或单月价�
     assert.equal(suggestedPayment(p, "year"), null);
     assert.match(planPriceLabel(p, "Y"), /年约月付/);
     assert.match(annualPaymentText(p), /按月出账/);
+    assert.match(await paymentText(p), /年约月付.*续期 .*\/月/);
+    assert.doesNotMatch(await paymentText(p), /一次支付全年/);
   }
+  page.healthy();
 });
 
 test("银行卡处理费随报价提示，按量结算与最少席位单独列出", async () => {

@@ -16,6 +16,38 @@ async function add(page,name,period,value) {
   await page.getByRole("button",{name:"添加到账单"}).click();
 }
 
+test("空账单优先记账，零元记录仍汇总，移除最后一笔后保留报告和恢复入口", async ({page}) => {
+  await page.setViewportSize({width:375,height:812});
+  await page.goto("/subscriptions/");
+  const summary = page.locator(".desk .spend-summary");
+  const start = page.getByRole("heading", {name:"先记一笔实际支出"});
+  const button = page.getByRole("button", {name:/＋ 添加支出/});
+  await expect(summary).toHaveCount(0);
+  await expect(start).toBeVisible();
+  await expect(button).toBeInViewport({ratio:1});
+  await expect(page.getByRole("link", {name:"去搜索套餐"})).toHaveAttribute("href","../discover/");
+  await page.getByText("如何折算月均和全年支出").click();
+  await expect(page.getByText(/按实际付款年化/)).toBeVisible();
+  await button.click();
+  await expect(page.getByLabel("关联套餐")).toBeFocused();
+  await page.getByRole("button", {name:"取消",exact:true}).click();
+  await expect(button).toBeFocused();
+  await add(page,"试用期","month",0);
+  await expect(start).toHaveCount(0);
+  await expect(summary).toContainText("共 1 项记录");
+  await expect(summary.locator("strong").first()).toHaveText("¥0");
+  await page.getByRole("button",{name:"保存本次报告"}).click();
+  await page.getByRole("button",{name:"移除",exact:true}).click();
+  await page.getByRole("button",{name:"确认移除"}).click();
+  await expect(button).toBeFocused();
+  await expect(start).toBeVisible();
+  await expect(summary).toHaveCount(0);
+  await expect(page.getByText("已保存的报告（1）")).toBeVisible();
+  await page.getByRole("link",{name:"从备份恢复"}).click();
+  await expect(page.getByRole("region",{name:"本机备份与恢复"})).toBeFocused();
+  await expect(page.getByLabel("读取备份")).toBeInViewport();
+});
+
 test("本机记录多种周期，用户勾选后才计入差额，可恢复备份和下载脱敏图片",async ({page})=>{
   const sent = [];
   page.on("request", r => sent.push(r.method() + r.url() + (r.postData() || "")));

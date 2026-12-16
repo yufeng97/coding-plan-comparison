@@ -113,4 +113,14 @@ test("375px 首页无需滚动即可读到推荐档位、实付与选择理由",
     })).toBe(true);
   }
   expect(await first.locator(".qc-kpi-label").first().evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
+  const conditions = page.locator("#pickerMoreSummary");
+  await conditions.click();
+  await page.getByLabel("付款方式", {exact:true}).selectOption("Y");
+  await conditions.click();
+  const annual = page.locator(".quick-card.is-primary");
+  await expect(annual.locator(".qc-value")).toContainText("首年一次付清");
+  const payment = annual.locator(".qc-body > .qc-payment-summary");
+  await expect(payment).toContainText(/折合.*\/月.*续费.*\/年/);
+  await expect(payment).toBeInViewport({ratio:1});
+  await expect(annual.locator(".qc-reasons li")).toBeInViewport({ratio:1});
 });

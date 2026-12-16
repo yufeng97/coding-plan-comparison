@@ -377,6 +377,8 @@ function validateData(options = {}) {
   for (const d of DYNAMICS) {
     check(/^\d{4}-\d{2}(-\d{2})?$/.test(d.date || ""), `动态日期格式非法(${d.date}): ${trunc(d.text)}`);
     check(typeof d.text === "string" && d.text.length > 8, `动态 text 缺失/过短`);
+    if (d.title !== undefined) check(!d.checked && typeof d.title === "string" && !!d.title.trim(), `动态 ${d.date} 短标题须用于正式公告且不能为空`);
+    if (d.summary !== undefined) check(!!d.title && typeof d.summary === "string" && !!d.summary.trim(), `动态 ${d.date} 影响摘要须有短标题且不能为空`);
     check(typeof d.source === "string" && !!d.source, `动态缺 source`);
     check(typeof d.url === "string" && d.url.startsWith("http"), `动态缺 url`);
     if (d.date) dates.push(d.date);
@@ -393,7 +395,7 @@ function validateData(options = {}) {
   for (const p of PLANS) for (const field of ["plan", "quota", "models", "tools", "note"]) lint(`${p.id}.${field}`, p[field]);
   for (const [rowKey, row] of Object.entries(PRICE_CHECKS.rows)) lint(`核查 ${rowKey}`, displayPriceReason(row.reason));
   for (const [id, source] of Object.entries(PRICE_CHECKS.sources)) lint(`来源 ${id}`, displayPriceReason(source.evidence));
-  for (const d of DYNAMICS) lint(`动态 ${d.date}`, d.text);
+  for (const d of DYNAMICS) for (const field of ["title", "summary", "text"]) lint(`动态 ${d.date}`, d[field]);
   for (const item of UNCERTAIN) lint("不确定性说明", typeof item === "string" ? item : item && item.text);
   check(!leaks.length, `用户可见文字含内部字段名或开发用语（${leaks.length} 处），请改写数据或 displayPriceReason：${leaks.slice(0, 4).join("；")}`);
 

@@ -28,6 +28,7 @@ const today = ref(localDay());
 const report = computed(() => spendingReport(saved.value.items, selected.value, today.value));
 const rows = computed(() => saved.value.items.map(item => ({item, ...reviewSubscription(item, saved.value.items)})));
 const previous = computed(() => saved.value.reports[0]);
+const conversionNote = `按实际付款年化。每 4 周按 13 期，API 按月估算，一次性支出单列。美元与卢比按 1 USD ≈ ¥${RATE_USD_CNY}、1 INR ≈ ¥${RATE_INR_CNY.toFixed(4)} 折算。`;
 
 window.addEventListener("storage", e => {
   if (e.key !== null && e.key !== LEDGER_KEY) return;
@@ -62,7 +63,7 @@ function closeForm() {
   showForm.value = false;
   editing.value = undefined;
   clearPrefill();
-  addButton.value?.focus();
+  void nextTick(() => addButton.value?.focus());
 }
 function saveItem(item: Subscription) {
   const items = saved.value.items;
@@ -117,22 +118,31 @@ function confirmRestore() {
 </script>
 <template>
   <div class="desk">
-    <div class="spend-summary">
+    <div v-if="rows.length" class="spend-summary">
       <div><span>月均支出</span><strong>{{ money(report.annual / 12) }}</strong><small>共 {{ report.count }} 项记录</small></div>
       <div><span>预计全年</span><strong>{{ money(report.annual) }}</strong><small>另有一次性支出 {{ money(report.once) }}</small></div>
       <div><span>调整后每月可减少</span><strong>{{ money(report.saving / 12) }}</strong><small>按自选项目年化 {{ money(report.saving) }}</small></div>
     </div>
-    <p class="guide-note">按实际付款年化。每 4 周按 13 期，API 按月估算，一次性支出单列。美元与卢比按 1 USD ≈ ¥{{ RATE_USD_CNY }}、1 INR ≈ ¥{{ RATE_INR_CNY.toFixed(4) }} 折算。</p>
+    <p v-if="rows.length" class="guide-note">{{ conversionNote }}</p>
     <RenewalList :items="saved.items" :today="today" :busy="showForm" :notices="notices" :through="through" @advance="advance" />
-    <div class="guide-split"><h2>我的支出</h2><button class="guide-action" ref="addButton" type="button" @click="openForm()">＋ 添加支出</button></div>
     <p v-if="warning" class="guide-risk" role="alert">{{ warning }}</p>
     <p role="status" class="desk-feedback">{{ feedback }}</p>
-    <div v-if="showForm" ref="container"><SubscriptionForm :key="editing?.id || initialPlan" :edit="editing" :initial-plan="initialPlan" @save="saveItem" @cancel="closeForm" /></div>
-    <div v-if="!rows.length && !showForm" class="guide-card welcome">
-      <h3>先记录一笔实际付款</h3>
-      <p>从目录选择套餐，或添加自定义订阅和 API 月支出。记录使用频率后，可以核对低频、用途重合与更低价的同厂商档位。</p>
-      <a href="../discover/">去搜索套餐 →</a>
+    <div v-if="rows.length || !showForm" :class="rows.length ? 'guide-split' : 'guide-card welcome'">
+      <h2>{{ rows.length ? '我的支出' : '先记一笔实际支出' }}</h2>
+      <p v-if="!rows.length">选择套餐或自定义项目，填入实付金额和付款周期，就能查看月均和全年支出。</p>
+      <div class="guide-actions">
+        <button class="guide-action" ref="addButton" type="button" @click="openForm()">＋ 添加支出</button>
+        <template v-if="!rows.length">
+          <a href="../discover/">去搜索套餐</a>
+          <a href="#restore">从备份恢复</a>
+        </template>
+      </div>
+      <details v-if="!rows.length">
+        <summary>如何折算月均和全年支出</summary>
+        <p class="guide-note">{{ conversionNote }}</p>
+      </details>
     </div>
+    <div v-if="showForm" ref="container"><SubscriptionForm :key="editing?.id || initialPlan" :edit="editing" :initial-plan="initialPlan" @save="saveItem" @cancel="closeForm" /></div>
     <article v-for="{ item, notes, plan, alternatives } in rows" :key="item.id" class="guide-card bill-item">
       <div class="guide-split"><h3>{{ item.name }}</h3><strong class="guide-price">{{ item.amount }} {{ item.currency }} · {{ periods[item.period] }}</strong></div>
       <p>{{ item.purpose }} · {{ item.frequency }} <template v-if="item.due"> · 续费 {{ item.due }}</template></p>
@@ -172,8 +182,8 @@ function confirmRestore() {
       </details>
     </section>
     <UsageReview :key="restoreVersion" :items="saved.items" />
-    <section class="guide-card">
-      <h2>本机备份与恢复</h2>
+    <section id="restore" class="guide-card" tabindex="-1" aria-labelledby="backupTitle">
+      <h2 id="backupTitle">本机备份与恢复</h2>
       <p class="guide-note">仅此浏览器和站点可读。清除浏览器数据或更换域名后需要手动恢复。备份含完整金额、名称和日期，请勿公开分享。</p>
       <div class="guide-actions">
         <button type="button" class="chip" @click="backup">导出 JSON 备份</button>

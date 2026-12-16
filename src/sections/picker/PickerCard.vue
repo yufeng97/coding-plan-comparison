@@ -62,15 +62,29 @@ function showDetails(event: MouseEvent) {
     </div>
     <h2 class="qc-plan">{{ planTitle(plan) }}</h2>
     <div class="qc-body">
-      <div class="qc-value">
-        <em v-if="plan.priceM === 0">免费</em>
-        <em v-else-if="!quote.available">未列公开{{ quote.label }}价</em>
-        <template v-else>
-          <span class="nowrap"><em>{{ pickerMoney(quote.monthlyNative, plan.cur) }}</em>/月<template v-if="quote.mode === 'Y'">（年付折月）</template></span>
-          <small v-if="plan.cur !== 'CNY'" class="qc-converted">约 {{ fmtCNY(quote.monthlyCNY) }}/月</small>
-        </template>
-      </div>
-      <p v-if="compactPayment.length" class="qc-payment-summary">{{ compactPayment[0] }}</p>
+      <template v-if="quote.available && quote.periodMonths === 12 && plan.priceM !== 0">
+        <div class="qc-value qc-annual">
+          <strong>首年一次付清</strong>
+          <span class="nowrap">{{ quote.annualApprox ? '约 ' : '' }}<em>{{ pickerMoney(quote.firstNative, quote.cur) }}</em></span>
+        </div>
+        <p class="qc-payment-summary qc-renewal">
+          <span>折合 <b>{{ pickerMoney(quote.monthlyNative, quote.cur) }}</b>/月</span>
+          <span v-if="quote.cur !== 'CNY'">约 {{ fmtCNY(quote.monthlyCNY) }}/月</span>
+          <span>按现价续费 {{ quote.annualApprox ? '约 ' : '' }}<span class="money-value">{{ pickerMoney(quote.renewalNative, quote.cur) }}</span>/年</span>
+          <span v-if="quote.annualApprox">全年金额按折月价×12估算</span>
+        </p>
+      </template>
+      <template v-else>
+        <div class="qc-value">
+          <em v-if="plan.priceM === 0">免费</em>
+          <em v-else-if="!quote.available">未列公开{{ quote.label }}价</em>
+          <template v-else>
+            <span class="nowrap"><em>{{ pickerMoney(quote.monthlyNative, plan.cur) }}</em>/月<template v-if="quote.mode === 'Y'">（年约月付）</template></span>
+            <small v-if="plan.cur !== 'CNY'" class="qc-converted">约 {{ fmtCNY(quote.monthlyCNY) }}/月</small>
+          </template>
+        </div>
+        <p v-if="compactPayment.length" class="qc-payment-summary">{{ compactPayment[0] }}</p>
+      </template>
 
       <ul v-if="model.reasons.length" class="qc-reasons"><li>{{ model.reasons[0] }}</li></ul>
 

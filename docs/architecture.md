@@ -26,7 +26,7 @@
 - [专题生成器](../scripts/build/guides.mjs)使用 Vue 服务端渲染和正式目录，结合已公开的评测、维护快照和与主站共用的新闻时间线。开发时按路径预览，发布前在临时目录生成静态 HTML、站点地图与 robots.txt。路径只允许[登记的分类](../scripts/lib/paths.js)。搜索页和重点专题进入站点地图，其他检索条目与私人账单页标注 noindex。规范地址指向主站，站内链接使用相对路径。
 - [专题入口](../src/guide-entry.ts)只增强搜索、历史筛选和订阅入口。只有访问 `subscriptions/` 才加载 Vue 账单组件。`discover/#find=...&group=...` 保留公开搜索条件，`subscriptions/#add=plan-0168` 只预选永久套餐 ID，需用户确认实付。日志仅在当前页解析。订阅与报告写入 `cp-subscriptions-v1`，最多 200 项支出和 60 份汇总。跨标签页更新、损坏和存储拒绝都会暂停写入。
 - [历史统计](../src/domain/plan-history.ts)从当前报价倒查已确认变化，遇到不连续、币种或计价单位变化就停止。日期基准采用维护快照，最后 30 或 90 个自然日包含快照当天。日历按用户本机日期决定过期，生成下一期全天事件和提示，导入后由日历应用负责提醒。
-- 新增、改名重点专题时先运行 `npm run guides:cards`，使用有中文字体和 Playwright Chromium 的环境，提交对应 `public/img/guide-*.png`。卡片不写价格。`build:site` 交换产物前检查所有生成页、主站规范地址、分享图和子路径引用。可用 `npm run guides:check` 复查现有产物。
+- 调整主题、增加或改名重点专题后，在有中文字体和 Playwright Chromium 的环境运行 `npm run guides:cards`。生成器从 `src/styles/theme.css` 读取配色，输出首页和专题分享图，卡片不写实时价格。`build:site` 交换产物前检查所有生成页、主站规范地址、分享图和子路径引用。可用 `npm run guides:check` 复查现有产物。
 
 ## 文件说明
 
@@ -53,7 +53,7 @@
 | `data/audit/` | 258 条价格的原始库存、分组官网证据、JSON/CSV 合并台账与已确认变更历史 `change-history.json`；资讯、评测采集与截图的本地工作目录也在此（不纳入版本库）；不复制到公共部署产物 |
 | `data/config/news-sources.json` / `review-calendar.json` | 官方监测、开放发现与有来源的复核日历 |
 | `scripts/benchmarks/` / `data/benchmarks/` | 官方公开评测 adapter、带哈希证据的采集/审核、public-results.json 快照、固定任务验收与公共测评构建 |
-| `public/` | 只放手写静态资源：分享卡片图 `img/og-card.png`（og:image）。由 `build:site` 与开发中间件按白名单发布，发布 URL 保持 `img/` |
+| `public/` | 存放共享图标 `img/favicon.svg` 和静态分享图 `img/og-card.png`、`img/guide-*.png`。由 `build:site` 与开发中间件按白名单发布，发布 URL 保持 `img/` |
 | `tsconfig.json` / `tsconfig.*.json` | 根配置只引用子项目，编辑器据此为每个文件选用对应配置：`app`（业务模块与组件，不含 Node 类型）、`vitest`（测试）、`data`（数据文件 checkJs）、`node`（工具脚本、Node 回归、端到端测试与 Vite / Playwright 配置） |
 | `scripts/lib/paths.js` / `atomic-swap.js` | 共享的「路径是否在根内 / 封锁段」判断、目录级原子交换（暂存→备份→切换→回滚）与逐文件替换回滚 |
 | `scripts/build/` | 构建与校验工具：vite-assets（公共源白名单、经典资源哈希与 ECharts 生成）、catalog-types、vendor-fonts、stage-site、prerender、render-vue、deploy-site、check-syntax、check-architecture、check-bundle-size（brotli 体积预算）、validate-data、sync-pricing-audit、update-rates（参考汇率）、readme-stats（中英文 README 的统计段） |

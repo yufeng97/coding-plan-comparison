@@ -18,6 +18,9 @@
 .dyn-body { flex: 1; min-width: 0; max-width: 60em; overflow-wrap: anywhere; }
 .dyn-heading { margin: 28px 0 12px; font-size: 18px; font-weight: 700; color: var(--ink); }
 .dyn-title { display: block; margin: 5px 0 4px; font-size: 17px; font-weight: 700; color: var(--ink); }
+.dyn-body > p { text-wrap: pretty; }
+.dyn-body p + details:not([open]) { display: inline-block; margin-right: 12px; }
+.dyn-body summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 600; line-height: 32px; }
 .dyn-price-note { display: inline-block; margin-inline-start: 0.5em; color: var(--gold); font-weight: 600; }
 .method-box .dynamics-list { margin-top: 12px; margin-bottom: 4px; border: 0; box-shadow: none; background: transparent; border-radius: 0; }
 .method-box .dynamics-list li { padding-inline: 0; }
@@ -71,6 +74,10 @@
   .hero-top { flex-direction: column; align-items: flex-start; gap: 5px; }
   .hero-details summary { margin-left: 0; }
   .hero-news-pill { gap: 7px; font-size: 13px; }
+}
+@media (max-width: 350px) {
+  .hero-news-pill { gap: 4px; }
+  .hero-news-tag { padding-inline: 4px; }
 }
 
 /* 动态时间线的状态标记 */

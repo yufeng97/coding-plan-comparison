@@ -17,6 +17,10 @@ function snapshot(root, name, key) {
 const escape = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 async function directory(server) {
   const root = server.config.root;
+  // 直达专题时与首页共用首帧浏览器配色和图标。
+  const themeTags = fs.readFileSync(path.join(root, "index.html"), "utf8").match(/<meta name="theme-color" [^>]+>/g);
+  if (themeTags?.length !== 2) throw Error("首页缺少亮暗主题色");
+  const themeHead = themeTags.join("\n");
   const { makeDirectory } = await server.ssrLoadModule("/src/domain/guides.ts");
   const { default: GuidePage } = await server.ssrLoadModule("/src/sections/guides/GuidePage.vue");
   const { PUBLIC_PROJECT } = await server.ssrLoadModule("/src/generated/catalog.ts");
@@ -58,6 +62,8 @@ ${urls.map(url => "<url><loc>" + escape(url) + "</loc></url>").join("\n")}
     return `<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+${themeHead}
+<link rel="icon" type="image/svg+xml" href="${root}img/favicon.svg">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(page.description)}">
 <link rel="canonical" href="${escape(url)}">

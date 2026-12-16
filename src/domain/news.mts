@@ -1,5 +1,5 @@
 /** 公告按来源日期展示。核查记录只进核查组，官方索引保留原文标题。 */
-type Announcement = { date: string; text: string; url: string; checked?: boolean };
+type Announcement = { date: string; title?: string; text: string; url: string; checked?: boolean };
 type Selection = { date: string; title: string; url: string };
 type Official = { publishedAt: string; title: string; url: string };
 
@@ -33,7 +33,7 @@ export function timeline<D extends Announcement, C extends Selection, O extends 
         return { kind: 'curated' as const, date: item.date, title: item.title, item, row };
     });
     const announced = manual.filter(row => !attached.has(row)).map(row => ({
-        kind: 'manual' as const, date: row.date, title: row.text.split('。', 1)[0] || row.text, row,
+        kind: 'manual' as const, date: row.date, title: row.title?.trim() || row.text.split('。', 1)[0] || row.text, row,
     }));
     const headlines = official.filter(item => !seen.has(canonicalUrl(item.url))).map(item => ({
         kind: 'official' as const, date: item.publishedAt.slice(0, 10), title: item.title, item,

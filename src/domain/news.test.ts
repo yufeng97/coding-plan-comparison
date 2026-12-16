@@ -5,6 +5,16 @@ const earlier = { date: "2026-12-01", title: "旧精选", url: "https://example.
 const manual = { date: "2026-12-11", text: "正式发布。使用须知。", url: "https://example.org/new" };
 const official = { publishedAt: "2026-12-12T10:00:00Z", title: "官方原题", url: "https://example.org/report" };
 
+test("手工公告的短标题用于首页和时间线，保留全文，同日同源精选仍优先", () => {
+    const row = { ...manual, title: "停用两个旧 ID", summary: "仅影响按量用户。" };
+    const events = timeline([row], [], []);
+    expect(newsPreviews(events, manual.date)).toEqual([{ date: manual.date, title: row.title }]);
+    expect(events[0]).toMatchObject({ kind: "manual", title: row.title, row });
+    expect(timeline([{ ...row, title: " " }], [], [])[0]?.title).toBe("正式发布");
+    const selected = { ...manual, title: "精选标题" };
+    expect(timeline([row], [selected], [])).toMatchObject([{ kind: "curated", title: selected.title, row }]);
+});
+
 test("北京时间跨日也要等到原文发布时刻，保留索引的 UTC 发布日期", () => {
     const row = { ...official, publishedAt: "2026-12-11T19:00:00.000Z" };
     const time = Date.parse("2026-12-12T03:00:00+08:00");

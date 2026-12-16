@@ -182,6 +182,9 @@ interface PlanTokens {
 
 interface DynamicItem {
   date: string;
+  /** 手工公告的短标题与影响摘要。text 始终保留完整公告。 */
+  title?: string;
+  summary?: string;
   text: string;
   source: string;
   url: string;

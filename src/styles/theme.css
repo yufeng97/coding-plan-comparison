@@ -1,6 +1,6 @@
 /* ============================================================
  * Coding Plan 全球比价中心 — 样式
- * 设计语言：暖灰绿表面、松绿主操作 / 炭绿暗色与薄荷绿强调、独立数据系列色
+ * 设计语言：浅蓝灰与深蓝灰表面、靛蓝主操作、青色按量费用、独立数据系列色
  * 双轨字体规范：
  *   --sans：Manrope + 中文无衬线（全站界面、正文、标签、按钮、图表画布）
  *   --mono：IBM Plex Mono + 等宽数字/代码（仅限金额、数值、日期编号与代码日志）
@@ -9,26 +9,26 @@
 
 :root {
   color-scheme: light;
-  --paper: #f3f4ee;
-  --panel: #fdfdf9;
-  --panel-2: #e9eee7;
-  --line: #d6dfd4;
-  --line-strong: #bdcbbf;
+  --paper: #f2f5fc;
+  --panel: #fdfdff;
+  --panel-2: #e8edf8;
+  --line: #d5deef;
+  --line-strong: #b8c6e0;
   /* 输入框、下拉与文本框靠边框识别：与 paper / panel / panel-2 均保持 3:1 以上。 */
-  --control-border: #738276;
-  --ink: #20302a;
-  --text: #33433b;
+  --control-border: #6b7c9b;
+  --ink: #18243f;
+  --text: #2d3a56;
   /* 次要文字在次级表面同样保持可读。 */
-  --muted: #475b50;
-  --faint: #53665a;
-  --brand: #bad4c4;
-  --brand-ink: #254439;
-  --brand-soft: #dfece2;
-  --brand-button: #355f52;
+  --muted: #445572;
+  --faint: #50607c;
+  --brand: #b5c8fb;
+  --brand-ink: #203a89;
+  --brand-soft: #e0e8ff;
+  --brand-button: #3454bc;
   --on-brand-button: #ffffff;
   --selected-button-ink: var(--brand-ink);
   --selected-button-bg: var(--brand-soft);
-  --brand-button-hover: #294d42;
+  --brand-button-hover: #253f9d;
   --cat-official: #3b639c;
   --cat-official-soft: #e8eef6;
   --cat-tool: #1f7063;
@@ -57,8 +57,8 @@
   --chart-cn: #0d7a5c;
   --chart-official: var(--green);
   --chart-estimate: var(--gold);
-  --bill-api: #566e8b;
-  --card-main: #49745f;
+  --bill-api: #087772;
+  --card-main: var(--brand-button);
   --card-daily: #b46924;
   --card-upgrade: #4361a8;
   --card-reference: #8a5682;
@@ -76,22 +76,22 @@
   --bench-meta: #944b71;
   --bench-mistral: #8f6c42;
   --bench-other: #68737a;
-  --accent: #335e4e;
-  --accent-2: #416e5b;
-  --hover: rgba(32, 48, 42, .045);
+  --accent: #294aa9;
+  --accent-2: #375ab2;
+  --hover: rgba(24, 36, 63, .045);
   --chip-bg: transparent;
-  --chip-hover-border: rgba(32, 48, 42, .38);
-  --badge-bg: rgba(32, 48, 42, .04);
-  --region-bg: rgba(32, 48, 42, .04);
-  --row-border: #e5ebe3;
-  --row-hover: #f0f4ed;
-  --surface: rgba(32, 48, 42, .022);
-  --code-bg: #e9eee6;
-  --ver-na-bg: #e9eee6;
-  --topbar-bg: rgba(253, 253, 249, .94);
-  --shadow-card: 0 1px 2px rgba(29, 43, 35, .04), 0 1px 3px rgba(29, 43, 35, .02);
-  --shadow-hover: 0 4px 12px rgba(29, 43, 35, .06), 0 1px 3px rgba(29, 43, 35, .04);
-  --shadow-float: 0 10px 28px rgba(29, 43, 35, .12), 0 2px 6px rgba(29, 43, 35, .06);
+  --chip-hover-border: rgba(24, 36, 63, .38);
+  --badge-bg: rgba(24, 36, 63, .04);
+  --region-bg: rgba(24, 36, 63, .04);
+  --row-border: #e3e8f4;
+  --row-hover: #eff3fe;
+  --surface: rgba(24, 36, 63, .022);
+  --code-bg: var(--panel-2);
+  --ver-na-bg: var(--panel-2);
+  --topbar-bg: rgba(253, 253, 255, .94);
+  --shadow-card: 0 1px 2px rgba(24, 36, 63, .04), 0 1px 3px rgba(24, 36, 63, .02);
+  --shadow-hover: 0 4px 12px rgba(24, 36, 63, .06), 0 1px 3px rgba(24, 36, 63, .04);
+  --shadow-float: 0 10px 28px rgba(24, 36, 63, .12), 0 2px 6px rgba(24, 36, 63, .06);
   --radius-l: 16px;
   --radius: 10px;
   --radius-s: 8px;
@@ -102,24 +102,24 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #151c18;
-  --panel: #1c241f;
-  --panel-2: #252f28;
-  --line: #354038;
-  --line-strong: #4a584e;
-  --control-border: #849287;
-  --ink: #eaf0e9;
-  --text: #dce5dc;
-  --muted: #b5c2b7;
-  --faint: #a2b0a4;
-  --brand: #a4cbb9;
-  --brand-ink: #172c23;
-  --brand-soft: #2c4236;
-  --brand-button: #a4cbb9;
+  --paper: #121828;
+  --panel: #1a2134;
+  --panel-2: #242e46;
+  --line: #343f5c;
+  --line-strong: #495979;
+  --control-border: #8194b9;
+  --ink: #ecf1ff;
+  --text: #d8e2f7;
+  --muted: #b3c0de;
+  --faint: #a0afcf;
+  --brand: #a7beff;
+  --brand-ink: #122657;
+  --brand-soft: #283961;
+  --brand-button: #a7beff;
   --on-brand-button: var(--brand-ink);
   --selected-button-ink: var(--brand-button-hover);
   --selected-button-bg: var(--brand-soft);
-  --brand-button-hover: #bcdbcc;
+  --brand-button-hover: #c6d6ff;
   --cat-official: #8ba1ff;
   --cat-official-soft: rgba(139, 161, 255, .13);
   --cat-tool: #2fd4bd;
@@ -146,8 +146,7 @@ html[data-theme="dark"] {
   --chart-cn: #34d399;
   --chart-official: var(--green);
   --chart-estimate: var(--gold);
-  --bill-api: #9cb7d9;
-  --card-main: #2fd4bd;
+  --bill-api: #60d3c3;
   --card-daily: #e6b85c;
   --card-upgrade: #8ba1ff;
   --card-reference: #f472b6;
@@ -165,19 +164,19 @@ html[data-theme="dark"] {
   --bench-meta: #e89ec8;
   --bench-mistral: #d3ad86;
   --bench-other: #b7bbb3;
-  --accent: #b4d6c6;
-  --accent-2: #c4e1d2;
-  --hover: rgba(234, 240, 233, .05);
+  --accent: #b5cbff;
+  --accent-2: #c6d6ff;
+  --hover: rgba(236, 241, 255, .05);
   --chip-bg: transparent;
-  --chip-hover-border: rgba(234, 240, 233, .38);
-  --badge-bg: rgba(234, 240, 233, .05);
-  --region-bg: rgba(234, 240, 233, .05);
-  --row-border: rgba(234, 240, 233, .07);
-  --row-hover: rgba(234, 240, 233, .035);
-  --surface: rgba(234, 240, 233, .025);
-  --code-bg: rgba(234, 240, 233, .07);
-  --ver-na-bg: rgba(234, 240, 233, .06);
-  --topbar-bg: rgba(28, 36, 31, .94);
+  --chip-hover-border: rgba(236, 241, 255, .38);
+  --badge-bg: rgba(236, 241, 255, .05);
+  --region-bg: rgba(236, 241, 255, .05);
+  --row-border: rgba(236, 241, 255, .07);
+  --row-hover: rgba(236, 241, 255, .035);
+  --surface: rgba(236, 241, 255, .025);
+  --code-bg: rgba(236, 241, 255, .07);
+  --ver-na-bg: rgba(236, 241, 255, .06);
+  --topbar-bg: rgba(26, 33, 52, .94);
   --shadow-card: none;
   --shadow-hover: 0 6px 18px rgba(0, 0, 0, .28);
   --shadow-float: 0 12px 32px rgba(0, 0, 0, .45);
