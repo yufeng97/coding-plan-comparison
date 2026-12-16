@@ -33,7 +33,7 @@ test("共用模型名的版本枚举和区间参与可用套餐及能力匹配",
     expect(legacy.publicModelIncluded(plan, "Claude Sonnet 4.6")).toBe(false);
     expect(legacy.publicModelIncluded(plan, "GPT-5.4 nano")).toBe(false);
   }
-  expect(plus.note).toContain("GPT-5.4 nano 仅在 Codex 的 VS Code 扩展开放");
+  expect(plus.note).toContain("GPT-5.4 nano 仅限 Pro+ 的 Codex VS Code 扩展，Copilot Chat 无资格");
   expect(legacy.publicModelPlans("claude-opus-5").map((plan) => plan.id)).not.toContain(plus.id);
   expect(legacy.publicModelPlans("claude-sonnet-5").map((plan) => plan.id)).toContain(pro.id);
 });
