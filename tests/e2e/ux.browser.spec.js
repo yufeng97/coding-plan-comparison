@@ -377,7 +377,9 @@ test("评测套餐链接按永久ID打开付费与免费权益，关闭后返回
   await page.goto("/#benchmarks");
   await expect(page.locator("#publicBenchmarkBody tr").first()).toBeVisible();
   await page.locator("#publicBenchmarkMode").selectOption("all");
-  const freeId = catalog.PLANS.find((p) => p.vendor.includes("GitHub") && p.priceM === 0).id;
+  // Freebuff 公布可访问的精确型号，Copilot Free 只公开自动选择资格。
+  const freeId = "plan-0225";
+  expect(catalog.isFreeCodingEntry(catalog.findPlanReference(freeId))).toBe(true);
   for (const id of ["plan-0075", freeId]) {
     const plan = catalog.findPlanReference(id);
     const link = await benchmarkPlanLink(page, id);
