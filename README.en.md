@@ -11,6 +11,8 @@ The fixed navigation covers five tasks: 「怎么选」 (Choose a plan), 「价�
 
 Every price shows its official-site check date and source. For international plans, the site states mainland China availability only when the vendor has said so officially, for example when mainland China is outside the supported regions. Plans without an official statement are marked 「未核实」 (unverified).
 
+Enter a monthly budget in 「怎么选」 and select 「对比推荐」 to compare payments, benefits and restrictions side by side. The calculator shows the break-even point for a subscription and API usage of the same model when prices are available.
+
 Use the search icon to look up a specific model version, tool, vendor or plan. Plan pages show recorded price and entitlement changes. The subscriptions page tracks actual payments, estimates the effect of dropping selected subscriptions and exports renewal reminders. Records stay in the current browser and site. Export a private JSON backup before switching between the main site and the mirror.
 
 ## Documentation
