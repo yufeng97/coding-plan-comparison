@@ -1,5 +1,7 @@
 import "./styles/guides.css";
+import { watchSiteVersion } from "@browser/site-update";
 
+watchSiteVersion();
 document.documentElement.classList.remove("js-pending", "has-query");
 const search = document.querySelector<HTMLInputElement>("#guideQuery");
 if (search) {

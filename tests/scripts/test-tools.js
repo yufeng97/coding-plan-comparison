@@ -13,7 +13,7 @@ async function fixture(fn) {
   const temporaryRoot = realTempRoot();
   const root = fs.mkdtempSync(path.join(temporaryRoot, "coding-plan-tools-test-"));
   const write = (rel, content) => { const file = path.join(root, rel); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content); };
-  write("index.html", '<link rel="stylesheet" href="src/assets/fonts/fonts.css"><script src="js/extra.js"></script>');
+  write("index.html", '<head><link rel="stylesheet" href="src/assets/fonts/fonts.css"><script src="js/extra.js"></script></head>');
   write("src/assets/fonts/fonts.css", '@font-face {src:url("gf-0.woff2")}');
   write("src/assets/fonts/gf-0.woff2", "wOF2old0");
   write("js/extra.js", '"use strict";');
@@ -69,6 +69,33 @@ async function main() {
     assert.ok(budget);
     const bytes = Object.values(scripts).reduce((sum, code) => sum + brotliCompressSync(code).length, 0);
     assert.equal(budget.kib, bytes / 1024);
+  }));
+  await test("主站与专题共用发布版本，重复构建保持版本，页面或脚本变化时更新", () => fixture(async (root, write) => {
+    async function buildVersion(title) {
+      const site = await stageSite(root, { build: async (out, from) => {
+        await fakeBuild(out, from);
+        const dir = path.join(out, "budget/100");
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "index.html"), "<head><title>" + title + "</title></head>");
+      } });
+      const read = file => fs.readFileSync(path.join(site.directory, file), "utf8");
+      assert.ok(site.files.includes("version.json"));
+      const { version } = JSON.parse(read("version.json"));
+      assert.match(version, /^[a-f0-9]{64}$/);
+      for (const file of ["index.html", "budget/100/index.html"]) {
+        const meta = read(file).match(/<meta name="site-version" content="([^"]+)" data-url="([^"]+)">/);
+        assert.equal(meta?.[1], version);
+        assert.equal(new URL(meta[2], "https://example.org/repo/" + file).pathname, "/repo/version.json");
+      }
+      return version;
+    }
+    const before = await buildVersion("原专题");
+    write("scripts/private.js", "修改未发布文件");
+    assert.equal(await buildVersion("原专题"), before);
+    const edited = await buildVersion("新专题");
+    assert.notEqual(edited, before);
+    write("js/extra.js", "/* changed */");
+    assert.notEqual(await buildVersion("新专题"), edited);
   }));
   await test("RSS、分享图与分厂商订阅随站发布，隐藏文件与白名单外的构建产物被拒绝", () => fixture(async (root, write) => {
     write("data/generated/changes.xml", '<rss version="2.0"><channel><title>Changes</title></channel></rss>');

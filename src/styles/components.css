@@ -161,13 +161,26 @@ html[data-theme="dark"] .method-box summary:hover { color: var(--brand); }
 .table-feedback:empty { display: none; }
 
 /* 不在触发点附近的操作结果（如底部对比条里的加入、移出与清空）用浮动提示，读屏经 role=status 获知。 */
-.toast {
+.toast, .site-update {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 170;
   max-width: min(92vw, 520px); padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 10px;
   background: var(--panel); color: var(--text); font-size: 12.5px; box-shadow: var(--shadow-float);
 }
 .toast:empty { display: none; }
-.has-compare .toast { bottom: 84px; }
+.has-compare :is(.toast, .site-update) { bottom: 84px; }
+
+/* 更新提示持续保留，临时操作反馈显示在它上方。 */
+.site-update {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+  width: max-content; padding: 9px 10px 9px 16px; border-radius: var(--radius-l);
+  font-size: 14px; color: var(--ink);
+}
+.site-update strong { margin-right: 6px; }
+.site-update .refresh-site, .site-update .refresh-site:hover {
+  background: var(--brand-button); color: var(--on-brand-button); border-color: transparent; font-weight: 700;
+}
+.site-update .refresh-site:hover { background: var(--brand-button-hover); }
+body:has(.site-update) .toast { margin-bottom: 72px; }
 
 /* 控件分组：工具栏按「筛选 / 视图与排序 / 导出」成组换行，不再在组内随意折断。 */
 .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }

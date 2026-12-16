@@ -5,6 +5,7 @@ import { initialSections } from './sections/deferred-sections';
 import { refreshPalette } from '@browser/charts/host';
 import { capturePrerenderState, restorePrerenderInputs, restorePrerenderState } from '@browser/prerender-handoff';
 import { applyUrlState } from '@browser/url-state';
+import { watchSiteVersion } from '@browser/site-update';
 import { loadFollowState } from '@app/optional-views';
 import { startApplication } from '@app/startup';
 
@@ -20,6 +21,7 @@ async function start() {
     restorePrerenderState(handoff);
     startApplication();
     restorePrerenderInputs(handoff);
+    watchSiteVersion();
 }
 
 window.codingPlanStarting = true;
