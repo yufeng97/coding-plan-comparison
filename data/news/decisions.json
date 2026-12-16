@@ -2,6 +2,1305 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "e86aae62215a24bc76a7862cd15a735f9bd214f565c5b86e64468bb6043a84b7",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "contentHash": "7bd864095129822dd225b1a436e5d0e96f1810fe108cacc6800c36be75034902",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "研究博文，讨论程序分析，不改变编程订阅、模型资格或 Agent 产品。"
+    },
+    {
+      "id": "d479c9a88cf521215d7ca1567778c02e66530929d0e4325af4877df22f5d3eb7",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "contentHash": "2e7e7ed99ac3104f2ea1fdc075a1812733bd2f5bbd04b66a3946fc57c0bbf9eb",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "科研应用宣传，不是 Gemini 编程模型或套餐的新发布。"
+    },
+    {
+      "id": "02fd53cd50909177d984571ce910093095dcead295020f8ccedba9f38dbadf0d",
+      "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+      "contentHash": "34eb02ef75eabef2cda677ca93c6e74ca901cf3a5e27514967c8117dfdc88fdf",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-12-15-copilot-agent-merge-cloud",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2c869848a53dcf22a1ea2df0a6c24343642958af4c85139d81a32067a4381602",
+      "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/",
+      "contentHash": "583cfb8b28e02d92c30356f34e7cb9a3aade5c9a01c21938c0b334e776fd681c",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-12-15-copilot-automations-sharing",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "4e8d7ac29fe69b03c9dcc68b0be44b51fb9700b8a8bc000be8e2aa223bf27a5c",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "contentHash": "beb2a64338b11af3ffacb6d0ec9bd213364c3cb504b80d0c8038557780f66ccd",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "客户案例，不改变 Codex 或 ChatGPT 订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "8613b98d30c20058ed6a42d168c33a0fcff9968ef4f6730cbe8aed5d9a1a6ec5",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "contentHash": "2b7ae840e9b713fe51ae256b826b51e3f5a247b9ad954cb0049ce43a0f2b2e0f",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "安全事件通报，不涉及 Claude 编程订阅、额度或模型下线。"
+    },
+    {
+      "id": "db0dc8bb8f48915592025c28c6e31197ea47fc5450a04575c2b0304c9ec3c30e",
+      "url": "https://openai.com/index/meet-skydive",
+      "contentHash": "c647547769ebab731f2a963d97ae4e717dd45e8a10ac932d72c58534bbe06a31",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "同一篇 Skydive 公告已写入 12 月 14 日正式动态。候选链接与动态只差尾部斜杠，不重复收录，也不改套餐数据。"
+    },
+    {
+      "id": "e81222d1930030d56abfa0c16857c0f4533a922cfd8b569c89adb186a4e8ebd5",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "contentHash": "1efe7d6c32589c71e93e3065af3b3a7758e0ce29b0e9e71f39f4e42964760eb9",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "客户案例，不改变编程订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "bcd3a34d6a749728fb6eeb4c39dcd39c9b5c13d55711f6f6a4cd9828b4be47a1",
+      "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
+      "contentHash": "9f1f20f85f11b11dfa788072c6ea8a2bfee0505d738a5ae8b54ac7722ea182d3",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-12-10-github-desktop-4-copilot-commits",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "cb97825bf01ead3857b74187d5bb453b1adf977e821556b7f467cfbc934a732d",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "contentHash": "ac6a7e5be4ad7ffe61c44e0b07b707ed66392ac657f1aaf45f6b616a8dc41921",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "语音转写模型，不是编程订阅或编程主力模型的发布。"
+    },
+    {
+      "id": "4009cd96dd72937025034d39b617c46eaeb7f660099f62532cbcb24464ecd96f",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "contentHash": "7bf63aa184bb61ba5fff80151a74329b4f58b59b0d2b768174260c7f131f34cb",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "科研博文，不改变编程订阅或编程模型资格。"
+    },
+    {
+      "id": "44c0612fc059f8898bc887af684e006f6f4aca2aa6d1e9607f766fb267bbcbe3",
+      "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+      "contentHash": "5a933bef1caf79342e7d778e174483e5a124acfccf05c8bb32bea5ccc2648c4d",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-12-09-copilot-app-office-preview",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "1771dc92518d00fe5cb43ab3fd5595a3046c87f00f10ff73529ed37275452b0c",
+      "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+      "contentHash": "c4b988b57dbd0336a1862a2c906fc606cfac845c3749de810596ff9358b94161",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "仓库级审查评论严重程度筛选已正式可用，不改变各档价格、额度或谁可以使用代码审查。"
+    },
+    {
+      "id": "9aaa3714ce73d7126d38cbb6fd0357227840ca3e19df23203b05498194216ec6",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "contentHash": "70fc3693cca4b1fcd3e7e5a8ce587ccabf928831b4df41688a78c337e096e2fc",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "安全合作公告，不涉及编程订阅或编程模型。"
+    },
+    {
+      "id": "697bdb4187ed92c1959664ef4fdf3e980b1648f77f735d4f4894af66e1a21035",
+      "url": "https://qwen.ai/blog?id=qwen-svg",
+      "contentHash": "960c044dfa4cc2e5eab8bb065bc4518715bf7c5b4c6fb6003ced47f032c6064b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "代码表示的多模态研究，不是编程套餐或编程模型上架。"
+    },
+    {
+      "id": "d07834eb3d561c9210d3e3314faa5df7893738c66f1541e095ef4fcc465a8bfc",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "contentHash": "4bb8b1e734d8b554b6697e3ce4b241b67f4d5e2dd1c55eccb1e315f1edf12a88",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "能耗说明，不改变编程订阅的价格或额度。"
+    },
+    {
+      "id": "ed1489c8631c87b39cf4db2212ec22c0b90e2f6ca25a83a8e9bc7de3c28bb50a",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "contentHash": "2bad4b79f889f6e4a344b960c670cc5e57222b8fa1ac06b39df272d04471f48f",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "安全响应博文，不改变编程订阅或模型资格。"
+    },
+    {
+      "id": "6e720a665ec56d087e1ee86924c5959bb16e8bee84b3fa1eca18044464737fa5",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "contentHash": "a34d94436930a5a73e95c92409c745657b673f9fbb28c3f234f151792225e498",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "客户案例，不改变 Codex 订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "9d9823e93f22dcd61429d201f04c2608fbd34daff3296a2ba580357cd9a4a51c",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "contentHash": "7d169f961bb3499b9bee5ef6c62e9299e64c9f927ee3df66f4e43c53e9eb09fa",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "机构合作公告，没有面向公众的编程套餐调价或模型资格变化。"
+    },
+    {
+      "id": "1b92951f070fce50de356c7f6ef0aa49f9b7f8a3cf5e6d8ba272c4c240aa9db9",
+      "url": "https://blog.github.com/changelog/2026-12-07-github-copilot-in-visual-studio-november-update-2/",
+      "contentHash": "362a7814925b5480935fcb6d09325e693b1a5463a737e44d42d059f1929c48f7",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-12-07-copilot-visual-studio-november",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "ec91f2dd3ed1c7a4556183501b02608134a72cf2827264ff0de57a6ff08c8935",
+      "url": "https://www.minimax.io/blog/mflashkv-open",
+      "contentHash": "ada4e0deb57cbe8683d1c13f0997af4aa7358d9f2baa2e326d3c7f58a53a1249",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "KV 缓存存储研究，不改变 M Plan 的模型名单、价格或额度。"
+    },
+    {
+      "id": "c56678d58b5fbbb51e27215ceaf7cbd17a6644a9712539d89a8214be9d8fe4d9",
+      "url": "https://www.minimax.io/blog/finance-last-exam",
+      "contentHash": "4a19538ec1f7ffbcd4e9d3bd7defaf5cb9b50b93eeee6223c374d76eba62962c",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "金融考试研究，不是编程模型发布或 M Plan 调整。"
+    },
+    {
+      "id": "7f08f357c5049ee74ec785fc00ac1daee3ded58658431eb2c17a422122097f69",
+      "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+      "contentHash": "846f9a9d7660cc2b7b4f71a83e6cbc19cda23f0b5bde5263fb8f068339deb1fd",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "用量报表 API 增加按用户的 PR 计数字段，不改变套餐价格、额度或计费。"
+    },
+    {
+      "id": "ed6a9f1f59f67f23ac393f778bb276a301d8008966b7dcd1702b74bb30a3a750",
+      "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+      "contentHash": "6522a0147740024c89c8939480a46f1aa03b1507bbc80298075879e5cc48378b",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。属于编程工具更新，公告没有改写价格或额度。",
+      "curatedId": "2026-12-04-copilot-vscode-november",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "7dd96501f27b5a89d487bc23625d8032c3ca97f6a2d1010c2025a0a30e791721",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "contentHash": "0a0811024eda404846dce32c83c5aef8c7ff091490788bc34ba6139d3d2a62e4",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "公共部门合作，不改变面向开发者的编程订阅。"
+    },
+    {
+      "id": "59fa74f89a605db10b0798fbac5a4d94bbef3b3116521e1f0e47eb29d7721a5d",
+      "url": "https://www.minimax.io/blog/forge-v2",
+      "contentHash": "42a6d7cbccddac4acd103c320e7091e0c9473f545c58cbaa7b4320db5a2f129f",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "训练系统研究，不是 M4 或 M Plan 的产品与价格更新。"
+    },
+    {
+      "id": "6a70b5a86725f9c6f13214c582867b5114d60bd1d071de608a2dedd3f801d977",
+      "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "contentHash": "ffcb514657473450205b7ce35d04f927e3f3a3b2b19642e7ca14cd400ee7c93d",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-12-03-copilot-s2s-auth-ga",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "d5586bff1aad9fb6a4c5d0d16e50023b287288b574960f74080928f13381a3b8",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "contentHash": "58b5f4d61f99a2511c3c2c26d7fe6e507ad51f58d71c11e843112874b105c862",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "客户案例，不改变编程订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "3a8c722919c513c8a9b4c0f4bd65f34bffd1bcc5ccb3cb6de9c1bf29c52fdac5",
+      "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+      "contentHash": "1dc53c116e537ab413df6fc9e96a715b4abea345e49d70d94363422fe7bd9232",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-12-03-copilot-connectors-preview",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "5594ecef1d45da41fe2365efc00624315b654b61a6b0463f3e34d1918b63b199",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "contentHash": "bcd64c2d226b247d79ac2ac05eaf29bff003bffd805906a464eb7059d0820f6d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "车辆碰撞物理模型的早期预览，权重计划 2027 年 1 月开放，不是编程模型或编程订阅。"
+    },
+    {
+      "id": "ce1a43a852ca2d4f753284cea2c7abc3fdeca47d4509aaabf768795dcd6c3a24",
+      "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "contentHash": "704421f417c6e8f71ab264973c3778ef2952387ad35789f46c2d0432d17b0f32",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "用量接口新增分模型原始 token 计数，公告写明不含价格或折扣调整，也不改变 AI credits。"
+    },
+    {
+      "id": "430f1452d0cb97f8e0f74692634d21669cfcf75d83efc8439eae1961f51bffa3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/",
+      "contentHash": "d83581c4a58675b88940fede21f4ecd306caa3e23fc38ef0892a9054a535e68e",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "开发者作品展示，不是 Gemini 模型或套餐的新发布。"
+    },
+    {
+      "id": "1e64b36b869d8d72f4a236f7fb42e5a23aafe91926bf8e687db3eee8e069fa2d",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "contentHash": "29ee341a60383a23ae53f22d4aa13271cd8a17625165844e4d03e03c4297bdd7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "产品合作公告，不改变编程订阅价格或模型资格。"
+    },
+    {
+      "id": "b0b0d8a03e09294cc39e6c1f7c5ee04a7579bbad3131b10ecbdb5ce99a6814ed",
+      "url": "https://openai.com/business/customer-stories/momentic",
+      "contentHash": "b0cb17bca23773f9d186990741004203d00d1d0bb37f5da1a74b489a189bc874",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "客户案例，不改变编程订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "02aec8b53abe4b2322f6e84cf3beb16ab4a8484d81fea958fd4b652c70698d3b",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "contentHash": "57a41acbfd22414f50758d10f36a233fc28541135e0dfae29c3f8b3faed2c9cd",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "ChatGPT 功能推广，不是编程模型或编程订阅调整。"
+    },
+    {
+      "id": "9692ca2049f59ddcffc29eeb5fa3fcc75428c6d2bcd7f8733ccf87f37aab6ef3",
+      "url": "https://autoclaw.z.ai/en/blog/model/fdbcf670-a0a2-4aed-8e9b-7f1ccca63027/",
+      "contentHash": "bf0d2a50e9f21a31397b9eeeff64fae7438ebe68bcd2f242437ad9b7cdf3548b",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "11 月 23 日固定链接仍写 GLM Coding Plan 的 V2、V3 与 Team 在 AutoClaw 使用 GLM-5.4 获得 1.5 倍用量。同日事件的规范链接已于 12 月 3 日改写，两处口径一并留给巡检。",
+      "curatedId": "2026-11-23-glm-5-4-autoclaw-quota",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
+      "url": "https://openai.com/index/retell-ai",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "客户案例修订，不改变编程订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "6a814e8212e2637904abe7f959967d16697ce09fdbb80fea955d3671946cd669",
+      "url": "https://antigravity.google/docs/plans/",
+      "contentHash": "978f714538ed71ba3f909ab56bc2fc366fd0034e9088d645682f4b7a8976aabd",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开订阅页，可见按 Google AI Ultra、付费 Pro、试用和 Free/Plus 区分的额度与模型范围，以及自备 Gemini API key 的说明。页面没有本次修订的发布日期，不把额度写成已核实权益。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "65d3a3117f935ac35735b1eef78f6ad75947434dba24be08f4f154572fbe6cae",
+      "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/",
+      "contentHash": "fb38e0f14a6c156a09599e8caa6a3bfef3185a121c82df750120abe4ba12cfb8",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "训练性能博文，且候选没有发布日期，不是编程订阅变更。"
+    },
+    {
+      "id": "9bca364c7af67566fa6ce547df9b08880d7142b9348eedf500b554e6160af12d",
+      "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
+      "contentHash": "af5d4e3302fdf33732afe71ce9bcdba3960fccf89ad287d5aa006dd4945f25ca",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "通用智能体运行时博文，且候选没有发布日期，不是编程订阅或编程 Agent 套餐更新。"
+    },
+    {
+      "id": "ed61a35fb51a9b47eeb642fd555f945bae42b24b29cc9a2382c7d8888cd06adf",
+      "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+      "contentHash": "f7183ac98b281afdf2529c27a11f559fc5dd08aa9e019ee292aa1cee2d91d1b7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "评测方法博文，且候选没有发布日期，不是编程订阅变更。"
+    },
+    {
+      "id": "9ca977638a0f3d3cdcb37c5e18c596c4c7f7c08465e60f427112b98207730fca",
+      "url": "https://docs.bigmodel.cn/cn/coding-plan/overview.md",
+      "contentHash": "9dcce86cf8390f5d89f7d99dcceed9d43b6b5163fc5014bc97fe35588a1bd897",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开套餐概览，可见 Lite、Pro、Max 的积分与抵扣系数，以及 11 月 24 日至 12 月 24 日 GLM-5.3-Flash 按原系数五折结算的活动。页面没有本次修订日期，价格和活动交巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "contentHash": "e97fb6098df41c061d52c5b5eeefbed78721e7b5a669498038bb3947608d52db",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开概览，页脚最近更新时间为 2026-12-15 23:54:56，但没有逐条变更说明。1214 抵扣已有精选。正文把 kimi-k3 即将下线与 1M 上下文写在同一句，暂不当作已核实退役。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "425d99d13e69bc3faff84a6361179ba1aedb39f7299e0c79c2e5feac714373cb",
+      "url": "https://grok.com/pricing",
+      "contentHash": "734ff89d4705fc4692ab894968a06d5693dfe598cddd10fead62d5b249409908",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开定价页，可见多档月费、相对 Plus 的用量倍数，以及 Grok Build 第三方模型另行计费。页面没有发布日期，不把这些数字写成已核实调价。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "bdf75a42684be4bb6e71cbd28df925a562e614372b5cf0a59374b626703bc7c5",
+      "url": "https://grok.com/product/build/changelog",
+      "contentHash": "3e80468e59f1475bde3d0e400721ab7d274ff934329f731abeb4bb56c1ca53b9",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-11-30-grok-build-2-0-5",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "3172abaa2318745b67d29b0d53ebc8d271827c3e94f86c0e09d403947f27d1b4",
+      "url": "https://platform.minimax.cn/docs/m-plan/intro.md",
+      "contentHash": "7ef0c6c278ffa1ae5bfda533bdb9e7e6b419afc4cc9b94041bffdb19b6cd6169",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开 M Plan 概览，四档语言模型列出 M4、M3.1 Flash 和 DeepSeek V4.1 Flash，未列出 M4-Highspeed。页面没有修订日期。DeepSeek 接入已有 12 月 13 日精选，额度交巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "b3ad20d0c3eec8b28172a9ef90dcf111be5e61a144bad707985ec5ee2d70dbad",
+      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+      "contentHash": "d3a994bb1df64f57fee92c03e74235445403cec3a7352717a763521e4e624cf0",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
+      "curatedId": "2026-12-15-qianwen-token-plan-flash-1214",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
+      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+      "contentHash": "b85677a22f2a85f92bfacbaece9826f98b5784d3572955d4a74e9b6aa7a6784a",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开计费页，可见 Plus、Pro、Max 的月费与 Credit、高峰双倍扣减，以及 11 月 20 日前 Mini 和旧 Max 的存量规则。没有 12 月的新发布日期，价格交巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "02c949b5806b7a38512a8ff241252818b8ac5f219f406dab41461e21cc402fe5",
+      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
+      "contentHash": "145c580d0c08ede6427577177bac7920745450ed66ee67b115b4c6be47a4bbb2",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "已核对官方原文和发布日期。属于编程工具更新，公告没有改写价格或额度。",
+      "curatedId": "2026-12-10-kimi-code-v17-v210",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "5fb97db270d77f3ba66237ea2d51bad41a80deec9a48a888f2707f333a5d9d33",
+      "url": "https://github.com/voracompute/agent-token-traces",
+      "contentHash": "d49726aab056061387ceb2005df999765329bdd9434f490acd0d096e123cd656",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "0805868349d608d9c46dff0d5f2190d50dc5b80165312aa06b9b848fcb5a92f0",
+      "url": "https://www.infoq.cn/article/SwNNoNWJYP9vhbD8xSyW",
+      "contentHash": "a96197459db4e14b8e246a484e0c734e5fd26abeb307fd2a5ce7ae017898c656",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "f17d0ce2735e63d6422b97ce4636e08bf2d1f58e7e923549ce288d12fd38b9a2",
+      "url": "https://swfactory.org/",
+      "contentHash": "e002fd6671b359bbdf4fca7e9922074b83277ced4c3058f00981e2b0ee9274ea",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "ede1274150505a48b7d0b5e7160240681d3180220b0f9c2bf4a7f98c4f238cb2",
+      "url": "https://gremlins.dev/0.9/usage/agents/",
+      "contentHash": "5c4ca63f8295d9c6009995693435549180a759577bae398b1d1ebe2cdec38494",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "559a75b550a06a37e575b4d4b002ffc397e326f3364463aad006a36fd5912d6f",
+      "url": "https://www.oschina.net/news/504304/apple-intelligence-available-to-users-in-china",
+      "contentHash": "96deb46835452ab74aaf4a5eff5535775ff60f586b8fe2cf3bb8ade70c564212",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "82d4745be293fb5e3e0e00ab8cf4db4009b7cf8032bf5f8accc895e95adbc387",
+      "url": "https://www.oschina.net/news/504295",
+      "contentHash": "9db50a697b086412726b4b0718760ca5a36fb03605eb760a89a9921e85433321",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "3108b605251d7a174c7b23159b0b1a7cd1022a96191c70ab6109b118a7cf85ed",
+      "url": "https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh",
+      "contentHash": "fab8579e108f05c16347ae1e3cbcc3dc4bd85f3910dbbd367afc7d63cab8dff7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "c24d796d4c5bbfadf0e0ce83b2449954a535512837709986132fd805a74ce2a6",
+      "url": "https://github.com/sarthwa8/penny",
+      "contentHash": "729708a12d6151df1f62732c04aa84036e5f0191b43ad5ac4182e8c7de45e30a",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "34d8fee9c3c98a3c1486804388f632e6eb9146571080fb505b99710e81b99ed8",
+      "url": "https://www.oschina.net/news/504286",
+      "contentHash": "5db5577bc01fa98481c7e45badb9ce6d84368e5cff3c304bb34d99799a3337ad",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "facdb5cbef6fd24cc0fb273e23e0fe279c21c38185c671aeefb3a2fc52f99df6",
+      "url": "https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available",
+      "contentHash": "a3d273af14e9039b05d5713d0a715035cd5d7ff84933207448209b9085094c81",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "750d0a420b996f846109dc5f7c0096b9948f113298aa182434b3d406ea03ebdc",
+      "url": "https://www.oschina.net/news/504278",
+      "contentHash": "6ed0133f53ec62988e5e11237747ec82e083d7338c228a7171a9136a3af8e106",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "8a41c12a333dd6b4cb263323bc3f83cda4aa02dae2a3942d39911dbd95afea82",
+      "url": "https://www.oschina.net/news/504277/openai-gpt-6-3-astra",
+      "contentHash": "bfcb8addfa685e1922bc07cfe5098e5d2320f333515a85536af3109fd491a55c",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "开源中国转述 GPT-6.3 Astra。正式公告已在动态中，不用媒体链接重复收录。"
+    },
+    {
+      "id": "58516de07c238e47fee02eaaaea51bbbe11ed1631d35d4b5020b8c7c2335bf89",
+      "url": "https://sspai.com/post/120643",
+      "contentHash": "baa6c7f94c1a3cf47298b8bcfc365161180c86d23b4d0b3c2bf0bc371ff84e31",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "c72aa8890104d0f8a3d83681e76564c2b3969cb3cb71b066a3da64cb97413265",
+      "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
+      "contentHash": "50b86389c9b9f79fae5810f07f59c50232f531c2ff6bbcc239f40fc033431906",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "cb57025e3e50e9dfc2572ff271d910ea87250e9d39ff58c59d05541c5bfd493d",
+      "url": "https://www.infoq.cn/article/ZES8LizghMsKKrd3RfF0",
+      "contentHash": "9b168f2c10c63531220042d5833e6830c3b49ad74353c66a30248516f0924b08",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "ab32577ae8ed8a30b9500861932b8027f7330783652a6f41926b0dec328fc268",
+      "url": "https://arxiv.org/abs/2612.05657",
+      "contentHash": "473f32a122ddb500138f980048288a2125df5cd815ed059c46b0c89492e39b05",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "aeea31f7ca2a29a841915efc13e1ccfb07f08c5d7a7d41f470799c50c01f9e5b",
+      "url": "https://github.com/NemesisHubris/owl",
+      "contentHash": "dd9d6ffe5a8681ca5d47dbeb151281dceec3b246762f957b5cb56f47f738f389",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "e7b295a0c6a335422c472e2102a84a9b4751acdc6e0bbafd441d5c4d04c760fd",
+      "url": "https://www.oschina.net/news/504242",
+      "contentHash": "32a60e141c96c637995664ef91afb59cd4cde530fc803b94171477bc2c365039",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "f8473c0bd71cf6737d0d972b8acda140651b40ca985c81d6037bb360a9fa75e8",
+      "url": "https://github.com/Inas1234/proneia",
+      "contentHash": "ef0de01da797729c578d25ccc999e3024ea9d7618ef16e99004c116f7bd69486",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "d941a8bfaf5287d2e824d3a369b305d844607194f373bc72f7a55f4f0f5a2dd0",
+      "url": "https://www.infoq.cn/article/PdR8vDsy5Y5CFo6zMa53",
+      "contentHash": "b6ff3742815ccb0b4ccb8dc1ca7dc04eaaa00ec9afb9839ca4b503a259ff1058",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "c8565d3a612a24955b23a9017d07e7cab513f14628a779de1fdd8c29afe9d73e",
+      "url": "https://github.com/pandra-io/pandra/",
+      "contentHash": "888cb3fa216c122fc443f67b065f065e913b2a2007e75914dfba23e30994dd50",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "d67b50c6c8c5082bc228c476321d4776956b2c87fe2088666812c4ff07c9270d",
+      "url": "https://www.youtube.com/watch?v=o37JZt6qj-4",
+      "contentHash": "e2860580673b7a76f114203a51446438e1397d56ec9c4283f083d4818917cd91",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "95995fb8f312540de33469c5e0461c28d51734f0fd0550fe08e65d88842c474b",
+      "url": "https://jade.yup.fyi/demo",
+      "contentHash": "33c7ca81d54001133801a043227fd12dca65c0d57756c884b770709663ca4e4f",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "5b7bc3efb47b99e059604dfa1e62772dcca3b54caa727388929bd9af009d1d41",
+      "url": "https://rex.mindmeld360.com/blog/nine-equations-that-run-every-ai-coding-agent",
+      "contentHash": "f119361b8a034f27350ca22bb0e5f6f925baadc3f6666a9972e693311ebf2567",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "0260a8c12341c02faf7351e78a73b23755df77409c7f61602b949f93f3cb1692",
+      "url": "https://www.oschina.net/news/504213",
+      "contentHash": "cc4a18affe582a7f65d8191aa9c90ffc1afa88a8b8354f4139c4b55e7122ae30",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "f45efac726bc30a131a7b12d4ed6f536e9132f1c40e831e147527e6972de42fe",
+      "url": "https://github.com/goshitsarch-eng/GoshCoder",
+      "contentHash": "f3d54b9983bb03b9b998bd5d258915edc4e1fc80c8c9739431837083f9b51b1f",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "849b44eeb8ced9a33de18157b3c9dbb049ee1c83eeadc7ff453f2a07ce397312",
+      "url": "https://github.com/Dicklesworthstone/pi_agent_rust",
+      "contentHash": "833f1df7ff5d6f481bdfe7509ee449e8153785c9556e700907c5a43ff0384a60",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "4b5e6b1cd81e584e6e117958e10570125a69bca881d88177d8ac1ec20dfc2702",
+      "url": "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "contentHash": "a7a647c0eb55b0c2960e371d0c19730106cb284a75371e3b71dd65f20746b391",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "8093f0101708aea5a2dceca56d0add4e252e253f2c912c1f3dc6541265f392e4",
+      "url": "https://runfennec.com/",
+      "contentHash": "57385a0e835e01d57498d344f4a5e866cb0c1bde7d7d00e73becb0cdf7000770",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "bd9e21990aa3f70e14ba7dee50aa3daef14bbfa3033bdebcca1efa79a45d928b",
+      "url": "https://github.com/DiffCI/core",
+      "contentHash": "2df362546d213840c94f4e44ea53dbd0b02d099dde75209425cf03ffd359e74c",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "59422ab93b525d943e4df4c985df02783c96a43df47c6de7a8f95c239b71f745",
+      "url": "https://linear.app/docs/linear-cloud-coding-agent",
+      "contentHash": "a3b6747f411a6c76d1340780f81cbf758802ec98b006d1e9a9c0bffdc123cb36",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "官方文档确认云编程代理消耗工作区 AI credits，自带密钥仍计云环境时长。候选日期是 Hacker News 发帖时间，文档本身没有发布日期，不写入精选。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "a1ad0a9dbeef9fffdde1dc5fe68e3835ac1d763c4acd5e8c11b4848c2969db7f",
+      "url": "https://www.oschina.net/news/504199",
+      "contentHash": "e121dc9b6b38d931683dfe8b01f636923905a2fa2ccd7ecb9792fc9b27fc4811",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "46721afc9fd9204d9777bc9c10ca4e128e2a94aedcd35d163ee2f54075dccb3a",
+      "url": "https://sanghavineil.substack.com/p/agent-biases",
+      "contentHash": "ea6b658f26b756c82e76e521c48ab42d3c865d23c0b87163682abc41ea0c8deb",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "4e90b81767187ae4cf5a04183fbee68e3d918a9427e9205ad80d6eebacdee523",
+      "url": "https://github.com/erdemozkan/AISlope",
+      "contentHash": "4a248d8af6bff97e9ad8cb1a3db495c10c73349221c8ce2c6e3e23e7dcd8ab9b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "f47abdb3dcb3805f0ed5eaaf0772afb8d730db156a0ce60174882e98b25e064d",
+      "url": "https://www.infoq.cn/article/0VoMNfWX443xsH9bkoO9",
+      "contentHash": "5a593eb4122f0c9a46545f73e8db0b0cc12cb98a1ac0456756cd0157d417adec",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "7b67b23ee5ad740bbaacf1fe14d875e917730ac5e7c2d6bc8c8fb8e8e1791c2e",
+      "url": "https://www.infoq.cn/article/KgVsHfX3OEDCkQ0rXELM",
+      "contentHash": "dc10bbc28fd60e8279bfafed99c60019149d69efe52c42b00d29a4a72bd9ed79",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "28112e4e54638542a64f6af74417143d2b04dbfa49a87a1fc5bdb006e0ba56be",
+      "url": "https://sspai.com/post/120288",
+      "contentHash": "ba21f81ca5909054fdd652868c1e7e05e7bc56286d08c291d12a54e890784076",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "dfcf5d31f9dd6db72825b5718dd0f79dabdd3b1d4432cc87361ff4942523e212",
+      "url": "https://github.com/pofky/asc-mcp",
+      "contentHash": "aa8b4558eced535f1743df93e394c9e8ab588c1172195f88eddb2d92af75714a",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "d272099cb017d9b143b1281debb903a7ebaf7995a7e5b442262bc4814cf1dafc",
+      "url": "https://github.com/francescobianco/opencola",
+      "contentHash": "7c2f4eff7defbf42df2fd89b146df29b1554b801cc35a14e042e08f74589cdd5",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "18978e80a4babeef11b35b2eb0263db7fc59dd712d3a871bc25e80f8b16aa0ec",
+      "url": "https://fariszr.com/benchmarks/",
+      "contentHash": "82939655c2c2749867c5ef545f415d86d46f647113d5053ae0dc8845a16eab87",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "d68ada48f9dd898bd91e81d73899bfcb692b0156db86d742d7c7b823ebd9c4aa",
+      "url": "https://e2b.dev/resources/which-sandbox-can-pause-and-resume-a-coding-agent",
+      "contentHash": "94b291334c95d59b35760386f5b00f0320ff4162edb16a7e41a9496bec209bc5",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "04a42d07f1cfc0b6ee3799325c091adcfd2275ce3a79a69166a6dc8b921c0fed",
+      "url": "https://www.infoq.cn/article/21oodbFCfk9S5Hm8GRxK",
+      "contentHash": "69004fc4d05ed0503e452aff918bb183fffa17e943c68e6d03e78830d3cbc046",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "2a422d248539d1f4208f7e62a81db31a3834010df9adf420537feda575465b8a",
+      "url": "https://glenngillen.com/thoughts/does-a-harness-pay-for-itself/",
+      "contentHash": "faf9c3e7b0a5ccde3225dd6e1eb1f2efb7374285c725c838b2a2283363ae5fe2",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "fa6889e9d530c0c6ab8f3d8f9880aa23c506da3e3d277a05acac2a47a581215f",
+      "url": "https://www.infoq.cn/article/X9zGk2th5TVrLs90qAMN",
+      "contentHash": "5391791f8191d76a0b31e28b1eece1ebb6d6a7e974f969633dcc7ecfc235554b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "f75c7ffed3e18351b669d88368489e4c532e5e268edce73d04a8c536eac622fa",
+      "url": "https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM",
+      "contentHash": "8438f47e0e7093e93f56dd1d4f9de55190784e7766959aee17c344d38bb0c7d7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "InfoQ 转述 Gemini 4 Neon 缓存折扣。本轮没有核对到官方原文，不用媒体链接写成套餐权益。"
+    },
+    {
+      "id": "4dd46a9772025292a4d7fa9b6f7012b26798ec270b2cdea17d0f8cd827b0d502",
+      "url": "https://github.com/parasti/git-prompt-log",
+      "contentHash": "7dffe1fc3205864aee05df3015b36a66518a3736d93e5c2ad04791b63e9f1ed5",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "b32fa2fd0decd0ab67f7a8ca123d27b23169d64c7846e5c54f1f3f0864f2cd70",
+      "url": "https://blow.sg/blog/kopi",
+      "contentHash": "632230a2f1447ab64947995f65d8a28fd03870e2e2d92720faae735127b9d4b3",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "fa50493b43dc8f5a7ca970e79f12015e1f49a0919bd5ecd6fcec5cde0d67d717",
+      "url": "https://www.oschina.net/news/504159/cloudflarecli-1-0-general-availability",
+      "contentHash": "b9475b443e13ed91a485ce0fb7857348af390bfc3e9647fca54e768ceb807b84",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "1e258fb2f14cb73aafff2aa264cd4628bd15fb0ccf2d0cab19f5875623bed5d8",
+      "url": "https://github.com/RyderAsKing/PiChamber",
+      "contentHash": "d92b5e34bfaa82d52d5278ac5f315222543060905a954c0dd927af31a7ebc328",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "70e8c86a3d1ff786cb14a470c89cfed5850ed577be59f2251936c1311aed4f02",
+      "url": "https://www.infoq.cn/article/SmCqbOdFjDCoRGBVKeFJ",
+      "contentHash": "1c82cd69aeb0c2945ce020f503822beaa60298553e53795a58f08c6c7df1994d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "4e56a9ba6eead65db2ba365f4ac6632de0ccb7709fa7343099165cfd416787b4",
+      "url": "https://www.oschina.net/news/504147",
+      "contentHash": "1d602310f76d97f0f0d6b13f5f35f6e49480c461b1f5147a93eac15bd89bc88c",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "3475003ba76125b8a676874a75b8145c66c30c9f3eff094bf12f5a7cce9686f0",
+      "url": "https://github.com/vdevai/vdevai",
+      "contentHash": "fc2120228857210633e8e73be96aa64db0f66bd61d35d9db875b31114cd6fac1",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "bddcdd8085092dc6b0deafb1b8313a1ff10ee0039d22753c6d8c155a75fc9dc5",
+      "url": "https://my.oschina.net/u/4806939/blog/19828603",
+      "contentHash": "5b72f326fe8a8cafa93cac60b7df54546da87817819f5abebd3e177b6c44811d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "acce02140818f13f6da843c441e2ece31961f0a08db614c4358b8dd693f5a448",
+      "url": "https://www.oschina.net/news/504135",
+      "contentHash": "4f3e0979dbf0765dc8ae1f10d93315c891e96b61117a9d704cce342c818fe19b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "054d3b46861b3f6f8517504944f8a295af76aad2500d17de3477d046017f44a3",
+      "url": "https://www.oschina.net/news/504123/minimax-mflashkv",
+      "contentHash": "78d6e14be4d64361e83d6df4f40f5bca8b37775ac5cb3416f0452089af3ebaa1",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "a18e9742d186ad34f60cbd84aaceed758c2af523bde2f97940ba1c8d457413c1",
+      "url": "https://github.com/Kernel-Hunter/vesper",
+      "contentHash": "f99f3387b5f7c7901a77ae63ceb7112dd887a49942b0ab36c06f1da5a9aa7080",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "d0ba7d30701d6e4a6740d338497bd0ca2dc89409276d973c30e9289025698a83",
+      "url": "https://news.ycombinator.com/item?id=50798228",
+      "contentHash": "e93583d59138e13f76b42822038331a319de3e019af6e527e7cee408178a94f7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "e7a394873f4850fd660436a0acb08c3392cdde5cd04dca11304d3dc140e35842",
+      "url": "https://github.com/nick353/agent-batch-skill",
+      "contentHash": "af456c7afcb6454d90b0174d6d77795ee294be49623230be3895865be232ce33",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "0d037eeb5eb870d623a6cf83babcdc75227220b39743c3c9e30a2b6743b6c1e5",
+      "url": "https://techloom.it/blog/local-model-coding-agent-opencode-8gb-gpu/",
+      "contentHash": "77d1cb585ddd60e4b6df8577b56f1bec40115fb9a31dc3ff28da7ac48f1eef73",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "7ec5d811709c6279e43657005b449ca102f7df3434e75a5a96cf891ff0eabada",
+      "url": "https://github.com/CybeDefend/cybedefend",
+      "contentHash": "e574c42be892137bc661c188c11102a3bd640aa5110a8b4d4fde35fc25da548b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "e19e28c6bc33cec9327717875bd0cea25cc753c03bbf6be8a1444216d1f683d0",
+      "url": "https://github.com/asakin/pi-tva-toolbox",
+      "contentHash": "c0d08072232e6eac18cfbe6ab833f55071b5b9fbc62bdedba9db4c38737fc239",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "8709a8f19e242bea035b7e0269181281769d8cbe07c27ec4c76dd51307cbde52",
+      "url": "https://www.malveon.com/",
+      "contentHash": "2c0f66a41139d0cfa81694574af5c91a03798abda2b32efe07fbaf47bbd3e7fc",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "30b3931fa9b4cb545dfa7475b8da8362ca7204ec52a062944207222d47fb2a7d",
+      "url": "https://github.com/seunggabi/jetbrains-agent-tabs",
+      "contentHash": "31468deb225cb73599630bc9e587755fde9ae3b7a6fa8de6d7331afd9a764995",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "f67ae0da41fff294ca5276e596010e05dbbc7f1d4bb18fe4ae11247bb67c1248",
+      "url": "https://www.youtube.com/watch?v=4mS7UvCFc6c",
+      "contentHash": "c3f1cc0bdb3c2d52a502bb7e605ae9ae9266483fc6d1f82b15cc9924d3772c8b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "69e6caced3d51c1cc16993f8e7c4acd2ff20863c624f46c57d274464a3d3dbce",
+      "url": "https://www.oschina.net/news/504114",
+      "contentHash": "7269acbecb0d396afdf60cc8b3ebd6b51039ad4818dc6e23b2e35093e1ff9c86",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "b7e8c1e59c950124ffe4f58d253ad713207709be23bbdf6b64230a3870d5d274",
+      "url": "https://www.oschina.net/news/504104",
+      "contentHash": "45b656269b8f766daa35a733fc129297c4c7ad16d46af904529ccffe76cd66e5",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "a9777da007a6a23db81107f3be7fa9293d1c2c820eda90627be84a8d140b6bd0",
+      "url": "https://www.oschina.net/news/504102/anthropic-openai-joint-statement-cryptography",
+      "contentHash": "ffb7762146144438ecf53f5d88c5b368a50f12b646c7695697a3ab04a430bdb7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "023f4f500a6d9aee34d7b3d50f9f4d38c9659fa50f71f828ed7fcd9ff0b5c64c",
+      "url": "https://news.ycombinator.com/item?id=50786749",
+      "contentHash": "02c673b3d6ca07633f8d618f068a9715f6f42384cec4b4eeca7babf41b1e3669",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "1b67042aa16ae1a184c2bbda35dbf98271ee7822c349965725ef3285f837be00",
+      "url": "https://www.oschina.net/news/504085",
+      "contentHash": "83453385c9591807b5d5998859dbf4eb0359d5c191eca702a7f5719e8897e1ba",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "1d20548f49870677a5dcbfbf972755bd58616fafec93145054b900911dedd578",
+      "url": "https://www.infoq.cn/article/XmvfSmNkTp214EKmZA4g",
+      "contentHash": "75f573579a802f9d57eef445c87135246ba6c94681a99dc2cfb1a7836a4a711d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "fee96fa194024d1d6ed8c4dcce8e10900e6b63dc59896fe28e51034cb8a6aa95",
+      "url": "https://github.com/naorlov/status-pane",
+      "contentHash": "d7d9c8e67a500185a7d92ad44dc61db03a8546d8b7ca79aa50c20cf48db2d1ff",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "ff9b767423a0040d164e6573c9f7ddf8ea9d88e27814a1a160c12c3e1db50bae",
+      "url": "https://mistral.ai/products/vibe/",
+      "contentHash": "921f959eb17ba05bccc1542cfbdb019405d5b83c221f0b9b13039147c10777c1",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "119d2e4a209bcce6cea731a6317c91c4aacb8b4353fac3d8aec63b79e9458c93",
+      "url": "https://www.oschina.net/news/504076",
+      "contentHash": "1fefaa91d5b787a306afb4cce5a7559e95c6482705798265eb203c2df567c90b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "37cf4b2a95b9240b0609ce6375f289f4c183339df14196b9d6c65d5da1b7c30b",
+      "url": "https://www.withbeaker.ai/blog/comparing-reflection-agents",
+      "contentHash": "23ada387c001d40865b083c633db88e476737ef463cee01aaa17d1beef5d3f34",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "246582ba961bd094c26505aafebeeb772abe1dddd4e7252319dfe9c0085e359b",
+      "url": "https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3",
+      "contentHash": "d5b6194903c7763036b28b86bf65cd5557ee3b6b0371b83d81f968520657c23d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "210a28a6d6ce943d735b1ade02d593266335a3e226960bde3e9329f366e5e405",
+      "url": "https://www.oschina.net/news/504072",
+      "contentHash": "9e3e6a6820f1639a2686a4eaa791451cb46bbe822e7f8957a8a9ce1135565861",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "ea8f410f4558b8dca97fabe5e967150febfb94bca342033b7c608dd41034808d",
+      "url": "https://github.com/oliver-zehentleitner/maity",
+      "contentHash": "54f83e12cade63c07ccf7ebd41a4d2b3d6b3b051db2d3934b57da9d53aa71bc2",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "270be5387a252c7833864e0beb985aeea0af0a854787d71d72da0fb769a6d06a",
+      "url": "https://aitakemymoney.vercel.app/",
+      "contentHash": "4dfb9cccdf09b9f0477b77fa6880b4cce5a7234df201c92de59ae4484275032d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "4f28fd3d5cd90007d5f7d063a11b719435d8aa1d3f100bcf99d96b44f1e716e4",
+      "url": "https://www.oschina.net/news/504071",
+      "contentHash": "c8390237c9a9cf3f66feaea4c9902f35e56fbcdc8ba9fad63e4d76cc956e5132",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "ccb579a538623e18cd3190ea925689fd3bfc7c56d37cba241a68ee38cd992747",
+      "url": "https://www.oschina.net/news/504057/minimax-m4",
+      "contentHash": "5143b87e2370e16852f26a63fdf96e7afa17ee6e6513a1501420699f3d40d6e4",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "fa30dd2565d40e373ed251cd1e7ce76d4969045bea8afd06b1a9e1be3ddb67d9",
+      "url": "https://ulvium.com/",
+      "contentHash": "01e79ba72eda3cbfba8fb6e878bb058c09b27813f225cef65f31932611349839",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "28c70ceb9cedea3922ef9d42cf7eded7996759e135761c89f52c97fe76948fe6",
+      "url": "https://attentiontuning.ai/blog/asking-is-not-waiting",
+      "contentHash": "d784512f774a00a8c1a30d4673b36a59fc329c4aeb7d6658ee94864862aa7009",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "105fe250e849ac208aec8889ae3c9d8d2c59487ea43d8f9aae8c974cba8caad4",
+      "url": "https://www.infoq.cn/article/h6bhTudo7gSSKDCXsqzA",
+      "contentHash": "2b7dbf3e2c2526163cfa80b984d5ab819469542021176f15fb80c1c083d097a7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "782742a2c4b6893401f36749bc16173de890bacd44cc2757ea49ffa8a20694a3",
+      "url": "https://www.oschina.net/news/504046",
+      "contentHash": "f9f513ed692bd22f1e9b32f0ad62377f371e9fde4755d32fe175bb650a468812",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "61117b22d3f8f455b69da3ba3ed06cc1b16bef085f7520d7ac756a18c2510dd3",
+      "url": "https://github.com/codeyam-ai/codespaces-starter",
+      "contentHash": "2e625e5404e2810645559f6487cce51938b33f7fe7ad34d1fa97b1bb4abcf0c7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "6b8bc0dbd7fe966a3b2f44b0e73806c5e71e4c8cfe267cb7e755a6003d5d0e87",
+      "url": "https://getfloo.com/blog/introducing-hybrid-sandboxes",
+      "contentHash": "bbae8656f4ca2a426b55e8a45ac0ab606b7d5d825bfafcd850c4fd2f2783998e",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "34db84aa2f72e719b13592a947607f97fb2b7dedd0b53e6ad5e7a5b1ed980108",
+      "url": "https://github.com/getagni/agni",
+      "contentHash": "5c8cec3df35f3e50fe4f34195eaf159a1cdc4d3bc73b88391d98c849a231e19b",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "0eb420ec7eb53b2351fff7ae71f5f566f7186a26bed43a9b9285c580b4a1dfb5",
+      "url": "https://www.infoq.cn/article/7KBTOH5BoUymFbTDxA0a",
+      "contentHash": "68031c7fe2497f2b3949705b5d73f83dd0672a6923c1808643498ccd49c2be89",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "2a765eb0df6ebd8cc63b371be68f227f7962f4364f62e0a4d32be1e62e989102",
+      "url": "https://www.oschina.net/news/504039/amazon-ergo",
+      "contentHash": "138b87ea0035ca97641ae71d4a21c05e800b9b1cf852c7d7a3174a9b96d224a1",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "4259180270f637cd58e03f62511ba23936fc361707679c4b880f6cb30bd7b1ed",
+      "url": "https://heyatom.ai/",
+      "contentHash": "31dfdc3a3059efef10781c8914a4a99950392af46e60287b4136fd09076f76a2",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "8e56f34475beaa58d78976fb4c67ae3a32e21ba92e312161fac5d59f85e214ca",
+      "url": "https://sspai.com/post/119930",
+      "contentHash": "d9546a966d173169f658fe901bc504742071fc0b3d61e7bbb6312611faa36098",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "673b5ff2bf1f5b380a240a3bd8374ab6359b18cdf1ff3aad56d4245dd02388b6",
+      "url": "https://www.oschina.net/news/504004",
+      "contentHash": "9757b99c8eeaf9a3a62e9c21941f8ace0c4e1a2e3f6fd6aa8701dbfcd82be357",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "73d2b806e6320a1f4674e49ede6098d2aa0a066438c6921e4df44e55cfefad5d",
+      "url": "https://www.infoq.cn/article/aQa7Yav6GZICg5KhihtW",
+      "contentHash": "a757fd6ffaed852ce3654f50ff48017933d5ef29974d70ab588a614b3dee9668",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "bf8986a94fc0b9b6377541d34724d87d71e298ab112ce9762a346e5aeed64a68",
+      "url": "https://codefloe.com/yeikoff/pipiti",
+      "contentHash": "472ce6cad018450d5a40eb028c36881a477836dcd379778cfb571f6f321481cf",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "e644e0aea22be85cf735abcaf5f181fb3e230a1bf265e94916c1713b57ea65d0",
+      "url": "https://www.oschina.net/news/504002",
+      "contentHash": "b3038c582b88861e3164ddd2b4fd19e351581b4754b33e039b4c644146864aa9",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "b3e94d65e2d77e2efc39ac0bb0c93b079ab60657bbcd49dae93911aaa52ce594",
+      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
+      "contentHash": "82c5f55c287f8b8b140890189b3cb4e76b2663bea3fdd82743df02d75a9b5bf7",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "reason": "同一链接正文已改为 12 月 3 日。周额度套餐相对 GLM-5.3 为 1.5 倍，与 11 月 23 日 V2、V3、Team 的写法不同，交巡检复核。",
+      "curatedId": "2026-11-23-glm-5-4-autoclaw-quota",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "327d78a30021d242749db3f7ba8d86fca7e6809a9c828aa74179236619480a50",
+      "url": "https://ampcode.com/docs/model-selector",
+      "contentHash": "232b908526e2988da95d131899a12b7b730bd822b53132f7efa3aa3a214c0075",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开模型选择器文档。Staff Pick 现为 Claude Opus 5.5，Dial 四档已改为按模型选择。Google AI Ultra 试点与已入库的 12 月 9 日公告重复。页面没有本次修订日期。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "d808f54e6d8f78467a8a8d21564b7cfe558de8db9ba0910e3241510fea13b65c",
+      "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
+      "contentHash": "6e5a0c428b178428a186a7b49c878e55d1376683810db1f2191770b3b025afb9",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开订阅页，仍列出四档 Muse Code 用量和贡献者模式，但没有可引用的新发布日期。不把页内额度写成已核实调价。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "022cf29c46f456957766295c527c734871043fec75edf35ca197bfd2c71b38f6",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "contentHash": "5f16398c8f3ec333bc887ee6749fedfae683bf5ced0d3bf7808c9fee34a1db45",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 复核模型定价页，只有文本哈希变化，没有可单独引用的发布日期。价格与限额交巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "a5efe0e45e17764d8a9b89e69df1532f8a4b8802686eb99e89eec1ae028038aa",
+      "url": "https://docs.grok.com/x-subscription/pricing",
+      "contentHash": "88018d9d04d018bcb5c2ed3cbfd48d00cc854b7bc28a31ce5dba46a18820def4",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 复核 X 订阅定价文档，只有文本哈希变化，没有可单独引用的发布日期。价格交巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "contentHash": "a27110e8cac19cc0b001ec9a0f662bf793078f4baddda41f9dfba2328d49e9dd",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开模型计费文档，写明 kimi-k3 与 minimax-m3 将于 2026-12-17 停止提供，并建议改用 kimi-k3.1-pro 与 minimax-m3.1-flash。页脚只有相对时间，没有可写入精选的发布日期。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "b5af30060a74c89db44aa5766e9ee163bf381ef8d661e7647e7c57c587a0b8d6",
+      "url": "https://docs.z.ai/devpack/overview.md",
+      "contentHash": "18248160388e3c7e03a8a98301d8048ed71577222002c7f4cab7db00ddc397c0",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开 GLM Coding Plan 英文概览，可见与中文站一致的积分表和 11 月 24 日至 12 月 24 日 Flash 五折活动。页面没有本次修订日期，价格交巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "81c069aa56b54b7dadb4ffc917ec3c14a040326cbfd55843bdc88ee2ae902f9d",
+      "url": "https://freebuff.com/",
+      "contentHash": "6f8d59ba3112229bfba4ed0112947635b0738225ca15f74daf2184b91e4f831b",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 复核首页，仍只有文本哈希变化。候选日期来自旧观测，不是新的发布说明。价格与免费入口交巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "44ec1a92172772305c35da5b198ef3f77d369dcc17c96607cf160ce194c35bf1",
+      "url": "https://kimchi.dev/pricing",
+      "contentHash": "4e5f41c31ad7a8fcbf8fcb51e873ea660fa1f79850f5f40894faf86ca07a78ab",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开套餐定价页，可见 Coder、Teams 与附加项价格，但没有发布日期。不把页内价格写成已核实调价。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
+      "url": "https://opencode.ai/docs/console/go/",
+      "contentHash": "f0dfff48d531a033d34858dabb88e7ca8926a4a6c6fedaa4f917bc98f7d4ef7a",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 打开 Go 权益页，可见 Go、Go Plus 和 Go Teams 的月费说明，但没有新的发布日期。常规月费由每日数据更新核对，本页继续暂缓。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
+      "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
+      "contentHash": "c3a5f23b94aa42a22c48cfb06c0382fb6a9e822719a95154688fa87bcccc04db",
+      "status": "deferred",
+      "reviewedAt": "2026-12-16",
+      "reason": "2026-12-16 复核仓库说明，只有文本哈希变化，没有可单独引用的发布日期。模型与额度规则交巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "5543a8b9fd3c548a1c39bb3f41cf7e6c1027e07e780af5ec13d023bf18590992",
+      "url": "https://www.oschina.net/news/503991/astral-ty-1-0",
+      "contentHash": "62e2ff6cf9716742bcd4e15ab0cef538c46f1f5700ebe7991124a5176f3a8edc",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+    },
+    {
+      "id": "11282478812cf4f03ff3b894467d9e050c1c111eda03dae753013686d53301d8",
+      "url": "https://dial.rootatlas.dev/",
+      "contentHash": "fc58abe0586e3d1ed198fe7366006cfb666c67f0e17efdc9741689d38d016e71",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
       "id": "02f8a2c0a3452ab0df45d84444360499e6f605e2e21e679d025c13e0bf7fd29d",
       "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
       "contentHash": "f8dfca20dc040cd65d0066ecd99e11146e99b35d7e60dda6b093530084cd3216",
@@ -354,16 +1653,6 @@
       "reason": "开发者作品展示，不是 Gemini 模型本身的新发布或套餐调整。"
     },
     {
-      "id": "b3e94d65e2d77e2efc39ac0bb0c93b079ab60657bbcd49dae93911aaa52ce594",
-      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
-      "contentHash": "bf0d2a50e9f21a31397b9eeeff64fae7438ebe68bcd2f242437ad9b7cdf3548b",
-      "status": "published",
-      "reviewedAt": "2026-12-02",
-      "reason": "官网确认 GLM-5.4 在 AutoClaw 中对 V2、V3 与 Team 提供 1.5 倍额度，影响用量，需轨道 B 核价，本条不改套餐数据。",
-      "curatedId": "2026-11-23-glm-5-4-autoclaw-quota",
-      "needsPricingFollowUp": true
-    },
-    {
       "id": "1259b534687dd8b3171199ff6c1e4d274ef5d072ac6513620703d8171072ee72",
       "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
       "contentHash": "32c34d0c9f874bdcf861b235e54fd4160bc8fb21d36b4640abdc3d6b671e126d",
@@ -436,30 +1725,6 @@
       "reason": "科研或基础设施博文，不改变 Codex 或 ChatGPT 编程订阅的价格、额度与模型资格。"
     },
     {
-      "id": "327d78a30021d242749db3f7ba8d86fca7e6809a9c828aa74179236619480a50",
-      "url": "https://ampcode.com/docs/model-selector",
-      "contentHash": "3dddc6fbdf17f0ed9bf3f60428428e7594863f1ff82677267278eaf7e3a2d6d8",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
-      "id": "d808f54e6d8f78467a8a8d21564b7cfe558de8db9ba0910e3241510fea13b65c",
-      "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
-      "contentHash": "d7a47927b915d7cb9ac66667668b35b2439f0d293216228e140ca1b7ec314cc1",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
-      "id": "022cf29c46f456957766295c527c734871043fec75edf35ca197bfd2c71b38f6",
-      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "contentHash": "e1304b052cfc49aafb2ab626100a4bc6d92ea18946cdd238801e6e9dbd6a0560",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
       "id": "757d295df471dd78162d379e45817a38a1ece50bc635ba87f1f937d3f48b95c7",
       "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/",
       "contentHash": "e4e38f41691b7d7f0553d3a420959457f4a5098e4a540174f427aeb4ac725cf3",
@@ -492,65 +1757,9 @@
       "reason": "训练、机器人、搜索或安全技术文章，不是编程订阅、编程模型上架或主流编程工具的产品变更。"
     },
     {
-      "id": "a5efe0e45e17764d8a9b89e69df1532f8a4b8802686eb99e89eec1ae028038aa",
-      "url": "https://docs.grok.com/x-subscription/pricing",
-      "contentHash": "2e6b608d43faa21ab04e65baaf7bed9a80e891e0f22679356d377c9f0e792623",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
-      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
-      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "5a8e769224d7297a54be824a05cf46c8cbfbf02a5ab2e64dfa1fc50cf0472b56",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
-      "id": "b5af30060a74c89db44aa5766e9ee163bf381ef8d661e7647e7c57c587a0b8d6",
-      "url": "https://docs.z.ai/devpack/overview.md",
-      "contentHash": "b81fdce988b8385d92543687715ef9a33c026672124946b56596f3fffa7c1b7c",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
-      "id": "81c069aa56b54b7dadb4ffc917ec3c14a040326cbfd55843bdc88ee2ae902f9d",
-      "url": "https://freebuff.com/",
-      "contentHash": "6324f8c849a1f8622d7db125a5512dee0d3e143212b7829ee85ffabe785171f6",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
-      "id": "44ec1a92172772305c35da5b198ef3f77d369dcc17c96607cf160ce194c35bf1",
-      "url": "https://kimchi.dev/pricing",
-      "contentHash": "8a50e0bd6c7fa64a447c9b54d7d0bbaa46a28d0c9a2ec71d82f89dc3b434c894",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
       "id": "1abd9fb9f121682698280bac8ea2ee213278b0d8e2ffa2338804971e3e274647",
       "url": "https://kiro.dev/pricing/",
       "contentHash": "54580faf42dc47e21c9f78a96ebe163cd3dfb0425dabb7c4948017a4ce92cbdf",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
-      "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
-      "url": "https://opencode.ai/docs/console/go/",
-      "contentHash": "14f3a3d9adba2ff1f7887e728a0098b6fa566e19540705b81ebf22ac4a8158c3",
-      "status": "deferred",
-      "reviewedAt": "2026-12-02",
-      "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
-    },
-    {
-      "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
-      "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
-      "contentHash": "153b028db3a1de7385c0b2f9027daa82333058da9118d2530f1a7224430cadcd",
       "status": "deferred",
       "reviewedAt": "2026-12-02",
       "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
@@ -620,14 +1829,6 @@
       "reason": "博文没有窗口内的发布日期。页面修改或配图时间早于本轮 14 天窗口，不把旧技术博文当成新发布。"
     },
     {
-      "id": "5543a8b9fd3c548a1c39bb3f41cf7e6c1027e07e780af5ec13d023bf18590992",
-      "url": "https://www.oschina.net/news/503991/astral-ty-1-0",
-      "contentHash": "6aab19fcc54e9934fb74d87cc42148ffb421a6b3b273da2605f8b1d7e7180673",
-      "status": "rejected",
-      "reviewedAt": "2026-12-02",
-      "reason": "中文媒体发现线索，不是厂商官网原文，也未核实为新的编程订阅或编程模型发布。"
-    },
-    {
       "id": "73ba69247e3a3b09c1b749d0d241ba5aebe9dbffbf7809bce1351f48f16d769e",
       "url": "https://nousone.substack.com/p/i-deep-dived-into-the-coding-agent",
       "contentHash": "45cce3e58ccb150b3140c94396c1b86d04fa3d098c4a8ca89b88483e4f408eb3",
@@ -647,14 +1848,6 @@
       "id": "37b262c3008a025bfb0d089eafc346588a4aab6a7c7f81a0ea99b2d3330c03bd",
       "url": "https://github.com/plexe-ai/pocketeng",
       "contentHash": "7d98408135686c37024fea9bcf43a58c3fb7ff9dd4c6067062b35d3853df9768",
-      "status": "rejected",
-      "reviewedAt": "2026-12-02",
-      "reason": "发现源中的个人项目、讨论或第三方转述，不是已核实的主流编程 Agent 更新或新的 Coding Plan 厂商。"
-    },
-    {
-      "id": "11282478812cf4f03ff3b894467d9e050c1c111eda03dae753013686d53301d8",
-      "url": "https://dial.rootatlas.dev/",
-      "contentHash": "d17241cfaf4d7f8b54b4074173c9bdd768bcc66432c89f17e854c32042cbe6d1",
       "status": "rejected",
       "reviewedAt": "2026-12-02",
       "reason": "发现源中的个人项目、讨论或第三方转述，不是已核实的主流编程 Agent 更新或新的 Coding Plan 厂商。"
