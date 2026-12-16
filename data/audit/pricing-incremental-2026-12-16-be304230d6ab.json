@@ -1,0 +1,130 @@
+{
+  "checkedAt": "2026-12-16",
+  "incremental": true,
+  "totals": {
+    "plans": 265,
+    "api": 55,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "proton-acp-20261216",
+      "url": "https://proton.me/blog/lumo-code-api",
+      "checkedAt": "2026-12-16",
+      "evidence": "常见问题写 Lumo Code 在全部 Lumo 方案可用，并需要 API key。博文写它可以作为支持 Agent Client Protocol 的编辑器中的编程代理。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0266",
+      "vendor": "Proton",
+      "name": "Lumo Free",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "proton-acp-20261216"
+      ],
+      "reason": "接入说明改为协议名称，避免把编辑器名字写成该编辑器的订阅资格。",
+      "old": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）"
+      },
+      "patch": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器"
+      },
+      "entitlementsOnly": true,
+      "current": {
+        "vendor": "Proton",
+        "plan": "Lumo Free",
+        "priceM": 0,
+        "priceY": 0,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0267",
+      "vendor": "Proton",
+      "name": "Lumo Basic",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "proton-acp-20261216"
+      ],
+      "reason": "接入说明改为协议名称，避免把编辑器名字写成该编辑器的订阅资格。",
+      "old": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）"
+      },
+      "patch": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器"
+      },
+      "entitlementsOnly": true,
+      "current": {
+        "vendor": "Proton",
+        "plan": "Lumo Basic",
+        "priceM": 12.99,
+        "priceY": 9.99,
+        "annualTotal": 119.88,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0268",
+      "vendor": "Proton",
+      "name": "Lumo Plus",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "proton-acp-20261216"
+      ],
+      "reason": "接入说明改为协议名称，避免把编辑器名字写成该编辑器的订阅资格。",
+      "old": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）"
+      },
+      "patch": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器"
+      },
+      "entitlementsOnly": true,
+      "current": {
+        "vendor": "Proton",
+        "plan": "Lumo Plus",
+        "priceM": 24.99,
+        "priceY": 19.99,
+        "annualTotal": 239.88,
+        "cur": "USD",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0269",
+      "vendor": "Proton",
+      "name": "Lumo Ultra",
+      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "sourceIds": [
+        "proton-acp-20261216"
+      ],
+      "reason": "接入说明改为协议名称，避免把编辑器名字写成该编辑器的订阅资格。",
+      "old": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）"
+      },
+      "patch": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器"
+      },
+      "entitlementsOnly": true,
+      "current": {
+        "vendor": "Proton",
+        "plan": "Lumo Ultra",
+        "priceM": 49.99,
+        "priceY": 39.99,
+        "annualTotal": 479.88,
+        "cur": "USD",
+        "seat": false
+      }
+    }
+  ]
+}

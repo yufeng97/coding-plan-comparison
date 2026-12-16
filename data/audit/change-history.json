@@ -2,6 +2,1053 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "changeId": "change-06ecae6c4cb10e2da470a901",
+      "id": "plan-0206",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Standard",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。"
+      },
+      "after": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "plan": "Token Plan 个人版 Standard"
+    },
+    {
+      "changeId": "change-09a2120bc602a4363b6a571d",
+      "id": "plan-0257",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md"
+      ],
+      "fields": [
+        "note",
+        "quota",
+        "tools"
+      ],
+      "before": {
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 250,000 AFP）。",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等"
+      },
+      "after": {
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 50,000、每周 175,000、每月 500,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 250,000 AFP）。日限额每日 00:00:00 重置。",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code、OpenAI4S 等"
+      },
+      "plan": "方舟 Agent Plan（Max）"
+    },
+    {
+      "changeId": "change-0e0044407a366766e0c361dc",
+      "id": "plan-0267",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Basic",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api",
+        "https://proton.me/lumo/pricing"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "codingSurface",
+        "cur",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 119.88,
+        "cat": "tool",
+        "codingSurface": true,
+        "cur": "USD",
+        "includedModelQuota": true,
+        "modelAccess": "included",
+        "models": "Lumo Lite、Lumo Max。用量均写 More usage，没有条数。",
+        "note": "定价页划线月价 $12.99，年付折月 $9.99，按年实付 $119.88，标 23% off。30 天退款保证。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。不含 Lumo API。",
+        "ownClient": true,
+        "plan": "Lumo Basic",
+        "priceM": 12.99,
+        "priceY": 9.99,
+        "quota": "对话额度高于 Free，条数未公布。上下文 256K。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）",
+        "url": "https://proton.me/lumo/pricing",
+        "windowPeriod": "unknown"
+      },
+      "plan": "Lumo Basic"
+    },
+    {
+      "changeId": "change-119cff23bf0da29a6b5af030",
+      "id": "Proton|Lumo Max",
+      "kind": "api",
+      "vendor": "Proton",
+      "name": "Lumo Max",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api"
+      ],
+      "fields": [
+        "apiCache",
+        "cur",
+        "inUSD",
+        "label",
+        "model",
+        "note",
+        "outUSD",
+        "region",
+        "url"
+      ],
+      "before": {
+        "apiCache": null,
+        "cur": null,
+        "inUSD": null,
+        "label": null,
+        "model": null,
+        "note": null,
+        "outUSD": null,
+        "region": null,
+        "url": null
+      },
+      "after": {
+        "apiCache": 0.3,
+        "cur": "USD",
+        "inUSD": 1.5,
+        "label": "Lumo Max",
+        "model": "Lumo Max",
+        "note": "含在 Ultra 的每月 $50 credits 与商业方案的每用户 $5 credits 中，用尽后按此价从余额扣除。",
+        "outUSD": 5,
+        "region": "intl",
+        "url": "https://proton.me/blog/lumo-code-api"
+      },
+      "model": "Lumo Max"
+    },
+    {
+      "changeId": "change-12e330d57cac9d814aa61f0f",
+      "id": "plan-0266",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Free",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api",
+        "https://proton.me/lumo/pricing"
+      ],
+      "fields": [
+        "cat",
+        "codingSurface",
+        "cur",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "tool",
+        "codingSurface": true,
+        "cur": "USD",
+        "includedModelQuota": true,
+        "modelAccess": "included",
+        "models": "Lumo Lite、Lumo Max。用量均为 Limited。",
+        "note": "免费，无需信用卡。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。不能使用 Lumo API。",
+        "ownClient": true,
+        "plan": "Lumo Free",
+        "priceM": 0,
+        "priceY": 0,
+        "quota": "对话额度为 Limited，上下文 128K。条数未公布。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）",
+        "url": "https://proton.me/lumo/pricing",
+        "windowPeriod": "unknown"
+      },
+      "plan": "Lumo Free"
+    },
+    {
+      "changeId": "change-196ce85b9013651bb018d9c4",
+      "id": "plan-0092",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Pro+",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。"
+      },
+      "after": {
+        "note": "4x+ Pro 用量；含审计日志；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "plan": "Pro+"
+    },
+    {
+      "changeId": "change-281b2fd1996268c4b9d2582d",
+      "id": "Proton|Lumo Lite",
+      "kind": "api",
+      "vendor": "Proton",
+      "name": "Lumo Lite",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api"
+      ],
+      "fields": [
+        "apiCache",
+        "cur",
+        "inUSD",
+        "label",
+        "model",
+        "note",
+        "outUSD",
+        "region",
+        "url"
+      ],
+      "before": {
+        "apiCache": null,
+        "cur": null,
+        "inUSD": null,
+        "label": null,
+        "model": null,
+        "note": null,
+        "outUSD": null,
+        "region": null,
+        "url": null
+      },
+      "after": {
+        "apiCache": 0.03,
+        "cur": "USD",
+        "inUSD": 0.25,
+        "label": "Lumo Lite",
+        "model": "Lumo Lite",
+        "note": "含在 Ultra 的每月 $50 credits 与商业方案的每用户 $5 credits 中，用尽后按此价从余额扣除。",
+        "outUSD": 1,
+        "region": "intl",
+        "url": "https://proton.me/blog/lumo-code-api"
+      },
+      "model": "Lumo Lite"
+    },
+    {
+      "changeId": "change-2c408fadacb4264140d87a7e",
+      "id": "plan-0268",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Plus",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）"
+      },
+      "after": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器"
+      },
+      "plan": "Lumo Plus"
+    },
+    {
+      "changeId": "change-2ebb27e4db48365b86251ceb",
+      "id": "plan-0210",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Lite",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
+        "https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-plan-overview.md"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "tools"
+      ],
+      "before": {
+        "models": "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Flash、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Kimi-K3（即将下线，页面未写日期）、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不同区域以控制台为准。",
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-12 概览模型表不再列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则：Auto 至 2027-03-31；glm-5.4 自 2026-11-25 至 2027-01-31，可用量与 Agent Plan 8 折活动期间相当；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起与 3 折活动期间相当，此前与 3.5 折活动期间相当；deepseek-v4.1-flash-economy 长期与 5 折活动期间相当；kimi-k2.8-preview 长期与 6 折活动期间相当；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31，与 5 折活动期间相当。活动表另有一行长期且与 5 折活动期间相当，静态正文没有模型名，不记到具体型号。",
+        "tools": "Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi、DeepSeek Harness（DSH）"
+      },
+      "after": {
+        "models": "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash 1214（概览写 deepseek-v4.1-flash 已更新至此版本）、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Flash、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Kimi-K3（即将下线，页面未写日期）、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不同区域以控制台为准。",
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-16 概览列出 deepseek-v4.1-flash-1214，并写 deepseek-v4.1-flash 已更新至该版本；仍不列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则。活动表：glm-5.4 自 2026-11-23 00:00:00 至 2027-01-31 23:59:59，抵扣系数 3.6（8 折）；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起系数 0.75（在 5 折基础上再 6 折），此前系数 0.875（在 5 折基础上再 7 折），另有长期行系数 1.25（5 折）；deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）；deepseek-v4.1-flash-economy 长期系数 1（5 折）；kimi-k2.8-preview 长期系数 4.8（6 折）；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31 为 5 折，可用量为原用量的 200%。概览的进行中活动未列 minimax-m4。月价未改。",
+        "tools": "Claude Code、OpenCode、OpenClaw、TraeCode、Cline、Cursor、Roo Code、Kilo Code、Codex CLI、Pi、WorkBuddy、ZCode、Hermes Agent、DeepSeek Harness（DSH）"
+      },
+      "plan": "方舟 Coding Plan Lite"
+    },
+    {
+      "changeId": "change-41f49e26dc4c9d9e1599f247",
+      "id": "plan-0250",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Go",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.minimax.io/docs/pricing/overview"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。不含视频生成。"
+      },
+      "after": {
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。不含视频生成。2026-12-16 国际模型目录写 MiniMax-M4-Highspeed 仅按量付费，输出约快 2 至 3 倍。四档语言模型名单未列该型号。国际 API 每百万 tokens 输入 $1.60、缓存读取 $0.10、输出 $6.20。月费未改。中国站单价未在本次打开的国际价目页核对。"
+      },
+      "plan": "M Plan Go"
+    },
+    {
+      "changeId": "change-42bce3707f97330746c14a38",
+      "id": "plan-0091",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Pro",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "$10 基础 + $5 弹性 credits；仅月付；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费"
+      },
+      "after": {
+        "note": "$10 基础 + $5 弹性 credits；仅月付；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-4748ddda2e92f111a1dc4d83",
+      "id": "plan-0208",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（标准座席）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Auto、Qwen4-Max、GLM-5.4、DeepSeek-V4.1-Flash、Kimi K3.1 Pro 等，文本、图像、视频、语音统一抵扣 Credits。",
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。"
+      },
+      "after": {
+        "models": "Auto、Qwen4-Max、GLM-5.4、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1214、Kimi K3.1 Pro 等，文本、图像、视频、语音统一抵扣 Credits。",
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。2026-12-15 起团队版也可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "plan": "Token Plan 团队版（标准座席）"
+    },
+    {
+      "changeId": "change-5313668d93d6f6de4e10e881",
+      "id": "plan-0253",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Scale",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.minimax.io/docs/pricing/overview"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。"
+      },
+      "after": {
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。2026-12-16 国际模型目录写 MiniMax-M4-Highspeed 仅按量付费，输出约快 2 至 3 倍。四档语言模型名单未列该型号。国际 API 每百万 tokens 输入 $1.60、缓存读取 $0.10、输出 $6.20。月费未改。中国站单价未在本次打开的国际价目页核对。"
+      },
+      "plan": "M Plan Scale"
+    },
+    {
+      "changeId": "change-5b2e6ebddcdcebb4ee264c1e",
+      "id": "plan-0268",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Plus",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api",
+        "https://proton.me/lumo/pricing"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "codingSurface",
+        "cur",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 239.88,
+        "cat": "tool",
+        "codingSurface": true,
+        "cur": "USD",
+        "includedModelQuota": true,
+        "modelAccess": "included",
+        "models": "Lumo Lite、Lumo Max。",
+        "note": "定价页划线月价 $24.99，年付折月 $19.99，按年实付 $239.88，标 20% off。30 天退款保证。博文写既有 Lumo Plus 用户维持原价，页面未写出该原价。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。不含 Lumo API。",
+        "ownClient": true,
+        "plan": "Lumo Plus",
+        "priceM": 24.99,
+        "priceY": 19.99,
+        "quota": "Lumo Lite 与 Lumo Max 用量均为 Basic 的 2 倍，条数未公布。上下文 256K。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）",
+        "url": "https://proton.me/lumo/pricing",
+        "windowPeriod": "unknown"
+      },
+      "plan": "Lumo Plus"
+    },
+    {
+      "changeId": "change-5d9e7c8c5cb4357138e2f1fc",
+      "id": "plan-0251",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Explore",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.minimax.io/docs/pricing/overview"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。"
+      },
+      "after": {
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。2026-12-16 国际模型目录写 MiniMax-M4-Highspeed 仅按量付费，输出约快 2 至 3 倍。四档语言模型名单未列该型号。国际 API 每百万 tokens 输入 $1.60、缓存读取 $0.10、输出 $6.20。月费未改。中国站单价未在本次打开的国际价目页核对。"
+      },
+      "plan": "M Plan Explore"
+    },
+    {
+      "changeId": "change-659b0d17d2beef94401d947a",
+      "id": "plan-0207",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Pro",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。"
+      },
+      "after": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "plan": "Token Plan 个人版 Pro"
+    },
+    {
+      "changeId": "change-6f6e069e8aa5307f19ddabbb",
+      "id": "plan-0256",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md"
+      ],
+      "fields": [
+        "note",
+        "quota",
+        "tools"
+      ],
+      "before": {
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 125,000 AFP）。",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等"
+      },
+      "after": {
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 25,000、每周 87,500、每月 250,000。图片、视频、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 125,000 AFP）。日限额每日 00:00:00 重置。",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code、OpenAI4S 等"
+      },
+      "plan": "方舟 Agent Plan（Large）"
+    },
+    {
+      "changeId": "change-71b79bb985211878ac34afc7",
+      "id": "MiniMax|MiniMax-M4-Highspeed",
+      "kind": "api",
+      "vendor": "MiniMax",
+      "name": "MiniMax-M4-Highspeed",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.minimax.io/docs/pricing/overview"
+      ],
+      "fields": [
+        "apiCache",
+        "cur",
+        "inUSD",
+        "label",
+        "model",
+        "note",
+        "outUSD",
+        "region",
+        "url"
+      ],
+      "before": {
+        "apiCache": null,
+        "cur": null,
+        "inUSD": null,
+        "label": null,
+        "model": null,
+        "note": null,
+        "outUSD": null,
+        "region": null,
+        "url": null
+      },
+      "after": {
+        "apiCache": 0.1,
+        "cur": "USD",
+        "inUSD": 1.6,
+        "label": "MiniMax M4 Highspeed",
+        "model": "MiniMax-M4-Highspeed",
+        "note": "国际站按量价。模型目录写仅按量付费。中国站单价本次未打开。",
+        "outUSD": 6.2,
+        "region": "intl",
+        "url": "https://platform.minimax.io/docs/pricing/overview"
+      },
+      "model": "MiniMax-M4-Highspeed"
+    },
+    {
+      "changeId": "change-71f4dc1b7fce775b6f72b09a",
+      "id": "plan-0255",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md"
+      ],
+      "fields": [
+        "note",
+        "quota",
+        "tools"
+      ],
+      "before": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 50,000 AFP）。",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等"
+      },
+      "after": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 10,000、每周 35,000、每月 100,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 50,000 AFP）。日限额每日 00:00:00 重置。",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code、OpenAI4S 等"
+      },
+      "plan": "方舟 Agent Plan（Medium）"
+    },
+    {
+      "changeId": "change-77ab675cd386878eb7324f03",
+      "id": "plan-0266",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Free",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）"
+      },
+      "after": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器"
+      },
+      "plan": "Lumo Free"
+    },
+    {
+      "changeId": "change-83db69cae17443f3b8c3478f",
+      "id": "plan-0211",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Pro",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
+        "https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-plan-overview.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-12 的模型表和指定模型抵扣活动见 Lite 备注。"
+      },
+      "after": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-16 的模型表、新增工具和指定模型抵扣系数见 Lite 备注。月价未改。"
+      },
+      "plan": "方舟 Coding Plan Pro"
+    },
+    {
+      "changeId": "change-94684c4d1e2bad76bdda4eae",
+      "id": "plan-0267",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Basic",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）"
+      },
+      "after": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器"
+      },
+      "plan": "Lumo Basic"
+    },
+    {
+      "changeId": "change-99b3378e69dda0ffb5785a9c",
+      "id": "plan-0270",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Professional",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api",
+        "https://proton.me/lumo/pricing"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "codingSurface",
+        "cur",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 143.88,
+        "cat": "team",
+        "codingSurface": true,
+        "cur": "USD",
+        "includedModelQuota": true,
+        "modelAccess": "included",
+        "models": "Lumo Lite、Lumo Max。API 价与个人 Ultra 相同。",
+        "note": "加到任意 Proton Business 方案。定价页划线为每用户每月 $14.99，年付折月 $11.99，按年实付每用户 $143.88，可能另计税。Workspace Premium 划线每用户每月 $24.99、年付折月 $19.99、全年 $239.88，包含 Lumo Professional 以及其他 Proton 商务应用，本次不单列套餐。",
+        "ownClient": true,
+        "plan": "Lumo Professional",
+        "priceM": 14.99,
+        "priceY": 11.99,
+        "quota": "用量条数未公布。博文写每用户每月 $5 API credits。可试用 14 天。",
+        "region": "intl",
+        "seat": true,
+        "tools": "Lumo Code、Lumo API、管理工具与 SSO",
+        "url": "https://proton.me/lumo/pricing",
+        "windowPeriod": "unknown"
+      },
+      "plan": "Lumo Professional"
+    },
+    {
+      "changeId": "change-b4210f63ffb8d79ba99297bd",
+      "id": "plan-0269",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Ultra",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）"
+      },
+      "after": {
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器"
+      },
+      "plan": "Lumo Ultra"
+    },
+    {
+      "changeId": "change-d44ec185e467ce3f70110c18",
+      "id": "plan-0095",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。"
+      },
+      "after": {
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-d6ccdee32eed41ffe764d0d6",
+      "id": "plan-0205",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Essential",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。"
+      },
+      "after": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "plan": "Token Plan 个人版 Essential"
+    },
+    {
+      "changeId": "change-d9c64334495ad5b0c747b2c5",
+      "id": "plan-0252",
+      "kind": "plan",
+      "vendor": "MiniMax",
+      "name": "M Plan Build",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.minimax.io/docs/pricing/overview"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。"
+      },
+      "after": {
+        "note": "个人连续包月或连续包年。使用订阅 Key 接入第三方工具。实际扣量取决于模型、上下文和任务复杂度。2026-12-16 国际模型目录写 MiniMax-M4-Highspeed 仅按量付费，输出约快 2 至 3 倍。四档语言模型名单未列该型号。国际 API 每百万 tokens 输入 $1.60、缓存读取 $0.10、输出 $6.20。月费未改。中国站单价未在本次打开的国际价目页核对。"
+      },
+      "plan": "M Plan Build"
+    },
+    {
+      "changeId": "change-e3f44c2643d50c3c7924c12a",
+      "id": "plan-0269",
+      "kind": "plan",
+      "vendor": "Proton",
+      "name": "Lumo Ultra",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://proton.me/blog/lumo-code-api",
+        "https://proton.me/lumo/pricing"
+      ],
+      "fields": [
+        "annualTotal",
+        "cat",
+        "codingSurface",
+        "cur",
+        "includedModelQuota",
+        "modelAccess",
+        "models",
+        "note",
+        "ownClient",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "annualTotal": null,
+        "cat": null,
+        "codingSurface": null,
+        "cur": null,
+        "includedModelQuota": null,
+        "modelAccess": null,
+        "models": null,
+        "note": null,
+        "ownClient": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "annualTotal": 479.88,
+        "cat": "tool",
+        "codingSurface": true,
+        "cur": "USD",
+        "includedModelQuota": true,
+        "modelAccess": "included",
+        "models": "Lumo Lite、Lumo Max。API 每百万 tokens：Lite 输入 $0.25、缓存 $0.03、输出 $1；Max 输入 $1.50、缓存 $0.30、输出 $5。",
+        "note": "定价页划线月价 $49.99，年付折月 $39.99，按年实付 $479.88，标 20% off。30 天退款保证。Lumo API 与 Lumo Code 共用这 $50 credits。另购 credits 起价 $20，有效期 12 个月。博文写 Proton Visionary 含 Ultra 功能但每月只有 $5 API credits，未单列 Visionary 月费。Lumo Code 在全部档位可用，但需要 API key。对话用量条数未公布。取消后保留到当前计费周期结束。",
+        "ownClient": true,
+        "plan": "Lumo Ultra",
+        "priceM": 49.99,
+        "priceY": 39.99,
+        "quota": "Lumo Lite 与 Lumo Max 用量均为 Plus 的 5 倍，条数未公布。上下文 256K。含每月 $50 API credits，周期结束失效。",
+        "region": "intl",
+        "seat": false,
+        "tools": "Lumo Code（macOS、Windows、Linux 终端）、支持 Agent Client Protocol 的编辑器（含 Zed）",
+        "url": "https://proton.me/lumo/pricing",
+        "windowPeriod": "unknown"
+      },
+      "plan": "Lumo Ultra"
+    },
+    {
+      "changeId": "change-e7993779be6b99fd5d446a04",
+      "id": "plan-0204",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Lite",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Auto、Qwen4-Max、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、GLM-5.4、GLM-5.3 等，另含图像、语音和视频模型。",
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。"
+      },
+      "after": {
+        "models": "Auto、Qwen4-Max、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、GLM-5.4、GLM-5.3 等，另含图像、语音和视频模型。",
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "plan": "Token Plan 个人版 Lite"
+    },
+    {
+      "changeId": "change-fe16bbd494a0a1d03f6f805a",
+      "id": "plan-0093",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Max",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。"
+      },
+      "after": {
+        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览及组织模型策略；仅使用本档许可模型，按实际模型标准 credits 计费，无额外编排费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "plan": "Max"
+    },
+    {
+      "changeId": "change-fe1f53adbc6736688d194081",
+      "id": "plan-0094",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Business",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。"
+      },
+      "after": {
+        "note": "2026-12-30 起，未保存审查计费选择的组织或企业，其付费 Copilot 成员的代码审查默认计入仓库所属组织；可预先选择 Member 以维持按成员计费。Claude Opus 4.8 (fast) 已于 2026-11-30 从全部 Copilot 体验的模型选择器下线。2026-12-11 起可选 GPT-6.3 Astra。更新日志写明按提供方刊例价做按量计费，并逐步开放。Free 与 Pro 不在该名单。月费未改。2026-12-15 至太平洋时间 2026-12-31 23:59，Adaptive 力度的自动代码审查按 AI credits 七折。手动审查以及 Lite、Balanced、Max 力度的自动审查不含。公告没有逐档点名。2027-01-14 起，没有其他设置时的默认审查力度从 Balanced 改为 Adaptive。月费未改。"
+      },
+      "plan": "Business"
+    },
+    {
+      "changeId": "change-ff6b1f5be0a10364d0c6a545",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md"
+      ],
+      "fields": [
+        "note",
+        "quota",
+        "tools"
+      ],
+      "before": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 10,000 AFP）。",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code 等"
+      },
+      "after": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。",
+        "quota": "文本与向量模型共享 AFP 限额，每 5 小时 2,000、每周 7,000、每月 20,000。图片、语音模型和 Harness 没有 5 小时与周限额，日限额为月限额的一半（本档 10,000 AFP）。日限额每日 00:00:00 重置。",
+        "tools": "Claude Code、OpenCode、Codex CLI、OpenClaw、TRAE、DeepSeek Harness（DSH）、ZCode、Pi、Hermes Agent、WorkBuddy、Cline、Cursor、Roo Code、Kilo Code、OpenAI4S 等"
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
       "changeId": "change-3ce10b35ae086f7c1f125f1f",
       "id": "plan-0018",
       "kind": "plan",
