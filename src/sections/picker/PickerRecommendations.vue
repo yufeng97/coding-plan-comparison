@@ -64,7 +64,7 @@ watch(view, async () => {
 
 <template>
   <div class="picker-results">
-    <p id="pickerNote" class="chart-note" role="status" aria-live="polite" aria-atomic="true">{{ view.note }}
+    <p id="pickerNote" class="chart-note" role="status" aria-live="polite" aria-atomic="true">{{ view.note }}<span v-if="view.coverage" class="picker-coverage">{{ view.coverage }}</span>
       <button v-if="view.alternativeProtocol" type="button" class="linkish" @click="switchProtocol(view.alternativeProtocol[0])">改用 {{ view.alternativeProtocol[1] }}</button>
     </p>
     <button v-if="canCompare" type="button" class="chip compare-recommended" @click="compareRecommendations">

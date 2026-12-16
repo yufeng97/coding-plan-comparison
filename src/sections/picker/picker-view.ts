@@ -260,10 +260,14 @@ export function pickerRouteView() {
   const result = currentPickerRoutes();
   const cards = result.routes.map((route) => routeToCard(route, result.protocolName));
   const empty = result.poolCount === 0 ? pickerEmptyReason([]) : "";
-  const score = result.scoreCount || state.priority !== "ability" ? `${result.scoreCount} 档有 ${result.protocolName} 成绩` : `${result.protocolName} 暂无匹配成绩`;
+  const score = state.priority === "ability" && !result.scoreCount
+    ? `${result.protocolName} 暂无匹配成绩`
+    : `${result.protocolName} 成绩覆盖 ${result.scoreCount} 档`;
   const fallback = (state.priority === "ability" && !result.scoreCount) || (state.priority === "quota" && !result.quotaCount);
-  const note = result.poolCount > 0 ? `符合条件共 ${result.poolCount} 档 · ${result.quotaCount} 档可折算额度 · ${score}`
-    + (fallback ? `。改看「${cards[0]?.title}」。` : "") : "当前条件下没有匹配的套餐。";
+  const note = result.poolCount > 0
+    ? `符合条件共 ${result.poolCount} 档，${result.quotaCount} 档可折算额度。`
+    : "当前条件下没有匹配的套餐。";
+  const coverage = result.poolCount > 0 ? score + (fallback ? `。改看「${cards[0]?.title}」。` : "") : "";
   return {
     cards,
     apiRef: result.apiRef,
@@ -273,5 +277,6 @@ export function pickerRouteView() {
     alternativeProtocol: result.alternativeProtocol,
     empty,
     note,
+    coverage,
   };
 }
