@@ -3,6 +3,14 @@ const { collect, download, downloadCatalog } = require("../build/update-official
 const { registry } = require("../build/official-pricing/structured-offers");
 const { pageSnapshot, comparePages, stockFacts, summarize } = require("./signals");
 const { probes } = require("./probes");
+const { supplement } = require("./details");
+const { additional } = require("./additional");
+const rules = [
+  ...additional,
+  ...require("./international"),
+  ...require("./domestic"),
+  ...require("./availability"),
+];
 
 const planId = n => "plan-" + String(n).padStart(4, "0");
 
@@ -53,7 +61,12 @@ async function audit(data, now, previous = {}, options = {}) {
   const active = (options.probes || probes).filter(p => p.ids.every(n => byId.has(planId(n))));
   const keyOf = spec => spec.view ? spec.url+" #"+spec.view : spec.url;
   for (const spec of active) for (const n of spec.ids) add(planId(n),keyOf(spec));
-  const urls = [...new Set([...byId.values()].flatMap(keys => [...keys]))].filter(k => !k.includes(" #"));
+  // 补充规则自带官方地址，主解析器失败时仍可独立取证。
+  for (const spec of rules) for (const n of spec.ids) {
+    if (byId.has(planId(n))) add(planId(n),spec.page);
+  }
+  const keys = [...new Set([...byId.values()].flatMap(set => [...set]))];
+  const urls = keys.filter(k => !k.includes(" #"));
   const stock = new Map();
   await pool(urls,6,async url => {
     try {
@@ -61,12 +74,19 @@ async function audit(data, now, previous = {}, options = {}) {
       const plans = data.PLANS.filter(p => byId.get(p.id).has(url));
       try { stock.set(url, stockFacts(raw,plans)); }
       catch (error) { fail(url,issue(error)); }
-      pages.set(url,{url,plans,...pageSnapshot(raw)});
+      // JetBrains 的两个定价表只有页签属性声明用户类型，正文提取前保留其标题。
+      const body = url === "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
+        ? raw.replace(/<div [^>]*data-gtm="tab"[^>]*data-title="(Individual use|Organizations \(per-user model\))"[^>]*>/g,"$& $1 ")
+        : raw;
+      pages.set(url,{url,plans,...pageSnapshot(body)});
     } catch (error) { pages.set(url,{url,error:issue(error)}); }
   });
   for (const url of urls) for (const fact of stock.get(url) || []) observations.push({...fact,url});
 
-  const dynamic = active.filter(s => s.view);
+  const dynamic = keys.filter(k=>k.includes(" #")).map(key=>{
+    const [url,view] = key.split(" #");
+    return {url,view};
+  });
   if (dynamic.length) {
     const browser = await (options.createRenderer || require("./render").createRenderer)();
     try {
@@ -99,9 +119,10 @@ async function audit(data, now, previous = {}, options = {}) {
     } catch (error) { fail(key,issue(error)); }
   }
 
+  const gaps = supplement(rules,pages,byId,data.PLANS,observations);
   const { sources, baseline } = comparePages(pages,previous,now.toISOString());
   const rows = summarize(data,observations,byId,sources,failures);
   return { version:1, at:now.toISOString(), rows, sources, baseline,
-    primaryFailures:report.failures, parseErrors:Object.fromEntries(failures) };
+    gaps, primaryFailures:report.failures, parseErrors:Object.fromEntries(failures) };
 }
-module.exports = { audit };
+module.exports = { audit, rules };

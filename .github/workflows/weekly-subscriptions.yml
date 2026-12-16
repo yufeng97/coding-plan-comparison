@@ -50,7 +50,9 @@ jobs:
               echo "::warning::历史报告已过期或不可用，本次仅对照当前目录。"
             fi
           fi
-      - name: 核对当前目录所有永久 ID
+      - name: 核对当前目录所有永久 ID 并对比上期覆盖
+        env:
+          SUBSCRIPTION_PRIOR_REPORT: ${{ runner.temp }}/prior/report.json
         run: npm run pricing:weekly
       - name: 确认未改动正式数据及站点
         if: always()

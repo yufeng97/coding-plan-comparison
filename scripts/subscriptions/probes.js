@@ -287,7 +287,7 @@ const probes = [
   {
     url:"https://www.trae.ai/pricing",view:"Monthly TRAE",ids:[266,197,267,268],
     parse(text) {
-      one(text,/Free \$0 Start for free Auto mode only/);
+      one(text,/Free \$0 [^$]{1,170}Get started Pro Recommended/);
       return [observe(266,usd,{priceM:0},"listed"), ...["Pro Recommended","Pro\\+","Ultra"].map((tier,i)=>{
         const m=one(text,new RegExp(tier+" \\$([\\d.]+) per month, auto-renews"));
         return observe([197,267,268][i],usd,{priceM:amount(m[1])},"listed");

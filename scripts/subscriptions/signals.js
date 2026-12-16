@@ -83,9 +83,17 @@ function directoryState(plan, data) {
 function compareField(field, expected, observations) {
   const values = fields[field].flatMap(key => {
     const seen = observations.filter(f => key === "availability" ? f.availability : Object.hasOwn(f.fields, key));
-    return seen.map(f => ({ field:key, url:f.url, view:f.view, actual:key === "availability" ? f.availability : f.fields[key], expected:expected[key] }));
+    return seen.map(f => ({ field:key, url:f.url, view:f.view, evidence:f.evidence, actual:key === "availability" ? f.availability : f.fields[key], expected:expected[key] }));
   });
+  if (field === "quota") for (const f of observations.filter(o => o.detail)) {
+    values.push({ field: "detail", label: f.detail.label, url: f.url, view: f.view, evidence: f.evidence,
+      actual: f.detail.actual, expected: f.detail.expected });
+  }
   if (!values.length) return { state: "pending", values };
+  if (field === "quota" && values.every(v=>v.field==="detail" && v.expected===null) &&
+      new Set(values.map(v=>JSON.stringify([v.label,v.actual]))).size===1) return { state:"observed", values };
+  if (field === "availability" && expected.availability === "unverified" &&
+      new Set(values.map(v=>v.actual)).size === 1) return { state:"observed", values };
   const changed = values.some(v => JSON.stringify(v.actual) !== JSON.stringify(v.expected));
   return { state: changed ? "different" : "matched", values };
 }
@@ -122,13 +130,14 @@ function summarize(data, observations, byId, sources, failures) {
     const price = compareField("price",expected,current);
     const quota = compareField("quota",expected,current);
     const availability = compareField("availability",expected,current);
+    const leads = current.filter(o=>o.lead).map(o=>o.lead+" "+o.url);
     const alerts = [...new Set(visits.flatMap(v => v.changes))];
     const errors = [...new Set([...visits.map(v => v.error).filter(Boolean), ...links.flatMap(k => failures.get(k)||[])])];
     const different = [price,quota,availability].some(r => r.state === "different");
-    const priority = different ? "字段差异" : alerts.length ? "页面变化" : errors.length ? "来源异常" :
+    const priority = different ? "字段差异" : [quota,availability].some(r=>r.state==="observed") ? "新证据" : alerts.length ? "页面变化" : errors.length ? "来源异常" :
       [price,quota,availability].some(r => r.state === "pending") ? "证据不足" : "已比对";
     return {id:plan.id, vendor:plan.vendor, plan:plan.plan, currency:plan.cur, seat:plan.seat, priority,
-      status:checks.status, checkedAt:checks.checkedAt, expected, price, quota, availability, links, errors, alerts};
+      status:checks.status, checkedAt:checks.checkedAt, expected, price, quota, availability, links, errors, alerts, leads};
   });
   if (!rows.length) throw Error("订阅目录为空");
   return rows;
