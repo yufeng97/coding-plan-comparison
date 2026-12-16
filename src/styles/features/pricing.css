@@ -137,7 +137,10 @@ table.is-empty thead { display: none; }
 .token-empty { color: var(--faint); }
 
 @media (max-width: 700px) {
-  .plan-detail-fields > div { grid-template-columns: 1fr; gap: 4px; }
+  .plan-detail-fields > div { grid-template-columns: 6em minmax(0, 1fr); gap: 10px; padding-block: 9px; }
+  .plan-detail-fields dt { font-size: 13px; text-wrap: balance; }
+  .plan-detail-fields dd { line-height: 1.7; }
+  #planDetailsBody .maintenance-plan-actions { margin-block: 4px; }
 }
 
 /* ---------- 数据表精简列（各宽度通用） ----------

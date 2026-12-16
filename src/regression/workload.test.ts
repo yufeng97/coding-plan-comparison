@@ -11,6 +11,9 @@ test("追平月费和额度覆盖独立，不能把超出参考下限的价差�
   const result = workload({}, { cur: "CNY", inCNY: 2, outCNY: 2 })!;
   const cheaperApi = app.compareMonthlyCost(result, 100, 45);
   near(cheaperApi.threshold, 50);
+  expect(app.compareMonthlyCost(result, 87.56, 45).crossover).toContain("43.78M tokens");
+  expect(app.compareMonthlyCost(result, 2200, 45).crossover).toContain("1.1B tokens");
+  expect(app.compareMonthlyCost(result, 0.01, 45).crossover).toContain("5000 tokens");
   expect(cheaperApi.title).toContain("按量每月少付约 ¥12");
   expect(cheaperApi.noCache).toBe("");
   const cached = workload({ cache: "95" }, { cur: "CNY", inCNY: 2, outCNY: 2, apiCache: 0.2 })!;

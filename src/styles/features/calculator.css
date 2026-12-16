@@ -47,7 +47,7 @@
 .cost-choices fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .cost-choices legend { margin-bottom: 6px; padding: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
 @media (max-width: 700px) {
-  .cost-choices { flex-direction: column; gap: 10px; }
+  .cost-choices { flex-direction: column; gap: 14px; }
   .cost-choices button { padding-inline: 6px; flex: auto; }
 }
 .cost-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
@@ -82,4 +82,5 @@
 @media (max-width: 700px) {
   .cost-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cost-model { grid-column: 1 / -1; }
+  .cost-form input, .cost-form select, .usage-import-field textarea { font-size: 16px; min-height: 44px; }
 }

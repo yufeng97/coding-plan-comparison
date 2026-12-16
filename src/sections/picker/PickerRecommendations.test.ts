@@ -2,8 +2,7 @@ import { describe, expect, test } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import PickerControls from "./PickerControls.vue";
 import PickerRecommendations from "./PickerRecommendations.vue";
-import { APP_DEFAULTS, pickerState } from "@state/app";
-import { cmpState } from "@state/app";
+import { APP_DEFAULTS, cmpState, pickerState } from "@state/app";
 
 function resetPicker() {
   Object.assign(pickerState, APP_DEFAULTS.picker);
@@ -20,6 +19,7 @@ describe("PickerControls & PickerRecommendations (multi-route Plan B)", () => {
     });
     await flushPromises();
 
+    await wrapper.get("#pickerProtocol").setValue("cursorbench-4-1");
     const cards = wrapper.findAll("#quickGrid .quick-card");
     expect(cards.length).toBeGreaterThanOrEqual(3);
     expect(wrapper.find(".quick-card-api").exists()).toBe(true);

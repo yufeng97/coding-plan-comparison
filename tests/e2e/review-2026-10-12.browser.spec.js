@@ -199,11 +199,16 @@ test("脚本接管前：预渲染控件暂不响应点按，渠道参数不隐�
   expect(await page.locator("#quickGrid .cmp-add").first().evaluate((button) => getComputedStyle(button).pointerEvents)).toBe("none");
   await page.locator("#pickerRules > summary").click();
   await expect(page.locator("#pickerRules")).toHaveAttribute("open", "");
+  const lookup = page.getByRole("searchbox", { name: "搜索套餐、工具或模型" });
+  await lookup.focus();
+  await page.keyboard.type("GLM 5.3");
   release();
   await waitForApp(page);
   await expect(page.locator("#app")).not.toHaveAttribute("data-prerendered", "");
   await expect(html).not.toHaveClass(/js-pending/);
   await expect(page.locator("#pickerRules")).toHaveAttribute("open", "");
+  await expect(lookup).toHaveValue("GLM 5.3");
+  await expect(lookup).toBeFocused();
   expect(await page.locator("#quickGrid .cmp-add").first().evaluate((button) => getComputedStyle(button).pointerEvents)).not.toBe("none");
 });
 

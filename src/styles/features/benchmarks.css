@@ -82,6 +82,7 @@
 }
 
 @media (max-width: 700px) {
+  .public-benchmark-panel .maintenance-select select { min-height: 44px; font-size: 16px; }
   /* 长协议占整行，搜索和清除放在一起。 */
   .public-benchmark-controls { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 8px; }
   .public-benchmark-controls .maintenance-select:not([for="publicModelSearch"]) { grid-column: 1 / -1; }

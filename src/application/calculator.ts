@@ -81,7 +81,7 @@ export function openWorkloadCalculator() {
         }
         // 自填缓存价和已归属单一模型的实际用量，应继续绑定到对应报价。
         if (calcState.model !== primary?.apiKey || (!calcState.cachePrice && calcUiState.usage !== "input")) calcState.model = "";
-        if (pickerState.budget !== "any") calcState.budget = "";
+        // 未填写的预算由 effectiveWorkload 跟随选购上限，保留用户单独填写的试算预算。
     }, renderCostCalculator);
     calcUiState.feedback = !primary ? "当前条件没有匹配套餐，可选择 API 模型单独算账。"
         : primary.apiKey ? "已带入默认套餐与同名的 API 模型。"

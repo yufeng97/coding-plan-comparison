@@ -84,6 +84,10 @@
   #cmpTable thead th:first-child, #cmpTable tbody th { width: 64px; white-space: normal; text-wrap: balance; }
   #cmpTable tr[data-cmp-row="position"] .tag { display: block; width: fit-content; margin-bottom: 4px; }
   #cmpTable td + td, #cmpTable th + th { border-left: 1px solid var(--line); }
-  .cmp-col-actions .chip { justify-content: center; flex: 1 1 100%; padding-inline: 4px; }
+  .cmp-col-actions .chip { justify-content: center; flex: 1 0 auto; padding-inline: 3px; font-size: 12px; }
+  .cmp-col-actions { gap: 4px; }
+  .cmp-detail-label { display: none; }
+  #cmpTable [data-cmp-row="payment"] td > div:first-child { font-weight: 600; color: var(--accent); }
+  #cmpTable thead th { line-height: 1.45; }
   #cmpTable :is(.tag, .badge, .nowrap) { max-width: 100%; white-space: normal; }
 }

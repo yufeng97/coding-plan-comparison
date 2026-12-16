@@ -19,7 +19,7 @@ test("自填预算只在确认时更新，分享、预设、默认试算和手�
   await expect(input).toBeFocused();
   await input.fill("-1");
   await input.press("Enter");
-  expect(await input.evaluate(el => el.validationMessage)).toContain("整数");
+  expect(await input.evaluate(el => el instanceof HTMLInputElement && el.validationMessage)).toContain("整数");
   await expect(page).not.toHaveURL(/budget=/);
   await input.press("Escape");
   await expect(start).toBeFocused();
@@ -45,7 +45,7 @@ test("自填预算只在确认时更新，分享、预设、默认试算和手�
   await page.locator("#costBudget").fill("85");
   await page.getByRole("link", {name: "怎么选"}).click();
   await select.selectOption("100");
-  await page.getByRole("link", {name: "用量算账", exact: true}).click();
+  await page.locator("#checkWorkloadBtn").click();
   await expect(page.locator("#costBudget")).toHaveValue("85");
 });
 
@@ -89,6 +89,11 @@ test("搜索入口直达型号，目录可以按类别展开，返回后保留�
   await search.press("Enter");
   await expect(page.locator("#guideQuery")).toHaveValue("GLM 5.3");
   await page.getByRole("link", { name:"GLM-5.3 在哪里能用？" }).click();
+  const guide = page.url();
+  await page.goBack();
+  await expect(page.locator("#guideQuery")).toHaveValue("GLM 5.3");
+  await page.goForward();
+  await expect(page).toHaveURL(guide);
   await page.goBack();
   await expect(page.locator("#guideQuery")).toHaveValue("GLM 5.3");
   await page.getByRole("button", { name:"清除搜索" }).click();
@@ -114,6 +119,8 @@ test("首屏最低价与评测结果可直达明细，搜索不会把原名次�
   await page.getByRole("link", {name:"模型评测"}).click();
   const preview = page.locator(".benchmark-preview");
   await expect(preview).toBeInViewport();
+  await page.locator("#publicBenchmarkFamily").selectOption("cursorbench");
+  await page.locator("#publicBenchmarkSelect").selectOption("cursorbench-4-1");
   const row = page.locator("#publicBenchmarkBody tr").nth(2);
   const model = await row.locator("th strong").innerText();
   const rank = await row.locator("td").first().innerText();

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
 import { dataRevision } from "@state/maintenance";
-import { APP_DEFAULTS, CMP_MAX, cmpState, pickerState, tableState } from "@state/app";
+import { APP_DEFAULTS, calcState, CMP_MAX, cmpState, pickerState, tableState } from "@state/app";
 import { setPicker } from "@app/picker";
 import { focusTableControl } from "@browser/interaction";
 import { openWorkloadCalculator } from "@app/calculator";
@@ -87,7 +87,7 @@ watch(view, async () => {
   </div>
 
   <div class="picker-after">
-    <button id="checkWorkloadBtn" type="button" class="chip workload-check" @click.stop="openWorkloadCalculator()">按我的真实用量算账 →</button>
+    <button id="checkWorkloadBtn" type="button" class="chip workload-check" @click.stop="openWorkloadCalculator()">{{ calcState.model ? '带入首选型号重新试算' : '按我的真实用量算账' }} →</button>
     <ServiceActions @copy-summary="copyPickerSummary()" />
   </div>
 

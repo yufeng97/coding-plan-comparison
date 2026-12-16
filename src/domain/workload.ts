@@ -159,6 +159,12 @@ export function fmtCalcCNY(n: number) {
     return n > 0 && n < 1 ? "¥" + Number(n.toPrecision(2)) : fmtCNY(n);
 }
 
+/** 临界点取四位有效数字，避免按整 M 取整后看似与示例用量相同。 */
+export function breakEvenTokens(m: number) {
+    if (m < 0.01) return String(Math.ceil(m * 1e6));
+    return m >= 1000 ? Number((m / 1000).toPrecision(4)) + "B" : Number(m.toPrecision(4)) + "M";
+}
+
 /** 仅比较同一型号的两张账单。订阅是否装得下用量需另有证据，追平月费不代表能达到此用量。 */
 export function compareMonthlyCost(result: WorkloadResult, subscription: number, quotaM: number | null) {
     const api = result.costCNY;
@@ -174,7 +180,7 @@ export function compareMonthlyCost(result: WorkloadResult, subscription: number,
         : !enough ? `用量超过参考下限 ${fmtTok(quotaM)}，需核对超额费用。`
         : `参考下限 ${fmtTok(quotaM)}，仍需核对短时限额与共享池。`;
     const crossover = threshold == null ? ""
-        : `每月约 ${fmtTok(threshold)} tokens 时两者同价${quotaM != null && threshold > quotaM ? "，已超参考下限" : ""}。`;
+        : `每月约 ${breakEvenTokens(threshold)} tokens 时两者同价${quotaM != null && threshold > quotaM ? "，已超参考下限" : ""}。`;
     const noCache = result.noCacheCNY - api >= 0.005
         ? `若无缓存命中，API 约 ${fmtCalcCNY(result.noCacheCNY)}/月。` : "";
     return { api, subscription, title, limit, crossover, threshold, noCache };

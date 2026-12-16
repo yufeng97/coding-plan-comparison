@@ -9,9 +9,11 @@ import { useModalDialog } from "../../composables/useModalDialog";
 import { planDetailsView } from "@app/plan-details";
 import { navigateToSection } from "@app/section-navigation";
 import { closeCmpModal, PLAN_COLUMNS } from "@app/tables";
-import PlanHistory from "../follow/PlanHistory.vue";
+import { asyncPanel } from "../../components/async-panel";
 import WatchButton from "../../components/WatchButton.vue";
 import CompareButton from "../../components/CompareButton.vue";
+// 只有用户查看完整权益时才需要历史面板。历史数据依旧在展开后获取。
+const PlanHistory = asyncPanel("价格与权益历史", () => import("../follow/PlanHistory.vue"));
 const planId = ref(""), dialog = ref<HTMLDialogElement | null>(null), backdrop = ref<HTMLElement | null>(null);
 const followFeedback = ref("");
 const modal = useModalDialog({
@@ -43,6 +45,7 @@ async function show(id: string, trigger: HTMLElement | null = null) {
   planId.value = id;
   followFeedback.value = followView.storageMessage;
   await nextTick();
+  if (dialog.value) dialog.value.scrollTop = 0;
   if (wasOpen || modal.isOpen()) { focusTableControl(document.getElementById("planDetailsCloseBtn")); return; }
   modal.open(active);
 }
@@ -66,9 +69,19 @@ onBeforeUnmount(() => {
         <strong>高风险 · 仅供查账</strong>建议暂停充值和续费。停运尚未证实。
         <a :href="'./' + risk.path">查看风险依据 →</a>
       </p>
+      <div class="maintenance-plan-actions">
+        <CompareButton v-if="!risk" :plan="plan" scope="planDetails" />
+        <WatchButton :plan="plan" />
+        <a :href="'./subscriptions/#add=' + plan.id">{{ risk ? "补记历史支出" : "记入我的订阅" }}</a>
+        <a v-if="!risk && safeLink(plan.url)" :href="safeLink(plan.url)" target="_blank" rel="noopener">官网购买与权益规则 ↗</a>
+      </div>
+      <p id="planFollowFeedback" class="table-feedback" role="status" aria-live="polite">{{ followFeedback }}</p>
       <dl class="plan-detail-fields"><div v-for="field in fields" :key="field.label"><dt>{{ field.label }}</dt><dd v-if="field.links && field.links.length"><template v-for="(link, index) in field.links" :key="link.href + index"><template v-if="index"> · </template><a :href="link.href" target="_blank" rel="noopener">{{ link.text }}</a></template></dd><dd v-else-if="field.links">—</dd><dd v-else>{{ field.value }}</dd></div></dl>
-      <div class="maintenance-plan-actions"><CompareButton v-if="!risk" :plan="plan" scope="planDetails" /><WatchButton :plan="plan" /><button id="planDetailsReportBtn" type="button" class="chip" @click="reportError">价格有误？去纠错</button><a v-if="!risk && safeLink(plan.url)" :href="safeLink(plan.url)" target="_blank" rel="noopener">官网购买与权益规则 ↗</a></div>
-      <p id="planFollowFeedback" class="table-feedback" role="status" aria-live="polite">{{ followFeedback }}</p><div class="maintenance-plan-actions"><a :href="'./history/' + plan.id + '/#timeline'">查看价格与权益历史</a><a :href="'./subscriptions/#add=' + plan.id">{{ risk ? "补记历史支出" : "记入我的订阅" }}</a></div><PlanHistory :key="plan.id" :plan-id="plan.id" />
+      <div class="maintenance-plan-actions">
+        <a :href="'./history/' + plan.id + '/#timeline'">查看价格与权益历史</a>
+        <button id="planDetailsReportBtn" type="button" class="chip" @click="reportError">价格有误？去纠错</button>
+      </div>
+      <PlanHistory :key="plan.id" :plan-id="plan.id" />
     </div>
   </dialog>
 </template>

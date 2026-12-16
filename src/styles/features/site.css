@@ -90,10 +90,9 @@ main:has(> .hero:not([hidden])) { background: radial-gradient(ellipse 78% 340px 
 @media (max-width: 700px) {
   .hero-top { display: block; }
   .hero-inner::before {
-    content: ""; position: absolute; right: 5px; top: 6px; width: 82px; height: 51px;
-    background: url("../../assets/compare.svg") center / 122px auto no-repeat; pointer-events: none;
+    content: ""; position: absolute; right: 5px; top: 2px; width: 82px; height: 47px;
+    background: url("../../assets/compare.svg") center / 110px auto no-repeat; pointer-events: none;
   }
-  .hero-news-pill { width: calc(100% - 72px); }
   .hero-lookup { width: 100%; }
   .hero-lookup form { display: none; }
   .hero-news-pill { gap: 4px; font-size: 13px; margin-top: 5px; }
@@ -102,7 +101,6 @@ main:has(> .hero:not([hidden])) { background: radial-gradient(ellipse 78% 340px 
 
 @media (max-width: 369px) {
   .hero-inner::before { display: none; }
-  .hero-news-pill { width: 100%; }
 }
 
 /* 动态时间线的状态标记 */

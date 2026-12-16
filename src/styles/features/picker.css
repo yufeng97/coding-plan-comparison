@@ -214,7 +214,7 @@ button.picker-all-link:hover { text-decoration: underline; }
   .picker-status-bar { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .picker-priority .filter-caption { display: none; }
   .picker-results { grid-template-columns: minmax(0, 1fr) auto; margin: 8px 0 10px; gap: 2px 8px; }
-  .picker-results .chart-note { grid-column: 1 / -1; font-size: 12px; overflow-wrap: anywhere; }
+  .picker-results .chart-note { grid-column: 1 / -1; font-size: 12px; overflow-wrap: anywhere; text-wrap: balance; }
   .picker-results:has(.compare-recommended) .chart-note { grid-column: 1; }
   .compare-recommended { justify-self: end; min-height: 34px; padding: 4px 8px; }
   .other-plans { font-size: 18px; }
