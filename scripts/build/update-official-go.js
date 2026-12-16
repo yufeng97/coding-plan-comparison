@@ -83,6 +83,7 @@ function buildAudit(plans, html, catalog, now, includeTeam = false) {
     return label + " $" + value;
   }).join("、"));
   const limits = source(MODELS, activeTiers.map((t, i) => t.key + " monthly_usage：" + amounts[i]).join("；"));
+  const observations = [];
   const records = activeTiers.flatMap((tier, i) => {
     const matches = plans.filter((p) => p.id === tier.id);
     const p = matches[0];
@@ -92,13 +93,14 @@ function buildAudit(plans, html, catalog, now, includeTeam = false) {
         p.autoRenewMonthly != null || p.singleMonthPrice != null) throw new Error("正式套餐的身份、单位或窗口发生变化：" + tier.id);
     const candidate = { priceM: prices[i], quota: (tier.key === "go-teams" ? "从 1 名成员起售，每名成员的付费模型共享该成员的月度额度。" : "付费模型共享月度额度。") + "5 小时为月额度的 " + rolling + "%，每周为 " + weekly +
       "%。整月只用一种模型时的美元上限示例：" + amounts[i] + "。各模型不可相加。" };
+    observations.push({ id: p.id, url: DOCS, fields: candidate, supportingUrl: MODELS });
     const changes = Object.entries(candidate).filter(([field, value]) => p[field] !== value);
     if (!changes.length) return [];
     return [{ kind: "plan", id: p.id, vendor: VENDOR, name: p.plan, status: "changed", checkedAt,
       sourceIds: [terms.id, limits.id], reason: "自动核对官方套餐表、共享额度窗口和指定模型的 monthly_usage；只复核月费及额度示例。",
       old: Object.fromEntries(changes.map(([field]) => [field, p[field]])), patch: Object.fromEntries(changes) }];
   });
-  return { sources: [terms, limits], records };
+  return { sources: [terms, limits], records, observations };
 }
 
 async function readOfficial(url, mime) {
@@ -117,7 +119,7 @@ async function main() {
   const dir = fs.mkdtempSync(path.join(root, "data/audit/.official-go-"));
   try {
     const input = path.join(dir, "audit.json");
-    fs.writeFileSync(input, JSON.stringify(audit));
+    fs.writeFileSync(input, JSON.stringify({ records: audit.records, sources: audit.sources }));
     syncPricingAudit(root, { incremental: true, input, now });
     for (const row of audit.records) console.log(row.id, row.name, JSON.stringify(row.old), "→", JSON.stringify(row.patch));
   } finally {

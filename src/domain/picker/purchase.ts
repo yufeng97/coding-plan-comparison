@@ -1,5 +1,5 @@
 import { isFreeCodingEntry, isPersonalMonthly, isOneTimePlan, isFourWeekPlan, mainlandAccessOf, PLANS } from '../../generated/catalog';
-import { shortVendor, fmtCNY, type MetricRow } from '../core';
+import { billedMonthlyOnAnnualTerm, shortVendor, fmtCNY, type MetricRow } from '../core';
 import { toCNY } from '../metrics';
 import {
     BUDGET_EPS, PICKER_BILLING_LABELS, PICKER_UNKNOWN_PRICE, pickerAnnualExact, pickerAnnualNative,
@@ -32,10 +32,11 @@ function monthlyOffer(plan: Plan, mode: string) {
 
 export function paymentQuote(plan: Plan, billing: string): PaymentQuote {
     const mode = Object.hasOwn(PICKER_BILLING_LABELS, billing) ? billing : "M";
-    const label = PICKER_BILLING_LABELS[mode]!;
     const annual = mode === "Y";
-    const annualApprox = annual && ((plan.priceM ?? 0) > 0 || (plan.priceY ?? 0) > 0) && pickerAnnualExact(plan) == null;
-    const periodMonths = annual ? 12 : 1;
+    const monthlyContract = annual && billedMonthlyOnAnnualTerm(plan);
+    const label = monthlyContract ? "年约月付" : PICKER_BILLING_LABELS[mode]!;
+    const annualApprox = annual && !monthlyContract && ((plan.priceM ?? 0) > 0 || (plan.priceY ?? 0) > 0) && pickerAnnualExact(plan) == null;
+    const periodMonths = annual && !monthlyContract ? 12 : 1;
     const unavailable = (): PaymentQuote => ({
         mode, label, cur: plan.cur, available: false, inferred: false, monthlyNative: null, monthlyCNY: null,
         firstNative: null, renewalNative: null, annualNative: null, annualApprox, periodMonths,
@@ -49,7 +50,7 @@ export function paymentQuote(plan: Plan, billing: string): PaymentQuote {
     // 年付优先取全年实付再折月，避免标价四舍五入影响预算比较。
     const annualNative = annual ? pickerAnnualNative(plan) : monthly * 12;
     const monthlyNative = annual ? (annualNative ?? 0) / 12 : monthly;
-    const firstNative = annual ? annualNative : monthlyNative;
+    const firstNative = periodMonths === 12 ? annualNative : monthlyNative;
     const monthlyCNY = toCNY(monthlyNative, plan.cur);
     if (!Number.isFinite(monthlyCNY)) return unavailable();
     return { mode, label, cur: plan.cur, available: true, inferred, monthlyNative, monthlyCNY,
@@ -105,7 +106,7 @@ export function createPurchaseRules(pickerState: PickerCriteria) {
         const quote = pickerPaymentQuote(p);
         if (!quote.available)
             return "未列公开" + quote.label + "价格";
-        return pickerMoney(quote.monthlyNative, p.cur) + "/月" + (quote.mode === "Y" ? "（年付折月）" : "") +
+        return pickerMoney(quote.monthlyNative, p.cur) + "/月" + (quote.mode === "Y" ? (quote.periodMonths === 1 ? "（年约月付）" : "（年付折月）") : "") +
             (p.cur === "CNY" ? "" : "，约 " + fmtCNY(quote.monthlyCNY ?? 0));
     }
 

@@ -38,9 +38,28 @@ npm run news:impact
 
 自定义回放用 `npm run news:impact -- 输入.json 输出.json`。核对报告时间、来源错误和未发表原文。拒绝截断、失败或数量不符的队列。报告与本机用户数据都不随站发布。
 
+### 每周订阅套餐全量核查
+
+[周检工作流](../.github/workflows/weekly-subscriptions.yml)计划于北京时间每周一 09:37 在 main 上运行，支持在 [GitHub Actions](https://github.com/yufeng97/coding-plan-comparison/actions/workflows/weekly-subscriptions.yml) 手动执行。首次发布或修改该工作流文件时额外运行一次。仅授予仓库与 Actions 读取权限。周检独立于原有的每日核价，不改目录、推荐和成功核价日期。
+
+本地在已按 lockfile 安装依赖的工作区运行以下命令。浏览器只打开登记的公开页，切换指定付款周期或团队版，不登录、不下单。
+
+```sh
+npx playwright install chromium
+npm run pricing:weekly
+```
+
+每次按当前 `PLANS` 的永久 ID 建清单，含停售、仅续费和风险档案。读取登记的官网、核价证据和补充来源，同一静态地址只发起一组请求。复用每日核价解析器，并通过[补充规则](../scripts/subscriptions/probes.js)核对动态档位、计费周期、各时间窗口额度、上架、限量、售罄和存量资格。核到部分字段只说明这些字段已比对。页面没有列出套餐、地区受限、证书错误或无法访问均不能直接推断停售。
+
+在运行摘要查看计数和优先事项。下载 `subscription-weekly-运行编号-尝试次数` 产物，保留 60 天。本地输出位于 `data/audit/subscription-weekly/`，不随网站发布。
+
+1. 先在 `review.csv` 看字段差异，再看页面变化、来源异常和证据不足。分别查看价格、额度、上下架的已比对字段与原文链接。共用一页的多个档位可能收到相同提醒。
+2. 用 `report.json` 查每一项的目录值、读取值、计费视图及来源错误。按原币、席位、地区、购买资格和周期复核原文，确认后按增量核价规则提交。仅核实权益时标记 `entitlementsOnly`。参考[本次 69 档补核记录](subscription-followup-2026-12-16.md)。
+3. `summary.md` 汇总结果。`baseline.json` 保存可读页面的指纹。下次取主线最近成功运行的基线，对照金额、额度、售卖用语及档名变化。新来源或报告过期时建立新基线，依然对照目录。访问失败时保留上次成功的页面指纹，不沿用上次的字段结论。整轮取不到任何有效价格证据时作业失败，仍上传诊断信息。
+
 ### 厂商官网自动核价
 
-每日新闻采集结束后，GitHub Actions 运行 `npm run pricing:official`。目录内 61 个厂商或地区产品均有官网核查入口。专用解析器覆盖 92 档套餐，另有 168 档登记在[结构化报价清单](../scripts/build/official-pricing/structured-sources.json)。清单中的 `url` 必须与永久 ID 在套餐目录中的地址一致，官网迁移后通过 `canonical` 指定已核实的最终下载地址。按席位、限地区、仅老用户和其他特殊条件仍需人工核对。运行摘要列出已核实和仍需复审的数量。
+每日新闻采集结束后，GitHub Actions 运行 `npm run pricing:official`。目录内 61 个厂商或地区产品均有官网核查入口。专用解析器覆盖 92 档套餐，另有 188 档登记在[结构化报价清单](../scripts/build/official-pricing/structured-sources.json)。清单中的 `url` 必须与永久 ID 在套餐目录中的地址一致，官网迁移后通过 `canonical` 指定已核实的最终下载地址。按席位、限地区、仅老用户和其他特殊条件仍需人工核对。运行摘要列出已核实和仍需复审的数量。
 
 核价日志分开列出主来源和可选目录的失败数。可选页面返回 200 但缺少能唯一匹配的常规月费时，相关套餐仍待复核。页面只有导航数据时也适用这一规则。页面无法下载或商品数据损坏时，保留失败原因、待复核数量以及原有价格证据。
 

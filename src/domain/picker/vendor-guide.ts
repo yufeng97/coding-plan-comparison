@@ -53,7 +53,7 @@ export function guideOffer(p: Plan, criteria: PickerCriteria, quote: PaymentQuot
   if (!matchesTool(p, criteria.tool)) notes.push("未确认支持当前所选工具");
   if (annual) {
     price = priceText(p, "priceY") + "/" + priceUnit(p);
-    notes.push("年付折月，" + annualPaymentText(p));
+    notes.push((quote.periodMonths === 1 && quote.mode === "Y" ? "" : "年付折月，") + annualPaymentText(p));
   } else if (quote.available && quote.monthlyNative > 0 && quote.mode !== "Y") {
     price = pickerMoney(quote.monthlyNative, p.cur) + "/" + priceUnit(p);
     if (quote.mode === "A") notes.push(quote.inferred ? "续费按标价估算" : "连续包月价");
@@ -68,7 +68,7 @@ export function guideOffer(p: Plan, criteria: PickerCriteria, quote: PaymentQuot
 
 // 只写影响选择的差异。价格、周期和额度仍由对应的目录行提供。
 const choices: Partial<Record<string, [string, string]>> = {
-  "plan-0073": ["需要在其他客户端使用兼容 API，愿意单独支付用量费。", "将月费、手续费和用量费相加，再与自带额度的编程订阅比较。"],
+  "plan-0073": ["需要在其他客户端使用兼容 API，愿意单独支付用量费。", "先核实账单能抵扣多少用量，再加上手续费和超出部分。不要把已抵扣的用量算两次。"],
   "plan-0210": ["主要使用方舟 Coding Plan 支持的文本模型，先试用较低月费的 Lite。", "去开通管理页核对短时、周和月上限。需要 M4 时，另看 Agent Plan。"],
   "plan-0211": ["已在使用 Coding Plan，Lite 的用量窗口经常不够。", "先对比管理页的实际限额。Agent Plan 使用另一套模型清单和额度单位，不能按月费等额换算。"],
   "plan-0259": ["用 Comate 做日常补全，积分耗尽后能接受切换到 Auto-Free。", "先看免费模式每小时的用量是否够用，再比较增量包和旗舰版。"],

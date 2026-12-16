@@ -19,6 +19,39 @@ async function paymentText(p: Plan) {
   return paymentSummary(p).join("\n");
 }
 
+test("Code Assist 存量席位按月出账，不能把年约总额或单月价填作年度扣款", async () => {
+  const { annualPaymentText } = await import("../domain/picker/payment");
+  const { paymentQuote } = await import("../domain/picker/purchase");
+  const { suggestedPayment } = await import("../domain/subscriptions");
+  const { planPriceLabel } = await import("../domain/core");
+  const { PLANS } = await import("../generated/catalog");
+  for (const id of ["plan-0021", "plan-0022"]) {
+    const p = PLANS.find(plan => plan.id === id)!;
+    const quote = paymentQuote(p, "Y");
+    assert.equal(quote.periodMonths, 1);
+    assert.equal(quote.firstNative, p.priceY);
+    assert.equal(quote.renewalNative, p.priceY);
+    assert.equal(quote.annualNative, p.priceY! * 12);
+    assert.equal(suggestedPayment(p, "year"), null);
+    assert.match(planPriceLabel(p, "Y"), /年约月付/);
+    assert.match(annualPaymentText(p), /按月出账/);
+  }
+});
+
+test("银行卡处理费随报价提示，按量结算与最少席位单独列出", async () => {
+  const { additionalFeeNotes } = await import("../domain/picker/payment");
+  const { PLANS } = await import("../generated/catalog");
+  const item = (id: string) => PLANS.find(p => p.id === id)!;
+  assert.equal(item("plan-0073").priceM, 15);
+  assert.match(additionalFeeNotes(item("plan-0073")).join(" "), /\$1\.01/);
+  assert.equal(item("plan-0051").priceM, null);
+  assert.equal(item("plan-0062").priceM, null);
+  for (const id of ["plan-0283", "plan-0284", "plan-0285"]) {
+    assert.equal(item(id).seat, true);
+    assert.match(item(id).note!, /2 席起购/);
+  }
+});
+
 test("自动续费金额与对应官方证据、目录价和各批核查日期一致", async () => {
   const page = await openPage();
   const app = page.runtime;

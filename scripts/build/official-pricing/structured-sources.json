@@ -134,6 +134,13 @@
           "plan-0037",
           "plan-0038"
         ]
+      },
+      {
+        "url": "https://z.ai/subscribe",
+        "ids": [
+          "plan-0284",
+          "plan-0285"
+        ]
       }
     ]
   },
@@ -186,7 +193,7 @@
     "vendor": "PackyCode/PackyAPI",
     "sources": [
       {
-        "url": "https://packyapi.com/",
+        "url": "https://www.packyapi.ai/pricing",
         "ids": [
           "plan-0051"
         ]
@@ -291,7 +298,12 @@
           "plan-0069",
           "plan-0070",
           "plan-0071",
-          "plan-0072",
+          "plan-0072"
+        ]
+      },
+      {
+        "url": "https://commandcode.ai/zh/provider",
+        "ids": [
           "plan-0073"
         ]
       }
@@ -633,6 +645,12 @@
           "plan-0154",
           "plan-0155",
           "plan-0156"
+        ]
+      },
+      {
+        "url": "https://bigmodel.cn/glm-coding?plantype=team",
+        "ids": [
+          "plan-0283"
         ]
       }
     ]

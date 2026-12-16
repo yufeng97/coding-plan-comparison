@@ -21,6 +21,7 @@ data/audit/news/
 data/audit/benchmarks/
 data/audit/frontend-maintenance/
 data/audit/benchmark-sources/
+data/audit/subscription-weekly/
 
 # 个人编辑器配置
 .zcodeignore

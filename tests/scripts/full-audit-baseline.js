@@ -28,7 +28,10 @@ function supplementFullAudit(root, source, checkedAt) {
     if (!item) throw new Error("全量核价记录找不到当前条目：" + record.kind + ":" + record.id);
     for (const [field, value] of Object.entries(record.patch || {})) {
       const current = Object.hasOwn(item, field) ? item[field] : null;
-      if (canonical(current) !== canonical(value)) record.old = { ...record.old, [field]: current };
+      if (canonical(current) === canonical(value)) continue;
+      // 旧待核记录里的备注不能覆盖后续权益核查。只在夹具中移除过期备注，价格和额度仍按原规则校验。
+      if (record.status === "unverified" && field === "note") delete record.patch[field];
+      else record.old = { ...record.old, [field]: current };
     }
   }
   /* 与同步脚本同一身份规则：API / 按量记录可用旧「厂商|型号」或 patch.model 指向改名后的条目。 */

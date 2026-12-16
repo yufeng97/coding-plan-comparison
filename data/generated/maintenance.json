@@ -5,15 +5,15 @@
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "c3b083348230bff8ef9b019fcce6d46ec5f18930b121dbc110ab4e79186eecb3",
-    "history": "d28a5a1dccd1dde3aa1b3200c3aed64b848828d0792ac0f7941bcb4a5eccd3d1",
+    "data": "2a0b29fecd487e048860b016b90f517018098795b8a135fe82cd160f45494a15",
+    "history": "09ce26ac98b7e06a9cb561da577932cd8d78875b2edf2d8301fc9412cd7c942e",
     "calendar": "46577f4fe5de067eb46c2dbd9aab5c2719add72598019e65011bcd12556340f0"
   },
   "summary": {
-    "total": 339,
-    "verified": 295,
-    "unverified": 26,
-    "stale": 246
+    "total": 342,
+    "verified": 299,
+    "unverified": 25,
+    "stale": 224
   },
   "records": [
     {
@@ -301,26 +301,28 @@
       "kind": "plan",
       "vendor": "Google",
       "name": "Gemini Code Assist Standard（老用户续费）",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-16",
       "status": "changed",
       "sourceUrls": [
+        "https://cloud.google.com/products/gemini/pricing?hl=en",
         "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0022",
       "kind": "plan",
       "vendor": "Google",
       "name": "Gemini Code Assist Enterprise（老用户续费）",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-16",
       "status": "changed",
       "sourceUrls": [
+        "https://cloud.google.com/products/gemini/pricing?hl=en",
         "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0243",
@@ -642,39 +644,39 @@
       "kind": "plan",
       "vendor": "Z.ai",
       "name": "GLM Coding V3 Lite",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.z.ai/devpack/overview.md"
+        "https://z.ai/subscribe"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0032",
       "kind": "plan",
       "vendor": "Z.ai",
       "name": "GLM Coding V3 Pro",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.z.ai/devpack/overview.md"
+        "https://z.ai/subscribe"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0033",
       "kind": "plan",
       "vendor": "Z.ai",
       "name": "GLM Coding V3 Max",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.z.ai/devpack/overview.md"
+        "https://z.ai/subscribe"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0034",
@@ -740,6 +742,34 @@
       ],
       "ageDays": 73,
       "stale": true
+    },
+    {
+      "id": "plan-0284",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding Team Standard Seat",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/teamplan.md",
+        "https://z.ai/subscribe"
+      ],
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0285",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding Team Premium Seat",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/teamplan.md",
+        "https://z.ai/subscribe"
+      ],
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0039",
@@ -929,14 +959,14 @@
       "kind": "plan",
       "vendor": "PackyCode/PackyAPI",
       "name": "主站按量充值（1元=1刀）",
-      "checkedAt": "2026-10-04",
-      "status": "unverified",
+      "checkedAt": "2026-12-16",
+      "status": "changed",
       "sourceUrls": [
-        "https://codex.packycode.com/pricing",
-        "https://packyapi.com/"
+        "https://docs.packyapi.ai/docs/register/3-quota.html",
+        "https://www.packyapi.ai/pricing"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0052",
@@ -1228,13 +1258,13 @@
       "kind": "plan",
       "vendor": "Command Code",
       "name": "Provider (API)",
-      "checkedAt": "2026-10-04",
-      "status": "verified",
+      "checkedAt": "2026-12-16",
+      "status": "changed",
       "sourceUrls": [
-        "https://commandcode.ai/pricing"
+        "https://commandcode.ai/zh/provider"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0074",
@@ -1427,14 +1457,12 @@
       "kind": "plan",
       "vendor": "阶跃星辰 StepFun",
       "name": "Step Plan Flash Max（老用户续费）",
-      "checkedAt": "2026-12-13",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment",
-        "https://platform.stepfun.com/docs/zh/step-plan/overview",
-        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+        "https://platform.stepfun.com/docs/zh/announcements/step-plan-tier-adjustment"
       ],
-      "ageDays": 3,
+      "ageDays": 0,
       "stale": false
     },
     {
@@ -1911,14 +1939,13 @@
       "kind": "plan",
       "vendor": "Cline",
       "name": "开源版 + 按量充值",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-16",
       "status": "verified",
       "sourceUrls": [
-        "https://docs.cline.bot/getting-started/cline-provider",
-        "https://github.com/cline/cline"
+        "https://cline.bot/pricing"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0118",
@@ -2268,28 +2295,26 @@
       "kind": "plan",
       "vendor": "Replit",
       "name": "Core",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-16",
       "status": "verified",
       "sourceUrls": [
-        "https://replit.com/blog/pro-plan",
-        "https://replit.com/pricing"
+        "https://replit.com/blog/pro-plan"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0142",
       "kind": "plan",
       "vendor": "Replit",
       "name": "Pro",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-16",
       "status": "verified",
       "sourceUrls": [
-        "https://replit.com/blog/pro-plan",
-        "https://replit.com/pricing"
+        "https://replit.com/blog/pro-plan"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0143",
@@ -2545,52 +2570,67 @@
       "kind": "plan",
       "vendor": "智谱 BigModel",
       "name": "GLM Coding V3 Lite",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+        "https://bigmodel.cn/glm-coding"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0158",
       "kind": "plan",
       "vendor": "智谱 BigModel",
       "name": "GLM Coding V3 Pro",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+        "https://bigmodel.cn/glm-coding"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0159",
       "kind": "plan",
       "vendor": "智谱 BigModel",
       "name": "GLM Coding V3 Max",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+        "https://bigmodel.cn/glm-coding"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0160",
       "kind": "plan",
       "vendor": "智谱 BigModel",
       "name": "GLM Coding Plan 团队标准版",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-16",
       "status": "changed",
       "sourceUrls": [
+        "https://bigmodel.cn/glm-coding?plantype=team",
         "https://docs.bigmodel.cn/cn/coding-plan/team.md"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
+    },
+    {
+      "id": "plan-0283",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding Plan 团队高级版",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
+      "sourceUrls": [
+        "https://bigmodel.cn/glm-coding?plantype=team",
+        "https://docs.bigmodel.cn/cn/coding-plan/team.md"
+      ],
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0161",
@@ -3416,14 +3456,13 @@
       "kind": "plan",
       "vendor": "阿里云百炼",
       "name": "Coding Plan Pro（限量抢购）",
-      "checkedAt": "2026-10-04",
+      "checkedAt": "2026-12-16",
       "status": "verified",
       "sourceUrls": [
-        "https://help.aliyun.com/zh/model-studio/coding-plan",
-        "https://help.aliyun.com/zh/model-studio/token-plan-overview"
+        "https://help.aliyun.com/zh/model-studio/coding-plan"
       ],
-      "ageDays": 73,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0274",
@@ -3456,28 +3495,26 @@
       "kind": "plan",
       "vendor": "火山引擎方舟（字节）",
       "name": "方舟 Coding Plan Lite",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
-        "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+        "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0211",
       "kind": "plan",
       "vendor": "火山引擎方舟（字节）",
       "name": "方舟 Coding Plan Pro",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh",
-        "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
+        "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0212",
@@ -3594,13 +3631,13 @@
       "kind": "plan",
       "vendor": "Kimchi",
       "name": "Open source（BYOK）",
-      "checkedAt": "2026-10-15",
+      "checkedAt": "2026-12-16",
       "status": "verified",
       "sourceUrls": [
         "https://kimchi.dev/pricing"
       ],
-      "ageDays": 62,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0227",
@@ -3704,52 +3741,52 @@
       "kind": "plan",
       "vendor": "Meta",
       "name": "Muse Code Everyday Usage",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://dev.meta.ai/docs/muse-code/subscriptions"
+        "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0222",
       "kind": "plan",
       "vendor": "Meta",
       "name": "Muse Code High Usage",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://dev.meta.ai/docs/muse-code/subscriptions"
+        "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0223",
       "kind": "plan",
       "vendor": "Meta",
       "name": "Muse Code Power Usage",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://dev.meta.ai/docs/muse-code/subscriptions"
+        "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "plan-0224",
       "kind": "plan",
       "vendor": "Meta",
       "name": "Muse Code Maximum Usage",
-      "checkedAt": "2026-11-30",
-      "status": "changed",
+      "checkedAt": "2026-12-16",
+      "status": "verified",
       "sourceUrls": [
-        "https://dev.meta.ai/docs/muse-code/subscriptions"
+        "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
       ],
-      "ageDays": 16,
-      "stale": true
+      "ageDays": 0,
+      "stale": false
     },
     {
       "id": "Anthropic|Claude Sonnet 5.5",
@@ -4801,6 +4838,50 @@
   ],
   "changes": [
     {
+      "changeId": "change-04c2a3d88bfa577467f4c21f",
+      "id": "plan-0022",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Enterprise（老用户续费）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://cloud.google.com/products/gemini/pricing?hl=en",
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。"
+      },
+      "after": {
+        "note": "2026-10-09 起停止新购。12 个月承诺与月承诺均按月出账。年期合约最迟可自动续订至 2027-01-31，月期至 2027-12-31，实付以合同为准。"
+      },
+      "plan": "Gemini Code Assist Enterprise（老用户续费）"
+    },
+    {
+      "changeId": "change-0957388bbba6b7a14801d658",
+      "id": "plan-0027",
+      "kind": "plan",
+      "vendor": "xAI",
+      "name": "SuperGrok Heavy",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://apps.apple.com/us/app/grok/id6670324846",
+        "https://docs.grok.com/x-subscription/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "历史价尚未得到本次官方确认；请以登录后的 Grok 结账页为准"
+      },
+      "after": {
+        "note": "原 SuperGrok 账户可保留订阅，网页续费金额待核。新用户查看 X Subscription。美区 App Store 列出的内购项目未逐项标明周期，请在原渠道确认下次扣款。"
+      },
+      "plan": "SuperGrok Heavy"
+    },
+    {
       "changeId": "change-11b9cd6942256ad23a7a8448",
       "id": "plan-0122",
       "kind": "plan",
@@ -4895,6 +4976,72 @@
       "plan": "Token Plan Standard"
     },
     {
+      "changeId": "change-281d4cd99005fb9db564f4ac",
+      "id": "plan-0024",
+      "kind": "plan",
+      "vendor": "xAI",
+      "name": "SuperGrok Lite",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://apps.apple.com/us/app/grok/id6670324846",
+        "https://docs.grok.com/x-subscription/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "历史价尚未得到本次官方确认；请以登录后的 Grok 结账页为准"
+      },
+      "after": {
+        "note": "原 SuperGrok 账户可保留订阅，网页续费金额待核。新用户查看 X Subscription。美区 App Store 列出的内购项目未逐项标明周期，请在原渠道确认下次扣款。"
+      },
+      "plan": "SuperGrok Lite"
+    },
+    {
+      "changeId": "change-2938b158a4e20491ceebf0e7",
+      "id": "plan-0021",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Gemini Code Assist Standard（老用户续费）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://cloud.google.com/products/gemini/pricing?hl=en",
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-10-09 起停止新购，既有合同继续提供服务。年付最迟可自动续订至 2027-01-31，月付至 2027-12-31。金额保留历史合约记录，续费以合同为准。"
+      },
+      "after": {
+        "note": "2026-10-09 起停止新购。12 个月承诺与月承诺均按月出账。年期合约最迟可自动续订至 2027-01-31，月期至 2027-12-31，实付以合同为准。"
+      },
+      "plan": "Gemini Code Assist Standard（老用户续费）"
+    },
+    {
+      "changeId": "change-2cc0c65c0c138afd4e005be8",
+      "id": "plan-0026",
+      "kind": "plan",
+      "vendor": "xAI",
+      "name": "SuperGrok Plus（老用户续费）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://apps.apple.com/us/app/grok/id6670324846",
+        "https://docs.grok.com/x-subscription/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-10-12 起不再接受新注册，现有用户可保留原价与权益或切换；新用户改购 X Subscription"
+      },
+      "after": {
+        "note": "2026-10-12 起不再接受新注册，现有用户可保留原价与权益或切换；新用户改购 X Subscription。美区 App Store 列出的内购项目未逐项标明周期，请在原渠道确认下次扣款。"
+      },
+      "plan": "SuperGrok Plus（老用户续费）"
+    },
+    {
       "changeId": "change-2ea68bacda12eccf3783b32e",
       "id": "plan-0180",
       "kind": "plan",
@@ -4967,6 +5114,67 @@
       "plan": "Token Plan 团队版（尊享座席）"
     },
     {
+      "changeId": "change-337f4bc5cc4043385c41beea",
+      "id": "plan-0283",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding Plan 团队高级版",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://bigmodel.cn/glm-coding?plantype=team",
+        "https://docs.bigmodel.cn/cn/coding-plan/team.md"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "team",
+        "cur": "CNY",
+        "models": "GLM 系列，具体模型与积分消耗见团队版说明。",
+        "note": "2 席起购，标准与高级席位不能混购。可开启超额按量付费，年付展示折月起价。暂不支持从标准版直接升级。",
+        "plan": "GLM Coding Plan 团队高级版",
+        "priceM": 1198,
+        "priceY": 1078.2,
+        "quota": "每席 35,000 credits/5 小时、155,000 credits/周。",
+        "quotaSharing": "shared",
+        "region": "cn",
+        "seat": true,
+        "tools": "GLM Coding Plan 团队 Key 支持的编程工具",
+        "url": "https://bigmodel.cn/glm-coding?plantype=team",
+        "windowPeriod": "5h"
+      },
+      "plan": "GLM Coding Plan 团队高级版"
+    },
+    {
       "changeId": "change-3b04a59c65ba5e89404eb10b",
       "id": "plan-0282",
       "kind": "plan",
@@ -5016,6 +5224,31 @@
         "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0030.html"
       },
       "plan": "CodeArts 企业专业版"
+    },
+    {
+      "changeId": "change-3cd153c0f20543d06ab486b7",
+      "id": "plan-0067",
+      "kind": "plan",
+      "vendor": "Chutes (chutes.ai)",
+      "name": "Base / Plus / Pro（$3/$10/$20）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://chutes.ai/news/community-announcement-february/",
+        "https://chutes.ai/pricing/"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "去中心化（Bittensor）：节点间延迟/质量波动、无 SLA；前沿模型需 $10+ 档；排序按最低档 $3",
+        "quota": "按档每天 300 / 2,000 / 5,000 次请求"
+      },
+      "after": {
+        "note": "套餐名中三个金额为历史月价，未确认目前仍可新购或按原价续费。",
+        "quota": "旧订阅公告改用等值按量额度上限，可能另设短时用量限制。当前公开页面按模型消耗扣减预付余额。"
+      },
+      "plan": "Base / Plus / Pro（$3/$10/$20）"
     },
     {
       "changeId": "change-40d9530834cf3c311ac3bdc7",
@@ -5531,6 +5764,94 @@
       "plan": "Trae Pro+"
     },
     {
+      "changeId": "change-98147ed9b1a3c3957656bb50",
+      "id": "plan-0073",
+      "kind": "plan",
+      "vendor": "Command Code",
+      "name": "Provider (API)",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://commandcode.ai/zh/provider"
+      ],
+      "fields": [
+        "note",
+        "quota",
+        "url"
+      ],
+      "before": {
+        "note": "$15/month + processing fee；另有 Teams $40/mo",
+        "quota": "Pay as you go；顶充滚存永不过期",
+        "url": "https://commandcode.ai/pricing"
+      },
+      "after": {
+        "note": "每月 $15，银行卡另收 $1.01 处理费。未将可能抵扣的用量从首笔费用扣除。",
+        "quota": "调用按 API 单价结算，充值余额可结转。FAQ 称含 $15 用量，抵扣条件以账单为准。",
+        "url": "https://commandcode.ai/zh/provider"
+      },
+      "plan": "Provider (API)"
+    },
+    {
+      "changeId": "change-a9db568464593bfd1c641f0f",
+      "id": "plan-0284",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding Team Standard Seat",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/teamplan.md",
+        "https://z.ai/subscribe"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "team",
+        "cur": "USD",
+        "models": "GLM 系列，具体模型与积分消耗见团队版说明。",
+        "note": "2 席起购，标准与高级席位不能混购。可开启超额按量付费，年付展示折月起价。价格未含适用税费。",
+        "plan": "GLM Coding Team Standard Seat",
+        "priceM": 88,
+        "priceY": 79.2,
+        "quota": "每席 15,000 credits/5 小时、66,000 credits/周。",
+        "quotaSharing": "shared",
+        "region": "intl",
+        "seat": true,
+        "tools": "GLM Coding Plan 团队 Key 支持的编程工具",
+        "url": "https://z.ai/subscribe",
+        "windowPeriod": "5h"
+      },
+      "plan": "GLM Coding Team Standard Seat"
+    },
+    {
       "changeId": "change-a9f6846718ea1aaa65e43f63",
       "id": "plan-0139",
       "kind": "plan",
@@ -5550,6 +5871,28 @@
         "annualTotal": 324
       },
       "plan": "Teams"
+    },
+    {
+      "changeId": "change-ba455d0fd7c4b171bd52d4dc",
+      "id": "plan-0025",
+      "kind": "plan",
+      "vendor": "xAI",
+      "name": "SuperGrok（老用户续费）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://apps.apple.com/us/app/grok/id6670324846",
+        "https://docs.grok.com/x-subscription/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-10-12 起不再接受新注册，现有用户可保留原价与权益或切换；新用户改购 X Subscription（Premium $30 含原 SuperGrok 权益）"
+      },
+      "after": {
+        "note": "2026-10-12 起不再接受新注册，现有用户可保留原价与权益或切换；新用户改购 X Subscription（Premium $30 含原 SuperGrok 权益）。美区 App Store 列出的内购项目未逐项标明周期，请在原渠道确认下次扣款。"
+      },
+      "plan": "SuperGrok（老用户续费）"
     },
     {
       "changeId": "change-c338d65f1833b791ee00544e",
@@ -5602,6 +5945,28 @@
         "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html"
       },
       "plan": "CodeArts 个人优享版"
+    },
+    {
+      "changeId": "change-c64e81a37bee25fde5e0e05f",
+      "id": "plan-0160",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding Plan 团队标准版",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://bigmodel.cn/glm-coding?plantype=team",
+        "https://docs.bigmodel.cn/cn/coding-plan/team.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "官网公开价 ¥598/席位/月，年付 9 折约 ¥538.2/席位/月；2 席起。超额限时按 API 刊例价 9 折；IP 白名单、集中账单。"
+      },
+      "after": {
+        "note": "2 席起购。标准与高级席位不能混购，暂不支持直接升级。可开启超额按量付费，按成员设预算。"
+      },
+      "plan": "GLM Coding Plan 团队标准版"
     },
     {
       "changeId": "change-c679ce5d9e2e2abe079f0803",
@@ -5846,6 +6211,119 @@
         "url": "https://ampcode.com/pricing"
       },
       "plan": "Individual（Megawatt 50）"
+    },
+    {
+      "changeId": "change-d0cb7cec6804e1c1b85e6d24",
+      "id": "plan-0062",
+      "kind": "plan",
+      "vendor": "DuckCoding",
+      "name": "按量（分组倍率制）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://docs.duckcoding.ai/"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "⚠️ 6/21 起已关闭新用户注册；退款收 5% 手续费；国内开票 ¥200 起；社区口碑'稳得一批'但仅限老用户",
+        "quota": "Claude 1.5×、GPT 0.8× 分组倍率（按 token 计费，充值制）"
+      },
+      "after": {
+        "note": "价格页提示当前地区不可用。倍率、注册资格、退款和开票条件请以可用地区的账户页面为准。",
+        "quota": "按模型单价与分组倍率结算。指南所列默认档为 Claude Code 1.5×、Codex 0.8×，累计充值档和当前分组可能不同。"
+      },
+      "plan": "按量（分组倍率制）"
+    },
+    {
+      "changeId": "change-d54f6984645702d962c20e97",
+      "id": "plan-0051",
+      "kind": "plan",
+      "vendor": "PackyCode/PackyAPI",
+      "name": "主站按量充值（1元=1刀）",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://docs.packyapi.ai/docs/register/3-quota.html",
+        "https://www.packyapi.ai/pricing"
+      ],
+      "fields": [
+        "note",
+        "quota",
+        "url"
+      ],
+      "before": {
+        "note": "注册赠 $1；首充 9 折码；退款收 5% 手续费；07-22 公告 Claude Max 倍率 2→2.5",
+        "quota": "充值制非订阅：1 元人民币 = 1 美元额度，起充 ¥50；按 token 计费 + 分组倍率（Claude CC 分组 2.5×、GLM 2×、Kimi K3 10×、GPT-5.3-Codex 0.875× 等 27+ 分组）",
+        "url": "https://packyapi.com/"
+      },
+      "after": {
+        "note": "旧站无法访问。最低充值额、赠金、分组折扣与退款条件未核实，请在付款前查看订单。",
+        "quota": "按量充值，1 元人民币兑换 1 美元站内额度。按模型单价和账户可用分组倍率扣减。",
+        "url": "https://www.packyapi.ai/pricing"
+      },
+      "plan": "主站按量充值（1元=1刀）"
+    },
+    {
+      "changeId": "change-de70413af4a4d56a8b9ea94c",
+      "id": "plan-0285",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding Team Premium Seat",
+      "checkedAt": "2026-12-16",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/teamplan.md",
+        "https://z.ai/subscribe"
+      ],
+      "fields": [
+        "cat",
+        "cur",
+        "models",
+        "note",
+        "plan",
+        "priceM",
+        "priceY",
+        "quota",
+        "quotaSharing",
+        "region",
+        "seat",
+        "tools",
+        "url",
+        "windowPeriod"
+      ],
+      "before": {
+        "cat": null,
+        "cur": null,
+        "models": null,
+        "note": null,
+        "plan": null,
+        "priceM": null,
+        "priceY": null,
+        "quota": null,
+        "quotaSharing": null,
+        "region": null,
+        "seat": null,
+        "tools": null,
+        "url": null,
+        "windowPeriod": null
+      },
+      "after": {
+        "cat": "team",
+        "cur": "USD",
+        "models": "GLM 系列，具体模型与积分消耗见团队版说明。",
+        "note": "2 席起购，标准与高级席位不能混购。可开启超额按量付费，年付展示折月起价。价格未含适用税费。",
+        "plan": "GLM Coding Team Premium Seat",
+        "priceM": 188,
+        "priceY": 169.2,
+        "quota": "每席 35,000 credits/5 小时、155,000 credits/周。",
+        "quotaSharing": "shared",
+        "region": "intl",
+        "seat": true,
+        "tools": "GLM Coding Plan 团队 Key 支持的编程工具",
+        "url": "https://z.ai/subscribe",
+        "windowPeriod": "5h"
+      },
+      "plan": "GLM Coding Team Premium Seat"
     },
     {
       "changeId": "change-e9c7929dd7d071dd5618169a",
@@ -17506,7 +17984,7 @@
     {
       "vendor": "Chutes (chutes.ai)",
       "path": "feeds/chutes-chutes-ai-06619be7.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "Cline",
@@ -17526,7 +18004,7 @@
     {
       "vendor": "Command Code",
       "path": "feeds/command-code-890f3f4b.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "Cursor",
@@ -17546,7 +18024,7 @@
     {
       "vendor": "DuckCoding",
       "path": "feeds/duckcoding-67246944.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "Factory (Droid)",
@@ -17566,7 +18044,7 @@
     {
       "vendor": "Google",
       "path": "feeds/google-ce770667.xml",
-      "changes": 42
+      "changes": 44
     },
     {
       "vendor": "HumanLayer",
@@ -17631,7 +18109,7 @@
     {
       "vendor": "PackyCode/PackyAPI",
       "path": "feeds/packycode-packyapi-0d9208b5.xml",
-      "changes": 0
+      "changes": 1
     },
     {
       "vendor": "R4 Coder（r4.codes）",
@@ -17661,7 +18139,7 @@
     {
       "vendor": "Z.ai",
       "path": "feeds/z-ai-39e22747.xml",
-      "changes": 15
+      "changes": 17
     },
     {
       "vendor": "Zed",
@@ -17676,7 +18154,7 @@
     {
       "vendor": "xAI",
       "path": "feeds/xai-daeed48c.xml",
-      "changes": 19
+      "changes": 23
     },
     {
       "vendor": "七牛云",
@@ -17706,7 +18184,7 @@
     {
       "vendor": "智谱 BigModel",
       "path": "feeds/bigmodel-506d1ac0.xml",
-      "changes": 9
+      "changes": 11
     },
     {
       "vendor": "月之暗面 Kimi",

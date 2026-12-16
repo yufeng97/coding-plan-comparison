@@ -37,7 +37,7 @@ test("厂商选项与目录一一对应，缺少手写文案也有三项说明",
   }
   const added = { ...findPlanReference("plan-0250")!, id: "plan-9999", vendor: "新服务商", quota: "每周 50 次" };
   expect(guideAdviceReasons(added)).toEqual([expect.stringContaining("新服务商"), "每周 50 次", expect.any(String)]);
-  for (const [id, label] of [["0087", "存量套餐"], ["0051", "价格待核实"], ["0039", "按量与预付"], ["0208", "组织席位"]]) {
+  for (const [id, label] of [["0087", "存量套餐"], ["0062", "价格待核实"], ["0051", "按量与预付"], ["0283", "组织席位"], ["0039", "按量与预付"], ["0208", "组织席位"]]) {
     expect(guideSection(findPlanReference("plan-" + id)!)).toBe(label);
   }
 });

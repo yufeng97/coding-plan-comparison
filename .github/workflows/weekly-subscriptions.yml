@@ -1,0 +1,65 @@
+name: 每周订阅套餐全量核查
+on:
+  schedule:
+    # 北京时间每周一 09:37
+    - cron: "37 1 * * 1"
+  workflow_dispatch:
+  # 上线或调整本工作流时立即验证一次，普通数据提交不会触发。
+  push:
+    branches: [main]
+    paths: [".github/workflows/weekly-subscriptions.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: subscription-weekly
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: 查找主线上最近成功的周检基线
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          prior=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/weekly-subscriptions.yml/runs" \
+            -f branch=main -f status=success -f per_page=20 \
+            --jq '[.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch" or .event == "push")][0] | select(.) | [.id, .run_attempt] | @tsv')
+          if [ -n "$prior" ]; then
+            read -r run attempt <<< "$prior"
+            mkdir -p data/audit/subscription-weekly
+            if gh run download "$run" -n "subscription-weekly-$run-$attempt" -D "$RUNNER_TEMP/prior" &&
+              test -f "$RUNNER_TEMP/prior/baseline.json"; then
+              cp "$RUNNER_TEMP/prior/baseline.json" data/audit/subscription-weekly/
+            else
+              echo "::warning::历史报告已过期或不可用，本次仅对照当前目录。"
+            fi
+          fi
+      - name: 核对当前目录所有永久 ID
+        run: npm run pricing:weekly
+      - name: 确认未改动正式数据及站点
+        if: always()
+        run: git diff --exit-code HEAD -- data/sources data/generated src data/audit/change-history.json
+      - name: 保存逐档 CSV、来源、基线与核查摘要
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: subscription-weekly-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/audit/subscription-weekly/
+          retention-days: 60
+          if-no-files-found: error
