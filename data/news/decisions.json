@@ -2,6 +2,101 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "b9b4762bd47b1ac48832d1375180f7c1937b27c311d440012771332f7792ef50",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "发布记录确认 12 月 16 日正式版、Agent Plugins 1.1、远程策略和退役/禁用模型回退。Astra 音频支持限于该模型。",
+      "contentHash": "e90499371388954352dcbd968c6956bc6aecaad705a3b3f430804b929438fafb",
+      "curatedId": "2026-12-16-copilot-cli-1-0-128"
+    },
+    {
+      "id": "5b7bf61dc2b7f0333d92603dfaa303f1b7d7f9914b5081dc3f89222e0f865ac0",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "OpenAI 正式标签给出 UTC 发布日期及新会话默认条件、Windows 云会话实验状态和支出显示范围。",
+      "contentHash": "448e01375dfea39fbd5b3e0b07465b7878015151e27cd5593623b30919d5ea73",
+      "curatedId": "2026-12-15-codex-cli-0-178-0"
+    },
+    {
+      "id": "628fd5e50f67be4d60f19c35e7ac70aeefef10aaf81adf4b47d4e2800a9e56d4",
+      "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "官方更新日志确认 12 月 15 日宣布一般可用、采用用量计费的五档分批开放、旧高级请求年付例外、企业策略及 Fireworks AI 托管。",
+      "contentHash": "7f0dbab94b54e7b41939ae31be6b5e019c059f9677c67963868e51690b19512a",
+      "curatedId": "2026-12-15-copilot-kimi-k31-pro",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "d71259c76250b9ee142fe17edad0acb4f01aca38c19801a997045dd05b0f5199",
+      "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "12 月 15 日正式确认五款于前一日退役，Kimi K3 改至 12 月 18 日。计划文档脚注明确 Haiku 4.5 只保留给个人年付 Pro 和 Pro+，月付不含。",
+      "contentHash": "4ee993f055f150dec86f46d640162a0e35afec0f43d0d16896cac24a87b25ed6",
+      "curatedId": "2026-12-15-copilot-five-model-retirements",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "9c626afa46de07342fead8e364d9c23104a4e24b819b7fd9936d9a8bad10dafd",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "Google 原文确认 12 月 15 日发布及 AI Studio 开放，Google Cloud 模型页单列 gemini-decision-2 与公开预览。它为预设问题返回概率，官方举例为代理选工具与路由。按量价格与公开免费入口留待单独核对。",
+      "contentHash": "f0e798587f04538efd0c894625bef311b1c4d1fe0457fe2752940e666e6ce386",
+      "curatedId": "2026-12-15-google-gemini-decision-2",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "9d7a6a80e92c0fc36b51b60906feed3291e17b592932b062ecbf52071aa50c3b",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "NVIDIA 第一方模型卡明确 12 月 15 日正式发布 BF16/NVFP4 权重，FP8 托管版为预览。核对两种权重版与实际 API ID。",
+      "contentHash": "26a611442e864469f6e16990c0e98a86df296a3cecddd114711a48280d47559b",
+      "curatedId": "2026-12-15-nvidia-nemotron-35-decision-8b"
+    },
+    {
+      "id": "41881323f9c1307816eed37841312eb558b00511fbc796873724e8dfba7999d4",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "比对 Anthropic 2.1.348 发布记录和 changelog，分开核对 2.1.347 回归及此次新增的附件元数据。",
+      "contentHash": "9d362f2506a9aee4a175af71608755765e5f1a966f5596ff8e284426a36fd85a",
+      "curatedId": "2026-12-15-claude-code-2-1-348"
+    },
+    {
+      "id": "6c0f367fb688a5f64c4e2fc3976494eb40da6cbf04afb56edc3310375448152a",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "QwenLM 正式标签给出实际发布时刻，区分 PR 会话操作、对重复工具调用的重试条件和 ACP 消息显示变化。",
+      "contentHash": "1fb1355cac74a515424c550d91bd355892aba8fe6514cf43c414e5eb3d61f17c",
+      "curatedId": "2026-12-15-qwen-code-0-30-3"
+    },
+    {
+      "id": "95d22fca26ddd24b384381ed04cce8e885c5d9775ceaf455acdbce877aa0e920",
+      "url": "https://www.infoq.cn/article/1tifluuQ7KWJxlm9WEqs",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "AWS 模型卡与 What's New 同日证实 12 月 1 日首发。模型卡列美国地理范围与全球跨区域，What's New 明确中国区域未开放。12 月 16 日媒体报道仅为发现线索，各托管路由价继续核对。",
+      "contentHash": "3bf7adfa46643233f228b90b14ef1ececc76005c2a2d69551c95593fc8fa8603",
+      "curatedId": "2026-12-01-amazon-ergo-1-0",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "1f274524eee0b8d32f9277f09a729fc0d9f40121953b028f0edfb2b8ab869747",
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "status": "published",
+      "reviewedAt": "2026-12-17",
+      "reason": "Meta 一手博文明确 12 月 7 日首发，模型规格页确认 Standard Model API 与全部 Muse Code 订阅。各平台限免细节和具体账单另按独立证据核查。",
+      "contentHash": "43b50df2d8159ea24716cd81f8606b9792f7ad391715829d9e393e1eccc3b982",
+      "curatedId": "2026-12-07-meta-muse-ember-1-1",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "e86aae62215a24bc76a7862cd15a735f9bd214f565c5b86e64468bb6043a84b7",
       "url": "https://openai.com/index/dynamic-weird-machine-programming",
       "contentHash": "7bd864095129822dd225b1a436e5d0e96f1810fe108cacc6800c36be75034902",
