@@ -1,4 +1,4 @@
-import { findPlanReference, isOneTimePlan, isPriceConfirmed, resolvedField } from "../generated/catalog";
+import { serviceRisk, findPlanReference, isOneTimePlan, isPriceConfirmed, resolvedField } from "../generated/catalog";
 import { cnyOf, displayModelName, mainlandAccessText, METRICS_ALL, planBadges, planPriceLabel, priceUnit } from "./core";
 import { planCodingBenchmarks, publicModelDisplayName, publicScoreText } from "./benchmarks";
 import { computeMetrics, fmtTok } from "./metrics";
@@ -18,7 +18,7 @@ for (const row of METRICS_ALL) {
 export function lowestComparablePrice(plans: Plan[]) {
   if (new Set(plans.map(priceUnit)).size !== 1 || plans.some(isOneTimePlan)) return null;
   const prices = plans.map(plan => cnyOf(plan, "M"));
-  if (!plans.every(plan => isPriceConfirmed(plan))) return null;
+  if (plans.some(plan => serviceRisk(plan) || !isPriceConfirmed(plan))) return null;
   if (!prices.every((price): price is number => price != null && Number.isFinite(price) && price > 0)) return null;
   return new Set(prices).size > 1 ? Math.min(...prices) : null;
 }

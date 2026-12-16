@@ -1,7 +1,7 @@
-import { resolvedField, isRelay, META, PLANS, isPriceConfirmed, isPersonalMonthly, isRetiredPlan, isOnSalePlan, isDuplicateListing, isFreeCodingEntry } from '../../generated/catalog';
+import { serviceRisk, resolvedField, isRelay, META, PLANS, isPriceConfirmed, isPersonalMonthly, isRetiredPlan, isOnSalePlan, isDuplicateListing, isFreeCodingEntry } from '../../generated/catalog';
 import { personalState, pickerState } from '../../state/app';
 import { pickerMonthlyCNY, pickerPaymentQuote, priceLine, pickerFirstPaymentText, matchesPickerPurchase } from '../../state/picker';
-import { cnyOf, priceText, priceOf, currencySymbol, fmtCNY, safeHref, esc, trunc, searchMatcher, planSearchBlob, shortVendor, REGION_LABEL } from '../../domain/core';
+import { matchingServiceRisks, cnyOf, priceText, priceOf, currencySymbol, fmtCNY, safeHref, esc, trunc, searchMatcher, planSearchBlob, shortVendor, REGION_LABEL } from '../../domain/core';
 import { PAL, RELAY_COLOR, chartHooks, deferChartRender, chartRowHeight, makeChart, CAT_COLOR, tipStyle, axisStyle, chartAxisLabel } from './host';
 import { byId, describeChart } from '../dom';
 import { chartHeight } from './common';
@@ -23,7 +23,7 @@ export function personalView(search: string = personalState.q) {
     const otherFree: Plan[] = [];
     const quote: Plan[] = [];
     for (const plan of PLANS) {
-        if (isRetiredPlan(plan) || isDuplicateListing(plan)
+        if (isRetiredPlan(plan) || isDuplicateListing(plan) || serviceRisk(plan)
             || (state.cat !== "all" && plan.cat !== state.cat)
             || (state.region !== "all" && plan.region !== state.region)
             || (matches && !matches(planSearchBlob(plan))))
@@ -44,7 +44,7 @@ export function personalView(search: string = personalState.q) {
     const noFilter = !state.fromPicker && state.cat === "all" && state.region === "all" && !matches;
     const shown = noFilter && state.limit ? rows.slice(0, state.limit) : rows;
     const excludedCount = inTable.length + free.length + otherFree.length + quote.length;
-    return { rows, shown, annual, noFilter, excludedCount, inTable, free, otherFree, quote };
+    return { rows, shown, annual, noFilter, risks: matchingServiceRisks(search), excludedCount, inTable, free, otherFree, quote };
 }
 
 /* 个人价格图的搜索防抖由组件登记：历史恢复时取消待执行的搜索并判断是否仍有未生效的输入。 */

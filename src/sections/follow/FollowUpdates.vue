@@ -2,7 +2,7 @@
 /* 我的关注与套餐变更：关注与已读、关注同步、套餐历史、到期复查、核查概况与下载、逐条维护状态。
  * 状态在 state/maintenance、关注操作在 application/maintenance（推荐卡、数据表和完整权益窗口读写同一份 followState）。 */
 import { computed, nextTick, ref, watch } from "vue";
-import { PLANS } from "@generated/catalog";
+import { serviceRisk, PLANS } from "@generated/catalog";
 import { planTitle } from "@domain/core";
 import { followState, followView, maintenanceView } from "@state/maintenance";
 import { focusTableControl } from "@browser/interaction";
@@ -91,7 +91,7 @@ watch(() => follow.planIds.length, async () => {
       <div id="followedPlans">
         <template v-if="plans.length">
           <div v-for="plan in plans" :key="plan.id" class="followed-plan">
-            <button type="button" class="chip" :data-view-plan="plan.id" @click.stop="showDetails(plan.id, $event)">{{ planTitle(plan) }}</button>
+            <button type="button" class="chip" :data-view-plan="plan.id" @click.stop="showDetails(plan.id, $event)">{{ planTitle(plan) }}{{ serviceRisk(plan) ? " · 高风险" : "" }}</button>
             <WatchButton :plan="plan" />
           </div>
           <p v-if="feeds.length" class="follow-feeds">按厂商订阅变更 RSS：<template v-for="(feed, index) in feeds" :key="feed.path"><template v-if="index"> · </template><a :href="feed.path" target="_blank" rel="noopener">{{ feed.label }} ↗</a></template></p>
@@ -110,7 +110,7 @@ watch(() => follow.planIds.length, async () => {
       <label class="maintenance-select" for="maintenancePlan">选择套餐<select id="maintenancePlan" ref="planSelect" :value="maintenance.planId" @change="maintenance.planId = targetValue($event)">
         <option value="">选择套餐</option>
         <optgroup v-for="group in plansByVendor" :key="group.vendor" :label="group.vendor">
-          <option v-for="plan in group.plans" :key="plan.id" :value="plan.id">{{ plan.plan }}</option>
+          <option v-for="plan in group.plans" :key="plan.id" :value="plan.id">{{ plan.plan }}{{ serviceRisk(plan) ? " · 高风险" : "" }}</option>
         </optgroup>
       </select></label>
       <div id="maintenanceHistory">
@@ -119,7 +119,7 @@ watch(() => follow.planIds.length, async () => {
             <WatchButton :plan="selectedPlan" />
             <button type="button" class="chip" :data-view-plan="selectedPlan.id" @click.stop="showDetails(selectedPlan.id, $event)">完整权益</button>
           </div>
-          <p class="maintenance-plan-status">{{ planStatus }}</p>
+          <p class="maintenance-plan-status"><strong v-if="serviceRisk(selectedPlan)">高风险 · 仅供查账。</strong>{{ planStatus }}</p>
           <a :href="'./history/' + selectedPlan.id + '/#timeline'">对照历史价格与近 90 天变化 →</a>
           <PlanHistory :key="selectedPlan.id" :plan-id="selectedPlan.id" />
         </template>

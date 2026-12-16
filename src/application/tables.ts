@@ -1,5 +1,5 @@
-import { RATE_INR_CNY, META, isOnSalePlan, isRelay, findPlanReference, resolvedField, PLANS, priceCheckOf, isPriceConfirmed, displayPriceReason } from '../generated/catalog';
-import { CAT_LABEL, REGION_LABEL, esc, planPriceLabel, planTitle, priceUnit, priceCheckLabel, priceCheckSources, mainlandAccessText, RATE, searchMatcher, planSearchBlob, safeLink } from '../domain/core';
+import { serviceRisk, RATE_INR_CNY, META, isOnSalePlan, isRelay, findPlanReference, resolvedField, PLANS, priceCheckOf, isPriceConfirmed, displayPriceReason } from '../generated/catalog';
+import { CAT_LABEL, REGION_LABEL, esc, matchingServiceRisks, planPriceLabel, planTitle, priceUnit, priceCheckLabel, priceCheckSources, mainlandAccessText, RATE, searchMatcher, planSearchBlob, safeLink } from '../domain/core';
 import { annualPaymentText, paymentComparison } from '../domain/picker/payment';
 import { priceLine, pickerFirstPaymentText, matchesPickerPurchase, pickerMonthlyCNY, pickerPaymentQuote } from '../state/picker';
 import { tableState, cmpState, CMP_MAX } from '../state/app';
@@ -87,8 +87,8 @@ export const PLAN_COLUMNS: PlanColumn[] = [
     { id: "priceY", label: "年付折月", tdClass: (p) => p.priceY != null ? "td-price" : "", value: (p) => p.priceY == null ? "" : planPriceLabel(p, "Y"),
         markdownValue: (p) => p.priceY == null ? "—" : planPriceLabel(p, "Y") },
     { id: "annualTotal", label: "年付全年金额", table: false, value: annualPaymentText },
-    { id: "selectedPayment", label: "选购支付口径", table: false, pickerOnly: true, value: (p) => tableState.fromPicker ? priceLine(p) : "" },
-    { id: "selectedFirstPayment", label: "选购首次付款", table: false, pickerOnly: true, value: (p) => tableState.fromPicker ? pickerFirstPaymentText(p) : "" },
+    { id: "selectedPayment", label: "选购支付口径", table: false, pickerOnly: true, value: (p) => tableState.fromPicker && !serviceRisk(p) ? priceLine(p) : "" },
+    { id: "selectedFirstPayment", label: "选购首次付款", table: false, pickerOnly: true, value: (p) => tableState.fromPicker && !serviceRisk(p) ? pickerFirstPaymentText(p) : "" },
     { id: "quota", label: "额度（官方口径）", cls: "td-quota", value: (p) => resolvedField(p, "quota") },
     { id: "models", label: "模型", cls: "td-models col-opt", value: (p) => resolvedField(p, "models") },
     { id: "tools", label: "支持工具", cls: "col-opt", value: (p) => resolvedField(p, "tools") },
@@ -116,6 +116,8 @@ export function tableExtraHidden(p: Plan) { return isRelay(p) || !isPriceConfirm
 /* 总数、隐藏条数与排序结果来自同一次筛选。组件可传入已结束防抖的关键词。 */
 export function tableResults(state: TableState = tableState) {
     const matches = searchMatcher(state.search);
+    // 旧厂商链接与关键词仍可定位档案。风险记录不参与标价排序、计数和导出。
+    const risks = matchingServiceRisks(state.search, state.vendor);
     const catalog = PLANS.filter(isOnSalePlan);
     const filtered = catalog.filter((p) => (state.cat === "all" || p.cat === state.cat) &&
         (state.region === "all" || p.region === state.region) &&
@@ -140,7 +142,7 @@ export function tableResults(state: TableState = tableState) {
         } /* 「定制」（无公开价）恒排末尾 */
         return (va - vb) * state.sortDir;
     });
-    return { rows, total: catalog.length, hiddenExtra: filtered.length - rows.length };
+    return { risks, rows, total: catalog.length, hiddenExtra: filtered.length - rows.length };
 }
 
 export function computeTableRows(state: TableState = tableState) {

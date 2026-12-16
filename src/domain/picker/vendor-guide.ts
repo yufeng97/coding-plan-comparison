@@ -1,5 +1,5 @@
 import {
-  PLANS, isDuplicateListing, isRetiredPlan, isRenewalOnly, isFourWeekPlan, isOneTimePlan,
+  PLANS, serviceRisk, isDuplicateListing, isRetiredPlan, isRenewalOnly, isFourWeekPlan, isOneTimePlan,
   isRelay, isPriceConfirmed, hasIncludedModelQuota, offerable, priceCheckOf, resolvedField, mainlandAccessOf,
 } from "../../generated/catalog";
 import { cnyOf, planPriceLabel, priceText, priceUnit, REGION_LABEL } from "../core";
@@ -9,7 +9,7 @@ import type { PickerCriteria } from "./rules";
 
 // Cursor 的个人订阅已并入 xAI，保留原套餐 ID。更新目录时不需要再登记一份厂商名单。
 export const guideVendor = (plan: Plan) => plan.vendor === "Cursor" ? "xAI" : plan.vendor;
-export const guideEntries = PLANS.filter(p => !isRetiredPlan(p) && !isDuplicateListing(p));
+export const guideEntries = PLANS.filter(p => !isRetiredPlan(p) && !isDuplicateListing(p) && !serviceRisk(p));
 export const guideVendors = [...new Set(guideEntries.map(guideVendor))].sort((a, b) => a.localeCompare(b, "zh-CN"));
 export const vendorGroups = (["cn", "intl"] as const).map(region => ({
   label: REGION_LABEL[region] + "服务",

@@ -1,6 +1,6 @@
 import { RATE_USD_CNY, META, MODEL_ROLES, isRetiredPlan, isOneTimePlan, isRenewalOnly, isFourWeekPlan, isSoldOut, offerable, isRelay, findPlanReference, resolvedField, hasOwnClient, mainlandAccessOf, METRICS_RAW, ESTIMATES, PRICE_CHECKS, priceCheckOf, isPriceConfirmed } from '../generated/catalog';
 import { toCNY } from './metrics';
-import { hasIncludedModelQuota, isOnSalePlan, PLANS } from '../generated/catalog';
+import { SERVICE_RISKS, serviceRisk, hasIncludedModelQuota, isOnSalePlan, PLANS } from '../generated/catalog';
 
 export type Billing = "M" | "Y";
 
@@ -120,6 +120,8 @@ export function planBadges(p: Plan): PlanBadge[] {
         badges.push({ t: mainland.status === "unsupported" ? "不服务中国大陆" : "部分模型限地区", k: "risk" });
     if (p.purchaseCountries && p.purchaseCountries.length)
         badges.push({ t: "仅限" + p.purchaseCountries.map((c) => PURCHASE_COUNTRY_NAMES[c] || c).join("/"), k: "risk" });
+    if (serviceRisk(p))
+        badges.push({ t: "高风险 · 仅供查账", k: "risk" });
     if (p.accessUnstable)
         badges.push({ t: "访问不稳", k: "risk" });
     if (/Claude Code/i.test(tools))
@@ -194,6 +196,7 @@ export function currencySymbol(cur: string) { return cur === "USD" ? "$" : cur =
 const PRICE_CHECK_LABELS: Record<PriceVerification["status"], string> = { verified: "价格已核实", changed: "核价信息已校正", unverified: "历史价 · 待核实", retired: "已停售", custom: "需询价" };
 
 export function priceCheckLabel(p: PriceSubject, kind: PriceCheckKind = "plan") {
+    if (kind === "plan" && serviceRisk(p)) return "高风险 · 历史价格未核实";
     const check = priceCheckOf(p, kind);
     return check ? PRICE_CHECK_LABELS[check.status] : "未核实";
 }
@@ -218,7 +221,7 @@ export function planPriceLabel(p: Plan, billing: string = "M") {
         return billing === "Y" ? "—" : "按量/定制";
     if (p[key] === 0)
         return p.includedModelQuota === false ? "平台免费；推理另计" : "免费";
-    return priceText(p, key) + "/" + priceUnit(p) + (billing === "Y" ? "（年付折月）" : "");
+    return (serviceRisk(p) ? "历史价 " : "") + priceText(p, key) + "/" + priceUnit(p) + (billing === "Y" ? "（年付折月）" : "");
 }
 
 const MODEL_BRANDS: [RegExp, string][] = [
@@ -311,9 +314,20 @@ export function searchMatcher(query: string | null | undefined) {
     return terms.length ? (blob: string) => terms.every((term) => blob.includes(term)) : null;
 }
 
+/** 图表与标价表共用档案入口，避免普通工具或模型关键词触发厂商风险提示。 */
+export function matchingServiceRisks(query: string, vendor = "all") {
+    if (vendor !== "all") return SERVICE_RISKS.filter(r => r.vendor === vendor);
+    const key = foldSearch(query);
+    if (!key) return [];
+    return SERVICE_RISKS.filter(r => key.includes(foldSearch(r.vendor)) ||
+        PLANS.some(p => p.vendor === r.vendor && key.includes(foldSearch(p.id))));
+}
+
 export function queryHit(blob: string, q: string | null | undefined) {
     return searchMatcher(q)?.(blob) ?? true;
 }
+
+export const RISK_GROUP = "高风险／疑似停运";
 
 /* ---------- 统计卡 ---------- */
 export function planLabel(p: Pick<Plan, "vendor" | "plan">) {

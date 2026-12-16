@@ -39,6 +39,11 @@
 .guide-grid dl { display: grid; grid-template-columns: 3em minmax(0,1fr); font-size: 14px; margin: 14px 0; gap: 8px; }
 .guide-grid dt { color: var(--muted); }
 .guide-actions { margin-top: 14px; }
+.risk-evidence { margin-top: 20px; border-inline-start: 4px solid var(--gold); }
+.risk-evidence h2 { margin: 0; }
+.risk-evidence ul { padding-inline-start: 1.3em; }
+.risk-evidence li + li { margin-top: 8px; }
+.risk-evidence .guide-risk { margin-bottom: 0; font-weight: 700; }
 .guide summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .guide-detail { padding: 14px 0; border-top: 1px solid var(--line); }
 .guide-footer { padding-block: 22px; margin-bottom: 28px; justify-content: center; border-top: 1px solid var(--line); }

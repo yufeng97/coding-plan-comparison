@@ -1,7 +1,7 @@
 import { useMount } from "../../test/setup";
 import { beforeEach, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
-import { findPlanReference, isDuplicateListing, isRetiredPlan, PLANS } from "@generated/catalog";
+import { findPlanReference, serviceRisk, isDuplicateListing, isRetiredPlan, PLANS } from "@generated/catalog";
 import { guideSection, groupsForVendor, vendorGroups } from "@domain/picker/vendor-guide";
 import { pickerDefault } from "@state/picker";
 import { tierAdviceReasons } from "@domain/picker/tier-advice";
@@ -28,7 +28,7 @@ async function openGuide(initialVendor = "OpenAI") {
 test("厂商选项与目录一一对应，缺少手写文案也有三项说明", () => {
   const actual = vendorGroups.flatMap(group => group.names.flatMap(vendor =>
     groupsForVendor(vendor).flatMap(section => section.plans)));
-  const expected = PLANS.filter(p => !isRetiredPlan(p) && !isDuplicateListing(p));
+  const expected = PLANS.filter(p => !isRetiredPlan(p) && !isDuplicateListing(p) && !serviceRisk(p));
   expect(actual.map(p => p.id).sort()).toEqual(expected.map(p => p.id).sort());
   for (const p of actual) {
     const reasons = guideAdviceReasons(p);

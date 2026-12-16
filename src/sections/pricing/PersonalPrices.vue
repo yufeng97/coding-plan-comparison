@@ -73,7 +73,11 @@ function showExcluded() {
   <div class="chart-card">
     <div class="legend-inline" id="chartLegend"><span v-for="[id, label] in categories.slice(1)" :key="id"><i :style="{ background: `var(--cat-${id})` }"></i>{{ label }}</span><span><i style="background: var(--cat-relay)"></i>中转站</span></div>
     <div id="chartPersonalEmpty" class="chart-empty" :hidden="model.shown.length > 0" role="status">
-      <template v-if="state.fromPicker && pickerState.budget === '0'">选购预算为「免费」，这张图只画付费月付档。免费档见<a href="#free">免费 Coding 入口</a>。<button type="button" class="linkish" data-apply-picker="personal" @click.stop="applyPickerScope('personal')">取消选购条件</button></template>
+      <template v-if="model.risks.length">
+        <strong>高风险 · 已移出在售清单</strong> 建议暂停充值和续费。
+        <a v-for="risk in model.risks" :key="risk.vendor" :href="'./' + risk.path">{{ risk.vendor }} 风险档案与历史价格 →</a>
+      </template>
+      <template v-else-if="state.fromPicker && pickerState.budget === '0'">选购预算为「免费」，这张图只画付费月付档。免费档见<a href="#free">免费 Coding 入口</a>。<button type="button" class="linkish" data-apply-picker="personal" @click.stop="applyPickerScope('personal')">取消选购条件</button></template>
       <template v-else>{{ model.annual ? "没有匹配的公开年付套餐；未列年付价的档位已排除。请更换关键词或清除筛选。" : "没有匹配的个人月付套餐。请更换关键词或清除筛选。" }}</template>
     </div>
     <div id="chartPersonal" class="chart" :hidden="!model.shown.length"></div>
@@ -81,6 +85,9 @@ function showExcluded() {
   <p class="chart-note" id="notePersonal">当前筛选：{{ model.rows.length }} 个档位（显示 {{ model.shown.length }}） ｜ 汇率 1 USD ≈ {{ RATE }} CNY，1 INR ≈ {{ Number(RATE_INR_CNY.toFixed(6)) }} CNY（{{ META.rateAsOf }}<template v-if="safeLink(META.rateSource)">，<a :href="safeLink(META.rateSource)" target="_blank" rel="noopener">汇率来源</a></template>） ｜ 红色是中转站，不和官方订阅、工具订阅放在同一类颜色里 ｜ 搜索按空格分词，各词均须匹配；词内忽略大小写与连字符，支持产品别名并展开「同某档」
     <template v-if="model.noFilter && model.rows.length > PERSONAL_DEFAULT_LIMIT"> ｜ <button type="button" id="showAllPersonal" class="linkish" @click.stop="toggleAll">{{ model.shown.length < model.rows.length ? `显示全部 ${model.rows.length} 档` : `收起为 ${PERSONAL_DEFAULT_LIMIT} 档` }}</button></template>
     <template v-if="model.annual"> ｜ 未列公开年付价的档位已排除</template>
+    <template v-if="model.shown.length && model.risks.length"><br>
+      <a v-for="risk in model.risks" :key="risk.vendor" :href="'./' + risk.path">{{ risk.vendor }} · 高风险，仅查历史 →</a>
+    </template>
     <template v-if="model.excludedCount"><br>另有 {{ model.excludedCount }} 档匹配记录：
       <template v-if="model.inTable.length">价格表收录 {{ model.inTable.length }} 档，包括{{ excludedList(model.inTable, model.annual) }}。<button type="button" id="showExcludedInTable" class="linkish" @click.stop="showExcluded">在完整表里看</button>。</template>
       <template v-if="model.free.length"><a href="#free">免费 Coding 入口</a>收录了{{ excludedList(model.free, model.annual) }}。</template>

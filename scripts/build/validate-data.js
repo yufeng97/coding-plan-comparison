@@ -23,7 +23,7 @@ const foldModel = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9.]+/g, "
 const trunc = (s) => String(s || "").slice(0, 30);
 
 /* 校验器从 data.js 取用的全局名：数据表与同一份代码里的业务函数（VM 沙箱直接复用）。 */
-const DATA_GLOBALS = ["RATE_USD_CNY", "RATE_INR_CNY", "META", "PRICE_CHECKS", "PLANS", "METRICS_RAW", "ESTIMATES", "PLAN_TOKENS", "DYNAMICS", "API_PRICES", "PAYG_REFERENCES", "SOURCES", "UNCERTAIN", "MODEL_ROLES", "matchModelRoles", "isRetiredPlan", "isFreeCodingEntry", "isOnSalePlan", "isPersonalMonthly", "resolvedField", "hasOwnClient", "offerable", "findPlanReference", "displayPriceReason", "INTERNAL_TEXT_RE", "isRelay", "CALC_DEFAULT_API", "MAINLAND_ACCESS"];
+const DATA_GLOBALS = ["RATE_USD_CNY", "RATE_INR_CNY", "META", "PRICE_CHECKS", "PLANS", "METRICS_RAW", "ESTIMATES", "PLAN_TOKENS", "DYNAMICS", "API_PRICES", "PAYG_REFERENCES", "SOURCES", "UNCERTAIN", "MODEL_ROLES", "matchModelRoles", "isRetiredPlan", "isFreeCodingEntry", "isOnSalePlan", "isPersonalMonthly", "resolvedField", "hasOwnClient", "offerable", "findPlanReference", "displayPriceReason", "INTERNAL_TEXT_RE", "isRelay", "CALC_DEFAULT_API", "MAINLAND_ACCESS", "SERVICE_RISKS"];
 
 /* 计划名里的状态标记。页面只读结构化字段；校验器用这些标记确认字段没有漏填或填错。 */
 const PLAN_MARKERS = [
@@ -54,6 +54,20 @@ function validateData(options = {}) {
   const source = options.source ?? fs.readFileSync(path.join(root, "data/sources/data.js"), "utf8");
   const globals = loadData(source, DATA_GLOBALS);
   const { RATE_USD_CNY, RATE_INR_CNY, META, PRICE_CHECKS, PLANS, METRICS_RAW, ESTIMATES, PLAN_TOKENS, DYNAMICS, API_PRICES, PAYG_REFERENCES, SOURCES, UNCERTAIN, MODEL_ROLES, matchModelRoles, isRetiredPlan, isFreeCodingEntry, isOnSalePlan, isPersonalMonthly, resolvedField, hasOwnClient, offerable, findPlanReference, displayPriceReason, INTERNAL_TEXT_RE, isRelay, CALC_DEFAULT_API, MAINLAND_ACCESS } = globals;
+
+  // 访问异常和社区反馈须可追溯。此处只校验风险登记，不改变核价状态或原核价日期。
+  const risks = globals.SERVICE_RISKS;
+  check(new Set(risks.map(r => r.vendor)).size === risks.length, "风险档案厂商重复");
+  check(new Set(risks.map(r => r.path)).size === risks.length, "风险档案地址重复");
+  for (const risk of risks) {
+    const entries = PLANS.filter(p => p.vendor === risk.vendor);
+    check(entries.length && entries.every(p => !isOnSalePlan(p) && !isPersonalMonthly(p) && !isFreeCodingEntry(p) && !offerable(p)),
+      `风险厂商缺少档案或未退出在售清单：${risk.vendor}`);
+    check(isISODate(risk.reviewedAt) && risk.observation?.trim() && /^plans\/[a-z0-9-]+\/$/.test(risk.path),
+      `风险档案日期、复核说明或地址无效：${risk.vendor}`);
+    check(risk.evidence?.length && risk.evidence.every(e => e.label?.trim() && /^https:\/\/[^\s]+$/.test(e.url)),
+      `风险档案缺少有效证据：${risk.vendor}`);
+  }
 
   const CATS = ["official", "tool", "cloud", "team"];
   const REGIONS = ["cn", "intl"];

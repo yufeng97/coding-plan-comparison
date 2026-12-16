@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { findPlanReference } from "@generated/catalog";
+import { serviceRisk, findPlanReference } from "@generated/catalog";
 import { planTitle, safeLink } from "@domain/core";
 import { cmpUiState } from "@state/app";
 import { followView, maintenanceView } from "@state/maintenance";
@@ -22,10 +22,11 @@ const modal = useModalDialog({
 watch(() => followView.feedback, (message) => { if (modal.isOpen()) followFeedback.value = message; });
 watch([() => cmpUiState.feedback, () => cmpUiState.seq], ([message]) => { if (modal.isOpen() && message) followFeedback.value = message; });
 const plan = computed(() => findPlanReference(planId.value));
+const risk = computed(() => serviceRisk(plan.value));
 const fields = computed(() => {
   const current = plan.value;
   /* 选购口径行只在应用选购条件后有值，空值不列；网址列显示为链接。 */
-  return current ? PLAN_COLUMNS.filter((column) => column.markdown !== false && !(column.pickerOnly && !column.value(current)))
+  return current ? PLAN_COLUMNS.filter((column) => column.markdown !== false && !(risk.value && column.detailLinks) && !(column.pickerOnly && !column.value(current)))
     .map((column) => ({ label: column.label, value: column.value(current) || "—", links: column.detailLinks?.(current) ?? null })) : [];
 });
 function reportError() {
@@ -60,9 +61,14 @@ onBeforeUnmount(() => {
   <div id="planDetailsBackdrop" ref="backdrop" class="cmp-fallback-backdrop" hidden aria-hidden="true" @click="modal.close"></div>
   <dialog id="planDetailsModal" ref="dialog" class="cmp-modal plan-details-modal" tabindex="-1" aria-labelledby="planDetailsTitle" @close="modal.finishClose" @cancel.prevent="modal.close" @keydown="modal.keydown" @click="modal.outsideClick">
     <div class="cmp-head"><h3 id="planDetailsTitle">{{ plan ? planTitle(plan) : "完整套餐权益" }}</h3><button type="button" class="chip" id="planDetailsCloseBtn" @click="modal.close">关闭 <span aria-hidden="true">✕</span></button></div>
-    <div id="planDetailsBody" v-if="plan"><dl class="plan-detail-fields"><div v-for="field in fields" :key="field.label"><dt>{{ field.label }}</dt><dd v-if="field.links && field.links.length"><template v-for="(link, index) in field.links" :key="link.href + index"><template v-if="index"> · </template><a :href="link.href" target="_blank" rel="noopener">{{ link.text }}</a></template></dd><dd v-else-if="field.links">—</dd><dd v-else>{{ field.value }}</dd></div></dl>
-      <div class="maintenance-plan-actions"><CompareButton :plan="plan" scope="planDetails" /><WatchButton :plan="plan" /><button id="planDetailsReportBtn" type="button" class="chip" @click="reportError">价格有误？去纠错</button><a v-if="safeLink(plan.url)" :href="safeLink(plan.url)" target="_blank" rel="noopener">官网购买与权益规则 ↗</a></div>
-      <p id="planFollowFeedback" class="table-feedback" role="status" aria-live="polite">{{ followFeedback }}</p><div class="maintenance-plan-actions"><a :href="'./history/' + plan.id + '/#timeline'">查看价格与权益历史</a><a :href="'./subscriptions/#add=' + plan.id">记入我的订阅</a></div><PlanHistory :key="plan.id" :plan-id="plan.id" />
+    <div id="planDetailsBody" v-if="plan">
+      <p v-if="risk" class="maintenance-plan-actions">
+        <strong>高风险 · 仅供查账</strong>建议暂停充值和续费。停运尚未证实。
+        <a :href="'./' + risk.path">查看风险依据 →</a>
+      </p>
+      <dl class="plan-detail-fields"><div v-for="field in fields" :key="field.label"><dt>{{ field.label }}</dt><dd v-if="field.links && field.links.length"><template v-for="(link, index) in field.links" :key="link.href + index"><template v-if="index"> · </template><a :href="link.href" target="_blank" rel="noopener">{{ link.text }}</a></template></dd><dd v-else-if="field.links">—</dd><dd v-else>{{ field.value }}</dd></div></dl>
+      <div class="maintenance-plan-actions"><CompareButton v-if="!risk" :plan="plan" scope="planDetails" /><WatchButton :plan="plan" /><button id="planDetailsReportBtn" type="button" class="chip" @click="reportError">价格有误？去纠错</button><a v-if="!risk && safeLink(plan.url)" :href="safeLink(plan.url)" target="_blank" rel="noopener">官网购买与权益规则 ↗</a></div>
+      <p id="planFollowFeedback" class="table-feedback" role="status" aria-live="polite">{{ followFeedback }}</p><div class="maintenance-plan-actions"><a :href="'./history/' + plan.id + '/#timeline'">查看价格与权益历史</a><a :href="'./subscriptions/#add=' + plan.id">{{ risk ? "补记历史支出" : "记入我的订阅" }}</a></div><PlanHistory :key="plan.id" :plan-id="plan.id" />
     </div>
   </dialog>
 </template>

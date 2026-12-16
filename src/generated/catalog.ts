@@ -128,16 +128,33 @@ function isDuplicateListing(p: Plan | null | undefined) { return !!(p && p.sameA
 /* 官网标明售罄、仅候补的档位：价格仍属公开标价，但当前无法下单。 */
 /** @param {Plan | null | undefined} p */
 function isSoldOut(p: Plan | null | undefined) { return !!(p && p.availability === "sold-out"); }
+/* 服务风险独立于核价与正式停售。沿用原厂商专题的永久路径，便于老用户从旧链接核对账单。 */
+const SERVICE_RISKS = [
+    {
+        vendor: "88code",
+        path: "plans/plan-0057/",
+        reviewedAt: "2026-12-16",
+        observation: "本次访问 www.88code.ai 返回 403，提示当前地区不可用。旧域名仍会跳转，定价文档的 HTTPS 证书与域名不匹配。",
+        evidence: [
+            { label: "Linux.do 商家档案 · 已归档，标注拖延退款", url: "https://rate.linux.do/merchant/5" },
+            { label: "V2EX 用户反馈 · 2026 年 2 月退款争议", url: "https://s.v2ex.com/t/1190496" },
+        ],
+    },
+];
+/** @param {{vendor?:string} | null | undefined} p */
+function serviceRisk(p: {
+    vendor?: string;
+} | null | undefined) { return SERVICE_RISKS.find(r => r.vendor === p?.vendor); }
 /* 在售个人月付：不含团队整包、已停售/已下架、一次性预付、仅老用户可续、4周计费档和重复条目 */
 /** @param {Plan | null | undefined} p */
 function isPersonalMonthly(p: Plan | null | undefined) {
-    return !!(p && (p.priceM ?? 0) > 0 && !p.seat && p.cat !== "team" && !isRetiredPlan(p) && !isOneTimePlan(p) && !isRenewalOnly(p) && !isFourWeekPlan(p) && !isDuplicateListing(p));
+    return !!(p && (p.priceM ?? 0) > 0 && !p.seat && p.cat !== "team" && !isRetiredPlan(p) && !isOneTimePlan(p) && !isRenewalOnly(p) && !isFourWeekPlan(p) && !isDuplicateListing(p) && !serviceRisk(p));
 }
 /* 免费 Coding 入口：在售，且能当编程 Agent 或编程工具用。
    已下架不算。聊天免费档、无 API 的网页档、自家应用构建器不算。 */
 /** @param {Plan | null | undefined} p */
 function isFreeCodingEntry(p: Plan | null | undefined) {
-    if (!p || p.priceM !== 0 || isRetiredPlan(p) || !isPriceConfirmed(p) || isDuplicateListing(p))
+    if (!p || p.priceM !== 0 || isRetiredPlan(p) || !isPriceConfirmed(p) || isDuplicateListing(p) || serviceRisk(p))
         return false;
     /* freeCodingEntry:false 显式排除聊天免费档、应用构建器等不能当编程工具的免费档。 */
     return p.freeCodingEntry !== false;
@@ -145,12 +162,12 @@ function isFreeCodingEntry(p: Plan | null | undefined) {
 /* 在售且明码标价（用于完整数据表与「在售订阅计划」统计卡；免费档、按量/定制、已停售不计） */
 /** @param {Plan | null | undefined} p */
 function isOnSalePlan(p: Plan | null | undefined) {
-    return !!(p && (p.priceM ?? 0) > 0 && !isRetiredPlan(p) && !isDuplicateListing(p));
+    return !!(p && (p.priceM ?? 0) > 0 && !isRetiredPlan(p) && !isDuplicateListing(p) && !serviceRisk(p));
 }
 /* 能否直接下单。售罄与限量抢购用 availability 标注：备注里的补货限制或「限量模型」不把整档移出推荐。 */
 /** @param {Plan | null | undefined} p */
 function offerable(p: Plan | null | undefined) {
-    if (isSoldOut(p) || isDuplicateListing(p))
+    if (isSoldOut(p) || isDuplicateListing(p) || serviceRisk(p))
         return false;
     return !(p && p.availability === "limited");
 }
@@ -6810,6 +6827,6 @@ const PUBLIC_PROJECT = Object.freeze({
     githubIssuesBase: "https://github.com/yufeng97/coding-plan-comparison/issues",
 });
 
-export { RATE_USD_CNY, RATE_INR_CNY, META, MODEL_ROLES, matchModelRoles, isRetiredPlan, isOneTimePlan, isRenewalOnly, isFourWeekPlan, isDuplicateListing, isSoldOut, isPersonalMonthly, isFreeCodingEntry, isOnSalePlan, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, RELAY_VENDORS, isRelay, OWN_CLIENT_RE, OWN_CLIENT_EXCLUDE_RE, LEGACY_PLAN_IDS, PLAN_ID_INDEX, findPlanReference, resolvedField, hasOwnClient, PLANS, MAINLAND_ACCESS, mainlandAccessOf, API_PRICES, CALC_DEFAULT_API, PAYG_REFERENCES, MIMO_TOKEN_RATES, METRICS_RAW, PLAN_TOKENS, ESTIMATES, PRICE_CHECKS, priceCheckOf, isPriceConfirmed, displayPriceReason, INTERNAL_TEXT_RE, CHANGE_FIELD_LABELS, CHANGE_VALUE_LABELS, CHANGE_ABSENT_TEXT, ADDITION_FIELDS, isAdditionChange, changeValueText, changeDisplay, BENCHMARK_SUMMARY, MAINTENANCE_SUMMARY, PUBLIC_PROJECT };
+export { RATE_USD_CNY, RATE_INR_CNY, META, MODEL_ROLES, matchModelRoles, isRetiredPlan, isOneTimePlan, isRenewalOnly, isFourWeekPlan, isDuplicateListing, isSoldOut, SERVICE_RISKS, serviceRisk, isPersonalMonthly, isFreeCodingEntry, isOnSalePlan, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, RELAY_VENDORS, isRelay, OWN_CLIENT_RE, OWN_CLIENT_EXCLUDE_RE, LEGACY_PLAN_IDS, PLAN_ID_INDEX, findPlanReference, resolvedField, hasOwnClient, PLANS, MAINLAND_ACCESS, mainlandAccessOf, API_PRICES, CALC_DEFAULT_API, PAYG_REFERENCES, MIMO_TOKEN_RATES, METRICS_RAW, PLAN_TOKENS, ESTIMATES, PRICE_CHECKS, priceCheckOf, isPriceConfirmed, displayPriceReason, INTERNAL_TEXT_RE, CHANGE_FIELD_LABELS, CHANGE_VALUE_LABELS, CHANGE_ABSENT_TEXT, ADDITION_FIELDS, isAdditionChange, changeValueText, changeDisplay, BENCHMARK_SUMMARY, MAINTENANCE_SUMMARY, PUBLIC_PROJECT };
 export { DYNAMICS } from "./dynamics";
 export { SOURCES, UNCERTAIN } from "./sources";

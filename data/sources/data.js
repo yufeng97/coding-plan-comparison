@@ -129,28 +129,44 @@ function isDuplicateListing(p) { return !!(p && p.sameAs); }
 /* 官网标明售罄、仅候补的档位：价格仍属公开标价，但当前无法下单。 */
 /** @param {Plan | null | undefined} p */
 function isSoldOut(p) { return !!(p && p.availability === "sold-out"); }
+/* 服务风险独立于核价与正式停售。沿用原厂商专题的永久路径，便于老用户从旧链接核对账单。 */
+const SERVICE_RISKS = [
+  {
+    vendor: "88code",
+    path: "plans/plan-0057/",
+    reviewedAt: "2026-12-16",
+    observation: "本次访问 www.88code.ai 返回 403，提示当前地区不可用。旧域名仍会跳转，定价文档的 HTTPS 证书与域名不匹配。",
+    evidence: [
+      { label: "Linux.do 商家档案 · 已归档，标注拖延退款", url: "https://rate.linux.do/merchant/5" },
+      { label: "V2EX 用户反馈 · 2026 年 2 月退款争议", url: "https://s.v2ex.com/t/1190496" },
+    ],
+  },
+];
+/** @param {{vendor?:string} | null | undefined} p */
+function serviceRisk(p) { return SERVICE_RISKS.find(r => r.vendor === p?.vendor); }
+
 /* 在售个人月付：不含团队整包、已停售/已下架、一次性预付、仅老用户可续、4周计费档和重复条目 */
 /** @param {Plan | null | undefined} p */
 function isPersonalMonthly(p) {
-  return !!(p && (p.priceM ?? 0) > 0 && !p.seat && p.cat !== "team" && !isRetiredPlan(p) && !isOneTimePlan(p) && !isRenewalOnly(p) && !isFourWeekPlan(p) && !isDuplicateListing(p));
+  return !!(p && (p.priceM ?? 0) > 0 && !p.seat && p.cat !== "team" && !isRetiredPlan(p) && !isOneTimePlan(p) && !isRenewalOnly(p) && !isFourWeekPlan(p) && !isDuplicateListing(p) && !serviceRisk(p));
 }
 /* 免费 Coding 入口：在售，且能当编程 Agent 或编程工具用。
    已下架不算。聊天免费档、无 API 的网页档、自家应用构建器不算。 */
 /** @param {Plan | null | undefined} p */
 function isFreeCodingEntry(p) {
-  if (!p || p.priceM !== 0 || isRetiredPlan(p) || !isPriceConfirmed(p) || isDuplicateListing(p)) return false;
+  if (!p || p.priceM !== 0 || isRetiredPlan(p) || !isPriceConfirmed(p) || isDuplicateListing(p) || serviceRisk(p)) return false;
   /* freeCodingEntry:false 显式排除聊天免费档、应用构建器等不能当编程工具的免费档。 */
   return p.freeCodingEntry !== false;
 }
 /* 在售且明码标价（用于完整数据表与「在售订阅计划」统计卡；免费档、按量/定制、已停售不计） */
 /** @param {Plan | null | undefined} p */
 function isOnSalePlan(p) {
-  return !!(p && (p.priceM ?? 0) > 0 && !isRetiredPlan(p) && !isDuplicateListing(p));
+  return !!(p && (p.priceM ?? 0) > 0 && !isRetiredPlan(p) && !isDuplicateListing(p) && !serviceRisk(p));
 }
 /* 能否直接下单。售罄与限量抢购用 availability 标注：备注里的补货限制或「限量模型」不把整档移出推荐。 */
 /** @param {Plan | null | undefined} p */
 function offerable(p) {
-  if (isSoldOut(p) || isDuplicateListing(p)) return false;
+  if (isSoldOut(p) || isDuplicateListing(p) || serviceRisk(p)) return false;
   return !(p && p.availability === "limited");
 }
 /* 编程工具本身免费不等于推理免费；国别专属档须明确满足购买资格。 */
@@ -3060,7 +3076,7 @@ const DYNAMICS = [
   { date: "2026-09-29", text: "OpenAI 发布 GPT-6.1 Sol：标准 API 输入 $2 / 输出 $10、缓存输入 $0.10（每百万 tokens）；官方称复杂编码表现接近 Astra，标准输入输出价格约为其 1/5。已向 ChatGPT Work 与 Codex 的 Plus / Pro / Business / Enterprise / Edu 用户开放，并提供 API 模型 gpt-6.1-sol。", source: "OpenAI 官方发布博客", url: "https://openai.com/index/introducing-gpt-6-1-sol" },
   { date: "2026-09-29", text: "OpenAI 额度文档新增 GPT-6.1 Sol 的 Plus 15–160 条/5h；Pro 重构为 $100/$200/$500 三档，官方注明目前无 5 小时上限，Astra Ultrafast（8x 计量）仅 $500 档。", source: "OpenAI 定价文档", url: "https://learn.chatgpt.com/docs/pricing" },
   { date: "2026-09-28", checked: true, text: "第三方中转站行业转向：从订阅套餐转为「按量充值 + 分组倍率」（PackyCode 1元=1刀、DuckCoding Claude 1.5×）；社区评测称逆向渠道存活率低（约 60% 三个月内停运），普遍建议小额充值勿囤余额。", source: "HelpAIO 评测", url: "https://www.helpaio.com/transit" },
-  { date: "2026-09-28", checked: true, text: "88code 被评测站标记「软跑路」风险（持续宕机数月，新出 reclaude 老用户余额 8 折转）；R4 Coder 改版为 $5/$10/$20 三档预付包（6 倍面值），弃用 Code Mini/Lite/Pro 命名。", source: "88code Docs / r4.codes", url: "https://docs.88code.org/88code/pricing.html" },
+  { date: "2026-09-28", checked: true, text: "第三方评测站反馈 88code 长期访问异常，停运及余额迁移情况未获官方确认。R4 Coder 改版为 $5/$10/$20 三档预付包（6 倍面值），弃用 Code Mini/Lite/Pro 命名。", source: "Help AIO / r4.codes", url: "https://www.helpaio.com/transit/info/88code" },
   { date: "2026-09-28", text: "Anthropic 发布 Claude Sonnet 5.5：API 价格与 Sonnet 5 相同（输入 $2 / 输出 $10，发布时缓存读 $0.20），官方称同类工作成本最多低 30%、输出快 30% 以上；可通过 Claude Platform API（claude-sonnet-5-5）、Amazon Web Services、Google Cloud 与 Microsoft Azure 使用。", source: "Anthropic 官方发布公告", url: "https://www.anthropic.com/claude-sonnet-5-5" },
   { date: "2026-09-25", text: "智谱/Z.ai GLM Coding Plan 双节活动（09-25~10-07）全天按非高峰 5 折消耗积分；叠加夜间畅用（09-03~10-07 每日 23:00–09:00）：ZCode/AutoClaw 端调 GLM-5.3-Flash 不限量，其他 Agent 额度翻倍。", source: "BigModel / Z.ai 官方文档", url: "https://docs.bigmodel.cn/cn/coding-plan/overview.md" },
   { date: "2026-09-24", checked: true, text: "OpenCode（开源终端 agent）推出 Go 订阅（$10/月，逐模型月度美元上限）与 Zen 按量网关（零加价 per-token）；Zen 余额低于 $5 自动续充 $20。", source: "OpenCode 官方文档", url: "https://opencode.ai/docs/go/" },

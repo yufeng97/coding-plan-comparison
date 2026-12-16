@@ -1,4 +1,4 @@
-import { PLANS, priceCheckOf, isOneTimePlan, isFourWeekPlan, isPriceConfirmed, isPersonalMonthly } from "../generated/catalog";
+import { PLANS, serviceRisk, priceCheckOf, isOneTimePlan, isFourWeekPlan, isPriceConfirmed, isPersonalMonthly } from "../generated/catalog";
 import { planTitle } from "./core";
 import { toCNY } from "./metrics";
 import { paymentQuote } from "./picker/purchase";
@@ -40,7 +40,7 @@ export function suggestedPeriod(p: Plan): Subscription["period"] {
   return p.priceM == null && p.priceY != null ? "year" : "month";
 }
 export function suggestedPayment(p: Plan, period: Subscription["period"]) {
-  if (!priceCheckOf(p) || !isPriceConfirmed(p) || period === "api") return null;
+  if (serviceRisk(p) || !priceCheckOf(p) || !isPriceConfirmed(p) || period === "api") return null;
   if (period === "month" || period === "year") {
     const quote = paymentQuote(p, period === "year" ? "Y" : "M");
     if (quote.firstNative == null) return null;
@@ -98,6 +98,7 @@ export function spendingReport(items: Subscription[], excluded: string[], date: 
 export function reviewSubscription(item: Subscription, items: Subscription[]) {
   const plan = PLANS.find(p => p.id === item.planId);
   const notes = plan ? additionalFeeNotes(plan) : [];
+  if (serviceRisk(plan)) notes.push("高风险 · 建议暂停充值和续费。此处只按账单实付统计。");
   if (item.planId && !plan) notes.push("原档位已不在当前目录，按记录的实付金额核算。");
   if (item.frequency === "未使用" || item.frequency === "偶尔") notes.push("低频使用，先核对是否依赖独有功能。");
   const overlap = items.filter(other => other !== item && other.id !== item.id && recurring(item.period) && recurring(other.period) &&
