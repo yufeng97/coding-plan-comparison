@@ -4,10 +4,10 @@ on:
     # 北京时间每周一 09:37
     - cron: "37 1 * * 1"
   workflow_dispatch:
-  # 上线或调整本工作流时立即验证一次，普通数据提交不会触发。
+  # 调整周检脚本或工作流时立即验证一次，普通数据提交不会触发。
   push:
     branches: [main]
-    paths: [".github/workflows/weekly-subscriptions.yml"]
+    paths: [".github/workflows/weekly-subscriptions.yml", "scripts/subscriptions/**"]
 
 permissions:
   contents: read

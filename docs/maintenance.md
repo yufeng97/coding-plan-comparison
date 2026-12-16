@@ -40,7 +40,7 @@ npm run news:impact
 
 ### 每周订阅套餐全量核查
 
-[周检工作流](../.github/workflows/weekly-subscriptions.yml)计划于北京时间每周一 09:37 在 main 上运行，支持在 [GitHub Actions](https://github.com/yufeng97/coding-plan-comparison/actions/workflows/weekly-subscriptions.yml) 手动执行。首次发布或修改该工作流文件时额外运行一次。仅授予仓库与 Actions 读取权限。周检独立于原有的每日核价，不改目录、推荐和成功核价日期。
+[周检工作流](../.github/workflows/weekly-subscriptions.yml)计划于北京时间每周一 09:37 在 main 上运行，支持在 [GitHub Actions](https://github.com/yufeng97/coding-plan-comparison/actions/workflows/weekly-subscriptions.yml) 手动执行。修改该工作流或 `scripts/subscriptions/` 下的周检脚本并推送到 main 时额外运行一次。仅授予仓库与 Actions 读取权限。周检独立于原有的每日核价，不改目录、推荐和成功核价日期。
 
 本地在已按 lockfile 安装依赖的工作区运行以下命令。浏览器只打开登记的公开页，切换指定付款周期或团队版，不登录、不下单。
 

@@ -27,10 +27,11 @@ function inspectPage(spec, plan, i, page, prior) {
   if (result.availability === "listed" && excerpts.some(s=>/售罄|已下架|暂停新购|停止新购|sold out|no longer available|join (?:the )?waitlist/i.test(s)))
     throw Error("在售依据含有冲突的供货信息");
   const fields = {};
-  if (result.priceM !== undefined || result.priceY !== undefined) {
+  const prices = ["priceM","priceY","annualTotal"];
+  if (prices.some(key => result[key] !== undefined)) {
     if (result.cur !== plan.cur || result.seat !== plan.seat || result.unit !== plan.billingUnit)
       throw Error("币种、席位或计费周期变化");
-    for (const key of ["priceM","priceY"]) if (result[key] !== undefined) fields[key] = result[key];
+    for (const key of prices) if (result[key] !== undefined) fields[key] = result[key];
   }
   const observation = { id: plan.id, url: page.url, view: page.view, fields,
     lead: result.lead, availability: result.availability, evidence: excerpts.join(" … ") };

@@ -27,7 +27,7 @@ async function createRenderer() {
       const match = {
         "JetBrains Personal": /AI Ultimate .{1,290}monthly AI credits .{1,48}per user, per month Buy/,
         "Google AI USD": /Google AI Ultra 20x \$[\d.]+\/mo/,
-        "AICodeMirror CNY": /ULTRA ¥\d+ .*选择 ULTRA/,
+        "AICodeMirror CNY": /ULTRA ¥[\d,]+ .{1,130}选择 ULTRA/,
         "Megawatt 50": /Get Megawatt 50/,
         "Megawatt 100": /Get Megawatt 100/,
         "Gigawatt": /Get Gigawatt/,
@@ -43,7 +43,15 @@ async function createRenderer() {
         "月付": /标准版 [^￥]{1,55} ￥ \d+ \/月 立即购买/,
         "企业": /旗舰版 权益更新/,
       }[view];
-      const ready = source => new RegExp(source).test(document.body.innerText.replace(/\s+/g," "));
+      const ready = source => new RegExp(source).test((document.body?.innerText || "").replace(/\s+/g," "));
+      // 部分地区即使指定中文也默认展示英文。先等完整卡片，再用语言菜单确认中文包月口径。
+      if (view === "AICodeMirror CNY") {
+        const loaded = /ULTRA ¥[\d,]+ .{1,160}(?:Choose|选择) ULTRA/;
+        await page.waitForFunction(ready,loaded.source,{timeout:20000});
+        const chinese = page.getByText("中文",{exact:true}).first();
+        if (await chinese.isVisible() && await page.getByText("Choose ULTRA",{exact:true}).first().isVisible())
+          await chinese.click();
+      }
       // Amp 的档位有时先于事件绑定显示。只有当前选中档位的 CTA 也更新后才读取金额。
       if (url === "https://ampcode.com/pricing") {
         for (let attempt = 1; attempt <= 3; attempt++) {

@@ -11,6 +11,15 @@ module.exports = [
     const m=find(/企业专业版 企业旗舰版 企业专属版 单价 .{1,160}模型额度 含智能体请求券¥(\d+)\/人\/月 含智能体请求券¥(\d+)\/人\/月 含智能体请求券¥(\d+)\/人\/月/);
     return {...listed,quota:quota("每人每月请求券（元）",/每人每月 ¥(\d+) 智能体请求券/,m[i+1])};
   }),
+  // 同一份官方文档的 Markdown 表可独立获取，避免网页请求超时整组失去覆盖。
+  rule("https://platform.stepfun.com/docs/zh/step-plan/pricing.md", [85,86,258], ({i,find}) => {
+    find(/## 套餐档位 \| 档位 \| 月度 Credit \| 月付 \| 季付 \| 年付 \| \| - \| - \| - \| - \| - \|/);
+    find(/表中 M 表示百万 Credit。季付和年付按所选周期一次性支付，Credit 仍按月发放/);
+    const name = ["Plus","Pro","Max"][i];
+    const m=find(new RegExp("\\| "+name+" \\| ([\\d,]+)M \\| ¥([\\d,]+) \\| ¥[\\d,]+ \\| ¥([\\d,]+) \\|"));
+    return {...listed,...monthly(m[2],"CNY"),annualTotal:amount(m[3]),
+      quota:quota("每月百万 Credit",/^(?:月池|每月) ([\d,]+)M Credit/,m[1])};
+  }),
   rule("https://platform.stepfun.com/docs/zh/step-plan/pricing", [85,86,258], ({i,find}) => {
     const m=find(/档位 月度 Credit 月付 季付 年付 Plus ([\d,]+)M (?:¥[\d,]+ ){3}Pro ([\d,]+)M (?:¥[\d,]+ ){3}Max ([\d,]+)M ¥[\d,]+ ¥[\d,]+ ¥[\d,]+ 表中 M 表示百万 Credit/);
     return {...listed,quota:quota("每月百万 Credit",/^(?:月池|每月) ([\d,]+)M Credit/,m[i+1])};

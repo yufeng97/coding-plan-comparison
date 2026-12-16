@@ -9,6 +9,7 @@
 [周检](maintenance.md#每周订阅套餐全量核查)按档位提取官方表格、套餐卡、订购说明和浏览器切换后的计费视图。新增按永久 ID 比较前后两次覆盖、单列额度数值与限额规则、区分新证据与差异。无法确认原币或付款周期的价格不填入。只生成报告，不刷新正式核价日期。
 
 - 上一版 [GitHub 周报](https://github.com/yufeng97/coding-plan-comparison/actions/runs/49717382410) 在相同 280 个 ID 中取得 175 档价格、99 档额度、69 档上下架证据。本版 Windows 实采 186 个来源或视图，152 个可读，34 个未取得正文，4 个可选目录解析失败，主核价来源无失败。
+- [首轮线上实采](https://github.com/yufeng97/coding-plan-comparison/actions/runs/49726742112)取得 223 档价格、236 档额度、253 档上下架证据。StepFun 页面超时，AICodeMirror 未等到中文价卡。随后接入 StepFun 同一文档的 Markdown 表格并验证 AICodeMirror 英文到中文切换。新增模拟列序、币种错误和主站失败的周检回归。补充后本机读取 187 个来源或视图，其中 153 个取得正文。
 - 本地取得 222 档价格、239 档额度（185 档含数值，54 档仅限额规则）、259 档上下架证据。价格新增 52 档，本机另有 5 档无法重现上次结果（Meta 帮助页 HTTP 500、Packy 连接中断）。各地区展示的币种和可用性不同，线上覆盖以对应运行的产物为准。
 - 待复核的 6 档包括 R4 Code Lite 售罄、DevPass 倍率、Command Code GOAT 和 Pro 的最高月度 credits、Replit Enterprise 席位限制、DuMate 限时登录积分。另有 5 档新证据。售罄不能证明永久停售，限时活动不能替代常规权益。
 - Windows、Node 24.12.0、npm 11.6.2 验证通过。语法、类型、数据、23 套 Node 回归、506 个 Vitest 用例及 Chromium、Firefox、WebKit 合计 639 个用例无失败或跳过。构建 602 页，首屏 HTML、首屏脚本、样式和按需图表的 Brotli 体积依次为 48.2、176.8、15.6、149.7 KiB。
