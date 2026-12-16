@@ -55,7 +55,7 @@
       "id": "2026-12-15-google-gemini-decision-2",
       "date": "2026-12-15",
       "title": "Google 发布面向分类与路由的 Gemini Decision 2",
-      "summary": "模型 ID 为 gemini-decision-2。Google AI Studio 已开放经 Decisions API 调用，Google Cloud 的 Gemini for business 提供公开预览。模型对文本、图像、音频、视频和 PDF 回答预设分类或评分题并返回概率，可用于给编程代理分派工具或工单。",
+      "summary": "模型 ID 为 gemini-decision-2。Google AI Studio 已开放经 Decisions API 调用，Google Cloud 的 Gemini for business 提供公开预览。模型根据文本、图像、音频、视频和 PDF，对预设问题返回概率，可用于代理的工具选择和请求路由。",
       "category": "model-release",
       "vendor": "Google",
       "source": "Google 官方发布公告",
@@ -63,6 +63,7 @@
       "evidenceUrls": [
         "https://docs.cloud.google.com/gemini/platform/models/gemini/decision"
       ],
+      "needsPricingFollowUp": true,
       "checkedAt": "2026-12-17"
     },
     {
@@ -420,11 +421,15 @@
       "id": "2026-12-01-amazon-ergo-1-0",
       "date": "2026-12-01",
       "title": "Amazon 发布面向软件工程的 Ergo‑1.0 开放权重",
-      "summary": "Amazon 12 月 1 日发布 Ergo‑1.0。Bedrock 的托管 Responses API 使用美国或全球跨区域推理，中国区域不可用。Hugging Face 提供自托管权重。模型卡列出 1.1 万亿参数、每 Token 激活 550 亿、最长上下文 100 万 Token，面向长程编程与代理工作。",
+      "summary": "Amazon 12 月 1 日发布 Ergo‑1.0。Bedrock 提供托管 Responses API，仅支持美国地理范围与全球跨区域推理；AWS 公告说明中国区域未开放。Hugging Face 提供自托管权重。模型有 1.1 万亿参数，每 Token 激活 550 亿，最长上下文 100 万 Token。",
       "category": "model-release",
       "vendor": "Amazon",
       "source": "Amazon Bedrock 官方模型卡",
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "evidenceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+      ],
+      "needsPricingFollowUp": true,
       "checkedAt": "2026-12-17"
     },
     {

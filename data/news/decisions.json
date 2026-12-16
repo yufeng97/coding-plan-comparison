@@ -44,9 +44,10 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
       "status": "published",
       "reviewedAt": "2026-12-17",
-      "reason": "Google 原文确认 12 月 15 日发布及 AI Studio 入口，Google Cloud 模型页单列 gemini-decision-2 与 Preview。用途为对预设问题评分和路由。",
+      "reason": "Google 原文确认 12 月 15 日发布及 AI Studio 开放，Google Cloud 模型页单列 gemini-decision-2 与公开预览。它为预设问题返回概率，官方举例为代理选工具与路由。按量价格与公开免费入口留待单独核对。",
       "contentHash": "f0e798587f04538efd0c894625bef311b1c4d1fe0457fe2752940e666e6ce386",
-      "curatedId": "2026-12-15-google-gemini-decision-2"
+      "curatedId": "2026-12-15-google-gemini-decision-2",
+      "needsPricingFollowUp": true
     },
     {
       "id": "9d7a6a80e92c0fc36b51b60906feed3291e17b592932b062ecbf52071aa50c3b",
@@ -80,9 +81,10 @@
       "url": "https://www.infoq.cn/article/1tifluuQ7KWJxlm9WEqs",
       "status": "published",
       "reviewedAt": "2026-12-17",
-      "reason": "Amazon 原厂发布和 Bedrock 正式模型卡都给出 12 月 1 日首发，明确托管与自托管入口。12 月 16 日报道作为发现线索；续上先前未发布草稿。",
+      "reason": "AWS 模型卡与 What's New 同日证实 12 月 1 日首发。模型卡列美国地理范围与全球跨区域，What's New 明确中国区域未开放。12 月 16 日媒体报道仅为发现线索，各托管路由价继续核对。",
       "contentHash": "3bf7adfa46643233f228b90b14ef1ececc76005c2a2d69551c95593fc8fa8603",
-      "curatedId": "2026-12-01-amazon-ergo-1-0"
+      "curatedId": "2026-12-01-amazon-ergo-1-0",
+      "needsPricingFollowUp": true
     },
     {
       "id": "1f274524eee0b8d32f9277f09a729fc0d9f40121953b028f0edfb2b8ab869747",
