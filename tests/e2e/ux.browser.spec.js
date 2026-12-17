@@ -279,7 +279,11 @@ test("测评贡献下载失败可在当前标签重试，任务筛选返回后�
   await expect(status).toBeEmpty();
   await expect(page.locator("#contributionTemplate")).toHaveValue(/任务：[^\n]+/);
   await tab(page, "模型评测").click();
-  await page.locator("#contributorBenchmarkTools > summary").click();
+  // 数据在纠错页已重试成功，公开榜组件仍需加载。等榜单落位再点击它下方的折叠标题。
+  await waitForData(page, "benchmark");
+  const tools = page.locator("#contributorBenchmarkTools");
+  await tools.locator(":scope > summary").click();
+  await expect(tools).toHaveAttribute("open", "");
   await page.locator("#benchmarkTask").selectOption("csv-export");
   await expect(page.locator("#benchmarkTasks details")).toHaveCount(1);
   await tab(page, "怎么选").click();
