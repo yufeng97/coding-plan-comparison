@@ -23,6 +23,7 @@ export const PAGE_STATE_PARAMS = [
 const root = document.documentElement;
 /* 脚本接管前，预渲染的按钮与输入还不能响应：先挡住无效点击（startup 结束时移除）。 */
 root.classList.add('js-pending');
+if (location.hash === '#quick') root.classList.add('quick-entry');
 /* 只有带页面状态参数的分享链接才在 Vue 按链接条件重绘前隐藏正文，避免先闪出默认推荐；其他参数不影响首屏。 */
 try {
   const params = new URLSearchParams(location.search);

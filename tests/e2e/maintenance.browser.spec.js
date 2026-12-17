@@ -10,7 +10,7 @@ test("历史加载中收起再展开显示结果，保留摘要节点与键盘�
     await historyReady;
     await route.continue();
   });
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   const card = page.locator("#quickGrid .quick-card").first();
   await card.locator(".qc-details > summary").click();
@@ -67,7 +67,7 @@ test("关注永久套餐跨刷新保留，已确认历史与已读记录一致",
 
 test("手机关注按钮同步完整权益，官网入口与详情中的两个等宽动作可用", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/"); await waitForApp(page);
+  await page.goto("/#quick"); await waitForApp(page);
   const card = page.locator("#quickGrid .quick-card").first();
   const watch = card.locator("[data-watch-plan]");
   await watch.click(); await expect(watch).toHaveAttribute("aria-pressed", "true");

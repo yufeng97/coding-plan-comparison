@@ -18,7 +18,6 @@ import WeeklyTokens from './sections/pricing/WeeklyTokens.vue';
 import TeamPrices from './sections/pricing/TeamPrices.vue';
 import ApiPrices from './sections/pricing/ApiPrices.vue';
 import PlanTable from './sections/pricing/PlanTable.vue';
-import CostCalculator from './sections/calculator/CostCalculator.vue';
 import PlanDetails from './sections/pricing/PlanDetails.vue';
 import ComparePlans from './sections/compare/ComparePlans.vue';
 import DeferredSection from './sections/DeferredSection.vue';
@@ -26,6 +25,7 @@ import type { DeferredSectionName, InitialSection } from './sections/deferred-se
 import OptionalDataStatus from './components/OptionalDataStatus.vue';
 import { asyncPanel } from './components/async-panel';
 
+const CostCalculator = asyncPanel('用量计算器', () => import('./sections/calculator/CostCalculator.vue'));
 const MetricsTable = asyncPanel('额度对比表', () => import('./sections/pricing/MetricsTable.vue'));
 const MetricsMethodology = asyncPanel('额度推算说明', () => import('./sections/pricing/MetricsMethodology.vue'));
 const PublicBenchmarks = asyncPanel('评测榜单', () => import('./sections/benchmarks/PublicBenchmarks.vue'), { data: 'benchmark' });
@@ -59,8 +59,12 @@ const newsTabs: readonly [NewsTabId, string][] = [
   <site-hero></site-hero>
 
   <!-- ======== 视图 1：怎么选 ======== -->
-  <section class="section" id="quick" aria-label="怎么选">
-    <picker-controls></picker-controls>
+  <section class="section" id="quick" aria-label="怎么选" :class="{ guided: siteViewState.selection === 'match' }">
+    <div class="results-heading" id="match">
+      <h1>{{ siteViewState.selection === 'match' ? '你的套餐推荐' : '按条件选套餐' }}</h1>
+      <a href="#top">重新选择</a>
+    </div>
+    <picker-controls v-show="siteViewState.selection !== 'match'"></picker-controls>
     <picker-recommendations></picker-recommendations>
   </section>
 
@@ -137,7 +141,7 @@ const newsTabs: readonly [NewsTabId, string][] = [
       <h1>用量算账</h1>
       <p>选一个用量试算回本点，也可以导入自己的账单。日志仅在本机解析。</p>
     </div>
-    <cost-calculator :show-coverage="siteViewState.current === 'calculator'"></cost-calculator>
+    <cost-calculator v-if="siteViewState.visited.calculator" :show-coverage="siteViewState.current === 'calculator'"></cost-calculator>
   </section>
 
   <!-- ======== 视图 4：模型评测 ======== -->

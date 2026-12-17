@@ -90,7 +90,7 @@ test("来源列表只展示当前记录引用的核价来源，历史证据保�
 });
 
 test("旧计算链接的费用模型按固定身份解析，校验器拒绝失效型号，标题年月错位给出警告", async () => {
-  const page = await openPage(), app = page.runtime;
+  const page = await openPage({ url: "/#calculator" }), app = page.runtime;
   assert.equal(page.byId<HTMLSelectElement>("costModel").value, app.pickerDefault.value?.apiKey);
   assert.equal(app.CALC_DEFAULT_MODEL, app.CALC_DEFAULT_API.vendor + "|" + app.CALC_DEFAULT_API.model);
   const broken = dataSource.replace('const CALC_DEFAULT_API = { vendor: "Anthropic", model: "Claude Sonnet 5.5" };', 'const CALC_DEFAULT_API = { vendor: "Anthropic", model: "Claude Sonnet 4" };');
@@ -338,7 +338,7 @@ test("ccusage 多种 JSON 本地解析，Claude 缓存分列与 Codex 缓存子�
 });
 
 test("导入用量换算计算器并写入链接，失败不改已有条件", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#calculator" });
   const daily = Array.from({ length: 14 }, (_, i) => ({ date: `2026-09-${String(i + 1).padStart(2, "0")}`, inputTokens: 200000, outputTokens: 100000, cacheReadTokens: 1600000, cacheCreationTokens: 200000 })).filter((_, i) => i % 7 < 5);
   const text = page.byId<HTMLTextAreaElement>("usageImportText");
   text.value = JSON.stringify({ daily });
@@ -405,7 +405,7 @@ test("Claude Code / Codex 会话日志按消息去重解析，多份文件合并
 });
 
 test("日志模型只匹配完全一致或带日期后缀的牌价，主要模型占七成以上才换计算器模型", async () => {
-  const page = await openPage(), app = page.runtime;
+  const page = await openPage({ url: "/#calculator" }), app = page.runtime;
   assert.equal(app.apiForUsageModel("claude-opus-5-5")?.model, "Claude Opus 5.5");
   assert.equal(app.apiForUsageModel("claude-opus-5-5-latest")?.model, "Claude Opus 5.5");
   assert.equal(app.apiForUsageModel("claude-opus-5-5-20260901")?.model, "Claude Opus 5.5");

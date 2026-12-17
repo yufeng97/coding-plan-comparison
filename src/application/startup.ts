@@ -1,9 +1,9 @@
 import { nextTick } from 'vue';
-import { cmpState } from '../state/app';
+import { cmpState, siteViewState } from '../state/app';
 import { chartHooks } from '../browser/charts/host';
 import { byId, qsa } from '../browser/dom';
 import { focusTableControl, isCmpModalOpen } from '../browser/interaction';
-import { debugModeEnabled, syncUrl } from '../browser/url-state';
+import { debugModeEnabled, startSection, syncUrl } from '../browser/url-state';
 import { boot } from './boot';
 import { renderCostCalculator, syncControlsFromState } from './calculator';
 import { bindChartResize, initTheme } from './chart-lifecycle';
@@ -41,9 +41,10 @@ export function startApplication() {
     navigationHooks.restore = restoreHistoryState;
     chartHooks.onPlanClick = (id) => { void showPlanDetails(id); };
     /* 地址栏条件已由 main.ts 在挂载前恢复（applyUrlState），这里不再重复解析。 */
-    let initialSection = "quick";
+    let initialSection = startSection();
+    siteViewState.selection = initialSection;
     try {
-        initialSection = decodeURIComponent(location.hash.slice(1)) || "quick";
+        initialSection = decodeURIComponent(location.hash.slice(1)) || initialSection;
     }
     catch (err) { /* 使用默认视图 */ }
     activatePageForTarget(byId(initialSection));
@@ -100,6 +101,6 @@ export function startApplication() {
     }
     /* Vue 已挂载并恢复当前条件；清除默认预渲染标记，让带参数链接显示当前结果。 */
     qsa("[data-prerendered]").forEach((el) => el.removeAttribute("data-prerendered"));
-    document.documentElement.classList.remove("has-query", "js-pending");
+    document.documentElement.classList.remove("has-query", "js-pending", "quick-entry");
     window.codingPlanReady = true;
 }

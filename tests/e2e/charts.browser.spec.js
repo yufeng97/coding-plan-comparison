@@ -181,7 +181,7 @@ test("回到顶部在页首不能取得隐形键盘焦点，滚动后恢复操�
   await expect(top).toBeHidden();
   await top.evaluate((element) => element.focus());
   await expect(top).not.toBeFocused();
-  await page.evaluate(() => { document.getElementById("quick").style.minHeight = "1800px"; window.scrollTo(0, 700); });
+  await page.evaluate(() => { document.querySelector(".hero").setAttribute("style", "min-height:1800px"); window.scrollTo(0, 700); });
   await expect(top).toBeVisible();
   await top.focus();
   await expect(top).toBeFocused();

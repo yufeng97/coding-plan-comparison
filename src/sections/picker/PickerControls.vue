@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { pickerState, type PickerState } from "@state/app";
-import { applyPickerPreset, setPicker, setPickerAccess } from "@app/picker";
+import { applyPickerPreset, pickerAccess, setPicker, setPickerAccess } from "@app/picker";
+import { accesses } from "./choices";
 import PickerBudget from "./PickerBudget.vue";
 import PickerSelect from "./PickerSelect.vue";
 import { toolGroups, toolOptions as tools } from "@domain/picker/tools";
@@ -18,19 +19,12 @@ const presets: PickerPreset[] = [
   { id: "intl-usable", label: "仅国际 · 排除限大陆", values: { budget: "200", region: "intl", mainland: "usable", tool: "any", billing: "M" } },
 ];
 
-const accesses = [["cn", "国内服务"], ["intl-usable", "国际 · 排除明确限大陆"], ["usable", "全球 · 排除明确限大陆"], ["intl", "全部国际"], ["all", "全球不限"]] as const;
 const billings = [["M", "月付"], ["A", "连续包月"], ["Y", "年付折月"]] as const;
 const presetOptions = presets.map(preset => [preset.id, preset.label] as const);
 
 const state = pickerState;
 
-const currentAccess = computed<"cn" | "intl-usable" | "usable" | "intl" | "all">(() => {
-  if (state.region === "cn") return "cn";
-  if (state.region === "intl" && state.mainland === "usable") return "intl-usable";
-  if (state.mainland === "usable") return "usable";
-  if (state.region === "intl") return "intl";
-  return "all";
-});
+const currentAccess = computed(pickerAccess);
 
 const currentPreset = computed(() => presets.find(preset =>
   (Object.keys(preset.values) as (keyof PickerState)[]).every(key => state[key] === preset.values[key])

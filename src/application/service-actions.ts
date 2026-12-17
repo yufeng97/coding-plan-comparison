@@ -30,7 +30,7 @@ function checked(date?: string | null) {
 /* 推荐摘要是纯文本，方便贴到聊天或文档；链接带上当前条件并回到「帮我选」。 */
 export async function copyPickerSummary() {
     const query = appQueryString();
-    const url = currentResultsUrl(query, "#quick");
+    const url = currentResultsUrl(query, location.hash === "#match" ? "#match" : "#quick");
     const result = currentPickerRoutes(), primary = pickerDefault.value;
     const lines = [`Coding Plan 比价中心 · 推荐摘要（数据版本 ${META.updated}）`, `条件：${pickerScopeText()} · ${result.protocolName} · ${PICKER_PRIORITY_LABELS[pickerState.priority]}`];
     if (!primary) lines.push("当前条件没有匹配的套餐。");

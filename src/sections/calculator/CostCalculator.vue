@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../../styles/features/estimate.css";
 import { computed, inject, nextTick, onMounted, onBeforeUnmount, reactive, ref, shallowRef, watch } from "vue";
 import { asyncPanel } from "../../components/async-panel";
 import { USAGE_PARSER_UNAVAILABLE } from "@domain/usage-limits";

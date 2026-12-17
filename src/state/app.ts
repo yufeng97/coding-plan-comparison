@@ -38,14 +38,16 @@ export type ExploreTabId = "s1" | "free" | "table" | "metrics" | "s2" | "s4";
 export type NewsTabId = "dynamics" | "updates";
 export const siteViewState = reactive<{
     current: "compare" | AuxiliaryViewName;
+    selection: "top" | "match" | "quick";
     exploreTab: ExploreTabId;
     newsTab: NewsTabId;
-    visited: Record<"metrics" | "s4" | "benchmarks" | "updates" | "contribute", boolean>;
+    visited: Record<"calculator" | "metrics" | "s4" | "benchmarks" | "updates" | "contribute", boolean>;
 }>({
     current: "compare",
+    selection: "top",
     exploreTab: "s1",
     newsTab: "dynamics",
-    visited: { metrics: false, s4: false, benchmarks: false, updates: false, contribute: false },
+    visited: { calculator: false, metrics: false, s4: false, benchmarks: false, updates: false, contribute: false },
 });
 
 export const metricsState = reactive<MetricsState>({ model: "all", ver: "all", tier: "flagship", offer: "current", sortKey: "cpm", sortDir: 1, fromPicker: false });

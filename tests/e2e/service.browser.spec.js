@@ -65,12 +65,14 @@ test("手机端年付摘要与默认卡一致，导入用量后显示换档依�
   await expect(page.locator("#usageDecision")).toHaveText(/110M.*保留.*Pro/);
 });
 
-test("手机首屏展示主推荐，首屏和帮我选无需下载图表库", async ({ page }) => {
+test("手机首屏从需求进入主推荐和高级筛选，无需下载图表库", async ({ page }) => {
   await page.setViewportSize({ width:375, height:812 });
   const charts = [];
   page.on("request", (request) => { if (/\/libs\/echarts[-\w]*\.js/.test(request.url())) charts.push(request.url()); });
   await page.goto("/", { waitUntil:"networkidle" });
+  await page.getByRole("button", { name: "查看推荐" }).click();
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
+  await page.getByRole("link", { name: "更多筛选" }).click();
   await expect(page.locator("#pickerBudget")).toBeVisible();
   await expect(page.locator("#pickerRegion")).toBeVisible();
   await expect(page.locator("#pickerTool")).toBeHidden();
@@ -96,6 +98,7 @@ test("页面脚本（含主数据）加载失败可见提示，重试可恢复�
   await page.locator("#reloadPageBtn").click();
   // 预渲染本身就有推荐卡，必须确认重试后应用已启动。
   await page.waitForFunction(() => window["codingPlanReady"] === true);
+  await page.getByRole("button", { name: "查看推荐" }).click();
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
   await expect(page.locator("#loadFailure")).not.toBeVisible();
 });
@@ -115,6 +118,7 @@ test("图表加载失败保留文字数据，重试只重新加载图表", async
   await expect(page.locator("#chartPower canvas")).toHaveCount(1);
   await expect(page.locator("#chartApi .render-error, #chartPower .render-error")).toHaveCount(0);
   await page.locator('.primary-nav [data-site-view="compare"]').click();
+  await page.getByRole("button", { name: "查看推荐" }).click();
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
 });
 
@@ -223,8 +227,10 @@ test("保存与恢复常用条件、复制当前状态和删除预设", async ({
   await page.locator("#pickerBudget").selectOption("500");
   await page.locator("#loadPresetBtn").click();
   await expect(page.locator("#pickerBudget")).toHaveValue("100");
+  await goToSection(page, "#calculator");
   await expect(page.locator("#costCache")).toHaveValue("50");
   await expect(page.locator("#costBudget")).toHaveValue("88");
+  await goToSection(page, "#quick");
   await page.locator("#shareResultsBtn").click();
   await expect(page.locator("#serviceFeedback")).toContainText("已复制");
   const url = await page.evaluate(() => window["clipboardTexts"].at(-1));
@@ -253,7 +259,7 @@ test("无原生dialog时完整权益可循环焦点并还原背景", async ({ pa
     Object.defineProperty(HTMLDialogElement.prototype,"showModal",{ value:undefined,configurable:true });
     Object.defineProperty(HTMLDialogElement.prototype,"close",{ value:undefined,configurable:true });
   });
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   // 入口和首尾控件必须随弹窗一起出现，即使后续脚本无法下载。
   await page.route("**/js/*.js", route => route.abort());

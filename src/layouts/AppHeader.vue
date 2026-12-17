@@ -3,7 +3,7 @@
 import { followUnreadCount } from '@app/optional-views';
 import { fromData } from '../composables/optional-data';
 import SiteHeader from '../components/SiteHeader.vue';
-import { themeView } from '@state/app';
+import { siteViewState, themeView } from '@state/app';
 import { applyTheme } from '@browser/theme-control';
 import { nextTheme } from '@browser/theme-preference';
 import { rerenderCharts } from '@app/chart-lifecycle';
@@ -17,5 +17,5 @@ function cycle() {
 <template>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-<SiteHeader current="compare" :unread="unread" :mode="themeView.mode" :effective="themeView.effective" @cycle="cycle" />
+<SiteHeader current="compare" :picker-href="'#' + siteViewState.selection" :unread="unread" :mode="themeView.mode" :effective="themeView.effective" @cycle="cycle" />
 </template>

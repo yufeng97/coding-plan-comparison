@@ -48,7 +48,7 @@ html[data-theme="dark"] .scroll-progress span { background: var(--brand); }
 .brand-mark {
   display: inline-grid; place-items: center; width: 32px; height: 32px;
   background: linear-gradient(140deg, var(--brand-button), var(--brand-button-hover)); color: var(--on-brand-button);
-  border-radius: 9px; font: 600 13px var(--mono); letter-spacing: -.06em;
+  border-radius: 11px; font: 600 13px var(--mono); letter-spacing: -.06em;
 }
 .header-task { display: inline-flex; gap: 5px; align-items: center; min-height: 40px; padding: 0 5px; font-weight: 600; font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .header-task[aria-current] { color: var(--accent); background: var(--hover); border-radius: 8px; }
@@ -64,7 +64,7 @@ html:is([data-theme-mode="dark"], [data-theme-mode="light"]) .icon-system { disp
 }
 .primary-nav { display: flex; align-items: stretch; gap: clamp(18px, 2.4vw, 38px); margin-right: auto; }
 .primary-nav a {
-  display: flex; position: relative; align-items: center; min-height: 64px;
+  display: flex; position: relative; align-items: center; min-height: 68px;
   color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none;
 }
 .primary-nav a:hover, .primary-nav a[aria-current] { color: var(--accent); text-decoration: none; }
@@ -86,17 +86,6 @@ html:is([data-theme-mode="dark"], [data-theme-mode="light"]) .icon-system { disp
   border-radius: var(--radius-s); font-size: 19px; cursor: pointer;
 }
 .theme-btn:hover, .github-link:hover { color: var(--ink); background: var(--hover); }
-
-/* ---------- Hero ---------- */
-.hero-inner { max-width: 1280px; margin: 0 auto; padding: 26px 24px 18px; }
-.hero h1 {
-  font-size: clamp(32px, 3vw, 42px); line-height: 1.2; letter-spacing: -.032em; font-weight: 800;
-  color: var(--ink);
-}
-.hero h1 span { letter-spacing: -.025em; color: var(--brand-button); }
-.hero-intro { margin-top: 6px; font-size: 15px; color: var(--muted); }
-.hero-meta { margin: 14px 0 0; color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
-.hero-meta strong { color: var(--muted); font-weight: 600; }
 
 /* ---------- Hero stats（裸排，等宽） ---------- */
 .stats-row {

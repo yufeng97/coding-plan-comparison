@@ -12,6 +12,7 @@ const tasks = [
 
 withDefaults(defineProps<{
   root?: string;
+  pickerHref?: string;
   current?: (typeof tasks)[number]["view"] | "search" | "subscriptions";
   unread?: number;
   mode?: ThemeMode;
@@ -25,7 +26,7 @@ defineEmits<{ cycle: [] }>();
   <div class="topbar-inner">
     <a class="brand" :href="root || '#top'"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> Coding Plan <span class="sr-only">比价中心</span></a>
     <nav class="primary-nav" aria-label="主要内容">
-      <a v-for="task in tasks" :key="task.view" :href="root + task.href" :data-site-view="task.view"
+      <a v-for="task in tasks" :key="task.view" :href="root + (task.view === 'compare' && pickerHref || task.href)" :data-site-view="task.view"
         :aria-current="current === task.view ? (root ? 'location' : 'page') : undefined">{{ task.label }}<span
           v-if="task.view === 'updates'" id="followNavBadge" class="nav-badge" :hidden="!unread"><template v-if="unread">
             <span aria-hidden="true">{{ unread > 99 ? "99+" : unread }}</span><span class="sr-only">，{{ unread }} 条未读变更</span>

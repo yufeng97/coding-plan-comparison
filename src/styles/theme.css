@@ -10,8 +10,8 @@
 :root {
   color-scheme: light;
   --paper: #f2f5fc;
-  --panel: #fdfdff;
-  --panel-2: #e8edf8;
+  --panel: #ffffff;
+  --panel-2: #eef3f9;
   --line: #d5deef;
   --line-strong: #b8c6e0;
   /* 输入框、下拉与文本框靠边框识别：与 paper / panel / panel-2 均保持 3:1 以上。 */
@@ -28,7 +28,7 @@
   --on-brand-button: #ffffff;
   --selected-button-ink: var(--brand-ink);
   --selected-button-bg: var(--brand-soft);
-  --brand-button-hover: #253f9d;
+  --brand-button-hover: #1c409c;
   --cat-official: #3b639c;
   --cat-official-soft: #e8eef6;
   --cat-tool: #1f7063;
@@ -76,7 +76,7 @@
   --bench-meta: #944b71;
   --bench-mistral: #8f6c42;
   --bench-other: #68737a;
-  --accent: #294aa9;
+  --accent: #244ca9;
   --accent-2: #375ab2;
   --hover: rgba(24, 36, 63, .045);
   --chip-bg: transparent;

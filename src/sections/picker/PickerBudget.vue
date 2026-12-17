@@ -4,8 +4,8 @@ import { setPicker } from "@app/picker";
 import { pickerState, siteViewState } from "@state/app";
 import { validBudget } from "@domain/picker/purchase";
 import { fmtCNY } from "@domain/core";
+import { budgets } from "./choices";
 
-const budgets = [["0", "免费"], ["100", "¥100 以内"], ["200", "¥200 以内"], ["500", "¥500 以内"], ["1000", "¥1,000 以内"], ["any", "不限预算"]] as const;
 const budget = computed(() => pickerState.budget);
 const custom = computed(() => !budgets.some(([value]) => value === budget.value));
 const editing = ref(false);

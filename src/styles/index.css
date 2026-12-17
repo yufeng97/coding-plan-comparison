@@ -13,3 +13,4 @@
 @import "./features/follow.css";
 /* 评测样式随 PublicBenchmarks 按需加载。 */
 @import "./responsive.css";
+@import "./features/welcome.css";

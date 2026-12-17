@@ -18,7 +18,7 @@ const button = (selector: string) => {
 };
 
 test("官方缓存价与未录入缓存价在费用结果、单位和占位提示中一致", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#calculator" });
   const app = page.runtime;
   Object.assign(app.calcState, { model: "Anthropic|Claude Sonnet 5.5", cache: "100", cachePrice: "" });
   await page.settle();
@@ -38,7 +38,7 @@ test("官方缓存价与未录入缓存价在费用结果、单位和占位提�
 });
 
 test("旧协议链接保留评测优先，显式切换优先级后，卡片、复制、计算器与重载一致", async () => {
-  const page = await openPage({ url: "/?proto=deepswe-v1-1" });
+  const page = await openPage({ url: "/?proto=deepswe-v1-1#calculator" });
   const app = page.runtime;
   assert.equal(app.pickerState.priority, "ability");
   for (const priority of ["price", "quota", "ability"]) {
@@ -67,7 +67,7 @@ test("旧协议链接保留评测优先，显式切换优先级后，卡片、�
 });
 
 test("推荐、摘要与计算器共用年付方案，实际月量可导致降档、保留或证据不足", async () => {
-  const page = await openPage({ url: "/?budget=500&region=cn&billing=Y&tool=cursor" });
+  const page = await openPage({ url: "/?budget=500&region=cn&billing=Y&tool=cursor#calculator" });
   const app = page.runtime, primary = app.pickerDefault.value!;
   assert.equal(primary.plan.id, "plan-0158");
   assert.equal(primary.model, "GLM-5.3");
@@ -99,7 +99,7 @@ test("推荐、摘要与计算器共用年付方案，实际月量可导致降�
 });
 
 test("用量建议按实际选择的精确模型核对，不借用另一模型的额度", async () => {
-  const page = await openPage({ url: "/?budget=100&region=cn&task=daily" });
+  const page = await openPage({ url: "/?budget=100&region=cn&task=daily#calculator" });
   const app = page.runtime;
   Object.assign(app.calcState, { model: "小米 MiMo|mimo-v2.6-flash", requests: "75", tokens: "10000", days: "30", input: "80", cache: "95" });
   await page.settle();
@@ -128,7 +128,7 @@ test("零预算且没有匹配套餐时，摘要和计算器都保留空结果",
 });
 
 test("计算 URL 所有字段往返，非法值恢复默认并从分享链接清理", async () => {
-  let page = await openPage();
+  let page = await openPage({ url: "/#calculator" });
   const expected = { model: "智谱 BigModel|GLM-5.3", requests: "73", tokens: "1024", days: "7", input: "27.5", cache: "61.5", cachePrice: "0.01", budget: "88.5", scenario: "conservative" };
   Object.assign(page.runtime.calcState, expected);
   const query = page.runtime.appQueryString();
@@ -150,7 +150,7 @@ test("计算 URL 所有字段往返，非法值恢复默认并从分享链接清
 });
 
 test("预设恢复计算、筛选和对比，过长新条件保留已存预设", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#calculator" });
   const app = page.runtime;
   Object.assign(app.pickerState, { budget: "100", region: "intl", tool: "own", task: "daily" });
   Object.assign(app.calcState, { model: "智谱 BigModel|GLM-5.3", input: "27", cache: "61", cachePrice: "0.01", budget: "88" });
@@ -180,7 +180,7 @@ test("预设恢复计算、筛选和对比，过长新条件保留已存预设",
 });
 
 test("修改其他数字不会掩盖尚未修正的非法输入", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#calculator" });
   const tokens = await input(page, "costTokens", "0");
   assert.equal(button("[data-cost-preset=daily]").getAttribute("aria-pressed"), "false");
   await input(page, "costDays", "20");
@@ -194,7 +194,7 @@ test("修改其他数字不会掩盖尚未修正的非法输入", async () => {
 });
 
 test("三种费用情景展示工作量范围与示例口径，预设和手工编辑在分享刷新后保留", async () => {
-  let page = await openPage();
+  let page = await openPage({ url: "/#calculator" });
   assert.equal(page.byId("costResult").querySelectorAll("[data-cost-scenario-result]").length, 3);
   assert.match(page.byId("costResult").textContent!, /不代表真实用户用量/);
   assert.match(page.byId("costResult").textContent!, /范围只模拟总工作量 ±20%/);
@@ -318,7 +318,7 @@ test("应用个人图条件停用支付切换，取消、重置与历史恢复�
 });
 
 test("输入占比带小数时输出占比不出现浮点误差", async () => {
-  const page = await openPage();
+  const page = await openPage({ url: "/#calculator" });
   page.runtime.calcState.input = "97.9";
   await page.settle();
   const text = page.byId("costResult").textContent!;

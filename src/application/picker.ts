@@ -63,25 +63,20 @@ export function setPicker(rowKey: keyof PickerState, value: string) {
 }
 
 /** 合并地区与大陆可用性切换，完整保留 region × mainland 五种语义（含旧预设 intl + usable）。 */
-export function setPickerAccess(mode: "cn" | "intl-usable" | "usable" | "intl" | "all") {
-    updateAppState(() => {
-        if (mode === "cn") {
-            pickerState.region = "cn";
-            pickerState.mainland = "all";
-        } else if (mode === "intl-usable") {
-            pickerState.region = "intl";
-            pickerState.mainland = "usable";
-        } else if (mode === "usable") {
-            pickerState.region = "all";
-            pickerState.mainland = "usable";
-        } else if (mode === "intl") {
-            pickerState.region = "intl";
-            pickerState.mainland = "all";
-        } else {
-            pickerState.region = "all";
-            pickerState.mainland = "all";
-        }
-    }, refreshPickerScopes);
+export type PickerAccess = "cn" | "intl-usable" | "usable" | "intl" | "all";
+export function pickerAccess(): PickerAccess {
+    if (pickerState.region === "cn") return "cn";
+    if (pickerState.mainland === "usable") return pickerState.region === "intl" ? "intl-usable" : "usable";
+    return pickerState.region === "intl" ? "intl" : "all";
+}
+export function accessValues(mode: PickerAccess) {
+    return {
+        region: mode === "cn" ? "cn" : mode.startsWith("intl") ? "intl" : "all",
+        mainland: mode.endsWith("usable") ? "usable" : "all",
+    } as const;
+}
+export function setPickerAccess(mode: PickerAccess) {
+    applyPickerPreset(accessValues(mode));
 }
 
 /** 一键应用常见选购场景组合。 */

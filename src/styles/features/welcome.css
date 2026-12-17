@@ -1,0 +1,96 @@
+/* 选购起点。首屏和选购结果只展示其中一页，保留默认结果的无脚本访问。 */
+.quick-entry [data-prerendered] .hero,
+.js-pending:not(.quick-entry) [data-prerendered] #quick { display: none; }
+.landscape {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(180deg, #dcf0ff, #eff8ff 38%, #fff6e4 72%);
+}
+.landscape::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url("../../assets/horizon.svg") center bottom / 100% 100% no-repeat;
+}
+html[data-theme="dark"] .landscape { background: linear-gradient(#101c37, #263968 40%, #784967); }
+html[data-theme="dark"] .landscape::before { filter: brightness(.54) saturate(1.42) hue-rotate(14deg); }
+.hero-inner { text-align: center; padding: clamp(72px, 6vw, 116px) 24px clamp(142px, 12vw, 200px); }
+.hero h1 { font-weight: 800; font-size: clamp(38px, 4vw, 68px); letter-spacing: -.04em; line-height: 1.25; }
+.hero h1 span { color: var(--brand-button); white-space: nowrap; }
+.hero-intro { font-size: clamp(16px, 1.26vw, 20px); margin: 16px auto 38px; color: var(--muted); }
+html[data-theme="dark"] .hero-intro { color: var(--text); }
+.finder {
+  display: grid; grid-template-columns: .94fr 1fr 1.18fr auto; align-items: center; text-align: left;
+  max-width: 930px; margin: auto; padding: 16px;
+  background: var(--panel); border-radius: 24px; box-shadow: 0 16px 44px #19365a24, 0 3px 8px #19365a0d;
+}
+.start-field { min-width: 0; padding: 0 22px; }
+.start-field + .start-field { border-left: 1px solid var(--line); }
+.start-field label { display: block; color: var(--muted); font-size: 14px; }
+.start-field select, .start-field input {
+  width: 100%; background: transparent; border: none; border-radius: 5px;
+  font: 700 17px/1.4 var(--sans); color: var(--ink); min-height: 34px;
+}
+.start-field select { cursor: pointer; margin-left: -4px; }
+.start-field:hover select { color: var(--accent); }
+.start-field option, .start-field optgroup { background: var(--panel); color: var(--ink); font-size: 15px; }
+.start-amount { display: flex; align-items: center; }
+.start-amount input { min-width: 0; }
+.start-amount button { flex-shrink: 0; }
+.find-plans {
+  background: var(--brand-button); color: var(--on-brand-button); border: none; border-radius: 15px;
+  padding: 0 30px; height: 64px; font: 700 18px var(--sans); cursor: pointer;
+}
+.find-plans span { margin-left: 8px; }
+.find-plans:hover { background: var(--brand-button-hover); }
+.home-paths { margin: 0 auto; width: min(930px, 92%); padding: 36px 0 15px; }
+.home-paths > button { display: block; margin: 0 auto 20px; }
+.home-paths nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.home-paths nav a {
+  color: var(--muted); font-size: 14px; text-decoration: none; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 18px; padding: 17px 0;
+}
+.home-paths svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.home-paths nav svg { color: var(--accent); background: var(--brand-soft); width: 54px; height: 54px; padding: 14px; border-radius: 18px; }
+.home-paths nav a:first-child svg { color: var(--cat-tool); background: var(--cat-tool-soft); }
+.home-paths nav a:last-child svg { color: var(--cat-cloud); background: var(--cat-cloud-soft); }
+.home-paths strong { display: block; font-size: 18px; margin-bottom: 2px; color: var(--ink); }
+.home-paths nav a:hover { background: var(--panel-2); }
+.home-paths form {
+  display: flex; align-items: center; gap: 12px; border: 1px solid var(--line-strong);
+  background: var(--panel); border-radius: 50px; padding: 4px 18px; margin: 32px auto; max-width: 610px;
+}
+.home-paths form svg { width: 20px; color: var(--muted); }
+.home-paths input { min-width: 0; height: 44px; background: transparent; color: var(--text); border: none; font-size: 16px; flex: 1; }
+.home-paths form button { background: none; border: none; color: var(--accent); font: 600 15px var(--sans); cursor: pointer; height: 40px; min-width: 44px; }
+.hero-news-pill { display: flex; align-items: center; gap: 12px; justify-content: center; color: var(--text); text-decoration: none; font-size: 14px; }
+.hero-news-pill:hover .hero-news-text { text-decoration: underline; }
+.hero-news-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero-news-tag { flex: none; color: var(--accent); font-weight: 700; }
+.hero-news-pill time { color: var(--faint); font: 500 13px var(--mono); white-space: nowrap; }
+.hero-details { margin: 14px auto; }
+.hero-details summary { cursor: pointer; margin: auto; color: var(--muted); font-size: 13px; width: fit-content; min-height: 32px; }
+.hero-meta { margin-top: 14px; color: var(--muted); font-size: 14px; }
+@media (max-width: 940px) {
+  .start-field { padding: 0 12px; }
+  .find-plans { padding: 0 18px; }
+  .home-paths nav { gap: 6px; }
+  .home-paths nav a { gap: 10px; }
+}
+@media (max-width: 700px) {
+  .hero-inner { padding: 40px 18px 90px; }
+  .hero h1 { font-size: clamp(27px, 7.6vw, 38px); }
+  .hero-intro { display: block; font-size: 14px; margin: 10px auto 26px; max-width: 24em; text-wrap: balance; }
+  .landscape::before { background-size: 178% 65%; }
+  .finder { display: flex; flex-direction: column; align-items: stretch; border-radius: 20px; padding: 6px 16px 16px; max-width: 440px; }
+  .start-field { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; gap: 10px; }
+  .start-field + .start-field { border: 0; border-top: 1px solid var(--line); }
+  .start-field label { flex-shrink: 0; }
+  .start-field select, .start-field input { min-width: 0; min-height: 44px; text-align: right; text-align-last: right; font-size: 16px; }
+  .start-amount { gap: 12px; }
+  .find-plans { margin-top: 9px; height: 50px; font-size: 17px; border-radius: 12px; }
+  .home-paths { padding-top: 16px; }
+  .home-paths nav a { flex-direction: column; padding: 12px 0; font-size: 0; }
+  .home-paths nav svg { width: 44px; height: 44px; padding: 11px; border-radius: 14px; }
+  .home-paths strong { font-size: 15px; }
+  .home-paths form { margin: 16px auto 22px; padding: 2px 10px; gap: 6px; }
+  .hero-news-pill { gap: 6px; font-size: 13px; }
+  .hero-news-pill time { font-size: 12px; }
+}

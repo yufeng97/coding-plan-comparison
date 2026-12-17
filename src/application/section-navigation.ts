@@ -88,14 +88,19 @@ export function activatePageForTarget(target: Element | null) {
     }
     if (resolved.newsTab)
         siteViewState.newsTab = resolved.newsTab;
-    if (view === "benchmarks" || view === "updates" || view === "contribute")
+    if (view === "benchmarks" || view === "updates" || view === "contribute" || view === "calculator")
         siteViewState.visited[view] = true;
 
     const visible = visibleSectionIds(view);
+    // 首次打开和品牌链接显示选购起点，#quick 继续定位到完整推荐。
+    const welcome = targetId === "top" || !!target?.closest(".hero");
+    if (view === "compare")
+        siteViewState.selection = welcome ? "top" : target?.id === "match" ? "match" : "quick";
+    if (welcome) visible.delete("quick");
     qsa("main .section").forEach((item) => { item.hidden = !visible.has(item.id); });
     const hero = qs(".hero");
     if (hero)
-        hero.hidden = view !== "compare";
+        hero.hidden = !welcome;
     qsa("[data-site-view]").forEach((link) => {
         const selected = link.dataset.siteView === view;
         link.classList.toggle("active", selected);
@@ -165,6 +170,7 @@ export function sectionNavigationToken() {
 function sectionTarget(id: string) {
     const target = byId(id);
     if (target) return target;
+    if (id === "costCalculator" || /^cost[A-Z]/.test(id) || id === "usageImport") return byId("calculator");
     if (/^metrics[A-Z]/.test(id)) return byId("s3b");
     if (id === "rankDetailBody") return byId("rank");
     if (id === "apiDetailBody") return byId("s4");
@@ -283,7 +289,7 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
 function navigateToSectionReady(hash: string, moveFocus: boolean) {
     // 跨视图时子导航在下一次 Vue 更新才出现，过早滚动会让首行按钮落在固定顶栏下。
     const version = sectionNavigationVersion;
-    if ((currentSiteView === "explore" && !byId("exploreTabs")) || (currentSiteView === "updates" && !byId("newsTabs"))) {
+    if (hash === "#match" || hash === "#quick" || (currentSiteView === "explore" && !byId("exploreTabs")) || (currentSiteView === "updates" && !byId("newsTabs"))) {
         void nextTick(() => {
             if (version === sectionNavigationVersion) alignSection(hash, moveFocus);
         });

@@ -26,7 +26,7 @@ test("清空比较条后键盘继续操作当前数据表", async ({ page }) => 
 });
 
 test("推荐卡直接加入对比并与数据表同身份按钮同步", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#quick");
   await page.locator("#quickGrid > .quick-card").first().locator(".qc-details > summary").click();
   const recommendation = page.locator("#quickGrid .cmp-add").first();
   await expect(recommendation).toBeVisible();

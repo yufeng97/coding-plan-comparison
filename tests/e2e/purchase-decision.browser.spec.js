@@ -5,7 +5,7 @@ const { waitForApp, goToSection } = require("./helpers");
 
 test("偏好支持键盘切换，缺少评测时能改用有成绩的协议并还原选择", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   const option = name => page.getByRole("radio", { name, exact: true });
   await option("额度优先").press("ArrowRight");
@@ -25,7 +25,7 @@ test("偏好支持键盘切换，缺少评测时能改用有成绩的协议并�
 });
 
 test("首页调整示例用量后，计算器、同型号明细和前进后退显示相同输入", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   const api = page.locator(".quick-card-api");
   await api.getByRole("button", { name: "高强度使用" }).click();

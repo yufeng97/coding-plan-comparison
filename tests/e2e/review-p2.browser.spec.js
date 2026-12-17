@@ -65,7 +65,7 @@ test("完整权益在全部原生 dialog API 缺失时可以关闭、重开并�
     Object.defineProperty(HTMLDialogElement.prototype, "close", { value: undefined, configurable: true });
     Object.defineProperty(HTMLDialogElement.prototype, "open", { get: () => undefined, configurable: true });
   });
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   await page.evaluate(() => {
     const existing = document.createElement("aside");

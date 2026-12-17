@@ -47,8 +47,24 @@ export function restorePrerenderState(handoff: PrerenderHandoff | null, root: HT
         handoff.open.forEach((index) => details[index]?.setAttribute("open", ""));
     else
         handoff.openIds.forEach((id) => document.getElementById(id)?.setAttribute("open", ""));
-    if (handoff.focusId)
-        document.getElementById(handoff.focusId)?.focus({ preventScroll: true });
+    const active = document.getElementById(handoff.focusId);
+    if (!active) return;
+    active.focus({ preventScroll: true });
+    // Chromium 和 WebKit 在 DOMContentLoaded 后才定位 fragment，可能清除刚恢复的输入焦点。
+    // 只补回仍属于该章节的焦点，期间的用户输入或其他控件获得焦点即取消。
+    const hash = location.hash;
+    if (!hash || !document.getElementById(hash.slice(1))?.contains(active) || document.readyState === "complete") return;
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    const options = { capture: true, signal: controller.signal };
+    window.addEventListener("pointerdown", cancel, options);
+    window.addEventListener("keydown", cancel, options);
+    window.addEventListener("focusin", event => { if (event.target !== active) cancel(); }, options);
+    window.addEventListener("load", () => {
+        cancel();
+        if (location.hash === hash && active.isConnected && document.activeElement === document.body)
+            active.focus({ preventScroll: true });
+    }, options);
 }
 
 /** 启动后：把改过的输入写回并派发与用户操作相同的事件，由组件自己的处理函数更新状态与地址。 */

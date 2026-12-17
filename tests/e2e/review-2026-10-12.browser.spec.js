@@ -86,7 +86,7 @@ test("375px 顶栏导航与子标签栏不超出视口", async ({ page }) => {
 });
 
 test("首屏预算和套餐范围支持键盘选择，更多条件支持键盘展开", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   const budget = page.getByRole("combobox", { name: "每月预算" });
   await expect(budget.locator("option")).toHaveCount(6);
@@ -104,7 +104,7 @@ test("首屏预算和套餐范围支持键盘选择，更多条件支持键盘�
 
 test("375px 筛选首层仅显示两项，展开与收起后均可识别当前条件", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   const fields = page.locator("#picker select:visible");
   await expect(fields).toHaveCount(2);
@@ -173,13 +173,14 @@ test("375px 公开评测成绩表显示为卡片，字段带列名且不撑宽�
 
 test("预渲染接管后保留分组工具、厂商选档展开状态和焦点", async ({ page }) => {
   const release = await holdEntryScript(page);
-  await page.goto("/", { waitUntil: "commit" });
+  await page.goto("/#quick", { waitUntil: "commit" });
   await expect(page.locator("#app[data-prerendered]")).toBeAttached();
   await page.locator("#pickerMoreSummary").click();
   const tool = page.locator("#pickerTool");
   await tool.selectOption("zcode", { force: true });
   await page.locator("#tierGuideSummary").click();
   await tool.focus();
+  await expect(tool).toBeFocused();
   release();
   await waitForApp(page);
   await expect(tool).toBeFocused();
@@ -195,10 +196,10 @@ test("脚本接管前：预渲染控件暂不响应点按，渠道参数不隐�
   await expect(page.locator("#app[data-prerendered]")).toBeAttached();
   await expect(html).toHaveClass(/js-pending/);
   await expect(html).not.toHaveClass(/has-query/);
-  await expect(page.locator("#quickGrid .quick-card").first()).toBeVisible();
-  expect(await page.locator("#quickGrid .cmp-add").first().evaluate((button) => getComputedStyle(button).pointerEvents)).toBe("none");
-  await page.locator("#pickerRules > summary").click();
-  await expect(page.locator("#pickerRules")).toHaveAttribute("open", "");
+  await expect(page.locator("#startTool")).toBeVisible();
+  expect(await page.locator(".find-plans").evaluate((button) => getComputedStyle(button).pointerEvents)).toBe("none");
+  await page.locator("#heroDetails > summary").click();
+  await expect(page.locator("#heroDetails")).toHaveAttribute("open", "");
   const lookup = page.getByRole("searchbox", { name: "搜索套餐、工具或模型" });
   await lookup.focus();
   await page.keyboard.type("GLM 5.3");
@@ -206,10 +207,10 @@ test("脚本接管前：预渲染控件暂不响应点按，渠道参数不隐�
   await waitForApp(page);
   await expect(page.locator("#app")).not.toHaveAttribute("data-prerendered", "");
   await expect(html).not.toHaveClass(/js-pending/);
-  await expect(page.locator("#pickerRules")).toHaveAttribute("open", "");
+  await expect(page.locator("#heroDetails")).toHaveAttribute("open", "");
   await expect(lookup).toHaveValue("GLM 5.3");
   await expect(lookup).toBeFocused();
-  expect(await page.locator("#quickGrid .cmp-add").first().evaluate((button) => getComputedStyle(button).pointerEvents)).not.toBe("none");
+  expect(await page.locator(".find-plans").evaluate((button) => getComputedStyle(button).pointerEvents)).not.toBe("none");
 });
 
 test("带页面状态参数的链接在接管前隐藏默认正文，接管后按链接条件显示", async ({ page }) => {

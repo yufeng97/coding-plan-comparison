@@ -137,7 +137,7 @@ for (const [moduleName, hash, label, content] of [
 test("厂商选档建议脚本失败后刷新重试可以重新打开厂商选择", async ({ page }) => {
   const path = asset("PickerTierGuidePanel");
   await page.route(path, unavailable);
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   const guide = page.locator("#picker-tier-guide");
   await guide.locator("summary").click();

@@ -79,7 +79,7 @@ test("完整权益窗口点遮罩关闭（与对比窗口一致），窗口内�
 test("页头五大主视图切换与子标签导航正常，旧锚点自动定位到对应视图与子标签", async () => {
   const page = await openPage();
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".primary-nav a"));
-  assert.deepEqual(navLinks.map((link) => link.getAttribute("href")), ["#quick", "#s1", "#calculator", "#benchmarks", "#dynamics"]);
+  assert.deepEqual(navLinks.map((link) => link.getAttribute("href")), ["#top", "#s1", "#calculator", "#benchmarks", "#dynamics"]);
   page.fire(navLinks[1]!, "click");
   await page.settle();
   assert.equal(location.hash, "#s1");

@@ -3,7 +3,7 @@ import { calcState, cmpState, metricsState, personalState, pickerState, rankStat
 import { byId, evtTarget, qs, qsa } from '../browser/dom';
 import { cancelPersonalSearch } from '../browser/charts/personal';
 import { focusTableControl, isCmpModalOpen } from '../browser/interaction';
-import { applyUrlState, setUrlRestoring } from '../browser/url-state';
+import { applyUrlState, setUrlRestoring, startSection } from '../browser/url-state';
 import { boot } from './boot';
 import { renderCostCalculator, syncControlsFromState } from './calculator';
 import { rerenderCharts } from './chart-lifecycle';
@@ -115,7 +115,7 @@ export async function restoreHistoryState(search: string | Event, restoreAnchor:
             restoredAnchorHash = location.hash;
         }
         else if (restoreAnchor)
-            activatePageForTarget(byId("quick"));
+            activatePageForTarget(byId(startSection()));
     }
     finally {
         /* 同步状态恢复已完成：在让出微任务前释放 URL_RESTORING，避免阻塞 restorePreset().syncUrl() 或并发 popstate。 */

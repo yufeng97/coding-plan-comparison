@@ -11,7 +11,7 @@ test("自填预算只在确认时更新，分享、预设、默认试算和手�
       writeText: async text => { document.documentElement.dataset.copied = text; },
     } });
   });
-  await page.goto("/");
+  await page.goto("/#quick");
   await waitForApp(page);
   const start = page.getByRole("button", { name: "自填预算" });
   await start.click();

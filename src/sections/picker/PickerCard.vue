@@ -17,7 +17,7 @@ import CompareButton from "../../components/CompareButton.vue";
 import PlanBadges from "../../components/PlanBadges.vue";
 import { internationalNotice, paymentSummary, tierRole as cardTierRole, tierRows, usageLines, type PickerCardModel } from "./picker-view";
 
-const props = defineProps<{ model: PickerCardModel }>();
+const props = defineProps<{ model: PickerCardModel; compact?: boolean }>();
 const plan = computed(() => props.model.plan);
 const primary = computed(() => pickerDefault.value?.plan.id === plan.value.id);
 const quote = computed(() => pickerPaymentQuote(plan.value));
@@ -88,23 +88,26 @@ function showDetails(event: MouseEvent) {
 
       <ul v-if="model.reasons.length" class="qc-reasons"><li>{{ model.reasons[0] }}</li></ul>
 
-      <dl v-if="model.kpis" class="qc-kpis">
-        <div v-if="primary && pickerDefault" class="qc-kpi" data-picker-default>
-          <dt class="qc-kpi-label">算账型号</dt><dd class="qc-kpi-val">{{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</dd>
-        </div>
-        <div class="qc-kpi">
-          <dt class="qc-kpi-label">原始额度</dt><dd class="qc-kpi-val">{{ model.kpis.quota }}</dd>
-        </div>
-        <div class="qc-kpi">
-          <dt class="qc-kpi-label">工具接入</dt><dd class="qc-kpi-val">{{ model.kpis.tools }}</dd>
-        </div>
-        <div v-if="model.kpis.estimate" class="qc-kpi">
-          <dt class="qc-kpi-label">参考下限</dt><dd class="qc-kpi-val">{{ model.kpis.estimate }}</dd>
-        </div>
-        <div v-if="model.kpis.bench" class="qc-kpi">
-          <dt class="qc-kpi-label">公开评测</dt><dd class="qc-kpi-val">{{ model.kpis.bench }}</dd>
-        </div>
-      </dl>
+      <component :is="compact ? 'details' : 'div'" v-if="model.kpis" class="qc-specs">
+        <summary v-if="compact">查看额度与支持的工具</summary>
+        <dl class="qc-kpis">
+          <div v-if="primary && pickerDefault" class="qc-kpi" data-picker-default>
+            <dt class="qc-kpi-label">算账型号</dt><dd class="qc-kpi-val">{{ pickerDefault.modelLabel }} · {{ plan.priceM === 0 ? "免费" : quote.label }}</dd>
+          </div>
+          <div class="qc-kpi">
+            <dt class="qc-kpi-label">原始额度</dt><dd class="qc-kpi-val">{{ model.kpis.quota }}</dd>
+          </div>
+          <div class="qc-kpi">
+            <dt class="qc-kpi-label">工具接入</dt><dd class="qc-kpi-val">{{ model.kpis.tools }}</dd>
+          </div>
+          <div v-if="model.kpis.estimate" class="qc-kpi">
+            <dt class="qc-kpi-label">参考下限</dt><dd class="qc-kpi-val">{{ model.kpis.estimate }}</dd>
+          </div>
+          <div v-if="model.kpis.bench" class="qc-kpi">
+            <dt class="qc-kpi-label">公开评测</dt><dd class="qc-kpi-val">{{ model.kpis.bench }}</dd>
+          </div>
+        </dl>
+      </component>
 
       <ul v-if="model.reasons.length > 1" class="qc-more-reasons"><li v-for="reason in model.reasons.slice(1, 3)" :key="reason">{{ reason }}</li></ul>
       <div v-if="notices.length" class="qc-conditions">

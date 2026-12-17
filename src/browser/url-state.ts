@@ -97,6 +97,12 @@ export const URL_KEYS: Record<string, () => string> = {
     cusage: () => calcUiState.usage,
 };
 
+/** 保留带筛选条件的旧入口，渠道参数仍进入选购首页。 */
+export function startSection(): "quick" | "top" {
+    const params = new URLSearchParams(location.search);
+    return Object.keys(URL_KEYS).some(key => params.has(key)) || params.has("follow") ? "quick" : "top";
+}
+
 export const URL_DEFAULTS: Record<string, string> = Object.fromEntries(Object.entries(URL_KEYS).map(([k, get]) => [k, get()]));
 
 export const URL_VALID = {

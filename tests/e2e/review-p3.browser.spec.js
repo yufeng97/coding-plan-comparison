@@ -61,7 +61,7 @@ test("首页和专题共用靛蓝图标，浏览器顶栏随手动主题跨页�
 for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"])) {
   test(`${colorScheme} 首选和按量卡使用同一主题，报价与月费图的订阅颜色一致`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
-    await page.goto("/");
+    await page.goto("/#quick");
     await waitForApp(page);
     const primary = page.locator("#quickGrid .quick-card").filter({ has: page.locator("[data-picker-default]") });
     const api = page.locator(".quick-card-api");
@@ -79,7 +79,7 @@ for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"]))
 
   test(`${colorScheme} 推荐主动作在普通和悬停状态保持实心、高对比，与次要动作区分`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
-    await page.goto("/");
+    await page.goto("/#quick");
     await waitForApp(page);
     const primary = page.locator("#quickGrid > .quick-card .qc-primary").first();
     const secondary = page.locator("#quickGrid > .quick-card [data-view-plan]").first();
@@ -105,7 +105,7 @@ for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"]))
 
   test(`${colorScheme} 筛选按钮、表头与工具标签文字达到普通文本对比度`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
-    await page.goto("/");
+    await page.goto("/#quick");
     await waitForApp(page);
     await page.locator("#pickerMoreSummary").click();
     const controls = page.locator(".picker select, .picker-field label, .picker-summary");
@@ -140,7 +140,7 @@ for (const colorScheme of /** @type {("light"|"dark")[]} */ (["light", "dark"]))
 for (const width of [375, 1280]) {
   test(`${width}px 推荐、用量与分享的键盘顺序和屏幕阅读顺序一致`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("/#quick");
     await waitForApp(page);
     const order = await page.evaluate(() => {
       const ids = ["picker", "quickGrid", "checkWorkloadBtn", "shareResultsBtn", "pickerRules"];
@@ -157,7 +157,7 @@ for (const width of [375, 1280]) {
     await page.goto("/");
     await waitForApp(page);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Coding Plan 比价中心");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("选个适合你的 AI 编程套餐");
     await page.getByRole("link", { name: "价格与额度", exact: true }).click();
     const heading = page.getByRole("heading", { level: 1 });
     await expect(heading).toHaveText("个人订阅价格全景");
