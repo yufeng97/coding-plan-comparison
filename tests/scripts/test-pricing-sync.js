@@ -80,12 +80,18 @@ test("单独核实权益时保留原核价日期和证据，并防止混入调�
   const read = () => dataOf(fs.readFileSync(path.join(root, "data/sources/data.js"), "utf8"));
   const before = read();
   const key = "plan:plan-0002";
-  const note = before.PLANS.find(p => p.id === "plan-0002").note ?? null;
-  const audit = incremental({ note: "已核实客户端权益。" }, "2026-10-08", { note });
+  const plan = before.PLANS.find(p => p.id === "plan-0002");
+  const note = plan.note ?? null;
+  const audit = incremental({ note: "已核实客户端权益。", plan: plan.plan + "（已停售）", availability: "retired" },
+    "2026-10-08", { note, plan: plan.plan, availability: plan.availability ?? null });
   audit.records[0].entitlementsOnly = true;
   syncPricingAudit(root, writeIncremental(audit));
   const after = read();
-  assert.equal(after.PLANS.find(p => p.id === "plan-0002").note, "已核实客户端权益。");
+  const updated = after.PLANS.find(p => p.id === "plan-0002");
+  assert.equal(updated.note, "已核实客户端权益。");
+  assert.equal(updated.plan, plan.plan + "（已停售）");
+  assert.equal(updated.availability, "retired");
+  assert.equal(updated.priceM, plan.priceM);
   assert.equal(JSON.stringify(after.PRICE_CHECKS.rows[key]), JSON.stringify(before.PRICE_CHECKS.rows[key]));
   assert.equal(after.PRICE_CHECKS.checkedAt, before.PRICE_CHECKS.checkedAt);
   const history = JSON.parse(fs.readFileSync(path.join(root, "data/audit/change-history.json"), "utf8"));

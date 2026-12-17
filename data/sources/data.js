@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.71;
 const RATE_INR_CNY = 6.7118 / 92.1;
 
 const META = {
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-16",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-16?base=USD&symbols=CNY,INR",
@@ -1253,20 +1253,20 @@ const PLANS = [
     note: "联系销售",
     url: "https://docs.augmentcode.com/models/token-based-pricing.md" },
 
-  { id: "plan-0117", vendor: "Cline", plan: "开源版 + 按量充值", cat: "tool", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
+  { id: "plan-0117", vendor: "Cline", plan: "开源版（自备模型）", cat: "tool", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false,
     modelAccess: "byok", includedModelQuota: false,
-    quota: "扩展开源免费；BYOK 任意供应商，或按 token 充值（Cline credits，余额通用 100+ 模型）",
-    models: "Anthropic/OpenAI/Google 等 100+ 模型",
-    tools: "VS Code 扩展、CLI、OpenAI 兼容 API",
-    note: "本体不收费，按量模式非订阅",
+    quota: "客户端开源免费。用自备 API 密钥或本地模型；外部 API 的额度和费用由提供商决定。",
+    models: "取决于自备模型供应商或本地模型配置。",
+    tools: "VS Code 扩展、JetBrains 插件、CLI、桌面应用",
+    note: "Cline Credits 已停止新购和自动充值，已有余额可用至 2027-01-15。开源客户端继续提供自备 API 密钥与本地模型入口。",
     url: "https://docs.cline.bot/getting-started/cline-provider.md" },
-  { id: "plan-0118", vendor: "Cline", plan: "ClinePass", cat: "tool", region: "intl", priceM: 9.99, priceY: null, cur: "USD", seat: false,
+  { id: "plan-0118", vendor: "Cline", plan: "ClinePass（已停售）", cat: "tool", region: "intl", priceM: 9.99, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
     quota: "开放编程模型的 API 速率上限约为标准访问的 2-5 倍。",
     models: "GLM-5.3、Kimi K3、DeepSeek V4 Pro/Flash、MiniMax M3、Qwen3.8 Max 等",
     tools: "Cline 扩展/CLI/API",
-    note: "可与按量充值并用",
-    url: "https://docs.cline.bot/getting-started/clinepass.md" },
+    note: "2026-12-16 停止新购和自动续费。既有 ClinePass 可用至 2027-01-15，届时将从客户端提供商列表移除。退款入口见官方迁移说明。",
+    url: "https://docs.cline.bot/getting-started/clinepass.md", availability: "retired" },
 
   { id: "plan-0119", vendor: "Roo Code", plan: "开源版（已下架）", cat: "tool", region: "intl", priceM: 0, priceY: 0, cur: "USD", seat: false, availability: "retired",
     modelAccess: "byok", includedModelQuota: false,
@@ -2142,23 +2142,23 @@ const PLANS = [
   { id: "plan-0227", vendor: "Kimchi", plan: "Coder", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "month", quotaSharing: "unknown",
     quota: "每月含 $25 模型 credits；最多 3 席位、1 个团队。",
-    models: "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
+    models: "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。",
     tools: "Kimchi CLI coding agent、Inference API",
-    note: "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。订阅月费未改。",
+    note: "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0228", vendor: "Kimchi", plan: "Teams", cat: "team", region: "intl", priceM: 35, priceY: null, cur: "USD", seat: true,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "month", quotaSharing: "unknown",
     quota: "包含 Coder 权益；官网未单列 Teams 的月度 credits 或逐席发放规则。最多 25 席位，团队数不限。",
-    models: "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
+    models: "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。",
     tools: "Kimchi CLI、Studio、Inference API、团队预算与 RBAC",
-    note: "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。席位月费未改。",
+    note: "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0229", vendor: "Kimchi", plan: "Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: false,
     codingSurface: true, ownClient: true, windowPeriod: "unknown", quotaSharing: "unknown",
     quota: "定制用量价格与批量折扣；不限席位和队；实际模型额度按合同",
     models: "Kimchi 托管或企业自托管模型，实际型号和额度按合同",
     tools: "Kimchi 企业编码平台、VPC 自托管选项、专属支持",
-    note: "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。Enterprise 仍为定制价。",
+    note: "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。 合同可用模型与自托管配置需向 Kimchi 确认。",
     url: "https://kimchi.dev/pricing" },
   { id: "plan-0242", vendor: "Kimchi", plan: "Code Review（附加项）", cat: "tool", region: "intl", priceM: 25, priceY: null, cur: "USD", seat: true,
     codingSurface: true, ownClient: false, includedModelQuota: false, windowPeriod: "month",
@@ -5665,6 +5665,26 @@ const PRICE_CHECKS = {
       "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
       "evidence": "Kimi K3.1 Pro 向用量计费订阅分批开放。沿用高级请求的年付订阅无资格，Business 与 Enterprise 须启用。",
       "checkedAt": "2026-12-17"
+    },
+    "cline-transition-20261218": {
+      "url": "https://docs.cline.bot/joining-replit",
+      "evidence": "12 月 16 日停止注册、新购、自动续费、自动充值和新建 Cloud 任务。既有 Credits、ClinePass 和 Teams 可用至 2027-01-15。VS Code、JetBrains、CLI 与桌面客户端继续可自备 API 密钥或接入本地模型。",
+      "checkedAt": "2026-12-18"
+    },
+    "kimchi-retirement-20261218": {
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "evidence": "官方文档将 kimi-k3 与 minimax-m3 的退役日列为 2026-12-17，分别推荐 kimi-k3.1-pro 与 minimax-m3.1-flash。文档的旧价目行仍可见。",
+      "checkedAt": "2026-12-18"
+    },
+    "kimchi-catalog-20261218": {
+      "url": "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
+      "evidence": "退役前的官方公开目录（2026-12-16T16:31:26Z）给两款旧模型的 sunsetTime 均为 2026-12-17T14:00:00Z。到期后的目录（2026-12-17T16:31:32Z）不再列这两个 ID，两款替代模型均为 ACTIVE。DeepSeek V4 Flash 0731 仍列为 DEPRECATED，停服日期与文档有差异。",
+      "checkedAt": "2026-12-18"
+    },
+    "kimchi-plan-scope-20261218": {
+      "url": "https://kimchi.dev/pricing",
+      "evidence": "Coder 含 Kimchi Inference API，Teams 继承 Coder。Enterprise 的托管与自托管服务按合同。",
+      "checkedAt": "2026-12-18"
     }
   },
   "rows": {

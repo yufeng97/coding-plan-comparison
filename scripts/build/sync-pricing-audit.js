@@ -174,7 +174,7 @@ function syncPricingAuditUnlocked(workspace, options = {}) {
   }
   const seen = new Set();
   const rows = options.incremental ? structuredClone(data.PRICE_CHECKS.rows) : {};
-  const entitlementFields = new Set(["quota", "models", "tools", "note", "windowPeriod", "quotaSharing", "modelIncludes", "modelExcludes"]);
+  const entitlementFields = new Set(["plan", "availability", "quota", "models", "tools", "note", "windowPeriod", "quotaSharing", "modelIncludes", "modelExcludes"]);
   const latestChange = new Map();
   for (const change of priorHistory.changes) {
     const key = change.kind + ":" + change.id;

@@ -109,6 +109,31 @@
       "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。"
     },
     {
+      "id": "kimchi-deepseek-v4-flash-0731-20261223",
+      "title": "复核 Kimchi DeepSeek V4 Flash 0731 的退役日",
+      "vendor": "Kimchi",
+      "planIds": [
+        "plan-0227",
+        "plan-0228",
+        "plan-0229"
+      ],
+      "reviewOn": "2026-12-23",
+      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "note": "官网文档与公开模型目录的停服日期有差异。届时以重新核实的官方证据确认是否从托管目录移除。"
+    },
+    {
+      "id": "cline-credits-clinepass-20270115",
+      "title": "复核 Cline Credits 和 ClinePass 是否停止服务",
+      "vendor": "Cline",
+      "planIds": [
+        "plan-0117",
+        "plan-0118"
+      ],
+      "reviewOn": "2027-01-16",
+      "source": "https://docs.cline.bot/joining-replit",
+      "note": "官方将 2027-01-15 列为使用截止日。届时核对 Credits、ClinePass 入口与退款说明。"
+    },
+    {
       "id": "codearts-personal-checkin",
       "title": "复核华为云码道个人订阅签到积分",
       "vendor": "华为云",

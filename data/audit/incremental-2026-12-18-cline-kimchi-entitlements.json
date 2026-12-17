@@ -1,0 +1,147 @@
+{
+  "sources": [
+    {
+      "id": "cline-transition-20261218",
+      "url": "https://docs.cline.bot/joining-replit",
+      "checkedAt": "2026-12-18",
+      "evidence": "12 月 16 日停止注册、新购、自动续费、自动充值和新建 Cloud 任务。既有 Credits、ClinePass 和 Teams 可用至 2027-01-15。VS Code、JetBrains、CLI 与桌面客户端继续可自备 API 密钥或接入本地模型。"
+    },
+    {
+      "id": "kimchi-retirement-20261218",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "checkedAt": "2026-12-18",
+      "evidence": "官方文档将 kimi-k3 与 minimax-m3 的退役日列为 2026-12-17，分别推荐 kimi-k3.1-pro 与 minimax-m3.1-flash。文档的旧价目行仍可见。"
+    },
+    {
+      "id": "kimchi-catalog-20261218",
+      "url": "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
+      "checkedAt": "2026-12-18",
+      "evidence": "退役前的官方公开目录（2026-12-16T16:31:26Z）给两款旧模型的 sunsetTime 均为 2026-12-17T14:00:00Z。到期后的目录（2026-12-17T16:31:32Z）不再列这两个 ID，两款替代模型均为 ACTIVE。DeepSeek V4 Flash 0731 仍列为 DEPRECATED，停服日期与文档有差异。"
+    },
+    {
+      "id": "kimchi-plan-scope-20261218",
+      "url": "https://kimchi.dev/pricing",
+      "checkedAt": "2026-12-18",
+      "evidence": "Coder 含 Kimchi Inference API，Teams 继承 Coder。Enterprise 的托管与自托管服务按合同。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0117",
+      "vendor": "Cline",
+      "name": "开源版 + 按量充值",
+      "status": "changed",
+      "checkedAt": "2026-12-18",
+      "sourceIds": [
+        "cline-transition-20261218"
+      ],
+      "reason": "迁移说明确认 Cline Credits 停止新购。开源客户端与自备模型入口继续开放。",
+      "old": {
+        "plan": "开源版 + 按量充值",
+        "quota": "扩展开源免费；BYOK 任意供应商，或按 token 充值（Cline credits，余额通用 100+ 模型）",
+        "models": "Anthropic/OpenAI/Google 等 100+ 模型",
+        "tools": "VS Code 扩展、CLI、OpenAI 兼容 API",
+        "note": "本体不收费，按量模式非订阅"
+      },
+      "patch": {
+        "plan": "开源版（自备模型）",
+        "quota": "客户端开源免费。用自备 API 密钥或本地模型；外部 API 的额度和费用由提供商决定。",
+        "models": "取决于自备模型供应商或本地模型配置。",
+        "tools": "VS Code 扩展、JetBrains 插件、CLI、桌面应用",
+        "note": "Cline Credits 已停止新购和自动充值，已有余额可用至 2027-01-15。开源客户端继续提供自备 API 密钥与本地模型入口。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0118",
+      "vendor": "Cline",
+      "name": "ClinePass",
+      "status": "changed",
+      "checkedAt": "2026-12-18",
+      "sourceIds": [
+        "cline-transition-20261218"
+      ],
+      "reason": "官方确认新购与自动续费已关闭，并给出现有订阅的使用截止日。历史报价保留。",
+      "old": {
+        "plan": "ClinePass",
+        "availability": null,
+        "note": "可与按量充值并用"
+      },
+      "patch": {
+        "plan": "ClinePass（已停售）",
+        "availability": "retired",
+        "note": "2026-12-16 停止新购和自动续费。既有 ClinePass 可用至 2027-01-15，届时将从客户端提供商列表移除。退款入口见官方迁移说明。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0227",
+      "vendor": "Kimchi",
+      "name": "Coder",
+      "status": "changed",
+      "checkedAt": "2026-12-18",
+      "sourceIds": [
+        "kimchi-retirement-20261218",
+        "kimchi-catalog-20261218",
+        "kimchi-plan-scope-20261218"
+      ],
+      "reason": "退役公告与到期后的公开模型目录有一致证据。按 Coder 及继承其权益的 Teams 更新托管目录。",
+      "old": {
+        "models": "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。订阅月费未改。"
+      },
+      "patch": {
+        "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。",
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0228",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "status": "changed",
+      "checkedAt": "2026-12-18",
+      "sourceIds": [
+        "kimchi-retirement-20261218",
+        "kimchi-catalog-20261218",
+        "kimchi-plan-scope-20261218"
+      ],
+      "reason": "退役公告与到期后的公开模型目录有一致证据。按 Coder 及继承其权益的 Teams 更新托管目录。",
+      "old": {
+        "models": "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。席位月费未改。"
+      },
+      "patch": {
+        "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。",
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0229",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "status": "changed",
+      "checkedAt": "2026-12-18",
+      "sourceIds": [
+        "kimchi-retirement-20261218",
+        "kimchi-catalog-20261218",
+        "kimchi-plan-scope-20261218"
+      ],
+      "reason": "更新公开托管目录的退役说明。Enterprise 模型额度及可用性仍按合同。",
+      "old": {
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。Enterprise 仍为定制价。"
+      },
+      "patch": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。 合同可用模型与自托管配置需向 Kimchi 确认。"
+      },
+      "entitlementsOnly": true
+    }
+  ]
+}
