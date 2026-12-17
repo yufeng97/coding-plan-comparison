@@ -32,14 +32,20 @@ test("个人价格筛选有可见分组，窄屏换行后方向键只切换本�
   const region = page.getByRole("radiogroup", { name: "地区", exact: true });
   for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 850 });
+    if (width === 375) {
+      const toggle = page.locator('[aria-controls="priceFilters"]');
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await expect(region).toBeHidden();
+      await expect(page.locator(".price-preview button")).toBeInViewport();
+      await toggle.click();
+    }
     const groups = page.locator("#s1 .filter-dimensions > [role=radiogroup]");
     await expect(groups.locator(".filter-caption")).toHaveText(["类别", "地区", "计费周期"]);
     const boxes = await groups.evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().toJSON()));
-    if (width === 375) {
-      expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom - 1);
-    } else {
-      expect(boxes[1].left).toBeGreaterThanOrEqual(boxes[0].right);
-      expect(boxes[1].top).toBe(boxes[0].top);
+    expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom - 1);
+    if (width === 1280) {
+      const chart = await page.locator("#chartPersonal").boundingBox();
+      expect(chart.x).toBeGreaterThan(boxes[0].right);
     }
   }
   await region.getByRole("radio", { name: "全部地区" }).press("ArrowRight");

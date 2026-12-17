@@ -41,8 +41,8 @@ export function startApplication() {
     navigationHooks.restore = restoreHistoryState;
     chartHooks.onPlanClick = (id) => { void showPlanDetails(id); };
     /* 地址栏条件已由 main.ts 在挂载前恢复（applyUrlState），这里不再重复解析。 */
-    let initialSection = startSection();
-    siteViewState.selection = initialSection;
+    siteViewState.selection = startSection();
+    let initialSection: string = siteViewState.selection;
     try {
         initialSection = decodeURIComponent(location.hash.slice(1)) || initialSection;
     }

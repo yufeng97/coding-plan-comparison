@@ -4,7 +4,7 @@ import { toolOptions } from '../domain/picker/tools';
 import { rankVendorValues } from '../domain/rank';
 import { DEFAULT_PROTOCOL_ID, ROUTE_PROTOCOLS } from '../domain/benchmark-protocols';
 import { tableVendors } from '../domain/core';
-import { pickerState, personalState, tableState, metricsState, rankState, cmpState, calcState, calcUiState, PERSONAL_DEFAULT_LIMIT, APP_DEFAULTS, boundedSearch, MODEL_FILTER_VALUES, CMP_MAX } from '../state/app';
+import { siteViewState, pickerState, personalState, tableState, metricsState, rankState, cmpState, calcState, calcUiState, PERSONAL_DEFAULT_LIMIT, APP_DEFAULTS, boundedSearch, MODEL_FILTER_VALUES, CMP_MAX } from '../state/app';
 import { CALC_DEFAULT_MODEL, validCalcValue, type CalcState } from '../domain/workload';
 
 /** 对象中取值为字符串的字段名。 */
@@ -270,9 +270,10 @@ export function syncUrl() {
     clearTimeout(urlRetryTimer);
     urlRetryTimer = undefined;
     const qs = appQueryString();
-    const hash = location.hash || "";
-    const next = location.pathname + (qs ? "?" + qs : "") + hash;
-    if (next === location.pathname + location.search + hash) {
+    // 旧分享链接有时只带等于默认值的条件。去掉参数后仍须能刷新回同一张结果页。
+    const fallback = !qs && siteViewState.selection === "quick" ? "#quick" : "";
+    const next = location.pathname + (qs ? "?" + qs : "") + (location.hash || fallback);
+    if (next === location.pathname + location.search + location.hash) {
         urlRetryAttempts = 0;
         return;
     }

@@ -3,7 +3,7 @@ import ThemeButton from "./ThemeButton.vue";
 import type { ThemeMode } from "../state/app";
 
 const tasks = [
-  { view: "compare", href: "#quick", label: "怎么选" },
+  { view: "compare", href: "#top", label: "怎么选" },
   { view: "explore", href: "#s1", label: "价格与额度" },
   { view: "calculator", href: "#calculator", label: "用量算账" },
   { view: "benchmarks", href: "#benchmarks", label: "模型评测" },

@@ -1,6 +1,7 @@
 /* ---------- 动态时间线（亮暗双模式统一分组列表风格） ---------- */
-.news-search { display: flex; gap: 8px; }
-.news-search input { flex: 1; max-width: 34em; }
+.news-search { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+#dynamics { max-width: 1080px; }
+.news-search input { flex: 1 1 22em; min-width: 0; max-width: 38em; }
 .news-search button { flex: none; }
 .dynamics-list {
   list-style: none; margin-bottom: 20px; display: grid; gap: 0;
@@ -8,7 +9,7 @@
   background: var(--panel); box-shadow: var(--shadow-card); overflow: hidden;
 }
 .dynamics-list li {
-  padding: 20px 26px; font-size: 15px; line-height: 1.85; color: var(--text);
+  padding: 26px 32px; font-size: 15px; line-height: 1.85; color: var(--text);
   display: flex; gap: 32px; align-items: flex-start; transition: background-color .15s;
 }
 .dynamics-list li + li { border-top: 1px solid var(--row-border); }
@@ -19,9 +20,9 @@
 }
 .dyn-date.is-checked { color: var(--faint); }
 .dyn-body { flex: 1; min-width: 0; max-width: 58em; overflow-wrap: anywhere; }
-.dyn-heading { margin: 18px 0 12px; font-size: 18px; font-weight: 700; color: var(--ink); }
+.dyn-heading { margin: 28px 0 14px; font-size: 18px; font-weight: 700; color: var(--ink); }
 .dyn-title { display: block; margin: 5px 0 4px; font-size: 17px; font-weight: 700; color: var(--ink); }
-.dyn-body > p { text-wrap: pretty; }
+.dyn-body > p { text-wrap: pretty; color: var(--muted); }
 .dyn-body p + details:not([open]) { display: inline-block; margin-right: 12px; }
 .dyn-body summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 600; line-height: 32px; }
 .dyn-price-note { display: inline-block; margin-inline-start: 0.5em; color: var(--gold); font-weight: 600; }

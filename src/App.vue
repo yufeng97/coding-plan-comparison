@@ -139,14 +139,14 @@ const newsTabs: readonly [NewsTabId, string][] = [
   <section class="section" id="calculator" hidden>
     <div class="section-head">
       <h1>用量算账</h1>
-      <p>选一个用量试算回本点，也可以导入自己的账单。日志仅在本机解析。</p>
+      <p>同一个模型，买套餐和按量付费哪个更省？可用示例试算，导入的账单只在本机解析。</p>
     </div>
     <cost-calculator v-if="siteViewState.visited.calculator" :show-coverage="siteViewState.current === 'calculator'"></cost-calculator>
   </section>
 
   <!-- ======== 视图 4：模型评测 ======== -->
   <section class="section" id="benchmarks" hidden>
-    <div class="section-head"><h1>模型公开评测</h1><p>按同一协议比较模型分数、配置与成本。不同榜单独立排名。</p></div>
+    <div class="section-head"><h1>模型公开评测</h1><p>先选要做的任务，再看同一榜单下的成绩、成本和可用套餐。不同榜单独立排名。</p></div>
     <OptionalDataStatus id="benchmarkDataStatus" kind="benchmark" />
     <div class="maintenance-panel public-benchmark-panel">
       <div id="publicBenchmarkApp"><public-benchmarks v-if="!prerender && siteViewState.visited.benchmarks"></public-benchmarks></div>

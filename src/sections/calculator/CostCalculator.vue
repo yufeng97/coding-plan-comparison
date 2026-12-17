@@ -204,35 +204,41 @@ async function importFile(event: Event) {
     <p id="costFeedback" class="table-feedback" role="status" aria-live="polite">{{ calcUiState.feedback }}</p>
     <p id="costDefaultPlan" v-if="pickerDefault">选购默认方案 · {{ planTitle(pickerDefault.plan) }} · {{ pickerDefault.modelLabel }} · {{ pickerDefault.terms }}</p>
     <p v-else id="costDefaultPlan">当前选购条件没有默认套餐，可选择 API 模型单独算账。</p>
-    <details class="usage-import" id="usageImport">
-      <summary>导入 ccusage 或会话日志（可选）</summary>
-      <p class="maintenance-meta">核对整月用量请运行 <code>npx ccusage@latest monthly --json</code>（Codex 用 <code>npx @ccusage/codex@latest monthly --json</code>），粘贴结果或选择 JSON 文件。按日估算可将 <code>monthly</code> 改为 <code>daily</code>，也可以直接选择 Claude Code（<code>~/.claude/projects</code>）或 Codex（<code>~/.codex/sessions</code>）的 <code>.jsonl</code> 会话日志，可多选，或整个选择日志文件夹。只读取 token 计数、日期和模型名，数据在本页解析，不会上传。</p>
-      <label class="usage-import-field">ccusage JSON 或会话日志<textarea id="usageImportText" rows="5" spellcheck="false" placeholder='{"daily":[{"date":"2026-10-01","inputTokens":…}]}' v-model="usageText" @input="cancelUsageImport"></textarea></label>
-      <div class="service-actions">
-        <label class="chip usage-import-file">选择文件（可多选）<input type="file" id="usageImportFile" accept=".json,.jsonl,application/json" multiple @change="importFile"></label>
-        <label class="chip usage-import-file">选择日志文件夹<input type="file" id="usageImportFolder" webkitdirectory multiple @change="importFile"></label>
-        <button type="button" class="chip" id="usageImportBtn" @click="importUsage(usageText)">导入并计算</button>
+    <div class="trial">
+      <div class="cost-choices">
+        <fieldset id="costPresets">
+          <legend>工作量预设</legend>
+          <div class="service-actions">
+            <button v-for="[id, label] in WORKLOAD_OPTIONS" :key="id" type="button" class="chip" :class="{ active: matchesWorkloadPreset(draft, id) }" :data-cost-preset="id" :aria-pressed="matchesWorkloadPreset(draft, id)" @click.stop="choosePreset(id)">{{ label }}</button>
+          </div>
+        </fieldset>
+        <fieldset id="costScenarios">
+          <legend>费用情景</legend>
+          <div class="service-actions">
+            <button v-for="(scenario, id) in COST_SCENARIOS" :key="id" type="button" class="chip" :class="{ active: scenarioActive(id) }" :data-cost-scenario="id" :aria-pressed="scenarioActive(id)" @click.stop="chooseScenario(id)">{{ scenario.label }}情景</button>
+          </div>
+        </fieldset>
+        <p class="trial-hint">先选最接近的用量，再切换费用情景看差价。下方可以改成自己的数据。</p>
       </div>
-      <p id="usageImportFeedback" class="table-feedback" role="status" aria-live="polite">{{ usageFeedback }}</p>
-    </details>
-    <button v-if="!statement" type="button" class="linkish statement-example" @click="statement = 'sample'">试看一份双模型账单与降档建议 →</button>
-    <UsageStatement v-else :source="statement" @close="closeStatement" @choose="applyUsage($event, true)" />
-    <h3 class="single-trial" v-if="statement">单型号试算 · {{ draft.model.split('|').at(-1) || "请选择型号" }}</h3>
-    <div class="cost-choices">
-      <fieldset id="costPresets">
-        <legend>工作量预设</legend>
-        <div class="service-actions">
-          <button v-for="[id, label] in WORKLOAD_OPTIONS" :key="id" type="button" class="chip" :class="{ active: matchesWorkloadPreset(draft, id) }" :data-cost-preset="id" :aria-pressed="matchesWorkloadPreset(draft, id)" @click.stop="choosePreset(id)">{{ label }}</button>
-        </div>
-      </fieldset>
-      <fieldset id="costScenarios">
-        <legend>费用情景</legend>
-        <div class="service-actions">
-          <button v-for="(scenario, id) in COST_SCENARIOS" :key="id" type="button" class="chip" :class="{ active: scenarioActive(id) }" :data-cost-scenario="id" :aria-pressed="scenarioActive(id)" @click.stop="chooseScenario(id)">{{ scenario.label }}情景</button>
-        </div>
-      </fieldset>
+      <MonthlyComparison v-if="!prerender && !invalidKeys.size && !cacheTooHigh" :state="draft" />
     </div>
-    <MonthlyComparison v-if="!prerender && !invalidKeys.size && !cacheTooHigh" :state="draft" />
+    <div class="trial-data">
+      <h3>换成我的用量</h3>
+      <details class="usage-import" id="usageImport">
+        <summary>导入 ccusage 或会话日志（可选）</summary>
+        <p class="maintenance-meta">核对整月用量请运行 <code>npx ccusage@latest monthly --json</code>（Codex 用 <code>npx @ccusage/codex@latest monthly --json</code>），粘贴结果或选择 JSON 文件。按日估算可将 <code>monthly</code> 改为 <code>daily</code>，也可以直接选择 Claude Code（<code>~/.claude/projects</code>）或 Codex（<code>~/.codex/sessions</code>）的 <code>.jsonl</code> 会话日志，可多选，或整个选择日志文件夹。只读取 token 计数、日期和模型名，数据在本页解析，不会上传。</p>
+        <label class="usage-import-field">ccusage JSON 或会话日志<textarea id="usageImportText" rows="5" spellcheck="false" placeholder='{"daily":[{"date":"2026-10-01","inputTokens":…}]}' v-model="usageText" @input="cancelUsageImport"></textarea></label>
+        <div class="service-actions">
+          <label class="chip usage-import-file">选择文件（可多选）<input type="file" id="usageImportFile" accept=".json,.jsonl,application/json" multiple @change="importFile"></label>
+          <label class="chip usage-import-file">选择日志文件夹<input type="file" id="usageImportFolder" webkitdirectory multiple @change="importFile"></label>
+          <button type="button" class="chip" id="usageImportBtn" @click="importUsage(usageText)">导入并计算</button>
+        </div>
+        <p id="usageImportFeedback" class="table-feedback" role="status" aria-live="polite">{{ usageFeedback }}</p>
+      </details>
+      <button v-if="!statement" type="button" class="linkish statement-example" @click="statement = 'sample'">试看一份双模型账单与降档建议 →</button>
+      <UsageStatement v-else :source="statement" @close="closeStatement" @choose="applyUsage($event, true)" />
+    </div>
+    <h3 class="single-trial" v-if="statement">单型号试算 · {{ draft.model.split('|').at(-1) || "请选择型号" }}</h3>
     <form id="costForm" class="cost-form" @submit.prevent>
       <label class="cost-model">API 模型<select id="costModel" class="select" :value="draft.model" @change="input('model', targetValue($event))"><option v-if="!draft.model" value="" disabled selected>暂无匹配报价，可选择对照模型</option><option v-for="api in models" :key="api.vendor + api.model" :selected="draft.model === api.vendor + '|' + api.model" :value="api.vendor + '|' + api.model">{{ api.vendor }} · {{ displayModelName(apiModelId(api)) }}</option></select></label>
       <label v-for="item in workloadFields" :key="item.key">{{ item.label }}<input :id="COST_CONTROLS[item.key]" type="number" :min="item.min" :max="item.max" :step="item.step" :value="draft[item.key]" :aria-invalid="invalid(item.key) ? 'true' : undefined" @input="input(item.key, targetValue($event))"></label>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../../styles/features/maintenance.css";
 /* 模型公开评测：筛选、协议说明、排名图表、成绩表与导出。
  * 状态（publicBenchmarkState / publicBenchmarkChartState）在 state/maintenance，筛选与导出在 application/maintenance，模型匹配在 domain/benchmarks，
  * 与推荐区共享计算；本组件负责渲染与交互。 */
@@ -191,31 +192,32 @@ function downloadJson() {
 </script>
 
 <template>
-  <div v-if="firstMatch && selected" class="benchmark-preview">
-    <div>
-      <span>{{ selected.name }} · {{ state.search.trim() ? '匹配结果中最高分' : '本协议最高分' }}</span>
-      <strong>第 {{ firstMatch.rank }} 名 · {{ firstMatch.name }} <b>{{ firstMatch.scoreText }}</b></strong>
-      <span>{{ firstMatch.configSummary }} · {{ firstMatch.uncertaintyLabel }}</span>
+  <div class="benchmark-overview">
+    <div v-if="firstMatch && selected" class="benchmark-preview">
+      <div>
+        <span>{{ selected.name }} · {{ state.search.trim() ? '匹配结果中最高分' : '本协议最高分' }}</span>
+        <strong>第 {{ firstMatch.rank }} 名 · {{ firstMatch.name }} <b>{{ firstMatch.scoreText }}</b></strong>
+        <span>{{ firstMatch.configSummary }} · {{ firstMatch.uncertaintyLabel }}</span>
+      </div>
+      <button type="button" class="chip" @click="showScores">查看成绩与适用套餐 ↓</button>
     </div>
-    <button type="button" class="chip" @click="showScores">查看成绩与适用套餐 ↓</button>
+    <div class="public-benchmark-controls">
+      <label class="maintenance-select" for="publicBenchmarkFamily">评测用途<select id="publicBenchmarkFamily" :value="state.family" @change="chooseFamily(targetValue($event))">
+        <option v-for="family in families" :key="family" :value="family">{{ publicBenchmarkFamilyLabel(family) }}</option>
+      </select></label>
+      <label class="maintenance-select" for="publicBenchmarkSelect">版本与评测协议<select id="publicBenchmarkSelect" :value="selected?.id" @change="chooseProtocol(targetValue($event))">
+        <optgroup :label="publicBenchmarkFamilyLabel(state.family || '评测协议')">
+          <option v-for="[protocol, label] in familyProtocols" :key="protocol.id" :value="protocol.id">{{ label }}</option>
+        </optgroup>
+      </select></label>
+      <label class="maintenance-select" for="publicBenchmarkMode">配置展示<select id="publicBenchmarkMode" :value="state.mode" @change="state.mode = targetValue($event) === 'all' ? 'all' : 'best'">
+        <option value="best">每模型最佳配置</option>
+        <option value="all">全部配置</option>
+      </select></label>
+      <label class="maintenance-select" for="publicModelSearch">模型或配置关键词<input id="publicModelSearch" ref="searchInput" type="search" class="search-input" maxlength="200" placeholder="模型、推理档位或 Agent" :value="searchText" @input="onSearchInput(targetValue($event))"></label>
+      <button id="publicModelClearBtn" type="button" class="chip" :disabled="!state.search" @click="clearSearch">清除搜索</button>
+    </div>
   </div>
-  <div class="public-benchmark-controls">
-    <label class="maintenance-select" for="publicBenchmarkFamily">评测用途<select id="publicBenchmarkFamily" :value="state.family" @change="chooseFamily(targetValue($event))">
-      <option v-for="family in families" :key="family" :value="family">{{ publicBenchmarkFamilyLabel(family) }}</option>
-    </select></label>
-    <label class="maintenance-select" for="publicBenchmarkSelect">版本与评测协议<select id="publicBenchmarkSelect" :value="selected?.id" @change="chooseProtocol(targetValue($event))">
-      <optgroup :label="publicBenchmarkFamilyLabel(state.family || '评测协议')">
-        <option v-for="[protocol, label] in familyProtocols" :key="protocol.id" :value="protocol.id">{{ label }}</option>
-      </optgroup>
-    </select></label>
-    <label class="maintenance-select" for="publicBenchmarkMode">配置展示<select id="publicBenchmarkMode" :value="state.mode" @change="state.mode = targetValue($event) === 'all' ? 'all' : 'best'">
-      <option value="best">每模型最佳配置</option>
-      <option value="all">全部配置</option>
-    </select></label>
-    <label class="maintenance-select" for="publicModelSearch">模型或配置关键词<input id="publicModelSearch" ref="searchInput" type="search" class="search-input" maxlength="200" placeholder="模型、推理档位或 Agent" :value="searchText" @input="onSearchInput(targetValue($event))"></label>
-    <button id="publicModelClearBtn" type="button" class="chip" :disabled="!state.search" @click="clearSearch">清除搜索</button>
-  </div>
-
   <label v-if="otherProtocols.length" class="maintenance-select">其他含匹配记录的协议
     <select value="" @change="switchSearchProtocol(targetValue($event))">
       <option value="">选择协议（{{ otherProtocols.length }} 个）</option>

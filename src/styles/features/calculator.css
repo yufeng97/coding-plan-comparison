@@ -16,13 +16,7 @@
 .bill-limit { margin: 8px 0; font-size: 14px; line-height: 1.65; color: var(--text); }
 .bill-limit strong { display: block; font-weight: 600; color: var(--ink); }
 .bill-source { font-size: 12px; }
-.cost-calculator > summary { font-size: 17px; }
-.cost-calculator .monthly-comparison { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4px 36px; margin: 20px 0; padding: 20px 24px; background: var(--panel-2); border-radius: var(--radius); }
-.cost-calculator .bill-chart { grid-column: 2; grid-row: 1 / span 3; }
-.cost-calculator .bill-track { background: var(--panel); }
-.cost-calculator .bill-limit, .cost-calculator .bill-source { grid-column: 1 / -1; }
 @media (max-width: 760px) {
-  .cost-calculator .monthly-comparison { display: block; padding: 14px; }
   .bill-title { font-size: 17px; }
   .bill-title .money-value { font-size: 28px; }
   .bill-row { gap: 6px; font-size: 13px; }

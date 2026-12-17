@@ -1,15 +1,23 @@
 /* 公开评测按协议独立比较，贡献者任务工具保留在可选折叠区。 */
+.benchmark-overview { margin-bottom: 22px; }
 .benchmark-preview {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-  margin-bottom: 20px; padding: 15px 18px; background: var(--panel-2); border-radius: var(--radius);
-  font-size: 13px; color: var(--muted);
+  display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 16px;
+  padding: clamp(16px, 2.2vw, 30px); background: linear-gradient(125deg, var(--brand-soft), var(--panel-2)); border-radius: var(--radius-l);
+  font-size: 13px; color: var(--muted); line-height: 1.7;
 }
-.benchmark-preview strong { display: block; margin-block: 3px; font-size: 19px; color: var(--ink); }
-.benchmark-preview b { color: var(--accent); font: 600 21px var(--mono); white-space: nowrap; }
+.benchmark-preview strong { display: block; margin-block: 8px; font-size: clamp(19px, 1.8vw, 25px); color: var(--ink); line-height: 1.4; }
+.benchmark-preview b { color: var(--accent); font: 600 1.2em var(--mono); white-space: nowrap; }
 .benchmark-preview button { background: var(--panel); color: var(--accent); }
 .public-benchmark-controls {
-  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1.1fr) auto;
-  gap: 14px; align-items: end; margin-bottom: 18px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 14px; align-items: end; align-content: center;
+}
+@media (min-width: 1001px) {
+  .benchmark-overview:has(.benchmark-preview) { display: grid; grid-template-columns: .95fr 1.25fr; gap: 32px; }
+  .public-benchmark-controls label[for="publicBenchmarkSelect"] { grid-column: span 2; }
+}
+@media (max-width: 1000px) {
+  .benchmark-preview { margin-bottom: 18px; }
 }
 /* WebKit 原生 select 更新长协议名称后，内部内容会越过既定宽度；只约束本区控件，并让焦点轮廓留在边界内。 */
 .public-benchmark-controls .maintenance-select { margin: 0; }

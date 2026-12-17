@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../../styles/features/maintenance.css";
 /* 我的关注与套餐变更：关注与已读、关注同步、套餐历史、到期复查、核查概况与下载、逐条维护状态。
  * 状态在 state/maintenance、关注操作在 application/maintenance（推荐卡、数据表和完整权益窗口读写同一份 followState）。 */
 import { computed, nextTick, ref, watch } from "vue";

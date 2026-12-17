@@ -95,15 +95,19 @@ function display(entry: Event): TimelineRow {
 const past = computed(() => announcements.filter(row => row.date <= props.day));
 const query = ref('');
 const searchBox = ref<HTMLInputElement>();
-const matches = computed(() => searchMatcher(query.value));
+const pricingOnly = ref(false);
+const matches = computed(() => !!query.value.trim() || pricingOnly.value);
 const found = computed(() => {
-  const match = matches.value;
-  if (!match) return [];
-  return past.value.map(display).filter(row =>
-    match(foldSearch([row.title, row.text, row.fullText, row.note, row.source, row.date, row.status.label].join(' '))));
+  if (!matches.value) return [];
+  const match = searchMatcher(query.value);
+  return past.value.map(display).filter(row => {
+    const content = [row.title, row.text, row.fullText, row.note, row.status.label].join(' ');
+    if (pricingOnly.value && !row.needsPricingFollowUp && !/价格|调价|降价|涨价|额度|定价|计费|月费|套餐|免费|用量上限|pricing|quota|rate limits?/i.test(content)) return false;
+    return !match || match(foldSearch(content + ' ' + row.source + ' ' + row.date));
+  });
 });
 // 从首页的最新动态再次进入时，首条应与预览一致。
-watch(() => [siteViewState.current, siteViewState.newsTab], () => { query.value = ''; });
+watch(() => [siteViewState.current, siteViewState.newsTab], () => { query.value = ''; pricingOnly.value = false; });
 const groups = computed(() => matches.value ? [
   { id: 'matchedNews', title: '匹配已发布动态 · ' + found.value.length + ' 条', rows: found.value, expanded: true },
 ] : [
@@ -120,7 +124,8 @@ const news = computed(() => past.value.slice(8).flatMap(row => row.kind === 'off
   <div class="news-search" role="search">
     <input type="search" class="search-input" ref="searchBox" v-model="query" :disabled="!mounted" maxlength="100"
       aria-label="搜索已发布动态" placeholder="搜索全部已发布动态，如 Copilot、涨价" />
-    <button v-if="query" type="button" class="chip" @click="query = ''; searchBox?.focus()">清除搜索</button>
+    <button type="button" class="chip" :disabled="!mounted" :aria-pressed="pricingOnly" :class="{ active: pricingOnly }" @click="pricingOnly = !pricingOnly">价格与额度相关</button>
+    <button v-if="matches" type="button" class="linkish" @click="query = ''; pricingOnly = false; searchBox?.focus()">清除搜索</button>
   </div>
   <p v-if="matches && !found.length" class="maintenance-meta" role="status">试试厂商名、工具名或更短的关键词。</p>
   <component v-for="group in groups" :key="group.id" :is="group.expanded ? 'div' : 'details'" :class="{ 'method-box': !group.expanded }">

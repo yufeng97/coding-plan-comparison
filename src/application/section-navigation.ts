@@ -170,17 +170,17 @@ export function sectionNavigationToken() {
 function sectionTarget(id: string) {
     const target = byId(id);
     if (target) return target;
-    if (id === "costCalculator" || /^cost[A-Z]/.test(id) || id === "usageImport") return byId("calculator");
+    if (/^(cost[A-Z]|usageImport)/.test(id)) return byId("calculator");
     if (/^metrics[A-Z]/.test(id)) return byId("s3b");
     if (id === "rankDetailBody") return byId("rank");
     if (id === "apiDetailBody") return byId("s4");
     return null;
 }
 
-/* 每周用量图紧跟额度表。只在定位它或表内控件时等上方两个面板，加载失败的提示也算完成。 */
-async function waitForMetricsLayout() {
+/* 对齐延迟挂载的控件时等待所属面板，出现加载失败提示也算完成。 */
+async function waitForPanelLayout(id: string) {
     await nextTick();
-    const section = byId("s3b");
+    const section = byId(id);
     if (!section?.querySelector("[data-panel-loading]")) return;
     await new Promise<void>((resolve) => {
         const observer = new MutationObserver(() => {
@@ -219,7 +219,8 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
     const needsCharts = id !== "top" && LAZY_CHARTS.some((item) => chartPrecedes(item, target));
     const waitForTable = (target.closest(".section")?.id === "s3" || target.id !== id && target.id === "s3b")
         && (!byId("metricsTable") || byId("s3b")?.querySelector("[data-panel-loading]"));
-    if ((!chartLibraryReady() && needsCharts) || waitForTable) {
+    const waitForCost = target.id === "calculator" && id !== target.id;
+    if ((!chartLibraryReady() && needsCharts) || waitForTable || waitForCost) {
         /* 用户点击的锚点先到位再等图表：慢网下点击立即生效，不再空等最长 15 秒；
          * 上方懒加载区块高度已预留，图表就绪后只需再对齐一次。
          * 历史/初始导航保持「就绪后一次到位」：原生 fragment 滚动与 SSR 布局仍在收敛，
@@ -262,7 +263,8 @@ export function navigateToSection(hash: string, updateHistory: boolean = true, m
         // 表格未到时也启动当前页图表，避免屏外画布一直等到最终定位才开始绘制。
         if (waitForTable && needsCharts) bootVisibleCharts(visibleSectionIds(currentSiteView));
         const charts = needsCharts ? ensureChartLibrary() : Promise.resolve();
-        const ready = waitForTable ? Promise.allSettled([charts, waitForMetricsLayout()]) : charts;
+        const ready = waitForTable || waitForCost
+            ? Promise.allSettled([charts, waitForPanelLayout(waitForCost ? "calculator" : "s3b")]) : charts;
         ready.then(() => {
             trackReading();
             const active = qs('.topnav a[aria-current="location"]');
@@ -303,6 +305,10 @@ function alignSection(hash: string, moveFocus: boolean) {
     const target = prepareSection(hash);
     if (!target)
         return;
+    if (target.closest("#costCalculator")) {
+        byId("costCalculator")?.setAttribute("open", "");
+        target.closest("#usageImport")?.setAttribute("open", "");
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tabAnchor = target.id === EXPLORE_TAB_SECTIONS[siteViewState.exploreTab][0]
         ? byId("exploreTabs")

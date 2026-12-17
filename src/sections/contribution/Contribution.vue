@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../../styles/features/maintenance.css";
 /* 帮助补全与纠错：按贡献类型生成证据模板，复制、下载或预填到项目 Issues。不自动上传任何内容。
  * 模板随「我的关注」里选中的套餐和贡献者工具里选中的任务更新。 */
 import { computed, ref, watch } from "vue";

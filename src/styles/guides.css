@@ -119,3 +119,27 @@
   .field-diff { grid-template-columns: 1fr; gap: 5px; }
   .guide .guide-detail .chip { white-space: normal; }
 }
+
+/* 搜索和本机账单的起点共享选购首页的湖景。正文和工具页留出安静的阅读宽度。 */
+.guide:is(.discovery, .ledger) { max-width: 1120px; }
+.guide:is(.discovery, .ledger) .guide-intro { position: relative; isolation: isolate; text-wrap: balance; }
+@media (min-width: 860px) {
+  .guide:is(.discovery, .ledger) .guide-intro { padding: 30px 32px; border-radius: 22px; background: var(--panel); overflow: hidden; }
+  .guide:is(.discovery, .ledger) .guide-intro::after {
+    content: ""; position: absolute; inset: 0 0 0 53%; z-index: -1;
+    background: linear-gradient(90deg, var(--panel), transparent 56%), url("../assets/horizon.svg") right bottom / auto 100% no-repeat, #d9edff;
+  }
+  html[data-theme="dark"] .guide:is(.discovery, .ledger) .guide-intro::after { opacity: .56; }
+  .guide:is(.discovery, .ledger) .guide-intro > div { max-width: 55%; }
+  .guide-find { background: var(--panel); padding: 16px; border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
+  .desk:has(.welcome) { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .desk:has(.welcome) > :not(.guide-card), .desk:has(.welcome) > #restore { grid-column: 1/-1; }
+  .desk:has(.welcome) > .guide-card { margin: 0; padding: 26px; }
+  .desk:has(.welcome) > .desk-feedback:empty { display: none; }
+  .desk .welcome .guide-actions { margin: 24px 0; }
+}
+.discovery .topic { position: relative; padding-right: 40px; }
+.discovery .topic::after { position: absolute; top: 18px; right: 18px; }
+.discovery .topic strong { font-size: 16px; }
+.discovery .topic span { color: var(--muted); font-weight: 500; }
+#guideCategories button { border-color: var(--line); border-radius: 20px; }

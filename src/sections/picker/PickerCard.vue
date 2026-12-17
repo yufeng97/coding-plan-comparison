@@ -121,6 +121,7 @@ function showDetails(event: MouseEvent) {
     <div class="qc-foot">
       <div class="qc-source">
         <span v-if="check" :class="{ 'is-stale': checkIsStale(check.checkedAt) }">{{ check.checkedAt }} 核价{{ checkIsStale(check.checkedAt) ? ' · 待复查' : '' }}</span>
+        <a v-if="compact && primary && !model.reference" :href="'./subscriptions/#add=' + plan.id">记入我的订阅</a>
         <a v-if="safeLink(plan.url)" class="qc-ext-link" :href="safeLink(plan.url)" target="_blank" rel="noopener">去官网查看详情 <span class="qc-action-icon" aria-hidden="true">↗</span></a>
       </div>
       <details class="qc-details">

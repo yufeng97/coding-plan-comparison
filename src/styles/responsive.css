@@ -57,7 +57,7 @@
   .site-update { bottom: max(14px, env(safe-area-inset-bottom)); }
   .has-compare .site-update { bottom: 110px; }
   body:has(.site-update) .to-top { margin-bottom: 64px; }
-  .dynamics-list li { flex-direction: column; gap: 6px; padding: 14px; min-width: 0; }
+  .dynamics-list li { flex-direction: column; gap: 6px; padding: 18px; min-width: 0; }
   .dyn-src { white-space: normal; overflow-wrap: anywhere; }
 }
 

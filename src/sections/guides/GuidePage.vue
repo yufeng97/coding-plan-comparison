@@ -25,7 +25,7 @@ const label = page.risk ? "查看厂商风险档案" : page.group === "模型" ?
 
 <template>
   <SiteHeader :root="root" :current="section" />
-  <main class="guide">
+  <main class="guide" :class="{ discovery, ledger: page.path === 'subscriptions/' }">
     <div class="guide-intro">
       <div>
         <nav v-if="page.risk" class="guide-trail" aria-label="当前位置">

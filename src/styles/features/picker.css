@@ -239,9 +239,10 @@ button.picker-all-link:hover { text-decoration: underline; }
 .guided .results-heading { margin-bottom: 8px; }
 .guided .quick-grid, .guided .quick-card { display: block; }
 .guided .quick-card.is-primary { background: var(--panel); padding: clamp(19px, 3vw, 36px); border: 1px solid var(--line); box-shadow: 0 8px 30px #14376e0c; }
-.guided .qc-plan { font-size: clamp(21px, 2.3vw, 30px); text-wrap: pretty; }
-.guided .qc-reasons { font-size: 16px; line-height: 1.8; margin: 18px 0 12px; }
-.guided .qc-source { margin-top: 16px; }
+.guided .quick-card .qc-plan { font-size: clamp(21px, 2.3vw, 30px); text-wrap: pretty; }
+.guided .quick-card .qc-reasons { font-size: 16px; line-height: 1.8; margin: 18px 0 12px; }
+.guided .qc-source { margin-top: 12px; gap: 8px; }
+.guided .qc-body { padding-bottom: 0; }
 .guided .qc-actions { margin-top: 24px; }
 .guided .qc-specs summary { color: var(--accent); min-height: 40px; cursor: pointer; }
 .match-summary, .next-plans, .match-option > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
@@ -251,11 +252,15 @@ button.picker-all-link:hover { text-decoration: underline; }
 .match-option { border-top: 1px solid var(--line); }
 .match-option > summary { min-height: 66px; padding: 12px 0; cursor: pointer; font-weight: 600; }
 .match-option > summary span { color: var(--muted); min-width: 8em; font-size: 14px; }
-.match-option > summary::after { margin-left: auto; }
+.match-option > summary b { margin-left: auto; color: var(--accent); font-size: 14px; }
+.match-option > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); margin: 0 6px 3px; }
+.match-option[open] > summary::after { transform: rotate(225deg); }
 .guided .picker-after { margin-top: 18px; }
 @media (max-width: 700px) {
   .next-plans h2 { width: 100%; }
-  .match-option > summary { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
-  .match-option > summary span { grid-column: 1/-1; }
-  .guided .qc-reasons { font-size: 14px; }
+  .match-option > summary { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr) minmax(0, 36%); overflow-wrap: anywhere; }
+  .match-option > summary span { grid-column: 1; }
+  .match-option > summary b { grid-row: 1; grid-column: 2; text-align: end; }
+  .match-option > summary::after { justify-self: end; }
+  .guided .quick-card .qc-reasons { font-size: 14px; }
 }

@@ -10,6 +10,8 @@ import { copyPickerSummary } from "@app/service-actions";
 import { updateAppState } from "@browser/url-state";
 import { openCmpModal, renderTable } from "@app/tables";
 import { planTitle } from "@domain/core";
+import { priceLine } from "@state/picker";
+import PickerResultActions from "./PickerResultActions.vue";
 import PickerCard from "./PickerCard.vue";
 import PickerApiRouteCard from "./PickerApiRouteCard.vue";
 import PickerTierGuide from "./PickerTierGuide.vue";
@@ -27,6 +29,11 @@ const recommendations = computed(() => view.value.cards.filter(card => !card.ref
 const combined = computed(() => [...cmpState.items, ...recommendations.value.filter(plan =>
   !cmpState.items.some(item => item.id === plan.id))]);
 const canCompare = computed(() => recommendations.value.length >= 2 && combined.value.length <= CMP_MAX);
+const actions = computed(() => ({
+  total: view.value.poolCount,
+  compareCount: canCompare.value ? combined.value.length : 0,
+  includesSelection: combined.value.length !== recommendations.value.length,
+}));
 function compareRecommendations(event: MouseEvent) {
   if (!canCompare.value) return;
   updateAppState(() => { cmpState.items = combined.value; });
@@ -69,15 +76,12 @@ watch(view, async () => {
     <span>{{ pickerScopeText() }}</span>
     <a href="#quick">更多筛选</a>
   </div>
-  <div class="picker-results">
-    <p v-if="!guided" id="pickerNote" class="chart-note" role="status" aria-live="polite" aria-atomic="true">{{ view.note }}<span v-if="view.coverage" class="picker-coverage">{{ view.coverage }}</span>
+  <div v-else class="picker-results">
+    <p id="pickerNote" class="chart-note" role="status" aria-live="polite" aria-atomic="true">{{ view.note }}<span v-if="view.coverage" class="picker-coverage">{{ view.coverage }}</span>
       <button v-if="view.alternativeProtocol" type="button" class="linkish" @click="switchProtocol(view.alternativeProtocol[0])">改用 {{ view.alternativeProtocol[1] }}</button>
     </p>
-    <button v-if="canCompare && !guided" type="button" class="chip compare-recommended" @click="compareRecommendations">
-      {{ combined.length === recommendations.length ? '对比推荐' : '连同已选对比' }} {{ combined.length }} 档
-    </button>
-    <button v-if="view.poolCount > 0 && !guided" type="button" class="linkish picker-all-link" @click="openAllMatchingPlans">{{ pickerState.budget === "0" ? "浏览免费入口" : `查看全部 ${view.poolCount} 档` }} →</button>
-    <PickerTierGuide v-if="!guided" />
+    <PickerResultActions v-bind="actions" @compare="compareRecommendations" @browse="openAllMatchingPlans" />
+    <PickerTierGuide />
   </div>
 
   <div id="quickGrid" ref="grid" class="quick-grid" :data-card-count="view.cards.length + 1" @focusin="rememberFocus">
@@ -88,13 +92,10 @@ watch(view, async () => {
       <PickerCard v-if="view.cards[0]" :model="view.cards[0]" compact />
       <div v-if="view.poolCount" class="next-plans">
         <h2>{{ view.cards.length > 1 ? "其他选择" : "继续了解" }}</h2>
-        <button v-if="canCompare" type="button" class="chip compare-recommended" @click="compareRecommendations">
-          {{ combined.length === recommendations.length ? '对比推荐' : '连同已选对比' }} {{ combined.length }} 档
-        </button>
-        <button type="button" class="linkish picker-all-link" @click="openAllMatchingPlans">{{ pickerState.budget === "0" ? "浏览免费入口" : `查看全部 ${view.poolCount} 档` }} →</button>
+        <PickerResultActions v-bind="actions" @compare="compareRecommendations" @browse="openAllMatchingPlans" />
       </div>
       <details v-for="card in view.cards.slice(1)" :key="card.plan.id" class="match-option">
-        <summary><span>{{ card.reference ? "仅供参考" : card.title }}</span> {{ planTitle(card.plan) }}</summary>
+        <summary><span>{{ card.reference ? "仅供参考" : card.title }}</span> {{ planTitle(card.plan) }} <b>{{ priceLine(card.plan) }}</b></summary>
         <PickerCard :model="card" compact />
       </details>
     </template>

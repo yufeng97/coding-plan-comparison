@@ -12,11 +12,11 @@
 .usage-decision { margin-bottom: 14px; padding: 12px 16px; border-inline-start: 3px solid var(--accent-2); background: var(--surface); }
 .usage-decision h3 { margin: 0 0 6px; font-size: 1rem; }
 /* ---------- 费用计算表单与结果 ---------- */
-.cost-choices { display: flex; flex-wrap: wrap; gap: 16px 36px; margin: 18px 0; }
+.cost-choices { display: grid; gap: 24px; align-content: center; padding: 8px 0; }
 .cost-choices fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .cost-choices legend { margin-bottom: 6px; padding: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
 @media (max-width: 700px) {
-  .cost-choices { flex-direction: column; gap: 14px; }
+  .cost-choices { gap: 14px; }
   .cost-choices button { padding-inline: 6px; flex: auto; }
 }
 .cost-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
@@ -52,4 +52,23 @@
   .cost-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cost-model { grid-column: 1 / -1; }
   .cost-form input, .cost-form select, .usage-import-field textarea { font-size: 16px; min-height: 44px; }
+}
+
+.cost-calculator > summary { font-size: 17px; }
+#calculator .cost-calculator { border-radius: var(--radius-l); padding: clamp(14px, 2.5vw, 32px); }
+.trial { display: grid; align-items: stretch; grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); gap: 28px; margin: 24px 0; }
+.trial .monthly-comparison { padding: clamp(16px, 2.2vw, 30px); background: var(--panel-2); border-radius: var(--radius-l); }
+.trial .bill-track { background: var(--panel); }
+.trial .bill-chart { margin: 20px 0; }
+.trial .bill-title { color: var(--ink); }
+.trial .bill-title .money-value { color: var(--brand-button); }
+.trial .bill-source { margin-top: 14px; }
+.trial-data { border-top: 1px solid var(--line); padding-top: 22px; }
+.trial-data h3 { font-size: 17px; }
+.trial-data .usage-import { padding: 10px 14px; border-radius: 10px; background: var(--panel-2); }
+.trial-data .usage-import > summary { color: var(--accent); min-height: 26px; }
+.trial-hint { color: var(--muted); font-size: 14px; max-width: 26em; line-height: 1.75; }
+@media (max-width: 840px) {
+  .trial { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 12px 0 22px; }
+  .trial-hint { display: none; }
 }

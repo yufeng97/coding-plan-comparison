@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "../../styles/features/maintenance.css";
 /* 贡献者工具：本地任务框架的验收记录、任务说明与测评方法。公开模型榜单另见 PublicBenchmarks.vue。 */
 import { computed } from "vue";
 import { benchmarkFilter } from "@state/maintenance";
