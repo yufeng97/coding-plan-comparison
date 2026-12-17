@@ -33,11 +33,17 @@ export async function copyPickerSummary() {
     const url = currentResultsUrl(query, location.hash === "#match" ? "#match" : "#quick");
     const result = currentPickerRoutes(), primary = pickerDefault.value;
     const lines = [`Coding Plan 比价中心 · 推荐摘要（数据版本 ${META.updated}）`, `条件：${pickerScopeText()} · ${result.protocolName} · ${PICKER_PRIORITY_LABELS[pickerState.priority]}`];
-    if (!primary) lines.push("当前条件没有匹配的套餐。");
+    if (result.fit) {
+        if (pickerState.task === "hard") lines.push("只看旗舰型号");
+        if (result.fit.alternative) lines.push(result.fit.alternative);
+        if (result.fit.tradeoff) lines.push(result.fit.tradeoff);
+        if (result.fit.free) lines.push("可以先试免费档：" + planTitle(result.fit.free) + "，额度需核实。");
+        if (!primary) lines.push(result.fit.reason);
+    } else if (!primary) lines.push("当前条件没有匹配的套餐。");
     for (const route of result.routes) {
         const p = route.plan;
         if (p.id === primary?.plan.id)
-            lines.push(`主计划：${planTitle(p)} · ${primary.modelLabel} · ${primary.terms}`);
+            lines.push(`${result.fit?.count === 0 ? "用量待确认" : "主计划"}：${planTitle(p)} · ${primary.modelLabel} · ${primary.terms}`);
         else
             lines.push(`${route.reference ? "仅供参考" : "候选"}：${planTitle(p)} · ${pickerPaymentTerms(p)}`);
         lines.push(route.badge + " · 套餐核价 " + checked(priceCheckOf(p)?.checkedAt), ...route.points, resolvedField(p, "quota") || "额度未公布");

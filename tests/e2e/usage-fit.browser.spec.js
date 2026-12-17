@@ -1,0 +1,80 @@
+"use strict";
+const { test, expect } = require("@playwright/test");
+const { waitForApp } = require("./helpers");
+
+test("用法切换、旗舰偏好、摘要、计算器、前进后退共用一份选购和用量", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true,
+    value: { writeText: async text => { document.documentElement.dataset.copied = text; } } }));
+  await page.goto("/");
+  await waitForApp(page);
+  await page.getByRole("radio", { name: /偶尔用/ }).check();
+  await page.getByRole("button", { name: "查看推荐" }).click();
+  const card = page.locator("#quickGrid > .quick-card.is-primary");
+  const advice = page.getByRole("complementary", { name: "用量分析" });
+  await expect(advice).toContainText("预计 2M");
+  await expect(card).toContainText("先试免费档");
+  await page.goBack();
+  await expect(page.getByRole("radio", { name: /偶尔用/ })).toBeChecked();
+  await page.goForward();
+  await expect(advice).toContainText("预计 2M");
+  await page.getByRole("radio", { name: /日常开发/ }).check();
+  await expect(advice).toContainText("预计 44M");
+  await page.getByRole("radio", { name: /密集开发/ }).check();
+  await expect(advice).toContainText("预计 312M");
+  const flagship = page.getByRole("checkbox", { name: /首选只考虑旗舰型号/ });
+  await flagship.check();
+  await expect(page).toHaveURL(/task=hard/);
+  await page.reload();
+  await waitForApp(page);
+  await expect(flagship).toBeChecked();
+  await expect(advice).toContainText("预计 312M");
+  const title = await card.locator(".qc-plan").innerText();
+  const model = (await card.locator("[data-picker-default] dd").textContent()).split(" · ")[0];
+  const reason = await card.locator(".qc-reasons li").innerText();
+  await page.locator(".picker-after summary").click();
+  await page.getByRole("button", { name: "复制推荐摘要" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-copied", /priority=fit/);
+  const summary = await page.locator("html").getAttribute("data-copied");
+  for (const part of [title, model, reason, "312M", "只看旗舰型号"]) expect(summary).toContain(part);
+  await page.locator("#checkWorkloadBtn").click();
+  await expect(page.locator("#costDefaultPlan")).toContainText(title + " · " + model);
+  await expect(page.locator("#costRequests")).toHaveValue("300");
+  await expect(page.locator("#costTokens")).toHaveValue("40000");
+  await expect(page.locator("#costDays")).toHaveValue("26");
+});
+
+test("导入单型号账单后按真实用量选，混合日志不冒充单型号", async ({ page }) => {
+  await page.goto("/#calculator");
+  await page.locator("#usageImport > summary").click();
+  const sample = { date: "2026-11-15", model: "GLM-5.3", inputTokens: 4000, cacheReadTokens: 76000, outputTokens: 20000 };
+  await page.locator("#usageImportText").fill(JSON.stringify({daily: [sample]}));
+  await page.locator("#usageImportBtn").click();
+  await page.getByRole("button", { name: "用这份用量选套餐" }).click();
+  await expect(page).toHaveURL(/#match$/);
+  const card = page.locator("#quickGrid > .quick-card.is-primary");
+  await expect(card.locator(".qc-reasons")).toContainText("GLM-5.3");
+  await expect(card.locator(".fit-meter")).toContainText("预计 2.2M");
+  await page.reload();
+  await expect(card.locator(".fit-meter")).toContainText("预计 2.2M");
+  await page.locator("#checkWorkloadBtn").click();
+  await expect(page.locator("#costModel")).toHaveValue("智谱 BigModel|GLM-5.3");
+  await page.goto("/?priority=fit&cusage=mixed#match");
+  await waitForApp(page);
+  await expect(page.locator(".picker-empty")).toContainText("单一型号");
+  await expect(page.locator("[data-picker-default]")).toHaveCount(0);
+});
+
+test("额度参考下限不足时明确提示，不达标时可以改用其他用法", async ({ page }) => {
+  await page.goto("/?priority=fit&tool=cursor&cmodel=auto&crequests=300&ctokens=40000&cdays=26#match");
+  await waitForApp(page);
+  const primary = page.locator("#quickGrid > .quick-card.is-primary");
+  await expect(primary.locator(".qc-title-label")).toContainText("仅供参考");
+  await expect(primary.locator(".qc-reasons")).toContainText("无法确认够用");
+  await page.getByRole("radio", { name: /日常开发/ }).check();
+  await expect(primary.locator(".qc-reasons")).toContainText("预计用掉");
+  await page.goto("/?priority=fit&budget=10#match");
+  await expect(page.locator(".picker-empty")).toContainText("额度");
+  await page.getByRole("button", {name: "只按价格看可选套餐"}).click();
+  await expect(primary.locator(".qc-title-label")).toContainText("低门槛");
+});

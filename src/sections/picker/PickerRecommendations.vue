@@ -4,7 +4,7 @@ import { dataRevision } from "@state/maintenance";
 import { APP_DEFAULTS, calcState, CMP_MAX, cmpState, pickerState, siteViewState, tableState } from "@state/app";
 import { pickerScopeText, setPicker } from "@app/picker";
 import { focusTableControl } from "@browser/interaction";
-import { openWorkloadCalculator } from "@app/calculator";
+import { openWorkloadCalculator, currentWorkloadPreset, setWorkloadPreset, resumeWorkloadCalculator } from "@app/calculator";
 import { navigateToSection } from "@app/navigation";
 import { copyPickerSummary } from "@app/service-actions";
 import { updateAppState } from "@browser/url-state";
@@ -13,12 +13,15 @@ import { planTitle } from "@domain/core";
 import { priceLine } from "@state/picker";
 import PickerResultActions from "./PickerResultActions.vue";
 import PickerCard from "./PickerCard.vue";
+import WorkloadChoice from "./WorkloadChoice.vue";
+import { asyncPanel } from "../../components/async-panel";
 import PickerApiRouteCard from "./PickerApiRouteCard.vue";
 import PickerTierGuide from "./PickerTierGuide.vue";
 import ServiceActions from "./ServiceActions.vue";
 import { pickerRouteView } from "./picker-view";
 
 /* 选购条件在 pickerRouteView 内读取、自动收集依赖；评测摘要随 dataRevision.benchmark 更新。 */
+const FitAdvice = asyncPanel("用量分析", () => import("./FitAdvice.vue"));
 const view = computed(() => {
   void dataRevision.benchmark;
   return pickerRouteView();
@@ -84,14 +87,23 @@ watch(view, async () => {
     <PickerTierGuide />
   </div>
 
+  <div v-if="guided && pickerState.priority === 'fit' && pickerState.budget !== '0'" class="fit-settings">
+    <WorkloadChoice id="matchUsage" :value="currentWorkloadPreset()" @choose="setWorkloadPreset" />
+    <label><input type="checkbox" :checked="pickerState.task === 'hard'" @change="setPicker('task', pickerState.task === 'hard' ? 'both' : 'hard')"> 首选只考虑旗舰型号</label>
+  </div>
+  <p v-else-if="pickerState.priority === 'fit' && pickerState.budget === '0'" class="chart-note">免费档只核对工具和免费推理权益，实际用量上限需另查。</p>
+  <p v-if="view.fit && calcState.model" class="chart-note">沿用已选报价 {{ calcState.model.replace("|"," · ") }}，只按这个型号核对首选。<a href="#calculator">更换型号</a></p>
   <div id="quickGrid" ref="grid" class="quick-grid" :data-card-count="view.cards.length + 1" @focusin="rememberFocus">
     <div v-if="view.empty" class="picker-empty">{{ view.empty }}
+      <p v-if="view.fit"><button type="button" class="linkish" @click="setPicker('priority','price')">只按价格看可选套餐</button></p>
       <p><a href="#free" @click.prevent="navigateToSection('#free')">浏览免费入口</a> · <a href="#table" @click.prevent="navigateToSection('#table')">查看完整价格表</a></p>
     </div>
     <template v-if="guided">
-      <PickerCard v-if="view.cards[0]" :model="view.cards[0]" compact />
+      <PickerCard v-if="view.cards[0]" :model="view.cards[0]" compact :class="{ 'with-fit': view.fit?.row }">
+        <FitAdvice v-if="view.fit?.row" :fit="view.fit" />
+      </PickerCard>
       <div v-if="view.poolCount" class="next-plans">
-        <h2>{{ view.cards.length > 1 ? "其他选择" : "继续了解" }}</h2>
+        <h2>{{ view.fit ? "按其他标准对比" : view.cards.length > 1 ? "其他选择" : "继续了解" }}</h2>
         <PickerResultActions v-bind="actions" @compare="compareRecommendations" @browse="openAllMatchingPlans" />
       </div>
       <details v-for="card in view.cards.slice(1)" :key="card.plan.id" class="match-option">
@@ -107,8 +119,13 @@ watch(view, async () => {
     <PickerApiRouteCard v-if="!guided && !view.cards.length" :api-ref="view.apiRef" :protocol-name="view.protocolName" />
   </div>
 
+  <div v-if="!guided && pickerState.priority === 'fit' && pickerState.budget !== '0'" class="fit-settings">
+    <a href="#match">调整使用习惯与型号偏好 →</a>
+    <span v-if="pickerState.task === 'hard'">首选只考虑旗舰型号</span>
+  </div>
   <div class="picker-after">
-    <button id="checkWorkloadBtn" type="button" class="chip workload-check" @click.stop="openWorkloadCalculator()">{{ calcState.model ? '带入首选型号重新试算' : '按我的真实用量算账' }} →</button>
+    <button v-if="pickerState.priority === 'fit'" id="checkWorkloadBtn" type="button" class="chip workload-check" @click.stop="resumeWorkloadCalculator">调整用量或导入账单 →</button>
+    <button v-else id="checkWorkloadBtn" type="button" class="chip workload-check" @click.stop="openWorkloadCalculator()">{{ calcState.model ? '带入首选型号重新试算' : '按我的真实用量算账' }} →</button>
     <details v-if="guided"><summary>分享或保存方案</summary><ServiceActions @copy-summary="copyPickerSummary()" /></details>
     <ServiceActions v-else @copy-summary="copyPickerSummary()" />
   </div>
@@ -118,6 +135,7 @@ watch(view, async () => {
       <summary>推荐依据与口径说明</summary>
       <div class="picker-disclosure-body">
         <dl class="picker-rule-list">
+          <dt>按用量选</dt><dd>先按工具、地区和预算筛选，只比较有中高置信额度依据的单一型号。按月总量估算，选参考下限达到用量且月均价最低的一档。同价时优先旗舰型号。未达到时只展示参考，不保证高峰时可用。</dd>
           <dt>公开评测领先</dt><dd>比较所选评测协议已公布的成绩。</dd>
           <dt>公开额度最大</dt><dd>每档优先取有高或中置信证据的旗舰型号，再比较参考下限。不同型号的 token 数不代表相同的工作量。</dd>
           <dt>低价优先</dt><dd>比较所选付款方式的月均标价。试用、首购优惠和另计费用不抵扣月费。零预算请选择「免费」。</dd>

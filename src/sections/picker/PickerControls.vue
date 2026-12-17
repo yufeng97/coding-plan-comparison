@@ -9,7 +9,7 @@ import { toolGroups, toolOptions as tools } from "@domain/picker/tools";
 import ChipRadioGroup from "../../components/ChipRadioGroup.vue";
 import PickerProtocolSelect from "./PickerProtocolSelect.vue";
 
-const priorities = [["quota", "额度优先"], ["price", "低价优先"], ["ability", "评测优先"]] as const;
+const priorities = [["quota", "额度优先"], ["price", "低价优先"], ["ability", "评测优先"], ["fit", "按用量选"]] as const;
 type PickerPreset = { id: string; label: string; values: Partial<PickerState> };
 
 const presets: PickerPreset[] = [

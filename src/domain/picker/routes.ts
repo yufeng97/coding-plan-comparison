@@ -8,6 +8,7 @@ import { calculateWorkload, COST_PRESETS, COST_SCENARIOS } from '../workload';
 import { additionalFeeNotes, BUDGET_EPS, type PaymentQuote } from './payment';
 import { hasCodingSurface, matchesTool, metricMatchesPlan, planProfile, TOOL_NAMES, TOOL_OWN_VENDOR, type PlanProfile } from './profile';
 import type { PickerCriteria } from './rules';
+import { decideFit, type FitDecision, type UsageInput } from "./fit";
 import { meteredText } from './text';
 
 /* ============ 证据驱动的多路线推荐器 ============ */
@@ -80,7 +81,7 @@ export function includedModelFamilies(p: Plan): string[] {
     return result;
 }
 
-export type RouteKind = "benchmark" | "quota" | "multi" | "native" | "value";
+export type RouteKind = "fit" | "benchmark" | "quota" | "multi" | "native" | "value";
 
 export interface RouteCardData {
     kind: RouteKind;
@@ -113,6 +114,7 @@ export interface ApiRouteReference {
 }
 
 export interface PickerRouteHelpers {
+    workload?: UsageInput;
     monthlyCNY: (p: Plan) => number;
     quote: (p: Plan) => PaymentQuote;
     priceLine: (p: Plan) => string;
@@ -120,6 +122,7 @@ export interface PickerRouteHelpers {
 }
 
 export interface PickerRoutesResult {
+    fit?: FitDecision;
     routes: RouteCardData[];
     apiRef: ApiRouteReference;
     protocolId: RouteProtocolId;
@@ -132,6 +135,7 @@ export interface PickerRoutesResult {
 
 const ROUTE_ACCENTS: Record<RouteKind, string> = {
     benchmark: "var(--card-main)",
+    fit: "var(--card-daily)",
     quota: "var(--card-daily)",
     multi: "var(--card-upgrade)",
     native: "var(--card-reference)",
@@ -140,6 +144,7 @@ const ROUTE_ACCENTS: Record<RouteKind, string> = {
 
 const ROUTE_LABELS: Record<RouteKind, string> = {
     benchmark: "公开评测领先",
+    fit: "按用量选",
     quota: "公开额度最大",
     multi: "多模型一站式",
     native: "工具原生官方",
@@ -274,16 +279,16 @@ function addBudgetNote(card: RouteCardData, price: number, budget: string) {
 }
 
 /* 同一套餐只生成一张卡。首次入选的依据决定计算器型号，后续命中只补徽标。 */
-function createRouteCards(criteria: PickerCriteria, protocolName: string) {
+function createRouteCards(criteria: PickerCriteria, protocolName: string, fit?: FitDecision) {
     const cards = new Map<string, RouteCardData>();
 
     function add(kind: RouteKind, entry: RouteCandidate | undefined, native?: ReturnType<PickerRouteHelpers["ownVendorPlan"]>) {
         if (!entry) return;
         const { plan, profile, hit, quota, families, price } = entry;
-        const badge = ROUTE_LABELS[kind];
+        const badge = kind === "fit" && !fit?.count ? "用量可能超出" : ROUTE_LABELS[kind];
         const existing = cards.get(plan.id);
         if (existing) {
-            if (existing.badge !== badge && !existing.extraBadges.includes(badge))
+            if (existing.kind !== "fit" && existing.badge !== badge && !existing.extraBadges.includes(badge))
                 existing.extraBadges.push(badge);
             return;
         }
@@ -295,6 +300,11 @@ function createRouteCards(criteria: PickerCriteria, protocolName: string) {
             ignoreRegion: native?.regionMiss,
             referenceContext: native?.referenceContext,
         };
+        if (kind === "fit" && fit?.row) {
+            const { m, c, conf } = fit.row;
+            card.quotaEvidence = { model: m.model, tokens: c.moLow, conf, method: m.method || "" };
+            card.points.unshift(fit.reason);
+        }
         addBudgetNote(card, price, criteria.budget);
         cards.set(plan.id, card);
     }
@@ -309,8 +319,13 @@ function selectRoutes(
     helpers: PickerRouteHelpers,
 ) {
     const protocolName = protocolDisplayName(protocolId);
-    const { cards, add } = createRouteCards(criteria, protocolName);
     const { scored, quantified, cheapest } = rankRoutes(candidates);
+    const fit = criteria.priority === "fit" && criteria.budget !== "0" && candidates.length && helpers.workload
+        ? decideFit(criteria, helpers.workload, new Map(candidates.map(({ plan }) => [plan, helpers.quote(plan)]))) : undefined;
+    const { cards, add } = createRouteCards(criteria, protocolName, fit);
+    const stats = { fit, protocolName, scoreCount: scored.length, quotaCount: quantified.length };
+    if (fit && !fit.row) return { routes: [], ...stats };
+    if (fit) add("fit", candidates.find(entry => entry.plan === fit.row?.p));
     if (criteria.priority === "price") add("value", cheapest);
     if (criteria.priority === "quota") add("quota", quantified[0]);
     add("benchmark", scored[0]);
@@ -334,7 +349,7 @@ function selectRoutes(
         add("value", criteria.budget === "0" ? candidates.find(unseen) : cheapest);
     // 原生工具仅作对照，不能排在可购买项之前。
     const routes = [...cards.values()].sort((a, b) => Number(!!a.reference) - Number(!!b.reference));
-    return { routes, protocolName, scoreCount: scored.length, quotaCount: quantified.length };
+    return { routes, ...stats };
 }
 
 /** 根据当前条件与合格候选池，生成纯证据驱动的多路线推荐卡（自动去重并合并多冠徽标）。 */
@@ -346,8 +361,8 @@ export function buildPickerRoutes(
     const protocolId = validRouteProtocol(criteria.protocol);
     const apiRef = buildApiReference(criteria, protocolId);
     const candidates = pool.map(profile => routeCandidate(profile, protocolId, helpers));
-    const { routes, protocolName, scoreCount, quotaCount } = selectRoutes(candidates, criteria, protocolId, helpers);
+    const { routes, fit, protocolName, scoreCount, quotaCount } = selectRoutes(candidates, criteria, protocolId, helpers);
     const alternativeProtocol = criteria.priority === "ability" && !scoreCount
         ? ROUTE_PROTOCOLS.find(([id]) => id !== protocolId && pool.some(({ p }) => bestScoreForPlan(p, id))) : undefined;
-    return { routes, apiRef, protocolId, protocolName, poolCount: pool.length, alternativeProtocol, scoreCount, quotaCount };
+    return { routes, fit, apiRef, protocolId, protocolName, poolCount: pool.length, alternativeProtocol, scoreCount, quotaCount };
 }

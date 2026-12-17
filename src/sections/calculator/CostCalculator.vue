@@ -6,15 +6,17 @@ import { USAGE_PARSER_UNAVAILABLE } from "@domain/usage-limits";
 import { API_PRICES, isPriceConfirmed, priceCheckOf } from "@generated/catalog";
 import { currencySymbol, displayModelName, planTitle, REGION_LABEL, safeLink } from "@domain/core";
 import { fmtTok } from "@domain/metrics";
-import { apiForUsageModel, apiModelId, CALC_LIMITS, calculateCostScenarios, calculateWorkload, COST_PRESETS, COST_SCENARIOS, fmtCalcCNY, fmtCalcNative, matchesWorkloadPreset, officialCachePrice, outputSharePct, USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE, validCalcValue, WORKLOAD_OPTIONS } from "@domain/workload";
+import { workloadVolume, apiForUsageModel, apiModelId, CALC_LIMITS, calculateCostScenarios, calculateWorkload, COST_PRESETS, COST_SCENARIOS, fmtCalcCNY, fmtCalcNative, matchesWorkloadPreset, officialCachePrice, outputSharePct, USAGE_IMPORT_MAX, USAGE_IMPORT_TOO_LARGE, validCalcValue, WORKLOAD_OPTIONS } from "@domain/workload";
 import type { UsageSummary } from "@domain/usage-import";
 import { APP_DEFAULTS, calcState, calcUiState, pickerState } from "@state/app";
 import { pickerDefault } from "@state/picker";
+import { validBudget } from "@domain/picker/purchase";
 import { matchesApiRegion } from "@domain/picker/routes";
 import { updateAppState } from "@browser/url-state";
 import { calculatorView, effectiveWorkload, setWorkloadPreset, usageToCalculator } from "@app/calculator";
 import MonthlyComparison from "./MonthlyComparison.vue";
-import { PICKER_TOOL_LABELS } from "@app/picker";
+import { navigateToSection } from "@app/navigation";
+import { PICKER_TOOL_LABELS, applyPickerPreset } from "@app/picker";
 import { targetValue } from "@browser/dom";
 import { COST_CONTROLS, workloadAdvice } from "./cost-models";
 withDefaults(defineProps<{ showCoverage?: boolean }>(), { showCoverage: true });
@@ -69,7 +71,7 @@ const advice = computed(() => {
   if (calcUiState.usage === "unknown") return "尚未确认这些用量属于当前模型。可选择实际模型，或确认用当前模型试算。";
   if (!calcUiState.usage && !workloadFields.some(({ key }) => state[key] !== APP_DEFAULTS.calc[key])) return "";
   const model = selected.value ? apiModelId(selected.value) : pickerDefault.value?.model || "";
-  const monthlyM = Number(draft.requests) * Number(draft.tokens) * Number(draft.days) / 1e6;
+  const monthlyM = workloadVolume(draft);
   return workloadAdvice(model, monthlyM, draft);
 });
 const scenarios = computed(() => selected.value && result.value ? calculateCostScenarios(draft, selected.value) : []);
@@ -119,6 +121,10 @@ function input(key: CostKey, value: string) {
   });
 }
 function choosePreset(id: string) { cancelUsageImport(); setWorkloadPreset(id); Object.assign(draft, COST_PRESETS[id]); }
+function findPlan() {
+  navigateToSection("#match");
+  applyPickerPreset({ priority: "fit", budget: draft.budget, task: state.model ? "both" : pickerState.task });
+}
 function chooseScenario(id: string) {
   cancelUsageImport();
   const scenario = COST_SCENARIOS[id];
@@ -132,7 +138,7 @@ function applyUsage(usage: UsageSummary, single = false) {
   const days = snapshot ? String(snapshot.days) : state.days;
   const values = usageToCalculator(usage, { ...state, days });
   /* 主要模型占七成以上才换成对应的 API 牌价；混用多个模型时保留计算器当前模型。 */
-  const api = usage.modelShare >= 0.7 ? apiForUsageModel(usage.model, snapshot?.model ?? draft.model) : null;
+  const api = usage.modelShare >= 0.7 ? apiForUsageModel(usage.model, snapshot?.model ?? draft.model, pickerState.region) : null;
   const model = api ? api.vendor + "|" + api.model : "";
   updateAppState(() => {
     calcUiState.usage = single && statement.value === "sample" ? "example" : !usage.model ? "unknown" : usage.modelShare < 1 ? "mixed" : !api ? "unknown" : "input";
@@ -254,6 +260,7 @@ async function importFile(event: Event) {
       <section v-if="!prerender && advice" class="usage-decision" aria-labelledby="usageDecisionTitle">
         <h3 id="usageDecisionTitle">{{ calcUiState.usage === "example" ? "按示例用量选套餐" : "按当前用量选套餐" }}</h3>
         <p id="usageDecision" role="status">{{ advice }}</p>
+          <button v-if="validBudget(draft.budget) && !['mixed', 'unknown'].includes(calcUiState.usage)" class="chip" type="button" @click="findPlan">用这份用量选套餐 →</button>
         <button v-if="selected && (calcUiState.usage === 'unknown' || calcUiState.usage === 'mixed')" type="button" class="chip" @click="input('model', draft.model)">按当前模型试算全部用量</button>
         <p v-if="calcUiState.usage === 'mixed' || calcUiState.usage === 'unknown'" class="maintenance-meta">单型号套餐额度对照已暂停。下方金额仅模拟全部用量由当前型号承担，不代表分项账单。</p>
         <p v-else class="maintenance-meta">是否更省还要对照 API 账单，滚动窗口和共享额度需单独确认。</p>

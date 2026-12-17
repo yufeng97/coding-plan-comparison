@@ -20,7 +20,7 @@ const sample = computed(() => parseUsageExport(JSON.stringify({ monthly: [
 ] })));
 const snapshot = computed(() => props.source === "sample" ? { usage: sample.value, days: 22, model: "" } : props.source);
 const usage = computed(() => snapshot.value.usage);
-const bill = computed(() => usageStatement(usage.value, snapshot.value.days, snapshot.value.model));
+const bill = computed(() => usageStatement(usage.value, snapshot.value.days, snapshot.value.model, pickerState.region));
 const review = computed(() => sharedPoolReview(usage.value, bill.value.factor,
   PLANS.filter(p => p.vendor === "小米 MiMo" && isPersonalMonthly(p) && recommendablePlan(p)
     && matchesPickerRegion(p) && matchesTool(p, pickerState.tool)), pickerPaymentQuote));

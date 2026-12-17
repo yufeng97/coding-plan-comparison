@@ -4,7 +4,7 @@ import { fmtTok } from "@domain/metrics";
 import { BUDGET_EPS } from "@domain/picker/payment";
 import { fmtCalcCNY, usageModelKey, type WorkloadState } from "@domain/workload";
 import { calcState, pickerState } from "@state/app";
-import { pickerDefault, matchesPickerPurchase, pickerPaymentTerms } from "@state/picker";
+import { currentPickerRoutes, pickerDefault, matchesPickerPurchase, pickerPaymentTerms } from "@state/picker";
 
 /** Browser control ids for the workload calculator. Calculation rules only use field names. */
 export const COST_CONTROLS = {
@@ -15,7 +15,7 @@ export const COST_CONTROLS = {
 /** 在同一精确型号的额度行内比较，先保留原套餐作为基线，再判断是否有更合适的档位。 */
 export function workloadAdvice(model: string, monthlyM: number, state: WorkloadState) {
     const primary = pickerDefault.value;
-    if (!primary) return "当前选购条件没有可推荐的套餐。";
+    if (!primary) return currentPickerRoutes().fit?.reason || "当前选购条件没有可推荐的套餐。";
     if (monthlyM === 0) return "当前月用量为 0 tokens，暂时没有按用量购买或升级套餐的依据。";
     if (!model) return "具体模型版本待核实，暂无法按同一模型比较套餐。";
     const rows = usageCoverageRows(0, state, model);

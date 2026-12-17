@@ -90,6 +90,10 @@ export const COST_PRESETS: Record<string, { requests: string; tokens: string; da
     heavy: { requests: "300", tokens: "40000", days: "26" },
 };
 
+export function workloadVolume(state: Pick<WorkloadState, "requests" | "tokens" | "days">) {
+    return Number(state.requests) * Number(state.tokens) * Number(state.days) / 1e6;
+}
+
 export const WORKLOAD_OPTIONS = [["light", "轻度使用"], ["daily", "日常开发"], ["heavy", "高强度使用"]] as const;
 
 export function matchesWorkloadPreset(state: WorkloadState, id: string) {
@@ -123,7 +127,7 @@ const isPrice = (v: number) => Number.isFinite(v) && v >= 0;
 export function calculateWorkload(state: WorkloadState, api?: WorkloadApi | null): WorkloadResult | null {
     if (!api || !WORKLOAD_FIELDS.every((key) => validCalcValue(key, state[key])))
         return null;
-    const monthlyM = Number(state.requests) * Number(state.tokens) * Number(state.days) / 1e6;
+    const monthlyM = workloadVolume(state);
     return priceTokenVolume(api, monthlyM, Number(state.input) / 100, Number(state.cache) / 100, state.cachePrice, Number(state.budget));
 }
 
@@ -211,8 +215,8 @@ export function apiModelId(api: Pick<ApiPrice, "model">) {
 }
 
 /* 日志里的模型 ID 只接受与牌价完全一致或带日期 / latest 后缀，避免把新版本对到旧版本的牌价。
-   有多个匹配时优先计算器当前模型（current 为「厂商|模型」）。 */
-export function apiForUsageModel(model: string, current = "") {
+   多个匹配时优先保留当前报价，其次按选购地区匹配。 */
+export function apiForUsageModel(model: string, current = "", region = "all") {
     const key = costModelKey(model);
     if (!key)
         return null;
@@ -223,7 +227,8 @@ export function apiForUsageModel(model: string, current = "") {
         const rest = key.slice(base.length);
         return rest === "" || /^\d{8}$/.test(rest) || rest === "latest";
     }));
-    return matches.find((api) => api.vendor + "|" + api.model === current) || matches[0] || null;
+    return matches.find((api) => api.vendor + "|" + api.model === current)
+        || matches.find(api => api.region === region) || matches[0] || null;
 }
 
 /* 把导入结果折成计算器的「每天请求数 × 每次 tokens × 每月天数」：尽量保留当前请求数。

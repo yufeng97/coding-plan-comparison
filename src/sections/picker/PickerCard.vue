@@ -8,8 +8,9 @@ import { roleDisplayName } from "@domain/picker/text";
 import { checkAgeText, checkIsStale } from "@domain/table-format";
 import { dataRevision } from "@state/maintenance";
 import { pickerState } from "@state/app";
-import { pickerDefault, pickerPaymentQuote, priceLine } from "@state/picker";
+import { currentPickerRoutes, pickerDefault, pickerPaymentQuote, priceLine } from "@state/picker";
 import MoneyText from "../../components/MoneyText.vue";
+import { fitVerdict } from "@app/calculator";
 import { setPicker } from "@app/picker";
 import { showPlanDetails } from "@app/plan-details";
 import WatchButton from "../../components/WatchButton.vue";
@@ -20,6 +21,11 @@ import { internationalNotice, paymentSummary, tierRole as cardTierRole, tierRows
 const props = defineProps<{ model: PickerCardModel; compact?: boolean }>();
 const plan = computed(() => props.model.plan);
 const primary = computed(() => pickerDefault.value?.plan.id === plan.value.id);
+const verdict = computed(() => primary.value ? fitVerdict() : "");
+const primaryLabel = computed(() => {
+  const fit = currentPickerRoutes().fit;
+  return !fit ? "首选" : fit.count ? "订阅候选" : "仅供参考";
+});
 const quote = computed(() => pickerPaymentQuote(plan.value));
 const check = computed(() => priceCheckOf(plan.value));
 const sources = computed(() => check.value?.sourceIds.map((id) => PRICE_CHECKS.sources[id as keyof typeof PRICE_CHECKS.sources]).filter(Boolean) ?? []);
@@ -53,9 +59,9 @@ function showDetails(event: MouseEvent) {
         <strong v-if="primary">
           <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="currentColor">
             <path d="m10 1 2.8 5.7 6.3.9-4.6 4.5 1.1 6.2-5.6-3-5.6 3 1.1-6.2L.9 7.6l6.3-.9Z" />
-          </svg>首选
+          </svg>{{ primaryLabel }}
         </strong>
-        <strong v-else-if="model.reference">仅供参考</strong>{{ model.title }}
+        <strong v-else-if="model.reference">仅供参考</strong>{{ verdict || model.title }}
         <span v-for="extra in model.extraBadges" :key="extra" class="qc-extra-badge">{{ extra }}</span>
       </span>
       <WatchButton :plan="plan" class="qc-watch" />
@@ -109,11 +115,12 @@ function showDetails(event: MouseEvent) {
         </dl>
       </component>
 
-      <ul v-if="model.reasons.length > 1" class="qc-more-reasons"><li v-for="reason in model.reasons.slice(1, 3)" :key="reason">{{ reason }}</li></ul>
+      <ul v-if="model.reasons.length > 1" class="qc-more-reasons"><li v-for="reason in model.reasons.slice(1)" :key="reason">{{ reason }}</li></ul>
       <div v-if="notices.length" class="qc-conditions">
         <p v-for="notice in notices" :key="notice.text" :class="`qc-${notice.kind}`">{{ notice.text }} <button v-if="notice.action" type="button" class="linkish" :data-set-picker="`${notice.action.key}=${notice.action.value}`" @click.stop="setPicker(notice.action.key, notice.action.value)">{{ notice.action.text }}</button></p>
       </div>
     </div>
+    <slot />
     <div class="qc-actions">
       <CompareButton :plan="plan" scope="quickGrid" class="qc-action qc-primary" />
       <button type="button" class="qc-action" :data-view-plan="plan.id" :aria-label="`查看 ${planTitle(plan)} 完整权益`" @click.stop="showDetails">完整权益</button>

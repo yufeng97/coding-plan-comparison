@@ -6,10 +6,10 @@ import type { ModelUsage, UsageSummary } from "./usage-import";
 import { apiForUsageModel, apiModelId, costModelKey, priceTokenVolume, usageModelKey } from "./workload";
 
 /** 所有型号共用整批的观察期，不能将各自出现过的月份分别当分母。 */
-export function usageStatement(usage: UsageSummary, days: number, current: string) {
+export function usageStatement(usage: UsageSummary, days: number, current: string, region = "all") {
     const factor = usage.activeDays ? days / usage.activeDays : 1 / Math.max(1, usage.months);
     const rows = usage.byModel.map(part => {
-        const api = apiForUsageModel(part.model, current);
+        const api = apiForUsageModel(part.model, current, region);
         const amount = api && priceTokenVolume(api, part.total / 1e6, part.input / part.total,
             part.input ? part.cacheRead / part.input : 0);
         return { part, api, amount, monthly: amount ? amount.costCNY * factor : null };

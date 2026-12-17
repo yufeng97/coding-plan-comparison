@@ -31,9 +31,9 @@ These documents are in Chinese.
 
 ## Data coverage
 
-Choose a monthly budget, a coding tool and a service region on the home page. Select 「查看推荐」 (View recommendations) to see the first payment, renewal cost and restrictions for one plan. Expand alternatives to compare them, or open the calculator to estimate costs using your own workload.
+Choose a typical workload, monthly budget, coding tool and service region on the home page. The default daily workload is an editable example. The picker compares individual model allowances and looks for the lowest monthly price that meets the estimate. Select 「查看推荐」 (View recommendations) to see the first payment, renewal cost and restrictions for one plan. Expand alternatives to compare them, or open the calculator to estimate costs using your own workload.
 
-「更多筛选」 (More filters) opens the full picker. You can change the billing cycle, prioritize price, quota or benchmark results, and compare the same model's metered API costs. Existing `#quick` links open this view directly.
+「更多筛选」 (More filters) opens the full picker. You can change the billing cycle, match a workload or prioritize price, quota or benchmark results, and compare the same model's metered API costs. Existing `#quick` links open this view directly.
 
 The recommendation rules are under 「推荐依据与口径说明」 (rules and definitions). Each card shows the first payment, a short renewal note, the reasons and the actions at the top. The 12-month cost scenarios, benchmarks and tier table are in the expandable details. The exact GLM, GPT Sol, Luna and Astra versions follow each tier's own model list. For Cursor, the card states the total cost of the metered pool for complex models separately.
 

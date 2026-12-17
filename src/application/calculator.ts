@@ -1,20 +1,14 @@
-import { usageToCalculator as calculateUsageInputs, apiModelId, calculateWorkload, compareMonthlyCost, COST_PRESETS, usageModelKey, metricApiCNYPerM, quotaUsesRequestTokenAssumption } from '../domain/workload';
+import { collectCoverageRows, type UsageMix, type UsageCoverageRow } from "../domain/picker/coverage";
+import { usageToCalculator as calculateUsageInputs, apiModelId, calculateWorkload, compareMonthlyCost, COST_PRESETS, usageModelKey, matchesWorkloadPreset, WORKLOAD_OPTIONS } from '../domain/workload';
 import type { CalcState, UsageSummary, UsageCalculatorValues, WorkloadState, WorkloadResult } from '../domain/workload';
-import { API_PRICES, isPersonalMonthly, findPlanReference } from '../generated/catalog';
+import { API_PRICES } from '../generated/catalog';
 import { pickerState, calcState, calcUiState } from '../state/app';
-import { METRICS_ALL, metricOfferOk } from '../domain/core';
-import type { MetricRow } from '../domain/core';
 import { updateAppState } from '../browser/url-state';
-import type { PaymentQuote } from '../domain/picker/payment';
-import { recommendablePlan, matchesTool } from '../domain/picker/profile';
+import { matchesTool } from '../domain/picker/profile';
 import { matchesApiRegion } from '../domain/picker/routes';
-import { pickerDefault, matchesPickerRegion, pickerPaymentQuote } from '../state/picker';
+import { currentPickerRoutes, pickerDefault, matchesPickerRegion, pickerPaymentQuote } from '../state/picker';
 import { byId } from '../browser/dom';
 import { navigateToSection } from './navigation';
-import { computeMetrics, creditBudgetCNY, fromCNY, isFlagshipModelName, toCNY, TOKENS_PER_REQ, WEEKS_PER_MONTH, type MetricsResult } from '../domain/metrics';
-import { provenance } from '../domain/provenance';
-import { publicModelIncluded } from '../domain/benchmarks';
-import { mimoCreditPool, mimoCredits } from '../domain/mimo-credits';
 
 /* 费用计算器与用量导入由 CostCalculator.vue 实现；挂载时登记重算与导入入口，供推荐卡、导航与历史恢复调用。 */
 export const calculatorView: { render?: () => void; advice?: () => string } = {};
@@ -37,6 +31,12 @@ export function setCostInputs(values: Partial<CalcState>) {
 export function effectiveWorkload() {
     return { ...calcState, model: calcState.model || pickerDefault.value?.apiKey || "",
         budget: calcState.budget || (pickerState.budget === "any" ? "200" : pickerState.budget) };
+}
+
+// 手填或导入的数据优先。即使数值恰好等于预设，也不把用户数据误认成示例。
+export function currentWorkloadPreset() {
+    if (calcUiState.usage && calcUiState.usage !== "example") return "";
+    return WORKLOAD_OPTIONS.find(([id]) => matchesWorkloadPreset(calcState, id))?.[0] ?? "";
 }
 
 export function setWorkloadPreset(id: string) {
@@ -72,6 +72,15 @@ export function workloadComparison(state: WorkloadState = effectiveWorkload()) {
         usage: calcUiState.usage === "input" ? "当前用量" : "示例用量" };
 }
 
+export function fitVerdict() {
+    const fit = currentPickerRoutes().fit;
+    if (!fit?.count) return "";
+    if (fit.free) return "偶尔用，先试免费档";
+    const bill = workloadComparison();
+    if (!bill || !("api" in bill)) return "按用量选";
+    return bill.title;
+}
+
 export function openWorkloadCalculator() {
     const primary = pickerDefault.value;
     updateAppState(() => {
@@ -94,67 +103,14 @@ export function resumeWorkloadCalculator() {
     navigateToSection("#calculator");
 }
 
-/** 用量反查的一行：能覆盖本月用量的套餐额度，以及同模型按量费用与回本点。 */
-export interface UsageCoverageRow {
-    p: Plan;
-    m: MetricRow;
-    c: MetricsResult & { moLow: number };
-    conf: string;
-    quote: Extract<PaymentQuote, { available: true }>;
-    flagship: boolean;
-    apiMonthlyCNY: number | null;
-    breakEvenM: number | null;
-    quotaBasis: "workload" | "reference";
-}
+export type { UsageCoverageRow } from "../domain/picker/coverage";
 
-/* 月额度对照：credits 月池按当前输入/缓存比例重算；其他行仅在用户使用相同基准（80% 输入、95% 缓存）时计入对照，
-   用户修改输入/缓存比例后不再把固定基准行当成已确认覆盖，改由 usageReferenceRows 单独列出参考。 */
-type UsageMix = Pick<WorkloadState, "input" | "cache"> & Partial<Pick<WorkloadState, "tokens">>;
-
-function collectCoverageRows(monthlyM: number, state: UsageMix, mode: "confirmed" | "reference", model?: string): UsageCoverageRow[] {
-    const isBaseline = Number(state.input) === 80 && Number(state.cache) === 95;
-    const byPlan = new Map<string, Omit<UsageCoverageRow, "apiMonthlyCNY" | "breakEvenM">>();
-    for (const m of METRICS_ALL) {
-        if (model && usageModelKey(model) !== usageModelKey(m.model)) continue;
-        const p = findPlanReference(m.ref);
-        if (!p || m.referenceOnly || !metricOfferOk(m) || !recommendablePlan(p) || !isPersonalMonthly(p) || !publicModelIncluded(p, m.model))
-            continue;
-        if (!matchesPickerRegion(p) || !matchesTool(p, pickerState.tool))
-            continue;
-        const quote = pickerPaymentQuote(p);
-        const baseline = computeMetrics(m), conf = provenance(m).conf;
-        if (!quote.available || !baseline || baseline.moLow == null || !(conf === "高" || conf === "中"))
-            continue;
-        const credits = m.creditCNY != null || m.creditUSD != null;
-        const pool = mimoCreditPool(p);
-        const input = Number(state.input) / 100;
-        const perM = pool && mimoCredits(m.model, input * 1e6, input * Number(state.cache) * 1e4, (1 - input) * 1e6);
-        const isConfirmed = credits || !!perM || (isBaseline && (!quotaUsesRequestTokenAssumption(m) || Number(state.tokens ?? TOKENS_PER_REQ) === TOKENS_PER_REQ));
-        if (mode === "confirmed" ? !isConfirmed : isConfirmed)
-            continue;
-        const apiPerM = metricApiCNYPerM(m, p, state);
-        const creditCNY = creditBudgetCNY(m);
-        const moLow = pool && perM ? pool / perM : credits ? creditCNY != null && apiPerM != null ? creditCNY / apiPerM : null : baseline.moLow;
-        if (moLow == null || moLow < monthlyM)
-            continue;
-        const c = credits || perM ? { ...baseline, moLow, moHigh: moLow, moMidM: moLow,
-            fLow: null, fHigh: null,
-            wkLowM: moLow / WEEKS_PER_MONTH, wkHighM: moLow / WEEKS_PER_MONTH,
-            blend: apiPerM == null ? baseline.blend : fromCNY(apiPerM, p.cur), costPerM: baseline.priceCNY / moLow,
-        } : { ...baseline, moLow };
-        const row = { p, m, c, conf, quote, flagship: isFlagshipModelName(m.model), quotaBasis: credits || perM ? "workload" as const : "reference" as const };
-        const previous = byPlan.get(p.id);
-        if (!previous || (row.flagship && !previous.flagship) || (row.flagship === previous.flagship && row.c.moLow > previous.c.moLow))
-            byPlan.set(p.id, row);
-    }
-    return [...byPlan.values()].map((row) => {
-        const apiPerM = metricApiCNYPerM(row.m, row.p, state);
-        return { ...row, apiMonthlyCNY: apiPerM == null ? null : apiPerM * monthlyM, breakEvenM: apiPerM == null ? null : row.quote.monthlyCNY / apiPerM };
-    }).sort((a, b) => a.quote.monthlyCNY - b.quote.monthlyCNY || b.c.moLow - a.c.moLow);
+function coverageQuote(p: Plan) {
+    return matchesPickerRegion(p) && matchesTool(p, pickerState.tool) ? pickerPaymentQuote(p) : undefined;
 }
 
 export function usageCoverageRows(monthlyM: number, state: UsageMix = calcState, model?: string): UsageCoverageRow[] {
-    return collectCoverageRows(monthlyM, state, "confirmed", model);
+    return collectCoverageRows(monthlyM, state, "confirmed", coverageQuote, model);
 }
 
 /** 同档有多个型号时先取正在试算的型号，API 费用与回本点沿用用户选择的供应商和缓存价。 */
@@ -170,7 +126,7 @@ export function coverageForQuote(model: string, result: WorkloadResult, state: W
 
 /** 仅按 80% 输入、95% 缓存页面基准折算的参考行（用户修改比例后无法按当前结构重算，单独列出、不作够用保证）。 */
 export function usageReferenceRows(monthlyM: number, state: UsageMix = calcState): UsageCoverageRow[] {
-    return collectCoverageRows(monthlyM, state, "reference");
+    return collectCoverageRows(monthlyM, state, "reference", coverageQuote);
 }
 
 /** 导入的用量折成计算器输入；默认沿用当前计算器的请求数与天数。 */

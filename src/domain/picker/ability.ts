@@ -6,7 +6,7 @@ import { DEFAULT_PROTOCOL_ID, type RouteProtocolId } from '../benchmark-protocol
 /* 推荐偏好只改变同一候选池里的先后，不改变预算、地区、工具和任务等资格条件。
    额度优先是默认；模型能力只按所选协议的已公布成绩比较，未上榜的排在后面，不跨评测合成分数；
    价格优先先比所选付款方式的月均价。 */
-export const PICKER_PRIORITY_LABELS: Record<string, string> = { quota: "额度优先", ability: "模型能力优先", price: "价格优先" };
+export const PICKER_PRIORITY_LABELS: Record<string, string> = { fit: "按用量选", quota: "额度优先", ability: "模型能力优先", price: "价格优先" };
 
 /* 同一档位在不同协议和用途下可以命中不同成绩。 */
 export const pickerAbilityCache = new Map<string, ReturnType<typeof planProtocolScore>>();

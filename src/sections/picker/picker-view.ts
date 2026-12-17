@@ -210,7 +210,7 @@ function routeToCard(route: RouteCardData, protocolName: string): PickerCardMode
   const bench = route.benchmarkHit
     ? `${publicModelDisplayName(route.benchmarkHit.row.model)} · #${route.benchmarkHit.row.rank}/${route.benchmarkHit.protocol.total} (${publicScoreText(route.benchmarkHit.row.score, route.benchmarkHit.protocol.unit)})`
     : "";
-  const estimate = route.quotaEvidence && route.kind !== "quota"
+  const estimate = route.quotaEvidence && route.kind !== "quota" && route.kind !== "fit"
     ? `${displayModelName(route.quotaEvidence.model)} · 约 ${fmtTok(route.quotaEvidence.tokens)} tokens/月（置信${route.quotaEvidence.conf}）`
     : "";
 
@@ -259,7 +259,7 @@ function routeToCard(route: RouteCardData, protocolName: string): PickerCardMode
 export function pickerRouteView() {
   const result = currentPickerRoutes();
   const cards = result.routes.map((route) => routeToCard(route, result.protocolName));
-  const empty = result.poolCount === 0 ? pickerEmptyReason([]) : "";
+  const empty = result.poolCount === 0 ? pickerEmptyReason([]) : result.fit && !result.fit.row ? result.fit.reason : "";
   const score = state.priority === "ability" && !result.scoreCount
     ? `${result.protocolName} 暂无匹配成绩`
     : `${result.protocolName} 成绩覆盖 ${result.scoreCount} 档`;
@@ -270,6 +270,7 @@ export function pickerRouteView() {
   const coverage = result.poolCount > 0 ? score + (fallback ? `。改看「${cards[0]?.title}」。` : "") : "";
   return {
     cards,
+    fit: result.fit,
     apiRef: result.apiRef,
     protocolId: result.protocolId,
     protocolName: result.protocolName,

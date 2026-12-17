@@ -2,7 +2,7 @@ import { computed, watch } from 'vue';
 import { pickerAbilityCache } from '../domain/picker/ability';
 import { buildPickerRoutes, matchesApiRegion } from '../domain/picker/routes';
 import { createPickerGuidance, createPickerRules } from '../domain/picker/rules';
-import { pickerState } from './app';
+import { pickerState, calcState, calcUiState } from './app';
 import { dataRevision } from './maintenance';
 import { API_PRICES, isPriceConfirmed } from '../generated/catalog';
 import { publicModelDisplayName, publicModelIncluded } from '../domain/benchmarks';
@@ -31,6 +31,7 @@ const selection = computed(() => {
 const routes = computed(() => {
     void dataRevision.benchmark;
     return buildPickerRoutes(eligible.value, pickerState, {
+        workload: { state: calcState, usage: calcUiState.usage },
         monthlyCNY: pickerMonthlyCNY,
         quote: pickerPaymentQuote,
         priceLine,
@@ -63,11 +64,12 @@ export const pickerDefault = computed(() => {
     const quotaModel = route.quotaEvidence?.model;
     const quota = quotaModel && publicModelIncluded(plan, quotaModel) ? displayModelName(quotaModel) : "";
     const scored = route.benchmarkHit ? publicModelDisplayName(route.benchmarkHit.row.model) : "";
-    let model = route.kind === "quota" ? quota || scored : scored || quota;
+    let model = route.kind === "quota" || route.kind === "fit" ? quota || scored : scored || quota;
     const prices = API_PRICES.filter(api => matchesApiRegion(api, pickerState) && isPriceConfirmed(api, "api") && (model
         ? usageModelKey(apiModelId(api)) === usageModelKey(model)
         : publicModelIncluded(plan, apiModelId(api))));
-    const api = prices.find(row => row.vendor === plan.vendor) ?? prices.find(row => row.region === plan.region) ?? prices[0];
+    const selected = route.kind === "fit" ? prices.find(row => row.vendor + "|" + row.model === calcState.model) : undefined;
+    const api = selected ?? prices.find(row => row.vendor === plan.vendor) ?? prices.find(row => row.region === plan.region) ?? prices[0];
     if (!model && api) model = displayModelName(apiModelId(api));
     return { plan, model, modelLabel: model || "具体模型版本待核实", apiKey: api ? api.vendor + "|" + api.model : "", terms: pickerPaymentTerms(plan) };
 });

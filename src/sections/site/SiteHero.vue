@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, nextTick, watch } from "vue";
+import WorkloadChoice from "../picker/WorkloadChoice.vue";
+import { currentWorkloadPreset, setWorkloadPreset } from "@app/calculator";
 import { pickerState, serviceUiState, siteViewState } from "@state/app";
 import { restorePreset } from "@app/service-actions";
 import { accessValues, applyPickerPreset, pickerAccess } from "@app/picker";
@@ -23,12 +25,14 @@ const today = chinaCalendarDay();
 const latestNews = __NEWS_PREVIEWS__.find(item => item.date <= today);
 
 // 草稿留在首页，返回修改时仍能看见上一次提交的需求。
+const activity = ref(currentWorkloadPreset());
 const budget = ref("");
 const amount = ref("");
 const entry = ref<HTMLInputElement>();
 const tool = ref(pickerState.tool);
 const scope = ref(pickerAccess());
 function readConditions() {
+  activity.value = currentWorkloadPreset();
   const value = pickerState.budget;
   budget.value = budgets.some(([id]) => id === value) ? value : "custom";
   amount.value = budget.value === "custom" ? value : "";
@@ -36,7 +40,7 @@ function readConditions() {
   scope.value = pickerAccess();
 }
 readConditions();
-watch([() => pickerState.budget, () => pickerState.tool, pickerAccess], () => {
+watch([() => pickerState.budget, () => pickerState.tool, pickerAccess, currentWorkloadPreset], () => {
   // 后退时地址可能没有条件，保留刚刚提交的草稿。
   if (siteViewState.selection !== "top") readConditions();
 });
@@ -59,8 +63,9 @@ function recommend() {
     return;
   }
   navigateToSection("#match");
+  if (activity.value) setWorkloadPreset(activity.value);
   applyPickerPreset({ budget: value, ...accessValues(scope.value),
-    tool: tool.value, billing: "M", priority: "quota" });
+    tool: tool.value, billing: "M", priority: "fit" });
 }
 const shortcuts = [
   ["#free","先试免费","看看哪些能免费用","M12 8C3 -2 1 8 7 8h10c6 0 4-10-5 0ZM3 8h18v5H3zM5 13v8h14v-8m-7-5v13"],
@@ -73,8 +78,9 @@ const shortcuts = [
   <div class="landscape">
     <div class="hero-inner">
       <h1>选个适合你的 <span>AI 编程套餐</span></h1>
-      <p class="hero-intro">选好预算和工具，看看哪档月付方案适合你。</p>
+      <p class="hero-intro">选个接近你的用法，看看值不值得包月。</p>
       <form class="finder" aria-label="快速选套餐" @submit.prevent="recommend">
+        <WorkloadChoice id="startUsage" :value="activity" @choose="activity = $event" />
         <div class="start-field">
           <label :for="budget === 'custom' ? 'startAmount' : 'startBudget'">月预算</label>
           <div v-if="budget === 'custom'" class="start-amount">

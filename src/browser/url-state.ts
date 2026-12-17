@@ -110,7 +110,7 @@ export const URL_VALID = {
     tool: new Set<string>(toolOptions.map(([id]) => id)),
     task: new Set(["hard", "both", "daily"]),
     billing: new Set(["M", "A", "Y"]),
-    priority: new Set(["quota", "ability", "price"]),
+    priority: new Set(["quota", "ability", "price", "fit"]),
     mainland: new Set(["all", "usable"]),
     proto: new Set<string>(ROUTE_PROTOCOLS.map(([id]) => id)),
     pcat: new Set(["all", "official", "tool", "cloud"]),
