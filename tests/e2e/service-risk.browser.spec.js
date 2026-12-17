@@ -153,8 +153,12 @@ test("无脚本直达风险档案仍可使用五个主导航入口", async ({ br
     const nav = page.getByRole("navigation", { name: "主要内容" });
     await expect(nav.getByRole("link")).toHaveCount(5);
     expect(await nav.locator("a").evaluateAll(links => links.map(a => new URL(a.getAttribute("href") || "", document.baseURI).hash)))
-      .toEqual(["#quick", "#s1", "#calculator", "#benchmarks", "#dynamics"]);
+      .toEqual(["#top", "#s1", "#calculator", "#benchmarks", "#dynamics"]);
     await expect(page.locator("#themeBtn")).toBeHidden();
+    await nav.getByRole("link", { name: "怎么选" }).click();
+    await expect(page).toHaveURL(/\/#top$/);
+    await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
+    await page.goto(archive);
     await nav.getByRole("link", { name: "模型评测" }).click();
     await expect(page).toHaveURL(/\/#benchmarks$/);
   } finally {

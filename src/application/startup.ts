@@ -1,7 +1,7 @@
 import { nextTick } from 'vue';
 import { cmpState, siteViewState } from '../state/app';
 import { chartHooks } from '../browser/charts/host';
-import { byId, qsa } from '../browser/dom';
+import { byId } from '../browser/dom';
 import { focusTableControl, isCmpModalOpen } from '../browser/interaction';
 import { debugModeEnabled, startSection, syncUrl } from '../browser/url-state';
 import { boot } from './boot';
@@ -99,8 +99,6 @@ export function startApplication() {
             if (location.hash === initialHash) navigateToSection(initialHash, false, false, true);
         });
     }
-    /* Vue 已挂载并恢复当前条件；清除默认预渲染标记，让带参数链接显示当前结果。 */
-    qsa("[data-prerendered]").forEach((el) => el.removeAttribute("data-prerendered"));
     document.documentElement.classList.remove("has-query", "js-pending", "quick-entry");
     window.codingPlanReady = true;
 }

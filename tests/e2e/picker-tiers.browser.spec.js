@@ -104,6 +104,7 @@ for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height:900 });
     await page.goto("/?budget=any&region=cn&tool=claude&task=hard&proto=deepswe-v1-1");
     const main = page.locator("#quickGrid > .quick-card").first();
+    await expect(page.locator("#pickerBudget")).toBeVisible();
     await expect(main.locator(".qc-plan")).toContainText("GLM Coding V3 Max");
     const own = page.locator('#quickGrid > .quick-card:has([data-plan-id="plan-0004"])');
     await expect(own.locator(".qc-title-label")).toContainText("工具原生官方");

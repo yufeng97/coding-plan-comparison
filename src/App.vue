@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* 整页骨架：五大核心视角（怎么选 / 价格与额度 / 用量算账 / 模型评测 / 动态与关注）+ 页脚资料视图（贡献 / 来源）。
  * 保留原有全部章节 ID 与 ARIA，历史分享链接与旧锚点均可自动定位到对应视图与子标签。 */
-import { provide } from 'vue';
+import { onBeforeMount, provide } from 'vue';
 import { siteViewState, type ExploreTabId, type NewsTabId } from './state/app';
 import { dataRevision } from './state/maintenance';
 import { rankPaymentLabel } from './state/rank';
@@ -35,6 +35,10 @@ const Contribution = asyncPanel('纠错表单', () => import('./sections/contrib
 
 const props = defineProps<{ prerender?: boolean; initialSections?: Partial<Record<DeferredSectionName, InitialSection | undefined>> }>();
 provide('prerender', !!props.prerender);
+
+// 快照输入已在 main.ts 捕获。替换 DOM 前解除快照的隐藏规则，避免 WebKit 将
+// 预渲染页面的 visibility:hidden 继承到新挂载的选购控件。
+onBeforeMount(() => document.getElementById("app")?.removeAttribute("data-prerendered"));
 
 const exploreTabs: readonly [ExploreTabId, string][] = [
   ['s1', '个人月付全景'],

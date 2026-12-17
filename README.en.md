@@ -31,11 +31,11 @@ These documents are in Chinese.
 
 ## Data coverage
 
-The plan picker opens with monthly budget and service region. Expand 「更多条件」 (More filters) to choose a tool, change billing, or apply a preset. The collapsed summary shows the active tool and billing cycle. Budget and region appear side by side on desktop and stack on mobile.
+Choose a monthly budget, a coding tool and a service region on the home page. Select 「查看推荐」 (View recommendations) to see the first payment, renewal cost and restrictions for one plan. Expand alternatives to compare them, or open the calculator to estimate costs using your own workload.
 
-Recommendation cards show monthly price, included models, the lower bound of the reference quota and public benchmark results. The benchmark selector above the cards defaults to CursorBench 4.1 and also offers DeepSWE v1.1.
+「更多筛选」 (More filters) opens the full picker. You can change the billing cycle, prioritize price, quota or benchmark results, and compare the same model's metered API costs. Existing `#quick` links open this view directly.
 
-The recommendation rules are under 「推荐规则与口径」 (rules and definitions). Each card shows the first payment, a short renewal note, the reasons and the actions at the top. The 12-month cost scenarios, benchmarks and tier table are in the expandable details. The exact GLM, GPT Sol, Luna and Astra versions follow each tier's own model list. For Cursor, the card states the total cost of the metered pool for complex models separately.
+The recommendation rules are under 「推荐依据与口径说明」 (rules and definitions). Each card shows the first payment, a short renewal note, the reasons and the actions at the top. The 12-month cost scenarios, benchmarks and tier table are in the expandable details. The exact GLM, GPT Sol, Luna and Astra versions follow each tier's own model list. For Cursor, the card states the total cost of the metered pool for complex models separately.
 
 「动态与关注」 (Updates & watchlist) splits into 「每日精选与官方动态」 (Curated & official updates) and 「我的关注与核查看板」 (Watchlist & verification), showing recent news and watched plan changes first, with verification statistics and public JSON downloads further down. Alongside the five public leaderboards, 「模型评测」 (Model benchmarks) also presents vendor-published model reports grouped by publisher.
 
