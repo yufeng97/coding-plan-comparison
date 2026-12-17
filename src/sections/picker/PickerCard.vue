@@ -10,7 +10,6 @@ import { dataRevision } from "@state/maintenance";
 import { pickerState } from "@state/app";
 import { currentPickerRoutes, pickerDefault, pickerPaymentQuote, priceLine } from "@state/picker";
 import MoneyText from "../../components/MoneyText.vue";
-import { fitVerdict } from "@app/calculator";
 import { setPicker } from "@app/picker";
 import { showPlanDetails } from "@app/plan-details";
 import WatchButton from "../../components/WatchButton.vue";
@@ -21,7 +20,6 @@ import { internationalNotice, paymentSummary, tierRole as cardTierRole, tierRows
 const props = defineProps<{ model: PickerCardModel; compact?: boolean }>();
 const plan = computed(() => props.model.plan);
 const primary = computed(() => pickerDefault.value?.plan.id === plan.value.id);
-const verdict = computed(() => primary.value ? fitVerdict() : "");
 const primaryLabel = computed(() => {
   const fit = currentPickerRoutes().fit;
   return !fit ? "首选" : fit.count ? "订阅候选" : "仅供参考";
@@ -61,7 +59,7 @@ function showDetails(event: MouseEvent) {
             <path d="m10 1 2.8 5.7 6.3.9-4.6 4.5 1.1 6.2-5.6-3-5.6 3 1.1-6.2L.9 7.6l6.3-.9Z" />
           </svg>{{ primaryLabel }}
         </strong>
-        <strong v-else-if="model.reference">仅供参考</strong>{{ verdict || model.title }}
+        <strong v-else-if="model.reference">仅供参考</strong>{{ model.title }}
         <span v-for="extra in model.extraBadges" :key="extra" class="qc-extra-badge">{{ extra }}</span>
       </span>
       <WatchButton :plan="plan" class="qc-watch" />

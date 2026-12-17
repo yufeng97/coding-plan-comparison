@@ -13,7 +13,10 @@ test("用法切换、旗舰偏好、摘要、计算器、前进后退共用一�
   const card = page.locator("#quickGrid > .quick-card.is-primary");
   const advice = page.getByRole("complementary", { name: "用量分析" });
   await expect(advice).toContainText("预计 2M");
-  await expect(card).toContainText("先试免费档");
+  await expect(page.locator(".fit-lead")).toContainText("先试免费档");
+  await page.locator(".fit-lead").getByRole("button").click();
+  await expect(page.locator("#planDetailsModal")).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.goBack();
   await expect(page.getByRole("radio", { name: /偶尔用/ })).toBeChecked();
   await page.goForward();

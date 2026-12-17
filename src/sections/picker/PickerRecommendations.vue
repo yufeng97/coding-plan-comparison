@@ -93,6 +93,7 @@ watch(view, async () => {
   </div>
   <p v-else-if="pickerState.priority === 'fit' && pickerState.budget === '0'" class="chart-note">免费档只核对工具和免费推理权益，实际用量上限需另查。</p>
   <p v-if="view.fit && calcState.model" class="chart-note">沿用已选报价 {{ calcState.model.replace("|"," · ") }}，只按这个型号核对首选。<a href="#calculator">更换型号</a></p>
+  <FitAdvice v-if="guided && view.fit?.row" :fit="view.fit" headline />
   <div id="quickGrid" ref="grid" class="quick-grid" :data-card-count="view.cards.length + 1" @focusin="rememberFocus">
     <div v-if="view.empty" class="picker-empty">{{ view.empty }}
       <p v-if="view.fit"><button type="button" class="linkish" @click="setPicker('priority','price')">只按价格看可选套餐</button></p>

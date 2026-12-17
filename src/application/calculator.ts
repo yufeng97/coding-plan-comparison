@@ -6,7 +6,7 @@ import { pickerState, calcState, calcUiState } from '../state/app';
 import { updateAppState } from '../browser/url-state';
 import { matchesTool } from '../domain/picker/profile';
 import { matchesApiRegion } from '../domain/picker/routes';
-import { currentPickerRoutes, pickerDefault, matchesPickerRegion, pickerPaymentQuote } from '../state/picker';
+import { pickerDefault, matchesPickerRegion, pickerPaymentQuote } from '../state/picker';
 import { byId } from '../browser/dom';
 import { navigateToSection } from './navigation';
 
@@ -70,15 +70,6 @@ export function workloadComparison(state: WorkloadState = effectiveWorkload()) {
     return { ...cost, model: primary.modelLabel, source: api,
         monthlyM: result.monthlyM, basis: `输入 ${state.input}% · ${cache}`,
         usage: calcUiState.usage === "input" ? "当前用量" : "示例用量" };
-}
-
-export function fitVerdict() {
-    const fit = currentPickerRoutes().fit;
-    if (!fit?.count) return "";
-    if (fit.free) return "偶尔用，先试免费档";
-    const bill = workloadComparison();
-    if (!bill || !("api" in bill)) return "按用量选";
-    return bill.title;
 }
 
 export function openWorkloadCalculator() {

@@ -37,7 +37,7 @@ export async function copyPickerSummary() {
         if (pickerState.task === "hard") lines.push("只看旗舰型号");
         if (result.fit.alternative) lines.push(result.fit.alternative);
         if (result.fit.tradeoff) lines.push(result.fit.tradeoff);
-        if (result.fit.free) lines.push("可以先试免费档：" + planTitle(result.fit.free) + "，额度需核实。");
+        if (result.fit.free) lines.push("可以先试免费档：" + planTitle(result.fit.free) + " · " + (resolvedField(result.fit.free, "quota") || "额度未公布"));
         if (!primary) lines.push(result.fit.reason);
     } else if (!primary) lines.push("当前条件没有匹配的套餐。");
     for (const route of result.routes) {

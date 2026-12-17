@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { resolvedField } from "@generated/catalog";
 import { setPicker } from "@app/picker";
 import { calcState, pickerState } from "@state/app";
 import { planTitle } from "@domain/core";
@@ -9,27 +10,44 @@ import type { FitDecision } from "@domain/picker/fit";
 import { workloadComparison } from "@app/calculator";
 import { showPlanDetails } from "@app/plan-details";
 
-const props = defineProps<{ fit: FitDecision }>();
+const props = defineProps<{ fit: FitDecision; headline?: boolean }>();
 const row = computed(() => props.fit.row);
 const comparison = computed(() => workloadComparison());
 const bill = computed(() => comparison.value && "api" in comparison.value ? comparison.value : null);
 </script>
 
 <template>
-  <aside v-if="row" class="fit-advice" aria-label="用量分析">
+  <div v-if="headline" class="fit-lead" role="status">
+    <template v-if="fit.free">
+      <strong>偶尔用，先试免费档</strong>
+      <button type="button" class="linkish" @click="showPlanDetails(fit.free.id, $event.currentTarget as HTMLElement)">{{ planTitle(fit.free) }} ↗</button>
+      <p>{{ resolvedField(fit.free, "quota") || "免费额度未公布" }}</p>
+    </template>
+    <template v-else-if="!fit.count">
+      <strong>先别急着订阅</strong>
+      <p>没有找到能确认够用的套餐。下面这档的参考额度最高，也可能需要加购。</p>
+    </template>
+    <template v-else-if="bill">
+      <strong>{{ bill.title }}</strong>
+      <p>同型号按量约 {{ fmtCalcCNY(bill.api) }}/月，订阅月均约 {{ fmtCalcCNY(bill.subscription) }}。需支持自备 API 密钥，工具费另计。</p>
+    </template>
+    <template v-else>
+      <strong>有 {{ fit.count }} 档预计够用</strong>
+      <p>无法比较同型号按量费用，先看这些套餐中月均价最低的一档。</p>
+    </template>
+  </div>
+  <aside v-else-if="row" class="fit-advice" aria-label="用量分析">
     <h3>{{ fit.count ? "这档够用吗？" : "先别急着订阅" }}</h3>
     <div class="fit-meter">
       <span>预计 {{ fmtTok(fit.monthlyM) }}</span><span>参考下限 {{ fmtTok(row.c.moLow) }}</span>
     </div>
     <progress :max="row.c.moLow" :value="fit.monthlyM" aria-label="预计用量占月额度参考下限的比例" />
     <p>1M 为一百万 tokens，额度置信度{{ row.conf }}。集中使用仍可能触发限流。</p>
-    <h3>{{ fit.free ? "免费从哪开始？" : "换成按量付费呢？" }}</h3>
-    <p v-if="fit.free">偶尔用可以先试
-      <button type="button" class="linkish" @click="showPlanDetails(fit.free.id, $event.currentTarget as HTMLElement)">{{ planTitle(fit.free) }}</button>，免费额度用完再考虑付费。
-    </p>
+    <h3>什么时候值得订阅？</h3>
     <template v-if="bill">
       <b v-if="fit.free || !fit.count">{{ bill.title }}</b>
-      <p>同型号 API 约 {{ fmtCalcCNY(bill.api) }}/月，未计工具和附加费。先确认工具能否接入。{{ bill.noCache }}</p>
+      <p v-if="fit.free || !fit.count">同型号 API 约 {{ fmtCalcCNY(bill.api) }}/月，未计工具和附加费。</p>
+      <p>{{ bill.crossover }}{{ bill.noCache }}</p>
     </template>
     <p v-else-if="comparison && 'unavailable' in comparison">{{ comparison.unavailable }}</p>
     <details>
@@ -51,6 +69,17 @@ const bill = computed(() => comparison.value && "api" in comparison.value ? comp
 </template>
 
 <style>
+.fit-lead {
+  margin: 0 0 16px; padding: 16px 22px; border-radius: var(--radius-l);
+  background: var(--brand-soft); color: var(--text); font-size: 14px; overflow-wrap: anywhere;
+}
+.fit-lead strong { font-size: clamp(18px, 1.7vw, 23px); color: var(--accent); margin-right: 14px; }
+.fit-lead p { margin: 4px 0 0; }
+.fit-lead button { text-align: left; }
+@media (max-width: 600px) {
+  .fit-lead { font-size: 13px; padding: 12px 16px; margin-bottom: 12px; }
+  .fit-lead strong { display: block; margin: 0 0 3px; }
+}
 .fit-advice {
   background: var(--panel-2); color: var(--muted); padding: 18px 20px;
   border-radius: var(--radius); font-size: 14px; line-height: 1.65;
