@@ -25,7 +25,7 @@ export const personalState = reactive<PersonalState>({ cat: "all", region: "all"
 
 export const rankState = reactive<RankState>({ tier: "flagship", scope: "all", vendor: "all", fromPicker: false });
 
-export const pickerState = reactive<PickerState>({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: DEFAULT_PROTOCOL_ID });
+export const pickerState = reactive<PickerState>({ routine: "", reserve: "auto", budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: DEFAULT_PROTOCOL_ID });
 
 export const tableState = reactive<TableState>({ search: "", cat: "all", region: "all", vendor: "all", sortKey: "priceM", sortDir: 1, fromPicker: false, extra: false });
 

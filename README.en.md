@@ -31,7 +31,7 @@ These documents are in Chinese.
 
 ## Data coverage
 
-Choose a typical workload, monthly budget, coding tool and service region on the home page. The default daily workload is an editable example. The picker compares individual model allowances and looks for the lowest monthly price that meets the estimate. Select 「查看推荐」 (View recommendations) to see the first payment, renewal cost and restrictions for one plan. Expand alternatives to compare them, or open the calculator to estimate costs using your own workload.
+Answer a short series of questions about your AI workflow, tasks, time and usage limits, or skip to budget, tool and service region. The estimate is editable. If you frequently exhaust a monthly allowance, the picker tries to leave 25% headroom within budget. You can switch that off. The picker compares individual model allowances and looks for the lowest monthly price that meets the estimate. Select 「查看推荐」 (View recommendations) to see the first payment, renewal cost and restrictions for one plan. Expand alternatives to compare them, or open the calculator to estimate costs using your own workload.
 
 「更多筛选」 (More filters) opens the full picker. You can change the billing cycle, match a workload or prioritize price, quota or benchmark results, and compare the same model's metered API costs. Existing `#quick` links open this view directly.
 

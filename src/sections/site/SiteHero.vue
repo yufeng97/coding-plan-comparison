@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import { ref, nextTick, watch } from "vue";
-import WorkloadChoice from "../picker/WorkloadChoice.vue";
-import { currentWorkloadPreset, setWorkloadPreset } from "@app/calculator";
+import { onMounted, ref, watch } from "vue";
+import { asyncPanel } from "../../components/async-panel";
+import RoutineQuestion from "./RoutineQuestion.vue";
+import { firstQuestion } from "@domain/picker/first-question";
 import { pickerState, serviceUiState, siteViewState } from "@state/app";
 import { restorePreset } from "@app/service-actions";
-import { accessValues, applyPickerPreset, pickerAccess } from "@app/picker";
-import { navigateToSection } from "@app/navigation";
-import { toolGroups } from "@domain/picker/tools";
-import { validBudget } from "@domain/picker/purchase";
-import { budgets, accesses } from "../picker/choices";
 import { META, RATE_USD_CNY, PRICE_CHECKS } from '@generated/catalog';
 import SiteStats from './SiteStats.vue';
 import { chinaCalendarDay } from '@domain/table-format';
@@ -24,49 +20,15 @@ function search(event: Event) {
 const today = chinaCalendarDay();
 const latestNews = __NEWS_PREVIEWS__.find(item => item.date <= today);
 
-// 草稿留在首页，返回修改时仍能看见上一次提交的需求。
-const activity = ref(currentWorkloadPreset());
-const budget = ref("");
-const amount = ref("");
-const entry = ref<HTMLInputElement>();
-const tool = ref(pickerState.tool);
-const scope = ref(pickerAccess());
-function readConditions() {
-  activity.value = currentWorkloadPreset();
-  const value = pickerState.budget;
-  budget.value = budgets.some(([id]) => id === value) ? value : "custom";
-  amount.value = budget.value === "custom" ? value : "";
-  tool.value = pickerState.tool;
-  scope.value = pickerAccess();
+const UsageInterview = asyncPanel("选购问答", () => import("./UsageInterview.vue"));
+const start = ref<number | null>(null);
+function resume() {
+  if (siteViewState.selection === "top" && (pickerState.routine || pickerState.priority === "fit" || history.state?.interview))
+    start.value = -1;
 }
-readConditions();
-watch([() => pickerState.budget, () => pickerState.tool, pickerAccess, currentWorkloadPreset], () => {
-  // 后退时地址可能没有条件，保留刚刚提交的草稿。
-  if (siteViewState.selection !== "top") readConditions();
-});
-async function editBudget() {
-  if (budget.value === "custom") {
-    await nextTick();
-    entry.value?.focus();
-  }
-}
-async function resetBudget() {
-  budget.value = "200";
-  await nextTick();
-  document.getElementById("startBudget")?.focus();
-}
-function recommend() {
-  const value = budget.value === "custom" ? amount.value.trim().replace(/^0+(?=\d)/, "") : budget.value;
-  if (!validBudget(value) || (budget.value === "custom" && value === "any")) {
-    entry.value?.setCustomValidity("请输入 0 至 999999 的整数，填 0 查看免费套餐");
-    entry.value?.reportValidity();
-    return;
-  }
-  navigateToSection("#match");
-  if (activity.value) setWorkloadPreset(activity.value);
-  applyPickerPreset({ budget: value, ...accessValues(scope.value),
-    tool: tool.value, billing: "M", priority: "fit" });
-}
+watch(() => siteViewState.selection, resume);
+onMounted(resume);
+
 const shortcuts = [
   ["#free","先试免费","看看哪些能免费用","M12 8C3 -2 1 8 7 8h10c6 0 4-10-5 0ZM3 8h18v5H3zM5 13v8h14v-8m-7-5v13"],
   ["#table","对比价格","并排看各档实付","M4 20V9h6v11H4Zm10 0V4h6v16h-6Z"],
@@ -78,36 +40,9 @@ const shortcuts = [
   <div class="landscape">
     <div class="hero-inner">
       <h1>选个适合你的 <span>AI 编程套餐</span></h1>
-      <p class="hero-intro">选个接近你的用法，看看值不值得包月。</p>
-      <form class="finder" aria-label="快速选套餐" @submit.prevent="recommend">
-        <WorkloadChoice id="startUsage" :value="activity" @choose="activity = $event" />
-        <div class="start-field">
-          <label :for="budget === 'custom' ? 'startAmount' : 'startBudget'">月预算</label>
-          <div v-if="budget === 'custom'" class="start-amount">
-            <input id="startAmount" v-model="amount" ref="entry" autocomplete="off" placeholder="元 / 月" inputmode="numeric" @input="entry?.setCustomValidity('')" />
-            <button type="button" class="linkish" @click="resetBudget">重选</button>
-          </div>
-          <select v-else id="startBudget" v-model="budget" @change="editBudget">
-            <option v-for="[id, label] in budgets" :key="id" :value="id" :selected="id === budget">{{ label }}</option>
-            <option value="custom">自填金额…</option>
-          </select>
-        </div>
-        <div class="start-field">
-          <label for="startTool">编程工具</label>
-          <select id="startTool" v-model="tool">
-            <option value="any">不限工具</option>
-            <optgroup v-for="group in toolGroups" :key="group.label" :label="group.label">
-              <option v-for="item in group.tools" :key="item.id" :value="item.id">{{ item.name }}</option>
-            </optgroup>
-            <option value="own">自家工具</option>
-          </select>
-        </div>
-        <div class="start-field">
-          <label for="startRegion">服务范围</label>
-          <select id="startRegion" v-model="scope"><option v-for="[id, label] in accesses" :key="id" :value="id">{{ label }}</option></select>
-        </div>
-        <button type="submit" class="find-plans">查看推荐 <span aria-hidden="true">→</span></button>
-      </form>
+      <p class="hero-intro">聊聊你平时怎么用 AI，看看值不值得包月。</p>
+      <RoutineQuestion v-if="start === null" :question="firstQuestion" :step="0" :total="5" @choose="start = $event" />
+      <UsageInterview v-else :start="start" />
     </div>
   </div>
   <div class="home-paths">

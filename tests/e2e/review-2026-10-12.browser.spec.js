@@ -196,8 +196,8 @@ test("脚本接管前：预渲染控件暂不响应点按，渠道参数不隐�
   await expect(page.locator("#app[data-prerendered]")).toBeAttached();
   await expect(html).toHaveClass(/js-pending/);
   await expect(html).not.toHaveClass(/has-query/);
-  await expect(page.locator("#startTool")).toBeVisible();
-  expect(await page.locator(".find-plans").evaluate((button) => getComputedStyle(button).pointerEvents)).toBe("none");
+  await expect(page.locator("#answer2")).toBeVisible();
+  expect(await page.locator("#answer2").evaluate((button) => getComputedStyle(button).pointerEvents)).toBe("none");
   await page.locator("#heroDetails > summary").click();
   await expect(page.locator("#heroDetails")).toHaveAttribute("open", "");
   const lookup = page.getByRole("searchbox", { name: "搜索套餐、工具或模型" });
@@ -210,7 +210,7 @@ test("脚本接管前：预渲染控件暂不响应点按，渠道参数不隐�
   await expect(page.locator("#heroDetails")).toHaveAttribute("open", "");
   await expect(lookup).toHaveValue("GLM 5.3");
   await expect(lookup).toBeFocused();
-  expect(await page.locator(".find-plans").evaluate((button) => getComputedStyle(button).pointerEvents)).not.toBe("none");
+  expect(await page.locator("#answer2").evaluate((button) => getComputedStyle(button).pointerEvents)).not.toBe("none");
 });
 
 test("带页面状态参数的链接在接管前隐藏默认正文，接管后按链接条件显示", async ({ page }) => {

@@ -70,6 +70,7 @@ test("手机首屏从需求进入主推荐和高级筛选，无需下载图表�
   const charts = [];
   page.on("request", (request) => { if (/\/libs\/echarts[-\w]*\.js/.test(request.url())) charts.push(request.url()); });
   await page.goto("/", { waitUntil:"networkidle" });
+  await page.getByRole("button", { name: "直接选预算和工具" }).click();
   await page.getByRole("button", { name: "查看推荐" }).click();
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
   await page.getByRole("link", { name: "更多筛选" }).click();
@@ -98,6 +99,7 @@ test("页面脚本（含主数据）加载失败可见提示，重试可恢复�
   await page.locator("#reloadPageBtn").click();
   // 预渲染本身就有推荐卡，必须确认重试后应用已启动。
   await page.waitForFunction(() => window["codingPlanReady"] === true);
+  await page.getByRole("button", { name: "直接选预算和工具" }).click();
   await page.getByRole("button", { name: "查看推荐" }).click();
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
   await expect(page.locator("#loadFailure")).not.toBeVisible();
@@ -118,6 +120,7 @@ test("图表加载失败保留文字数据，重试只重新加载图表", async
   await expect(page.locator("#chartPower canvas")).toHaveCount(1);
   await expect(page.locator("#chartApi .render-error, #chartPower .render-error")).toHaveCount(0);
   await page.locator('.primary-nav [data-site-view="compare"]').click();
+  await page.getByRole("button", { name: "直接选预算和工具" }).click();
   await page.getByRole("button", { name: "查看推荐" }).click();
   await expect(page.locator("#quickGrid > .quick-card").first()).toBeVisible();
 });

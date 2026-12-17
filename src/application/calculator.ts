@@ -42,6 +42,8 @@ export function currentWorkloadPreset() {
 export function setWorkloadPreset(id: string) {
     updateAppState(() => {
         calcUiState.usage = "example";
+        pickerState.routine = "";
+        pickerState.reserve = "auto";
         calcUiState.feedback = "";
         Object.assign(calcState, COST_PRESETS[id]);
     });
@@ -69,7 +71,7 @@ export function workloadComparison(state: WorkloadState = effectiveWorkload()) {
         `缓存命中 ${state.cache}%${result.cacheBasis === "custom" ? "（自填价）" : ""}`;
     return { ...cost, model: primary.modelLabel, source: api,
         monthlyM: result.monthlyM, basis: `输入 ${state.input}% · ${cache}`,
-        usage: calcUiState.usage === "input" ? "当前用量" : "示例用量" };
+        usage: calcUiState.usage === "input" ? "当前用量" : pickerState.routine ? "问答粗估" : "示例用量" };
 }
 
 export function openWorkloadCalculator() {

@@ -14,6 +14,8 @@ for (const width of [375, 1440]) {
     });
     await page.goto("/");
     await waitForApp(page);
+    await expect(page.getByRole("heading", { name: "平时怎么用 AI 写代码？" })).toBeVisible();
+    await page.getByRole("button", { name: "直接选预算和工具" }).click();
     const chooser = page.getByRole("form", { name: "快速选套餐" });
     await expect(chooser).toBeInViewport({ ratio: 1 });
     await expect(chooser.getByRole("combobox")).toHaveCount(3);
@@ -69,6 +71,7 @@ test("首页可直达免费入口，指定工具无匹配时可以重新选择",
   await page.getByRole("link", { name: /先试免费/ }).click();
   await expect(page.locator("#free")).toBeVisible();
   await page.goBack();
+  await page.getByRole("button", { name: "直接选预算和工具" }).click();
   await page.locator("#startBudget").selectOption("0");
   await page.locator("#startTool").selectOption("cursor");
   await page.getByRole("button", { name: "查看推荐" }).click();
@@ -93,7 +96,7 @@ test("等于默认预算的旧链接刷新后仍在高级选购，已存条件�
   await expect(page.locator("#pickerBudget")).toHaveValue("100");
   await expect(page.locator("#quick")).toBeFocused();
   await page.goBack();
-  await expect(page.locator("#startBudget")).toBeVisible();
+  await expect(page.locator("#routineTitle")).toBeVisible();
   await page.goForward();
   await expect(page.locator("#pickerBudget")).toHaveValue("100");
 });

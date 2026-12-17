@@ -15,7 +15,7 @@ import { roleDisplayName, tokenEvidenceText } from './text';
 import { cheaperTiersFor, nextTierFor, taskRole, upgradeText } from './tiers';
 
 /** 「帮我选」的选购条件：预算、地区、工具、任务、付款方式、排序偏好与公开评测协议（取值经 URL 白名单校验）。 */
-export interface PickerCriteria { budget: string; region: string; tool: string; task: string; billing: string; priority: string; mainland?: string; protocol?: string; }
+export interface PickerCriteria { routine?: string; reserve?: string; budget: string; region: string; tool: string; task: string; billing: string; priority: string; mainland?: string; protocol?: string; }
 
 const UPGRADE_CEILINGS: Record<string, number> = { "0": 100, "100": 200, "200": 500, "500": 1000 };
 

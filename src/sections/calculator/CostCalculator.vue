@@ -132,7 +132,7 @@ function chooseScenario(id: string) {
   updateAppState(() => { if (!calcUiState.usage) calcUiState.usage = "example"; Object.assign(state, values); Object.assign(draft, values); });
 }
 function scenarioActive(id: string) { const scenario = COST_SCENARIOS[id]; return state.scenario === id && draft.input === scenario.input && draft.cache === scenario.cache; }
-function reset() { calcUiState.feedback = ""; usageText.value = ""; updateAppState(() => { calcUiState.usage = ""; Object.assign(state, APP_DEFAULTS.calc); syncDraft(); }); }
+function reset() { calcUiState.feedback = ""; usageText.value = ""; updateAppState(() => { calcUiState.usage = ""; pickerState.routine = ""; pickerState.reserve = "auto"; Object.assign(state, APP_DEFAULTS.calc); syncDraft(); }); }
 function applyUsage(usage: UsageSummary, single = false) {
   const snapshot = single && statement.value !== "sample" ? statement.value : null;
   const days = snapshot ? String(snapshot.days) : state.days;
@@ -258,7 +258,7 @@ async function importFile(event: Event) {
     <p id="costSummaryLive" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ liveSummary }}</p>
     <div id="costResult" class="cost-result">
       <section v-if="!prerender && advice" class="usage-decision" aria-labelledby="usageDecisionTitle">
-        <h3 id="usageDecisionTitle">{{ calcUiState.usage === "example" ? "按示例用量选套餐" : "按当前用量选套餐" }}</h3>
+        <h3 id="usageDecisionTitle">{{ calcUiState.usage === "example" ? (pickerState.routine ? "按问答估算选套餐" : "按示例用量选套餐") : "按当前用量选套餐" }}</h3>
         <p id="usageDecision" role="status">{{ advice }}</p>
           <button v-if="validBudget(draft.budget) && !['mixed', 'unknown'].includes(calcUiState.usage)" class="chip" type="button" @click="findPlan">用这份用量选套餐 →</button>
         <button v-if="selected && (calcUiState.usage === 'unknown' || calcUiState.usage === 'mixed')" type="button" class="chip" @click="input('model', draft.model)">按当前模型试算全部用量</button>

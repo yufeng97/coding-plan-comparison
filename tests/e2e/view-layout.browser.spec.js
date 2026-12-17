@@ -104,6 +104,7 @@ test("375px 首页提交后无需滚动即可读到推荐档位、实付与选�
   await waitForApp(page);
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("#quick")).toBeHidden();
+  await page.getByRole("button", { name: "直接选预算和工具" }).click();
   const submit = page.getByRole("button", { name: "查看推荐" });
   await expect(submit).toBeInViewport({ ratio: 1 });
   await submit.click();

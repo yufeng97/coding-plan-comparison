@@ -11,35 +11,46 @@
 }
 html[data-theme="dark"] .landscape { background: linear-gradient(#101c37, #263968 40%, #784967); }
 html[data-theme="dark"] .landscape::before { filter: brightness(.54) saturate(1.42) hue-rotate(14deg); }
-.hero-inner { text-align: center; padding: clamp(72px, 6vw, 116px) 24px clamp(142px, 12vw, 200px); }
+.hero-inner { text-align: center; padding: clamp(32px, 4vw, 72px) 24px clamp(107px, 11vw, 175px); }
 .hero h1 { font-weight: 800; font-size: clamp(38px, 4vw, 68px); letter-spacing: -.04em; line-height: 1.25; }
 .hero h1 span { color: var(--brand-button); white-space: nowrap; }
-.hero-intro { font-size: clamp(16px, 1.26vw, 20px); margin: 16px auto 38px; color: var(--muted); }
+.hero-intro { font-size: clamp(16px, 1.26vw, 20px); margin: 12px auto 26px; color: var(--muted); }
 html[data-theme="dark"] .hero-intro { color: var(--text); }
-.finder {
-  display: grid; grid-template-columns: .94fr 1fr 1.18fr auto; align-items: center; text-align: left;
-  max-width: 930px; margin: auto; padding: 16px;
+.interview {
+  max-width: 700px; margin: auto; padding: 26px 32px 10px;
   background: var(--panel); border-radius: 24px; box-shadow: 0 16px 44px #19365a24, 0 3px 8px #19365a0d;
 }
-.start-field { min-width: 0; padding: 0 22px; }
-.start-field + .start-field { border-left: 1px solid var(--line); }
-.start-field label { display: block; color: var(--muted); font-size: 14px; }
-.start-field select, .start-field input {
-  width: 100%; background: transparent; border: none; border-radius: 5px;
-  font: 700 17px/1.4 var(--sans); color: var(--ink); min-height: 34px;
+.interview-step { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.interview-step span { margin-right: 8px; }
+.interview-step i { width: 23px; height: 5px; border-radius: 4px; background: var(--line); }
+.interview-step i.done { background: var(--brand-button); }
+.interview h2 { font-size: 24px; line-height: 1.4; margin: 10px auto 20px; outline: none; }
+.answers { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.answers button {
+  display: flex; gap: 16px; align-items: center; padding: 14px 18px; border: 1px solid var(--line-strong);
+  background: var(--panel); border-radius: 15px; font: 14px/1.5 var(--sans); color: var(--muted); cursor: pointer; text-align: left;
 }
-.start-field select { cursor: pointer; margin-left: -4px; }
-.start-field:hover select { color: var(--accent); }
-.start-field option, .start-field optgroup { background: var(--panel); color: var(--ink); font-size: 15px; }
-.start-amount { display: flex; align-items: center; gap: 12px; }
-.start-amount input { min-width: 0; }
-.start-amount button { flex-shrink: 0; }
-.find-plans {
-  background: var(--brand-button); color: var(--on-brand-button); border: none; border-radius: 15px;
-  padding: 0 30px; height: 64px; font: 700 18px var(--sans); cursor: pointer;
+.answers button::after { content: "›"; margin-left: auto; font-size: 20px; color: var(--faint); }
+@media (min-width: 861px) {
+  .answers:has(:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+  .answers:has(:nth-child(3):last-child) button { min-height: 140px; text-align: center; justify-content: center; }
+  .answers:has(:nth-child(3):last-child) button::after { display: none; }
 }
-.find-plans span { margin-left: 8px; }
-.find-plans:hover { background: var(--brand-button-hover); }
+.answers strong { display: block; color: var(--ink); font-size: 17px; }
+.answers svg {
+  flex: none; width: 44px; height: 44px; padding: 10px; stroke: currentColor; fill: none; stroke-width: 1.75;
+  stroke-linejoin: round; stroke-linecap: round; border-radius: 13px; background: var(--brand-soft); color: var(--accent);
+}
+.answers button:first-child svg { color: var(--cat-cloud); background: var(--cat-cloud-soft); }
+.answers button:last-child svg { color: var(--cat-tool); background: var(--cat-tool-soft); }
+.answers [aria-pressed=true], .answers button:focus-visible { border-color: var(--accent); background: var(--brand-soft); }
+@media (hover:hover) {
+  .answers button:hover { border-color: var(--accent); background: var(--brand-soft); }
+}
+.question-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.question-actions :is(button,a) { background: none; border: none; cursor: pointer; padding: 12px 0; color: var(--muted); font: 14px/1.5 var(--sans); text-decoration: none; }
+.question-actions :last-child { color: var(--accent); }
+.question-actions :hover { text-decoration: underline; }
 .home-paths { margin: 0 auto; width: min(930px, 92%); padding: 36px 0 15px; }
 .home-paths > button { display: block; margin: 0 auto 20px; }
 .home-paths nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
@@ -69,23 +80,21 @@ html[data-theme="dark"] .hero-intro { color: var(--text); }
 .hero-details summary { cursor: pointer; margin: auto; color: var(--muted); font-size: 13px; width: fit-content; min-height: 32px; }
 .hero-meta { margin-top: 14px; color: var(--muted); font-size: 14px; }
 @media (max-width: 940px) {
-  .start-field { padding: 0 12px; }
-  .start-field select { font-size: 16px; }
-  .find-plans { padding: 0 18px; }
   .home-paths nav { gap: 6px; }
   .home-paths nav a { gap: 10px; }
 }
 @media (max-width: 860px) {
-  .hero-inner { padding: 40px 18px 90px; }
-  .hero h1 { font-size: clamp(27px, 7.6vw, 38px); }
-  .hero-intro { display: block; font-size: 14px; margin: 10px auto 26px; max-width: 24em; text-wrap: balance; }
+  .hero-inner { padding: 28px 14px 85px; }
+  .hero h1 { font-size: clamp(22px, 7.1vw, 38px); }
+  .hero-intro { display: block; font-size: 14px; margin: 8px auto 18px; max-width: 24em; text-wrap: balance; }
   .landscape::before { background-size: max(100%, 680px) 65%; }
-  .finder { display: flex; flex-direction: column; align-items: stretch; border-radius: 20px; padding: 6px 16px 16px; max-width: 440px; }
-  .start-field { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; gap: 10px; }
-  .start-field + .start-field { border: 0; border-top: 1px solid var(--line); }
-  .start-field label { flex-shrink: 0; }
-  .start-field select, .start-field input { min-width: 0; min-height: 44px; text-align: right; text-align-last: right; font-size: 16px; }
-  .find-plans { margin-top: 9px; height: 50px; font-size: 17px; border-radius: 12px; }
+  .interview { padding: 18px 16px 4px; max-width: 510px; border-radius: 20px; }
+  .interview h2 { font-size: 20px; margin: 8px auto 16px; text-wrap: balance; }
+  .answers { grid-template-columns: 1fr; gap: 8px; }
+  .answers button { padding: 9px 14px; font-size: 13px; gap: 12px; }
+  .answers strong { font-size: 16px; }
+  .answers svg { width: 40px; height: 40px; padding: 8px; }
+  .question-actions :is(button,a) { font-size: 13px; }
   .home-paths { padding-top: 16px; }
   .home-paths nav a { flex-direction: column; padding: 12px 0; font-size: 0; }
   .home-paths nav svg { width: 44px; height: 44px; padding: 11px; border-radius: 14px; }
@@ -95,26 +104,5 @@ html[data-theme="dark"] .hero-intro { color: var(--text); }
   .hero-news-pill time { font-size: 12px; }
 }
 
-.usage-choice {
-  grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; text-align: center;
-  border-radius: 14px; background: var(--panel-2); padding: 4px; gap: 4px; flex-wrap: wrap;
-}
-.finder .usage-choice { margin-bottom: 16px; }
-.usage-choice label { position: relative; flex: 1; padding: 9px 0; border-radius: 11px; cursor: pointer; }
-.usage-choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.usage-choice b, .usage-choice small { display: block; color: var(--ink); }
-.usage-choice small { color: var(--muted); font-size: 13px; }
-.usage-choice label:has(:checked) { background: var(--panel); box-shadow: inset 0 0 0 2px var(--accent); }
-.usage-choice label:has(:checked) b, .usage-choice label:hover b { color: var(--accent); }
-.usage-choice label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .fit-settings { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; margin: 12px 0 18px; }
-.fit-settings .usage-choice { flex: 1 1 420px; }
 .fit-settings > label { font-size: 14px; cursor: pointer; }
-@media (max-width: 860px) {
-  .usage-choice b { font-size: 14px; }
-  .usage-choice small { font-size: 12px; }
-  .finder .usage-choice { margin: 6px -6px; }
-}
-@media (max-width: 365px) {
-  .usage-choice small { display: none; }
-}

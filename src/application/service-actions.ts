@@ -33,6 +33,12 @@ export async function copyPickerSummary() {
     const url = currentResultsUrl(query, location.hash === "#match" ? "#match" : "#quick");
     const result = currentPickerRoutes(), primary = pickerDefault.value;
     const lines = [`Coding Plan 比价中心 · 推荐摘要（数据版本 ${META.updated}）`, `条件：${pickerScopeText()} · ${result.protocolName} · ${PICKER_PRIORITY_LABELS[pickerState.priority]}`];
+    if (result.fit && pickerState.routine) {
+        const { routineNotes } = await import("../domain/picker/routine-questions");
+        const notes = routineNotes(pickerState.routine, calcUiState.usage !== "example", result.fit);
+        lines.push(notes.profile, notes.basis);
+        if (notes.tip) lines.push(notes.tip);
+    }
     if (result.fit) {
         if (pickerState.task === "hard") lines.push("只看旗舰型号");
         if (result.fit.alternative) lines.push(result.fit.alternative);

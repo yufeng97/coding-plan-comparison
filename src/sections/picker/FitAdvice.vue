@@ -19,7 +19,7 @@ const bill = computed(() => comparison.value && "api" in comparison.value ? comp
 <template>
   <div v-if="headline" class="fit-lead" role="status">
     <template v-if="fit.free">
-      <strong>偶尔用，先试免费档</strong>
+      <strong>先试免费档，再决定是否订阅</strong>
       <button type="button" class="linkish" @click="showPlanDetails(fit.free.id, $event.currentTarget as HTMLElement)">{{ planTitle(fit.free) }} ↗</button>
       <p>{{ resolvedField(fit.free, "quota") || "免费额度未公布" }}</p>
     </template>

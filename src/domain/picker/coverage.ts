@@ -28,6 +28,7 @@ export type UsageMix = Pick<WorkloadState, "input" | "cache"> & Partial<Pick<Wor
 export function collectCoverageRows(
     monthlyM: number, state: UsageMix, mode: "confirmed" | "reference",
     quoteFor: (p: Plan) => PaymentQuote | undefined, model?: string, flagshipOnly = false, preferLargest = false,
+    billableM = monthlyM,
 ): UsageCoverageRow[] {
     const isBaseline = Number(state.input) === 80 && Number(state.cache) === 95;
     const byPlan = new Map<string, Omit<UsageCoverageRow, "apiMonthlyCNY" | "breakEvenM">>();
@@ -67,6 +68,6 @@ export function collectCoverageRows(
     }
     return [...byPlan.values()].map((row) => {
         const apiPerM = metricApiCNYPerM(row.m, row.p, state);
-        return { ...row, apiMonthlyCNY: apiPerM == null ? null : apiPerM * monthlyM, breakEvenM: apiPerM == null ? null : row.quote.monthlyCNY / apiPerM };
+        return { ...row, apiMonthlyCNY: apiPerM == null ? null : apiPerM * billableM, breakEvenM: apiPerM == null ? null : row.quote.monthlyCNY / apiPerM };
     }).sort((a, b) => a.quote.monthlyCNY - b.quote.monthlyCNY || b.c.moLow - a.c.moLow);
 }

@@ -1,3 +1,4 @@
+import { validRoutine } from "../domain/picker/routine";
 import { validBudget } from "../domain/picker/purchase";
 import { SERVICE_RISKS, findPlanReference } from '../generated/catalog';
 import { toolOptions } from '../domain/picker/tools';
@@ -52,6 +53,8 @@ export const URL_KEYS: Record<string, () => string> = {
     region: () => pickerState.region,
     tool: () => pickerState.tool,
     task: () => pickerState.task,
+    routine: () => pickerState.routine,
+    reserve: () => pickerState.reserve,
     billing: () => pickerState.billing,
     priority: () => pickerState.priority,
     mainland: () => pickerState.mainland || "all",
@@ -163,6 +166,11 @@ export function applyUrlState(search: string = location.search) {
     };
     const budget = p.get("budget");
     if (budget && validBudget(budget)) pickerState.budget = budget;
+    const routine = p.get("routine");
+    if (routine && validRoutine(routine)) {
+        pickerState.routine = routine;
+        if (p.get("reserve") === "off") pickerState.reserve = "off";
+    }
     pick("region", URL_VALID.region, pickerState, "region");
     pick("tool", URL_VALID.tool, pickerState, "tool");
     pick("task", URL_VALID.task, pickerState, "task");

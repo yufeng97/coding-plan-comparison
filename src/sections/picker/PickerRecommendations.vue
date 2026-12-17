@@ -4,7 +4,7 @@ import { dataRevision } from "@state/maintenance";
 import { APP_DEFAULTS, calcState, CMP_MAX, cmpState, pickerState, siteViewState, tableState } from "@state/app";
 import { pickerScopeText, setPicker } from "@app/picker";
 import { focusTableControl } from "@browser/interaction";
-import { openWorkloadCalculator, currentWorkloadPreset, setWorkloadPreset, resumeWorkloadCalculator } from "@app/calculator";
+import { openWorkloadCalculator, resumeWorkloadCalculator } from "@app/calculator";
 import { navigateToSection } from "@app/navigation";
 import { copyPickerSummary } from "@app/service-actions";
 import { updateAppState } from "@browser/url-state";
@@ -13,7 +13,7 @@ import { planTitle } from "@domain/core";
 import { priceLine } from "@state/picker";
 import PickerResultActions from "./PickerResultActions.vue";
 import PickerCard from "./PickerCard.vue";
-import WorkloadChoice from "./WorkloadChoice.vue";
+
 import { asyncPanel } from "../../components/async-panel";
 import PickerApiRouteCard from "./PickerApiRouteCard.vue";
 import PickerTierGuide from "./PickerTierGuide.vue";
@@ -21,6 +21,7 @@ import ServiceActions from "./ServiceActions.vue";
 import { pickerRouteView } from "./picker-view";
 
 /* 选购条件在 pickerRouteView 内读取、自动收集依赖；评测摘要随 dataRevision.benchmark 更新。 */
+const RoutineSummary = asyncPanel("用量依据", () => import("./RoutineSummary.vue"));
 const FitAdvice = asyncPanel("用量分析", () => import("./FitAdvice.vue"));
 const view = computed(() => {
   void dataRevision.benchmark;
@@ -88,7 +89,7 @@ watch(view, async () => {
   </div>
 
   <div v-if="guided && pickerState.priority === 'fit' && pickerState.budget !== '0'" class="fit-settings">
-    <WorkloadChoice id="matchUsage" :value="currentWorkloadPreset()" @choose="setWorkloadPreset" />
+    <RoutineSummary :fit="view.fit" />
     <label><input type="checkbox" :checked="pickerState.task === 'hard'" @change="setPicker('task', pickerState.task === 'hard' ? 'both' : 'hard')"> 首选只考虑旗舰型号</label>
   </div>
   <p v-else-if="pickerState.priority === 'fit' && pickerState.budget === '0'" class="chart-note">免费档只核对工具和免费推理权益，实际用量上限需另查。</p>
@@ -136,7 +137,7 @@ watch(view, async () => {
       <summary>推荐依据与口径说明</summary>
       <div class="picker-disclosure-body">
         <dl class="picker-rule-list">
-          <dt>按用量选</dt><dd>先按工具、地区和预算筛选，只比较有中高置信额度依据的单一型号。按月总量估算，选参考下限达到用量且月均价最低的一档。同价时优先旗舰型号。未达到时只展示参考，不保证高峰时可用。</dd>
+          <dt>按用量选</dt><dd>先按工具、地区和预算筛选，只比较有中高置信额度依据的单一型号。按月总量估算，选参考下限达到用量且月均价最低的一档。常用完月额度时，预算内优先多留 25% 用量。同价时优先旗舰型号。未达到时只展示参考，不保证高峰时可用。</dd>
           <dt>公开评测领先</dt><dd>比较所选评测协议已公布的成绩。</dd>
           <dt>公开额度最大</dt><dd>每档优先取有高或中置信证据的旗舰型号，再比较参考下限。不同型号的 token 数不代表相同的工作量。</dd>
           <dt>低价优先</dt><dd>比较所选付款方式的月均标价。试用、首购优惠和另计费用不抵扣月费。零预算请选择「免费」。</dd>

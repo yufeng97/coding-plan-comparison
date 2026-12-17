@@ -177,7 +177,7 @@ test("首页按标签延迟加载资料，历史返回和回首页保留视图�
     if (match) requests.push(match[1]);
   });
   await page.goto("/", { waitUntil:"networkidle" });
-  await expect(page.locator("#startBudget")).toBeVisible();
+  await expect(page.locator("#routineTitle")).toBeVisible();
   await expect(tab(page, "怎么选")).toHaveAttribute("aria-current", "page");
   expect(requests).toEqual([]);
   await expect(page.locator("#benchmarks")).toBeHidden();
@@ -201,7 +201,7 @@ test("首页按标签延迟加载资料，历史返回和回首页保留视图�
   await expect(page.locator("#publicBenchmarkBody tr").first()).toBeVisible();
   await expect(page.locator("#updates")).toBeHidden();
   await tab(page, "怎么选").click();
-  await expect(page.locator("#startBudget")).toBeVisible();
+  await expect(page.locator("#routineTitle")).toBeVisible();
   await expect(page.locator(".hero")).toBeVisible();
   await expect(page.locator("#benchmarks")).toBeHidden();
   expect(requests).toEqual(["benchmark", "maintenance"]);
@@ -232,7 +232,7 @@ for (const [kind, label] of [["benchmark", "模型评测"], ["maintenance", "动
     if (kind === "benchmark") await expect(page.locator("#publicBenchmarkBody tr").first()).toBeVisible();
     else await expect(page.locator("#maintenanceSummary")).not.toBeEmpty();
     await tab(page, "怎么选").click();
-    await expect(page.locator("#startBudget")).toBeVisible();
+    await expect(page.locator("#routineTitle")).toBeVisible();
     await expect(page.locator("#loadFailure")).toBeHidden();
   });
 }
