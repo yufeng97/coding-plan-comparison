@@ -85,7 +85,7 @@ test("同锚点popstate也恢复全部状态，push/replace不派发历史导航
   const events: string[] = [];
   window.addEventListener("popstate", (e) => events.push(e.type));
   window.addEventListener("hashchange", (e) => events.push(e.type));
-  const savedUrl = "?budget=500&region=intl&tool=codex&task=daily&pcat=tool&pregion=intl&pbilling=Y&pq=Cursor&plimit=all&rank=all&rscope=credits&q=Cursor&tcat=tool&tregion=intl&tsort=priceY:-1&mmodel=GPT-6.1+Sol&mver=V2&msort=twk:-1#table";
+  const savedUrl = "?budget=500&region=intl&tool=codex&task=daily&routine=v1233333&reserve=off&pcat=tool&pregion=intl&pbilling=Y&pq=Cursor&plimit=all&rank=all&rscope=credits&q=Cursor&tcat=tool&tregion=intl&tsort=priceY:-1&mmodel=GPT-6.1+Sol&mver=V2&msort=twk:-1#table";
   history.pushState({ fixture: "saved" }, "", savedUrl);
   history.pushState({ fixture: "default" }, "", location.pathname + "#table");
   history.replaceState({ fixture: "replaced" }, "", location.href);
@@ -95,7 +95,7 @@ test("同锚点popstate也恢复全部状态，push/replace不派发历史导航
   await page.settle();
   assert.equal((history.state as { fixture: string }).fixture, "saved");
   assert.equal(events.join(","), "popstate", "相同hash只产生popstate");
-  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "500", region: "intl", tool: "codex", task: "daily", billing: "M", priority: "quota", mainland: "all", protocol: "cursorbench-4-1" }));
+  assert.deepStrictEqual({ ...app.pickerState }, { routine: "v1233333", reserve: "off", budget: "500", region: "intl", tool: "codex", task: "daily", billing: "M", priority: "quota", mainland: "all", protocol: "cursorbench-4-1" });
   assert.equal(JSON.stringify(app.personalState), JSON.stringify({ cat: "tool", region: "intl", billing: "Y", q: "Cursor", limit: null, fromPicker: false }));
   assert.equal(JSON.stringify(app.rankState), JSON.stringify({ tier: "all", scope: "credits", vendor: "all", fromPicker: false }));
   assert.equal(JSON.stringify(app.tableState), JSON.stringify({ search: "Cursor", cat: "tool", region: "intl", vendor: "all", sortKey: "priceY", sortDir: -1, fromPicker: false, extra: false }));
@@ -110,7 +110,7 @@ test("同锚点popstate也恢复全部状态，push/replace不派发历史导航
   history.forward();
   await page.settle();
   assert.equal((history.state as { fixture: string }).fixture, "replaced");
-  assert.equal(JSON.stringify(app.pickerState), JSON.stringify({ budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: "cursorbench-4-1" }));
+  assert.deepStrictEqual({ ...app.pickerState }, { routine: "", reserve: "auto", budget: "200", region: "cn", tool: "any", task: "both", billing: "M", priority: "quota", mainland: "all", protocol: "cursorbench-4-1" });
   assert.equal(JSON.stringify(app.personalState), JSON.stringify({ cat: "all", region: "all", billing: "M", q: "", limit: 20, fromPicker: false }));
   assert.equal(app.rankState.tier + ":" + app.rankState.scope, "flagship:all");
   assert.equal(app.tableState.search + ":" + app.tableState.sortKey + ":" + app.tableState.sortDir, ":priceM:1");
