@@ -6,6 +6,8 @@
 
 ### 2026-12-17 · 第一次选购
 
+**复测记录**　`92a7d79` 和 `b077def` 均在 Windows 11、Node 24.12.0 上完整跑通验收。每轮 Chromium、Firefox、WebKit 各通过 232 项，无失败或跳过。第二轮更新了 Vite 开发依赖，首屏 HTML、JS、CSS 和按需图表的 Brotli 体积分别为 47.2、176.8、15.4 和 149.7 KiB。[第二轮 CI](https://github.com/yufeng97/coding-plan-comparison/actions/runs/49948489117) 的依赖检查及 Linux、Windows 作业均通过。其中 Windows Firefox 有一项重试，延迟加载样式表 1.25 秒复现了跨页读取背景色过早的问题。将断言改为等待实际颜色与预期相符后，同一慢加载路径通过，三种浏览器各重复十次均通过。
+
 上一版把默认推荐、额度与评测、价格操作和选购条件放在同一屏。用户刚到站时尚未说明需求，已经需要判断这些信息是否适用。新版让读者在[选购首页](../src/sections/site/SiteHero.vue)提交三个条件，进入[单档推荐](../src/sections/picker/PickerRecommendations.vue)后再决定是否比较、试算或记账。
 
 - 首页与推荐分别使用 `#top` 与 `#match`。原有 `#quick` 与只带筛选条件的链接保留完整选购面板。两种视图共用选购报价与默认套餐。首页提交按月付、额度优先，未提交的输入只作为草稿。无需脚本也能阅读预渲染的默认推荐、免费入口与价格表。

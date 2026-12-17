@@ -40,7 +40,10 @@ test("首页和专题共用靛蓝图标，浏览器顶栏随手动主题跨页�
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const metas = page.locator('meta[name="theme-color"]');
     await expect.poll(() => metas.evaluateAll(nodes => nodes.map(node => node.getAttribute("content")?.toLowerCase()))).toEqual([paper, paper]);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--paper").trim().toLowerCase())).toBe(paper);
+    // 跨页时内联脚本先恢复主题，外链样式表可能还没加载完。
+    await expect.poll(() => page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue("--paper").trim().toLowerCase()
+    )).toBe(paper);
     await expect(page.locator('link[rel="icon"]')).toHaveJSProperty("href", new URL("/img/favicon.svg", page.url()).href);
   };
   await page.goto("/");
