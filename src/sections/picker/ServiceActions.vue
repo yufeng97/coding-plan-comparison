@@ -18,7 +18,7 @@ function share() { void shareCurrentResults("Coding Plan 选购条件：" + pick
     <span class="preset-actions" role="group" aria-labelledby="presetActionsLabel">
       <span id="presetActionsLabel" class="preset-actions-label">常用条件</span>
       <button type="button" class="chip" id="savePresetBtn" aria-label="保存常用条件" @click="savePreset">保存</button>
-      <button type="button" class="chip" id="loadPresetBtn" aria-label="恢复常用条件" :disabled="!serviceUiState.presetSaved" @click="restorePreset">恢复</button>
+      <button type="button" class="chip" id="loadPresetBtn" aria-label="恢复常用条件" :disabled="!serviceUiState.presetSaved" @click="restorePreset()">恢复</button>
       <button type="button" class="chip" id="clearPresetBtn" aria-label="删除已保存条件" :disabled="!serviceUiState.presetSaved" @click="clearPreset">删除</button>
     </span>
   </div>

@@ -10,7 +10,7 @@ import { fmtTok } from '../domain/metrics';
 import { PICKER_PRIORITY_LABELS } from '../domain/picker/ability';
 import { pickerScopeText } from './picker';
 import { calculatorView, workloadComparison } from './calculator';
-import { restoreHistoryState } from './navigation';
+import { navigateToSection, restoreHistoryState } from './navigation';
 import { canNativeShare, copyTextToClipboard } from '../browser/interaction';
 
 /* 「帮我选」下方的操作栏（ServiceActions.vue）：复制方案链接与推荐摘要、在本机保存或恢复常用条件，提示写在 #serviceFeedback。 */
@@ -100,7 +100,7 @@ export function savePreset() {
     }
 }
 
-export function restorePreset() {
+export function restorePreset(fromHome = false) {
     const preset = readPreset();
     if (!preset) {
         syncPresetButtons();
@@ -108,11 +108,15 @@ export function restorePreset() {
         return;
     }
     const query = preset.query ? "?" + preset.query : "";
-    try {
-        pushQueryHistory(query);
+    // 从首页恢复时，由进入结果页的导航写入唯一一条历史记录。
+    if (!fromHome) {
+        try {
+            pushQueryHistory(query);
+        }
+        catch (err) { /* 地址栏不可写时仍在本页恢复条件。 */ }
     }
-    catch (err) { /* 地址栏不可写时仍在本页恢复条件。 */ }
     restoreHistoryState(query, false);
+    if (fromHome) navigateToSection("#quick");
     syncUrl();
     serviceFeedback("已恢复常用条件。");
 }

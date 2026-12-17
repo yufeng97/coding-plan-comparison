@@ -91,7 +91,11 @@ test("等于默认预算的旧链接刷新后仍在高级选购，已存条件�
   await page.goto("/");
   await page.getByRole("button", { name: /上次保存的条件/ }).click();
   await expect(page.locator("#pickerBudget")).toHaveValue("100");
-  await expect(page.locator("#quick")).toBeVisible();
+  await expect(page.locator("#quick")).toBeFocused();
+  await page.goBack();
+  await expect(page.locator("#startBudget")).toBeVisible();
+  await page.goForward();
+  await expect(page.locator("#pickerBudget")).toHaveValue("100");
 });
 
 test("从首选到记账沿用永久 ID，填写之前不会保存支出", async ({ page }) => {

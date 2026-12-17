@@ -40,10 +40,6 @@ watch([() => pickerState.budget, () => pickerState.tool, pickerAccess], () => {
   // 后退时地址可能没有条件，保留刚刚提交的草稿。
   if (siteViewState.selection !== "top") readConditions();
 });
-function loadSaved() {
-  navigateToSection("#quick");
-  restorePreset();
-}
 async function editBudget() {
   if (budget.value === "custom") {
     await nextTick();
@@ -95,7 +91,7 @@ const shortcuts = [
           <select id="startTool" v-model="tool">
             <option value="any">不限工具</option>
             <optgroup v-for="group in toolGroups" :key="group.label" :label="group.label">
-              <option v-for="item in group.tools" :key="item.id" :value="item.id">{{ item.label || item.name }}</option>
+              <option v-for="item in group.tools" :key="item.id" :value="item.id">{{ item.name }}</option>
             </optgroup>
             <option value="own">自家工具</option>
           </select>
@@ -109,7 +105,7 @@ const shortcuts = [
     </div>
   </div>
   <div class="home-paths">
-    <button v-if="serviceUiState.presetSaved" type="button" class="chip" @click="loadSaved">用上次保存的条件选套餐 →</button>
+    <button v-if="serviceUiState.presetSaved" type="button" class="chip" @click="restorePreset(true)">用上次保存的条件选套餐 →</button>
     <nav aria-label="常用任务">
       <a v-for="[href,title,description,icon] in shortcuts" :key="href" :href="href">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icon" /></svg>

@@ -31,7 +31,7 @@ html[data-theme="dark"] .hero-intro { color: var(--text); }
 .start-field select { cursor: pointer; margin-left: -4px; }
 .start-field:hover select { color: var(--accent); }
 .start-field option, .start-field optgroup { background: var(--panel); color: var(--ink); font-size: 15px; }
-.start-amount { display: flex; align-items: center; }
+.start-amount { display: flex; align-items: center; gap: 12px; }
 .start-amount input { min-width: 0; }
 .start-amount button { flex-shrink: 0; }
 .find-plans {
@@ -70,21 +70,21 @@ html[data-theme="dark"] .hero-intro { color: var(--text); }
 .hero-meta { margin-top: 14px; color: var(--muted); font-size: 14px; }
 @media (max-width: 940px) {
   .start-field { padding: 0 12px; }
+  .start-field select { font-size: 16px; }
   .find-plans { padding: 0 18px; }
   .home-paths nav { gap: 6px; }
   .home-paths nav a { gap: 10px; }
 }
-@media (max-width: 700px) {
+@media (max-width: 860px) {
   .hero-inner { padding: 40px 18px 90px; }
   .hero h1 { font-size: clamp(27px, 7.6vw, 38px); }
   .hero-intro { display: block; font-size: 14px; margin: 10px auto 26px; max-width: 24em; text-wrap: balance; }
-  .landscape::before { background-size: 178% 65%; }
+  .landscape::before { background-size: max(100%, 680px) 65%; }
   .finder { display: flex; flex-direction: column; align-items: stretch; border-radius: 20px; padding: 6px 16px 16px; max-width: 440px; }
   .start-field { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; gap: 10px; }
   .start-field + .start-field { border: 0; border-top: 1px solid var(--line); }
   .start-field label { flex-shrink: 0; }
   .start-field select, .start-field input { min-width: 0; min-height: 44px; text-align: right; text-align-last: right; font-size: 16px; }
-  .start-amount { gap: 12px; }
   .find-plans { margin-top: 9px; height: 50px; font-size: 17px; border-radius: 12px; }
   .home-paths { padding-top: 16px; }
   .home-paths nav a { flex-direction: column; padding: 12px 0; font-size: 0; }
