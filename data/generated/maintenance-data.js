@@ -7,8 +7,8 @@ var MAINTENANCE = {
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "1bee5f39d1e5a92f4a487a9c9f516d9d3cd44a074d705048cc42f8aff00ecbd9",
-    "history": "0cb5ed3987276c06a0a914d959035bf3d3ad37a61142fea9612bbecbbbfcccfa",
+    "data": "55172d5181c28ab7e6616b364a8b3418607a8fbe0b349f01f4b8cca52477cf7a",
+    "history": "8d47e15043b0c5c213368534cfd25dcef72d346cd8eb5a4ef2ed47bb8b59c636",
     "calendar": "fa275f619a3587eb45e861948956ce8185da732e62a93d360219c2f9844e7a7f"
   },
   "summary": {
@@ -5067,56 +5067,7 @@ var MAINTENANCE = {
   ],
   "changes": [
     {
-      "changeId": "change-110d6429466b7277bc7bdcff",
-      "id": "plan-0228",
-      "kind": "plan",
-      "vendor": "Kimchi",
-      "name": "Teams",
-      "checkedAt": "2026-12-18",
-      "sourceUrls": [
-        "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
-        "https://docs.kimchi.dev/docs/model-apis-pricing",
-        "https://kimchi.dev/pricing"
-      ],
-      "fields": [
-        "models",
-        "note"
-      ],
-      "before": {
-        "models": "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
-        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。席位月费未改。"
-      },
-      "after": {
-        "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。",
-        "note": "kimi-k3 和 minimax-m3 的公告退役时间为 2026-12-17 14:00 UTC。官网公开目录已移除两款旧型号，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。"
-      },
-      "plan": "Teams"
-    },
-    {
-      "changeId": "change-564e1a094b9343e92fac2fb2",
-      "id": "plan-0229",
-      "kind": "plan",
-      "vendor": "Kimchi",
-      "name": "Enterprise",
-      "checkedAt": "2026-12-18",
-      "sourceUrls": [
-        "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
-        "https://docs.kimchi.dev/docs/model-apis-pricing",
-        "https://kimchi.dev/pricing"
-      ],
-      "fields": [
-        "note"
-      ],
-      "before": {
-        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。Enterprise 仍为定制价。"
-      },
-      "after": {
-        "note": "kimi-k3 和 minimax-m3 的公告退役时间为 2026-12-17 14:00 UTC。官网公开目录已移除两款旧型号，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。 合同可用模型与自托管配置需向 Kimchi 确认。"
-      },
-      "plan": "Enterprise"
-    },
-    {
-      "changeId": "change-589f8f5b1d9f570d2bef3772",
+      "changeId": "change-005dab51285c654c32a0cb79",
       "id": "plan-0227",
       "kind": "plan",
       "vendor": "Kimchi",
@@ -5137,9 +5088,58 @@ var MAINTENANCE = {
       },
       "after": {
         "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。",
-        "note": "kimi-k3 和 minimax-m3 的公告退役时间为 2026-12-17 14:00 UTC。官网公开目录已移除两款旧型号，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。"
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。"
       },
       "plan": "Coder"
+    },
+    {
+      "changeId": "change-4222ed9a852bcc9a8d76500c",
+      "id": "plan-0228",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "checkedAt": "2026-12-18",
+      "sourceUrls": [
+        "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
+        "https://docs.kimchi.dev/docs/model-apis-pricing",
+        "https://kimchi.dev/pricing"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "托管价目表现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731、DeepSeek V4.1 Flash 1017、Kimi K3、Kimi K3.1 Pro、MiniMax M3、MiniMax M3.1 Flash、Muse Spark、Gemma 4 31B 与 Ergo 1.0。deepseek-v4.1-flash 已不在价目表。外部提供商的模型按其牌价另加转发费。",
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。席位月费未改。"
+      },
+      "after": {
+        "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。",
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。"
+      },
+      "plan": "Teams"
+    },
+    {
+      "changeId": "change-7f83a8fc1beccde021249b26",
+      "id": "plan-0229",
+      "kind": "plan",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-18",
+      "sourceUrls": [
+        "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
+        "https://docs.kimchi.dev/docs/model-apis-pricing",
+        "https://kimchi.dev/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-12-06 价目表已无 deepseek-v4.1-flash。kimi-k3 与 minimax-m3 仍写 2026-12-17 停服。新增 kimi-k3.1-pro 每百万 tokens 输入 $2.00、缓存 $0.20、输出 $10.00，minimax-m3.1-flash 为 $0.15 / $0.015 / $0.60，muse-spark-open-fp4 为 $1.25 / $0.15 / $4.25。此前已列型号与外部转发费 $0.20 / $0.02 / $0.30 未改。Enterprise 仍为定制价。"
+      },
+      "after": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。 合同可用模型与自托管配置需向 Kimchi 确认。"
+      },
+      "plan": "Enterprise"
     },
     {
       "changeId": "change-ad380fa2da68ab2d9579f0ec",
