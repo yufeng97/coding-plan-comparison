@@ -2,6 +2,113 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-17-opencode-2-6",
+      "date": "2026-12-17",
+      "title": "OpenCode 2.6 切换 Rune，2.6.1 修复迁移与启动",
+      "summary": "2.6.0 将桌面端和 Web 界面迁至 Rune，桌面应用由 Electron 切换为 Rust。当天发布的 2.6.1 恢复从 2.5.1 迁移时的 Web 标签页和设置，并修复 Windows 上的 WSL 启动。",
+      "category": "tool-update",
+      "vendor": "OpenCode",
+      "source": "OpenCode 官方发布记录",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
+      "evidenceUrls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.6.1",
+        "https://opencode.ai/changelog/v2.6.0"
+      ],
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "2026-12-17-qwen-code-0-30-5",
+      "date": "2026-12-17",
+      "title": "Qwen Code 0.30.5 为 Web Shell 增加 PR 文件差异与合并操作",
+      "summary": "Web Shell 可在应用内查看 PR 变更文件和 CI 状态，支持草稿、合并与自动合并。任务范围或做法不明确时，客户端可主动进入只读 Plan 模式，计划获批准后恢复之前的权限设置。",
+      "category": "tool-update",
+      "vendor": "Qwen Code",
+      "source": "Qwen Code 官方发布记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.5",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "2026-12-16-cline-replit-transition",
+      "date": "2026-12-16",
+      "title": "Cline 停售 Credits 和 ClinePass，订阅停止自动续费",
+      "summary": "Cline 加入 Replit 后，于 12 月 16 日关闭新购、自动续费、自动充值和新的 Cline Cloud 任务。已有 Credits、ClinePass 和 Teams 可用至 2027 年 1 月 15 日。开源客户端继续支持自备 API 密钥和本地模型，退款入口见迁移说明。",
+      "category": "deprecation",
+      "vendor": "Cline",
+      "source": "Cline 官方公告",
+      "url": "https://cline.bot/announcement",
+      "evidenceUrls": [
+        "https://docs.cline.bot/joining-replit",
+        "https://replit.com/news/replit-acquires-cline"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "2026-12-16-copilot-xcode-27-3-ga",
+      "date": "2026-12-16",
+      "title": "GitHub Copilot 在 Xcode 27.3 正式开放",
+      "summary": "Xcode 27.3 的原生 Coding Intelligence 集成进入正式版，覆盖所有 GitHub Copilot 套餐。用户可在 Xcode 设置的 Intelligence 页面添加 Copilot，无需安装测试版。此前的 Copilot for Xcode 扩展仍是独立入口。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+      "evidenceUrls": [
+        "https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence"
+      ],
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "2026-12-16-claude-code-2-1-349",
+      "date": "2026-12-16",
+      "title": "Claude Code 2.1.349 加入 MCP 服务器事件订阅",
+      "summary": "正式版客户端为 Pro、Max 和 Ultra 加入可主动启用的 MCP 服务器事件订阅测试功能，并在交互式终端提供内置 Claude Platform 文档搜索插件。该版本也修复了恢复会话中的执行问题。",
+      "category": "tool-update",
+      "vendor": "Anthropic",
+      "source": "Claude Code 官方发布记录",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+      "checkedAt": "2026-12-18",
+      "evidenceUrls": [
+        "https://code.claude.com/docs/en/mcp"
+      ]
+    },
+    {
+      "id": "2026-12-16-grok-build-enterprise-windows",
+      "date": "2026-12-16",
+      "title": "Grok Build 开放 Windows 云代理测试版",
+      "summary": "Grok Build 的 Windows 云代理为任务提供独立 Windows 虚拟机，支持在代码库中声明环境配置。企业更新还加入组织及团队权限管理与 Projects API，便于统一配置云端开发环境。",
+      "category": "tool-update",
+      "vendor": "xAI",
+      "source": "Grok 官方发布公告",
+      "url": "https://grok.com/news/grok-build-enterprise-updates",
+      "evidenceUrls": [
+        "https://docs.grok.com/build/agents-window/cloud-agent/windows",
+        "https://docs.grok.com/build/agents-window/enterprise/custom-roles"
+      ],
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "2026-12-16-replit-cloud-agents-code-review",
+      "date": "2026-12-16",
+      "title": "Replit Cloud Agents 为企业团队开放 GitHub PR 代码审查",
+      "summary": "Replit Enterprise 管理员可经 GitHub App 按仓库开启代码审查。云代理可以审查外部提交的 PR，并将发现的问题发布为行级评论。审查过程只读且没有网络访问。",
+      "category": "tool-update",
+      "vendor": "Replit",
+      "source": "Replit 官方博客",
+      "url": "https://replit.com/blog/cloud-agents-code-review",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "2026-12-16-copilot-app-mcp-apps-preview",
+      "date": "2026-12-16",
+      "title": "GitHub Copilot app 公开预览 MCP Apps",
+      "summary": "连接的 MCP 服务器可以在 Copilot app 内呈现可交互的结果，例如支持在对话中使用控件或在侧栏查看内容。功能仍处于公开预览。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+      "checkedAt": "2026-12-18"
+    },
+    {
       "id": "2026-12-16-copilot-cli-1-0-128",
       "date": "2026-12-16",
       "title": "Copilot CLI 1.0.128 支持 Agent Plugins 1.1",
@@ -248,6 +355,17 @@
       "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
       "checkedAt": "2026-12-15",
       "needsPricingFollowUp": false
+    },
+    {
+      "id": "2026-12-10-unreal-engine-5-9-coding-agents",
+      "date": "2026-12-10",
+      "title": "Unreal Engine 5.9 在编辑器中接入四款编程助手",
+      "summary": "Unreal Assistant 可在 Unreal Editor 内使用 Claude Code、Codex、Cursor 与 OpenCode。实验版 Unreal MCP 可随编辑器启动，跨重启保持会话，并向助手提供编辑器工具和场景上下文。",
+      "category": "tool-update",
+      "vendor": "Epic Games",
+      "source": "Unreal Engine 官方发布公告",
+      "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
+      "checkedAt": "2026-12-18"
     },
     {
       "id": "2026-12-10-copilot-programmatic-tool-calling",

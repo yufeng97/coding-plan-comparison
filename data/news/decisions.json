@@ -2,6 +2,196 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "5fb97db270d77f3ba66237ea2d51bad41a80deec9a48a888f2707f333a5d9d33",
+      "url": "https://github.com/voracompute/agent-token-traces",
+      "status": "rejected",
+      "reviewedAt": "2026-12-18",
+      "reason": "仓库说明确认这是 144 次编程代理运行的离线用量记录与查看器。属于样本与工具展示，没有厂商发布新模型或改变订阅权益。",
+      "contentHash": "3d3f617a05151d8d6be88a2282979a5770ea1400cc6fa4a99bb04524419f6b5b"
+    },
+    {
+      "id": "a5efe0e45e17764d8a9b89e69df1532f8a4b8802686eb99e89eec1ae028038aa",
+      "url": "https://docs.grok.com/x-subscription/pricing",
+      "status": "deferred",
+      "reviewedAt": "2026-12-18",
+      "reason": "官方 X Subscription 价格表与 Grok Build 权益页分别复核。现售档周额度共用，Premium 以上可用预付余额支付第三方模型，Plus 不含 Cloud Agents。旧订阅与原购买渠道续费需单查。页面没有这次变动的单独公告日。",
+      "contentHash": "52e1ed95279d2c3398a55ba3c8eab156ffda2abf58fe821522b59664e71e1597",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "status": "deferred",
+      "reviewedAt": "2026-12-18",
+      "reason": "方舟现行官方概览正文表确认 Flash 1214 文本入口含 Small、Medium、Large、Max，Small 仍排除旧 Kimi K3。限时与长期抵扣在独立表中，正式套餐已处理相同权益。旧 Kimi K3 未给明确退役日。",
+      "contentHash": "d7ba20453489a9b40e8c35ef13f123f44790e9b3e4cad1ec9010d6bbe499186a",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
+      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+      "status": "rejected",
+      "reviewedAt": "2026-12-18",
+      "reason": "官方表仍列 Plus 1,600M、Pro 8,000M、Max 20,000M 每月，季付与年付一次付款、逐月发放。Mini 停售，旧 Mini 与旧 Max 的资格按存量公告。独立加油包有效期 30 天。未发现需另立当日新闻的变化。",
+      "contentHash": "f3fe75fffbcb4bfa6810865f2eb21d7ce3df29b5abda40696c30d2cc270b5270",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "b3ad20d0c3eec8b28172a9ef90dcf111be5e61a144bad707985ec5ee2d70dbad",
+      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "复读官方 12 月 15 日日志，确认 1214 进入个人与团队 Token Plan，限时夜间五折。正文未写五折具体时段。使用同一条现有精选，更新候选哈希。",
+      "contentHash": "ffc7a1d26dec5d7a6f1718ef7d815cf8d621aa6bb3c8fbe995ed990238bf951e",
+      "curatedId": "2026-12-15-qianwen-token-plan-flash-1214",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
+      "url": "https://opencode.ai/docs/console/go/",
+      "status": "deferred",
+      "reviewedAt": "2026-12-18",
+      "reason": "官方 Go 模型接口把 deepseek-v4.1-flash 映射为 1214，并另列 1214 Fast。文档要求 1214 和 V4 Pro 选择 Global 区域；续费失败第 1、3、7 天重试。暂未核实各入口 Fast 资格及首次切换时间。",
+      "contentHash": "6e689ae53220162a7a9a98472ffcfb33e50aad3274ed1d26303dffb0b947f7df",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "d808f54e6d8f78467a8a8d21564b7cfe558de8db9ba0910e3241510fea13b65c",
+      "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
+      "status": "deferred",
+      "reviewedAt": "2026-12-18",
+      "reason": "Muse Code 订阅仍同时有五小时与每周上限，按月扣费，订阅默认 Contributor，可按设备或调用设置切换。Muse Ember 已有独立官方发布和精选。当前页的文本变化缺少新的编程事件日期。",
+      "contentHash": "172f4fdcefe545aeb68f173b606bfc230e2e78cebba03c838c7619b65599d973",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
+      "url": "https://openai.com/index/retell-ai",
+      "status": "rejected",
+      "reviewedAt": "2026-12-18",
+      "reason": "OpenAI 的 Retell 原文为语音客户案例。没有新的编程模型、编程工具或订阅调整。",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44"
+    },
+    {
+      "id": "022cf29c46f456957766295c527c734871043fec75edf35ca197bfd2c71b38f6",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "status": "deferred",
+      "reviewedAt": "2026-12-18",
+      "reason": "API 价目页列 Ember 1.1 与 1.0 为 Standard。Contributor 模式由订阅文档单独确认，旧 Contributor API 标识的移除已在正式记录。无独立新公告，未运行调用验证。",
+      "contentHash": "fb1430cae5db47242941ae025e4ae6431352b71b32af1c5ce75e55ba157b8d98",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "status": "deferred",
+      "reviewedAt": "2026-12-18",
+      "reason": "Kimchi 退役时点 12 月 17 日 14:00 UTC 已过，官方公开目录已无 kimi-k3 和 minimax-m3，替代型号均 ACTIVE。人读文档旧价目行仍可见。依据该次到期复核更新套餐，保留 deepseek-v4-flash-0731 退役日冲突。",
+      "contentHash": "92391a399d967555db4f5943e0067cf014d9a32f95a6c8f11508d904a216f0da",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "b861aab3bf10a6de75499671061f4e10426794ae1b8b9aec53b58a4719f19883",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "两个稳定版发布记录均为 12 月 17 日。2.6.0 迁移 Rune 桌面及 Web，2.6.1 修正 Web 标签页、设置迁移和 Windows WSL 启动。",
+      "contentHash": "5200c078acda625b6faec902e2f0fbbaf52af51677fe368f9f3d922f89fb5390",
+      "curatedId": "2026-12-17-opencode-2-6"
+    },
+    {
+      "id": "e693553e4e783f26a5a59c6133af275a3c6d7a14ec4e9e86651ea0896d6fa6db",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.1",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "两个稳定版发布记录均为 12 月 17 日。2.6.0 迁移 Rune 桌面及 Web，2.6.1 修正 Web 标签页、设置迁移和 Windows WSL 启动。",
+      "contentHash": "ed9253618b15d5a814d700f31b38e2c8282dedf9b655b6f1329c1d33e9c29ef2",
+      "curatedId": "2026-12-17-opencode-2-6"
+    },
+    {
+      "id": "163513722d5dd6ce15cda84f68b9d1d01b1713499d1eda90d353756c7b23c62e",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.5",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "官方仓库 QwenLM/qwen-code 的 v0.30.5 正式版于 12 月 17 日发布。版本说明确认 Web Shell PR 详情与合并，及主动进入只读计划模式。",
+      "contentHash": "447733240ab1b147d7309832349219f4a4193cb770f16f8a354f7836fae6becb",
+      "curatedId": "2026-12-17-qwen-code-0-30-5"
+    },
+    {
+      "id": "20cc5314e1929756b1f3c6a55f9704e4464d1e96ed7f9fbb7b2e89b1f89b1bf5",
+      "url": "https://cline.bot/announcement",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "Cline 官方 12 月 16 日公告与迁移说明确认关闭购买、续费、自动充值和新云任务，旧余额、ClinePass 和 Teams 可用至 2027 年 1 月 15 日。",
+      "contentHash": "38ff49a8b72d97acbaff6287c1d904ca20e3d4ca9f5e4667a39f355b162b4424",
+      "curatedId": "2026-12-16-cline-replit-transition",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "de3e6a33775a07f53e73ad5b563c371ded476fd698c6495953471ea0d5305069",
+      "url": "https://www.oschina.net/news/504370/cline-joining-replit",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "Cline 官方 12 月 16 日公告与迁移说明确认关闭购买、续费、自动充值和新云任务，旧余额、ClinePass 和 Teams 可用至 2027 年 1 月 15 日。",
+      "contentHash": "38dfb07fd99bc6e45bc9a336e8c082f3a067582e1aa0ccf51a848c311c58f393",
+      "curatedId": "2026-12-16-cline-replit-transition",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "0593a1cc366451255eb3e8f14d2b5a9e1ad4740c2d6dced30e2a243c772bd110",
+      "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "GitHub 官方文章标为 12 月 16 日，确认原生 Xcode 27.3 支持在所有 Copilot 套餐中正式可用。RSS 的 UTC 时间跨到 17 日。",
+      "contentHash": "0336e41a9c00ad999e236becf9340fbf60787e323b620d7d5421a74fae40a280",
+      "curatedId": "2026-12-16-copilot-xcode-27-3-ga"
+    },
+    {
+      "id": "a1e774bd9fee4b3c33515a10549ae1cbc865b745d64a1c9cf10e10c75b66fe6a",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "Anthropic 官方 v2.1.349 于 12 月 16 日正式发布，列明两项 MCP/文档功能的资格及事件订阅测试状态。",
+      "contentHash": "a2fe6a2a2623733f0dc630fd08d8a863daaeb1770bc59ff3cc48b577d2b3f3da",
+      "curatedId": "2026-12-16-claude-code-2-1-349"
+    },
+    {
+      "id": "894126f4b7e4f33c958b47eb03da6fb3dffadaea71c284c4c87910fa383cad7d",
+      "url": "https://grok.com/news/grok-build-enterprise-updates",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "xAI 的 Grok 官方公告日期为 12 月 16 日，Windows 云代理为测试版，权限管理与 Projects API 属企业管理功能。",
+      "contentHash": "1de14090812b2cafd70e8771678fe787c0cc18755e99a5a5bf3e90851451ffca",
+      "curatedId": "2026-12-16-grok-build-enterprise-windows"
+    },
+    {
+      "id": "8acfe34e797aeb6920dce778a74ecba4b729719583d219e90b8fe678562a3f9c",
+      "url": "https://replit.com/blog/cloud-agents-code-review",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "Replit 12 月 16 日原文确认 Enterprise 上架仓库级 GitHub PR 审查，并说明安装、启用、行级评论与只读限制。",
+      "contentHash": "5a57b3a25aa4a17fbc21d8a30a64d8dbac3466550a9f0f04e10a1b13ce7fe8f8",
+      "curatedId": "2026-12-16-replit-cloud-agents-code-review"
+    },
+    {
+      "id": "7e782466285d6271740bed345481f23445e942be37bf04f59905eeb0661294ff",
+      "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "GitHub 12 月 16 日官方日志确认 Copilot app 的 MCP Apps 公开预览，支持交互展示。",
+      "contentHash": "23754c677a7ae8618fbfbb14e106bf6c5e6da166eef64665bef9bc83a8e860b9",
+      "curatedId": "2026-12-16-copilot-app-mcp-apps-preview"
+    },
+    {
+      "id": "facdb5cbef6fd24cc0fb273e23e0fe279c21c38185c671aeefb3a2fc52f99df6",
+      "url": "https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available",
+      "status": "published",
+      "reviewedAt": "2026-12-18",
+      "reason": "Epic 12 月 10 日正式版公告确认四个编程代理可以通过 Unreal Assistant 使用，Unreal MCP 为实验功能。",
+      "contentHash": "a3d273af14e9039b05d5713d0a715035cd5d7ff84933207448209b9085094c81",
+      "curatedId": "2026-12-10-unreal-engine-5-9-coding-agents"
+    },
+    {
       "id": "b9b4762bd47b1ac48832d1375180f7c1937b27c311d440012771332f7792ef50",
       "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128",
       "status": "published",
@@ -403,14 +593,6 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
-      "url": "https://openai.com/index/retell-ai",
-      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "客户案例修订，不改变编程订阅的价格、额度或模型资格。"
-    },
-    {
       "id": "6a814e8212e2637904abe7f959967d16697ce09fdbb80fea955d3671946cd669",
       "url": "https://antigravity.google/docs/plans/",
       "contentHash": "978f714538ed71ba3f909ab56bc2fc366fd0034e9088d645682f4b7a8976aabd",
@@ -453,15 +635,6 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
-      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-      "contentHash": "e97fb6098df41c061d52c5b5eeefbed78721e7b5a669498038bb3947608d52db",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 打开概览，页脚最近更新时间为 2026-12-15 23:54:56，但没有逐条变更说明。1214 抵扣已有精选。正文把 kimi-k3 即将下线与 1M 上下文写在同一句，暂不当作已核实退役。",
-      "needsPricingFollowUp": true
-    },
-    {
       "id": "425d99d13e69bc3faff84a6361179ba1aedb39f7299e0c79c2e5feac714373cb",
       "url": "https://grok.com/pricing",
       "contentHash": "734ff89d4705fc4692ab894968a06d5693dfe598cddd10fead62d5b249409908",
@@ -490,25 +663,6 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "b3ad20d0c3eec8b28172a9ef90dcf111be5e61a144bad707985ec5ee2d70dbad",
-      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
-      "contentHash": "d3a994bb1df64f57fee92c03e74235445403cec3a7352717a763521e4e624cf0",
-      "status": "published",
-      "reviewedAt": "2026-12-16",
-      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
-      "curatedId": "2026-12-15-qianwen-token-plan-flash-1214",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
-      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "b85677a22f2a85f92bfacbaece9826f98b5784d3572955d4a74e9b6aa7a6784a",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 打开计费页，可见 Plus、Pro、Max 的月费与 Credit、高峰双倍扣减，以及 11 月 20 日前 Mini 和旧 Max 的存量规则。没有 12 月的新发布日期，价格交巡检。",
-      "needsPricingFollowUp": true
-    },
-    {
       "id": "02c949b5806b7a38512a8ff241252818b8ac5f219f406dab41461e21cc402fe5",
       "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
       "contentHash": "145c580d0c08ede6427577177bac7920745450ed66ee67b115b4c6be47a4bbb2",
@@ -517,14 +671,6 @@
       "reason": "已核对官方原文和发布日期。属于编程工具更新，公告没有改写价格或额度。",
       "curatedId": "2026-12-10-kimi-code-v17-v210",
       "needsPricingFollowUp": false
-    },
-    {
-      "id": "5fb97db270d77f3ba66237ea2d51bad41a80deec9a48a888f2707f333a5d9d33",
-      "url": "https://github.com/voracompute/agent-token-traces",
-      "contentHash": "d49726aab056061387ceb2005df999765329bdd9434f490acd0d096e123cd656",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
     },
     {
       "id": "0805868349d608d9c46dff0d5f2190d50dc5b80165312aa06b9b848fcb5a92f0",
@@ -586,14 +732,6 @@
       "id": "34d8fee9c3c98a3c1486804388f632e6eb9146571080fb505b99710e81b99ed8",
       "url": "https://www.oschina.net/news/504286",
       "contentHash": "5db5577bc01fa98481c7e45badb9ce6d84368e5cff3c304bb34d99799a3337ad",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
-    },
-    {
-      "id": "facdb5cbef6fd24cc0fb273e23e0fe279c21c38185c671aeefb3a2fc52f99df6",
-      "url": "https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available",
-      "contentHash": "a3d273af14e9039b05d5713d0a715035cd5d7ff84933207448209b9085094c81",
       "status": "rejected",
       "reviewedAt": "2026-12-16",
       "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
@@ -1299,42 +1437,6 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "d808f54e6d8f78467a8a8d21564b7cfe558de8db9ba0910e3241510fea13b65c",
-      "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
-      "contentHash": "6e5a0c428b178428a186a7b49c878e55d1376683810db1f2191770b3b025afb9",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 打开订阅页，仍列出四档 Muse Code 用量和贡献者模式，但没有可引用的新发布日期。不把页内额度写成已核实调价。",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "022cf29c46f456957766295c527c734871043fec75edf35ca197bfd2c71b38f6",
-      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "contentHash": "5f16398c8f3ec333bc887ee6749fedfae683bf5ced0d3bf7808c9fee34a1db45",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 复核模型定价页，只有文本哈希变化，没有可单独引用的发布日期。价格与限额交巡检。",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "a5efe0e45e17764d8a9b89e69df1532f8a4b8802686eb99e89eec1ae028038aa",
-      "url": "https://docs.grok.com/x-subscription/pricing",
-      "contentHash": "88018d9d04d018bcb5c2ed3cbfd48d00cc854b7bc28a31ce5dba46a18820def4",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 复核 X 订阅定价文档，只有文本哈希变化，没有可单独引用的发布日期。价格交巡检。",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
-      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "a27110e8cac19cc0b001ec9a0f662bf793078f4baddda41f9dfba2328d49e9dd",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 打开模型计费文档，写明 kimi-k3 与 minimax-m3 将于 2026-12-17 停止提供，并建议改用 kimi-k3.1-pro 与 minimax-m3.1-flash。页脚只有相对时间，没有可写入精选的发布日期。",
-      "needsPricingFollowUp": true
-    },
-    {
       "id": "b5af30060a74c89db44aa5766e9ee163bf381ef8d661e7647e7c57c587a0b8d6",
       "url": "https://docs.z.ai/devpack/overview.md",
       "contentHash": "18248160388e3c7e03a8a98301d8048ed71577222002c7f4cab7db00ddc397c0",
@@ -1359,15 +1461,6 @@
       "status": "deferred",
       "reviewedAt": "2026-12-16",
       "reason": "2026-12-16 打开套餐定价页，可见 Coder、Teams 与附加项价格，但没有发布日期。不把页内价格写成已核实调价。",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
-      "url": "https://opencode.ai/docs/console/go/",
-      "contentHash": "f0dfff48d531a033d34858dabb88e7ca8926a4a6c6fedaa4f917bc98f7d4ef7a",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 打开 Go 权益页，可见 Go、Go Plus 和 Go Teams 的月费说明，但没有新的发布日期。常规月费由每日数据更新核对，本页继续暂缓。",
       "needsPricingFollowUp": true
     },
     {
