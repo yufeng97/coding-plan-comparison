@@ -245,9 +245,14 @@ test("国家限定档默认不满足，印度明确满足；BYOK不计免费推�
   assert.equal(d.isPurchaseCountryAllowed(start, "in"), true);
   assert.equal(d.isPurchaseCountryAllowed(plan(d, "xAI", "X Subscription Premium"), undefined), true);
   assert.equal(d.hasIncludedModelQuota(plan(d, "Kilo Code", "Free（BYOK/零加价）")), false);
-  for (const [vendor, name] of [["Zed", "Free"], ["Cline", "开源版 + 按量充值"], ["Roo Code（Roomote）", "自托管（开源版）"]]) {
+  for (const [vendor, name] of [["Zed", "Free"], ["Roo Code（Roomote）", "自托管（开源版）"]]) {
     assert.equal(d.hasIncludedModelQuota(plan(d, vendor, name)), false, vendor);
   }
+  const cline = d.findPlanReference("plan-0117");
+  const legacyClinePass = d.findPlanReference("plan-0118");
+  assert.ok(cline && legacyClinePass);
+  assert.equal(d.hasIncludedModelQuota(cline), false);
+  assert.equal(d.isRetiredPlan(legacyClinePass), true);
   assert.equal(d.hasIncludedModelQuota(plan(d, "OpenAI", "ChatGPT Plus")), true);
   for (const id of ["plan-0016", "plan-0246"]) {
     assert.equal(d.findPlanReference(id)!.codingSurface, false);
