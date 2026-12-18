@@ -117,9 +117,9 @@
         "plan-0228",
         "plan-0229"
       ],
-      "reviewOn": "2026-12-23",
+      "reviewOn": "2027-01-12",
       "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "note": "官网文档与公开模型目录的停服日期有差异。届时以重新核实的官方证据确认是否从托管目录移除。"
+      "note": "官网文档已将退役日统一为 2027-01-11，公开目录 sunsetTime 为 11:00 UTC（北京时间 19:00）；于北京时间 1 月 12 日复核是否实际移除。"
     },
     {
       "id": "cline-credits-clinepass-20270115",
@@ -250,6 +250,34 @@
       "reviewOn": "2027-02-01",
       "source": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
       "note": "两档限时系数写至 2027-01-31 23:59:59。长期行系数 1.25 是否继续，到期后再核对，不提前改月价。"
+    },
+    {
+      "id": "copilot-kimi-k3-20261218",
+      "title": "复核 GitHub Copilot Kimi K3 退役",
+      "vendor": "GitHub Copilot",
+      "planIds": [
+        "plan-0091",
+        "plan-0092",
+        "plan-0093",
+        "plan-0094",
+        "plan-0095",
+        "plan-0233",
+        "plan-0234"
+      ],
+      "reviewOn": "2026-12-19",
+      "source": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+      "note": "公告将 Kimi K3 退役日调整为 2026-12-18；12 月 18 日美国上午的官方模型表仍列出旧型号。复核实际移除情况及入口，Kimi K3.1 Pro 单独核实。"
+    },
+    {
+      "id": "kilo-solar-mini-free-20261221",
+      "title": "复核 Kilo Gateway Solar Mini 4.5 免费活动",
+      "vendor": "Kilo Code",
+      "planIds": [
+        "plan-0124"
+      ],
+      "reviewOn": "2026-12-22",
+      "source": "https://blog.kilo.ai/p/solar-mini-45-is-free-in-kilo-for",
+      "note": "官方公告称指定免费版本可用至 2026-12-21。未写截止时区，核对是否仍在免费选择器和实际生效说明。"
     }
   ]
 }
