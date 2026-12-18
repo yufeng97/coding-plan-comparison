@@ -2,6 +2,25 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-18-google-gemini-helium-ga",
+      "date": "2026-12-18",
+      "title": "Google 正式发布 Gemini Helium，Antigravity 全档可用",
+      "summary": "正式版 API ID 为 gemini-helium，在 Gemini API 和 AI Studio 的免费与付费档开放，上下文 1M tokens，支持五档推理级别。Antigravity 全档可用，Free、AI Plus、普通 Pro 试用默认使用 Helium，该入口上限 512K；Hydrogen 仍可用。新模型面向聚焦代码修改、高频工具调用与并行子代理。API 价格与订阅额度分别核查。",
+      "category": "model-release",
+      "vendor": "Google",
+      "source": "Google 官方公告与 Gemini API 发行说明",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "evidenceUrls": [
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models/gemini-helium",
+        "https://antigravity.google/docs/models/",
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/docs/business/models/"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-19"
+    },
+    {
       "id": "2026-12-18-openai-gpt-live-12-codex-voice",
       "date": "2026-12-18",
       "title": "OpenAI 发布 GPT-Live-1.2 并更新 Codex 语音入口",

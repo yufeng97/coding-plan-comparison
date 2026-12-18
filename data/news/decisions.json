@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "d5f66f509930544b5d8f0171ff4f6709e88387e43446b19f1ded24840fa4d245",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "contentHash": "2c5524af701ad05dd7ed4b4f21e722b85f9f6caf143eec990d3b32378ee3919a",
+      "status": "published",
+      "reviewedAt": "2026-12-19",
+      "reason": "12 月 18 日官方公告首次发布，Gemini API 发行记录确认 gemini-helium 正式可用和免费/付费 API。Antigravity 官方模型、计划及商业矩阵分别确认全档开放、默认资格与 512K 上限。订阅与 API 配额及费率独立。",
+      "curatedId": "2026-12-18-google-gemini-helium-ga",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "bdf75a42684be4bb6e71cbd28df925a562e614372b5cf0a59374b626703bc7c5",
       "url": "https://grok.com/product/build/changelog",
       "status": "rejected",
