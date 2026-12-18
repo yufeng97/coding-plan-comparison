@@ -1,0 +1,737 @@
+{
+  "sources": [
+    {
+      "id": "mistral-5-vibe-release-20261219",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "checkedAt": "2026-12-19",
+      "evidence": "12 月 17 日首发公告称 Mistral 5 Nano 和 Flash 预览版面向所有 Vibe 付费用户开放，并提供开放权重与 API。Free 与 Education 未被该句单独列出。"
+    },
+    {
+      "id": "mistral-5-api-versions-20261219",
+      "url": "https://docs.mistral.ai/fr/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+      "checkedAt": "2026-12-19",
+      "evidence": "发行说明标为 Public Preview，Mistral 5 Nano 的 API 标识为 mistral-5-nano / mistral-5-0-nano，Mistral 5 Flash 为 mistral-5-flash / mistral-5-0-flash。API 单价单列。"
+    },
+    {
+      "id": "mistral-vibe-plan-scope-20261219",
+      "url": "https://mistral.ai/pricing/",
+      "checkedAt": "2026-12-19",
+      "evidence": "Vibe 免费、Pro、Team 三档可区分；Pro 提供全天 CLI/IDE/Web 编码访问，Team 提供协作工作区与更高限制。模型公告针对付费用户。"
+    },
+    {
+      "id": "kilo-anonymous-docs-20261219",
+      "url": "https://kilo.ai/docs/gateway/models-and-providers",
+      "checkedAt": "2026-12-19",
+      "evidence": "免费模型可供登录用户与匿名用户访问，匿名按每 IP 每小时 100 次请求限流。Auto Free 模型选择随可用模型变化。"
+    },
+    {
+      "id": "kilo-solar-promo-20261219",
+      "url": "https://blog.kilo.ai/p/solar-mini-45-is-free-in-kilo-for",
+      "checkedAt": "2026-12-19",
+      "evidence": "12 月 14 日公告，Kilo Desktop、VS Code、JetBrains、CLI 的 Kilo Gateway 提供 Solar Mini 4.5 免费版本至 12 月 21 日。需选择所注明免费版本，未写截止时区。"
+    },
+    {
+      "id": "kilo-anonymous-auth-20261219",
+      "url": "https://kilo.ai/docs/gateway/authentication",
+      "checkedAt": "2026-12-19",
+      "evidence": "当前 Gateway 鉴权页确认登录与匿名免费入口，匿名每个 IP 每小时 100 次请求。"
+    },
+    {
+      "id": "kilo-anonymous-rate-20261219",
+      "url": "https://kilo.ai/docs/getting-started/rate-limits-and-costs",
+      "checkedAt": "2026-12-19",
+      "evidence": "当前限流与成本文档明确匿名免费模型每 IP 每小时 100 次请求。"
+    },
+    {
+      "id": "kimchi-catalog-docs-20261219",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "checkedAt": "2026-12-19",
+      "evidence": "当前价格与模型文档已移除 kimi-k3 和 minimax-m3 旧行，并写明 deepseek-v4-flash-0731 于 2027-01-11 退役。"
+    },
+    {
+      "id": "kimchi-catalog-machine-20261219",
+      "url": "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
+      "checkedAt": "2026-12-19",
+      "evidence": "公开目录 generateTime 2026-12-18T16:33:00Z，旧两型号已移除，替代型号 ACTIVE；deepseek-v4-flash-0731 状态 DEPRECATED、sunsetTime 2027-01-11T11:00:00Z。"
+    },
+    {
+      "id": "ark-coding-plan-kimi-k3-retirement-20261219",
+      "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-deprecation?lang=zh",
+      "checkedAt": "2026-12-19",
+      "evidence": "个人 Coding Plan 下线公告明确 kimi-k3 于北京时间 2026-11-25 14:00 下线，推荐 kimi-k3.1-pro。"
+    },
+    {
+      "id": "ark-coding-plan-model-directory-20261219",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-plan-overview.md",
+      "checkedAt": "2026-12-19",
+      "evidence": "当前个人 Coding Plan 中文概览仍列 kimi-k3.1-pro，已不列 kimi-k3。"
+    },
+    {
+      "id": "ark-agent-plan-kimi-k3-retirement-20261219",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh",
+      "checkedAt": "2026-12-19",
+      "evidence": "个人 Agent Plan 下线公告明确 kimi-k3 于北京时间 2026-11-25 14:00 下线，推荐 kimi-k3.1-pro。"
+    },
+    {
+      "id": "ark-agent-plan-model-directory-20261219",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md",
+      "checkedAt": "2026-12-19",
+      "evidence": "当前个人 Agent Plan 中文概览仍列 kimi-k3.1-pro，已不列 kimi-k3。"
+    },
+    {
+      "id": "qwen-token-plan-discount-update-20261219",
+      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+      "checkedAt": "2026-12-19",
+      "evidence": "更新日志已将 1214 模型活动用语修订为限时空闲时段五折。"
+    },
+    {
+      "id": "qwen-personal-idle-period-20261219",
+      "url": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+      "checkedAt": "2026-12-19",
+      "evidence": "个人版官网权益页明示北京时间峰谷时段及周末、节假日规则。"
+    },
+    {
+      "id": "qwen-team-idle-period-20261219",
+      "url": "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview",
+      "checkedAt": "2026-12-19",
+      "evidence": "团队版官网权益页明示北京时间峰谷时段及周末、节假日规则。"
+    },
+    {
+      "id": "google-helium-release-20261219",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "checkedAt": "2026-12-19",
+      "evidence": "12 月 18 日发布 Gemini Helium，开放 Gemini API/AI Studio、Antigravity、企业及 Gemini 应用；Pro 与 Ultra 的 Search AI Mode 可用。"
+    },
+    {
+      "id": "google-helium-api-ga-20261219",
+      "url": "https://aistudio.google.com/docs/changelog",
+      "checkedAt": "2026-12-19",
+      "evidence": "12 月 18 日 API 正式发布 gemini-helium，免费及付费入口均可用；统一 1M context，五档 thinking。"
+    },
+    {
+      "id": "google-helium-antigravity-models-20261219",
+      "url": "https://antigravity.google/docs/models/",
+      "checkedAt": "2026-12-19",
+      "evidence": "Gemini Helium 各档可用，Free、Google AI Plus、普通 Pro 试用默认，Hydrogen 继续提供。CLI gemini-helium-xhigh；Antigravity 上下文上限 512K。"
+    },
+    {
+      "id": "google-helium-antigravity-plans-20261219",
+      "url": "https://antigravity.google/docs/plans/",
+      "checkedAt": "2026-12-19",
+      "evidence": "Free/Plus 基础额度每周刷新，普通 Pro 试用限额较低；付费 Pro 和符合条件设备试用使用共享 Gemini 额度，每 5 小时至周上限；Ultra 原有额度。均包含 Helium。"
+    },
+    {
+      "id": "google-helium-google-one-20261219",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "checkedAt": "2026-12-19",
+      "evidence": "Google One 美国官网当前明确 Google AI Plus 可用 Gemini Helium，并列 AI Pro/Ultra 权益；Antigravity 各档模型与限额以其独立文档为准。"
+    },
+    {
+      "id": "google-helium-business-models-20261219",
+      "url": "https://antigravity.google/docs/business/models/",
+      "checkedAt": "2026-12-19",
+      "evidence": "明确 Gemini Team、Workspace 按量与 Gemini Enterprise 默认启用第一方 Gemini Helium，API/CLI ID 为 gemini-helium；合作模型独立按量，企业 Orchestrator 仍为 Carbon+Hydrogen。"
+    },
+    {
+      "id": "google-helium-enterprise-editions-20261219",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview",
+      "checkedAt": "2026-12-19",
+      "evidence": "Standard 与 Plus 等有效非试用订阅含开发工具，关联发票结算账单账号的试用例外可使用有限额度；许可证、地区、账单账号和管理设置仍适用。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0028",
+      "vendor": "Mistral",
+      "name": "Mistral Vibe Free",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "mistral-5-vibe-release-20261219",
+        "mistral-vibe-plan-scope-20261219"
+      ],
+      "reason": "原文点名付费用户。Free 的预览模型资格待核。",
+      "old": {
+        "note": ""
+      },
+      "patch": {
+        "note": "Mistral 5 Nano 与 Flash 公开预览版明确对 Vibe 付费用户开放，Free 资格待核。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0029",
+      "vendor": "Mistral",
+      "name": "Mistral Vibe Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "mistral-5-vibe-release-20261219",
+        "mistral-5-api-versions-20261219",
+        "mistral-vibe-plan-scope-20261219"
+      ],
+      "reason": "官网公告确认 Vibe 付费用户资格，结合逐档页面与发行说明记录两个公开预览版本。",
+      "old": {
+        "modelIncludes": null,
+        "note": "2026-12-11 定价页可见价仍为 $14.99/月，不含税，价格组件没有折扣。结构化报价另列 Vibe Education：已验证学生 $0，最长 12 个月。页面不再出现学生价 $5.99/月。"
+      },
+      "patch": {
+        "modelIncludes": [
+          "Mistral Medium 3.5",
+          "Devstral",
+          "Mistral 5 Nano Preview",
+          "Mistral 5 Flash Preview"
+        ],
+        "note": "2026-12-11 定价页可见价仍为 $14.99/月，不含税，价格组件没有折扣。结构化报价另列 Vibe Education：已验证学生 $0，最长 12 个月。页面不再出现学生价 $5.99/月。 2026-12-17 两款 Mistral 5 进入 Vibe 付费档公开预览，额度未单列。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0030",
+      "vendor": "Mistral",
+      "name": "Mistral Vibe Team",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "mistral-5-vibe-release-20261219",
+        "mistral-5-api-versions-20261219",
+        "mistral-vibe-plan-scope-20261219"
+      ],
+      "reason": "官网公告确认 Vibe 付费用户资格；Team 保持现有 Pro 模型继承关系，并在本档历史记录两款公开预览。",
+      "old": {
+        "note": ""
+      },
+      "patch": {
+        "note": "2026-12-17 两款 Mistral 5 进入 Vibe 付费档公开预览，额度未单列。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0124",
+      "vendor": "Kilo Code",
+      "name": "Free（BYOK/零加价）",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "kilo-anonymous-docs-20261219",
+        "kilo-solar-promo-20261219",
+        "kilo-anonymous-auth-20261219",
+        "kilo-anonymous-rate-20261219"
+      ],
+      "reason": "官网文档确认免费模型匿名入口和独立限流，活动公告确认 Solar Mini 4.5 指定免费版本及截止日期。",
+      "old": {
+        "quota": "VS Code/JetBrains/CLI 全功能；Kilo Gateway 500+ 模型按 token 原价（零加价）；含 BYOK/本地模型",
+        "note": "个人平台免费；推理使用免费模型、BYOK 或 Kilo Gateway 供应商牌价；购买 credits 另收 5% 处理费，云计算另计"
+      },
+      "patch": {
+        "quota": "VS Code/JetBrains/CLI 全功能；Kilo Gateway 500+ 模型按 token 原价（零加价）；含 BYOK/本地模型；Auto Free (kilo-auto/free) 动态选择免费模型，匿名每 IP 每小时 100 次请求。",
+        "note": "个人平台免费；推理使用免费模型、BYOK 或 Kilo Gateway 供应商牌价；购买 credits 另收 5% 处理费，云计算另计。12-14 至 12-21，指定 upstage/solar-mini-4-5 免费版可用，截止时区未公布。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0227",
+      "vendor": "Kimchi",
+      "name": "Coder",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "kimchi-catalog-docs-20261219",
+        "kimchi-catalog-machine-20261219"
+      ],
+      "reason": "官网文档与公开机器目录已一致，补录退役时间并保留企业合同边界。",
+      "old": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。"
+      },
+      "patch": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0228",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "kimchi-catalog-docs-20261219",
+        "kimchi-catalog-machine-20261219"
+      ],
+      "reason": "官网文档与公开机器目录已一致，补录退役时间并保留企业合同边界。",
+      "old": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。"
+      },
+      "patch": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0229",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "kimchi-catalog-docs-20261219",
+        "kimchi-catalog-machine-20261219"
+      ],
+      "reason": "官网文档与公开机器目录已一致，补录退役时间并保留企业合同边界。",
+      "old": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中仍可见旧价目行。 合同可用模型与自托管配置需向 Kimchi 确认。"
+      },
+      "patch": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。 合同可用模型与自托管配置需向 Kimchi 确认。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0210",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Lite",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "ark-coding-plan-kimi-k3-retirement-20261219",
+        "ark-coding-plan-model-directory-20261219"
+      ],
+      "reason": "下线公告与当前个人 Coding Plan 模型目录一致。Pro 保持 Lite 模型继承关系。",
+      "old": {
+        "models": "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash 1214（概览写 deepseek-v4.1-flash 已更新至此版本）、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Flash、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Kimi-K3（即将下线，页面未写日期）、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不同区域以控制台为准。",
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-16 概览列出 deepseek-v4.1-flash-1214，并写 deepseek-v4.1-flash 已更新至该版本；仍不列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则。活动表：glm-5.4 自 2026-11-23 00:00:00 至 2027-01-31 23:59:59，抵扣系数 3.6（8 折）；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起系数 0.75（在 5 折基础上再 6 折），此前系数 0.875（在 5 折基础上再 7 折），另有长期行系数 1.25（5 折）；deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）；deepseek-v4.1-flash-economy 长期系数 1（5 折）；kimi-k2.8-preview 长期系数 4.8（6 折）；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31 为 5 折，可用量为原用量的 200%。概览的进行中活动未列 minimax-m4。月价未改。"
+      },
+      "patch": {
+        "models": "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1 Flash 1214（概览写 deepseek-v4.1-flash 已更新至此版本）、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Flash、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不同区域以控制台为准。",
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-16 概览列出 deepseek-v4.1-flash-1214，并写 deepseek-v4.1-flash 已更新至该版本；仍不列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则。活动表：glm-5.4 自 2026-11-23 00:00:00 至 2027-01-31 23:59:59，抵扣系数 3.6（8 折）；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起系数 0.75（在 5 折基础上再 6 折），此前系数 0.875（在 5 折基础上再 7 折），另有长期行系数 1.25（5 折）；deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）；deepseek-v4.1-flash-economy 长期系数 1（5 折）；kimi-k2.8-preview 长期系数 4.8（6 折）；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31 为 5 折，可用量为原用量的 200%。概览的进行中活动未列 minimax-m4。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0211",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "ark-coding-plan-kimi-k3-retirement-20261219",
+        "ark-coding-plan-model-directory-20261219"
+      ],
+      "reason": "下线公告与当前个人 Coding Plan 模型目录一致。Pro 保持 Lite 模型继承关系。",
+      "old": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-16 的模型表、新增工具和指定模型抵扣系数见 Lite 备注。月价未改。"
+      },
+      "patch": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-16 的模型表、新增工具和指定模型抵扣系数见 Lite 备注。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0255",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "ark-agent-plan-kimi-k3-retirement-20261219",
+        "ark-agent-plan-model-directory-20261219"
+      ],
+      "reason": "个人 Agent Plan 下线公告与当前模型目录一致，移除已退役旧型号。",
+      "old": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。"
+      },
+      "patch": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0256",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "ark-agent-plan-kimi-k3-retirement-20261219",
+        "ark-agent-plan-model-directory-20261219"
+      ],
+      "reason": "个人 Agent Plan 下线公告与当前模型目录一致，移除已退役旧型号。",
+      "old": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。"
+      },
+      "patch": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0257",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "ark-agent-plan-kimi-k3-retirement-20261219",
+        "ark-agent-plan-model-directory-20261219"
+      ],
+      "reason": "个人 Agent Plan 下线公告与当前模型目录一致，移除已退役旧型号。",
+      "old": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Kimi K3（即将下线）、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。"
+      },
+      "patch": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0204",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Lite",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "qwen-token-plan-discount-update-20261219",
+        "qwen-personal-idle-period-20261219"
+      ],
+      "reason": "以更新日志和对应官方权益页修订活动文字依据。",
+      "old": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "patch": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0205",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Essential",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "qwen-token-plan-discount-update-20261219",
+        "qwen-personal-idle-period-20261219"
+      ],
+      "reason": "以更新日志和对应官方权益页修订活动文字依据。",
+      "old": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "patch": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0206",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Standard",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "qwen-token-plan-discount-update-20261219",
+        "qwen-personal-idle-period-20261219"
+      ],
+      "reason": "以更新日志和对应官方权益页修订活动文字依据。",
+      "old": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "patch": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0207",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "qwen-token-plan-discount-update-20261219",
+        "qwen-personal-idle-period-20261219"
+      ],
+      "reason": "以更新日志和对应官方权益页修订活动文字依据。",
+      "old": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "patch": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0208",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（标准座席）",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "qwen-token-plan-discount-update-20261219",
+        "qwen-team-idle-period-20261219"
+      ],
+      "reason": "以更新日志和对应官方权益页修订活动文字依据。",
+      "old": {
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。2026-12-15 起团队版也可使用 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。"
+      },
+      "patch": {
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。2026-12-15 起团队版也可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0016",
+      "vendor": "Google",
+      "name": "Google AI Plus",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-release-20261219",
+        "google-helium-antigravity-models-20261219",
+        "google-helium-antigravity-plans-20261219",
+        "google-helium-google-one-20261219"
+      ],
+      "reason": "官方 12 月 18 日发行及 Antigravity 当前模型资格和额度页共同确认。 Plus 的编程入口沿用免费档周额度。",
+      "old": {
+        "models": "Gemini 应用内可用 Gemini 4 Hydrogen 和 Deep Research。",
+        "quota": "2× Gemini 访问；计算量计费（5 小时重置 + 每周上限）",
+        "windowPeriod": "5h"
+      },
+      "patch": {
+        "models": "Gemini 应用可用 Gemini Helium、Gemini 4 Hydrogen 和 Deep Research。Antigravity 默认 Gemini Helium，也可用 Gemini 4 Hydrogen。",
+        "quota": "Gemini 应用 2× 访问；Antigravity 基础额度每周刷新。",
+        "windowPeriod": "week"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0017",
+      "vendor": "Google",
+      "name": "Google AI Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-release-20261219",
+        "google-helium-antigravity-models-20261219",
+        "google-helium-antigravity-plans-20261219"
+      ],
+      "reason": "官方 12 月 18 日发行及 Antigravity 当前模型资格和额度页共同确认。 保留付费、普通试用与设备捆绑试用的不同资格。",
+      "old": {
+        "models": "Gemini 应用和 AI Studio 可用 Gemini 4 Neon。付费 Pro 在 Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
+        "note": "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits。2026-12-15 Antigravity 文档：付费 Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可在共享 Gemini 额度内使用 Gemini 4 Neon、Carbon、Hydrogen。Pro 的 Claude Sonnet 5.5 和 Opus 5.5 仅限非试用订阅，设备捆绑试用也不包含。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。"
+      },
+      "patch": {
+        "models": "Gemini 应用和 AI Studio 可用 Gemini 4 Neon。付费 Pro 在 Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini Helium、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
+        "note": "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits。2026-12-15 Antigravity 文档：付费 Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可在共享 Gemini 额度内使用 Gemini 4 Neon、Carbon、Hydrogen。Pro 的 Claude Sonnet 5.5 和 Opus 5.5 仅限非试用订阅，设备捆绑试用也不包含。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。 2026-12-18 Helium 进入所有 Antigravity 档位，普通 Pro 试用默认 Helium，仍可用 Hydrogen；Helium 未单列套餐限额。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0018",
+      "vendor": "Google",
+      "name": "Google AI Ultra（5x）",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-release-20261219",
+        "google-helium-antigravity-models-20261219",
+        "google-helium-antigravity-plans-20261219"
+      ],
+      "reason": "官方 12 月 18 日发行及 Antigravity 当前模型资格和额度页共同确认。 第三方代理试点另行核验。",
+      "old": {
+        "models": "Gemini 4 Carbon（Gemini 应用与 Search AI Mode），Google AI Studio 可用 Gemini 4 Neon。Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
+        "note": "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数。2026-12-15 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。"
+      },
+      "patch": {
+        "models": "Gemini 4 Carbon（Gemini 应用与 Search AI Mode），Google AI Studio 可用 Gemini 4 Neon。Antigravity 可用 Gemini 4 Neon、Gemini 4 Carbon、Gemini Helium、Gemini 4 Hydrogen、Claude Sonnet 5.5（Thinking）、Claude Opus 5.5（Thinking）。",
+        "note": "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数。2026-12-15 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。 2026-12-18 Antigravity 和 Search AI Mode 可用 Gemini Helium；此前第三方代理试点的 Helium 资格待核。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0019",
+      "vendor": "Google",
+      "name": "Google AI Ultra（20x）",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-release-20261219",
+        "google-helium-antigravity-models-20261219",
+        "google-helium-antigravity-plans-20261219"
+      ],
+      "reason": "官方 12 月 18 日发行及 Antigravity 当前模型资格和额度页共同确认。 20x 保持 5x 模型继承。",
+      "old": {
+        "note": "30TB 存储、$100/月 GCP credits。2026-12-15 Antigravity 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。"
+      },
+      "patch": {
+        "note": "30TB 存储、$100/月 GCP credits。2026-12-15 Antigravity 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。 2026-12-18 Antigravity 和 Search AI Mode 可用 Gemini Helium；此前第三方代理试点的 Helium 资格待核。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0243",
+      "vendor": "Google",
+      "name": "Antigravity Free",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-release-20261219",
+        "google-helium-antigravity-models-20261219",
+        "google-helium-antigravity-plans-20261219",
+        "google-helium-api-ga-20261219"
+      ],
+      "reason": "官方 12 月 18 日发行及 Antigravity 当前模型资格和额度页共同确认。 当前免费模型清单明确，保留已过期合作模型说明。",
+      "old": {
+        "models": "Gemini 4 Hydrogen。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束",
+        "modelIncludes": null,
+        "note": "面向支持地区的个人 Google 账户，$0/月。付费 Pro 可提高编程额度"
+      },
+      "patch": {
+        "models": "Gemini Helium（默认）、Gemini 4 Hydrogen。Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120b 的免费访问计划于 2026-11-18 结束",
+        "modelIncludes": [
+          "Gemini Helium",
+          "Gemini 4 Hydrogen"
+        ],
+        "note": "面向支持地区的个人 Google 账户，$0/月。付费 Pro 可提高编程额度。2026-12-18 Helium 在 Antigravity 最高支持 512K 上下文，仍按基础周额度。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0244",
+      "vendor": "Google",
+      "name": "Gemini Enterprise Standard",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-business-models-20261219",
+        "google-helium-enterprise-editions-20261219",
+        "google-helium-release-20261219"
+      ],
+      "reason": "企业模型表和 Standard/Plus 开发工具资格文档确认；发票结算试用有限额度以官方条件为准。",
+      "old": {
+        "models": "Gemini 4 Argon、Gemini 3.8 Flash 等第一方模型",
+        "note": "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，免费试用不含开发工具。特定市场还有 Standard Emerging Market，需向 Google 确认资格，其开发工具按量计费，无附赠额度"
+      },
+      "patch": {
+        "models": "Antigravity 可用 Gemini Helium、Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen。Gemini 4 Argon、Gemini 3.8 Flash 等另见 Google Cloud 控制台与 Gemini Platform API 支持入口。",
+        "note": "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，普通免费试用不含开发工具，关联发票结算账单账号的试用可有有限额度。特定市场还有 Standard Emerging Market，需向 Google 确认资格，其开发工具按量计费，无附赠额度"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0245",
+      "vendor": "Google",
+      "name": "Gemini Enterprise Plus",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-business-models-20261219",
+        "google-helium-enterprise-editions-20261219",
+        "google-helium-release-20261219"
+      ],
+      "reason": "企业模型表和 Standard/Plus 开发工具资格文档确认；发票结算试用有限额度以官方条件为准。",
+      "old": {
+        "models": "Gemini 4 Argon、Gemini 3.8 Flash 等第一方模型",
+        "note": "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，免费试用不含开发工具。每席含 75 GiB 数据索引空间，Standard 为 30 GiB"
+      },
+      "patch": {
+        "models": "Antigravity 可用 Gemini Helium、Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen。Gemini 4 Argon、Gemini 3.8 Flash 等另见 Google Cloud 控制台与 Gemini Platform API 支持入口。",
+        "note": "美国官网公布 Standard/Plus 系列从 $30/席/月起，具体报价联系销售。须启用 Cloud Billing 并分配许可，普通免费试用不含开发工具，关联发票结算账单账号的试用可有有限额度。每席含 75 GiB 数据索引空间，Standard 为 30 GiB"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0246",
+      "vendor": "Google",
+      "name": "Google AI Plus（2 TB）",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-release-20261219",
+        "google-helium-antigravity-models-20261219",
+        "google-helium-antigravity-plans-20261219",
+        "google-helium-google-one-20261219"
+      ],
+      "reason": "官方 12 月 18 日发行及 Antigravity 当前模型资格和额度页共同确认。 2TB Plus 与个人免费档编程额度一致。",
+      "old": {
+        "models": "Gemini 应用与 Deep Research。Antigravity 的模型与个人免费版相同"
+      },
+      "patch": {
+        "models": "Gemini 应用可用 Gemini Helium 与 Deep Research。Antigravity 默认 Gemini Helium，也可用 Gemini 4 Hydrogen，与个人免费版相同。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0276",
+      "vendor": "Google",
+      "name": "Gemini Team Standard",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-business-models-20261219",
+        "google-helium-antigravity-models-20261219",
+        "google-helium-release-20261219"
+      ],
+      "reason": "Antigravity 商业模型页明确 Gemini Team 全档第一方 Helium 资格，合作模型仍需管理员开启并按量。",
+      "old": {
+        "models": "Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Orchestrator。合作模型按量另付。"
+      },
+      "patch": {
+        "models": "Gemini 4 Neon、Gemini 4 Carbon、Gemini Helium、Gemini 4 Hydrogen、Orchestrator。合作模型按量另付。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0277",
+      "vendor": "Google",
+      "name": "Gemini Team Premium",
+      "status": "changed",
+      "checkedAt": "2026-12-19",
+      "sourceIds": [
+        "google-helium-business-models-20261219",
+        "google-helium-antigravity-models-20261219",
+        "google-helium-release-20261219"
+      ],
+      "reason": "Antigravity 商业模型页明确 Gemini Team 全档第一方 Helium 资格，合作模型仍需管理员开启并按量。",
+      "old": {
+        "models": "Gemini 4 Neon、Gemini 4 Carbon、Gemini 4 Hydrogen、Orchestrator。合作模型按量另付。"
+      },
+      "patch": {
+        "models": "Gemini 4 Neon、Gemini 4 Carbon、Gemini Helium、Gemini 4 Hydrogen、Orchestrator。合作模型按量另付。"
+      },
+      "entitlementsOnly": true
+    }
+  ]
+}
