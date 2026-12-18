@@ -1,5 +1,6 @@
 /* 测试专用：汇总业务模块的公开接口，供整页回归与组件测试读取状态、调用业务函数；生产代码按需从具体模块导入，架构检查禁止生产模块引用本目录。 */
 export * from '../generated/catalog';
+export * from '../generated/history';
 export * from '../state/picker';
 import { pickerGuidance } from '../state/picker';
 export const { rankedCandidates, candidateRole, abilityText, quotaEvidenceText, peerNote, nextTier, unlockText, dailyEntries, pickSupplement, benchmarkRankingNote, pickerChoiceReason, alternativeProfiles } = pickerGuidance;

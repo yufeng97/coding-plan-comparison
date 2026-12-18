@@ -5,7 +5,8 @@ import { test } from "vitest";
 import { mount } from "@vue/test-utils";
 import { openPage } from "../test/page";
 import { MAINTENANCE_DATA } from "../test/setup";
-import { METRICS_RAW, changeDisplay, findPlanReference, isDuplicateListing, isFreeCodingEntry, isOnSalePlan, isPersonalMonthly, isRenewalOnly } from "../generated/catalog";
+import { METRICS_RAW, findPlanReference, isDuplicateListing, isFreeCodingEntry, isOnSalePlan, isPersonalMonthly, isRenewalOnly } from "../generated/catalog";
+import { changeDisplay } from "../generated/history";
 import { listPriceParts } from "@domain/table-format";
 import ChangeCard from "../sections/follow/ChangeCard.vue";
 

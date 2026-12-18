@@ -39,6 +39,10 @@ test("历史加载中收起再展开显示结果，保留摘要节点与键盘�
 });
 
 test("关注永久套餐跨刷新保留，已确认历史与已读记录一致", async ({ page }) => {
+  let historyPanelRequested = false;
+  page.on("request", request => {
+    if (/\/js\/PlanHistoryChanges-[^/]+\.js$/.test(new URL(request.url()).pathname)) historyPanelRequested = true;
+  });
   await page.goto("/#updates");
   await waitForApp(page);
   await waitForData(page, "maintenance");
@@ -61,8 +65,10 @@ test("关注永久套餐跨刷新保留，已确认历史与已读记录一致",
   await waitForData(page, "maintenance");
   await expect(page.locator("#followedChanges")).toContainText("没有未读");
   await page.locator("#maintenancePlan").selectOption(id);
+  expect(historyPanelRequested, "历史明细组件在展开前不下载").toBe(false);
   await page.locator("#maintenanceHistory .plan-history summary").click();
   await expect(page.locator("#maintenanceHistory .change-fields").filter({ hasText: "→" }).first()).toBeVisible();
+  await expect.poll(() => historyPanelRequested).toBe(true);
 });
 
 test("手机关注按钮同步完整权益，官网入口与详情中的两个等宽动作可用", async ({ page }) => {

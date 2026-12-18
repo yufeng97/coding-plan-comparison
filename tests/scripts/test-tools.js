@@ -368,6 +368,21 @@ async function main() {
     assert.doesNotMatch(read("dynamics"), /DYNAMICS|"new"/);
     assert.doesNotMatch(read("catalog"), /from "\.\/dynamics"/);
   }));
+  await test("历史展示函数保持独立生成模块和单向目录依赖", () => fixture(async (root, write) => {
+    const { writeCatalog } = await import("../../scripts/build/catalog-types.mjs");
+    for (const input of ["data/generated/benchmark-summary.js", "data/generated/maintenance-summary.js", "data/sources/project-data.js"]) write(input, "");
+    write("data/sources/data.js", 'const PLANS = [];\n/** @param {string} id */\nfunction findPlanReference(id) { return null; }\n' +
+      'const CHANGE_FIELD_LABELS = {note:"备注"};\n/** @param {string} value */\nfunction changeValueText(value) { return findPlanReference(value); }\n' +
+      '/** @param {string} value */\nfunction changeDisplay(value) { return changeValueText(value); }');
+    writeCatalog(root);
+    const core = fs.readFileSync(path.join(root, "src/generated/catalog.ts"), "utf8");
+    const history = fs.readFileSync(path.join(root, "src/generated/history.ts"), "utf8");
+    assert.doesNotMatch(core, /CHANGE_FIELD_LABELS|changeValueText|changeDisplay|from "\.\/history"/);
+    assert.match(history, /import \{ findPlanReference \} from "\.\/catalog"/);
+    assert.match(history, /function changeValueText\(value: string\)/);
+    assert.match(history, /function changeDisplay\(value: string\)/);
+    assert.equal(writeCatalog(root, { check: true }).changed, false);
+  }));
   await test("Vue SSR 首屏包含可读推荐、价格表与免费入口，并保留模块入口供浏览器接管", async () => {
     const root = path.resolve(__dirname, "..", "..");
     const { prerenderIndex } = require("../../scripts/build/prerender");
