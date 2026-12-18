@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { test, vi } from "vitest";
-import { isAdditionChange } from "../generated/catalog";
+import { isAdditionChange } from "../generated/history";
 import { openPage } from "../test/page";
 
 const query = <T extends HTMLElement = HTMLElement>(selector: string) => {

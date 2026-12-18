@@ -7115,92 +7115,6 @@ function displayPriceReason(reason: string | null | undefined) {
 }
 /* 用户可见文字里不应出现的内部字段名与开发用语；校验器对改写后的文字检查。 */
 const INTERNAL_TEXT_RE = /\bprice[MY]\b|\bseat\b\s*(?:=|会)|isPersonalMonthly|eligibleProfiles|fieldRefs|modelBaseRef|\bnull\b|\bundefined\b|plan-\d{4}/;
-/* ============================================================
- * 已确认变更的读者文字：页面「我的关注」与 RSS（scripts/maintenance/build-maintenance.js）共用同一套字段名与取值说法。
- * 继承引用（fieldRefs、modelBaseRef）只影响字段从哪一档读取，不单列给读者；新收录只列价格、额度与官网链接等要点，
- * 其余结构字段在完整权益里查看。并入主条目显示主条目名称，不露出永久 ID。
- * ============================================================ */
-/** @type {Record<string, string>} */
-const CHANGE_FIELD_LABELS: Record<string, string> = {
-    plan: "套餐名", model: "模型名", label: "显示名",
-    priceM: "月付价", priceY: "年付折月价", annualTotal: "年付全年金额", autoRenewMonthly: "连续包月价", singleMonthPrice: "单月购买价",
-    cur: "币种", seat: "按席位计费", quota: "额度", models: "模型", tools: "工具", note: "备注", url: "官网链接",
-    status: "核查状态", availability: "销售状态", renewalOnly: "仅老用户续费", billingUnit: "计价单位", freeCodingEntry: "可当免费编程入口",
-    accessUnstable: "访问异常", sameAs: "并入主条目", cat: "类别", region: "地区", windowPeriod: "额度周期", quotaSharing: "模型额度共享",
-    codingSurface: "编程入口", ownClient: "自家客户端", includedModelQuota: "含模型推理额度", modelAccess: "模型接入方式",
-    purchaseCountries: "限购国家", modelIncludes: "本档追加模型", modelExcludes: "本档不支持的模型",
-    inUSD: "输入 USD/M", outUSD: "输出 USD/M", inCNY: "输入 CNY/M", outCNY: "输出 CNY/M",
-    apiIn: "输入单价", apiOut: "输出单价", apiCache: "缓存命中单价", source: "来源",
-};
-/** @type {Record<string, Record<string, string>>} */
-const CHANGE_VALUE_LABELS: Record<string, Record<string, string>> = {
-    cat: { official: "模型官方订阅", tool: "第三方工具", cloud: "云厂商", team: "团队/企业" },
-    region: { cn: "国内", intl: "国际" },
-    availability: { "sold-out": "售罄", retired: "已停售", limited: "限量抢购" },
-    billingUnit: { "one-time": "一次性预付", "four-weeks": "每 4 周" },
-    windowPeriod: { "5h": "5 小时窗口", week: "每周", month: "每月", none: "无 5 小时上限", unknown: "未公开" },
-    quotaSharing: { shared: "共用", separate: "分池", unknown: "未公开" },
-    modelAccess: { included: "套餐内含", byok: "自备 Key", metered: "按量另计" },
-    status: { verified: "已核实", changed: "已校正", unverified: "待核实", retired: "已停售", custom: "需询价" },
-};
-/* 省略即有确定含义的结构字段：变更前后缺省时写出这层含义，而不是「未记录」。 */
-/** @type {Record<string, string>} */
-const CHANGE_ABSENT_TEXT: Record<string, string> = {
-    renewalOnly: "否", accessUnstable: "否", freeCodingEntry: "是", sameAs: "无", availability: "在售", billingUnit: "按月",
-    modelIncludes: "无", modelExcludes: "无", purchaseCountries: "不限",
-};
-/* 新收录的档位只列这些要点，避免把全部结构字段当作「从无到有」的变化。 */
-const ADDITION_FIELDS = ["priceM", "priceY", "annualTotal", "cur", "seat", "quota", "url"];
-/** 一条变更是否为新收录（标识字段及其余字段此前都不存在）。
- * @param {{ kind: string, fields: string[], before: Record<string, unknown> }} change */
-function isAdditionChange(change: {
-    kind: string;
-    fields: string[];
-    before: Record<string, unknown>;
-}) {
-    const key = change.kind === "plan" ? "plan" : "model";
-    return change.fields.includes(key) && change.fields.every((field) => change.before[field] == null);
-}
-/** @param {string} field @param {unknown} value @returns {string} */
-function changeValueText(field: string, value: unknown): string {
-    if (value == null)
-        return Object.prototype.hasOwnProperty.call(CHANGE_ABSENT_TEXT, field) ? CHANGE_ABSENT_TEXT[field] : "未记录";
-    if (field === "sameAs" && typeof value === "string") {
-        const target = findPlanReference(value);
-        return target ? target.vendor + " " + target.plan : "另一条目";
-    }
-    if (typeof value === "boolean")
-        return value ? "是" : "否";
-    const named = Object.prototype.hasOwnProperty.call(CHANGE_VALUE_LABELS, field) ? CHANGE_VALUE_LABELS[field] : null;
-    if (named && typeof value === "string" && Object.prototype.hasOwnProperty.call(named, value))
-        return named[value];
-    if (Array.isArray(value))
-        return value.map(String).join("、");
-    return typeof value === "object" ? JSON.stringify(value) : String(value);
-}
-/** 变更的读者展示：未登记读者名称的字段（继承引用等）不列出。
- * @param {{ kind: string, fields: string[], before: Record<string, unknown>, after: Record<string, unknown> }} change
- * @returns {{ addition: boolean, fields: { label: string, before: string, after: string }[] }} */
-function changeDisplay(change: {
-    kind: string;
-    fields: string[];
-    before: Record<string, unknown>;
-    after: Record<string, unknown>;
-}): {
-    addition: boolean;
-    fields: {
-        label: string;
-        before: string;
-        after: string;
-    }[];
-} {
-    const addition = isAdditionChange(change);
-    const order = Object.keys(CHANGE_FIELD_LABELS);
-    /* 按读者关心的顺序排列：名称、价格、额度、模型与工具、备注和链接，再到结构字段。 */
-    const visible = change.fields.filter((field) => Object.prototype.hasOwnProperty.call(CHANGE_FIELD_LABELS, field) && (!addition || ADDITION_FIELDS.includes(field)))
-        .sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    return { addition, fields: visible.map((field) => ({ label: CHANGE_FIELD_LABELS[field], before: changeValueText(field, change.before[field]), after: changeValueText(field, change.after[field]) })) };
-}
 
 /* 自动生成：npm run benchmark:build。帮我选卡片的编程评测摘要；完整榜单见 benchmark-data.js（按需加载）。 */
 /** @type {BenchmarkSummary} */
@@ -7216,6 +7130,6 @@ const PUBLIC_PROJECT = Object.freeze({
     githubIssuesBase: "https://github.com/yufeng97/coding-plan-comparison/issues",
 });
 
-export { RATE_USD_CNY, RATE_INR_CNY, META, MODEL_ROLES, matchModelRoles, isRetiredPlan, isOneTimePlan, isRenewalOnly, isFourWeekPlan, isDuplicateListing, isSoldOut, SERVICE_RISKS, serviceRisk, isPersonalMonthly, isFreeCodingEntry, isOnSalePlan, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, RELAY_VENDORS, isRelay, OWN_CLIENT_RE, OWN_CLIENT_EXCLUDE_RE, LEGACY_PLAN_IDS, PLAN_ID_INDEX, findPlanReference, resolvedField, hasOwnClient, PLANS, MAINLAND_ACCESS, mainlandAccessOf, API_PRICES, CALC_DEFAULT_API, PAYG_REFERENCES, MIMO_TOKEN_RATES, METRICS_RAW, PLAN_TOKENS, ESTIMATES, PRICE_CHECKS, priceCheckOf, isPriceConfirmed, displayPriceReason, INTERNAL_TEXT_RE, CHANGE_FIELD_LABELS, CHANGE_VALUE_LABELS, CHANGE_ABSENT_TEXT, ADDITION_FIELDS, isAdditionChange, changeValueText, changeDisplay, BENCHMARK_SUMMARY, MAINTENANCE_SUMMARY, PUBLIC_PROJECT };
+export { RATE_USD_CNY, RATE_INR_CNY, META, MODEL_ROLES, matchModelRoles, isRetiredPlan, isOneTimePlan, isRenewalOnly, isFourWeekPlan, isDuplicateListing, isSoldOut, SERVICE_RISKS, serviceRisk, isPersonalMonthly, isFreeCodingEntry, isOnSalePlan, offerable, hasIncludedModelQuota, isPurchaseCountryAllowed, RELAY_VENDORS, isRelay, OWN_CLIENT_RE, OWN_CLIENT_EXCLUDE_RE, LEGACY_PLAN_IDS, PLAN_ID_INDEX, findPlanReference, resolvedField, hasOwnClient, PLANS, MAINLAND_ACCESS, mainlandAccessOf, API_PRICES, CALC_DEFAULT_API, PAYG_REFERENCES, MIMO_TOKEN_RATES, METRICS_RAW, PLAN_TOKENS, ESTIMATES, PRICE_CHECKS, priceCheckOf, isPriceConfirmed, displayPriceReason, INTERNAL_TEXT_RE, BENCHMARK_SUMMARY, MAINTENANCE_SUMMARY, PUBLIC_PROJECT };
 export { DYNAMICS } from "./dynamics";
 export { SOURCES, UNCERTAIN } from "./sources";
