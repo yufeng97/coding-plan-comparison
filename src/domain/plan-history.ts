@@ -1,4 +1,5 @@
-import { serviceRisk, changeDisplay, isAdditionChange, isPriceConfirmed, isRetiredPlan } from "../generated/catalog";
+import { serviceRisk, isPriceConfirmed, isRetiredPlan } from "../generated/catalog";
+import { changeDisplay, isAdditionChange } from "../generated/history";
 
 const types = [
   ["价格", ["priceM","priceY","annualTotal","autoRenewMonthly","singleMonthPrice","cur","billingUnit","seat"]],
