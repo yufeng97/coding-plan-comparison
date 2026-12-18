@@ -2,6 +2,145 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-18-openai-gpt-live-12-codex-voice",
+      "date": "2026-12-18",
+      "title": "OpenAI 发布 GPT-Live-1.2 并更新 Codex 语音入口",
+      "summary": "GPT-Live-1.2 支持全双工视频并为 Codex 提供语音能力。ChatGPT 的 Plus、Pro、Business、Enterprise 默认使用该语音模型，iOS 与 Android 支持实时视频及共享屏幕；Free、Go 默认使用 GPT-Live-1.2 Quip。OpenAI API 已开放 GPT-Live-1.2。",
+      "category": "model-release",
+      "vendor": "OpenAI",
+      "source": "OpenAI 官方发布公告",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "evidenceUrls": [
+        "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+      ],
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-18-copilot-cli-1-0-129",
+      "date": "2026-12-18",
+      "title": "Copilot CLI 1.0.129 支持保存目录授权",
+      "summary": "正式版可按仓库保存、查看及撤销目录权限。可信工作区支持项目级 Skills 与 MCP 配置。MCP 沙箱启用时，内置 Computer Use 默认停用；账户切换、退出登录及模糊 PowerShell 命令的权限处理亦获得修复。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub Copilot CLI 发布记录",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-18-copilot-mobile-standalone-policy",
+      "date": "2026-12-18",
+      "title": "Copilot Business 和 Enterprise 可单独管理移动端访问",
+      "summary": "GitHub 正式开放 GitHub Mobile 独立子策略，默认沿用 Copilot in the cloud 父策略。企业可以关闭移动端 Copilot 同时保留 GitHub 网站上的访问，管理员可在企业 AI controls 中调整。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-18-opencode-2-6-4",
+      "date": "2026-12-18",
+      "title": "OpenCode 2.6.4 扩大 Web 浏览器兼容范围",
+      "summary": "正式版 Web 支持 Safari 与 iOS 17.4+、Firefox 112+ 及 Chrome/Edge 114+。桌面模型选择器默认合并收藏、最近使用和模型目录，保留用户已有收藏顺序。实验 GUI 插件 SDK 扩充 TypeScript、JSX 与新组件。",
+      "category": "tool-update",
+      "vendor": "OpenCode",
+      "source": "OpenCode 官方发布记录",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-18-kilo-7-10-0-free-gateway",
+      "date": "2026-12-18",
+      "title": "Kilo 7.10.0 发布，正式版修复免费模型和云会话",
+      "summary": "VS Code 的发布记录包含恢复未登录时使用 Kilo Gateway 免费路由 kilo-auto/free 的修复，并在继续导入的云会话时保留其模型上下文。官方网关文档明确匿名免费模型按每 IP 每小时 100 次请求限流。",
+      "category": "tool-update",
+      "vendor": "Kilo Code",
+      "source": "Kilo 官方发布记录",
+      "url": "https://github.com/Kilo-Org/kilocode/releases/tag/v7.10.0",
+      "evidenceUrls": [
+        "https://kilo.ai/docs/gateway/models-and-providers",
+        "https://kilo.ai/docs/gateway/authentication",
+        "https://kilo.ai/docs/getting-started/rate-limits-and-costs"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-17-mistral-5-nano-flash-preview",
+      "date": "2026-12-17",
+      "title": "Mistral 5 Nano 与 Flash 发布公开预览版",
+      "summary": "两款 NemoChonk MoE 模型已开放 Mistral API 和官方权重。API 版本 ID 为 mistral-5-0-nano、mistral-5-0-flash，分别约 95B/422B 总参数、6.7B/24.1B 激活参数。Mistral Vibe 付费用户可使用两款预览模型。开放权重采用 Mistral 5 Ecosystem Open-Weight License。",
+      "category": "model-release",
+      "vendor": "Mistral",
+      "source": "Mistral 官方发布公告",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "evidenceUrls": [
+        "https://docs.mistral.ai/fr/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+        "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-17-codex-cli-0-179",
+      "date": "2026-12-17",
+      "title": "Codex CLI 0.179.0 更新云任务与权限处理",
+      "summary": "正式版支持固定云端任务、展开分组命令及 MCP 登录名称补全。修复非沙箱重试需要独立授权、只读沙箱经符号链接的限制，以及 Cloud 会话重连后的重复或不完整回复。",
+      "category": "tool-update",
+      "vendor": "OpenAI",
+      "source": "OpenAI Codex CLI 发布记录",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-17-claude-code-2-1-352",
+      "date": "2026-12-17",
+      "title": "Claude Code 2.1.352 支持堆叠分支代码审查",
+      "summary": "正式版可同时审查当前分支及其堆叠分支，按分支组织发现的问题。MCP 权限规则可限定到单个工具参数，组织可将插件重定向到已审查的市场版本。同一次会话也能查看多仓库的差异。",
+      "category": "tool-update",
+      "vendor": "Anthropic",
+      "source": "Claude Code 官方发布记录",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-17-qwen-code-0-30-6",
+      "date": "2026-12-17",
+      "title": "Qwen Code 0.30.6 新增分时及分模型用量查看",
+      "summary": "正式版的 Daemon Status 单日用量可查看 24 小时曲线，按 token 或请求数切换，并展开逐小时与分模型统计。上下文设置可调自动压缩阈值，默认 85%。Web Shell 也统一显示命令运行状态与输出。",
+      "category": "tool-update",
+      "vendor": "Qwen Code",
+      "source": "Qwen Code 官方发布记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-17-copilot-cloud-dotfiles",
+      "date": "2026-12-17",
+      "title": "GitHub Copilot 云会话支持个人 dotfiles 配置",
+      "summary": "启用同步后，Copilot 云端读取个人 dotfiles 仓库中的 Skills、自定义代理及指令，可跨项目和启动客户端使用。已在 github.com 和 GitHub Enterprise Cloud 开放，GitHub Enterprise Server 3.25 将提供支持。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-17-copilot-usage-metrics-fixes",
+      "date": "2026-12-17",
+      "title": "Copilot 用量报表新增客户端版本并修正重复计数",
+      "summary": "企业与组织的逐用户日记录新增最近观测到的 Copilot App 版本，无历史回填。VS Code Agent 重复计数从 12 月 11 日报表起修正，较早记录保留原口径，跨期统计会混用两种口径。官方明确账单不受影响。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+      "evidenceUrls": [
+        "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/"
+      ],
+      "checkedAt": "2026-12-19"
+    },
+    {
       "id": "2026-12-17-opencode-2-6",
       "date": "2026-12-17",
       "title": "OpenCode 2.6 切换 Rune，2.6.1 修复迁移与启动",
@@ -260,14 +399,18 @@
     {
       "id": "2026-12-15-qianwen-token-plan-flash-1214",
       "date": "2026-12-15",
-      "title": "千问 Token Plan 接入 Flash 1214 并限时夜间五折",
-      "summary": "12 月 15 日更新日志写明 deepseek-v4.1-flash-1214 进入个人版和团队版，支持推理、视觉理解和文本生成，并限时夜间五折；该条没有写明折扣时段。同页还记录 12 月 8 日团队版上线 Kimi K3.1 Pro，个人版和团队版上线 happywan 视频生成；12 月 4 日 GLM-5.4、12 月 2 日 decision-model 进入个人版和团队版，后者调用消耗 Credits。",
+      "title": "千问 Token Plan 接入 Flash 1214 并限时空闲时段五折",
+      "summary": "12 月 15 日更新日志确认 deepseek-v4.1-flash-1214 进入个人版和团队版，支持推理、视觉理解和文本生成。两版现行权益文档规定北京时间周一至周五 9:00–12:00、14:00–18:00 为高峰，其他时段为限时五折的空闲时段，周末及中国法定节假日全天空闲（含调休补班的周末）。同页另记 12 月 8 日 Kimi K3.1 Pro 进入团队版和 happywan 进入两版、12 月 4 日 GLM-5.4、12 月 2 日 decision-model 进入两版。",
       "category": "pricing-change",
       "vendor": "千问 AI 平台",
       "source": "千问 Token Plan 官方更新日志",
       "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
       "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
+      "checkedAt": "2026-12-19",
+      "evidenceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview"
+      ]
     },
     {
       "id": "2026-12-15-volc-agent-plan-deepseek-flash-1214",
@@ -283,6 +426,18 @@
       ],
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-14-kilo-solar-mini-45-free",
+      "date": "2026-12-14",
+      "title": "Kilo Gateway 限时开放 Solar Mini 4.5 免费版本",
+      "summary": "Kilo 12 月 14 日公告写明免费期至 12 月 21 日，可在 Kilo Desktop、VS Code、JetBrains 和 CLI 的网关模型选择器使用 upstage/solar-mini-4-5 的免费版本。公告另列免费期后的按量单价，届时复核。",
+      "category": "pricing-change",
+      "vendor": "Kilo Code",
+      "source": "Kilo 官方公告",
+      "url": "https://blog.kilo.ai/p/solar-mini-45-is-free-in-kilo-for",
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-19"
     },
     {
       "id": "2026-12-14-deepseek-v41-flash-1214",
@@ -534,6 +689,22 @@
       "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-01-stepfun-step-5-ga",
+      "date": "2026-12-01",
+      "title": "阶跃星辰正式发布旗舰模型 Step 5",
+      "summary": "厂商 12 月 1 日宣布 Step 5 正式开放。该模型此前以 HungerG 代号与 Qoder、OpenCode 合作进行匿名测试。现可通过阶跃国内与海外 API，并在 OpenCode、Qoder、TRAE、WorkBuddy 等官方点名入口体验。各订阅档的权益及 API 报价需分别核对。",
+      "category": "model-release",
+      "vendor": "阶跃星辰 StepFun",
+      "source": "阶跃星辰官方发布公告",
+      "url": "https://www.stepfun.com/news/step-5",
+      "evidenceUrls": [
+        "https://platform.stepfun.com/docs/zh/guides/models/step-5",
+        "https://platform.stepfun.ai/docs/en/guides/models/step-5"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-19"
     },
     {
       "id": "2026-12-01-amazon-ergo-1-0",
