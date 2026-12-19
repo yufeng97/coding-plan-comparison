@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "items": [
     {
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "source": "OpenAI 官方发布博客"
+    },
+    {
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "source": "OpenAI 官方发布博客"
+    },
+    {
       "title": "At CodeRabbit, a designer turns ideas into software with Codex",
       "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
       "publishedAt": "2026-12-14T00:00:00.000Z",

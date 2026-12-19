@@ -3,17 +3,17 @@
  * Coding Plan 全球比价中心 - 数据文件
  * 调研日期: 2026-09-23（2026-09-29 增补 Kiro / Droid / 讯飞 Astron / 阶跃 Step Plan / Canopy Wave 等），
  * 价格逐条核查状态见 PRICE_CHECKS；待核实历史价仅作参考
- * 汇率: 1 USD ≈ 6.71 CNY（2026-12-16 frankfurter 实测 6.7118，
+ * 汇率: 1 USD ≈ 6.7 CNY（2026-12-18 frankfurter 实测 6.7038，
  *       仅用于图表统一折算展示，实付以官方计价货币为准）
  * ============================================================ */
-const RATE_USD_CNY = 6.71;
-/* 同一汇率日期：Frankfurter USD/INR=92.1、USD/CNY=6.7118；保留印度原价。 */
-const RATE_INR_CNY = 6.7118 / 92.1;
+const RATE_USD_CNY = 6.7;
+/* 同一汇率日期：Frankfurter USD/INR=92.31、USD/CNY=6.7038；保留印度原价。 */
+const RATE_INR_CNY = 6.7038 / 92.31;
 const META = {
     updated: "2026-12-19",
     rate: RATE_USD_CNY,
-    rateAsOf: "2026-12-16",
-    rateSource: "https://api.frankfurter.dev/v1/2026-12-16?base=USD&symbols=CNY,INR",
+    rateAsOf: "2026-12-18",
+    rateSource: "https://api.frankfurter.dev/v1/2026-12-18?base=USD&symbols=CNY,INR",
 };
 /* 模型在「帮我选」里的用法，不是跑分。
    task: hard=复杂任务  daily=日常
