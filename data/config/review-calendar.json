@@ -137,13 +137,7 @@
       "id": "codearts-personal-checkin",
       "title": "复核华为云码道个人订阅签到积分",
       "vendor": "华为云",
-      "planIds": [
-        "plan-0150",
-        "plan-0278",
-        "plan-0279",
-        "plan-0280",
-        "plan-0281"
-      ],
+      "planIds": ["plan-0150", "plan-0278", "plan-0279", "plan-0280", "plan-0281"],
       "reviewOn": "2027-01-01",
       "source": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
       "note": "核对签到活动是否续期，活动赠额与每月基础积分分开。"
@@ -256,23 +250,6 @@
       "reviewOn": "2027-02-01",
       "source": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
       "note": "两档限时系数写至 2027-01-31 23:59:59。长期行系数 1.25 是否继续，到期后再核对，不提前改月价。"
-    },
-    {
-      "id": "copilot-kimi-k3-20261218",
-      "title": "复核 GitHub Copilot Kimi K3 与 MAI-Code-1.1-Flash 退役",
-      "vendor": "GitHub Copilot",
-      "planIds": [
-        "plan-0091",
-        "plan-0092",
-        "plan-0093",
-        "plan-0094",
-        "plan-0095",
-        "plan-0233",
-        "plan-0234"
-      ],
-      "reviewOn": "2026-12-19",
-      "source": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
-      "note": "2026-12-20 已核对 12 月 18 日正式退役公告及当前支持模型、套餐表，两款旧型号均已移除。替代 Kimi K3.1 Pro、MAI Code 2 Flash 仍在列；组织管理员可能需启用替代模型。"
     },
     {
       "id": "kilo-solar-mini-free-20261221",

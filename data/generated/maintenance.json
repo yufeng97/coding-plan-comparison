@@ -5,9 +5,9 @@
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "2d9b81a9d72ac0ed91f06279bc71f504da06432b3506418bfe74fbd7e5265b87",
-    "history": "502ea47d73957525d2f1488923edf177f5fb8c377a58fc097ef8668377c5286e",
-    "calendar": "6d0769a2bdfc225271e15916a02dd22b6c1378de4de8201881feadce1f81e236"
+    "data": "a4120db8566f569f8f3e5b7a9bac2e9945de3027eee0674f9d1e547e6f797ceb",
+    "history": "505322fb7f1921d1cfb16246a2a4b76f392f9b0208dddf1e0bc3b7cac2cafe2e",
+    "calendar": "4fbf28630a97898b8d8df1150e90024e173f96675882f2b49ed70a55f9bf68f5"
   },
   "summary": {
     "total": 350,
@@ -4834,26 +4834,6 @@
       "due": true
     },
     {
-      "id": "copilot-kimi-k3-20261218",
-      "title": "复核 GitHub Copilot Kimi K3 与 MAI-Code-1.1-Flash 退役",
-      "vendor": "GitHub Copilot",
-      "planIds": [
-        "plan-0091",
-        "plan-0092",
-        "plan-0093",
-        "plan-0094",
-        "plan-0095",
-        "plan-0233",
-        "plan-0234"
-      ],
-      "reviewOn": "2026-12-19",
-      "source": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
-      "note": "2026-12-20 已核对 12 月 18 日正式退役公告及当前支持模型、套餐表，两款旧型号均已移除。替代 Kimi K3.1 Pro、MAI Code 2 Flash 仍在列；组织管理员可能需启用替代模型。",
-      "daysUntil": -1,
-      "overdue": true,
-      "due": true
-    },
-    {
       "id": "ark-minimax-m4-coeff-20261221",
       "title": "复核方舟 minimax-m4 抵扣系数是否恢复",
       "vendor": "火山引擎方舟（字节）",
@@ -5162,11 +5142,11 @@
   ],
   "changes": [
     {
-      "changeId": "change-0ba75cb3e578b084f8987aac",
-      "id": "plan-0240",
+      "changeId": "change-3b0a7ff0ceaef6dc285b9a1d",
+      "id": "plan-0089",
       "kind": "plan",
       "vendor": "OpenCode (Anomaly/SST)",
-      "name": "OpenCode Go Teams",
+      "name": "OpenCode Go Plus",
       "checkedAt": "2026-12-20",
       "sourceUrls": [
         "https://opencode.ai/docs/console/go/",
@@ -5176,15 +5156,39 @@
         "note"
       ],
       "before": {
-        "note": "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加入的成员收取 $20 并获得完整月度额度，服务账号不包含在内。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。"
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。数据保留期 55 天。Muse Spark Contributor 与 Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。"
       },
       "after": {
-        "note": "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加入的成员收取 $20 并获得完整月度额度，服务账号不包含在内。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。 2026-12-20 公共 Go 目录还列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 等独立决策接口及 embedding 模型，按对应接口使用。聊天可用模型以当前模型列表为准。Muse Ember 1.1 受 Meta 地域政策限制，保留数据 30 天，不用于训练。"
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。"
       },
-      "plan": "OpenCode Go Teams"
+      "plan": "OpenCode Go Plus"
     },
     {
-      "changeId": "change-2f3255c9bf793e9f0cf77850",
+      "changeId": "change-4c163f2628d2d518d29803c1",
+      "id": "plan-0234",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Copilot access Standalone",
+      "checkedAt": "2026-12-20",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+        "https://docs.github.com/en/copilot/get-started/plans",
+        "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro 遵循 Enterprise 的用量计费及管理员策略。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
+      },
+      "after": {
+        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro、Gemini Helium 继承 Enterprise 模型资格及管理员策略，按用量计费。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。"
+      },
+      "plan": "Copilot access Standalone"
+    },
+    {
+      "changeId": "change-5f3ab017ba8c1f8faffc5cc7",
       "id": "plan-0091",
       "kind": "plan",
       "vendor": "GitHub Copilot",
@@ -5206,12 +5210,12 @@
       },
       "after": {
         "models": "Claude Haiku 5.5、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Hydrogen、Gemini Helium（用量计费）、GPT-5.3-Codex、GPT-5.6 Luna、GPT-6 Luna、GPT-6.1 Terra、Grok 4.5、Grok 4.7、Kimi K3.1 Pro、MAI Code 2、MAI Code 2 Flash。",
-        "note": "月付 $10 基础 + $5 弹性 credits。HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放。仍用高级请求的年付无资格。Kimi K3 与 MAI-Code-1.1-Flash 于 2026-12-18 从全部 Copilot 入口退役，分别迁移至 Kimi K3.1 Pro 与 MAI Code 2 Flash。个人年付保留 Claude Haiku 4.5 和 Claude Sonnet 4.6。 Gemini Helium 自 2026-12-18 向用量计费订阅分批开放（GA），仍使用高级请求的年付订阅无资格。"
+        "note": "月付 $10 基础 + $5 弹性 credits。HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费订阅分批开放；仍用高级请求的年付均无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。个人年付保留 Claude Haiku 4.5 和 Claude Sonnet 4.6。"
       },
       "plan": "Pro"
     },
     {
-      "changeId": "change-3d2097bd2a784780d9be8e21",
+      "changeId": "change-643cc17888feb658bbc99bc1",
       "id": "plan-0092",
       "kind": "plan",
       "vendor": "GitHub Copilot",
@@ -5290,17 +5294,44 @@
           "MAI Code 2",
           "MAI Code 2 Flash"
         ],
-        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini Helium（用量计费）、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3.1 Pro、MAI Code 2、MAI Code 2 Flash。",
-        "note": "用量为 Pro 的 4 倍以上，含审计日志。HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放。仍用高级请求的年付无资格。Kimi K3 与 MAI-Code-1.1-Flash 于 2026-12-18 从全部 Copilot 入口退役，分别迁移至 Kimi K3.1 Pro 与 MAI Code 2 Flash。个人年付保留 Claude Haiku 4.5 和 Claude Sonnet 4.6。已有个人年付资格可继续使用 Claude Opus 4.8。GPT-5.4 nano 仅限 Pro+ 的 Codex VS Code 扩展，Copilot Chat 无资格。 Gemini Helium 自 2026-12-18 向用量计费订阅分批开放（GA），仍使用高级请求的年付订阅无资格。"
+        "models": "Gemini Helium 限用量计费订阅。",
+        "note": "用量为 Pro 的 4 倍以上，含审计日志。HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费订阅分批开放；仍用高级请求的年付均无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。个人年付保留 Claude Haiku 4.5 和 Claude Sonnet 4.6。已有个人年付资格可继续使用 Claude Opus 4.8。GPT-5.4 nano 仅限 Pro+ 的 Codex VS Code 扩展，Copilot Chat 无资格。"
       },
       "plan": "Pro+"
     },
     {
-      "changeId": "change-535b8437247b0ecb27d9c286",
-      "id": "plan-0234",
+      "changeId": "change-6f458633b0486123acb1b3cf",
+      "id": "plan-0094",
       "kind": "plan",
       "vendor": "GitHub Copilot",
-      "name": "Copilot access Standalone",
+      "name": "Business",
+      "checkedAt": "2026-12-20",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+        "https://docs.github.com/en/copilot/get-started/plans",
+        "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费席位分批开放，管理员须启用。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
+      },
+      "after": {
+        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini Helium、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3.1 Pro、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费席位分批开放，遵循组织管理员的模型策略；仍用高级请求的年付无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。"
+      },
+      "plan": "Business"
+    },
+    {
+      "changeId": "change-89f5ddba86276ba9c9954432",
+      "id": "plan-0233",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Copilot access（Cloud 许可席位）",
       "checkedAt": "2026-12-20",
       "sourceUrls": [
         "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
@@ -5315,12 +5346,142 @@
         "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro 遵循 Enterprise 的用量计费及管理员策略。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
       },
       "after": {
-        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro 遵循 Enterprise 的用量计费及管理员策略。Kimi K3 与 MAI-Code-1.1-Flash 于 2026-12-18 从全部 Copilot 入口退役，分别迁移至 Kimi K3.1 Pro 与 MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。 Gemini Helium 遵循 Enterprise 的模型资格和管理员策略，按现有 Copilot access 用量计费。"
+        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro、Gemini Helium 继承 Enterprise 模型资格及管理员策略，按用量计费。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。"
       },
-      "plan": "Copilot access Standalone"
+      "plan": "Copilot access（Cloud 许可席位）"
     },
     {
-      "changeId": "change-6259950ca5df3874a9c6f99a",
+      "changeId": "change-8f1f12caca3ef613343daec6",
+      "id": "plan-0074",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Free",
+      "checkedAt": "2026-12-20",
+      "sourceUrls": [
+        "https://kiro.dev/docs/models/",
+        "https://kiro.dev/pricing/"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "开放权重模型与 Claude Sonnet 4.5。"
+      },
+      "after": {
+        "models": "开放权重模型、Claude Sonnet 4.5、Claude Haiku 4.5（Free 档受限）。"
+      },
+      "plan": "Free"
+    },
+    {
+      "changeId": "change-996c44d576e7c8c4942568a2",
+      "id": "plan-0240",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Teams",
+      "checkedAt": "2026-12-20",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加入的成员收取 $20 并获得完整月度额度，服务账号不包含在内。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。"
+      },
+      "after": {
+        "note": "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加席金额与额度待单独核价（官网现写按剩余周期折算）；不含服务账号。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。"
+      },
+      "plan": "OpenCode Go Teams"
+    },
+    {
+      "changeId": "change-aba8b9db26214fa0c9ae6cc6",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-12-20",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": null,
+        "models": "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.4、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M4、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。数据保留期 55 天。Muse Spark Contributor 与 Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。"
+      },
+      "after": {
+        "modelIncludes": [
+          "GPT-6 Luna",
+          "GPT-5.6 Luna",
+          "Claude Haiku 5.5",
+          "GLM-5.4",
+          "GLM-5.3",
+          "GLM-5.3 Flash",
+          "Kimi K3",
+          "Kimi K3.1 Pro",
+          "DeepSeek V4.1 Flash 1214",
+          "DeepSeek V4.1 Flash 1214 Fast",
+          "DeepSeek V4 Pro",
+          "Grok 4.7",
+          "Gemini 4 Argon",
+          "Qwen3.8 Max",
+          "Qwen3.8 Flash",
+          "Qwen3.7 Plus",
+          "Qwen4 Max",
+          "MiniMax M4",
+          "MiniMax M3",
+          "MiniMax M3.1 Flash",
+          "Hy4",
+          "Hy4 Flash",
+          "MiMo V2.6 Flash",
+          "MiMo V2.6 Pro",
+          "Step 5",
+          "LongCat 2.5",
+          "Muse Ember 1.1",
+          "Beam Contributor",
+          "Iceman Contributor Free",
+          "SubQ Savant 1.4 Free"
+        ],
+        "models": "Muse Ember 1.1（Meta 地区限制，保留数据 30 天，不用于训练）；Beam Contributor 免费（需允许训练，中国大陆、港澳等地区不可用）；Iceman Contributor Free 限时免费（需允许训练）；SubQ Savant 1.4 Free 限时免费（地区限制，可能保留请求用于滥用核查）。模型受工作区隐私与地区设置限制。",
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。"
+      },
+      "plan": "OpenCode Go"
+    },
+    {
+      "changeId": "change-b4ed3965d92c2149dd0c6f98",
+      "id": "plan-0095",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-20",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+        "https://docs.github.com/en/copilot/get-started/plans",
+        "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费席位分批开放，管理员须启用。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
+      },
+      "after": {
+        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini Helium、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3.1 Pro、MAI Code 2、MAI Code 2 Flash。",
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费席位分批开放，遵循组织管理员的模型策略；仍用高级请求的年付无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-c79d64082eace33d661c3547",
       "id": "plan-0093",
       "kind": "plan",
       "vendor": "GitHub Copilot",
@@ -5399,191 +5560,10 @@
           "MAI Code 2",
           "MAI Code 2 Flash"
         ],
-        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini Helium（用量计费）、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3.1 Pro、MAI Code 2、MAI Code 2 Flash。",
-        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费订阅分批开放。仍用高级请求的年付无资格。Kimi K3 与 MAI-Code-1.1-Flash 于 2026-12-18 从全部 Copilot 入口退役，分别迁移至 Kimi K3.1 Pro 与 MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。GPT-5.4 nano 在 Max 的勾选与脚注冲突，入口待核。 Gemini Helium 自 2026-12-18 向用量计费订阅分批开放（GA），仍使用高级请求的年付订阅无资格。"
+        "models": "Gemini Helium 限用量计费订阅。",
+        "note": "2026 新增个人最高档；HydraFusion / Max 为研究预览，须启用预览和组织模型策略。限本档模型，按模型扣 credits，无编排费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费订阅分批开放；仍用高级请求的年付均无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。GPT-5.4 nano 在 Max 的勾选与脚注冲突，入口待核。"
       },
       "plan": "Max"
-    },
-    {
-      "changeId": "change-6fb649254aababc142b0328d",
-      "id": "plan-0233",
-      "kind": "plan",
-      "vendor": "GitHub Copilot",
-      "name": "Copilot access（Cloud 许可席位）",
-      "checkedAt": "2026-12-20",
-      "sourceUrls": [
-        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
-        "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
-        "https://docs.github.com/en/copilot/get-started/plans",
-        "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
-      ],
-      "fields": [
-        "note"
-      ],
-      "before": {
-        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro 遵循 Enterprise 的用量计费及管理员策略。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
-      },
-      "after": {
-        "note": "继承 Enterprise 功能和模型资格。席位费和用量分别计费。Kimi K3.1 Pro 遵循 Enterprise 的用量计费及管理员策略。Kimi K3 与 MAI-Code-1.1-Flash 于 2026-12-18 从全部 Copilot 入口退役，分别迁移至 Kimi K3.1 Pro 与 MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。 Gemini Helium 遵循 Enterprise 的模型资格和管理员策略，按现有 Copilot access 用量计费。"
-      },
-      "plan": "Copilot access（Cloud 许可席位）"
-    },
-    {
-      "changeId": "change-8f1f12caca3ef613343daec6",
-      "id": "plan-0074",
-      "kind": "plan",
-      "vendor": "AWS Kiro",
-      "name": "Free",
-      "checkedAt": "2026-12-20",
-      "sourceUrls": [
-        "https://kiro.dev/docs/models/",
-        "https://kiro.dev/pricing/"
-      ],
-      "fields": [
-        "models"
-      ],
-      "before": {
-        "models": "开放权重模型与 Claude Sonnet 4.5。"
-      },
-      "after": {
-        "models": "开放权重模型、Claude Sonnet 4.5、Claude Haiku 4.5（Free 档受限）。"
-      },
-      "plan": "Free"
-    },
-    {
-      "changeId": "change-a322fb5485e85498ae9b96e0",
-      "id": "plan-0094",
-      "kind": "plan",
-      "vendor": "GitHub Copilot",
-      "name": "Business",
-      "checkedAt": "2026-12-20",
-      "sourceUrls": [
-        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
-        "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
-        "https://docs.github.com/en/copilot/get-started/plans",
-        "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
-      ],
-      "fields": [
-        "models",
-        "note"
-      ],
-      "before": {
-        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
-        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费席位分批开放，管理员须启用。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
-      },
-      "after": {
-        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini Helium、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3.1 Pro、MAI Code 2、MAI Code 2 Flash。",
-        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费席位分批开放，管理员须启用。仍用高级请求的年付无资格。Kimi K3 与 MAI-Code-1.1-Flash 于 2026-12-18 从全部 Copilot 入口退役，分别迁移至 Kimi K3.1 Pro 与 MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。 Gemini Helium 自 2026-12-18 向用量计费席位分批开放（GA），组织管理员可管理模型策略。"
-      },
-      "plan": "Business"
-    },
-    {
-      "changeId": "change-aa1c7c858e1c46cd1e504b84",
-      "id": "plan-0040",
-      "kind": "plan",
-      "vendor": "OpenCode (Anomaly/SST)",
-      "name": "OpenCode Go",
-      "checkedAt": "2026-12-20",
-      "sourceUrls": [
-        "https://opencode.ai/docs/console/go/",
-        "https://opencode.ai/inference/go/v1/models"
-      ],
-      "fields": [
-        "modelIncludes",
-        "models",
-        "note"
-      ],
-      "before": {
-        "modelIncludes": null,
-        "models": "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.4、GLM-5.3/Flash、Kimi K3/K3.1 Pro、DeepSeek V4.1 Flash/V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8/4 Max、MiniMax M4、MiniMax M3/M3.1 Flash、Muse Spark 1.2/1.3 Contributor、Hy3/Hy4、MiMo V2.6、Step 5 Preview、LongCat 2.5、Beam Contributor（免费，需允许训练；中国大陆、港澳等多个地区不可用）、Iceman Contributor Free（限时免费，需允许将提示和补全用于改进模型）等；部分模型受地区或工作区隐私设置限制。",
-        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。数据保留期 55 天。Muse Spark Contributor 与 Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。"
-      },
-      "after": {
-        "modelIncludes": [
-          "GPT-6 Luna",
-          "GPT-5.6 Luna",
-          "Claude Haiku 5.5",
-          "GLM-5.4",
-          "GLM-5.3",
-          "GLM-5.3 Flash",
-          "Kimi K3",
-          "Kimi K3.1 Pro",
-          "DeepSeek V4.1 Flash 1214",
-          "DeepSeek V4.1 Flash 1214 Fast",
-          "DeepSeek V4 Pro",
-          "Grok 4.7",
-          "Gemini 4 Argon",
-          "Qwen3.8 Max",
-          "Qwen3.8 Flash",
-          "Qwen3.7 Plus",
-          "Qwen4 Max",
-          "MiniMax M4",
-          "MiniMax M3",
-          "MiniMax M3.1 Flash",
-          "Hy4",
-          "Hy4 Flash",
-          "MiMo V2.6 Flash",
-          "MiMo V2.6 Pro",
-          "Step 5",
-          "LongCat 2.5",
-          "Muse Ember 1.1",
-          "Beam Contributor",
-          "Iceman Contributor Free",
-          "SubQ Savant 1.4 Free"
-        ],
-        "models": "GPT-6 Luna、GPT-5.6 Luna、Claude Haiku 5.5、GLM-5.4、GLM-5.3、GLM-5.3 Flash、Kimi K3、Kimi K3.1 Pro、DeepSeek V4.1 Flash 1214、DeepSeek V4.1 Flash 1214 Fast、DeepSeek V4 Pro、Grok 4.7、Gemini 4 Argon、Qwen3.8 Max、Qwen3.8 Flash、Qwen3.7 Plus、Qwen4 Max、MiniMax M4、MiniMax M3、MiniMax M3.1 Flash、Hy4、Hy4 Flash、MiMo V2.6 Flash、MiMo V2.6 Pro、Step 5、LongCat 2.5、Muse Ember 1.1（受 Meta 地区政策限制）、Beam Contributor（免费，需允许训练；中国大陆、港澳等地区不可用）、Iceman Contributor Free（限时免费，需允许训练）、SubQ Savant 1.4 Free（限时免费，受地区限制；请求可能保留用于滥用核查）；部分模型受地区与工作区隐私设置限制。",
-        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。不同模型的保留期和零数据保留政策见当前官方逐型号表。Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。 2026-12-20 公共 Go 目录还列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 等独立决策接口及 embedding 模型，按对应接口使用。聊天可用模型以当前模型列表为准。Muse Ember 1.1 受 Meta 地域政策限制，保留数据 30 天，不用于训练。"
-      },
-      "plan": "OpenCode Go"
-    },
-    {
-      "changeId": "change-b19372c091e3cf8a284c04ec",
-      "id": "plan-0095",
-      "kind": "plan",
-      "vendor": "GitHub Copilot",
-      "name": "Enterprise",
-      "checkedAt": "2026-12-20",
-      "sourceUrls": [
-        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
-        "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
-        "https://docs.github.com/en/copilot/get-started/plans",
-        "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
-      ],
-      "fields": [
-        "models",
-        "note"
-      ],
-      "before": {
-        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3、Kimi K3.1 Pro、MAI-Code-1.1-Flash、MAI Code 2、MAI Code 2 Flash。",
-        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费席位分批开放，管理员须启用。仍用高级请求的年付无资格。Kimi K3 预定 12 月 18 日退役。Claude Opus 4.8 基础版于 2026-11-16 退役。"
-      },
-      "after": {
-        "models": "Claude Haiku 5.5、Claude Opus 5.5、Claude Fable 5.1、Claude Fable 5.2、Claude Sonnet 5、Claude Sonnet 5.5、Gemini 4 Carbon、Gemini 4 Hydrogen、Gemini Helium、Gemini 4 Neon、GPT-5.3-Codex、GPT-5.6 Luna、GPT-5.6 Sol、GPT-6 Astra、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol、GPT-6.1 Terra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.3 Astra、Grok 4.5、Grok 4.7、Kimi K3.1 Pro、MAI Code 2、MAI Code 2 Flash。",
-        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15 向用量计费席位分批开放，管理员须启用。仍用高级请求的年付无资格。Kimi K3 与 MAI-Code-1.1-Flash 于 2026-12-18 从全部 Copilot 入口退役，分别迁移至 Kimi K3.1 Pro 与 MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。 Gemini Helium 自 2026-12-18 向用量计费席位分批开放（GA），组织管理员可管理模型策略。"
-      },
-      "plan": "Enterprise"
-    },
-    {
-      "changeId": "change-ef5c0026ea275b86cfb6062d",
-      "id": "plan-0089",
-      "kind": "plan",
-      "vendor": "OpenCode (Anomaly/SST)",
-      "name": "OpenCode Go Plus",
-      "checkedAt": "2026-12-20",
-      "sourceUrls": [
-        "https://opencode.ai/docs/console/go/",
-        "https://opencode.ai/inference/go/v1/models"
-      ],
-      "fields": [
-        "note"
-      ],
-      "before": {
-        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。数据保留期 55 天。Muse Spark Contributor 与 Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。"
-      },
-      "after": {
-        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。不同模型的保留期和零数据保留政策见当前官方逐型号表。Beam Contributor 要求允许训练。Iceman Contributor Free 仍为限时免费。 2026-12-20 公共 Go 目录还列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 等独立决策接口及 embedding 模型，按对应接口使用。聊天可用模型以当前模型列表为准。Muse Ember 1.1 受 Meta 地域政策限制，保留数据 30 天，不用于训练。"
-      },
-      "plan": "OpenCode Go Plus"
     },
     {
       "changeId": "change-02be8883bc93465935654d3d",
