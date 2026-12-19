@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-19-google-spannercg-open-source",
+      "date": "2026-12-19",
+      "title": "Google 开放 SpannerCG 代码图谱与 MCP 工具",
+      "summary": "Google Cloud 发布介绍 MIT 开源代码图索引和 MCP 工具 SpannerCG，团队可在 Spanner 中集中保存结构化代码图，接入 Claude Code、Antigravity、Codex 等工具进行跨库导航与影响分析。官方内部 A/B 测试最高减少 50% tokens、65% 工具调用，结果随仓库与模型变化。部署需要配置 Spanner，个人可试用本地 Spanner Omni。",
+      "category": "tool-update",
+      "vendor": "Google",
+      "source": "Google Cloud 官方博客及开源仓库",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "evidenceUrls": [
+        "https://github.com/cloudspannerecosystem/spannercg"
+      ],
+      "checkedAt": "2026-12-20"
+    },
+    {
       "id": "2026-12-18-copilot-gemini-helium",
       "date": "2026-12-18",
       "title": "GitHub Copilot 正式开放 Gemini Helium",
@@ -646,6 +660,22 @@
       "needsPricingFollowUp": false
     },
     {
+      "id": "2026-12-11-google-gemini4-cache-write-pricing-notice",
+      "date": "2026-12-11",
+      "title": "Google 预告 Gemini 4 API 缓存写入计价变更",
+      "summary": "Gemini API 12 月 11 日公告，2027-01-12 起，Gemini 4 缓存写入按对应服务层基础输入价的 1.25 倍计费，默认缓存窗口至少 5 分钟，读取仍减免 95%。可逐请求关闭写入，已缓存前缀仍可读取；Batch 暂不适用新规，Gemini 3 及更早版本不变。此为未来 API 计费安排，订阅和第三方入口另核。",
+      "category": "pricing-change",
+      "vendor": "Google",
+      "source": "Google Gemini API 发行记录及缓存指南",
+      "url": "https://aistudio.google.com/docs/caching",
+      "evidenceUrls": [
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/pricing"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-20"
+    },
+    {
       "id": "2026-12-10-unreal-engine-5-9-coding-agents",
       "date": "2026-12-10",
       "title": "Unreal Engine 5.9 在编辑器中接入四款编程助手",
@@ -790,6 +820,22 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "gemini-api-gemini4-durable-implicit-cache-20261204",
+      "date": "2026-12-04",
+      "title": "Gemini API 为 Gemini 4 增加持久隐式缓存",
+      "summary": "Gemini API 12 月 4 日发行记录确认 Gemini 4 可将被逐出的隐式缓存前缀放入加密 SSD，最长 12 小时，不收取额外存储费用。项目间仍隔离，获批零数据留存（ZDR）的项目继续使用内存缓存。命中没有固定保证；2027-01-12 缓存写入计费另有公告。",
+      "category": "tool-update",
+      "vendor": "Google",
+      "source": "Google Gemini API 发行记录及缓存指南",
+      "url": "https://aistudio.google.com/docs/changelog",
+      "evidenceUrls": [
+        "https://aistudio.google.com/docs/caching",
+        "https://aistudio.google.com/docs/zdr"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-20"
+    },
+    {
       "id": "2026-11-23-glm-5-4-autoclaw-quota",
       "date": "2026-12-03",
       "title": "GLM-5.4 的 AutoClaw 说明改为周额度 1.5 倍",
@@ -873,6 +919,22 @@
       "evidenceUrls": [
         "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
       ]
+    },
+    {
+      "id": "2026-12-01-google-gemini4-argon-api-deprecation",
+      "date": "2026-12-01",
+      "title": "Gemini 4 Argon 退役，已有 API 请求转至 Carbon",
+      "summary": "Google 12 月 1 日公告，12 月 15 日起 Gemini 4 Argon 在 AI Studio 中不再可选。现行模型与退役文档确认，新项目不能调用 gemini-4-argon，已有项目请求自动转至 gemini-4-carbon 并以 Carbon 费率结算。接口和标准费率相同，复杂任务可能用更多思考 tokens；Gemini Developer API 之外的渠道需要单独核对。",
+      "category": "deprecation",
+      "vendor": "Google",
+      "source": "Google Gemini API 发行记录、模型及退役文档",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-argon",
+      "evidenceUrls": [
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/deprecations"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "2026-11-30-grok-build-2-0-5",

@@ -2,6 +2,72 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "54c0130a11713aee3750dc7b4bbe4a9e3575a84b20a1cb0eed14439ff45c5dc7",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "contentHash": "7931fc0422513397b19474ce2fb9239a42c87fee94c00b9be0baf32e652a0518",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "Google Cloud 原文日期 2026-12-19，官方链接的 MIT 仓库确认实际工具和 CLI、MCP 插件。官方内部样本最大节省不是套餐额度或公允评测，部署成本依所用 Spanner。",
+      "curatedId": "2026-12-19-google-spannercg-open-source"
+    },
+    {
+      "id": "414e6cafd94fa8337981f525a20e4fcd85fab974926a3d25f9555a82b320f8b1",
+      "url": "https://aistudio.google.com/docs/caching",
+      "contentHash": "8510a4ea5a99a625c88e2dc70c8b9c4500d729608f3c13a0ba5f47c6c27d48a2",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "12-11-2026 官方发行记录明确公告日，缓存指南明确 Jan12 生效日、1.25 倍写入、0.05 倍读取、逐请求关闭及 Batch 排除。尚未生效，API 计费和订阅额度分别待审。",
+      "curatedId": "2026-12-11-google-gemini4-cache-write-pricing-notice",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "8c4408d9cd533abd8fd30e0d848ca80eb06443f013fb618167914783dfa99efc",
+      "url": "https://aistudio.google.com/docs/changelog",
+      "contentHash": "73b0719c4e3b6cf65c724d137413a3e93eae797c69891f028f9d3983682e8404",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "12-04-2026 官方发行记录确认为持久隐式缓存能力，12 月 9 日媒体是同一事件后续报道；发布已待办历史 ID，区分免费存储与翌年新写入费用。",
+      "curatedId": "gemini-api-gemini4-durable-implicit-cache-20261204",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "f75c7ffed3e18351b669d88368489e4c532e5e268edce73d04a8c536eac622fa",
+      "url": "https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM",
+      "contentHash": "8438f47e0e7093e93f56dd1d4f9de55190784e7766959aee17c344d38bb0c7d7",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "12-04-2026 官方发行记录确认为持久隐式缓存能力，12 月 9 日媒体是同一事件后续报道；发布已待办历史 ID，区分免费存储与翌年新写入费用。",
+      "curatedId": "gemini-api-gemini4-durable-implicit-cache-20261204",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "b93383e26b4dd7c044f749b777ce22bc1072f51f80f488c62ca9261bca02b335",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-argon",
+      "contentHash": "6bc90bbc0edab9a41fdf939d8eca1ff1548054c00c6b1d69b070fc61dc4fb71f",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "12-01-2026 官方发行记录给出公告日及 12-15 迁移日；今读模型卡与官方退役表，新项目不能调用、旧项目路由 Carbon。区分 Gemini Developer API 和其他独立渠道，不据此改任何套餐。",
+      "curatedId": "2026-12-01-google-gemini4-argon-api-deprecation",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "258cade2cefa32535d751e8d636839d174d2a1986558fae0c18be6260145a1c7",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+      "contentHash": "9038bba7a6a38347bb470325773ee6eebeeeeb2b2bd6481cef590cb77baf9560",
+      "status": "deferred",
+      "reviewedAt": "2026-12-20",
+      "reason": "重新核对独立 API 模型卡标准短上下文每百万 tokens 输入 $5、缓存读 $0.50、输出 $30，并核对 Codex credits 文档 125、12.5、750，购买 credits 的优惠已结束。两套计费独立，确切变价日未公布；正式价格变更与日期待单独审计。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
+      "url": "https://openai.com/index/retell-ai",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "重读 2026-10-27 OpenAI Retell 客户案例，修订标题和摘要仍描述客户语音评测与 Codex 使用；无模型新发布或套餐权益变化。"
+    },
+    {
       "id": "b4d984e4568a0dca69ba95c6d320b0311e14e1e3b6a506fa2e1f7260121a74bf",
       "url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/",
       "contentHash": "aae27fb35a770a24c4d96c0f25c9e0d3ab9dc1d36fd6ad6b26103dafb2488d8c",
@@ -484,14 +550,6 @@
       "reason": "Muse Code 官方订阅说明仍同时设五小时及每周上限，按月收费。Contributor 订阅默认开启，可切换；API 与按量入口另计。旧 Ember 1.1 事件已经收录，当前没有新独立发布日期。",
       "contentHash": "8a01eaf01ca1094115aae2d817b96cb1168f3ea36b178dfaff798d92a5561ab3",
       "needsPricingFollowUp": true
-    },
-    {
-      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
-      "url": "https://openai.com/index/retell-ai",
-      "status": "rejected",
-      "reviewedAt": "2026-12-19",
-      "reason": "本轮直读原文显示 10 月 27 日 Retell 客户案例，介绍语音及 Codex 应用。RSS 标题时间曾发生回退，本轮页面没有新的编程模型发布。",
-      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44"
     },
     {
       "id": "022cf29c46f456957766295c527c734871043fec75edf35ca197bfd2c71b38f6",
@@ -1528,14 +1586,6 @@
       "status": "rejected",
       "reviewedAt": "2026-12-16",
       "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
-    },
-    {
-      "id": "f75c7ffed3e18351b669d88368489e4c532e5e268edce73d04a8c536eac622fa",
-      "url": "https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM",
-      "contentHash": "8438f47e0e7093e93f56dd1d4f9de55190784e7766959aee17c344d38bb0c7d7",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "InfoQ 转述 Gemini 4 Neon 缓存折扣。本轮没有核对到官方原文，不用媒体链接写成套餐权益。"
     },
     {
       "id": "4dd46a9772025292a4d7fa9b6f7012b26798ec270b2cdea17d0f8cd827b0d502",
