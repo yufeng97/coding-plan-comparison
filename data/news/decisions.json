@@ -2,31 +2,197 @@
   "schemaVersion": 1,
   "items": [
     {
-      "id": "81d5c3cae86dbff8be54d5c4a55b3de73c19def0308b493990ccd7b223584cb6",
-      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
-      "contentHash": "134240f106bb325f51c80749261ecd208699eac185216a2cfa0e416d83632f15",
+      "id": "b4d984e4568a0dca69ba95c6d320b0311e14e1e3b6a506fa2e1f7260121a74bf",
+      "url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/",
+      "contentHash": "aae27fb35a770a24c4d96c0f25c9e0d3ab9dc1d36fd6ad6b26103dafb2488d8c",
       "status": "published",
-      "reviewedAt": "2026-12-19",
-      "reason": "12 月 18 日官方更新日志确认全部 Copilot 体验退役 Kimi K3 与 MAI-Code-1.1-Flash，建议改用 Kimi K3.1 Pro 与 MAI Code 2 Flash。支持模型文档的退役表日期一致。",
-      "curatedId": "2026-12-18-copilot-kimi-k3-mai-code-retire",
+      "reviewedAt": "2026-12-20",
+      "reason": "12 月 15 日官文原始日期与 1.149 公开预览条件明确，2027-01-29 为未来 GA 与默认开启日。Secret Protection AI Credits 独立，公告估计仅扫描组件而非整次审查，不推定每档自动配置。",
+      "curatedId": "2026-12-15-copilot-secret-scanning-vscode-preview",
       "needsPricingFollowUp": true
+    },
+    {
+      "id": "5183f82fbc2169a973fdf400b330008b02855d90eb6a59291a708a40480b6ff8",
+      "url": "https://blog.github.com/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members/",
+      "contentHash": "9035e97ef8069587cbd8a8ba00470ecb52f29132ac7f8fa7dd14404490824523",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "GitHub Enterprise 团队成员上限通用管理改进，非 Copilot 模型、编程 Agent 功能或编程订阅资格。"
+    },
+    {
+      "id": "4e8d7ac29fe69b03c9dcc68b0be44b51fb9700b8a8bc000be8e2aa223bf27a5c",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "contentHash": "beb2a64338b11af3ffacb6d0ec9bd213364c3cb504b80d0c8038557780f66ccd",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "OpenAI 客户案例说明 Meesho 使用既有 Codex 审查低风险 PR，未公布新编程模型或订阅资格。"
+    },
+    {
+      "id": "8613b98d30c20058ed6a42d168c33a0fcff9968ef4f6730cbe8aed5d9a1a6ec5",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "contentHash": "2b7ae840e9b713fe51ae256b826b51e3f5a247b9ad954cb0049ce43a0f2b2e0f",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "Anthropic 安全事件披露、停止滥用活动，不是新编程模型或工具上线。"
+    },
+    {
+      "id": "d479c9a88cf521215d7ca1567778c02e66530929d0e4325af4877df22f5d3eb7",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "contentHash": "2e7e7ed99ac3104f2ea1fdc075a1812733bd2f5bbd04b66a3946fc57c0bbf9eb",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "Google 科研应用案例回顾 Gemini 4 已有模型，未宣布新版本或编程订阅权益。"
+    },
+    {
+      "id": "e86aae62215a24bc76a7862cd15a735f9bd214f565c5b86e64468bb6043a84b7",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "contentHash": "7bd864095129822dd225b1a436e5d0e96f1810fe108cacc6800c36be75034902",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "OpenAI 安全研究文章演示已有推理模型参与研究，未宣布新模型或可选择的编程产品版本。"
+    },
+    {
+      "id": "5594ecef1d45da41fe2365efc00624315b654b61a6b0463f3e34d1918b63b199",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "contentHash": "bcd64c2d226b247d79ac2ac05eaf29bff003bffd805906a464eb7059d0820f6d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "Mistral Crash Dynamics / Crashtral 为车辆碰撞物理仿真专用早期预览，计划 2027 年 1 月发布权重；当前无编程模型或 Agent 入口。"
+    },
+    {
+      "id": "ed61a35fb51a9b47eeb642fd555f945bae42b24b29cc9a2382c7d8888cd06adf",
+      "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+      "contentHash": "f7183ac98b281afdf2529c27a11f559fc5dd08aa9e019ee292aa1cee2d91d1b7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "官方开发者文章说明如何调整 Agent 领域评测指标，属于方法教程，原文没有新模型或编程套餐发布；缺发布日期不使用采集日。"
+    },
+    {
+      "id": "be3b1d34107991259e7d370e12ed725a8e8a7079558e52210eb20ccbf6e7f4af",
+      "url": "https://github.blog/changelog/2026-10-02-copilot-code-review-api-support-and-new-default-effort-level",
+      "contentHash": "a08f5cbc35f5ff5fb9fd6e297f7b9ab9c69df3211da4723f704882af8ecfdcc6",
+      "status": "deferred",
+      "reviewedAt": "2026-12-20",
+      "reason": "2026-10-02 官方确曾宣布 REST/GraphQL 发起 Copilot 代码审查和 Balanced 默认值。Balanced 已有 12 月后续策略公告，API 入口历史可用性需结合现行文档核对；保留历史候选，不重发旧默认值。"
+    },
+    {
+      "id": "f833eccb65deeb7db0bf568ae25e756452dcce15d5436c2ff8cef6b6e1a9b1b3",
+      "url": "https://github.blog/changelog/2026-10-06-update-your-ide-to-restore-agent-activity-in-copilot-usage-metrics",
+      "contentHash": "caa4f7256b3b2b80cf032b5be05c9e6ab2a616312e79edd88f2ccfde06f9bd74",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "2026-10-06 GitHub 通知 IDE 客户端切换 SDK 后用量报表缺数和恢复安排，属于历史故障修复；已有更新的用量报表公告，未出现本轮新故障或模型发布。"
+    },
+    {
+      "id": "02fd53cd50909177d984571ce910093095dcead295020f8ccedba9f38dbadf0d",
+      "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+      "contentHash": "34eb02ef75eabef2cda677ca93c6e74ca901cf3a5e27514967c8117dfdc88fdf",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "已重读 12 月 15 日 GitHub 官方公告，Agent Merge 云端自动审查修复与逐步推广已按同一来源、真实日期写入现行精选；登记本候选稳定 ID 与哈希，不重复发稿。",
+      "curatedId": "2026-12-15-copilot-agent-merge-cloud",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2c869848a53dcf22a1ea2df0a6c24343642958af4c85139d81a32067a4381602",
+      "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/",
+      "contentHash": "583cfb8b28e02d92c30356f34e7cb9a3aade5c9a01c21938c0b334e776fd681c",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "已重读 12 月 15 日 GitHub 官方公告，自动化分享和新工具、分支操作已写入同一正式精选；登记候选哈希，不重复发稿。",
+      "curatedId": "2026-12-15-copilot-automations-sharing",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "e864f9d1fc06c013df11bda2492f9b75018839c6b3cf79e02d8e94af5ad32c40",
+      "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+      "contentHash": "1a2c20471dcd3cd11f4aeecd26464048d9eab611dc203b0fa8525360bf7583f2",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "重读 12 月 1 日官网原始公告，企业团队模式预览下定向模型规则已失效是实际约束；补入原事件，保持 2027-01-12 迁移日与原公告日期。",
+      "curatedId": "2026-12-01-copilot-org-model-rules"
+    },
+    {
+      "id": "facdb5cbef6fd24cc0fb273e23e0fe279c21c38185c671aeefb3a2fc52f99df6",
+      "url": "https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available",
+      "contentHash": "a3d273af14e9039b05d5713d0a715035cd5d7ff84933207448209b9085094c81",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "重读 Epic 12 月 10 日首发与 5.9 官方发行说明，明确外部 Agent 本身为实验性、默认关闭，实际通过自有账号和模型。这些资格说明此前摘要漏列，修订原条目。",
+      "curatedId": "2026-12-10-unreal-engine-5-9-coding-agents"
     },
     {
       "id": "75074d94d5926bb829512407f602805aaf019ab35809a779b5530bdd9a2b6303",
       "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
       "contentHash": "089fba7fb3b9c0afd997018c53d792f40e0a8731bfdb030b80f0f4127285d9a5",
       "status": "published",
-      "reviewedAt": "2026-12-19",
-      "reason": "12 月 18 日官方更新日志确认 Gemini Helium 在用量计费的 Pro、Pro+、Max、Business 与 Enterprise 正式可用，年付高级请求订阅除外。支持模型与价目文档列出 GA 与刊例价。",
+      "reviewedAt": "2026-12-20",
+      "reason": "12 月 18 日官方公告和现行两组套餐表共同确认 GA、五个用量计费档及继承 Enterprise 资格的 Copilot access、年付高级请求排除、分批开放与管理员策略。价目独立核对，权益走单独审计。",
       "curatedId": "2026-12-18-copilot-gemini-helium",
       "needsPricingFollowUp": true
+    },
+    {
+      "id": "81d5c3cae86dbff8be54d5c4a55b3de73c19def0308b493990ccd7b223584cb6",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "contentHash": "134240f106bb325f51c80749261ecd208699eac185216a2cfa0e416d83632f15",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "实际退役公告当天明确两个完整模型名与替代型号；当前模型表的退役记录日期一致，现售模型和各档矩阵已移除两旧型号。上游 API 与其他平台独立。",
+      "curatedId": "2026-12-18-copilot-kimi-k3-mai-code-retire",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "4c4897cedac81cde56a78272791650fa0560764ab5e59d8d51b6e65f490c1b1a",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "contentHash": "0d48fbf132d218198f1319ae8ff09ea60cf6455718c033a37cc326b2373c4b5b",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "官方仓库 v2.1.353 非预发行，published_at 为 12 月 18 日 20:34:55 UTC，MCP Skills GA 与重要文件保护修复明确，Bedrock Opus 4.1 日期为该入口提醒。",
+      "curatedId": "2026-12-18-claude-code-2-1-353"
+    },
+    {
+      "id": "d6aa18c5f02ff355fee80d7ced14b5579d5b3ec1c3d093a06dc3f05f060300a2",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "contentHash": "1b64494c962b3fec8b02fe1d887eea0451cafae2e9e01bbb545ed999794d2058",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "12 月 18 日官方公告披露已随 Fable 5.2 实施的训练限制及下一代 Opus 将实施的 LLM 预训练规则，影响相关研发选型。区分已发生与未来措施，未推定普通编程被禁止。",
+      "curatedId": "2026-12-18-anthropic-ai-research-safeguards"
+    },
+    {
+      "id": "4b886d49294609d9efc5b34c5d3d4aef349df1e042ffc164461d9ea5bff4ad81",
+      "url": "https://grok.com/news/grok-build-adds-mac-vms",
+      "contentHash": "f86e34e2d28d2b65db84d74c6c19dfe2425280b9b7750fb163d90554ab5569b5",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "12 月 17 日官文明确 macOS beta、Linux nested virtualization 与 Android 模拟器。另有实际环境配置指南。前日 Windows VM beta 为不同公告，未扩大任何具体档位的权益。",
+      "curatedId": "2026-12-17-grok-build-mobile-cloud-beta"
+    },
+    {
+      "id": "0633cc0096e4c15b7052f96c21e4c7f70dd0afeb5e8d7b03b1fc99811d9d4dea",
+      "url": "https://typesafe.ai/blog/jev-1-16",
+      "contentHash": "9dee53613b905d275d331e552fee033787100778e667a01ff0fa714702c1bf93",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "厂商官网公告、Vercel 12 月 16 日开发者发行说明相互印证官方身份、版本 ID、支持期与日期。Go 公共接口当前列为 decision 类型、三档有明确用量字段；未把目录观察日认作首次上线日期。续费价和实际用量独立核对。",
+      "curatedId": "2026-12-16-typesafe-jev-1-16-lts",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "ebba7d7b1d91adf38a1cb81d7f4fd381ac80f9c71bfb4b75a558f99068055a9f",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "contentHash": "c4b49ddd1ac5a731a0761f6003843773c814ab3d48c7c6b9cbdb85ea925bd572",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "原文为明确日期的新模型发布，并提供限于获批 Fairwind Beacon 客户的当前 API 与代码修复 Agent 入口。影响安全研发的模型选择，已明确限定适用范围。",
+      "curatedId": "2026-12-16-google-gemini-titanium-beacon"
     },
     {
       "id": "88f5bfc0a828ea1a25fbd3dade3d11c31c145a64263a73f382c8a996f73bbf1b",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
       "contentHash": "46baa0180abae86dbad833796324a68597c98fdc465ee87c16850ea4c6e8b5d0",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "OpenAI 内部研究综述，讨论研究者对 Codex 决策的理解程度，没有新的编程模型、订阅价格或额度变化。"
     },
     {
@@ -34,7 +200,7 @@
       "url": "https://openai.com/index/how-we-built-intelligent-ui",
       "contentHash": "ddbb3170816784478f287122a0c622a96e10b983375b754a2e2401808f37ec6e",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "介绍 ChatGPT 回答界面的实现，属于产品工程说明，不改变编程订阅价格、额度或模型资格。"
     },
     {
@@ -42,7 +208,7 @@
       "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "contentHash": "1a585e2ba68ebe6c83d8e3bc78ceb79237685bb36b7e74e0eca26f3e2946cfcb",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "客户案例，不改变 Codex 或 ChatGPT 订阅的价格、额度或模型资格。"
     },
     {
@@ -50,7 +216,7 @@
       "url": "https://openai.com/business/customer-stories/qodo",
       "contentHash": "34466a281b17224adb399b35a22fd7e2ee78047d9b6d49c3f0652307aee8ae8c",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "客户案例，比较代码审查效率，不构成新的编程模型发布或套餐权益变化。"
     },
     {
@@ -58,7 +224,7 @@
       "url": "https://openai.com/index/faster-inference-with-etched",
       "contentHash": "1e8f0b19b320f5151214dd5925295fd2cfde1f52f712e771f9999329505e5a98",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "介绍用模型优化 Etched 芯片推理内核，属于硬件与工程合作，不改变编程订阅或公开模型目录。"
     },
     {
@@ -66,7 +232,7 @@
       "url": "https://openai.com/index/market-beyond-your-means",
       "contentHash": "5ee08afe27266442731ddbd589179c4107c6e50c85a46599f23895aedb899de3",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "发布 ChatGPT 营销插件，面向营销工作流，与编程订阅或编程模型无关。"
     },
     {
@@ -74,7 +240,7 @@
       "url": "https://openai.com/business/customer-stories/perfectted",
       "contentHash": "0b6a28f7e27d71df413bb87c7b8b0c57891ccdb9ebede69963f6fdf85d0aafaa",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "客户案例，不改变 Codex 或 ChatGPT 订阅的价格、额度或模型资格。"
     },
     {
@@ -82,31 +248,23 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
       "contentHash": "c34ce661f6dc6ea0108a4cf02cf6a6c9354994d713dd8c60fdb7dccd2ef52142",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
-      "reason": "12 月 16 日发布 Gemini Live 1 与 Duplex 1，面向实时语音对话和 Gemini 应用，公告未涉及编程订阅或编程模型入口。"
+      "reviewedAt": "2026-12-20",
+      "reason": "12 月 16 日 Google 公告 Gemini Live 1 与 Gemini Live Duplex 1 面向实时音频视频交互，AI Studio 与 Live Interactions API 可用；尚无具体编程代理入口或编程模型资格变化，本次不作编程模型发布精选。"
     },
     {
       "id": "7bf8e7c622675fd86a6ea190b660923902749654c453ef5290d4b583c212ad76",
       "url": "https://cognition.com/blog/zellic-joining-cognition",
       "contentHash": "685720c2482a0101d129b9de7a3f2cf52d1540f899379b38d265807dce627775",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "Cognition 收购安全研究团队并用于 Devin Security，未公布 Devin 编程套餐的价格、额度或模型资格变化。"
-    },
-    {
-      "id": "ebba7d7b1d91adf38a1cb81d7f4fd381ac80f9c71bfb4b75a558f99068055a9f",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "contentHash": "c4b49ddd1ac5a731a0761f6003843773c814ab3d48c7c6b9cbdb85ea925bd572",
-      "status": "rejected",
-      "reviewedAt": "2026-12-19",
-      "reason": "Gemini Titanium 仅向 Fairwind Beacon 审核合作方开放，属于网络安全模型，不是编程订阅或通用编程模型上线。"
     },
     {
       "id": "d5e7aa04c64b459cb96f33c9f00f6e2d324ee3a0e899fd6dd1cdc393de0c3bfc",
       "url": "https://www.minimax.io/blog/m4-rl-mopd",
       "contentHash": "8e7f75e68366ae4210c4c7f5af9a548b4a8f2795133ceb916eec940a25e55356",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "MiniMax 研究博客说明已发布 M4 的训练方法，没有新的模型上线、套餐或额度变化。"
     },
     {
@@ -114,7 +272,7 @@
       "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
       "contentHash": "fa8a1774f9d2870322acc5c5a59293e45c1eb79e20aabf2a8a03397f628e31dd",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "客户案例，不改变 Codex 或 ChatGPT 订阅的价格、额度或模型资格。"
     },
     {
@@ -122,7 +280,7 @@
       "url": "https://github.com/jfmaes/aitopsy",
       "contentHash": "916669ca260a3d45d0302fd8b421c08aecbb320ab277ee91b85d9b1beb2b55d2",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
     },
     {
@@ -130,7 +288,7 @@
       "url": "https://stencil.so/blog/joining-fal",
       "contentHash": "51c910df8710d46b97c2abebdbea3f5f6292fb447d5beecbdaa14a5c20df8233",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "Stencil 官方博客确认被 fal 收购，未公布 omp 或 Tern 的套餐、额度或模型资格变化。"
     },
     {
@@ -138,7 +296,7 @@
       "url": "https://github.com/praxosAi/horoscode",
       "contentHash": "4b373c4a6b13479955536b60ad94220c19302ec3bb5bddcfa387806f80030551",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
     },
     {
@@ -146,7 +304,7 @@
       "url": "https://github.com/TomerAberbach/profiler-md",
       "contentHash": "eac20d5316407c1a2e04a0fa9890b23024519af1f8c7beae535745500ac65181",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
     },
     {
@@ -154,7 +312,7 @@
       "url": "https://www.oschina.net/news/504371",
       "contentHash": "b9434a42d6ffb66caeb555db660d13d7b9b021406cae96b1a36823d00bb13e63",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "开源中国转述。官方仓库确认 Termexo v0.25.0 于 12 月 17 日发布，但是第三方终端工作台，不属于本站跟踪的主流编程订阅或主力编程工具。"
     },
     {
@@ -162,7 +320,7 @@
       "url": "https://github.com/ringlochid/polyact-cli",
       "contentHash": "8d65f35b40e507f46cbdc4a4fbeb88f9717263634d16022069a668c047cde49d",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
     },
     {
@@ -170,7 +328,7 @@
       "url": "https://github.com/tokenkitty/tokenkitty",
       "contentHash": "a2b3a2952b9110e1669b045d3f7f7ff66984624979addbdde64f7eba66adb060",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
     },
     {
@@ -178,7 +336,7 @@
       "url": "https://www.oschina.net/news/504356",
       "contentHash": "c4ca808fb653bdc1a9876007c532cb96d54cecf1bde8fb9b604e0562feb4f241",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "开源中国转述。官方仓库确认 Verre v0.7.3 于 12 月 16 日发布，但是第三方客户端，不属于本站跟踪的主流编程订阅或主力编程工具。"
     },
     {
@@ -186,7 +344,7 @@
       "url": "https://hypersetai.com/",
       "contentHash": "ebacd697c1938daa526a15f1b37f19a2eae84564948e8e783589af0e2c8dde98",
       "status": "deferred",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "未命中已知厂商。官网介绍编码代理与 7 天试用，定价页 404，首页无正式发布日期，Windows 与 Linux 预告 2027-01-12。留待核订阅资格与发布日。"
     },
     {
@@ -194,23 +352,23 @@
       "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
       "contentHash": "611a91a9d028765e4910a742203377f7f357729e65e1664c5c014a97f266a3aa",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "第三方榜单帖。DeepSeek-V4.1-Flash-1214 已按官方文档于 12 月 14 日收录，不用社交媒体链接重复发布。"
     },
     {
       "id": "1448b43cc430df3e5309750d1632e3dc486bdbe190b62ae523483b3d5242d030",
       "url": "https://www.oschina.net/news/504324",
       "contentHash": "5e1e79725e4c2fa67af82264fb066c420279e7fefd3b112aa681683d768c57f4",
-      "status": "rejected",
-      "reviewedAt": "2026-12-19",
-      "reason": "禅道研发管理软件更新，不属于编程订阅、编程模型或主流编程 Agent 的选购变化。"
+      "status": "deferred",
+      "reviewedAt": "2026-12-20",
+      "reason": "已核实禅道官网主体。开源版 23.0 公告与媒体标题存在功能口径差异，IPD 6.0 官文明示研发对话和 Agent 编码，但独立模型、用量及开源版具体资格未核实。继续查实际编码入口与购买条件。"
     },
     {
       "id": "9f743501a8d94e1f3a6d726ccb53d5b7948bc16284cc212f218259bd2cfb0a49",
       "url": "https://github.com/Hash-7777/HashGentic-CLI",
       "contentHash": "7e64490603bedb7bd3b9efc81893ee1856b30d57ac0051c1f2154c8922281e06",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
+      "reviewedAt": "2026-12-20",
       "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
     },
     {
@@ -218,8 +376,32 @@
       "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
       "contentHash": "33497c6846b50dee80abbcde020b5b7812e930861c22bc46841e50baea8dcfeb",
       "status": "rejected",
-      "reviewedAt": "2026-12-19",
-      "reason": "GitHub 官方博客分析 Copilot Fusion 的能耗估算，没有新的套餐资格、价格或模型上线变化。"
+      "reviewedAt": "2026-12-20",
+      "reason": "GitHub 官方博客为 Copilot Fusion 既有模式的能耗估算研究，与已发布模式和既有评测有关，没有新的模型上线或资格变化。"
+    },
+    {
+      "id": "c72aa8890104d0f8a3d83681e76564c2b3969cb3cb71b066a3da64cb97413265",
+      "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
+      "contentHash": "14c97764c753eb1b6a594257ee5e643629b6730057e32a8f5dd70d6f807c64ec",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "内容哈希已变化。仍是个人博客对插件效果的讨论，没有官方产品发布、套餐或模型资格变化。"
+    },
+    {
+      "id": "84a0931151d6068099477257f47616f21aee00d601306f377c4f47f55ac7e3eb",
+      "url": "https://www.vals.ai/research/ibm-bob-swebench-multimodal",
+      "contentHash": "69a0a2871eb069172afc87398995bd8c39462bd6f2d80b0e87ca16f4ebe5a32a",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "Vals AI 的第三方 IBM Bob Shell 2.1.0 评测样本只有 22 道 SWE-bench Multimodal 任务，Pro 账户与 Agent 模式，模型未披露。新闻队列不以评测文章日期作为模型发布日，未将成绩纳入正式评测。"
+    },
+    {
+      "id": "b6d838e4ad6ee830b4dccd526489a826f378b90261b11dbeeae150e82f18138c",
+      "url": "https://oldmanrahul.com/2026/12/18/who-decides-your-agent-is-done/",
+      "contentHash": "b52a574ab1879c1573ae231fc824543dd13443a377a07afa217bc8bdcf6be605",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "个人博客讨论如何判断编程 Agent 任务完成，未公布厂商模型、正式工具发版或订阅资格变化。"
     },
     {
       "id": "d5f66f509930544b5d8f0171ff4f6709e88387e43446b19f1ded24840fa4d245",
@@ -634,15 +816,6 @@
       "curatedId": "2026-12-16-copilot-app-mcp-apps-preview"
     },
     {
-      "id": "facdb5cbef6fd24cc0fb273e23e0fe279c21c38185c671aeefb3a2fc52f99df6",
-      "url": "https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available",
-      "status": "published",
-      "reviewedAt": "2026-12-18",
-      "reason": "Epic 12 月 10 日正式版公告确认四个编程代理可以通过 Unreal Assistant 使用，Unreal MCP 为实验功能。",
-      "contentHash": "a3d273af14e9039b05d5713d0a715035cd5d7ff84933207448209b9085094c81",
-      "curatedId": "2026-12-10-unreal-engine-5-9-coding-agents"
-    },
-    {
       "id": "b9b4762bd47b1ac48832d1375180f7c1937b27c311d440012771332f7792ef50",
       "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128",
       "status": "published",
@@ -736,58 +909,6 @@
       "contentHash": "43b50df2d8159ea24716cd81f8606b9792f7ad391715829d9e393e1eccc3b982",
       "curatedId": "2026-12-07-meta-muse-ember-1-1",
       "needsPricingFollowUp": true
-    },
-    {
-      "id": "e86aae62215a24bc76a7862cd15a735f9bd214f565c5b86e64468bb6043a84b7",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
-      "contentHash": "7bd864095129822dd225b1a436e5d0e96f1810fe108cacc6800c36be75034902",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "研究博文，讨论程序分析，不改变编程订阅、模型资格或 Agent 产品。"
-    },
-    {
-      "id": "d479c9a88cf521215d7ca1567778c02e66530929d0e4325af4877df22f5d3eb7",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-      "contentHash": "2e7e7ed99ac3104f2ea1fdc075a1812733bd2f5bbd04b66a3946fc57c0bbf9eb",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "科研应用宣传，不是 Gemini 编程模型或套餐的新发布。"
-    },
-    {
-      "id": "02fd53cd50909177d984571ce910093095dcead295020f8ccedba9f38dbadf0d",
-      "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
-      "contentHash": "34eb02ef75eabef2cda677ca93c6e74ca901cf3a5e27514967c8117dfdc88fdf",
-      "status": "published",
-      "reviewedAt": "2026-12-16",
-      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
-      "curatedId": "2026-12-15-copilot-agent-merge-cloud",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "2c869848a53dcf22a1ea2df0a6c24343642958af4c85139d81a32067a4381602",
-      "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/",
-      "contentHash": "583cfb8b28e02d92c30356f34e7cb9a3aade5c9a01c21938c0b334e776fd681c",
-      "status": "published",
-      "reviewedAt": "2026-12-16",
-      "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
-      "curatedId": "2026-12-15-copilot-automations-sharing",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "4e8d7ac29fe69b03c9dcc68b0be44b51fb9700b8a8bc000be8e2aa223bf27a5c",
-      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
-      "contentHash": "beb2a64338b11af3ffacb6d0ec9bd213364c3cb504b80d0c8038557780f66ccd",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "客户案例，不改变 Codex 或 ChatGPT 订阅的价格、额度或模型资格。"
-    },
-    {
-      "id": "8613b98d30c20058ed6a42d168c33a0fcff9968ef4f6730cbe8aed5d9a1a6ec5",
-      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-      "contentHash": "2b7ae840e9b713fe51ae256b826b51e3f5a247b9ad954cb0049ce43a0f2b2e0f",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "安全事件通报，不涉及 Claude 编程订阅、额度或模型下线。"
     },
     {
       "id": "db0dc8bb8f48915592025c28c6e31197ea47fc5450a04575c2b0304c9ec3c30e",
@@ -986,14 +1107,6 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "5594ecef1d45da41fe2365efc00624315b654b61a6b0463f3e34d1918b63b199",
-      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
-      "contentHash": "bcd64c2d226b247d79ac2ac05eaf29bff003bffd805906a464eb7059d0820f6d",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "车辆碰撞物理模型的早期预览，权重计划 2027 年 1 月开放，不是编程模型或编程订阅。"
-    },
-    {
       "id": "ce1a43a852ca2d4f753284cea2c7abc3fdeca47d4509aaabf768795dcd6c3a24",
       "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
       "contentHash": "704421f417c6e8f71ab264973c3778ef2952387ad35789f46c2d0432d17b0f32",
@@ -1058,14 +1171,6 @@
       "status": "rejected",
       "reviewedAt": "2026-12-16",
       "reason": "通用智能体运行时博文，且候选没有发布日期，不是编程订阅或编程 Agent 套餐更新。"
-    },
-    {
-      "id": "ed61a35fb51a9b47eeb642fd555f945bae42b24b29cc9a2382c7d8888cd06adf",
-      "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
-      "contentHash": "f7183ac98b281afdf2529c27a11f559fc5dd08aa9e019ee292aa1cee2d91d1b7",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "评测方法博文，且候选没有发布日期，不是编程订阅变更。"
     },
     {
       "id": "9ca977638a0f3d3cdcb37c5e18c596c4c7f7c08465e60f427112b98207730fca",
@@ -1182,14 +1287,6 @@
       "status": "rejected",
       "reviewedAt": "2026-12-16",
       "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
-    },
-    {
-      "id": "c72aa8890104d0f8a3d83681e76564c2b3969cb3cb71b066a3da64cb97413265",
-      "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
-      "contentHash": "14c97764c753eb1b6a594257ee5e643629b6730057e32a8f5dd70d6f807c64ec",
-      "status": "rejected",
-      "reviewedAt": "2026-12-19",
-      "reason": "内容哈希已变化。仍是个人博客对插件效果的讨论，没有官方产品发布、套餐或模型资格变化。"
     },
     {
       "id": "cb57025e3e50e9dfc2572ff271d910ea87250e9d39ff58c59d05541c5bfd493d",
@@ -2163,16 +2260,6 @@
       "reviewedAt": "2026-12-15",
       "reason": "核对 GitHub 12 月 11 日公告，记录报表口径切换日与发布日期，不改计费规则。",
       "curatedId": "2026-12-11-copilot-usage-reporting",
-      "needsPricingFollowUp": false
-    },
-    {
-      "id": "e864f9d1fc06c013df11bda2492f9b75018839c6b3cf79e02d8e94af5ad32c40",
-      "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
-      "contentHash": "1a2c20471dcd3cd11f4aeecd26464048d9eab611dc203b0fa8525360bf7583f2",
-      "status": "published",
-      "reviewedAt": "2026-12-02",
-      "reason": "已核对 GitHub 更新日志：组织定向模型规则预览将于 2027-01-12 关闭，影响 Business 与 Enterprise 的模型策略，不涉及月费。",
-      "curatedId": "2026-12-01-copilot-org-model-rules",
       "needsPricingFollowUp": false
     },
     {

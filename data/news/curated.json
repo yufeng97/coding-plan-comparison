@@ -5,33 +5,59 @@
       "id": "2026-12-18-copilot-gemini-helium",
       "date": "2026-12-18",
       "title": "GitHub Copilot 正式开放 Gemini Helium",
-      "summary": "用量计费的 Pro、Pro+、Max、Business 和 Enterprise 可在模型选择器中使用 Gemini Helium，按提供方刊例价计入 AI Credits。仍用高级请求的年付订阅不包含该模型。开放为逐步推进，Business 与 Enterprise 管理员可通过模型策略管理访问。官方价目列出每百万 tokens 输入 1.50 美元、缓存 0.075 美元、输出 7.50 美元。",
+      "summary": "用量计费的 Pro、Pro+、Max、Business 和 Enterprise 分批开放 Gemini Helium（GA）；官方套餐表也确认 Copilot access 继承 Enterprise 模型资格，仍用高级请求的年付订阅除外。可从 Copilot app、CLI、IDE 等入口的模型选择器访问，组织管理员可管理模型策略。公告采用提供方刊例价，价目为每百万 tokens 输入 $1.50、缓存读取 $0.075、输出 $7.50，按 AI Credits 结算。",
       "category": "model-release",
       "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
+      "source": "GitHub 官方更新日志与模型文档",
       "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
       "evidenceUrls": [
         "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "https://docs.github.com/en/copilot/get-started/plans",
         "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
       ],
       "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "2026-12-18-copilot-kimi-k3-mai-code-retire",
       "date": "2026-12-18",
       "title": "Copilot 于 12 月 18 日退役 Kimi K3 与 MAI-Code-1.1-Flash",
-      "summary": "GitHub 确认从 12 月 18 日起在全部 Copilot 体验退役 Kimi K3 和 MAI-Code-1.1-Flash，建议分别改用 Kimi K3.1 Pro 与 MAI Code 2 Flash。Business 与 Enterprise 管理员可能需要在模型策略中启用替代模型。官方退役记录与更新日志日期一致。",
+      "summary": "GitHub 确认自 12 月 18 日起在全部 Copilot 体验退役 Kimi K3 和 MAI-Code-1.1-Flash，建议分别改用 Kimi K3.1 Pro 与 MAI Code 2 Flash。当前支持模型和套餐表已移除旧型号，Business 与 Enterprise 管理员可能需要启用替代模型。退役范围限 Copilot 入口。",
       "category": "deprecation",
       "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
+      "source": "GitHub 官方更新日志与模型文档",
       "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
       "evidenceUrls": [
         "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/"
+        "https://docs.github.com/en/copilot/get-started/plans"
       ],
       "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-19"
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "id": "2026-12-18-claude-code-2-1-353",
+      "date": "2026-12-18",
+      "title": "Claude Code 2.1.353 将 MCP Skills 转为正式可用",
+      "summary": "正式版把 MCP 服务器提供的 Skills 转为 GA，非交互 JSON 输出增加 earlier_results，并修复托管 sandbox 配置、云端会话分支切换、托管插件数据迁移及撤回时覆盖文件等问题。版本同时提示 Bedrock 的 Claude Opus 4.1 将于 2027-01-08 退役。",
+      "category": "tool-update",
+      "vendor": "Anthropic",
+      "source": "Claude Code 官方发行记录",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "checkedAt": "2026-12-20",
+      "evidenceUrls": [
+        "https://code.claude.com/docs/en/changelog.md"
+      ]
+    },
+    {
+      "id": "2026-12-18-anthropic-ai-research-safeguards",
+      "date": "2026-12-18",
+      "title": "Anthropic 公布 Claude 的大模型研发限制与回退计划",
+      "summary": "官方披露从 Claude Fable 5.2 起已调整公开模型的训练方法，以限制大语言模型预训练、架构及内核研究能力增长。下一代 Opus 计划阻止预训练相关任务，应用会显示限制并自动回退到较早模型，API 可选择回退。普通编程与非 LLM 的机器学习工作不在针对范围内，可能出现误拦截。下一代 Opus 的发布日尚未公布。",
+      "category": "industry",
+      "vendor": "Anthropic",
+      "source": "Anthropic 官方公告",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "2026-12-18-google-gemini-helium-ga",
@@ -115,6 +141,20 @@
       ],
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-17-grok-build-mobile-cloud-beta",
+      "date": "2026-12-17",
+      "title": "Grok Build 云端代理开放 iOS 与 Android 开发测试版",
+      "summary": "macOS 云端虚拟机测试版预装 Xcode 和 iOS Simulator，Linux 云端代理增加嵌套虚拟化，可运行 Android 模拟器并生成测试截图或录屏。官方将移动开发功能标为 beta，并称面向所有用户；具体云代理席位权益、用量与费用仍按账户订阅和云代理条款核对。",
+      "category": "tool-update",
+      "vendor": "xAI",
+      "source": "Grok Build 官方公告与移动开发指南",
+      "url": "https://grok.com/news/grok-build-adds-mac-vms",
+      "evidenceUrls": [
+        "https://docs.grok.com/build/agents-window/cloud-agent/mobile-development"
+      ],
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "2026-12-17-mistral-5-nano-flash-preview",
@@ -216,6 +256,34 @@
       "source": "Qwen Code 官方发布记录",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.5",
       "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "2026-12-16-typesafe-jev-1-16-lts",
+      "date": "2026-12-16",
+      "title": "TypeSafe AI 发布决策模型 Jev 1.16.0",
+      "summary": "Jev 1.16.0 是首个 LTSafe 版本，官方保证至少 24 个月可用和 12 个月退役预告，可用于应用及 Agent 的分类、路由与结构化决策，图像和长上下文仍属预览能力。OpenCode Go 当前目录已有 jev-1.16 决策接口，Vercel AI Gateway 同日开放；官方发布公告将五折介绍价写到 2026 年末。",
+      "category": "model-release",
+      "vendor": "TypeSafe AI",
+      "source": "TypeSafe AI 官方发布公告",
+      "url": "https://typesafe.ai/blog/jev-1-16",
+      "evidenceUrls": [
+        "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+        "https://opencode.ai/inference/go/v1/models",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "id": "2026-12-16-google-gemini-titanium-beacon",
+      "date": "2026-12-16",
+      "title": "Google 发布用于代码安全修复的 Gemini Titanium",
+      "summary": "12 月 16 日 Google DeepMind 发布面向软件漏洞研究和防御的 Gemini Titanium，当前仅通过经过额外审核的 Fairwind Beacon 向获批伙伴开放 API 和 CodeMender。Google 已在部分团队测试漏洞发现与修复能力，进一步扩展访问仍属计划。一般 Gemini API 和个人编程订阅的资格尚未公布。",
+      "category": "model-release",
+      "vendor": "Google",
+      "source": "Google DeepMind 官方公告",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "2026-12-16-cline-replit-transition",
@@ -479,6 +547,21 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "2026-12-15-copilot-secret-scanning-vscode-preview",
+      "date": "2026-12-15",
+      "title": "Copilot 按需密钥扫描扩展至 VS Code Chat 预览版",
+      "summary": "VS Code 1.149 公开预览的 Copilot harness 会话可在启用相应设置且组织允许预览后，使用 /security-review 进行按需密钥检测。官方计划 2027-01-29 起在 CLI、Copilot app、VS Code Chat 和符合认证要求的 SDK 中正式可用并默认扫描本次审查的改动。扫描单独消耗 Secret Protection AI Credits，官方估计通常每次 2–10 credits，实际总审查费用取决于内容和其他计费项。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/",
+      "evidenceUrls": [
+        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-20"
+    },
+    {
       "id": "2026-12-14-kilo-solar-mini-45-free",
       "date": "2026-12-14",
       "title": "Kilo Gateway 限时开放 Solar Mini 4.5 免费版本",
@@ -566,12 +649,16 @@
       "id": "2026-12-10-unreal-engine-5-9-coding-agents",
       "date": "2026-12-10",
       "title": "Unreal Engine 5.9 在编辑器中接入四款编程助手",
-      "summary": "Unreal Assistant 可在 Unreal Editor 内使用 Claude Code、Codex、Cursor 与 OpenCode。实验版 Unreal MCP 可随编辑器启动，跨重启保持会话，并向助手提供编辑器工具和场景上下文。",
+      "summary": "12 月 10 日 Unreal Engine 5.9 发布，Unreal Assistant 新增外部 Agent 实验性集成（默认关闭），可连接 Claude Code、Codex、Cursor 和 OpenCode。实验版 Unreal MCP 可随编辑器启动、跨重启保持会话并提供编辑器工具与场景上下文。外部 Agent 使用开发者自己的账户、模型与订阅。",
       "category": "tool-update",
       "vendor": "Epic Games",
       "source": "Unreal Engine 官方发布公告",
       "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
-      "checkedAt": "2026-12-18"
+      "checkedAt": "2026-12-20",
+      "evidenceUrls": [
+        "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9",
+        "https://dev.epicgames.com/documentation/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine"
+      ]
     },
     {
       "id": "2026-12-10-copilot-programmatic-tool-calling",
@@ -776,13 +863,16 @@
       "id": "2026-12-01-copilot-org-model-rules",
       "date": "2026-12-01",
       "title": "GitHub 将关闭 Copilot 组织定向模型规则预览",
-      "summary": "自 2026-12-01 起，尚未使用组织定向模型规则的 Copilot Business 与 Enterprise 不能新开该预览。2027-01-12 GitHub 会迁移仍在使用的规则并删除该功能，尽量保持原有模型访问。各档月费未改。",
+      "summary": "自 2026-12-01 起，尚未使用组织定向模型规则的 Copilot Business 与 Enterprise 不能新开该预览。2027-01-12 GitHub 会迁移剩余规则到组织模型设置并移除功能。已使用企业团队模式预览的组织定向规则目前不生效；如需提前迁移，可核对企业及组织模型策略。各档月费未改。",
       "category": "deprecation",
       "vendor": "GitHub Copilot",
       "source": "GitHub 官方更新日志",
       "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
-      "checkedAt": "2026-12-02",
-      "needsPricingFollowUp": false
+      "checkedAt": "2026-12-20",
+      "needsPricingFollowUp": false,
+      "evidenceUrls": [
+        "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
+      ]
     },
     {
       "id": "2026-11-30-grok-build-2-0-5",
