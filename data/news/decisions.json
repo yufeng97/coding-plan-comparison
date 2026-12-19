@@ -2,6 +2,226 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "81d5c3cae86dbff8be54d5c4a55b3de73c19def0308b493990ccd7b223584cb6",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "contentHash": "134240f106bb325f51c80749261ecd208699eac185216a2cfa0e416d83632f15",
+      "status": "published",
+      "reviewedAt": "2026-12-19",
+      "reason": "12 月 18 日官方更新日志确认全部 Copilot 体验退役 Kimi K3 与 MAI-Code-1.1-Flash，建议改用 Kimi K3.1 Pro 与 MAI Code 2 Flash。支持模型文档的退役表日期一致。",
+      "curatedId": "2026-12-18-copilot-kimi-k3-mai-code-retire",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "75074d94d5926bb829512407f602805aaf019ab35809a779b5530bdd9a2b6303",
+      "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+      "contentHash": "089fba7fb3b9c0afd997018c53d792f40e0a8731bfdb030b80f0f4127285d9a5",
+      "status": "published",
+      "reviewedAt": "2026-12-19",
+      "reason": "12 月 18 日官方更新日志确认 Gemini Helium 在用量计费的 Pro、Pro+、Max、Business 与 Enterprise 正式可用，年付高级请求订阅除外。支持模型与价目文档列出 GA 与刊例价。",
+      "curatedId": "2026-12-18-copilot-gemini-helium",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "88f5bfc0a828ea1a25fbd3dade3d11c31c145a64263a73f382c8a996f73bbf1b",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "contentHash": "46baa0180abae86dbad833796324a68597c98fdc465ee87c16850ea4c6e8b5d0",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "OpenAI 内部研究综述，讨论研究者对 Codex 决策的理解程度，没有新的编程模型、订阅价格或额度变化。"
+    },
+    {
+      "id": "88243b2551bd3a7bd598ae39367eb34c85d84f73edfe6f007b0c220e0c760908",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "contentHash": "ddbb3170816784478f287122a0c622a96e10b983375b754a2e2401808f37ec6e",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "介绍 ChatGPT 回答界面的实现，属于产品工程说明，不改变编程订阅价格、额度或模型资格。"
+    },
+    {
+      "id": "5bd559d3620895a8d14f1b8d6d49da251f77dd161633872d0d346daa4bad5349",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "contentHash": "1a585e2ba68ebe6c83d8e3bc78ceb79237685bb36b7e74e0eca26f3e2946cfcb",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "客户案例，不改变 Codex 或 ChatGPT 订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "cafa28babd98a68fd2cb6f83841fc1d7e16563efa689b10a0551cb830f073b84",
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "contentHash": "34466a281b17224adb399b35a22fd7e2ee78047d9b6d49c3f0652307aee8ae8c",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "客户案例，比较代码审查效率，不构成新的编程模型发布或套餐权益变化。"
+    },
+    {
+      "id": "30bc467cf00aa22895aa281c0ff961cff00c559abb4cd26957464d22fe0b9183",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "contentHash": "1e8f0b19b320f5151214dd5925295fd2cfde1f52f712e771f9999329505e5a98",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "介绍用模型优化 Etched 芯片推理内核，属于硬件与工程合作，不改变编程订阅或公开模型目录。"
+    },
+    {
+      "id": "d83a856607b58afde171dc2794f487a0af217e3f32f1498bbb5796650755a056",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "contentHash": "5ee08afe27266442731ddbd589179c4107c6e50c85a46599f23895aedb899de3",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "发布 ChatGPT 营销插件，面向营销工作流，与编程订阅或编程模型无关。"
+    },
+    {
+      "id": "a9e79e8ade0e86345d99eb7803b195db109bd2bc6d873d25e1fa7caacd4c4258",
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "contentHash": "0b6a28f7e27d71df413bb87c7b8b0c57891ccdb9ebede69963f6fdf85d0aafaa",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "客户案例，不改变 Codex 或 ChatGPT 订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "82c960500bae17b2a702daf8d355269af7cef5e6c90e050ca8584641e8207424",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "contentHash": "c34ce661f6dc6ea0108a4cf02cf6a6c9354994d713dd8c60fdb7dccd2ef52142",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "12 月 16 日发布 Gemini Live 1 与 Duplex 1，面向实时语音对话和 Gemini 应用，公告未涉及编程订阅或编程模型入口。"
+    },
+    {
+      "id": "7bf8e7c622675fd86a6ea190b660923902749654c453ef5290d4b583c212ad76",
+      "url": "https://cognition.com/blog/zellic-joining-cognition",
+      "contentHash": "685720c2482a0101d129b9de7a3f2cf52d1540f899379b38d265807dce627775",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Cognition 收购安全研究团队并用于 Devin Security，未公布 Devin 编程套餐的价格、额度或模型资格变化。"
+    },
+    {
+      "id": "ebba7d7b1d91adf38a1cb81d7f4fd381ac80f9c71bfb4b75a558f99068055a9f",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "contentHash": "c4b49ddd1ac5a731a0761f6003843773c814ab3d48c7c6b9cbdb85ea925bd572",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Gemini Titanium 仅向 Fairwind Beacon 审核合作方开放，属于网络安全模型，不是编程订阅或通用编程模型上线。"
+    },
+    {
+      "id": "d5e7aa04c64b459cb96f33c9f00f6e2d324ee3a0e899fd6dd1cdc393de0c3bfc",
+      "url": "https://www.minimax.io/blog/m4-rl-mopd",
+      "contentHash": "8e7f75e68366ae4210c4c7f5af9a548b4a8f2795133ceb916eec940a25e55356",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "MiniMax 研究博客说明已发布 M4 的训练方法，没有新的模型上线、套餐或额度变化。"
+    },
+    {
+      "id": "b9e09e746230010f2793a56022ca4a67674d8a5290fa90343a9b77e1a738c035",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "contentHash": "fa8a1774f9d2870322acc5c5a59293e45c1eb79e20aabf2a8a03397f628e31dd",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "客户案例，不改变 Codex 或 ChatGPT 订阅的价格、额度或模型资格。"
+    },
+    {
+      "id": "5f48ece3092a8f7f617aa067c7df9ab515e6c3738ecdff7565bdb0c3ee288096",
+      "url": "https://github.com/jfmaes/aitopsy",
+      "contentHash": "916669ca260a3d45d0302fd8b421c08aecbb320ab277ee91b85d9b1beb2b55d2",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "bc19a3c39323943d75af12a5f08e1c0390e0abb2f30768953f72691f8a2a7663",
+      "url": "https://stencil.so/blog/joining-fal",
+      "contentHash": "51c910df8710d46b97c2abebdbea3f5f6292fb447d5beecbdaa14a5c20df8233",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Stencil 官方博客确认被 fal 收购，未公布 omp 或 Tern 的套餐、额度或模型资格变化。"
+    },
+    {
+      "id": "15aebff71594f954fbf91b9818c3c2684d2a696f47ad36cf38fe427f19818d89",
+      "url": "https://github.com/praxosAi/horoscode",
+      "contentHash": "4b373c4a6b13479955536b60ad94220c19302ec3bb5bddcfa387806f80030551",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "45034ed0299bc68c546011f86806e4ba201b22f497d704fba0f9e4f3ff4bc478",
+      "url": "https://github.com/TomerAberbach/profiler-md",
+      "contentHash": "eac20d5316407c1a2e04a0fa9890b23024519af1f8c7beae535745500ac65181",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "82a2e9e664be5420db488b59675380b8dadc09af5e59b8c0ba7dda30f0d2e31e",
+      "url": "https://www.oschina.net/news/504371",
+      "contentHash": "b9434a42d6ffb66caeb555db660d13d7b9b021406cae96b1a36823d00bb13e63",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "开源中国转述。官方仓库确认 Termexo v0.25.0 于 12 月 17 日发布，但是第三方终端工作台，不属于本站跟踪的主流编程订阅或主力编程工具。"
+    },
+    {
+      "id": "e4674a28b10df6ec73cb4121e6a050bef77707fbc7937d278f075137170a62ab",
+      "url": "https://github.com/ringlochid/polyact-cli",
+      "contentHash": "8d65f35b40e507f46cbdc4a4fbeb88f9717263634d16022069a668c047cde49d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "8ce9254cc94e4dc72bba106f5ed3ea4d33b14119bbdd3324cb0e69a81ca7ea26",
+      "url": "https://github.com/tokenkitty/tokenkitty",
+      "contentHash": "a2b3a2952b9110e1669b045d3f7f7ff66984624979addbdde64f7eba66adb060",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "b2a566ac9f0b6a38dccae14ed9938eb1d542066badbb3cb4f81cea1b5ea50120",
+      "url": "https://www.oschina.net/news/504356",
+      "contentHash": "c4ca808fb653bdc1a9876007c532cb96d54cecf1bde8fb9b604e0562feb4f241",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "开源中国转述。官方仓库确认 Verre v0.7.3 于 12 月 16 日发布，但是第三方客户端，不属于本站跟踪的主流编程订阅或主力编程工具。"
+    },
+    {
+      "id": "1ee5c813ed93374c253e6beca0d6106e006e9b83c9b1a97e9be52691a6e1aa9b",
+      "url": "https://hypersetai.com/",
+      "contentHash": "ebacd697c1938daa526a15f1b37f19a2eae84564948e8e783589af0e2c8dde98",
+      "status": "deferred",
+      "reviewedAt": "2026-12-19",
+      "reason": "未命中已知厂商。官网介绍编码代理与 7 天试用，定价页 404，首页无正式发布日期，Windows 与 Linux 预告 2027-01-12。留待核订阅资格与发布日。"
+    },
+    {
+      "id": "ca8f614380903adbd541b1f3b6af35c72e890b834a5529747b7cbec1092dc4e1",
+      "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+      "contentHash": "611a91a9d028765e4910a742203377f7f357729e65e1664c5c014a97f266a3aa",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "第三方榜单帖。DeepSeek-V4.1-Flash-1214 已按官方文档于 12 月 14 日收录，不用社交媒体链接重复发布。"
+    },
+    {
+      "id": "1448b43cc430df3e5309750d1632e3dc486bdbe190b62ae523483b3d5242d030",
+      "url": "https://www.oschina.net/news/504324",
+      "contentHash": "5e1e79725e4c2fa67af82264fb066c420279e7fefd3b112aa681683d768c57f4",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "禅道研发管理软件更新，不属于编程订阅、编程模型或主流编程 Agent 的选购变化。"
+    },
+    {
+      "id": "9f743501a8d94e1f3a6d726ccb53d5b7948bc16284cc212f218259bd2cfb0a49",
+      "url": "https://github.com/Hash-7777/HashGentic-CLI",
+      "contentHash": "7e64490603bedb7bd3b9efc81893ee1856b30d57ac0051c1f2154c8922281e06",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+    },
+    {
+      "id": "e1430ad15c8a9c939c943a2fd7a650cf0bffc59e934d56657d9524441805017a",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "contentHash": "33497c6846b50dee80abbcde020b5b7812e930861c22bc46841e50baea8dcfeb",
+      "status": "rejected",
+      "reviewedAt": "2026-12-19",
+      "reason": "GitHub 官方博客分析 Copilot Fusion 的能耗估算，没有新的套餐资格、价格或模型上线变化。"
+    },
+    {
       "id": "d5f66f509930544b5d8f0171ff4f6709e88387e43446b19f1ded24840fa4d245",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
       "contentHash": "2c5524af701ad05dd7ed4b4f21e722b85f9f6caf143eec990d3b32378ee3919a",
@@ -966,10 +1186,10 @@
     {
       "id": "c72aa8890104d0f8a3d83681e76564c2b3969cb3cb71b066a3da64cb97413265",
       "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
-      "contentHash": "50b86389c9b9f79fae5810f07f59c50232f531c2ff6bbcc239f40fc033431906",
+      "contentHash": "14c97764c753eb1b6a594257ee5e643629b6730057e32a8f5dd70d6f807c64ec",
       "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "Hacker News 发现源。个人项目、讨论或未标注官方发布日期的产品页，不作为精选主链接。"
+      "reviewedAt": "2026-12-19",
+      "reason": "内容哈希已变化。仍是个人博客对插件效果的讨论，没有官方产品发布、套餐或模型资格变化。"
     },
     {
       "id": "cb57025e3e50e9dfc2572ff271d910ea87250e9d39ff58c59d05541c5bfd493d",

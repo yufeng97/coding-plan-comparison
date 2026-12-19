@@ -2,6 +2,38 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-18-copilot-gemini-helium",
+      "date": "2026-12-18",
+      "title": "GitHub Copilot 正式开放 Gemini Helium",
+      "summary": "用量计费的 Pro、Pro+、Max、Business 和 Enterprise 可在模型选择器中使用 Gemini Helium，按提供方刊例价计入 AI Credits。仍用高级请求的年付订阅不包含该模型。开放为逐步推进，Business 与 Enterprise 管理员可通过模型策略管理访问。官方价目列出每百万 tokens 输入 1.50 美元、缓存 0.075 美元、输出 7.50 美元。",
+      "category": "model-release",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+      "evidenceUrls": [
+        "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "2026-12-18-copilot-kimi-k3-mai-code-retire",
+      "date": "2026-12-18",
+      "title": "Copilot 于 12 月 18 日退役 Kimi K3 与 MAI-Code-1.1-Flash",
+      "summary": "GitHub 确认从 12 月 18 日起在全部 Copilot 体验退役 Kimi K3 和 MAI-Code-1.1-Flash，建议分别改用 Kimi K3.1 Pro 与 MAI Code 2 Flash。Business 与 Enterprise 管理员可能需要在模型策略中启用替代模型。官方退役记录与更新日志日期一致。",
+      "category": "deprecation",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "evidenceUrls": [
+        "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-19"
+    },
+    {
       "id": "2026-12-18-google-gemini-helium-ga",
       "date": "2026-12-18",
       "title": "Google 正式发布 Gemini Helium，Antigravity 全档可用",
