@@ -26,7 +26,7 @@
       "contentHash": "73b0719c4e3b6cf65c724d137413a3e93eae797c69891f028f9d3983682e8404",
       "status": "published",
       "reviewedAt": "2026-12-20",
-      "reason": "12-04-2026 官方发行记录确认为持久隐式缓存能力，12 月 9 日媒体是同一事件后续报道；发布已待办历史 ID，区分免费存储与翌年新写入费用。",
+      "reason": "Google 官方 12-04-2026 发行记录确认持久隐式缓存能力；InfoQ 后续转述同一事件，媒体页面日期显示存在差异，按官方公告日收录。区分免费存储与翌年新的写入计费。",
       "curatedId": "gemini-api-gemini4-durable-implicit-cache-20261204",
       "needsPricingFollowUp": true
     },
@@ -36,7 +36,7 @@
       "contentHash": "8438f47e0e7093e93f56dd1d4f9de55190784e7766959aee17c344d38bb0c7d7",
       "status": "published",
       "reviewedAt": "2026-12-20",
-      "reason": "12-04-2026 官方发行记录确认为持久隐式缓存能力，12 月 9 日媒体是同一事件后续报道；发布已待办历史 ID，区分免费存储与翌年新写入费用。",
+      "reason": "Google 官方 12-04-2026 发行记录确认持久隐式缓存能力；InfoQ 后续转述同一事件，媒体页面日期显示存在差异，按官方公告日收录。区分免费存储与翌年新的写入计费。",
       "curatedId": "gemini-api-gemini4-durable-implicit-cache-20261204",
       "needsPricingFollowUp": true
     },
