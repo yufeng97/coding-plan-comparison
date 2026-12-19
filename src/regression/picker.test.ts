@@ -537,7 +537,7 @@ test("Luna 与 Astra 显示本档版本，支持官方简称并保留未公开�
   assert.deepEqual(["gpt-astra", "luna"].map((id) => app.roleDisplayName(denied, role(id))), ["GPT-5.6 Astra", "GPT-5.6 Luna"]);
   const unknown = { ...plan(app, "plan-0010"), models: "GPT 系列" };
   assert.deepEqual(["gpt-sol", "gpt-astra", "luna"].map((id) => app.roleDisplayName(unknown, role(id))), ["GPT Sol 系列", "GPT Astra 系列", "GPT Luna 系列"]);
-  const legacyLuna = fixture({ ...plan(app, "plan-0040"), id: "fixture-luna-5-6", models: "GPT-5.6 Luna" });
+  const legacyLuna = fixture({ ...plan(app, "plan-0040"), id: "fixture-luna-5-6", models: "GPT-5.6 Luna", modelIncludes: ["GPT-5.6 Luna"] });
   assert.equal(app.roleDisplayName(legacyLuna, role("luna")), "GPT-5.6 Luna", "只含旧版本的权益不能显示角色默认 6 Luna");
   const models = app.planCodingBenchmarks(legacyLuna, role("luna")).map((hit: { row: { model: string } }) => app.publicModelDisplayName(hit.row.model));
   assert.ok(models.length && models.every((model: string) => model === "GPT-5.6 Luna"), "评测仍只匹配权益中的 5.6 Luna");
