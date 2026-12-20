@@ -170,6 +170,24 @@ test("榜单只在协议内排名，并列同名次，搜索保留原名次", as
   expect(view.wrapper.get("#publicBenchmarkMeta").text()).toContain("20项fixture");
 });
 
+test("Google Gemini 4 的官方新旧名称均可搜索并定位已有协议", async () => {
+  const data = fixtureData();
+  data.scores[0].model = "Gemini Neon";
+  data.scores[1].model = "Gemini 4 Hydrogen";
+  data.scores[1].score = 70;
+  data.scores[2].model = "Gemini Helium";
+  data.scores[3].model = "Gemini Carbon";
+  loadData(data);
+  await view.render();
+  await search("gemini4");
+  expect(cells("strong")).toEqual(["Gemini 4 Neon", "Gemini 4 Hydrogen"]);
+  expect(view.wrapper.get('label.maintenance-select select option[value="hle-fixture"]').exists()).toBe(true);
+  await search("Gemini Neon");
+  expect(cells("strong")).toEqual(["Gemini 4 Neon"]);
+  expect(legacy.publicModelPlans("Gemini Neon").map(plan => plan.id))
+    .toEqual(legacy.publicModelPlans("Gemini 4 Neon").map(plan => plan.id));
+});
+
 test("成本缺值显示未公布，零成本与零步骤保留；模型名按文本显示，非 https 来源不生成链接", async () => {
   const data = fixtureData();
   data.scores[0].model = "<script>fixture</script>";

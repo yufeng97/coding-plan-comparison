@@ -20,7 +20,9 @@ export function publicModelDisplayName(model: string) {
     const cached = publicModelNames.get(model);
     if (cached !== undefined) return cached;
     const name = displayModelName(String(model).replace(/(\d)-(\d)(?=-|$)/g, "$1.$2"));
-    const display = name.replace(/^Claude-(Opus|Sonnet|Haiku|Fable)-/i, "Claude $1 ")
+    // Google retained the gemini-4-* model IDs after shortening these four labels.
+    const display = name.replace(/^Gemini[ -](Argon|Carbon|Hydrogen|Neon)$/i, "Gemini 4 $1")
+        .replace(/^Claude-(Opus|Sonnet|Haiku|Fable)-/i, "Claude $1 ")
         .replace(/^(GPT|GLM|Gemini|Qwen|DeepSeek|MiniMax|MiMo|Grok)-([\d.]+)-/i, "$1-$2 ")
         .replace(/^(Opus|Sonnet|Haiku|Fable)[\s-]+(\d)/i, "Claude $1 $2");
     publicModelNames.set(model, display);

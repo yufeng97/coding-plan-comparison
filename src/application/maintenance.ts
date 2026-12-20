@@ -1,7 +1,7 @@
 import { META, PLANS, API_PRICES, PAYG_REFERENCES, PRICE_CHECKS, PUBLIC_PROJECT, findPlanReference } from '../generated/catalog';
 import { publicBenchmarkData, maintenanceData, benchmarkData, buildFollowSyncUrl } from '../browser/maintenance-data';
 import { publicBenchmarkState, publicBenchmarkChartState, followState, followView, maintenanceView, benchmarkFilter } from '../state/maintenance';
-import { publicBenchmarkDate, PUBLIC_CHART_FAMILIES } from '../domain/benchmarks';
+import { publicBenchmarkDate, publicModelDisplayName, PUBLIC_CHART_FAMILIES } from '../domain/benchmarks';
 import { queryHit, foldSearch, shortVendor } from '../domain/core';
 import { PAL } from '../browser/charts/host';
 import { csvCell } from '../domain/table-format';
@@ -88,7 +88,7 @@ export function publicBenchmarkLabels(list: PublicBenchmarkProtocol[]): [PublicB
 export type RankedPublicScore = PublicBenchmarkScore & { rank: number };
 
 function publicScoreMatches(row: PublicBenchmarkScore, q: string) {
-    return queryHit(foldSearch([row.model, row.reasoning, row.agent].filter(Boolean).join(" ")), q);
+    return queryHit(foldSearch([row.model, publicModelDisplayName(row.model), row.reasoning, row.agent].filter(Boolean).join(" ")), q);
 }
 
 export function matchingPublicProtocols(query: string) {
