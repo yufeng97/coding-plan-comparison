@@ -2,11 +2,11 @@
 
 > 按数据核查和代码修复批次记录。
 
-## 2026-12-20 每日巡检
+## 2026-12-21 每日巡检
 
-- Amp 模型选择器文档现写，个人 Google AI Ultra 可在 Amp 中使用 Gemini 4 Neon、Gemini 4 Carbon、Gemini Helium、Gemini 4 Hydrogen 与 Gemini 3.5 Flash-Lite。Google 博文仍只列 Neon、Carbon、Hydrogen 与 Flash-Lite。其余第三方入口的 Helium 资格待核。Amp 与 Ultra 月费未改。[Amp 文档](https://ampcode.com/docs/model-selector) [Google 博文](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
-- Gemini Helium API Standard 付费档为每百万 tokens 输入 $1.50、输出 $7.50、缓存 $0.075。免费层免费。[定价文档](https://aistudio.google.com/docs/pricing.md)
-- Kimchi 价目表列出 deepseek-v4.1-flash-1214，每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。Coder 仍为 $20/月含 $25 credits，Teams 仍为每席 $35/月。[价目](https://docs.kimchi.dev/docs/model-apis-pricing)
+- Google AI Ultra 试点指南现列 Gemini Helium，七个合格客户端与五个模型共享独立月池，额度仍未公布。Amp 的模型选择器确认 Helium，Hobby 及各 Individual 档支持外部订阅；个人 Ultra 试点截至 2027-01-09，继续保留账户资格、独立 Google 限额及另计工具限制。[Google 指南](https://aistudio.google.com/docs/google-ai-plan-in-other-apps) [Amp 模型选择器](https://ampcode.com/docs/model-selector) [Amp 档位](https://ampcode.com/pricing)
+- Kimchi 的公开模型接口将 deepseek-v4.1-flash-1017 标记为已弃用（2026-12-18 10:00 UTC），拟于 2027-01-18 10:00 UTC 退役，替代模型为 1214。0731 的退役日仍为 2027-01-11。三条此前到期的旧目录复核（Kimi K2.7、旧 DeepSeek V4.1 Flash、Kimi K3 与 MiniMax M3）已确认公开托管目录不再列出，对应提醒归档。[公开目录](https://api.cast.ai/ai-optimizer/v1beta/model-prices) [官方文档](https://docs.kimchi.dev/docs/model-apis-pricing)
+- 复查日历增加 Google Ultra 试点、Gemini 4 缓存写入、OpenAI Intel Mac 支持截止与 Kimchi 1017 退役。相关套餐原核价日与金额保留。
 
 ## 2026-12-16 每日巡检
 

@@ -1,0 +1,267 @@
+{
+  "sources": [
+    {
+      "id": "amp-ultra-helium-20261221",
+      "url": "https://ampcode.com/docs/model-selector",
+      "checkedAt": "2026-12-21",
+      "evidence": "Amp 模型选择器列 Gemini 4 Neon、Carbon、Gemini Helium、Hydrogen 和 Gemini 3.5 Flash-Lite。个人 Ultra 额外月池替代 Amp credits，支持客户端登录，共用额度滚动月刷新，不减少 Google 自有应用限额；这些请求适用 Gemini API 未付费服务条款。"
+    },
+    {
+      "id": "amp-tier-routing-20261221",
+      "url": "https://ampcode.com/pricing",
+      "checkedAt": "2026-12-21",
+      "evidence": "Hobby 与 Individual 可用外部订阅和自备 Key；Individual 含 Megawatt 20/50/100、Gigawatt。Amp 不针对这些档收取外部推理附加费，但提供方限制及另计工具仍适用。企业档不支持个人订阅。"
+    },
+    {
+      "id": "google-ultra-pilot-20261221",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "checkedAt": "2026-12-21",
+      "evidence": "12 月 9 日公告试点到 2027-01-09，原始公告列 7 个客户端和 Neon、Carbon、Hydrogen、Flash-Lite；独立月度额度不减 Google 应用限额。"
+    },
+    {
+      "id": "google-ultra-guide-20261221",
+      "url": "https://aistudio.google.com/docs/google-ai-plan-in-other-apps",
+      "checkedAt": "2026-12-21",
+      "evidence": "当前官方用户指南列 Gemini Helium (gemini-helium) 与 Gemini 4 Neon/Carbon/Hydrogen、Gemini 3.5 Flash-Lite；所有合格模型及七个应用共享额外月池。个人付费 Ultra（含家庭付费管理者）资格与试点时限不变；每个应用的选择器可因版本而异，单独应用工具或托管可能另计。"
+    },
+    {
+      "id": "kimchi-model-lifecycle-20261221",
+      "url": "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
+      "checkedAt": "2026-12-21",
+      "evidence": "公开目录实际返回 10 个模型。deepseek-v4.1-flash-1017 status MODEL_STATUS_DEPRECATED，deprecatedTime 2026-12-18T10:00:00Z，sunsetTime 2027-01-18T10:00:00Z，replacementModel deepseek-v4.1-flash-1214（ACTIVE）。0731 仍预告 2027-01-11T11:00:00Z；kimi-k2.7、deepseek-v4.1-flash、kimi-k3 与 minimax-m3 均无独立旧托管行。"
+    },
+    {
+      "id": "kimchi-official-models-20261221",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "checkedAt": "2026-12-21",
+      "evidence": "官方人读模型价格表列 0731、1017、1214 等 10 项，0731 退役日明确为 2027-01-11；1017 退役细节由官方公开接口提供。核对模型选择和生命周期，未重新核价。"
+    },
+    {
+      "id": "kimchi-plan-scope-20261221",
+      "url": "https://kimchi.dev/pricing",
+      "checkedAt": "2026-12-21",
+      "evidence": "Coder 公开列模型 credits，Teams 继承 Coder 权益，企业实际可用模型按部署及合同。当前 1017/1214 生命周期仅限 Kimchi 托管目录；不推断企业自托管或其他渠道的模型下线。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0126",
+      "vendor": "Sourcegraph Amp",
+      "name": "Hobby",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "amp-ultra-helium-20261221",
+        "amp-tier-routing-20261221",
+        "google-ultra-pilot-20261221",
+        "google-ultra-guide-20261221"
+      ],
+      "reason": "官方 Amp 选择器与计费入口、Google 现行试点指南共同确认外部 Ultra 资格与 Helium；保留既有用量边界。",
+      "old": {
+        "note": "ChatGPT 用量与 Codex/Work 共享；仅连接不自动改模型路由，可应用 ChatGPT Only 预设。orbs、图像/网页/搜索/语音等工具另计；不能把原订阅权限扩张为任意模型免费使用。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Google 博文写明这是到 2027-01-09 的试点，额度数字未公布，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。这些请求适用 Gemini API 未付费服务条款。"
+      },
+      "patch": {
+        "note": "ChatGPT 用量与 Codex/Work 共享；仅连接不自动改模型路由，可应用 ChatGPT Only 预设。orbs、图像/网页/搜索/语音等工具另计；不能把原订阅权限扩张为任意模型免费使用。2026-12-09 至 2027-01-09 个人 Ultra 试点（付费本人/家庭管理者），Amp 可选 Gemini 4 Neon、Carbon、Hydrogen、Gemini Helium 和 Gemini 3.5 Flash-Lite，替代 Amp credits。7 个应用与模型共享额外滚动月池（额度未公布），不占 Gemini 应用、AI Studio 和 Antigravity 限额；适用 Gemini API 未付费服务条款，图像等工具另计。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0127",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt）",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "amp-ultra-helium-20261221",
+        "amp-tier-routing-20261221",
+        "google-ultra-pilot-20261221",
+        "google-ultra-guide-20261221"
+      ],
+      "reason": "官方 Amp 选择器与计费入口、Google 现行试点指南共同确认外部 Ultra 资格与 Helium；保留既有用量边界。",
+      "old": {
+        "note": "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Google 博文写明这是到 2027-01-09 的试点，额度数字未公布，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。这些请求适用 Gemini API 未付费服务条款。"
+      },
+      "patch": {
+        "note": "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。2026-12-09 至 2027-01-09 个人 Ultra 试点（付费本人/家庭管理者），Amp 可选 Gemini 4 Neon、Carbon、Hydrogen、Gemini Helium 和 Gemini 3.5 Flash-Lite，替代 Amp credits。7 个应用与模型共享额外滚动月池（额度未公布），不占 Gemini 应用、AI Studio 和 Antigravity 限额；适用 Gemini API 未付费服务条款，图像等工具另计。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0269",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt 50）",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "amp-ultra-helium-20261221",
+        "amp-tier-routing-20261221",
+        "google-ultra-pilot-20261221",
+        "google-ultra-guide-20261221"
+      ],
+      "reason": "官方 Amp 选择器与计费入口、Google 现行试点指南共同确认外部 Ultra 资格与 Helium；保留既有用量边界。",
+      "old": {
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。"
+      },
+      "patch": {
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。2026-12-09 至 2027-01-09 个人 Ultra 试点（付费本人/家庭管理者），Amp 可选 Gemini 4 Neon、Carbon、Hydrogen、Gemini Helium 和 Gemini 3.5 Flash-Lite，替代 Amp credits。7 个应用与模型共享额外滚动月池（额度未公布），不占 Gemini 应用、AI Studio 和 Antigravity 限额；适用 Gemini API 未付费服务条款，图像等工具另计。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0270",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Megawatt 100）",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "amp-ultra-helium-20261221",
+        "amp-tier-routing-20261221",
+        "google-ultra-pilot-20261221",
+        "google-ultra-guide-20261221"
+      ],
+      "reason": "官方 Amp 选择器与计费入口、Google 现行试点指南共同确认外部 Ultra 资格与 Helium；保留既有用量边界。",
+      "old": {
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。"
+      },
+      "patch": {
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。2026-12-09 至 2027-01-09 个人 Ultra 试点（付费本人/家庭管理者），Amp 可选 Gemini 4 Neon、Carbon、Hydrogen、Gemini Helium 和 Gemini 3.5 Flash-Lite，替代 Amp credits。7 个应用与模型共享额外滚动月池（额度未公布），不占 Gemini 应用、AI Studio 和 Antigravity 限额；适用 Gemini API 未付费服务条款，图像等工具另计。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0271",
+      "vendor": "Sourcegraph Amp",
+      "name": "Individual（Gigawatt）",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "amp-ultra-helium-20261221",
+        "amp-tier-routing-20261221",
+        "google-ultra-pilot-20261221",
+        "google-ultra-guide-20261221"
+      ],
+      "reason": "官方 Amp 选择器与计费入口、Google 现行试点指南共同确认外部 Ultra 资格与 Helium；保留既有用量边界。",
+      "old": {
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。"
+      },
+      "patch": {
+        "note": "可使用自己的 API Key 或外部订阅，费用及用量由对应账户承担。2026-12-09 至 2027-01-09 个人 Ultra 试点（付费本人/家庭管理者），Amp 可选 Gemini 4 Neon、Carbon、Hydrogen、Gemini Helium 和 Gemini 3.5 Flash-Lite，替代 Amp credits。7 个应用与模型共享额外滚动月池（额度未公布），不占 Gemini 应用、AI Studio 和 Antigravity 限额；适用 Gemini API 未付费服务条款，图像等工具另计。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0018",
+      "vendor": "Google",
+      "name": "Google AI Ultra（5x）",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "google-ultra-guide-20261221",
+        "google-ultra-pilot-20261221",
+        "amp-ultra-helium-20261221"
+      ],
+      "reason": "现行 Google 指南新增 Helium 进入合格试点模型表，并明确应用和模型共享月池；Amp 模型选择器独立核实，保留原公告截止、人员资格与其他权益。",
+      "old": {
+        "note": "美国 $99.99/月，含 20 TB 存储及 $40/月 Google Cloud credits。Antigravity 用尽基础额度后，可另购 AI 点数。2026-12-15 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。 2026-12-18 Antigravity 和 Search AI Mode 可用 Gemini Helium；此前第三方代理试点的 Helium 资格待核。"
+      },
+      "patch": {
+        "note": "美国 $99.99/月，20 TB 存储及 $40/月 GCP credits。Antigravity 2026-12-15 文档：基础额度用完后按 Gemini Enterprise 标准价消耗已购 AI credits，由设置开关控制。2026-12-09 至 2027-01-09 个人 Ultra 试点覆盖 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi，可用 Gemini 4 Neon、Carbon、Hydrogen、Gemini Helium 和 Gemini 3.5 Flash-Lite。7 个应用与模型共享额外月池（额度未公布），不占 Gemini 应用、AI Studio 和 Antigravity 限额。Google 不另收费；应用托管等可另计。本人/付费家庭管理者可用，其他家庭成员、Workspace、Education、Ultra for Business 不可用。Amp 已确认 Helium，其他客户端选择器随版本变。桌面 v2.38.0+ 个人账户自备 Gemini API Key 后，本地对话限 Gemini；对话、提交说明优先按 Gemini Developer API 计费，失败不回退；云端对话、语音、听写走套餐。2026-12-18 Antigravity 和 Search AI Mode 已支持 Gemini Helium。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0019",
+      "vendor": "Google",
+      "name": "Google AI Ultra（20x）",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "google-ultra-guide-20261221",
+        "google-ultra-pilot-20261221",
+        "amp-ultra-helium-20261221"
+      ],
+      "reason": "现行 Google 指南新增 Helium 进入合格试点模型表，并明确应用和模型共享月池；Amp 模型选择器独立核实，保留原公告截止、人员资格与其他权益。",
+      "old": {
+        "note": "30TB 存储、$100/月 GCP credits。2026-12-15 Antigravity 文档写明，用尽某模型基础额度后按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09，个人 Ultra 订阅可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi 中使用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。另有未公布数字的月度额度，不占用 Antigravity、Gemini 应用和 AI Studio 的限额。Google 不另收费。家庭方案管理者可用，同一家庭组的其他成员不可用。Workspace、Education 与 Ultra for Business 不在本次范围内。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。 2026-12-18 Antigravity 和 Search AI Mode 可用 Gemini Helium；此前第三方代理试点的 Helium 资格待核。"
+      },
+      "patch": {
+        "note": "30 TB 存储及 $100/月 GCP credits。Antigravity 2026-12-15 文档：基础额度用完后按 Gemini Enterprise 标准价消耗已购 AI credits，由设置开关控制。2026-12-09 至 2027-01-09 个人 Ultra 试点覆盖 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi，可用 Gemini 4 Neon、Carbon、Hydrogen、Gemini Helium 和 Gemini 3.5 Flash-Lite。7 个应用与模型共享额外月池（额度未公布），不占 Gemini 应用、AI Studio 和 Antigravity 限额。Google 不另收费；应用托管等可另计。本人/付费家庭管理者可用，其他家庭成员、Workspace、Education、Ultra for Business 不可用。Amp 已确认 Helium，其他客户端选择器随版本变。桌面 v2.38.0+ 个人账户自备 Gemini API Key 后，本地对话限 Gemini；对话、提交说明优先按 Gemini Developer API 计费，失败不回退；云端对话、语音、听写走套餐。2026-12-18 Antigravity 和 Search AI Mode 已支持 Gemini Helium。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0227",
+      "vendor": "Kimchi",
+      "name": "Coder",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "kimchi-model-lifecycle-20261221",
+        "kimchi-official-models-20261221",
+        "kimchi-plan-scope-20261221"
+      ],
+      "reason": "公开 API 的 1017 标识已弃用及退役时间，1214 为指定替代。仅适用 Kimchi 托管目录，企业合同另核。",
+      "old": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。",
+        "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。"
+      },
+      "patch": {
+        "note": "kimi-k3、minimax-m3 于 2026-12-17 到期后已从公开目录与价目表移除，Kimi K3.1 Pro、MiniMax M3.1 Flash 仍在列。Kimchi 托管 DeepSeek V4 Flash 0731 预告 2027-01-11 11:00 UTC 退役；V4.1 Flash 1017 已弃用，预告 2027-01-18 10:00 UTC 退役，替代 1214。",
+        "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017（已标记弃用）、DeepSeek V4.1 Flash 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0228",
+      "vendor": "Kimchi",
+      "name": "Teams",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "kimchi-model-lifecycle-20261221",
+        "kimchi-official-models-20261221",
+        "kimchi-plan-scope-20261221"
+      ],
+      "reason": "公开 API 的 1017 标识已弃用及退役时间，1214 为指定替代。仅适用 Kimchi 托管目录，企业合同另核。",
+      "old": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。",
+        "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017 / 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。"
+      },
+      "patch": {
+        "note": "kimi-k3、minimax-m3 于 2026-12-17 到期后已从公开目录与价目表移除，Kimi K3.1 Pro、MiniMax M3.1 Flash 仍在列。Kimchi 托管 DeepSeek V4 Flash 0731 预告 2027-01-11 11:00 UTC 退役；V4.1 Flash 1017 已弃用，预告 2027-01-18 10:00 UTC 退役，替代 1214。",
+        "models": "托管目录现列 GLM-5.3、GLM-5.3-Flash、DeepSeek V4 Flash 0731（已标记弃用）、DeepSeek V4.1 Flash 1017（已标记弃用）、DeepSeek V4.1 Flash 1214、Kimi K3.1 Pro、MiniMax M3.1 Flash、Muse Spark Open FP4、Gemma 4 31B 与 Ergo 1.0。外部提供商的模型按其牌价另加转发费。"
+      },
+      "entitlementsOnly": true
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0229",
+      "vendor": "Kimchi",
+      "name": "Enterprise",
+      "status": "changed",
+      "checkedAt": "2026-12-21",
+      "sourceIds": [
+        "kimchi-model-lifecycle-20261221",
+        "kimchi-official-models-20261221",
+        "kimchi-plan-scope-20261221"
+      ],
+      "reason": "公开 API 的 1017 标识已弃用及退役时间，1214 为指定替代。仅适用 Kimchi 托管目录，企业合同另核。",
+      "old": {
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。 合同可用模型与自托管配置需向 Kimchi 确认。"
+      },
+      "patch": {
+        "note": "kimi-k3、minimax-m3 于 2026-12-17 到期后已从公开目录与价目表移除，Kimi K3.1 Pro、MiniMax M3.1 Flash 仍在列。Kimchi 托管 DeepSeek V4 Flash 0731 预告 2027-01-11 11:00 UTC 退役；V4.1 Flash 1017 已弃用，预告 2027-01-18 10:00 UTC 退役，替代 1214。 合同模型与自托管配置需确认。"
+      },
+      "entitlementsOnly": true
+    }
+  ]
+}
