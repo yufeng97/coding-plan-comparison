@@ -96,6 +96,7 @@ const feeds = [
     vendor: "Cline",
     url: "https://docs.cline.bot/getting-started/clinepass.md",
     parse: c.cline,
+    retiredPlanId: "plan-0118",
   },
   {
     vendor: "Augment Code",
@@ -302,7 +303,14 @@ function auditFeed(feed, raw, data, now) {
       patch: Object.fromEntries(changes),
     });
   }
-  if (!seen.size) throw new Error("未读取到已登记的套餐或模型");
+  if (!seen.size) {
+    // An explicit withdrawal notice may yield no purchasable offer. Only accept
+    // that outcome when this source's sole plan has already been archived.
+    const retired = feed.retiredPlanId && data.PLANS.find(p =>
+      p.vendor === feed.vendor && p.id === feed.retiredPlanId &&
+      (p.availability === "retired" || data.isRetiredPlan?.(p)));
+    if (!retired) throw new Error("未读取到已登记的套餐或模型");
+  }
   return { records, sources, observations, count: seen.size };
 }
 async function collect(

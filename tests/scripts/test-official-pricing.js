@@ -8,7 +8,7 @@ const {
   googleApi,
 } = require("../../scripts/build/official-pricing/model-prices");
 const {
-  zenmux,
+  zenmux, cline,
 } = require("../../scripts/build/official-pricing/catalog-plans");
 const {
   freebuff, amp, minimax,
@@ -80,6 +80,8 @@ const ampCard = "Unlimited self-hosted Orbs & runners, free Individual $21 ∕ m
 const ampTiers = ampCard.replace("Megawatt Gigawatt", "Megawatt 20 Megawatt 50 50 Megawatt 100 100 Gigawatt")
   .replace("$21", "$20").replace("$18", "$20");
 assert.equal(amp(ampTiers)[0].patch.priceM, 20);
+assert.equal(amp(ampTiers.replace("mo. Megawatt", "mo. USD Megawatt"))[0].patch.priceM, 20);
+assert.throws(() => amp(ampTiers.replace("mo. Megawatt", "mo. CAD Megawatt")));
 assert.throws(() => amp(ampTiers.replace("$20", "$50")), /选中档/);
 assert.equal(amp(ampCard)[0].patch.priceM, 21);
 assert.match(amp(ampCard)[0].patch.quota, /\$18 Amp credits.*45,000 分钟/);
@@ -130,6 +132,27 @@ assert.deepEqual(googleApi(markup, now)[0].patch, { inUSD: 4, outUSD: 20, apiCac
 assert.throws(() => googleApi(markup.replace("Standard", "Batch"), now));
 assert.throws(() => googleApi(markup.replace("in USD", "in CAD"), now));
 assert.throws(() => googleApi(markup + "\n" + markup, now));
+const currentGoogle = markup
+  .replace(/^## Gemini 4 Argon[\s\S]*$/m, "")
+  .replace(/^## Gemini 4 (Carbon|Hydrogen|Neon)/gm, "## Gemini $1");
+const afterArgonRetirement = new Date("2026-12-20T16:00:00Z");
+assert.deepEqual(
+  googleApi(currentGoogle, afterArgonRetirement).map(fact => fact.name),
+  ["Gemini 4 Carbon", "Gemini 4 Hydrogen", "Gemini 4 Neon"],
+);
+assert.throws(() => googleApi(currentGoogle, now));
+assert.throws(() => googleApi(currentGoogle.replace("gemini-4-carbon", "gemini-4-neon"), afterArgonRetirement));
+const legacyClineQuote = "ClinePass is a — **$9.99/month** — monthly subscription with **2-5x the API rate limits** of standard access";
+assert.equal(cline(legacyClineQuote)[0].patch.priceM, 9.99);
+const closedCline = "> Cline is joining Replit. New Cline account sign-ups are closed, and Cline credits and ClinePass work until January 15, 2027. See [what's changing](https://docs.cline.bot/joining-replit.md).\n" + legacyClineQuote;
+const clineFeed = { vendor: "Cline", url: "https://docs.cline.bot/getting-started/clinepass.md", parse: cline, retiredPlanId: "plan-0118" };
+const retiredCline = { id: "plan-0118", vendor: "Cline", plan: "ClinePass（已停售）", cur: "USD", seat: false, availability: "retired" };
+const closedAudit = auditFeed(clineFeed, closedCline, {PLANS:[retiredCline], API_PRICES:[]}, afterArgonRetirement);
+assert.equal(closedAudit.count, 0);
+assert.deepEqual(closedAudit.records, []);
+assert.throws(() => auditFeed(clineFeed, closedCline, {PLANS:[{...retiredCline, availability: undefined}], API_PRICES:[]}, afterArgonRetirement));
+assert.throws(() => auditFeed(clineFeed, "", {PLANS:[retiredCline], API_PRICES:[]}, afterArgonRetirement));
+assert.throws(() => auditFeed(clineFeed, legacyClineQuote, {PLANS:[retiredCline], API_PRICES:[]}, afterArgonRetirement));
 const dated = priceDoc(
   "$1 through November 30, 2026. $2 starting December 1, 2026.",
 );

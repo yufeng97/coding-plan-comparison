@@ -167,11 +167,15 @@ function googleApi(md, now) {
       date < new Date(start).toISOString().slice(0, 10) ? m[1] : m[3],
     );
   };
-  return ["Carbon", "Hydrogen", "Neon", "Argon"].map((tier) => {
+  // Google retired Argon on 2026-12-15. Existing projects route to Carbon;
+  // retain the historical Argon quote instead of refreshing it from another model.
+  const tiers = ["Carbon", "Hydrogen", "Neon"];
+  if (date < "2026-12-15") tiers.push("Argon");
+  return tiers.map((tier) => {
     const name = "Gemini 4 " + tier;
     const slug = "gemini-4-" + tier.toLowerCase();
     const match = one(md, new RegExp(
-      "^## " + name + ' +(?:\\{% id="' + slug + '" %\\}|\\{#' + slug + '\\})([\\s\\S]*?)(?=^## |(?![\\s\\S]))', "m",
+      "^## Gemini (?:4 )?" + tier + ' +(?:\\{% id="' + slug + '" %\\}|\\{#' + slug + '\\})([\\s\\S]*?)(?=^## |(?![\\s\\S]))', "m",
     ));
     const parts = googleStandardRows(match[1]);
     if (

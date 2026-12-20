@@ -197,6 +197,10 @@ function zed(raw) {
   ];
 }
 function cline(md) {
+  // The old quote remains on the help page during the ClinePass exit period.
+  // A closed subscription has no current purchase quote to record.
+  if (/^> Cline is joining Replit\. New Cline account sign-ups are closed, and Cline credits and ClinePass work until January 15, 2027\./m.test(md))
+    return [];
   const m = one(
     md,
     /ClinePass is a — \*\*\\?\$([\d.]+)\/month\*\* — monthly subscription [^\n]*?\*\*([\d-]+)x the API rate limits\*\* of standard access/,
