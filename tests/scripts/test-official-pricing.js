@@ -80,6 +80,8 @@ const ampCard = "Unlimited self-hosted Orbs & runners, free Individual $21 ∕ m
 const ampTiers = ampCard.replace("Megawatt Gigawatt", "Megawatt 20 Megawatt 50 50 Megawatt 100 100 Gigawatt")
   .replace("$21", "$20").replace("$18", "$20");
 assert.equal(amp(ampTiers)[0].patch.priceM, 20);
+assert.equal(amp(ampTiers.replace("mo. Megawatt", "mo. USD Megawatt"))[0].patch.priceM, 20);
+assert.throws(() => amp(ampTiers.replace("mo. Megawatt", "mo. CAD Megawatt")));
 assert.throws(() => amp(ampTiers.replace("$20", "$50")), /选中档/);
 assert.equal(amp(ampCard)[0].patch.priceM, 21);
 assert.match(amp(ampCard)[0].patch.quota, /\$18 Amp credits.*45,000 分钟/);
