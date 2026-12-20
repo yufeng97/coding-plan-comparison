@@ -272,6 +272,24 @@
       "checkedAt": "2026-12-18"
     },
     {
+      "id": "2026-12-17-linear-workbench-code",
+      "date": "2026-12-17",
+      "title": "Linear 发布 Workbench 与 Linear Code 云端编程代理",
+      "summary": "Linear 于 12 月 17 日公布 Orbit 更新。Workbench 可并行运行本地与云端编程代理，官方文档写明目前为可选测试版。Linear Code 可从议题或 Slack 启动云端编码并预览。定价页将云端编程代理与 Review Agent 标为按量计费，Free、Basic、Business、Enterprise 均列出。本地编码使用已有 Codex 或 Claude Code 订阅，不消耗 Linear AI credits。Signals 仍为预览，Autopilot 尚未推出。",
+      "category": "tool-update",
+      "vendor": "Linear",
+      "source": "Linear 官方更新日志与文档",
+      "url": "https://linear.app/changelog/2026-12-17-orbit-launches",
+      "evidenceUrls": [
+        "https://linear.app/docs/linear-cloud-coding-agent",
+        "https://linear.app/docs/workbench",
+        "https://linear.app/pricing",
+        "https://linear.app/code"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-20"
+    },
+    {
       "id": "2026-12-16-typesafe-jev-1-16-lts",
       "date": "2026-12-16",
       "title": "TypeSafe AI 发布决策模型 Jev 1.16.0",
@@ -284,6 +302,23 @@
         "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
         "https://opencode.ai/inference/go/v1/models",
         "https://opencode.ai/docs/console/go/"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "id": "2026-12-16-zentao-ai-coding",
+      "date": "2026-12-16",
+      "title": "禅道企业版 14.0 与 IPD 6.0 开放 AI 编码",
+      "summary": "禅道 12 月 16 日发布企业版 14.0 与 IPD 6.0，官方写明 AI 对话和智能体支持编码。使用手册写企业版 14.0 及以上支持编码对话，需将 ZAI 升级到 2.0 以上并配置支持编码的模型。同日开源版 23.0 公告未列出编码能力，不能把媒体标题中的开源版编码写成已核实资格。公告未公布模型单价或套餐调价。",
+      "category": "tool-update",
+      "vendor": "禅道",
+      "source": "禅道官方发布公告与使用手册",
+      "url": "https://www.zentao.net/download/biz14.0-86880.html",
+      "evidenceUrls": [
+        "https://www.zentao.net/download/ipd6.0-86882.html",
+        "https://www.zentao.net/book/zentaopms/2546.html",
+        "https://www.zentao.net/download/pms23.0-86879.html"
       ],
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-20"

@@ -411,7 +411,7 @@
       "contentHash": "ebacd697c1938daa526a15f1b37f19a2eae84564948e8e783589af0e2c8dde98",
       "status": "deferred",
       "reviewedAt": "2026-12-20",
-      "reason": "未命中已知厂商。官网介绍编码代理与 7 天试用，定价页 404，首页无正式发布日期，Windows 与 Linux 预告 2027-01-12。留待核订阅资格与发布日。"
+      "reason": "未命中已知厂商。官网首发说明日期为 2026-10-26，12 月 2 日补充验证更新，均早于本轮窗口。当前仍为 macOS 测试，Windows 与 Linux 预告 2027-01-12，定价页 404。不把 HN 发现日写成发布日。"
     },
     {
       "id": "ca8f614380903adbd541b1f3b6af35c72e890b834a5529747b7cbec1092dc4e1",
@@ -425,9 +425,11 @@
       "id": "1448b43cc430df3e5309750d1632e3dc486bdbe190b62ae523483b3d5242d030",
       "url": "https://www.oschina.net/news/504324",
       "contentHash": "5e1e79725e4c2fa67af82264fb066c420279e7fefd3b112aa681683d768c57f4",
-      "status": "deferred",
+      "status": "published",
       "reviewedAt": "2026-12-20",
-      "reason": "已核实禅道官网主体。开源版 23.0 公告与媒体标题存在功能口径差异，IPD 6.0 官文明示研发对话和 Agent 编码，但独立模型、用量及开源版具体资格未核实。继续查实际编码入口与购买条件。"
+      "reason": "媒体标题把开源版 23.0 写成支持编码。官方企业版 14.0 与 IPD 6.0 于 12 月 16 日公布编码能力，手册写企业版 14.0 及以上且需 ZAI 2.0。开源版公告未列编码。价格与资格交巡检。",
+      "curatedId": "2026-12-16-zentao-ai-coding",
+      "needsPricingFollowUp": true
     },
     {
       "id": "9f743501a8d94e1f3a6d726ccb53d5b7948bc16284cc212f218259bd2cfb0a49",
@@ -597,17 +599,17 @@
     {
       "id": "2292f89a7d0c6170941bae886de2b35dd24a03f181ff0fabc84fbc02d692c8d8",
       "url": "https://github.com/trailhq/coffeehouse",
-      "status": "deferred",
-      "reviewedAt": "2026-12-19",
-      "reason": "团队编程代理聊天协作项目，未找到可确认的正式商业产品日期及套餐证据，继续作为发现线索。",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "官方仓库说明这是 Claude Code 插件，Codex 与 Grok Build 仍为预览，托管中继免费。没有正式商业发布日期或套餐证据，不作为精选。",
       "contentHash": "5975d06786cbbaa2c0b97fd9d2988b75e5a2666df99a6d6e32a8b3011b08e157"
     },
     {
       "id": "6815d5c7d88b7514617548b0718587ac03fc89609cbdfe8347d536f1453efd3b",
       "url": "https://paperplan.ai/",
-      "status": "deferred",
-      "reviewedAt": "2026-12-19",
-      "reason": "工具发现页涉及编程计划审查，当前页面连接未成功建立。保留候选，待核官方身份、发布日期及可用入口。",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "官网与定价页现可打开。Free 限一人，Team 每人每月 12 美元。没有官方发布日期公告或正式发行记录，不把 HN 或软件包日期写成发布日。属于计划审批插件，不是主流编程订阅更新。",
       "contentHash": "74031911c5d09b7a0a8e33420da5fdf2c9d636978d3b1a5085ce7ec2321c9db6"
     },
     {
@@ -629,9 +631,9 @@
     {
       "id": "f5b9e5e04c21bf47be358d2edca2d82208b21709f63b959158dd19452fb9bb9f",
       "url": "https://www.oschina.net/news/504394",
-      "status": "deferred",
-      "reviewedAt": "2026-12-19",
-      "reason": "AI 运维监控策略属于不同工具场景。保留厂商身份待核线索，目前没有可确认的编码模型或订阅变化。",
+      "status": "rejected",
+      "reviewedAt": "2026-12-20",
+      "reason": "已核实 BlueKing Lite 为运维监控平台。本周更新属于监控策略与运维智能体，与编程订阅或编程模型无关。",
       "contentHash": "de870fbda166548a05f9285c25f51ba594c58ee8c084e85e0f428ca3a7ded106"
     },
     {
@@ -1478,9 +1480,10 @@
       "id": "59422ab93b525d943e4df4c985df02783c96a43df47c6de7a8f95c239b71f745",
       "url": "https://linear.app/docs/linear-cloud-coding-agent",
       "contentHash": "a3b6747f411a6c76d1340780f81cbf758802ec98b006d1e9a9c0bffdc123cb36",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "官方文档确认云编程代理消耗工作区 AI credits，自带密钥仍计云环境时长。候选日期是 Hacker News 发帖时间，文档本身没有发布日期，不写入精选。",
+      "status": "published",
+      "reviewedAt": "2026-12-20",
+      "reason": "文档页无独立发布日期。官方更新日志 2026-12-17 公布 Workbench 与 Linear Code。Workbench 文档写明可选测试版。云端编码按量消耗 AI credits，本地编码用已有订阅。价格交巡检。",
+      "curatedId": "2026-12-17-linear-workbench-code",
       "needsPricingFollowUp": true
     },
     {
