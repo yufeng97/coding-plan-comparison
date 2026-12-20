@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-21 每日巡检
+
+- Google AI Ultra 试点指南现列 Gemini Helium，七个合格客户端与五个模型共享独立月池，额度仍未公布。Amp 的模型选择器确认 Helium，Hobby 及各 Individual 档支持外部订阅；个人 Ultra 试点截至 2027-01-09，继续保留账户资格、独立 Google 限额及另计工具限制。[Google 指南](https://aistudio.google.com/docs/google-ai-plan-in-other-apps) [Amp 模型选择器](https://ampcode.com/docs/model-selector) [Amp 档位](https://ampcode.com/pricing)
+- Kimchi 的公开模型接口将 deepseek-v4.1-flash-1017 标记为已弃用（2026-12-18 10:00 UTC），拟于 2027-01-18 10:00 UTC 退役，替代模型为 1214。0731 的退役日仍为 2027-01-11。三条此前到期的旧目录复核（Kimi K2.7、旧 DeepSeek V4.1 Flash、Kimi K3 与 MiniMax M3）已确认公开托管目录不再列出，对应提醒归档。[公开目录](https://api.cast.ai/ai-optimizer/v1beta/model-prices) [官方文档](https://docs.kimchi.dev/docs/model-apis-pricing)
+- 复查日历增加 Google Ultra 试点、Gemini 4 缓存写入、OpenAI Intel Mac 支持截止与 Kimchi 1017 退役。相关套餐原核价日与金额保留。
+
 ## 2026-12-16 每日巡检
 
 - 方舟活动表写出抵扣系数。deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 为 0.75，长期系数为 1.25。minimax-m4 自 2026-12-08 至 2026-12-21 为 1.6。glm-5.4 自 2026-11-23 起为 3.6。Coding Plan 概览写 flash 已更新至 1214，并增加 WorkBuddy、ZCode、Hermes Agent。Agent Plan 目录月价仍为 ¥40 / ¥200 / ¥500 / ¥1,000。勾选自动续费后每次续 1 个月。[Agent Plan 模型表](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md)已将 Flash 更新为 1214，四档均可使用。Small 仍不含 Kimi K3。[抵扣活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md)

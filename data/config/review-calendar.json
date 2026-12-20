@@ -57,19 +57,6 @@
       "note": "官方 2026-10-01 标记弃用，计划本日移除；当前仍可用，届时核对实际下线状态，不按日期自动删除。"
     },
     {
-      "id": "kimchi-kimi-k27-20261019",
-      "title": "复核 Kimchi 的 Kimi K2.7 模型退役",
-      "vendor": "Kimchi",
-      "planIds": [
-        "plan-0227",
-        "plan-0228",
-        "plan-0229"
-      ],
-      "reviewOn": "2026-10-19",
-      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "note": "Kimchi 模型文档预告 Kimi K2.7 本日退役，仅指 Kimchi 托管入口，不推断 Moonshot API 或其他服务同步下线。"
-    },
-    {
       "id": "opencode-argon-discount-20261130",
       "title": "复核 OpenCode Gemini 4 Argon 折扣结束后的标价",
       "vendor": "OpenCode (Anomaly/SST)",
@@ -81,32 +68,6 @@
       "reviewOn": "2026-12-01",
       "source": "https://opencode.ai/inference/go/v1/models",
       "note": "2026-12-01 复核：文档仍写五折至 11 月 30 日，模型接口月度上限仍为 Go $30 / Plus $120 / Teams $35。未单列折扣结束后的上限，未改额度或月费。"
-    },
-    {
-      "id": "kimchi-deepseek-v41-flash-20261202",
-      "title": "复核 Kimchi deepseek-v4.1-flash 是否已停服",
-      "vendor": "Kimchi",
-      "planIds": [
-        "plan-0227",
-        "plan-0228",
-        "plan-0229"
-      ],
-      "reviewOn": "2026-12-02",
-      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "note": "官网预告该日停服并推荐 deepseek-v4.1-flash-1017，届时复核模型目录。"
-    },
-    {
-      "id": "kimchi-kimi-k3-minimax-m3-20261217",
-      "title": "复核 Kimchi kimi-k3 与 minimax-m3 是否已停服",
-      "vendor": "Kimchi",
-      "planIds": [
-        "plan-0227",
-        "plan-0228",
-        "plan-0229"
-      ],
-      "reviewOn": "2026-12-17",
-      "source": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "note": "官网预告该日停服并推荐 kimi-k3.1-pro 与 minimax-m3.1-flash，届时复核模型目录。"
     },
     {
       "id": "kimchi-deepseek-v4-flash-0731-20261223",
@@ -137,7 +98,13 @@
       "id": "codearts-personal-checkin",
       "title": "复核华为云码道个人订阅签到积分",
       "vendor": "华为云",
-      "planIds": ["plan-0150", "plan-0278", "plan-0279", "plan-0280", "plan-0281"],
+      "planIds": [
+        "plan-0150",
+        "plan-0278",
+        "plan-0279",
+        "plan-0280",
+        "plan-0281"
+      ],
       "reviewOn": "2027-01-01",
       "source": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
       "note": "核对签到活动是否续期，活动赠额与每月基础积分分开。"
@@ -312,6 +279,54 @@
       "reviewOn": "2027-01-13",
       "source": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
       "note": "12 月 1 日停止新使用，2027-01-12 迁移并移除剩余规则；企业团队模式预览下规则已不生效。复核迁移后的实际组织模型策略。"
+    },
+    {
+      "id": "google-ai-ultra-third-party-coding-pilot-end-20270110",
+      "title": "复核 Google AI Ultra 第三方编程代理试点期满",
+      "vendor": "Google",
+      "planIds": [
+        "plan-0018",
+        "plan-0019",
+        "plan-0126",
+        "plan-0127",
+        "plan-0269",
+        "plan-0270",
+        "plan-0271"
+      ],
+      "reviewOn": "2027-01-10",
+      "source": "https://aistudio.google.com/docs/google-ai-plan-in-other-apps",
+      "note": "官方试点至 2027-01-09；复查延期、合格个人账户、模型与共享月池。客户端托管费用独立。"
+    },
+    {
+      "id": "gemini4-cache-write-effective-20270112",
+      "title": "复核 Gemini 4 API 缓存写入计价生效",
+      "vendor": "Google",
+      "planIds": [],
+      "reviewOn": "2027-01-13",
+      "source": "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes",
+      "note": "12 月 11 日公告 2027-01-12 生效；分别核对服务层价格、1.25 倍写入、逐请求关闭及 Batch 排除。"
+    },
+    {
+      "id": "openai-intel-mac-support-end-20270115",
+      "title": "复核 Intel Mac 的 ChatGPT 与 Codex 官方支持截止",
+      "vendor": "OpenAI",
+      "planIds": [],
+      "reviewOn": "2027-01-16",
+      "source": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex",
+      "note": "12 月 18 日公告预告 1 月 15 日终止 Intel Mac 上 ChatGPT desktop、Codex CLI 与 IDE 扩展官方支持，既有安装不会主动禁用。"
+    },
+    {
+      "id": "kimchi-deepseek-v41-flash-1017-sunset-20270118",
+      "title": "复核 Kimchi DeepSeek V4.1 Flash 1017 退役",
+      "vendor": "Kimchi",
+      "planIds": [
+        "plan-0227",
+        "plan-0228",
+        "plan-0229"
+      ],
+      "reviewOn": "2027-01-19",
+      "source": "https://api.cast.ai/ai-optimizer/v1beta/model-prices",
+      "note": "公开目录的 deprecatedTime 为 2026-12-18 10:00 UTC，sunsetTime 为 2027-01-18 10:00 UTC，替代 1214。到期复核目录和入口。"
     }
   ]
 }
