@@ -2,6 +2,21 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-20-qwen-code-0308-managed-warning",
+      "date": "2026-12-20",
+      "title": "Qwen Code 0.30.8 发布 CLI 与桌面版，Managed 运行时有已知问题",
+      "summary": "官方 CLI 稳定版标签于 12 月 19 日（UTC）发布、Desktop 0.30.8 于 12 月 20 日（UTC）发布，均提供安装资产。CLI 加入 Managed Agent 嵌入能力，ACP 支持关闭与分叉会话，Web Shell 改善重新登录。发行说明同时确认 Managed runtime 下载资产缺失，旧版 Managed 本地数据库升级需备份后重建。依赖 Managed 功能的用户可等待修复或回退 0.30.6。",
+      "category": "tool-update",
+      "vendor": "Qwen Code",
+      "source": "Qwen Code 官方 CLI 与 Desktop 发行记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.30.8",
+      "evidenceUrls": [
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8",
+        "https://registry.npmjs.org/@qwen-code/qwen-code/0.30.8"
+      ],
+      "checkedAt": "2026-12-21"
+    },
+    {
       "id": "2026-12-19-google-spannercg-open-source",
       "date": "2026-12-19",
       "title": "Google 开放 SpannerCG 代码图谱与 MCP 工具",
@@ -157,6 +172,34 @@
       "checkedAt": "2026-12-19"
     },
     {
+      "id": "2026-12-18-nvidia-nemotron-labs-cascade-3",
+      "date": "2026-12-18",
+      "title": "NVIDIA 发布 Nemotron-Labs Cascade-3-30B-A3B 开放权重",
+      "summary": "NVIDIA Research 于 12 月 18 日发布面向代理式编程的研究模型 Nemotron-Labs-Cascade-3-30B-A3B，官方模型卡标明 30B MoE、约 3B 激活参数，采用 OpenMDW 1.1 许可。权重已在 Hugging Face 公开，文档提供 vLLM 及编程代理集成示例。可自托管，硬件和托管额度需另行核实。",
+      "category": "model-release",
+      "vendor": "NVIDIA",
+      "source": "NVIDIA Research 与官方模型卡",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "evidenceUrls": [
+        "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+      ],
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "2026-12-18-openai-intel-mac-end-support",
+      "date": "2026-12-18",
+      "title": "OpenAI 预告于 2027 年 1 月 15 日结束 Intel Mac 的 Codex 支持",
+      "summary": "OpenAI 在 12 月 18 日更新记录中公布，2027 年 1 月 15 日起停止对 Intel 处理器 Mac 上 ChatGPT 桌面版、Codex CLI（含 codex exec）及 Codex IDE 扩展的官方支持。现有安装不会被主动禁用；Apple silicon 电脑若装的是 Intel 版本，可切换原生版本。影响范围为所列客户端及架构。",
+      "category": "deprecation",
+      "vendor": "OpenAI",
+      "source": "OpenAI 12 月 18 日更新记录与支持公告",
+      "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex",
+      "evidenceUrls": [
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ],
+      "checkedAt": "2026-12-21"
+    },
+    {
       "id": "2026-12-17-grok-build-mobile-cloud-beta",
       "date": "2026-12-17",
       "title": "Grok Build 云端代理开放 iOS 与 Android 开发测试版",
@@ -275,19 +318,35 @@
       "id": "2026-12-17-linear-workbench-code",
       "date": "2026-12-17",
       "title": "Linear 发布 Workbench 与 Linear Code 云端编程代理",
-      "summary": "Linear 于 12 月 17 日公布 Orbit 更新。Workbench 可并行运行本地与云端编程代理，官方文档写明目前为可选测试版。Linear Code 可从议题或 Slack 启动云端编码并预览。定价页将云端编程代理与 Review Agent 标为按量计费，Free、Basic、Business、Enterprise 均列出。本地编码使用已有 Codex 或 Claude Code 订阅，不消耗 Linear AI credits。Signals 仍为预览，Autopilot 尚未推出。",
+      "summary": "12 月 17 日 Orbit 更新公布 Workbench（可选测试版），可并行使用本地和云端代理。Linear Code 支持从议题或 Slack 启动编码及预览，四档均可使用云代理，消耗工作区 AI credits；自带模型连接仍计云运行时长。本地可使用现有 Codex 或 Claude Code 订阅。Review Agent 的按量计费资格在定价表、AI Credits 文档及 Reviews 文档间存在差异，具体档位待确认。",
       "category": "tool-update",
       "vendor": "Linear",
-      "source": "Linear 官方更新日志与文档",
+      "source": "Linear 官方更新日志、功能及计费文档",
+      "needsPricingFollowUp": true,
       "url": "https://linear.app/changelog/2026-12-17-orbit-launches",
       "evidenceUrls": [
         "https://linear.app/docs/linear-cloud-coding-agent",
         "https://linear.app/docs/workbench",
         "https://linear.app/pricing",
-        "https://linear.app/code"
+        "https://linear.app/docs/ai-credits",
+        "https://linear.app/docs/reviews"
       ],
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "2026-12-17-cohere-north-code",
+      "date": "2026-12-17",
+      "title": "Cohere 面向企业推出 North Code 编程平台",
+      "summary": "Cohere 于 12 月 17 日宣布 North Code 开放企业部署，支持本地编程工作流、集中管理可用模型、团队预算及审计，并可启用安全代码审查。目前可在 Cohere 专用基础设施上部署，自有云与本地部署为 2027 年计划。产品按部署报价，需联系销售，未公布通用订阅金额。",
+      "category": "tool-update",
+      "vendor": "Cohere",
+      "source": "Cohere 官方发布与产品文档",
       "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-20"
+      "url": "https://cohere.com/blog/introducing-north-code",
+      "evidenceUrls": [
+        "https://cohere.com/north-code"
+      ],
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "2026-12-16-typesafe-jev-1-16-lts",
@@ -309,19 +368,20 @@
     {
       "id": "2026-12-16-zentao-ai-coding",
       "date": "2026-12-16",
-      "title": "禅道企业版 14.0 与 IPD 6.0 开放 AI 编码",
-      "summary": "禅道 12 月 16 日发布企业版 14.0 与 IPD 6.0，官方写明 AI 对话和智能体支持编码。使用手册写企业版 14.0 及以上支持编码对话，需将 ZAI 升级到 2.0 以上并配置支持编码的模型。同日开源版 23.0 公告未列出编码能力，不能把媒体标题中的开源版编码写成已核实资格。公告未公布模型单价或套餐调价。",
+      "title": "禅道企业版 14.0、旗舰版 9.0 与 IPD 6.0 支持 AI 编码",
+      "summary": "禅道 12 月 16 日发布企业版 14.0、旗舰版 9.0 与 IPD 6.0，三份官方公告均明确 AI 对话和智能体加入编码能力。手册列明企业版 14.0 及以上需要 ZAI 2.0 以上并配置支持编码的模型。同日开源版 23.0 公告未列编码能力。模型单价、额度及各版购买资格仍待核实。",
       "category": "tool-update",
       "vendor": "禅道",
       "source": "禅道官方发布公告与使用手册",
+      "needsPricingFollowUp": true,
       "url": "https://www.zentao.net/download/biz14.0-86880.html",
       "evidenceUrls": [
         "https://www.zentao.net/download/ipd6.0-86882.html",
+        "https://www.zentao.net/download/flagship9.0-86881.html",
         "https://www.zentao.net/book/zentaopms/2546.html",
         "https://www.zentao.net/download/pms23.0-86879.html"
       ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "2026-12-16-google-gemini-titanium-beacon",
@@ -801,6 +861,17 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "2026-12-09-copilot-review-severity-filters",
+      "date": "2026-12-09",
+      "title": "GitHub Copilot 代码审查严重度筛选正式可用",
+      "summary": "12 月 9 日 GitHub 宣布仓库级 Copilot 代码审查严重度筛选在 github.com 正式可用。具有仓库管理权限的用户可保留全部、中高或仅高严重度评论，默认发布全部。公告列明适用支持代码审查的 Pro、Pro+、Max、Business 和 Enterprise 仓库。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+      "checkedAt": "2026-12-21"
+    },
+    {
       "id": "2026-12-07-meta-muse-ember-1-1",
       "date": "2026-12-07",
       "title": "Meta 发布用于编程子任务的 Muse Ember 1.1",
@@ -908,6 +979,22 @@
       "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-12-02-subq-savant-14-public-preview",
+      "date": "2026-12-02",
+      "title": "SubQ Savant 1.4 开放 API 公共预览",
+      "summary": "Subquadratic 官方发行记录显示 12 月 2 日将 SubQ Savant 1.4 从先前的受限访问推进至公共预览，API ID 为 subq-savant-1.4，组织可持 API key 调用，无需单独申请。该模型提供最高 400 万 token 上下文，支持代码库分析。Vercel AI Gateway 同日提供 subquadratic/subq-savant-1.4 入口。订阅权益与实际使用费用另行核验。",
+      "category": "model-release",
+      "vendor": "Subquadratic",
+      "source": "Subquadratic 官方发布及发行记录、Vercel AI Gateway",
+      "needsPricingFollowUp": true,
+      "url": "https://subq.ai/introducing-subq-savant",
+      "evidenceUrls": [
+        "https://docs.subq.ai/using-the-api/release-notes/",
+        "https://vercel.com/changelog/subq-savant-1-4-now-available-on-ai-gateway"
+      ],
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "2026-12-01-stepfun-step-5-ga",
