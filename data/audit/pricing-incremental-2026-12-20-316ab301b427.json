@@ -55,7 +55,7 @@
         "note": "ChatGPT 用量与 Codex/Work 共享；仅连接不自动改模型路由，可应用 ChatGPT Only 预设。orbs、图像/网页/搜索/语音等工具另计；不能把原订阅权限扩张为任意模型免费使用。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Google 博文写明这是到 2027-01-09 的试点，额度数字未公布，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。这些请求适用 Gemini API 未付费服务条款。"
       },
       "patch": {
-        "note": "ChatGPT 用量与 Codex/Work 共享；仅连接不自动改模型路由，可应用 ChatGPT Only 预设。orbs、图像/网页/搜索/语音等工具另计；不能把原订阅权限扩张为任意模型免费使用。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Amp 文档现列 Helium。这些请求适用 Gemini API 未付费服务条款。"
+        "note": "ChatGPT 用量与 Codex/Work 共享；仅连接不自动改模型路由，可应用 ChatGPT Only 预设。orbs、图像/网页/搜索/语音等工具另计；不能把原订阅权限扩张为任意模型免费使用。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Amp 文档现列 Helium。试点至 2027-01-09，额度未公布，不减 Gemini 应用、AI Studio、Antigravity 限额。这些请求适用 Gemini API 未付费服务条款。"
       },
       "entitlementsOnly": true,
       "current": {
@@ -83,7 +83,7 @@
         "note": "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Google 博文写明这是到 2027-01-09 的试点，额度数字未公布，且不减少 Gemini 应用、AI Studio 或 Antigravity 的限额。这些请求适用 Gemini API 未付费服务条款。"
       },
       "patch": {
-        "note": "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Amp 文档现列 Helium。这些请求适用 Gemini API 未付费服务条款。"
+        "note": "符合条件的学生与教师可按每月 10 美元订阅 Megawatt。教育优惠单独计算。2026-12-09 起，Amp 文档确认可连接个人 Google AI Ultra，在 Amp 中使用 Gemini 4 Neon、Carbon、Hydrogen 与 Gemini 3.5 Flash-Lite，替代 Amp credits。Amp 文档现列 Helium。试点至 2027-01-09，额度未公布，不减 Gemini 应用、AI Studio、Antigravity 限额。这些请求适用 Gemini API 未付费服务条款。"
       },
       "entitlementsOnly": true,
       "current": {
@@ -167,7 +167,7 @@
         "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。"
       },
       "patch": {
-        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。1214 $0.30/$0.006/$1.20。"
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。1214 $0.30/$0.006/$1.20"
       },
       "entitlementsOnly": true,
       "current": {
@@ -195,7 +195,7 @@
         "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。"
       },
       "patch": {
-        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。1214 $0.30/$0.006/$1.20。"
+        "note": "kimi-k3 和 minimax-m3 在 2026-12-17 到期后已从官网公开目录移除，Kimi K3.1 Pro 和 MiniMax M3.1 Flash 仍在列。文档中的旧价目行现已移除。DeepSeek V4 Flash 0731 预告于 2027-01-11 11:00 UTC 退役。1214 $0.30/$0.006/$1.20"
       },
       "entitlementsOnly": true,
       "current": {
