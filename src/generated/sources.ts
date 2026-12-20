@@ -77,6 +77,8 @@ const SOURCES: SourceGroup[] = [
             "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
             "https://one.google.com/about/google-ai-plans/",
             "https://ai.google.dev/gemini-api/docs/pricing",
+            "https://aistudio.google.com/docs/pricing.md",
+            "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
             "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
             "https://antigravity.google/docs/models",
         ] },
@@ -134,6 +136,7 @@ const SOURCES: SourceGroup[] = [
     { group: "Roo Code / Kilo Code / Amp", urls: [
             "https://ampcode.com/news/use-your-claude-plan",
             "https://ampcode.com/docs/the-dial",
+            "https://ampcode.com/docs/model-selector",
             "https://roomote.dev/",
             "https://github.com/RooCodeInc/Roo-Code",
             "https://kilo.ai/pricing",

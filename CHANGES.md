@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-20 每日巡检
+
+- Amp 模型选择器文档现写，个人 Google AI Ultra 可在 Amp 中使用 Gemini 4 Neon、Gemini 4 Carbon、Gemini Helium、Gemini 4 Hydrogen 与 Gemini 3.5 Flash-Lite。Google 博文仍只列 Neon、Carbon、Hydrogen 与 Flash-Lite。其余第三方入口的 Helium 资格待核。Amp 与 Ultra 月费未改。[Amp 文档](https://ampcode.com/docs/model-selector) [Google 博文](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
+- Gemini Helium API Standard 付费档为每百万 tokens 输入 $1.50、输出 $7.50、缓存 $0.075。免费层免费。[定价文档](https://aistudio.google.com/docs/pricing.md)
+- Kimchi 价目表列出 deepseek-v4.1-flash-1214，每百万 tokens 输入 $0.30、缓存 $0.006、输出 $1.20。Coder 仍为 $20/月含 $25 credits，Teams 仍为每席 $35/月。[价目](https://docs.kimchi.dev/docs/model-apis-pricing)
+
 ## 2026-12-16 每日巡检
 
 - 方舟活动表写出抵扣系数。deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 为 0.75，长期系数为 1.25。minimax-m4 自 2026-12-08 至 2026-12-21 为 1.6。glm-5.4 自 2026-11-23 起为 3.6。Coding Plan 概览写 flash 已更新至 1214，并增加 WorkBuddy、ZCode、Hermes Agent。Agent Plan 目录月价仍为 ¥40 / ¥200 / ¥500 / ¥1,000。勾选自动续费后每次续 1 个月。[Agent Plan 模型表](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md)已将 Flash 更新为 1214，四档均可使用。Small 仍不含 Kimi K3。[抵扣活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md)
