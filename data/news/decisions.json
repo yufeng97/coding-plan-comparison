@@ -64,8 +64,8 @@
       "url": "https://openai.com/index/retell-ai",
       "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
       "status": "rejected",
-      "reviewedAt": "2026-12-20",
-      "reason": "重读 2026-10-27 OpenAI Retell 客户案例，修订标题和摘要仍描述客户语音评测与 Codex 使用；无模型新发布或套餐权益变化。"
+      "reviewedAt": "2026-12-21",
+      "reason": "OpenAI 现行官网直接显示 2026-10-27 Retell 企业案例，RSS 的旧 GPT-4o 标题与现行案例标题出现变体；内容为既有 GPT-6 Astra/Codex 在客户中的使用，非独立模型发布或套餐权益公告。"
     },
     {
       "id": "b4d984e4568a0dca69ba95c6d320b0311e14e1e3b6a506fa2e1f7260121a74bf",
@@ -410,8 +410,8 @@
       "url": "https://hypersetai.com/",
       "contentHash": "ebacd697c1938daa526a15f1b37f19a2eae84564948e8e783589af0e2c8dde98",
       "status": "deferred",
-      "reviewedAt": "2026-12-20",
-      "reason": "未命中已知厂商。官网介绍编码代理与 7 天试用，定价页 404，首页无正式发布日期，Windows 与 Linux 预告 2027-01-12。留待核订阅资格与发布日。"
+      "reviewedAt": "2026-12-21",
+      "reason": "原厂现行首发博文标明 2026-10-26，12 月 2 日补充验证上线；直接获取当前首页和博文确认 Windows/Linux 延至 2027-01-12、macOS 已可测试，七天试用、定价页 404。保留订阅资格和未来支持复核。"
     },
     {
       "id": "ca8f614380903adbd541b1f3b6af35c72e890b834a5529747b7cbec1092dc4e1",
@@ -425,9 +425,11 @@
       "id": "1448b43cc430df3e5309750d1632e3dc486bdbe190b62ae523483b3d5242d030",
       "url": "https://www.oschina.net/news/504324",
       "contentHash": "5e1e79725e4c2fa67af82264fb066c420279e7fefd3b112aa681683d768c57f4",
-      "status": "deferred",
-      "reviewedAt": "2026-12-20",
-      "reason": "已核实禅道官网主体。开源版 23.0 公告与媒体标题存在功能口径差异，IPD 6.0 官文明示研发对话和 Agent 编码，但独立模型、用量及开源版具体资格未核实。继续查实际编码入口与购买条件。"
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "官网三款正式发行记录均为 2026-12-16，企业版14.0、旗舰版9.0、IPD6.0 明示编码；手册列 ZAI 版本与编码模型配置要求。开源版23.0 公告未列编码，媒体标题不足以证明。合同权益及价格待审。",
+      "curatedId": "2026-12-16-zentao-ai-coding",
+      "needsPricingFollowUp": true
     },
     {
       "id": "9f743501a8d94e1f3a6d726ccb53d5b7948bc16284cc212f218259bd2cfb0a49",
@@ -517,10 +519,10 @@
     {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+      "contentHash": "6ef413cb4dd4228afce1f52cb57c5e14b15256cda60950b87b044480104ba94e",
       "status": "deferred",
-      "reviewedAt": "2026-12-19",
-      "reason": "官方现售 Plus、Pro、Max 的月度 Credit 仍为 1,600M、8,000M、20,000M，季年付一次收款按月发放。原文分时扣减现只点名 Step 5，需单查 Preview 接口的存续和费率。Step 5 首发为 12 月 1 日。",
-      "contentHash": "5a6e515314fa975caa89eb030bd48a86e9aff099fe8b72f197a3b8dc1064c13c",
+      "reviewedAt": "2026-12-21",
+      "reason": "官方 Step Plan 当前 Plus、Pro、Max 月/季/年价和月池与正式目录相符，Mini/旧Max续费规则仍保留。当前官网分时说明仅明确 Step 5，旧 Step 5 Preview 的独立可选与分时规则仍待具体证据。加油包、扣减顺序为独立核价复核事项。",
       "needsPricingFollowUp": true
     },
     {
@@ -563,10 +565,10 @@
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
       "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "contentHash": "4132addf50160cda275cce7dd2e0cbfded714d4b69ac0dad916f0a60c06e373e",
       "status": "deferred",
-      "reviewedAt": "2026-12-19",
-      "reason": "本轮官方文档已移除 kimi-k3、minimax-m3 旧费率行。deepseek-v4-flash-0731 的公告现改列 2027-01-11，与公开目录 sunsetTime 2027-01-11T11:00:00Z 一致。替代模型保持 ACTIVE。复核日历修订，目录证据与实际请求分开。",
-      "contentHash": "d5330a4cfc68223b5af7d1f90dfa4ab3e63570c7e8ef50a0939dd80b99fe771a",
+      "reviewedAt": "2026-12-21",
+      "reason": "当前 Kimchi 官方计费文档有 deepseek-v4.1-flash-1214 与 1017 独立条目，旧 kimi-k3/minimax-m3 未列，0731 退役预告仍为 2027-01-11。公开模型目录及档位资格另核。价目更新日不能视为模型首次上线日；新 API 单价留审。",
       "needsPricingFollowUp": true
     },
     {
@@ -597,18 +599,19 @@
     {
       "id": "2292f89a7d0c6170941bae886de2b35dd24a03f181ff0fabc84fbc02d692c8d8",
       "url": "https://github.com/trailhq/coffeehouse",
-      "status": "deferred",
-      "reviewedAt": "2026-12-19",
-      "reason": "团队编程代理聊天协作项目，未找到可确认的正式商业产品日期及套餐证据，继续作为发现线索。",
-      "contentHash": "5975d06786cbbaa2c0b97fd9d2988b75e5a2666df99a6d6e32a8b3011b08e157"
+      "contentHash": "5975d06786cbbaa2c0b97fd9d2988b75e5a2666df99a6d6e32a8b3011b08e157",
+      "status": "rejected",
+      "reviewedAt": "2026-12-21",
+      "reason": "官方 trailhq/coffeehouse 仓库确认 Claude Code 插件、Codex 与 Grok Build 为预览；官方稳定插件 coffeehouse--v0.1.75 发布于 2026-12-18，主要为协作审查修复和状态改进。没有证据表明此次为新编码模型或全新订阅发布。"
     },
     {
       "id": "6815d5c7d88b7514617548b0718587ac03fc89609cbdfe8347d536f1453efd3b",
       "url": "https://paperplan.ai/",
+      "contentHash": "74031911c5d09b7a0a8e33420da5fdf2c9d636978d3b1a5085ce7ec2321c9db6",
       "status": "deferred",
-      "reviewedAt": "2026-12-19",
-      "reason": "工具发现页涉及编程计划审查，当前页面连接未成功建立。保留候选，待核官方身份、发布日期及可用入口。",
-      "contentHash": "74031911c5d09b7a0a8e33420da5fdf2c9d636978d3b1a5085ce7ec2321c9db6"
+      "reviewedAt": "2026-12-21",
+      "reason": "官网主体及价格界面直接获取成功：Free 单人、Team 按人月付 $12（仅邮件审批者免费）。属于编码代理计划审批工具，独立正式发布日期、完整计费及资格仍无证据。保留新厂商线索，无正式核价。",
+      "needsPricingFollowUp": true
     },
     {
       "id": "a8fffef3962718982f1d95238b59b49f43cc418e41771982d149a30ddff95035",
@@ -629,10 +632,10 @@
     {
       "id": "f5b9e5e04c21bf47be358d2edca2d82208b21709f63b959158dd19452fb9bb9f",
       "url": "https://www.oschina.net/news/504394",
-      "status": "deferred",
-      "reviewedAt": "2026-12-19",
-      "reason": "AI 运维监控策略属于不同工具场景。保留厂商身份待核线索，目前没有可确认的编码模型或订阅变化。",
-      "contentHash": "de870fbda166548a05f9285c25f51ba594c58ee8c084e85e0f428ca3a7ded106"
+      "contentHash": "de870fbda166548a05f9285c25f51ba594c58ee8c084e85e0f428ca3a7ded106",
+      "status": "rejected",
+      "reviewedAt": "2026-12-21",
+      "reason": "官方 TencentBlueKing/bk-lite 仓库与 bklite.ai 产品页确认是轻量级运维产品。此次面向监控策略和自然语言运维，与编程模型或编程套餐新权益无关。"
     },
     {
       "id": "d2c5683a0005f2549e5fdba8f255d8894d2ddf995ec7ab9d553f3866298675aa",
@@ -1024,9 +1027,10 @@
       "id": "1771dc92518d00fe5cb43ab3fd5595a3046c87f00f10ff73529ed37275452b0c",
       "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
       "contentHash": "c4b988b57dbd0336a1862a2c906fc606cfac845c3749de810596ff9358b94161",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "仓库级审查评论严重程度筛选已正式可用，不改变各档价格、额度或谁可以使用代码审查。"
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "官方 12 月 9 日 GA 公告确认仓库管理员可过滤 Copilot 审查评论严重度，支持已有审查资格的 Pro、Pro+、Max、Business、Enterprise；该团队审查工作流有独立使用价值，保留真实公告日期。",
+      "curatedId": "2026-12-09-copilot-review-severity-filters"
     },
     {
       "id": "9aaa3714ce73d7126d38cbb6fd0357227840ca3e19df23203b05498194216ec6",
@@ -1262,9 +1266,9 @@
       "id": "0805868349d608d9c46dff0d5f2190d50dc5b80165312aa06b9b848fcb5a92f0",
       "url": "https://www.infoq.cn/article/SwNNoNWJYP9vhbD8xSyW",
       "contentHash": "a96197459db4e14b8e246a484e0c734e5fd26abeb307fd2a5ce7ae017898c656",
-      "status": "rejected",
-      "reviewedAt": "2026-12-16",
-      "reason": "媒体或社区转述。未改用厂商官方原文，不收录进精选。"
+      "status": "deferred",
+      "reviewedAt": "2026-12-21",
+      "reason": "AWS 官方 What’s New 日期为 2026-11-30，Amplify Gen 3 将托管、PostgreSQL、认证与 Data API 整合，并支持通过编程代理部署；InfoQ 为后续转述，保留旧开发工具线索，AWS 部署费用独立于编码订阅。"
     },
     {
       "id": "f17d0ce2735e63d6422b97ce4636e08bf2d1f58e7e923549ce288d12fd38b9a2",
@@ -1478,9 +1482,10 @@
       "id": "59422ab93b525d943e4df4c985df02783c96a43df47c6de7a8f95c239b71f745",
       "url": "https://linear.app/docs/linear-cloud-coding-agent",
       "contentHash": "a3b6747f411a6c76d1340780f81cbf758802ec98b006d1e9a9c0bffdc123cb36",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "官方文档确认云编程代理消耗工作区 AI credits，自带密钥仍计云环境时长。候选日期是 Hacker News 发帖时间，文档本身没有发布日期，不写入精选。",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "官方 12 月 17 日 Orbit 公告与文档确认 Workbench beta、Linear Code 四档按量使用云代理，本地复用现有订阅。定价矩阵四档列 Review Agent，但 AI Credits 列 Basic/Business/Enterprise，Reviews 列 Business/Enterprise，Review Agent 精确资格待核。",
+      "curatedId": "2026-12-17-linear-workbench-code",
       "needsPricingFollowUp": true
     },
     {
@@ -3143,6 +3148,124 @@
       "status": "rejected",
       "reviewedAt": "2026-12-02",
       "reason": "发现源中的个人项目、讨论或第三方转述，不是已核实的主流编程 Agent 更新或新的 Coding Plan 厂商。"
+    },
+    {
+      "id": "051a669b8482273458bb3a747743319b6b1b3bc33d62e649f91fbb74288bc581",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "contentHash": "1029c37545ae8647e07cee16955a63e977d263b3d3dd36ca2893ca2ce828726e",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "NVIDIA Research 原文标注 2026-12-18，链接的官方 nvidia 模型卡实际发布 Nemotron-Labs-Cascade-3-30B-A3B 权重、OpenMDW 1.1 许可与推理指引。研究开放权重，未据自报评测推断订阅权益。",
+      "curatedId": "2026-12-18-nvidia-nemotron-labs-cascade-3"
+    },
+    {
+      "id": "28b4979982fe0069636756b26f21eecaeee31c57781eae011ebed003e026ac68",
+      "url": "https://cohere.com/blog/introducing-north-code",
+      "contentHash": "bb90fc7bb02ee4079cd597f363a4825f998f3938d1283a05f1e237fcf40eaa7d",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "Cohere 原始页面 datePublished 为 2026-12-17T14:00:00Z，正文明确企业部署开放，产品页确认按部署联系销售。专用托管现在可用，自有云与本地部署为 2027 年计划。",
+      "curatedId": "2026-12-17-cohere-north-code",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "7a34d46309fc0d76750386b676e9330729bc46637f10b57199acc3790e907e55",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8",
+      "contentHash": "30c2bb808fb88b7eafbb449f5d8db422e40a21e22e0ab710153264437dae7fd2",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "发行记录 CLI v0.30.8 UTC 12 月 19 日 23:28:41、Desktop 12 月 20 日 00:37:24，均为非 prerelease 且有实际资产；npm 0.30.8 可取。官方 Known Issues 明确 Managed runtime JAR 缺失及旧 H2 数据库备份后重置要求；与此前 0.30.6 不同，未据发行记录推断套餐权益。",
+      "curatedId": "2026-12-20-qwen-code-0308-managed-warning"
+    },
+    {
+      "id": "1ef6e2aae4d11a3c5603cb51d1f196a77616ceb38719a532e297e32b512ea921",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.30.8",
+      "contentHash": "5cad5c0b2e002c148a0583647ed10528c6b79e03630cd21efa8247da6cdd4d57",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "发行记录 CLI v0.30.8 UTC 12 月 19 日 23:28:41、Desktop 12 月 20 日 00:37:24，均为非 prerelease 且有实际资产；npm 0.30.8 可取。官方 Known Issues 明确 Managed runtime JAR 缺失及旧 H2 数据库备份后重置要求；与此前 0.30.6 不同，未据发行记录推断套餐权益。",
+      "curatedId": "2026-12-20-qwen-code-0308-managed-warning"
+    },
+    {
+      "id": "3930e8dede7666d8dfd2401ec911be592af0768e8e3e347c71feb4d2048e3041",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "contentHash": "6025212b58517808258724b67c922898c5d2dc3f9cc01ad2042a1cc39df56c75",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "12 月 18 日 ChatGPT 官方发行记录明确未来支持截止 2027-01-15，专项官方支持页验证 Intel Mac 上 ChatGPT desktop、Codex CLI/exec、IDE extension 均在范围，现有安装不会禁用。持续更新帮助页旧 11 月 Sol 事件保留原历史审核。",
+      "curatedId": "2026-12-18-openai-intel-mac-end-support"
+    },
+    {
+      "id": "f89f49091010dcd844f4c3e1150d5efe6b2597a090122df23aeeadaddb6d86a8",
+      "url": "https://linear.app/changelog/2026-12-17-orbit-launches",
+      "contentHash": "e3e1c4a54ad48653ac83b970608a7c71183551337c83a53a71d37666ef5b1ab0",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "官方 12 月 17 日 Orbit 公告与文档确认 Workbench beta、Linear Code 四档按量使用云代理，本地复用现有订阅。定价矩阵四档列 Review Agent，但 AI Credits 列 Basic/Business/Enterprise，Reviews 列 Business/Enterprise，Review Agent 精确资格待核。",
+      "curatedId": "2026-12-17-linear-workbench-code",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "c0d8a5911b036ecc0368fa30d91d656f2475dcf0dd2bfb64899ede336bf26a8e",
+      "url": "https://www.zentao.net/download/biz14.0-86880.html",
+      "contentHash": "4e617c22892ed1a371de4cc50ec725dcb0f592e178173afa87d62467edf7915f",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "官网三款正式发行记录均为 2026-12-16，企业版14.0、旗舰版9.0、IPD6.0 明示编码；手册列 ZAI 版本与编码模型配置要求。开源版23.0 公告未列编码，媒体标题不足以证明。合同权益及价格待审。",
+      "curatedId": "2026-12-16-zentao-ai-coding",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "044b1332586cd0c6212bf79eb8fdc8ec4da573e960e8e2d924601b9f3d32de3e",
+      "url": "https://subq.ai/introducing-subq-savant",
+      "contentHash": "a55617d05ae42e636151bee78daca1669d3d6f8289078f48848eb5d9e0993e60",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "官方 12 月 2 日发布及发行记录明确 SubQ Savant 1.4 公共预览（此前 11 月 11 日为更早的受限阶段），API ID 可直接调用，Vercel 官方同日发布网关入口。400 万上下文，有编程使用指引。",
+      "curatedId": "2026-12-02-subq-savant-14-public-preview",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "6d35aec4a6c7181c2e302ea9c67265ef7dfb1080349043fd4a7c6828367a975b",
+      "url": "https://www.oschina.net/news/504368",
+      "contentHash": "6fdcf36bdd52040cbb64530bf984b08c89aad135a9fae902de38e840cf032084",
+      "status": "rejected",
+      "reviewedAt": "2026-12-21",
+      "reason": "ApiGo 官网明确面向 ERP、MES、CRM 等企业数据库，提供 REST API/MCP 数据服务治理。媒体 v5.6.2 是该低代码数据服务平台的版本报道，未提供编程模型或编码代理订阅的发布证据。"
+    },
+    {
+      "id": "947c7019f85a8f0fd81bf54aa30484f23a63be31ceb13291ce6d7d8758be752b",
+      "url": "https://github.com/xibe-ai/xibe",
+      "contentHash": "54ebbc36e31ed76057c37bee7efb8a1ff507854427ac64aab16a5b6d405f6e31",
+      "status": "deferred",
+      "reviewedAt": "2026-12-21",
+      "reason": "Xibe 官网与官方 GitHub 互链，仓库创建于 2026-04-17。v0.9.82 实际发布于 12 月 20 日 12:58 UTC，主要为终端界面、思考动画及缓存等迭代；HN 发帖性能未独立复测，也不等于初次发布。保留产品发现线索。"
+    },
+    {
+      "id": "a958efbfdfb15d483038dcdda90a17f1e265304b5f67e01dc9079ae116932386",
+      "url": "https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r",
+      "contentHash": "a60ae61d1a4bf4873299f5e68d6aca50d58a40f9ecf1c26c1fcd73f2e829bca2",
+      "status": "rejected",
+      "reviewedAt": "2026-12-21",
+      "reason": "媒体 12 月 20 日转述 e2e 0.23，原厂 e2e-inc/e2e 的 e2e@0.23.0 正式发行时间为 2026-11-05T14:33:27Z，npm 亦同日。ACP 适配为此前发布，非 12 月新版本；不推断 Claude/Codex 账户额外额度。"
+    },
+    {
+      "id": "7d1b9dd0473aeae9d2d6199373debcc22c84337da250a1199ec7ebcf496c85a3",
+      "url": "https://www.infoq.cn/article/INmb8ZohQKDDrtoMf9Bk",
+      "contentHash": "f29ec1b832ed81ffce013a2853a51e01f8a2db3292060c7271889b1e2e44c8c0",
+      "status": "rejected",
+      "reviewedAt": "2026-12-21",
+      "reason": "官方 Anthropic Institute 12 月 15 日研究报告记录内部 Agent 并发与人工监督，属于内部统计和研究结果，未公布新的模型版本、编码产品及套餐变化。"
+    },
+    {
+      "id": "6eafdae1dab4044884367de9654ef3ef7918276083990988fd78e486bb09acac",
+      "url": "https://sspai.com/post/120800",
+      "contentHash": "6c5f55ca939395f66a73fe7f13c9d55648c686c06be9eff804636324cfb6ba22",
+      "status": "published",
+      "reviewedAt": "2026-12-21",
+      "reason": "少数派 12 月消息重复报道 DeepSeek 12 月 14 日原厂的 V4.1 Flash-1214 发布，同一版本。正式精选已有对应独立新闻，不新增重复条目。",
+      "curatedId": "2026-12-14-deepseek-v41-flash-1214",
+      "needsPricingFollowUp": true
     }
   ]
 }
