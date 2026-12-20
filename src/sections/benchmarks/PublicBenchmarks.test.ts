@@ -181,7 +181,7 @@ test("Google Gemini 4 的官方新旧名称均可搜索并定位已有协议", a
   await view.render();
   await search("gemini4");
   expect(cells("strong")).toEqual(["Gemini 4 Neon", "Gemini 4 Hydrogen"]);
-  expect(view.wrapper.get('label.maintenance-select select option[value="hle-fixture"]').exists()).toBe(true);
+  expect(view.wrapper.find('label.maintenance-select select option[value="hle-fixture"]').exists()).toBe(true);
   await search("Gemini Neon");
   expect(cells("strong")).toEqual(["Gemini 4 Neon"]);
   expect(legacy.publicModelPlans("Gemini Neon").map(plan => plan.id))
