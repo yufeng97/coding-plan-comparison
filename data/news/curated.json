@@ -2,6 +2,52 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-21-openai-gpt-ada-voyager-copilot-preview",
+      "date": "2026-12-21",
+      "title": "OpenAI 推出 GPT-Ada，GitHub Copilot 开启限量私测",
+      "summary": "OpenAI 公布面向复杂工程与科研的 Voyager 项目首个模型 GPT-Ada，现由选定企业和研究机构经 Codex、API 或合作伙伴使用。GitHub 同日宣布仅向选定 Copilot Business、Enterprise 客户开放私测，可在支持的 IDE、CLI、云端及 Copilot app 使用，由管理员配置模型策略。常规订阅资格、API 公开开放及计费尚未公布。",
+      "category": "model-release",
+      "vendor": "OpenAI",
+      "source": "OpenAI Voyager 公告与 GitHub Copilot 更新日志",
+      "url": "https://openai.com/index/voyager/",
+      "evidenceUrls": [
+        "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "2026-12-20-qwen-code-0309",
+      "date": "2026-12-20",
+      "title": "Qwen Code v0.30.9 发布，Managed 运行时资产仍待核实",
+      "summary": "CLI 和 Desktop 稳定版均于 12 月 20 日（UTC）发布。CLI 的 Web Shell 加入钉钉 OAuth、PR 完整讨论，更新 HTTP 429 重试，实时预览可按需启用 Inspector/Console。虽然修复了先前的 Managed 迁移问题代码，官方运行时发行作业仍失败，CLI 标签尚缺运行时 JAR/校验资产，依赖该能力的用户升级前应检查。",
+      "category": "tool-update",
+      "vendor": "Qwen Code",
+      "source": "Qwen Code 官方 CLI、Desktop 发行页及运行时工作流",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9",
+      "evidenceUrls": [
+        "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.30.9",
+        "https://github.com/QwenLM/qwen-code/actions/runs/50666030793"
+      ],
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "2026-12-20-opencode-266-helium-and-gui-plugins",
+      "date": "2026-12-20",
+      "title": "OpenCode 2.6.5/2.6.6 更新 Google AI Plan 与 GUI 插件",
+      "summary": "12 月 19 日发布的 v2.6.5 支持在 TUI 登录 Google AI Plan，新会话默认 Gemini Helium（high），已有用户配置仍保留。12 月 20 日的 v2.6.6 将实验性 GUI 插件扩展至 Web 与远端服务器，并按服务器隔离。Google AI Plan 外部客户端使用资格仍以官方 Google 套餐文档为准。",
+      "category": "tool-update",
+      "vendor": "OpenCode",
+      "source": "OpenCode 官方发行日志",
+      "url": "https://opencode.ai/changelog/v2.6.6",
+      "evidenceUrls": [
+        "https://opencode.ai/changelog/v2.6.5",
+        "https://aistudio.google.com/docs/google-ai-plan-in-other-apps"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-22"
+    },
+    {
       "id": "2026-12-20-qwen-code-0308-managed-warning",
       "date": "2026-12-20",
       "title": "Qwen Code 0.30.8 发布 CLI 与桌面版，Managed 运行时有已知问题",
@@ -15,6 +61,20 @@
         "https://registry.npmjs.org/@qwen-code/qwen-code/0.30.8"
       ],
       "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "2026-12-19-termexo-0270-network-sharing",
+      "date": "2026-12-19",
+      "title": "Termexo v0.27.0 支持远端编程 Agent 借用桌面网络",
+      "summary": "官方稳定版加入桌面端网络共享，桌面端与服务端均需升级至 v0.27.0。需在受信的 HTTPS 连接上授权，服务端新启动的 Agent 可经桌面网络访问遵循代理环境变量的 HTTP/HTTPS 客户端，既有 Agent 需重启。此权限可能影响同一服务器上的其他用户。",
+      "category": "tool-update",
+      "vendor": "Termexo",
+      "source": "Termexo 官方 GitHub 发行页与使用指南",
+      "url": "https://github.com/gemron/Termexo/releases/tag/v0.27.0",
+      "evidenceUrls": [
+        "https://www.termexo.com/guide.en.html"
+      ],
+      "checkedAt": "2026-12-22"
     },
     {
       "id": "2026-12-19-google-spannercg-open-source",
@@ -198,6 +258,20 @@
         "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
       ],
       "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "2026-12-17-anthropic-rattle-research-preview",
+      "date": "2026-12-17",
+      "title": "Anthropic 发布 Rattle 形式化验证语言研究预览",
+      "summary": "Anthropic 官方仓库 Initial release 提交日期为 12 月 17 日（UTC）。Rattle 是面向端到端程序验证的 Rust 风格语言研究原型，可将带依赖类型的程序编译到 x86 Linux。代码未经独立审计，项目标记为研究预览且不维护，目前适合探索 AI 生成代码的验证方式。",
+      "category": "industry",
+      "vendor": "Anthropic",
+      "source": "Anthropic 官方 Rattle 仓库与初始发行提交",
+      "url": "https://github.com/anthropics/rattle",
+      "evidenceUrls": [
+        "https://api.github.com/repos/anthropics/rattle/git/commits/3237c1496bb7566637d2bacf51c67d8c984d4e56"
+      ],
+      "checkedAt": "2026-12-22"
     },
     {
       "id": "2026-12-17-grok-build-mobile-cloud-beta",
@@ -899,6 +973,22 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "2026-12-04-humanlayer-hosted-shutdown",
+      "date": "2026-12-04",
+      "title": "HumanLayer 托管服务于 12 月 4 日关闭，开源自托管保留",
+      "summary": "HumanLayer 官方停运通知明确，因加入 Factory，托管 Web、API 与桌面同步于 12 月 4 日停止，新注册和付费订阅已结束。官网当前确认托管已关闭，客户数据和备份将在年底前删除。Apache 2.0 开源自托管仍可使用，现存企业合同与迁移安排需单独确认。",
+      "category": "deprecation",
+      "vendor": "HumanLayer",
+      "source": "HumanLayer 官方停运通知及当前官网",
+      "url": "https://www.humanlayer.com/shutdown",
+      "evidenceUrls": [
+        "https://www.humanlayer.dev/",
+        "https://factory.com/news/humanlayer"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-22"
+    },
+    {
       "id": "2026-12-04-copilot-vscode-november",
       "date": "2026-12-04",
       "title": "VS Code 11 月代理更新含多项预览能力",
@@ -1069,6 +1159,22 @@
       "url": "https://grok.com/product/build/changelog",
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "2026-11-25-jetbrains-mellum21-instruct",
+      "date": "2026-11-25",
+      "title": "JetBrains 公告 Mellum2.1 Instruct 开放权重模型",
+      "summary": "JetBrains 官方博客的发布时间为 11 月 25 日，宣布 Mellum2.1-12B-A2.5B-Instruct（12B MoE、每 token 激活 2.5B），针对直接回答、日常修改及子 Agent。官方模型库 11 月 17 日已有权重提交；公告确认 Apache 2.0 权重、GGUF 与 MTP 配套可用。自托管需自备算力，JetBrains AI 各订阅档托管权益未公布。",
+      "category": "model-release",
+      "vendor": "JetBrains",
+      "source": "JetBrains 官方博客与模型库",
+      "url": "https://blog.jetbrains.com/ai/2026/11/mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents/",
+      "evidenceUrls": [
+        "https://blog.jetbrains.com/wp-json/wp/v2/posts?_fields=date%2Cdate_gmt%2Clink&slug=mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents",
+        "https://huggingface.co/api/models/JetBrains/Mellum2.1-12B-A2.5B-Instruct/commits/main"
+      ],
+      "needsPricingFollowUp": true,
+      "checkedAt": "2026-12-22"
     }
   ]
 }
