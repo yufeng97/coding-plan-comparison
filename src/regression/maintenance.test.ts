@@ -415,6 +415,14 @@ test("导航「我的关注」用首屏摘要显示未读数，不下载完整�
   assert.equal(badge.textContent, "");
   page.healthy();
 
+  page = await openPage({ lazyData: true });
+  assert.equal(page.byId("followNavBadge").hidden, true);
+  page.runtime.toggleFollowPlan(id);
+  await page.settle();
+  assert.equal(page.byId("followNavBadge").querySelector('[aria-hidden="true"]')!.textContent, String(expected));
+  assert.deepEqual(page.scriptLoads, [], "首次关注只补载摘要");
+  page.healthy();
+
   page = await openPage({ storage });
   assert.equal(page.byId("followNavBadge").hidden, false);
   page.runtime.toggleFollowPlan(id);

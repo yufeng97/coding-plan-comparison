@@ -73,6 +73,7 @@
 - `src/generated/catalog.ts`
 - `src/generated/dynamics.ts`
 - `src/generated/sources.ts`
+- `src/generated/follow-summary.ts`
 - `data/config/news-sources.json`
 - `data/config/review-calendar.json`
 - `CHANGES.md`、`README.md`、`README.en.md`

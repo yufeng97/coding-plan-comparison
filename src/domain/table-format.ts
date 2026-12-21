@@ -1,4 +1,4 @@
-import { MAINTENANCE_SUMMARY, PRICE_CHECKS } from '../generated/catalog';
+import { MAINTENANCE_STALE_AFTER_DAYS, PRICE_CHECKS } from '../generated/catalog';
 import { fmtTok } from './metrics';
 import { cpmTier, currencySymbol } from './core';
 
@@ -44,7 +44,7 @@ export function daysSince(date: string | null | undefined, today: string = china
 
 /* 复查间隔与维护摘要一致（首屏摘要提供，缺省 14 天）。 */
 export function staleAfterDays() {
-    return MAINTENANCE_SUMMARY.staleAfterDays > 0 ? MAINTENANCE_SUMMARY.staleAfterDays : 14;
+    return MAINTENANCE_STALE_AFTER_DAYS > 0 ? MAINTENANCE_STALE_AFTER_DAYS : 14;
 }
 
 /** 核查日期是否已超过复查间隔。 */

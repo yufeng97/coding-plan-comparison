@@ -73,10 +73,24 @@ test("关注永久套餐跨刷新保留，已确认历史与已读记录一致",
 
 test("手机关注按钮同步完整权益，官网入口与详情中的两个等宽动作可用", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
+  const summaryRequests = [], maintenanceRequests = [];
+  page.on("request", request => {
+    const file = new URL(request.url()).pathname;
+    if (/\/js\/follow-summary-[^/]+\.js$/.test(file)) summaryRequests.push(file);
+    if (/\/js\/maintenance-data[^/]*\.js$/.test(file)) maintenanceRequests.push(file);
+  });
   await page.goto("/#quick"); await waitForApp(page);
+  expect(summaryRequests).toEqual([]);
   const card = page.locator("#quickGrid .quick-card").first();
   const watch = card.locator("[data-watch-plan]");
+  const id = await watch.getAttribute("data-watch-plan");
+  const unreadCount = MAINTENANCE.changes.filter(change => change.kind === "plan" && change.id === id).length;
   await watch.click(); await expect(watch).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => summaryRequests.length).toBe(1);
+  expect(maintenanceRequests).toEqual([]);
+  const badge = page.locator("#followNavBadge");
+  if (unreadCount) await expect(badge.locator('[aria-hidden="true"]')).toHaveText(String(unreadCount));
+  else await expect(badge).toBeHidden();
   await expect(card.locator(".qc-primary")).toBeVisible();
   await card.locator(".qc-details > summary").click();
   const dimensions = await card.locator(".qc-actions .qc-action").evaluateAll((els) => els.map((el) => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height, top: el.getBoundingClientRect().top })));

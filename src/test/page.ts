@@ -329,7 +329,7 @@ export async function openPage(options: PageOptions = {}) {
   const { startApplication } = await import("@app/startup");
   const { default: App } = await import("../App.vue");
   runtime.applyUrlState();
-  runtime.loadFollowState();
+  await runtime.loadFollowState();
   runtime.refreshPalette();
   const { initialSections } = await import("../sections/deferred-sections");
   const app: VueApp = createApp(App, { initialSections: await initialSections(document.getElementById("app")) });

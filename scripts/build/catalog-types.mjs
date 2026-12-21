@@ -30,6 +30,7 @@ function collectBindingNames(name, out) {
 /* 将资料与只在历史页面使用的字段格式化逻辑写入独立模块。 */
 const SECTION_MODULES = new Map([
   ["DYNAMICS", "dynamics"], ["SOURCES", "sources"], ["UNCERTAIN", "sources"],
+  ["MAINTENANCE_SUMMARY", "follow-summary"],
   ["CHANGE_FIELD_LABELS", "history"], ["CHANGE_VALUE_LABELS", "history"],
   ["CHANGE_ABSENT_TEXT", "history"], ["ADDITION_FIELDS", "history"],
   ["isAdditionChange", "history"], ["changeValueText", "history"], ["changeDisplay", "history"],
@@ -136,8 +137,8 @@ function catalogFiles(root) {
     const dependencies = section === "history" && group.names.includes("changeValueText")
       ? 'import { findPlanReference } from "./catalog";\n\n' : "";
     files.set(`src/generated/${section}.ts`, GENERATED_HEADER + dependencies + group.parts.join("\n\n") + `\n\nexport { ${names} };\n`);
-    // 历史格式化需要读取主目录。保持单向依赖，由历史调用方直接导入。
-    if (names && section !== "history") main += `export { ${names} } from "./${section}";\n`;
+    // 历史及关注摘要由对应调用方直接导入，避免把可选模块拉回主目录。
+    if (names && section !== "history" && section !== "follow-summary") main += `export { ${names} } from "./${section}";\n`;
   }
   files.set(CATALOG_FILE, main);
   return files;

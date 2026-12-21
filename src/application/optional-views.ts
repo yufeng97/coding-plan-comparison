@@ -1,4 +1,5 @@
-import { PLANS, MAINTENANCE_SUMMARY, findPlanReference } from '../generated/catalog';
+import { shallowRef } from 'vue';
+import { PLANS, findPlanReference } from '../generated/catalog';
 import { maintenanceData, benchmarkData, readFollowImport, readStoredFollowState, writeStoredFollowState } from '../browser/maintenance-data';
 import { followState, followView, benchmarkFilter, dataRevision, optionalViewState, type FollowState } from '../state/maintenance';
 import { planTitle, type OptionalDataKind } from '../domain/core';
@@ -37,7 +38,25 @@ export function unreadFollowedChanges() {
     return followedChanges().filter((c) => !read.has(c.changeId));
 }
 
-/* 导航上的未读数：完整维护数据未下载时用首屏摘要里的变更 ID，口径与关注页一致。 */
+/* 关注摘要无需完整历史。启动时仅有关注记录的设备下载，首次关注时也补载。 */
+const followSummary = shallowRef<MaintenanceSummary>();
+let followSummaryLoad: Promise<void> | undefined;
+
+function loadFollowSummary(): Promise<void> {
+    if (!followState.planIds.length || optionalDataLoaded("maintenance") || followSummary.value)
+        return Promise.resolve();
+    if (followSummaryLoad)
+        return followSummaryLoad;
+    followSummaryLoad = import("../generated/follow-summary").then(({ MAINTENANCE_SUMMARY }) => {
+        followSummary.value = MAINTENANCE_SUMMARY;
+    }, () => {
+        // 摘要下载失败时沿用完整维护数据加载器与重试状态，避免阻断站点启动。
+        void loadViewData("maintenance");
+    }).finally(() => { followSummaryLoad = undefined; });
+    return followSummaryLoad;
+}
+
+/* 已有关注的摘要与完整关注页使用同一批永久变更 ID。 */
 export function followUnreadCount() {
     if (optionalDataLoaded("maintenance"))
         return unreadFollowedChanges().length;
@@ -45,7 +64,8 @@ export function followUnreadCount() {
     if (!followed.size)
         return 0;
     const read = new Set(followState.readChangeIds);
-    const changes = MAINTENANCE_SUMMARY.schemaVersion === 1 ? MAINTENANCE_SUMMARY.changes : [];
+    const summary = followSummary.value;
+    const changes = summary?.schemaVersion === 1 ? summary.changes : [];
     return changes.filter((c) => followed.has(c.id) && !read.has(c.changeId)).length;
 }
 
@@ -57,11 +77,13 @@ export function loadFollowState() {
     followView.importIds = readFollowImport();
     try { Object.assign(followState, cleanFollowState(readStoredFollowState())); }
     catch (error) { followView.storageMessage = error instanceof Error ? error.message : String(error); }
+    return loadFollowSummary();
 }
 
 export function persistFollowState() {
     try { writeStoredFollowState(followState); followView.storageMessage = ''; }
     catch (error) { followView.storageMessage = error instanceof Error ? error.message : String(error); }
+    void loadFollowSummary();
 }
 
 export function toggleFollowPlan(id: string) {
