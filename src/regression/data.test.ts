@@ -73,12 +73,18 @@ test("明确目标不邻近时仍解析，保留追加权益和限制", async ()
   assert.ok(!d.matchModelRoles(text).some((r) => r.id === "claude-opus"));
 });
 
-test("JetBrains 商业 Pro 继承个人 Pro，避免继承相邻 Ultimate", async () => {
+test("JetBrains 个人额度和组织迁移后的共享用量分别解析", async () => {
   const d = await load();
-  const text = d.resolvedField(plan(d, "JetBrains AI", "AI Pro（商业）"), "quota");
-  assert.match(text, /BYOK/);
-  assert.match(text, /商业组织计费/);
-  assert.doesNotMatch(text, /更高级别用量/);
+  const quota = (name: string) => d.resolvedField(plan(d, "JetBrains AI", name), "quota");
+  assert.match(quota("AI Pro（个人）"), /每30天 10 AI credits/);
+  assert.match(quota("AI Pro（个人）"), /BYOK/);
+  assert.match(quota("AI Ultimate（个人）"), /每30天 35 AI credits/);
+  const organizationPro = quota("AI Pro（商业）");
+  assert.match(organizationPro, /每30天 20 credits/);
+  assert.match(organizationPro, /组织共享池，管理员分配限额/);
+  assert.doesNotMatch(organizationPro, /每30天 (?:10|35|70) /);
+  assert.match(quota("AI Ultimate（商业）"), /每30天 70 credits/);
+  assert.match(quota("AI Ultimate（商业）"), /组织共享池，管理员分配限额/);
 });
 
 test("fieldRefs 双向和自循环安全返回空串", async () => {
