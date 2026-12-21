@@ -269,7 +269,7 @@
       "source": "Anthropic 官方 Rattle 仓库与初始发行提交",
       "url": "https://github.com/anthropics/rattle",
       "evidenceUrls": [
-        "https://api.github.com/repos/anthropics/rattle/git/commits/3237c1496bb7566637d2bacf51c67d8c984d4e56"
+        "https://github.com/anthropics/rattle/commits/main/"
       ],
       "checkedAt": "2026-12-22"
     },
