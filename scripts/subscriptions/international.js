@@ -52,7 +52,7 @@ module.exports = [
     return {...listed, quota:quota("相对 Pro 的倍数",/Pro 的 (\d+) 倍/,m[1])};
   }),
   rule("https://antigravity.google/pricing/", [243], ({find}) => {
-    find(/For individuals \$0\/month Experience Antigravity without a subscription plan Get started .{1,215}Baseline agent quota refreshed weekly/);
+    find(/For individuals \$0\/month Experience Antigravity without a subscription plan Get started (?:(?!For builders|Google AI Pro|Google AI Ultra|Models included:).){1,360}Baseline agent quota refreshed weekly/);
     return {...listed,...monthly("0"),quota:restriction("基础额度每周刷新",/基础额度按周刷新/)};
   }),
   rule("https://antigravity.google/pricing/", [277], ({find}) => {
