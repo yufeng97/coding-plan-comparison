@@ -11,7 +11,7 @@ import { startApplication } from '@app/startup';
 
 async function start() {
     applyUrlState();
-    loadFollowState();
+    await loadFollowState();
     refreshPalette();
     const root = document.getElementById('app');
     const sections = await initialSections(root);
