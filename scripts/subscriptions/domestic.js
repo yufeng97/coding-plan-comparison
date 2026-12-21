@@ -51,12 +51,20 @@ module.exports = [
     const m=find(new RegExp(["","Explore 日常使用","Build 全力创造","Scale 无限可能"][i]+" ￥ [\\d,]+ /月 立即订阅 Go 的 (\\d+) 倍用量"));
     return {quota:quota("相对 Go 的用量倍数",/Go 的 (\d+) 倍/,m[1])};
   }),
-  rule("https://www.codebuddy.cn/pricing/ #月付", [188,189,190,191], ({i,find}) => {
+  rule("https://www.codebuddy.cn/pricing/ #月付", [188,189,190,191], ({i,find,text}) => {
+    // 比较表分列旗舰版和 Buddy One VIP，且基础与月度赠送积分不受首月活动文案影响。
+    const comparison = /套餐对比 原价 体验版 限时免费 标准版 ￥[\d,]+\/月 高级版 ￥[\d,]+\/月 旗舰版 ￥[\d,]+\/月 Buddy One VIP ￥[\d,]+\/月(?:\s*[\d,]+\/月)? (?:WorkBuddy Code|CodeBuddy) 会员 套餐基础积分 ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+) [\d,]+\s*多应用共享 套餐赠送积分 - ([\d,]+) ([\d,]+) ([\d,]+) [\d,]+\s*多应用共享/;
+    if (comparison.test(text)) {
+      const m=find(comparison);
+      const base=amount(m[i+1]);
+      const gift=i ? amount(m[i+4]) : 0;
+      return {quota:quota(i ? "每月基础加赠送积分" : "每月积分",/^([\d,]+) 积分\/月/,base+gift)};
+    }
     if (!i) {
       const m=find(/体验版 .{1,64}免费试用 每月 ([\d,]+) 积分/);
       return {quota:quota("每月积分",/^([\d,]+) 积分\/月/,m[1])};
     }
-    const m=find(new RegExp(["","标准版","高级版","旗舰版"][i]+" [^￥]{0,55}￥ [\\d,]+\\s*/月 (?:1399/月 )?立即购买 (?:WorkBuddy 旗舰版 )?每月基础\\s*([\\d,]+)\\s*积分 每月赠送\\s*([\\d,]+)\\s*积分"));
+    const m=find(new RegExp(["","标准版","高级版","旗舰版(?! Buddy One VIP)"][i]+" [^￥]{0,55}￥ [\\d,]+\\s*/月 (?:1399/月 )?立即购买 (?:WorkBuddy 旗舰版 )?每月基础\\s*([\\d,]+)\\s*积分 每月赠送\\s*([\\d,]+)\\s*积分"));
     return {quota:quota("每月基础加赠送积分",/^([\d,]+) 积分\/月/,amount(m[1])+amount(m[2]))};
   }),
   rule("https://www.qiniu.com/ai/plan #企业 Token", [182,183,184], ({i,find}) => {

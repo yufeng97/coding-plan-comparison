@@ -156,6 +156,37 @@ for(const n of [230,231,232]){
   assert.deepEqual(f.fields,{});
 }
 assert.equal(inspectRule(231,"HumanLayer joined Factory, self-host remains available","humanlayer.dev").fact,undefined);
+
+const freeAntigravity="For individuals $0/month Experience Antigravity without a subscription plan Get started Plan includes: ";
+for(const features of [
+  "Access across the app, CLI, IDE extensions and Python SDK ",
+  "Access across the Antigravity app, the Antigravity Mobile app, CLI, IDE extensions and Python SDK. Parallel background agents, local and remote sessions, subagents, browser use and scheduled tasks across supported clients and workspaces. "
+]){
+  const f=inspectRule(243,freeAntigravity+features+"Baseline agent quota refreshed weekly","antigravity.google/pricing").fact;
+  assert.equal(f.fields.priceM,0);
+  assert.equal(f.detail.actual,"基础额度每周刷新");
+  assert.equal(f.availability,"listed");
+}
+assert.equal(inspectRule(243,freeAntigravity+"Features only For builders Google AI Pro Baseline agent quota refreshed weekly","antigravity.google/pricing").fact,undefined);
+
+const codeBuddyCards=[
+  "体验版 500 积分，免费尝鲜 限时免费 00/月 免费试用 每月 500 积分",
+  "标准版 4,000 积分，覆盖日常所需 ￥ 99 /月 立即购买 每月基础2,000积分 每月赠送2,000积分",
+  "高级版 9,000 积分，支持高频使用 ￥ 199 /月 立即购买 每月基础4,000积分 每月赠送5,000积分",
+  "旗舰版 50,000 积分 ￥ 999 /月 立即购买 每月基础20,000积分 每月赠送30,000积分"
+].join(" ");
+const codeBuddyTable="套餐对比 原价 体验版 限时免费 标准版 ￥99/月 高级版 ￥199/月 旗舰版 ￥999/月 Buddy One VIP ￥999/月1399/月 WorkBuddy Code 会员 套餐基础积分 500 2000 4000 20000 21000 多应用共享 套餐赠送积分 - 2000 5000 30000 32000 多应用共享";
+const giftCards="新年限时双重礼 首月加送 100 积分 盲盒抽奖 X 1，100% 中奖 "+codeBuddyTable;
+for(const [i,credits] of [500,4000,9000,50000].entries()){
+  for(const sample of [codeBuddyCards,giftCards]){
+    const result=inspectRule(188+i,sample,"codebuddy.cn/pricing");
+    assert.equal(result.gaps.length,0);
+    assert.deepEqual(result.fact.detail.actual,[credits]);
+    assert.deepEqual(result.fact.fields,{});
+  }
+}
+assert.equal(inspectRule(191,"切换旗舰版 Buddy One VIP 53,000 积分 ￥ 999/月 立即购买 WorkBuddy 旗舰版 每月基础21,000积分 每月赠送32,000积分","codebuddy.cn/pricing").fact,undefined);
+
 assert.equal(quotaKind({values:[{field:"quota",actual:"每周重置，5 小时窗口"}]}),"仅限额规则");
 assert.equal(quotaKind({values:[{field:"detail",...cn.detail}]}),"含数值");
 assert.equal(quotaKind({values:[{field:"detail",...enterprise.detail}]}),"仅限额规则");
