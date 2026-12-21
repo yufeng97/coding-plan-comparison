@@ -75,6 +75,13 @@ async function main() {
     for (const value of ["—", "42% 50%", "42 USD"]) assert.throws(() => parse(html.replace("42% Xhigh effort", value)), /指标条件/);
     assert.throws(() => parse(html.replace(row, row + row)), /不唯一/);
     assert.throws(() => parse(html.replace("<th>Fixture", "<th>Other")), /评测表/);
+    const launch = date => '<main><section aria-labelledby="launch-title"><h1 id="launch-title">Fixture</h1>' +
+      date + '</section>' + html.slice(html.indexOf("<table")) + '<section><p>February 25, 2026</p></section></main>';
+    assert.equal(parse(launch('<p><time dateTime="2026-09-28">September 28, 2026</time></p>')).publishedAt, "2026-09-28");
+    assert.equal(parse(launch("<p>September 28, 2026</p>")).publishedAt, "2026-09-28");
+    assert.throws(() => parse(launch("")), /发布日期|发布资料日期/);
+    assert.throws(() => parse(launch('<p><time dateTime="2026-09-29">September 28, 2026</time></p>')), /发布资料日期/);
+    assert.throws(() => parse(launch("<p>September 31, 2026</p>")), /发布资料日期/);
   });
   await test("仅切换 HLE 等价域名不产生变更，真实来源、分数和协议变更仍保留", () => {
     const sample = sourceUrl => ({ scores: [{ ...row, sourceUrl }], benchmarks: [{ ...board, sourceUrl }] });

@@ -1,5 +1,6 @@
 "use strict";
-const { elements } = require("../../news/html-scan");
+const { elements, firstElement, stripElements } = require("../../news/html-scan");
+const { attributes } = require("../../news/blog");
 const { plainText } = require("../../news/feed");
 const { releases } = require("./release-model-reports");
 
@@ -60,6 +61,29 @@ const tables = [
   ] },
 ];
 
+function anthropicPublicationDate(html, model) {
+  const visible = stripElements(html, ["script", "style", "template", "nav", "footer", "aside"]);
+  const main = firstElement(visible, ["main"])?.inner || visible;
+  const heroes = [...elements(main, ["section"])].filter(section => {
+    const label = attributes(section.attrs)["aria-labelledby"];
+    return label && [...elements(section.inner, ["h1"])].some(heading => attributes(heading.attrs).id === label);
+  });
+  // The dated launch hero is the article itself; related article cards may have their own dates.
+  const scope = heroes[0]?.inner || main;
+  const dates = [...elements(scope, ["p"])]
+    .map(paragraph => ({ paragraph, match: /^([A-Z][a-z]+) (\d{1,2}), (20\d\d)$/.exec(plainText(paragraph.inner)) }))
+    .filter(item => item.match);
+  const fail = () => new Error(model + " 发布资料日期不明确");
+  if (heroes.length > 1 || dates.length !== 1) throw fail();
+  const { paragraph, match } = dates[0];
+  const date = new Date(match[0] + " 00:00:00 GMT");
+  if (!Number.isFinite(date.getTime()) || date.getUTCDate() !== Number(match[2])) throw fail();
+  const publishedAt = date.toISOString().slice(0, 10);
+  const times = [...elements(paragraph.inner, ["time"])];
+  if (times.some(time => attributes(time.attrs).datetime && attributes(time.attrs).datetime !== publishedAt)) throw fail();
+  return publishedAt;
+}
+
 function tableReport(source, spec) {
   const candidates = [...elements(source.text, ["table"])].map(table =>
     [...elements(table.inner, ["tr"])].map(row => [...elements(row.inner, ["th", "td"])].map(c => plainText(c.inner)))
@@ -80,9 +104,8 @@ function tableReport(source, spec) {
     if (spec.url === claudeFable && !match[2]) conditions.push("最高可用推理档位");
     return { name, category, note: conditions.filter(Boolean).join(" · "), value: Number(match[1]), unit };
   });
-  const dates = anthropic ? [...elements(source.text, ["p"])].map(p => plainText(p.inner)).filter(t => /^[A-Z][a-z]+ \d{1,2}, 20\d\d$/.test(t)) : [];
-  if (anthropic && dates.length !== 1) throw new Error(spec.model + " 发布资料日期不明确");
-  return { publisher: spec.publisher, model: spec.model, sourceUrl: spec.url, publishedAt: dates.length ? new Date(dates[0] + " 00:00:00 GMT").toISOString().slice(0, 10) : null, checkedAt: source.checkedAt, metrics };
+  const publishedAt = anthropic ? anthropicPublicationDate(source.text, spec.model) : null;
+  return { publisher: spec.publisher, model: spec.model, sourceUrl: spec.url, publishedAt, checkedAt: source.checkedAt, metrics };
 }
 
 // Decode only the chart JSON embedded in the article. Never execute downloaded JS.
