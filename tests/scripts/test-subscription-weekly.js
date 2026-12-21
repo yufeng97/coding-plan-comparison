@@ -111,9 +111,51 @@ assert.equal(localPrice.availability,"listed");
 assert.equal(inspectRule(128,personal.replace("per month","per year"),"JetBrains Personal").fact,undefined);
 const jetbrains=rules.find(s=>s.page.includes("/help/ai-assistant/"));
 const tableHtml='<div data-gtm="tab" data-title="Individual use">License tier Price AI credits AI Free Free AI Pro $10 USD 10 AI credits per 30-days AI Ultimate $30 USD 35 AI credits per 30-days</div>';
-const enterprise=inspectRule(143,"Replit Enterprise adds SSO/SCIM, governance, dedicated support, and unlimited seats. Upgrade from any plan").fact;
+const enterprisePage="Replit Enterprise adds SSO/SCIM, governance, dedicated support, and unlimited seats. Upgrade from any plan";
+const enterprise=inspectRule(143,enterprisePage,"",{quota:"定制席位上限"}).fact;
 assert.equal(enterprise.detail.expected,"定制席位上限");
 assert.equal(enterprise.detail.actual,"不限席位");
+assert.equal(inspectRule(143,enterprisePage,"",{quota:"官方企业文档列不限席位；实际合同用量与席位计费待确认。"}).fact.detail.expected,"不限席位");
+assert.equal(inspectRule(143,enterprisePage,"",{quota:"定制席位上限、不限席位"}).fact.detail,undefined);
+
+const licenseText="Individual use License tier Price AI credits AI Free Free AI Pro $10 USD 10 AI credits per 30-days AI Ultimate $30 USD 35 AI credits per 30-days";
+assert.deepEqual(inspectRule(128,licenseText,"/help/ai-assistant/",{quota:"云端用量（未公布固定额度）"}).fact.detail,
+  {label:"每 30 天 AI credits",expected:null,actual:[10]});
+assert.deepEqual(inspectRule(128,licenseText,"/help/ai-assistant/",{quota:"个人每30天 10 AI credits（首次使用后滚动重置）"}).fact.detail,
+  {label:"每 30 天 AI credits",expected:[10],actual:[10]});
+assert.deepEqual(inspectRule(129,licenseText,"/help/ai-assistant/",{quota:"个人每30天 30 AI credits"}).fact.detail,
+  {label:"每 30 天 AI credits",expected:[30],actual:[35]});
+
+const devpass=["Lite","Pro","Max"].map((name,i)=>name+" Current $ "+[29,79,179][i]+" /mo ≈ $1/day · switch or cancel anytime 2× usage Worth 2× what you pay").join(" ");
+assert.deepEqual(inspectRule(66,devpass,"devpass",{quota:"三档均约 3× 面值：旧用量"}).fact.detail.expected,[3]);
+assert.deepEqual(inspectRule(66,devpass,"devpass",{quota:"Lite/Pro/Max 月用量 $58/$158/$358（2×）；滚动24小时 8%/9%/10%"}).fact.detail.expected,[2]);
+const commandProbe = getProbe(68);
+for(const wording of ["in credits included", "credits Best value"]) {
+  const page = " Go $ 1 /month + processing fee Up to $10 "+wording+" Subscribe What's included GOAT $ 10 /month + processing fee Up to $100 "+wording+" Subscribe What's included";
+  const fields=commandProbe.parse(page).map(x=>x.fields.priceM);
+  assert.deepEqual(fields,[1,10]);
+}
+const command="Features Go $1 /mo Get Go GOAT $10 /mo Get GOAT Pro $20 /mo Get Pro Max 10× $100 /mo Get Max 10× Max 20× $200 /mo Get Max 20× Usage Monthly credits $10 Up to $100 Up to $110 $150 $300";
+for(const [n,oldQuota,newQuota,actual] of [
+  [68,"含 $10 credits/月","按型号最高 $10/月",10],
+  [69,"含 $70 credits/月","按型号最高 $100/月（DeepSeek V4.1 Flash 1214/latest）",100],
+  [70,"含 $80 credits/月","按型号最高 $110/月（DeepSeek V4.1 Flash 1214/latest）",110],
+  [71,"含 $150 credits/月","$150 credits/月，滚动5小时",150],
+  [72,"含 $300 credits/月","$300 credits/月，滚动5小时",300]
+]){
+  assert.deepEqual(inspectRule(n,command,"commandcode.ai/pricing",{quota:oldQuota}).fact.detail.actual,[actual]);
+  assert.deepEqual(inspectRule(n,command,"commandcode.ai/pricing",{quota:newQuota}).fact.detail.expected,[actual]);
+}
+const dumate="个人体验版 ¥ 0 /月 每个人都可以免费体验 免费体验 限时每日登录赠送 1,000 积分";
+assert.deepEqual(inspectRule(198,dumate,"dumate",{quota:"每日签到 500 积分"}).fact.detail.expected,[500]);
+assert.deepEqual(inspectRule(198,dumate,"dumate",{quota:"限时每日登录赠 1,000 积分（活动截止未公布）"}).fact.detail.expected,[1000]);
+const shutdown="As part of the acquisition by Factory , hosted HumanLayer has shut down. The web app, the API, and desktop sync are off, and we'll delete all customer data and backups by the end of the year.";
+for(const n of [230,231,232]){
+  const f=inspectRule(n,shutdown,"humanlayer.dev").fact;
+  assert.equal(f.availability,"retired");
+  assert.deepEqual(f.fields,{});
+}
+assert.equal(inspectRule(231,"HumanLayer joined Factory, self-host remains available","humanlayer.dev").fact,undefined);
 assert.equal(quotaKind({values:[{field:"quota",actual:"每周重置，5 小时窗口"}]}),"仅限额规则");
 assert.equal(quotaKind({values:[{field:"detail",...cn.detail}]}),"含数值");
 assert.equal(quotaKind({values:[{field:"detail",...enterprise.detail}]}),"仅限额规则");
@@ -130,7 +172,10 @@ async function fixture() {
     throw Error("HTTP 403");
   };
   const renderer = { render:async()=>{throw Error("页面受限");}, close:async()=>{} };
-  const report = await audit(data,now,{}, {read,createRenderer:async()=>renderer});
+  const fixtureData = {...data,PLANS:data.PLANS.map(p=>p.id==="plan-0128"
+    ? {...p,quota:"个人每30天 10 AI credits（首次使用后滚动重置）"}
+    : p.id==="plan-0129" ? {...p,quota:"个人每30天 35 AI credits（首次使用后滚动重置）"} : p)};
+  const report = await audit(fixtureData,now,{}, {read,createRenderer:async()=>renderer});
   const row = id=>report.rows.find(r=>r.id===id);
   assert.equal(report.rows.length,data.PLANS.length);
   assert.equal(new Set(report.rows.map(r=>r.id)).size,data.PLANS.length);
@@ -143,7 +188,8 @@ async function fixture() {
   assert.equal(row("plan-0085").quota.state,"different");
   assert.equal(row("plan-0086").price.state,"matched");
   assert.equal(row("plan-0258").availability.state,"matched");
-  assert.equal(row("plan-0128").quota.state,"observed");
+  assert.equal(row("plan-0128").quota.state,"matched");
+  assert.deepEqual(row("plan-0128").quota.values[0].actual,[10]);
   assert.equal(row("plan-0128").price.state,"pending");
   assert.deepEqual(row("plan-0129").quota.values[0].actual,[35]);
   assert.equal(row("plan-0130").quota.state,"pending");
@@ -154,7 +200,7 @@ async function fixture() {
   assert.equal(row("plan-0057").price.state,"pending");
   assert.equal(row("plan-0052").expected.availability,"retired");
   assert.equal(JSON.stringify(data.PLANS),catalog);
-  const changed=await audit(data,now,{},{
+  const changed=await audit(fixtureData,now,{},{
     read:async url=>url===aliyun.url ? promo.replaceAll("200","220").replace("6,000","8,000") : read(url),
     createRenderer:async()=>renderer
   });

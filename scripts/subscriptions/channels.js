@@ -18,11 +18,11 @@ module.exports = [
   rule("https://devpass.llmgateway.io/", [66], ({find}) => {
     const rows = ["Lite","Pro","Max"].map(name=>find(new RegExp(name+" [^$]{1,66}\\$ ([\\d.]+) /mo .{1,72}switch or cancel anytime (\\d+)× usage Worth (\\d+)× what you pay")));
     if (rows.some(m=>m[2]!==rows[0][2] || m[2]!==m[3])) throw Error("三档 DevPass 倍率不统一");
-    return {...listed,...monthly(rows[0][1]),quota:quota("三档用量相对面值倍数",/三档均约 (\d+)× 面值/,rows[0][2])};
+    return {...listed,...monthly(rows[0][1]),quota:quota("三档用量相对面值倍数",/(?:三档均约 |[（(])(\d+)×(?: 面值|[）)])/,rows[0][2])};
   }),
   rule("https://commandcode.ai/pricing", [68,69,70,71,72], ({find,i}) => {
     const m = find(/Features Go \$([\d.]+) \/mo Get Go GOAT \$([\d.]+) \/mo Get GOAT Pro \$([\d.]+) \/mo Get Pro Max 10× \$([\d.]+) \/mo Get Max 10× Max 20× \$([\d.]+) \/mo Get Max 20× Usage Monthly credits \$([\d.]+) (?:Up to )?\$([\d.]+) (?:Up to )?\$([\d.]+) \$([\d.]+) \$([\d.]+)/);
-    return {...listed,...monthly(m[i+1]),quota:quota("月度 credits 上限（美元）",/含 \$([\d.]+) credits\/月/,m[i+6])};
+    return {...listed,...monthly(m[i+1]),quota:quota("月度 credits 上限（美元）",/(?:含 |^|按型号最高 )\$([\d.]+)(?: credits\/月|\/月)/,m[i+6])};
   }),
   rule("https://commandcode.ai/zh/provider", [73], ({find}) => {
     find(/Provider \$[\d.]+ \/月 \+ \$[\d.]+ 银行卡处理费/);
