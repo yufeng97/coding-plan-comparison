@@ -282,7 +282,7 @@ const probes = [
   {
     url:"https://commandcode.ai/pricing",ids:[68,69],
     parse:text=>["Go","GOAT"].map((tier,i)=>observe(68+i,usd,{priceM:amount(one(text,
-      new RegExp(" "+tier+" \\$ ([\\d.]+) /month \\+ processing fee Up to \\$[\\d.]+ in credits included.{0,139}?Subscribe What"))[1])},"listed")),
+      new RegExp(" "+tier+" \\$ ([\\d.]+) /month \\+ processing fee Up to \\$[\\d.]+(?: in credits included| credits).{0,139}?Subscribe What"))[1])},"listed")),
   },
   {
     url:"https://www.trae.ai/pricing",view:"Monthly TRAE",ids:[266,197,267,268],

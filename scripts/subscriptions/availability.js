@@ -16,13 +16,17 @@ function current(page, ids, patterns) {
 module.exports = [
   // 这四个许可档位的美元标价有明确的客户类别，但“每 30 天”修饰的是额度。
   // 报告可供核对的金额和用量，不将许可费自动算作月费，也不推断能否新购。
-  rule("https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html", [128,129,130,131], ({find,i}) => {
+  rule("https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html", [128,129,130,131], ({find,i,plan}) => {
     const tab = i<2 ? "Individual use" : "Organizations \\(per-user model\\)";
     const m = find(new RegExp(tab+" License tier Price AI credits .{1,177}AI Pro \\$([\\d.]+) USD ([\\d,]+) AI credits per 30-days AI Ultimate \\$([\\d.]+) USD ([\\d,]+) AI credits per 30-days"));
     const j = i%2===0 ? 1 : 3;
     if (i<2) {
-      // 只有目录明确写明未公布才按新证据列出。组织账户正在迁移到共享池，单独保留线索。
-      return { published: {label:"每 30 天 AI credits", unknown:/未公布固定额度|具体额度未公布/, value:m[j+1]} };
+      // 个人额度已核实后比较同一 30 天窗口；未知的旧目录继续列为新证据。
+      const label = "每 30 天 AI credits";
+      const perThirtyDays = /每\s*30\s*天\s*([\d,]+)\s*AI credits/i;
+      if (perThirtyDays.test(plan.quota))
+        return { quota: quota(label, perThirtyDays, m[j+1]) };
+      return { published: {label, unknown:/未公布固定额度|具体额度未公布/, value:m[j+1]} };
     }
     find(/Organizations are being migrated to JetBrains Central gradually/);
     return {lead:"组织旧按人许可标价 $"+m[j]+"，每 30 天 "+m[j+1]+" AI credits。向共享池迁移中，购买资格和付款周期待核。"};
@@ -147,7 +151,7 @@ module.exports = [
   }),
   rule("https://www.dumate.cn/", [198], ({find}) => {
     const m=find(/个人体验版 ¥ 0 \/月 每个人都可以免费体验 免费体验 限时每日登录赠送 ([\d,]+) 积分/);
-    return {...listed,...monthly("0","CNY"),quota:quota("每日登录积分（官网限时）",/每日签到 ([\d,]+) 积分/,m[1])};
+    return {...listed,...monthly("0","CNY"),quota:quota("每日登录积分（官网限时）",/每日(?:签到|登录赠(?:送)?)\s*([\d,]+) 积分/,m[1])};
   }),
   rule("https://zenmux.ai/docs/guide/pay-as-you-go.html", [50], ({find}) => {
     find(/Pay As You Go is a usage-based billing plan built specifically for production\. It offers no rate limits , no concurrency limits/);

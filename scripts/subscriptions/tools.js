@@ -116,7 +116,11 @@ module.exports = [
     const m=find(new RegExp(name+" \\$ [\\d.]+ / month (\\d+) hours refilled daily (\\d+) hours monthly bonus .{1,269}Get "+name));
     return {...listed,quota:quota("每日补充、月赠小时",/每日补充 (\d+) 小时，另有 (\d+) 小时月度赠送/,m[1],m[2])};
   }),
-  rule("https://www.humanlayer.dev/", [230,231,232], ({find,i}) => {
+  rule("https://www.humanlayer.dev/", [230,231,232], ({find,i,text}) => {
+    if (/hosted HumanLayer has shut down/.test(text)) {
+      find(/hosted HumanLayer has shut down\. The web app, the API, and desktop sync are off/);
+      return { availability: "retired" };
+    }
     if (!i) {
       const m=find(/Starter Free for small teams .{1,80}Up to (\d+) team members .{1,8}Up to (\d+) sessions \/ month Get Started/);
       return {...listed,...monthly("0"),quota:quota("成员、每月 sessions 上限",/≤(\d+) 名成员、每月≤(\d+) 个软件 sessions/,m[1],m[2])};

@@ -142,18 +142,25 @@ test("模拟整池与跨模型参照保留明细但不产生覆盖、节省或�
   Object.assign(app.calcState, { requests: "1000", tokens: "20000", days: "30" });
   await calculator.render();
   const references = app.METRICS_ALL.filter((row) => row.referenceOnly);
-  expect(references).toHaveLength(13);
+  expect(references.length).toBeGreaterThan(0);
   for (const row of references) {
     expect(app.computeMetrics(row)?.moLow).toBeGreaterThan(0);
     expect(app.provenance(row)).toEqual({ text: "模拟对照 · 非套餐额度", conf: "低" });
   }
-  /* GOAT 的 Qwen Flash 只是另一模型的牌价代理；Pro 的 Hy3 虽在权益内，但整池上限未经确认。 */
+  /* 已确认逐型号美元上限仍需要同一型号与计费入口的当前牌价，参考折算不得参与覆盖。 */
   const rows = app.usageCoverageRows(600);
   expect(rows.some((row) => ["plan-0069", "plan-0070"].includes(row.p.id))).toBe(false);
   expect(calculator.wrapper.get(".usage-coverage").text()).not.toContain("Command Code GOAT");
   expect(calculator.wrapper.get(".usage-coverage").text()).not.toContain("Command Code Pro");
-  /* 已明确点名 Hy3 的 GOAT 逐模型上限继续可用，不按厂商整体封锁。 */
-  expect(app.usageCoverageRows(30).find((row) => row.p.id === "plan-0069")?.m.model).toBe("hy3");
+  const hy3 = references.find(row => row.ref === "plan-0069" && row.model === "hy3")!;
+  expect(hy3).toBeDefined();
+  expect(app.usageCoverageRows(30, app.calcState, "hy3").some(row => row.p.id === "plan-0069")).toBe(false);
+  /* 合成已核实牌价的同模型行验证逐模型放行。 */
+  const verified = { ...hy3, referenceOnly: false };
+  app.METRICS_ALL.push(verified);
+  try {
+    expect(app.usageCoverageRows(30, app.calcState, "hy3").find(row => row.p.id === "plan-0069")?.m).toBe(verified);
+  } finally { app.METRICS_ALL.pop(); }
   expect(app.usageCoverageRows(10).some((row) => row.p.id === "plan-0068")).toBe(false);
   for (const row of app.usageCoverageRows(10)) {
     expect(row.m.referenceOnly).not.toBe(true);

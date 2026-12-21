@@ -2,6 +2,669 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "changeId": "change-01104d904264b5195a2e0f96",
+      "id": "plan-0256",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "after": {
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "plan": "方舟 Agent Plan（Large）"
+    },
+    {
+      "changeId": "change-09de4f518deaf8ab866a9f58",
+      "id": "plan-0199",
+      "kind": "plan",
+      "vendor": "百度 DuMate",
+      "name": "Pro",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.dumate.cn/"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "25,000 积分 + 每月签到 15,000 积分"
+      },
+      "after": {
+        "quota": "25,000 积分/月；另有限时每日登录赠 1,000 积分（截止未公布）。"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-160f982955681b43e5759a09",
+      "id": "plan-0072",
+      "kind": "plan",
+      "vendor": "Command Code",
+      "name": "Max 20×",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://commandcode.ai/docs/resources/usage-limits",
+        "https://commandcode.ai/pricing"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "",
+        "quota": "含 $300 credits/月；约 437K 请求；最高速率限制"
+      },
+      "after": {
+        "note": "月付另有 processing fee；具体型号及优惠使用量见官方表。",
+        "quota": "$300 credits/月，滚动5小时 $90、7天 $180；最高速率限制，额外按量 credits 独立。"
+      },
+      "plan": "Max 20×"
+    },
+    {
+      "changeId": "change-26035b705a9b589b9ebd7218",
+      "id": "plan-0143",
+      "kind": "plan",
+      "vendor": "Replit",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://docs.replit.com/billing/plans/replit-enterprise.md"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "联系销售",
+        "quota": "定制席位上限"
+      },
+      "after": {
+        "note": "支持从现有账户站内升级，亦可联系销售获取定制合同。",
+        "quota": "官方企业文档列不限席位；实际合同用量与席位计费待确认。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-2b348181a096c6be7f2d1e40",
+      "id": "plan-0094",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Business",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费席位分批开放，遵循组织管理员的模型策略；仍用高级请求的年付无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。"
+      },
+      "after": {
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费席位分批开放，遵循组织管理员的模型策略；仍用高级请求的年付无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。 2026-12-21 GPT-Ada 仅少量受邀组织私测，管理员模型策略控制；常规订阅与计费待遇待核。"
+      },
+      "plan": "Business"
+    },
+    {
+      "changeId": "change-350b1cb99f9001eb491f9688",
+      "id": "plan-0066",
+      "kind": "plan",
+      "vendor": "DevPass",
+      "name": "三档月订阅（$29/$79/$179）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://devpass.llmgateway.io/",
+        "https://devpass.llmgateway.io/legal/terms",
+        "https://devpass.llmgateway.io/models"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "200+ 模型：Claude Opus 4.7、GPT-5.5、Gemini 3.1 Pro、GLM-4.7、Qwen3、Kimi K2.6",
+        "note": "官方个人自动续费月订阅 Lite $29、Pro $79、Max $179；截至 2026-10-04 对应 $87/$237/$537 用量。官方已公告 2026-10-15 起新订阅及之后首次续费降为 2 倍，即 $58/$158/$358；订阅月费不变，排序及自动续费金额按最低档 $29。",
+        "quota": "三档均约 3× 面值：$29→$87、$79→$237、$179→$537 每月用量；premium 模型有周公平使用上限"
+      },
+      "after": {
+        "models": "140+ 编程模型（如 Gemini Helium、MiniMax M4、DeepSeek V4.1 Flash 1214，随目录及路由调整）",
+        "note": "个人 Lite $29、Pro $79、Max $179，自动续费；2026-10-15 起额度减为2倍，官网现已确认。仅限获准编码客户端，个人使用；首档预算按 $29。",
+        "quota": "Lite/Pro/Max 月用量 $58/$158/$358（2×）；滚动24小时 8%/9%/10%，premium 周 10%/12%/15%；续期结转上限 $29/$79/$179。"
+      },
+      "plan": "三档月订阅（$29/$79/$179）"
+    },
+    {
+      "changeId": "change-35c6af8fa03b35e3b745991a",
+      "id": "plan-0130",
+      "kind": "plan",
+      "vendor": "JetBrains AI",
+      "name": "AI Pro（商业）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "年付 $200/年",
+        "quota": "同个人 Pro（商业组织计费）"
+      },
+      "after": {
+        "note": "年付 $200/年；迁移后的组织共享额度按管理员权限，额外购入积分有效期12个月。",
+        "quota": "原组织 AI Pro 每30天 20 credits；迁移 Central 后合资格授权每月贡献20入组织共享池，管理员分配限额。"
+      },
+      "plan": "AI Pro（商业）"
+    },
+    {
+      "changeId": "change-37394ba1082b6a475d608698",
+      "id": "plan-0198",
+      "kind": "plan",
+      "vendor": "百度 DuMate",
+      "name": "免费版",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.dumate.cn/"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "每日签到 500 积分（约 15,000 积分/月）；积分当月清零"
+      },
+      "after": {
+        "quota": "限时每日登录赠 1,000 积分（活动截止未公布）；免费高峰可能受限。"
+      },
+      "plan": "免费版"
+    },
+    {
+      "changeId": "change-492c69ae52685bd6fc2f410b",
+      "id": "plan-0255",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "after": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "plan": "方舟 Agent Plan（Medium）"
+    },
+    {
+      "changeId": "change-5469f492a972f16a5d571c1f",
+      "id": "plan-0069",
+      "kind": "plan",
+      "vendor": "Command Code",
+      "name": "GOAT",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://commandcode.ai/docs/plans/goat",
+        "https://commandcode.ai/docs/resources/usage-limits",
+        "https://commandcode.ai/pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "29+ 模型：$70 on GPT-5.6 Sol、GLM-5.2、Tencent Hy3、Qwen 3.8 27B、$60 on DeepSeek V4 Flash 等",
+        "note": "官方称 Best value plan on the market",
+        "quota": "含 $70 credits/月；约 75K 请求；Up to ~$100 usage with deals"
+      },
+      "after": {
+        "models": "DeepSeek V4.1 Flash 1214/latest、GLM-5.3 Flash、Ling 3.1 Flash 1019、Tencent Hy3、Qwen 3.8 Flash、GPT-5.6 Sol/Luna、Gemini Helium、Kimi K3.1 Pro、MiniMax M4 等，逐型号表。",
+        "note": "月付另有 processing fee；单模型用量上限不可叠加，超额按量独立。",
+        "quota": "按型号最高 $100/月（DeepSeek V4.1 Flash 1214/latest）；Tencent Hy3 $70、Qwen 3.8 Flash $20、Gemini Helium $15；共享份额，滚动5小时14/7天35 credit units。"
+      },
+      "plan": "GOAT"
+    },
+    {
+      "changeId": "change-5b8bd6c1da364283f504b09b",
+      "id": "plan-0230",
+      "kind": "plan",
+      "vendor": "HumanLayer",
+      "name": "Starter（BYOK，已下架）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.humanlayer.com/shutdown",
+        "https://www.humanlayer.dev/"
+      ],
+      "fields": [
+        "availability",
+        "note",
+        "plan",
+        "quota",
+        "tools"
+      ],
+      "before": {
+        "availability": null,
+        "note": "免费的是工作区软件额度；不含免费模型推理，用户原模型账单和限额继续适用。官网当前产品未开源。",
+        "plan": "Starter（BYOK）",
+        "quota": "≤3 名成员、每月≤200 个软件 sessions；模型推理来自用户自有订阅/API",
+        "tools": "HumanLayer 多人编码 IDE、Cloud 工作区、本地/远程 daemon"
+      },
+      "after": {
+        "availability": "retired",
+        "note": "托管服务于 2026-12-04 关闭，新注册关闭，客户数据及备份计划年底删除。",
+        "plan": "Starter（BYOK，已下架）",
+        "quota": "原托管 Starter 已关闭；开源自托管仍需自行部署和模型账户。",
+        "tools": "HumanLayer 开源自托管（原托管 Web/API/桌面同步已停止）"
+      },
+      "plan": "Starter（BYOK，已下架）"
+    },
+    {
+      "changeId": "change-5e550dc4f7c5d7bd818f66cd",
+      "id": "plan-0181",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Max",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。"
+      },
+      "after": {
+        "note": "积分制双十二活动已届官方截止（2026-12-21 23:59），以下为历史优惠条件。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。 当前实际下单与活动续期需另核。"
+      },
+      "plan": "Token Plan Max"
+    },
+    {
+      "changeId": "change-686142b88e36aa415e43fb01",
+      "id": "plan-0232",
+      "kind": "plan",
+      "vendor": "HumanLayer",
+      "name": "Enterprise（BYOK，已下架）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.humanlayer.com/shutdown",
+        "https://www.humanlayer.dev/"
+      ],
+      "fields": [
+        "availability",
+        "note",
+        "plan",
+        "quota",
+        "tools"
+      ],
+      "before": {
+        "availability": null,
+        "note": "Enterprise是在Pro之上的企业软件层，不将私有部署支持误写为包含模型token。",
+        "plan": "Enterprise（BYOK）",
+        "quota": "企业询价；软件/服务条款与批量价格按合同，模型订阅/API自备",
+        "tools": "HumanLayer 企业工作区、SSO/SAML、审计日志、On-prem/Private VPC"
+      },
+      "after": {
+        "availability": "retired",
+        "note": "2026-12-04 托管关闭、新注册与付费订阅均停止；年底删除客户数据及备份。",
+        "plan": "Enterprise（BYOK，已下架）",
+        "quota": "原托管企业档已关闭；Apache 2.0 自托管仍可用，企业合同及算力另核。",
+        "tools": "HumanLayer 开源自托管（原托管 Web/API/桌面同步已停止）"
+      },
+      "plan": "Enterprise（BYOK，已下架）"
+    },
+    {
+      "changeId": "change-8fbe168a54c1aa3c9ce37367",
+      "id": "plan-0231",
+      "kind": "plan",
+      "vendor": "HumanLayer",
+      "name": "Pro（BYOK，已下架）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.humanlayer.com/shutdown",
+        "https://www.humanlayer.dev/"
+      ],
+      "fields": [
+        "availability",
+        "note",
+        "plan",
+        "quota",
+        "tools"
+      ],
+      "before": {
+        "availability": null,
+        "note": "每用户月费仅软件层；BYOK，不包含每token推理或无限模型用量。官网未公开年价和国家支持表。",
+        "plan": "Pro（BYOK）",
+        "quota": "工作区 tasks/sessions 无限；模型推理来自用户自有订阅/API，依其原限额",
+        "tools": "HumanLayer 编码 IDE/Cloud、多人 artifacts 协作、多仓库 worktree、远程 daemon"
+      },
+      "after": {
+        "availability": "retired",
+        "note": "2026-12-04 托管关闭，付费订阅全部取消。官方通知付费用户处理3个月以上退款，年底删除客户数据和备份。",
+        "plan": "Pro（BYOK，已下架）",
+        "quota": "原托管 Pro 已关闭；自托管仍需自备模型账户和算力。",
+        "tools": "HumanLayer 开源自托管（原托管 Web/API/桌面同步已停止）"
+      },
+      "plan": "Pro（BYOK，已下架）"
+    },
+    {
+      "changeId": "change-9a91eb4df53cd6141c69242f",
+      "id": "plan-0179",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Lite",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。"
+      },
+      "after": {
+        "note": "积分制双十二活动已届官方截止（2026-12-21 23:59），以下为历史优惠条件。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。 当前实际下单与活动续期需另核。"
+      },
+      "plan": "Token Plan Lite"
+    },
+    {
+      "changeId": "change-9c7595b51f6ea7f3ac48db66",
+      "id": "plan-0068",
+      "kind": "plan",
+      "vendor": "Command Code",
+      "name": "Go",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://commandcode.ai/docs/resources/usage-limits",
+        "https://commandcode.ai/pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "taste-1 + $20 on Qwen 3.7 Max + $20 on MiniMax M3 + MiMo 99% off + 免费模型",
+        "note": "$1/月，另收 processing fee；这是收费月订阅。官方未列年付价。",
+        "quota": "含 $10 credits/月；官网估计约 9K 请求，配合优惠最高约 $15 用量，实际随模型消耗变化。"
+      },
+      "after": {
+        "models": "taste-1、DeepSeek V4.1 Flash、GLM-5.3/Flash、部分 Qwen/Kimi/MiniMax 与限时免费模型",
+        "note": "$1/月另收 processing fee；Go 的 API 入口仅配合 Moat，普通加量另计；官方未列年付价。",
+        "quota": "按型号最高 $10/月，滚动5小时3、7天6 credit units，同池消耗；额外按量 credits 独立。"
+      },
+      "plan": "Go"
+    },
+    {
+      "changeId": "change-a7fccc9d1cf42449182c7495",
+      "id": "plan-0095",
+      "kind": "plan",
+      "vendor": "GitHub Copilot",
+      "name": "Enterprise",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费席位分批开放，遵循组织管理员的模型策略；仍用高级请求的年付无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。"
+      },
+      "after": {
+        "note": "2026-12-30 起，未设置的组织或企业默认把付费成员的审查计入仓库所属组织。预选 Member 可按成员计费。Claude Opus 4.8 (fast) 于 2026-11-30 退役。GPT-6.3 Astra 自 2026-12-11 分批开放，按提供方刊例计费。Free、Pro 无资格。2026-12-15 至 12-31 23:59（太平洋时间），仅 Adaptive 自动审查享 AI credits 七折。公告未列档位。未设置时，2027-01-14 起审查默认由 Balanced 改为 Adaptive。Kimi K3.1 Pro 自 2026-12-15、Gemini Helium（GA）自 12-18 向用量计费席位分批开放，遵循组织管理员的模型策略；仍用高级请求的年付无资格。Kimi K3、MAI-Code-1.1-Flash 于 2026-12-18 全入口退役，分别替代为 Kimi K3.1 Pro、MAI Code 2 Flash。Claude Opus 4.8 基础版于 2026-11-16 退役。 2026-12-21 GPT-Ada 仅少量受邀组织私测，管理员模型策略控制；常规订阅与计费待遇待核。"
+      },
+      "plan": "Enterprise"
+    },
+    {
+      "changeId": "change-aa6e2b53327960d93e5d13df",
+      "id": "plan-0131",
+      "kind": "plan",
+      "vendor": "JetBrains AI",
+      "name": "AI Ultimate（商业）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "年付 $600/年",
+        "quota": "同个人 Ultimate（商业组织计费）"
+      },
+      "after": {
+        "note": "年付 $600/年；迁移后的组织共享额度按管理员权限，额外购入积分有效期12个月。",
+        "quota": "原组织 AI Ultimate 每30天 70 credits；迁移 Central 后合资格授权每月贡献70入组织共享池，管理员分配限额。"
+      },
+      "plan": "AI Ultimate（商业）"
+    },
+    {
+      "changeId": "change-c45840e094b59ac53acb6b57",
+      "id": "plan-0129",
+      "kind": "plan",
+      "vendor": "JetBrains AI",
+      "name": "AI Ultimate（个人）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "年付 $300/年",
+        "quota": "更高级别用量（具体额度未公布）"
+      },
+      "after": {
+        "note": "年付 $300/年；额外购入 AI credits 有效期 12 个月。",
+        "quota": "个人每30天 35 AI credits（首次使用后滚动重置）；可额外购入积分。"
+      },
+      "plan": "AI Ultimate（个人）"
+    },
+    {
+      "changeId": "change-d25772af74ff9d402308583b",
+      "id": "plan-0272",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Standard",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥49.9，首月加赠 1,760 积分。套餐失效时间早于 2027-12-31 23:59 的老客活动续费 ¥69.9。仅限交互式编程和智能体工具。"
+      },
+      "after": {
+        "note": "积分制双十二活动已届官方截止（2026-12-21 23:59），以下为历史优惠条件。新客首购 ¥49.9，首月加赠 1,760 积分。套餐失效时间早于 2027-12-31 23:59 的老客活动续费 ¥69.9。仅限交互式编程和智能体工具。 当前实际下单与活动续期需另核。"
+      },
+      "plan": "Token Plan Standard"
+    },
+    {
+      "changeId": "change-d641421accc96cf6ee5b3f3e",
+      "id": "plan-0070",
+      "kind": "plan",
+      "vendor": "Command Code",
+      "name": "Pro",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://commandcode.ai/docs/plans/pro",
+        "https://commandcode.ai/docs/resources/usage-limits",
+        "https://commandcode.ai/pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "同 GOAT + premium 模型",
+        "note": "",
+        "quota": "含 $80 credits/月；约 100K 请求；含 premium 模型 per-model allowances"
+      },
+      "after": {
+        "models": "DeepSeek V4.1 Flash 1214/latest、GLM-5.3 Flash、Ling 3.1 Flash 1019、Tencent Hy3、Qwen 3.8 Flash、GPT-5.6 Sol/Luna、Gemini Helium、Kimi K3.1 Pro、MiniMax M4、Claude Sonnet 5.5、Claude Haiku 5.5 等，逐型号表。",
+        "note": "月付另有 processing fee。Premium 多数型号月使用价值 $20，Claude Haiku 5.5 $30；Claude Opus、Claude Fable、Fugu Ultra 需 Max 或 Provider API 按量。额外按量 credits 独立。",
+        "quota": "按型号最高 $110/月（DeepSeek V4.1 Flash 1214/latest）；Tencent Hy3 $80、Qwen 3.8 Flash $30、Gemini Helium $25；共享份额，滚动5小时16/7天40 credit units。"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-d65e25aa2b4bba5913aa3639",
+      "id": "plan-0180",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Pro",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "积分制双十二活动截至 2026-12-21 23:59。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。"
+      },
+      "after": {
+        "note": "积分制双十二活动已届官方截止（2026-12-21 23:59），以下为历史优惠条件。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。 当前实际下单与活动续期需另核。"
+      },
+      "plan": "Token Plan Pro"
+    },
+    {
+      "changeId": "change-dd535ad17f31c5bb2b0d32d3",
+      "id": "plan-0257",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "after": {
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。"
+      },
+      "plan": "方舟 Agent Plan（Max）"
+    },
+    {
+      "changeId": "change-e45b2a4f6947496ee798885a",
+      "id": "plan-0200",
+      "kind": "plan",
+      "vendor": "百度 DuMate",
+      "name": "Max",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.dumate.cn/"
+      ],
+      "fields": [
+        "quota"
+      ],
+      "before": {
+        "quota": "100,000 积分 + 每月签到 15,000 积分"
+      },
+      "after": {
+        "quota": "100,000 积分/月；另有限时每日登录赠 1,000 积分（截止未公布）。"
+      },
+      "plan": "Max"
+    },
+    {
+      "changeId": "change-f131473d2b3176636e1b9eab",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 自 2026-12-08 00:00:00 至 2026-12-21 23:59:59 系数 1.6（在系数 2 上 8 折）。勾选自动续费后每次默认续 1 个月。目录月价未改。"
+      },
+      "after": {
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。"
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
+      "changeId": "change-fa7c6c6cfe2208b4fbf6b1b1",
+      "id": "plan-0128",
+      "kind": "plan",
+      "vendor": "JetBrains AI",
+      "name": "AI Pro（个人）",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html"
+      ],
+      "fields": [
+        "note",
+        "quota"
+      ],
+      "before": {
+        "note": "年付 $100/年",
+        "quota": "AI 云端模型用量（官方未公布固定额度）；支持 BYOK/本地模型/外部 agent（ACP）"
+      },
+      "after": {
+        "note": "年付 $100/年；额外购入 AI credits 有效期 12 个月。",
+        "quota": "个人每30天 10 AI credits（首次使用后滚动重置）；BYOK/本地模型/ACP 可另接。"
+      },
+      "plan": "AI Pro（个人）"
+    },
+    {
+      "changeId": "change-fbfa2e14319eee726d52967f",
+      "id": "plan-0071",
+      "kind": "plan",
+      "vendor": "Command Code",
+      "name": "Max 10×",
+      "checkedAt": "2026-12-22",
+      "sourceUrls": [
+        "https://commandcode.ai/docs/resources/usage-limits",
+        "https://commandcode.ai/pricing"
+      ],
+      "fields": [
+        "models",
+        "note",
+        "quota"
+      ],
+      "before": {
+        "models": "开源 + premium（$300 on Qwen 3.7 Max、MiniMax M3 等）",
+        "note": "$100/month + processing fee",
+        "quota": "含 $150 credits/月；约 219K 请求；更高速率限制；Up to $300 usage with deals"
+      },
+      "after": {
+        "models": "开源 + premium 模型，具体型号及限额见官方表；MiniMax M3 可享2倍 usage 优惠。",
+        "note": "$100/month + processing fee；额外按量 credits 独立。",
+        "quota": "$150 credits/月，滚动5小时 $45、7天 $90；MiniMax M3 等优惠使用价值另计，高速率限制。"
+      },
+      "plan": "Max 10×"
+    },
+    {
       "changeId": "change-3229f710137dab0d7dc1348f",
       "id": "plan-0270",
       "kind": "plan",

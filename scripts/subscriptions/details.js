@@ -42,13 +42,13 @@ function inspectPage(spec, plan, i, page, prior) {
     observation["detail"] = { label, expected:null, actual:[amount(value)] };
   }
   if (result.quota) {
-    const { label, pattern, values, terms } = result.quota;
+    const { label, pattern, values, actualText } = result.quota;
     try {
       const match = one(plan.quota, pattern);
       const expected = match.slice(1).map(amount);
       if (expected.length !== values.length) throw Error("额度单位或窗口数量不符");
-      observation["detail"] = { label, expected: expected.length ? expected : terms?.[0] ?? label,
-        actual: values.length ? values : terms?.[1] ?? label };
+      observation["detail"] = { label, expected: expected.length ? expected : actualText ? match[0] : label,
+        actual: values.length ? values : actualText ?? label };
     } catch {
       // 目录文字或单位改版时，独立核实的价格与售卖状态依然有效。
       observation["gap"] = "目录额度无法按同一单位比对：" + label;

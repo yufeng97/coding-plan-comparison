@@ -34,7 +34,7 @@ const additional = [
   }),
   rule(replit+"replit-enterprise.md",[143],({find})=>{
     find(/Replit Enterprise adds .{1,63}unlimited seats\. Upgrade from any plan/);
-    return {...listed,quota: {label:"企业席位限制",pattern:/定制席位上限/,values:[],terms:["定制席位上限","不限席位"]}};
+    return {...listed,quota: {label:"企业席位限制",pattern:/定制席位上限|不限席位/,values:[],actualText:"不限席位"}};
   }),
   rule("https://www.codebuddy.cn/pricing/?tab=enterprise #企业",[149],({find})=>{
     find(/旗舰版 权益更新 ¥[\d.]+\/人\/月 .{1,220}每月每坐席赠送 [\d,]+ Credits/);
