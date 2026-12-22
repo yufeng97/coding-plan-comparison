@@ -2,6 +2,127 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-22-ark-personal-glm53-migration",
+      "date": "2026-12-22",
+      "title": "方舟个人版两类套餐停止新增 GLM-5.3 用户，明年 1 月 5 日下线",
+      "summary": "北京时间 12 月 22 日 10:00 起，已购买方舟 Agent Plan 或 Coding Plan 个人版、但从未使用过 glm-5.3 的用户也无法再开用。已用过的用户请在 2027 年 1 月 5 日 14:00 前迁移并测试 glm-5.4。官方未承诺自动切换，本次公告未涉及 glm-5.3-flash。",
+      "category": "deprecation",
+      "vendor": "火山方舟",
+      "source": "方舟 Agent Plan 与 Coding Plan 个人版下线公告",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement.md",
+      "evidenceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-deprecation.md"
+      ],
+      "checkedAt": "2026-12-23",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-22-qwen-code-0310-managed",
+      "date": "2026-12-22",
+      "title": "Qwen Code CLI v0.31.0 发布，补齐 Managed 运行时文件",
+      "summary": "官方发行页已提供 v0.31.0 的 Managed 服务端 JAR 和校验文件。运行时清单与 CLI 版本解耦，支持兼容的离线回退。AUTO 模式读取工作区外的路径需要手动确认，非交互任务会拒绝此类读取。使用自动化脚本的团队升级前应检查文件路径。",
+      "category": "tool-update",
+      "vendor": "Qwen Code",
+      "source": "Qwen Code CLI 官方发行说明",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "id": "2026-12-22-opencode-267-persistent",
+      "date": "2026-12-22",
+      "title": "OpenCode v2.6.7 扩大 Persistent 模式覆盖，支持导出完整会话",
+      "summary": "支持 Persistent 的 Responses API 模型可选择这一模式，让代理持续执行任务并核验结果。桌面端和网页版可将完整会话导出为 Markdown 或 JSON，桌面端还可直接预览本地 HTML。",
+      "category": "tool-update",
+      "vendor": "OpenCode",
+      "source": "OpenCode 官方更新日志",
+      "url": "https://opencode.ai/changelog/v2.6.7",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "id": "2026-12-21-anthropic-claude-opus-sonnet-56",
+      "date": "2026-12-21",
+      "title": "Claude Opus 5.6 与 Sonnet 5.6 正式发布，Claude Code 需升级至 v2.1.354",
+      "summary": "Claude API 已提供 claude-opus-5-6、claude-sonnet-5-6。Claude 应用付费套餐均可用两款模型，免费档默认使用 Sonnet 5.6。Claude Code 多数环境的 Opus 和 Sonnet 别名转向 5.6，设置文件中固定的模型 ID 保留。Enterprise 初始关闭，需管理员启用。",
+      "category": "model-release",
+      "vendor": "Anthropic",
+      "source": "Anthropic 公告与 Claude Code 发行说明",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "evidenceUrls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ],
+      "checkedAt": "2026-12-23",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-21-kimi-code-k32-flash",
+      "date": "2026-12-21",
+      "title": "Kimi Code 上线 Kimi K3.2 Flash，Plus 档即可用 1M 上下文",
+      "summary": "Kimi Code 中的模型 ID 为 k3.2-flash，支持图片和视频输入。新套餐 Plus、老套餐 Andante 及以上可用，Go 不含编程额度。官方更新日志标注 12 月 21 日上线，12 月 22 日的技术博客另列 Kimi Work、网页和 App 入口。月之暗面公开 API 与权重仍待开放。",
+      "category": "model-release",
+      "vendor": "月之暗面 Kimi",
+      "source": "Kimi Code 发行日志、会员权益和 Kimi 技术博客",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+      "evidenceUrls": [
+        "https://www.kimi.ai/blog/kimi-k3-2-flash",
+        "https://www.kimi.com/code/docs/kimi-code/membership.html"
+      ],
+      "checkedAt": "2026-12-23",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-21-copilot-claude-56-ga",
+      "date": "2026-12-21",
+      "title": "GitHub Copilot 分批开放 Claude 5.6，Pro 可选 Sonnet，Pro+ 起可选 Opus",
+      "summary": "Sonnet 5.6 向 Pro、Pro+、Max、Business、Enterprise 开放，Opus 5.6 覆盖其中除 Pro 外的四档。两款均已正式发布。除获批零数据保留的企业外，组织默认关闭 Opus 5.6，管理员需先查看数据保留说明再启用。用量计费按提供方刊例执行。",
+      "category": "tool-update",
+      "vendor": "GitHub Copilot",
+      "source": "GitHub Copilot 官方更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+      "evidenceUrls": [
+        "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
+      ],
+      "checkedAt": "2026-12-23",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-21-claude-holiday-2026-limits",
+      "date": "2026-12-21",
+      "title": "Claude 节日用量优惠覆盖 Claude Code，符合条件者另有一次重置",
+      "summary": "太平洋时间 12 月 21 日 11:00 至 2027 年 1 月 3 日 16:00，符合条件的 Pro、Max、Ultra、Team 和按席位计费的 Enterprise，适用的五小时与周用量按一半计入。个人账号或组织须在 12 月 21 日 10:00 前建立，部分企业除外。此前已生效的合资格订阅或席位可在 12 月 24 日 23:59 前手动重置一次。API 和额外积分不参加。",
+      "category": "tool-update",
+      "vendor": "Anthropic",
+      "source": "Claude 帮助中心节日活动条款",
+      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "evidenceUrls": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      ],
+      "checkedAt": "2026-12-23",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-21-openai-gpt-62-cyber-daybreak",
+      "date": "2026-12-21",
+      "title": "OpenAI 向部分 Daybreak Red 客户开放 GPT-6.2 Cyber",
+      "summary": "GPT-6.2 Cyber 面向安全研究与软件修复，首批仅限入选的 Daybreak Red 客户，可通过 Amazon Bedrock 等入口使用。其他 Red 客户可使用面向安全任务调整的 GPT-6.3 Astra。该公告未说明普通 ChatGPT 或 Codex 订阅可选 GPT-6.2 Cyber。",
+      "category": "model-release",
+      "vendor": "OpenAI",
+      "source": "OpenAI Daybreak 发布公告",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "id": "2026-12-21-pollen-090-release-pins",
+      "date": "2026-12-21",
+      "title": "Pollen v0.9.0 收紧编程助手技能的版本校验",
+      "summary": "通过 pollen.yaml 管理智能体技能的团队需要检查固定的 Git 提交。新版会拒绝该仓库未用作发行版的固定提交，升级前可先核对配置与上游发布记录。",
+      "category": "tool-update",
+      "vendor": "GroupBees",
+      "source": "Pollen 官方发行说明",
+      "url": "https://github.com/groupbees/pollen/releases/tag/v0.9.0",
+      "checkedAt": "2026-12-23"
+    },
+    {
       "id": "2026-12-21-openai-gpt-ada-voyager-copilot-preview",
       "date": "2026-12-21",
       "title": "OpenAI 推出 GPT-Ada，GitHub Copilot 开启限量私测",
@@ -260,6 +381,22 @@
       "checkedAt": "2026-12-21"
     },
     {
+      "id": "2026-12-17-qianwen-token-plan-qwen4-35b-a3b",
+      "date": "2026-12-17",
+      "title": "千问 Token Plan 个人版和团队版接入 Qwen4-35B-A3B",
+      "summary": "千问 12 月 17 日的功能更新确认，两类 Token Plan 均可选 qwen4-35b-a3b，支持推理、视觉理解与文本生成。此次变化是订阅接入，模型权重已于 12 月 4 日开放。",
+      "category": "tool-update",
+      "vendor": "千问AI平台",
+      "source": "千问 Token Plan 个人版、团队版模型表与更新日志",
+      "url": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+      "evidenceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview"
+      ],
+      "checkedAt": "2026-12-23",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "2026-12-17-anthropic-rattle-research-preview",
       "date": "2026-12-17",
       "title": "Anthropic 发布 Rattle 形式化验证语言研究预览",
@@ -421,6 +558,20 @@
         "https://cohere.com/north-code"
       ],
       "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "2026-12-16-atc-030-scala-plugin",
+      "date": "2026-12-16",
+      "title": "Scala 编程助手 ATC 0.3.0 改用编译器插件，要求 Java 21 及以上",
+      "summary": "ATC 以 Scala 3 编译器插件替换原先的词法检查，启动时可恢复会话历史，并扩展了模型与服务商管理。CLI、启动器和构建环境的最低 Java 版本从 17 提升至 21。",
+      "category": "tool-update",
+      "vendor": "LAMPEPFL",
+      "source": "ATC 项目官方发行说明",
+      "url": "https://github.com/lampepfl/atc/releases/tag/0.3.0",
+      "evidenceUrls": [
+        "https://lampepfl.github.io/atc/"
+      ],
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "2026-12-16-typesafe-jev-1-16-lts",
