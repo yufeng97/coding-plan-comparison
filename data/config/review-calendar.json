@@ -121,7 +121,7 @@
       ],
       "reviewOn": "2026-12-22",
       "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
-      "note": "2026-12-22 复核官方活动截止 2026-12-21 23:59；常规价表仍列原价，实际下单、后续新活动及续费资格待核。"
+      "note": "双十二于 2026-12-21 23:59 截止。新活动另列至 2027-01-14，不能延用双十二折扣推算续费。常规价格及下单资格仍待核实。"
     },
     {
       "id": "qianfan-mini-promo",
@@ -227,7 +227,7 @@
       ],
       "reviewOn": "2026-12-22",
       "source": "https://blog.kilo.ai/p/solar-mini-45-is-free-in-kilo-for",
-      "note": "官方公告称指定免费版本可用至 2026-12-21。未写截止时区，核对是否仍在免费选择器和实际生效说明。"
+      "note": "公告写明免费期至 2026-12-21，未标时区。12 月 23 日网关仍单列 upstage/solar-mini-4-5-free，保留实际可用性复核，不据此认定活动延长。"
     },
     {
       "id": "opencode-go-jev-1-16-promo-20261231",
@@ -365,7 +365,79 @@
       ],
       "reviewOn": "2026-12-23",
       "source": "https://commandcode.ai/pricing",
-      "note": "官方权益表列 Crux Alpha 免费请求截至 2026-12-22 00:00 UTC（北京时间08:00）；到期再核对模型费用及资格。"
+      "note": "Crux Alpha 免费期于 2026-12-22 00:00 UTC 截止。12 月 23 日价格页和额度文档的免费名单已不含该型号，实际可用性及后续费用待核。"
+    },
+    {
+      "id": "claude-holiday-manual-reset-20261225",
+      "title": "复核 Claude 节日手动重置资格到期",
+      "vendor": "Anthropic",
+      "planIds": [
+        "plan-0002",
+        "plan-0003",
+        "plan-0004",
+        "plan-0005",
+        "plan-0006",
+        "plan-0007"
+      ],
+      "reviewOn": "2026-12-26",
+      "source": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "note": "截至北京时间 2026-12-25 15:59，符合条件且于 12-22 02:00 前开始的订阅或新增的席位可手动重置一次，降档后不可用。用量优惠另有截止时间。"
+    },
+    {
+      "id": "claude-holiday-usage-20270104",
+      "title": "复核 Claude 节日用量优惠结束",
+      "vendor": "Anthropic",
+      "planIds": [
+        "plan-0002",
+        "plan-0003",
+        "plan-0004",
+        "plan-0005",
+        "plan-0006",
+        "plan-0007"
+      ],
+      "reviewOn": "2027-01-05",
+      "source": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "note": "北京时间 2027-01-04 08:00 结束。核对五小时与每周限额及例外，移除过期提示。API、额外积分与第三方云入口不参加。"
+    },
+    {
+      "id": "ark-coding-glm53-retirement-20270105",
+      "title": "复核方舟 Coding Plan 个人版 GLM-5.3 下线",
+      "vendor": "火山引擎方舟（字节）",
+      "planIds": [
+        "plan-0210",
+        "plan-0211"
+      ],
+      "reviewOn": "2027-01-06",
+      "source": "https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-deprecation.md",
+      "note": "预计北京时间 2027-01-05 14:00 终止原用户访问，复核 GLM-5.4 迁移与旧型号入口。GLM-5.3-Flash 另行核查。"
+    },
+    {
+      "id": "ark-agent-glm53-retirement-20270105",
+      "title": "复核方舟 Agent Plan 个人版 GLM-5.3 下线",
+      "vendor": "火山引擎方舟（字节）",
+      "planIds": [
+        "plan-0212",
+        "plan-0255",
+        "plan-0256",
+        "plan-0257"
+      ],
+      "reviewOn": "2027-01-06",
+      "source": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement.md",
+      "note": "预计北京时间 2027-01-05 14:00 终止原用户访问，复核 GLM-5.4 迁移与旧型号入口。GLM-5.3-Flash 另行核查。"
+    },
+    {
+      "id": "qianfan-token-plan-promo-20270114",
+      "title": "复核千帆积分制首购赠分与首次续费优惠",
+      "vendor": "百度千帆",
+      "planIds": [
+        "plan-0179",
+        "plan-0272",
+        "plan-0180",
+        "plan-0181"
+      ],
+      "reviewOn": "2027-01-15",
+      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "note": "官方表列活动至 2027-01-14 23:59。Standard、Pro、Max 首月分别加赠 1,760、4,500、19,800 积分。资格、活动起点与老客首次续费折扣须对照逐档明细和结算页，暂不据此更改报价。"
     }
   ]
 }
