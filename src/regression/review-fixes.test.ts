@@ -36,12 +36,11 @@ test("风险标签只读结构字段，备注里的金额与支持 BYOK 不被�
 
 test("中转站按名单判定，未登记转售被校验拒绝，否定说法不误报", () => {
   assert.deepEqual(validate(dataSource).errors, []);
-  const anchor = 'note: "仅月付；高峰期优先访问"';
-  const marked = dataSource.replace(anchor, 'note: "本站经中转站转售；高峰期优先访问"');
-  assert.notEqual(marked, dataSource);
-  assert.ok(validate(marked).errors.some((e) => /未登记到 RELAY_VENDORS/.test(e)));
-  const negated = dataSource.replace(anchor, 'note: "官方直售，不是中转站；高峰期优先访问"');
-  assert.deepEqual(validate(negated).errors, []);
+  const withNote = (note: string) => dataSource +
+    '\nPLANS.find(p => p.id === "plan-0003").note = ' + JSON.stringify(note) + ';';
+  const marked = validate(withNote("本站经中转站转售；高峰期优先访问"));
+  assert.ok(marked.errors.some((e) => /未登记到 RELAY_VENDORS.*plan-0003/.test(e)));
+  assert.deepEqual(validate(withNote("官方直售，不是中转站；高峰期优先访问")).errors, []);
 });
 
 test("单模块入口加载，主题同步先于样式，加载提示先于入口", () => {

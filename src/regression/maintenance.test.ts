@@ -216,8 +216,23 @@ test("Claude 共享品牌、GPT 全系简称保留精确版本与包含资格", 
   assert.deepEqual(app.publicModelPlans("claude-fable-5.1").filter((p: Plan) => p.vendor === "Anthropic").map((p: Plan) => p.id).sort(), ["plan-0003", "plan-0004", "plan-0006"]);
   assert.equal(app.publicModelPlans("claude-fable-5.1")[0].vendor, "Anthropic");
   assert.equal(app.publicModelPlans("kimi-k3").some((p: Plan) => (p.modelExcludes || []).includes("Kimi-K3")), false);
-  const newer = app.publicNewerVersion("claude-opus-5", app.publicModelPlans("claude-opus-5"))!;
-  assert.deepEqual({ family: newer.family, version: newer.version }, { family: "Opus", version: 5.5 });
+  // 固定出品方清单，验证候选中只推荐同一大版本内实际包含的最高版本。
+  const exact = app.publicModelPlans("claude-opus-5");
+  const official = app.findPlanReference("plan-0002")!;
+  const catalog = app.PLANS.slice();
+  try {
+    const fixture = { ...official, models: "Claude Opus 5.1" };
+    app.PLANS.splice(0, app.PLANS.length, fixture);
+    for (const version of [5.5, 5.6]) {
+      fixture.models = "Claude Opus 5.1 / Claude Opus " + version + " / Claude Opus 6";
+      const newer = app.publicNewerVersion("claude-opus-5", exact)!;
+      assert.equal(newer.family, "Opus");
+      assert.equal(newer.version, version);
+      assert.deepEqual(newer.plans.map((p: Plan) => p.id), [official.id]);
+    }
+  } finally {
+    app.PLANS.splice(0, app.PLANS.length, ...catalog);
+  }
   assert.deepEqual(app.publicModelPlans("GPT-6.1 Sol").filter((p: Plan) => p.vendor === "OpenAI").map((p: Plan) => p.id).sort(), ["plan-0010", "plan-0011", "plan-0012", "plan-0013", "plan-0014"]);
   assert.equal(app.publicModelPlans("GPT-6.2 Sol").some((p: Plan) => p.vendor === "OpenAI"), true);
   assert.equal(app.publicModelPlans("claude-fable-5").some((p: Plan) => p.vendor === "Anthropic"), false);
