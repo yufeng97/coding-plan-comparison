@@ -142,6 +142,8 @@ test("套餐历史展开时才加载：失败可重新展开，数据到达后�
   expect(details.querySelector(".plan-history-body")?.textContent).toContain("加载失败，请关闭后重新展开");
   loadMaintenance();
   await flushPromises();
+  // 维护数据到达后才开始异步加载历史组件，等组件挂载后再检查焦点和明细。
+  await vi.dynamicImportSettled();
   expect(view.wrapper.get("#maintenanceHistory .plan-history").element).toBe(details);
   expect(details.querySelector("summary")).toBe(summary);
   expect(details.open).toBe(true);
