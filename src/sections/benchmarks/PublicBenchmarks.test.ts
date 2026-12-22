@@ -23,7 +23,12 @@ test("共用模型名的版本枚举和区间参与可用套餐及能力匹配",
     expect(legacy.publicModelIncluded(plan, "Claude Opus 4.7")).toBe(false);
     expect(legacy.publicModelIncluded(plan, "Claude Opus 5")).toBe(false);
     expect(legacy.publicModelIncluded(plan, "Claude Opus 5.5")).toBe(true);
-    expect(legacy.publicModelIncluded(plan, "Claude Opus 5.6")).toBe(false);
+    const previous = { ...plan, modelIncludes: ["Claude Opus 5.5"] };
+    const upgraded = { ...plan, modelIncludes: ["Claude Opus 5.5", "Claude Opus 5.6"] };
+    expect(legacy.publicModelIncluded(previous, "Claude Opus 5.6")).toBe(false);
+    expect(legacy.publicModelIncluded(upgraded, "Claude Opus 5.6")).toBe(true);
+    expect(legacy.publicModelIncluded(upgraded, "Claude Opus 5")).toBe(false);
+    expect(legacy.publicModelIncluded(plan, "Claude Opus 5.6")).toBe(plan.modelIncludes!.includes("Claude Opus 5.6"));
     expect(legacy.planProtocolScore(plan, legacy.planProfile(plan).headline)?.row.model).not.toBe("claude-opus-5");
   }
   const currentCopilot = ["plan-0091", "plan-0092", "plan-0093", "plan-0094", "plan-0095", "plan-0233", "plan-0234"];
