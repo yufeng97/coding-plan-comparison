@@ -86,7 +86,7 @@ const additional = [
     return {...listed,...monthly(m[i+1])};
   }),
   ...sizes.map((view,i)=>rule(amp+" #"+view,[269+i],({find})=>{
-    const m=find(new RegExp("Individual \\$([\\d.]+)\\s*∕\\s*mo\\. Megawatt 20 .{1,245}?\\$([\\d,.]+) of Amp credits each month ([\\d,]+) Orb minutes each month .{1,120}Get "+view+" Teams"));
+    const m=find(new RegExp("Individual \\$([\\d.]+)\\s*∕\\s*mo\\.(?: USD)? Megawatt 20 .{1,245}?\\$([\\d,.]+) of Amp credits each month ([\\d,]+) [Oo]rb minutes each month .{1,120}Get "+view+" Teams"));
     return {...listed,...monthly(m[1]),quota:quota("月度美元额度、托管 Orb 分钟",/每月含 \$([\d.]+) Amp credits 和 ([\d,]+) 分钟托管 Orb/,m[2],m[3])};
   })),
   // API 本身无币种，单独核对额度。月费只取明确标示人民币及包月的购买卡片。

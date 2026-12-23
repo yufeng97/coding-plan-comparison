@@ -83,6 +83,16 @@ assert.equal(amp(ampTiers)[0].patch.priceM, 20);
 assert.equal(amp(ampTiers.replace("mo. Megawatt", "mo. USD Megawatt"))[0].patch.priceM, 20);
 assert.throws(() => amp(ampTiers.replace("mo. Megawatt", "mo. CAD Megawatt")));
 assert.throws(() => amp(ampTiers.replace("$20", "$50")), /选中档/);
+const ampProviders = ampTiers.replace("mo. Megawatt", "mo. USD Megawatt")
+  .replace("Bring your own keys (BYOK)", "Use your own providers (BYOK) Use Amp credits")
+  .replace("Orbs & runners", "orbs & runners").replace("Orb minutes", "orb minutes");
+assert.deepEqual(amp(ampProviders)[0].patch, amp(ampTiers)[0].patch);
+for (const [from, to] of [
+  ["USD", "CAD"], ["$20 ∕", "$50 ∕"], ["$20 of", "$50 of"],
+  ["each month", "each year"], ["orb minutes each month", "orb minutes each year"],
+  ["runners, free", "runners, paid"], ["Use Amp credits", "Buy extra credits"],
+]) assert.throws(() => amp(ampProviders.replace(from, to)));
+assert.throws(() => amp(ampProviders + " " + ampProviders));
 assert.equal(amp(ampCard)[0].patch.priceM, 21);
 assert.match(amp(ampCard)[0].patch.quota, /\$18 Amp credits.*45,000 分钟/);
 assert.throws(() => amp(ampCard.replace("each month", "each year")));
