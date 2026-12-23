@@ -61,6 +61,19 @@ function inspectRule(n,text,source="",patch={}) {
   return { gaps, fact:facts[0] };
 }
 
+const ampHobby = "Hobby Free The full Amp experience: Use Amp credits Unlimited self-hosted orbs & runners, free Orbs and more Sign Up";
+assert.equal(inspectRule(126,ampHobby).fact.availability,"listed");
+assert.equal(inspectRule(126,ampHobby.replace("runners, free","runners, paid")).fact,undefined);
+const ampBase = "Individual $20 ∕ mo. USD Megawatt 20 Gigawatt Everything in Hobby, plus: Get Megawatt Teams";
+assert.equal(inspectRule(127,ampBase).fact.availability,"listed");
+assert.equal(inspectRule(127,ampBase.replace("USD","CAD")).fact,undefined);
+const amp50 = "Individual $50∕mo. USD Megawatt 20 Megawatt 50 50 Megawatt 100 100 Gigawatt Use Amp credits $50 of Amp credits each month 112,500 orb minutes each month Unlimited repositories Get Megawatt 50 Teams";
+assert.deepEqual(inspectRule(269,amp50).fact.detail.actual,[50,112500]);
+assert.equal(inspectRule(269,amp50.replace("USD","CAD")).fact,undefined);
+assert.equal(inspectRule(269,amp50.replace("each month","each year")).fact,undefined);
+assert.equal(inspectRule(270,amp50).fact,undefined);
+assert.equal(inspectRule(269,amp50+" "+amp50).fact,undefined);
+
 // 不把售罄判成永久停售。不唯一、售罄与按钮冲突、没有同档价格等情形都留空。
 const lite="Code Lite Sold out Monthly Quarterly $ 10 one-time $10 in USD credit Credit valid for 30d Up to 6 concurrent requests Spendable on any model in the catalog Join the waitlist";
 assert.equal(inspectRule(44,lite).fact.availability,"soldOut");

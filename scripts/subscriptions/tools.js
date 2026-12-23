@@ -49,10 +49,10 @@ module.exports = [
   }),
   rule("https://ampcode.com/pricing", [126,127], ({find,i}) => {
     if (i) {
-      find(/Individual \$[\d.]+ ∕ mo\. Megawatt 20 .{1,390}Get Megawatt Teams/);
+      find(/Individual \$[\d.]+ ∕ mo\.(?: USD)? Megawatt 20 .{1,390}Get Megawatt Teams/);
       return listed;
     }
-    find(/Hobby Free The full Amp experience:.{1,145}Unlimited self-hosted Orbs & runners, free .{1,134}Sign Up/);
+    find(/Hobby Free The full Amp experience:.{1,145}Unlimited self-hosted [Oo]rbs & runners, free .{1,134}Sign Up/);
     return {...listed,...monthly("0"),quota:restriction("自托管 runner 免费",/自建 runner 免费/)};
   }),
   rule("https://openrouter.ai/pricing", [132], ({find}) => {
