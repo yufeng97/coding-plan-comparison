@@ -2,19 +2,19 @@
  * Coding Plan 全球比价中心 - 数据文件
  * 调研日期: 2026-09-23（2026-09-29 增补 Kiro / Droid / 讯飞 Astron / 阶跃 Step Plan / Canopy Wave 等），
  * 价格逐条核查状态见 PRICE_CHECKS；待核实历史价仅作参考
- * 汇率: 1 USD ≈ 6.7 CNY（2026-12-18 frankfurter 实测 6.7038，
+ * 汇率: 1 USD ≈ 6.71 CNY（2026-12-22 frankfurter 实测 6.7065，
  *       仅用于图表统一折算展示，实付以官方计价货币为准）
  * ============================================================ */
 
-const RATE_USD_CNY = 6.7;
-/* 同一汇率日期：Frankfurter USD/INR=92.31、USD/CNY=6.7038；保留印度原价。 */
-const RATE_INR_CNY = 6.7038 / 92.31;
+const RATE_USD_CNY = 6.71;
+/* 同一汇率日期：Frankfurter USD/INR=92.8、USD/CNY=6.7065；保留印度原价。 */
+const RATE_INR_CNY = 6.7065 / 92.8;
 
 const META = {
   updated: "2026-12-23",
   rate: RATE_USD_CNY,
-  rateAsOf: "2026-12-18",
-  rateSource: "https://api.frankfurter.dev/v1/2026-12-18?base=USD&symbols=CNY,INR",
+  rateAsOf: "2026-12-22",
+  rateSource: "https://api.frankfurter.dev/v1/2026-12-22?base=USD&symbols=CNY,INR",
 };
 
 /* 模型在「帮我选」里的用法，不是跑分。
@@ -3450,8 +3450,8 @@ const SOURCES = [
     "https://www.tencentcloud.com/products/acc",
     "https://www.huaweicloud.com/product/codearts.html",
   ]},
-  { group: "汇率参考（2026-12-18）", urls: [
-    "https://api.frankfurter.dev/v1/2026-12-18?base=USD&symbols=CNY,INR",
+  { group: "汇率参考（2026-12-22）", urls: [
+    "https://api.frankfurter.dev/v1/2026-12-22?base=USD&symbols=CNY,INR",
   ]},
   { group: "智谱 BigModel GLM Coding Plan", urls: [
     "https://docs.bigmodel.cn/cn/coding-plan/overview.md",
