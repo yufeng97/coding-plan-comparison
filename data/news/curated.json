@@ -2,6 +2,57 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-23-kimi-code-cli-211-desktop-18",
+      "date": "2026-12-23",
+      "title": "Kimi Code CLI 2.11.0 与桌面版 1.8.0 支持为子智能体选择模型",
+      "summary": "CLI 可用 /secondary-model 配置候选模型，桌面端可在「智能体与会话」里设置选择规则。两端都支持从 Git 仓库子目录安装插件，并加入实验性的工具审批复核。脚本还可用 kimi -p --stdin 或 --file 传入提示词。",
+      "category": "tool-update",
+      "vendor": "Kimi",
+      "source": "Kimi Code CLI 变更记录",
+      "url": "https://www.kimi.com/code/docs/kimi-code-cli/changelog.html",
+      "evidenceUrls": [
+        "https://www.kimi.com/code/docs/kimi-code-desktop/changelog.html",
+        "https://www.kimi.com/code/docs/kimi-code/whats-new.html"
+      ],
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "2026-12-23-codex-cli-0180",
+      "date": "2026-12-23",
+      "title": "Codex CLI 0.180.0 支持指定推理强度并跟踪长时间运行的 MCP 任务",
+      "summary": "codex exec 和 codex review 新增 --effort。终端界面与 codex exec 能显示 MCP 长任务的进度并跟踪到结束。符合条件的 workspace-write 会话默认使用自动审批复核，用户明确选择的复核方式与托管策略仍然有效。",
+      "category": "tool-update",
+      "vendor": "OpenAI",
+      "source": "OpenAI Codex 官方发行记录",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "2026-12-23-codeosx-010",
+      "date": "2026-12-23",
+      "title": "CodeOSX 0.1.0 发布，可在 Mac 终端使用轻量编程助手",
+      "summary": "项目提供适用于 Apple 芯片和 macOS 27 的预编译包，其他版本可按说明从源码构建。作者报告实测了当前 macOS 和 Intel 版 Mac OS X 10.7.5。工具编辑文件和执行命令前不会逐次询问，试用时宜隔离工作目录。",
+      "category": "tool-update",
+      "vendor": "CodeOSX",
+      "source": "CodeOSX 项目发行说明",
+      "url": "https://github.com/ClayGendron/codeosx/releases/tag/v0.1.0",
+      "evidenceUrls": [
+        "https://github.com/ClayGendron/codeosx"
+      ],
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "2026-12-22-mateone-020",
+      "date": "2026-12-22",
+      "title": "MateOne 0.2.0 将本地编程 CLI 支持范围从 15 款扩大到 30 款",
+      "summary": "新版可通过 ACP 和 Codex App Server 等入口连接本地工具，增加多模态图片传递方式，并改进代码审查和回退预览。接入 CLI 后，所用模型与账户权限仍取决于各工具的配置。",
+      "category": "tool-update",
+      "vendor": "MateOne",
+      "source": "MateOne 项目发行说明",
+      "url": "https://github.com/mateaix/mateone/releases/tag/v0.2.0",
+      "checkedAt": "2026-12-24"
+    },
+    {
       "id": "2026-12-22-ark-personal-glm53-migration",
       "date": "2026-12-22",
       "title": "方舟个人版两类套餐停止新增 GLM-5.3 用户，明年 1 月 5 日下线",
