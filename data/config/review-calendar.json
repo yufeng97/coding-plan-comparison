@@ -365,7 +365,7 @@
       ],
       "reviewOn": "2026-12-23",
       "source": "https://commandcode.ai/pricing",
-      "note": "Crux Alpha 免费期于 2026-12-22 00:00 UTC 截止。12 月 23 日价格页和额度文档的免费名单已不含该型号，实际可用性及后续费用待核。"
+      "note": "12 月 22 日 00:00 UTC 为上一期公布的截止时间。12 月 23 日免费名单一度未列出该型号，后续条款又列出 1 月 5 日的截止时间。新旧窗口是否连续尚未核实。"
     },
     {
       "id": "claude-holiday-manual-reset-20261225",
@@ -438,6 +438,122 @@
       "reviewOn": "2027-01-15",
       "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
       "note": "官方表列活动至 2027-01-14 23:59。Standard、Pro、Max 首月分别加赠 1,760、4,500、19,800 积分。资格、活动起点与老客首次续费折扣须对照逐档明细和结算页，暂不据此更改报价。"
+    },
+    {
+      "id": "command-code-crux-alpha-free-20270105",
+      "title": "复核 Command Code 的 Crux Alpha 新免费期限",
+      "vendor": "Command Code",
+      "planIds": [
+        "plan-0068",
+        "plan-0069",
+        "plan-0070",
+        "plan-0071",
+        "plan-0072"
+      ],
+      "reviewOn": "2027-01-06",
+      "source": "https://commandcode.ai/docs/resources/pricing-limits",
+      "note": "官方限额页再次列出 crux-alpha:free，免费预览至北京时间 1 月 5 日 08:00。每账号每天最多 1,000 次，UTC 零点重置，开始会话需有 1 美元额度。供应方可能保留输入和输出用于训练，零数据留存会话不可用。到期后复核可用性和收费。"
+    },
+    {
+      "id": "grok-build-minimum-version-324-20270114",
+      "title": "复核 Grok Build 最低可用版本 3.24",
+      "vendor": "xAI",
+      "planIds": [],
+      "reviewOn": "2027-01-14",
+      "source": "https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version",
+      "note": "按官方计划，2027 年 1 月 14 日起，低于 3.24 的客户端将无法继续运行。升级提示已提前显示，具体切换时刻未公布。届时复查最低版本要求。"
+    },
+    {
+      "id": "anything-hosting-shutdown-20270104",
+      "title": "复核 Anything 托管服务停止",
+      "planIds": [],
+      "reviewOn": "2027-01-04",
+      "source": "https://www.anything.com/docs/closure",
+      "note": "官方关闭时间表将 1 月 4 日列为现有应用停止托管的日期，.created.app 地址可能随之失效。请提前迁移应用并切换域名，停止托管后仍有单独的导出期。"
+    },
+    {
+      "id": "anything-project-export-deadline-20270304",
+      "title": "复核 Anything 项目迁移与导出截止",
+      "planIds": [],
+      "reviewOn": "2027-03-04",
+      "source": "https://www.anything.com/docs/closure",
+      "note": "官方时间表列明 3 月 4 日永久删除未迁移或导出的项目、数据库、资源和密钥。免费和付费账户均可提前导出，未公布具体截止时刻。"
+    },
+    {
+      "id": "bigmodel-glm53-flash-v3-20270131",
+      "title": "复核智谱 BigModel V3 个人版的 GLM-5.3-Flash 用量优惠",
+      "vendor": "智谱 BigModel",
+      "planIds": [
+        "plan-0157",
+        "plan-0158",
+        "plan-0159"
+      ],
+      "reviewOn": "2027-02-01",
+      "source": "https://docs.bigmodel.cn/cn/coding-plan/overview.md",
+      "note": "个人版概览列明，2026 年 11 月 24 日至 2027 年 1 月 31 日，GLM-5.3-Flash 按原积分系数的 50% 抵扣。到期后复核抵扣表。团队版和历史套餐另有说明。"
+    },
+    {
+      "id": "zai-glm53-flash-v3-20270131",
+      "title": "复核 Z.ai V3 个人版的 GLM-5.3-Flash 用量优惠",
+      "vendor": "Z.ai",
+      "planIds": [
+        "plan-0031",
+        "plan-0032",
+        "plan-0033"
+      ],
+      "reviewOn": "2027-02-01",
+      "source": "https://docs.z.ai/devpack/overview.md",
+      "note": "个人版概览列明，2026 年 11 月 24 日至 2027 年 1 月 31 日，GLM-5.3-Flash 按原积分系数的 50% 抵扣。到期后复核抵扣表。团队版和历史套餐另有说明。"
+    },
+    {
+      "id": "bigmodel-glm53-flash-team-20261224",
+      "title": "复核智谱 BigModel 团队版的 GLM-5.3-Flash 用量优惠",
+      "vendor": "智谱 BigModel",
+      "planIds": [
+        "plan-0160",
+        "plan-0283"
+      ],
+      "reviewOn": "2026-12-25",
+      "source": "https://docs.bigmodel.cn/cn/coding-plan/team.md",
+      "note": "团队版权益页仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，团队版是否延期仍待确认。"
+    },
+    {
+      "id": "zai-glm53-flash-team-20261224",
+      "title": "复核 Z.ai 团队版的 GLM-5.3-Flash 用量优惠",
+      "vendor": "Z.ai",
+      "planIds": [
+        "plan-0284",
+        "plan-0285"
+      ],
+      "reviewOn": "2026-12-25",
+      "source": "https://docs.z.ai/devpack/teamplan.md",
+      "note": "团队版权益页仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，团队版是否延期仍待确认。"
+    },
+    {
+      "id": "bigmodel-glm53-flash-v2-20261224",
+      "title": "复核智谱 BigModel V2 老用户的 GLM-5.3-Flash 用量优惠",
+      "vendor": "智谱 BigModel",
+      "planIds": [
+        "plan-0154",
+        "plan-0155",
+        "plan-0156"
+      ],
+      "reviewOn": "2026-12-25",
+      "source": "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision.md",
+      "note": "历史套餐规则仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，V2 老用户是否延期仍待确认。"
+    },
+    {
+      "id": "zai-glm53-flash-v2-20261224",
+      "title": "复核 Z.ai V2 老用户的 GLM-5.3-Flash 用量优惠",
+      "vendor": "Z.ai",
+      "planIds": [
+        "plan-0036",
+        "plan-0037",
+        "plan-0038"
+      ],
+      "reviewOn": "2026-12-25",
+      "source": "https://docs.z.ai/devpack/notice/usage-revision.md",
+      "note": "历史套餐规则仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，V2 老用户是否延期仍待确认。"
     }
   ]
 }
