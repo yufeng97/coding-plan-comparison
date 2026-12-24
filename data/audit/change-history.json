@@ -110,6 +110,27 @@
       "plan": "通用 Token Plan Standard"
     },
     {
+      "changeId": "change-2ab2c6f14732cfaf559c5304",
+      "id": "plan-0176",
+      "kind": "plan",
+      "vendor": "腾讯云 TokenHub",
+      "name": "通用 Token Plan Pro",
+      "checkedAt": "2026-12-25",
+      "sourceUrls": [
+        "https://cloud.tencent.com/document/product/1823/130060"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "同 Lite 档规则"
+      },
+      "after": {
+        "note": "适用 Lite 档的使用规则。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
+      },
+      "plan": "通用 Token Plan Pro"
+    },
+    {
       "changeId": "change-3b864e1eea8c55088e2a1493",
       "id": "plan-0275",
       "kind": "plan",
@@ -178,7 +199,7 @@
       "plan": "Token Plan 个人版 Lite"
     },
     {
-      "changeId": "change-6a8523a0abe62cfdbf3f7b12",
+      "changeId": "change-89b4451600fdcd0c14f6db2d",
       "id": "plan-0177",
       "kind": "plan",
       "vendor": "腾讯云 TokenHub",
@@ -194,12 +215,12 @@
         "note": "同 Lite 档规则"
       },
       "after": {
-        "note": "同 Lite 档规则。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
+        "note": "适用 Lite 档的使用规则。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
       },
       "plan": "通用 Token Plan Max"
     },
     {
-      "changeId": "change-88a3c71d1f9abf5e910177cc",
+      "changeId": "change-89cc91c878884e2a15f23346",
       "id": "plan-0174",
       "kind": "plan",
       "vendor": "腾讯云 TokenHub",
@@ -221,9 +242,10 @@
       "after": {
         "modelIncludes": [
           "Hy4.1 flash",
-          "DeepSeek-V4-Pro 0813"
+          "DeepSeek-V4-Pro 0813",
+          "Kimi K2.8 Preview"
         ],
-        "models": "Auto、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1017 原厂直供、Hy4、MiniMax-M4-Highspeed、MiniMax-M4、MiniMax-M3.1-Flash、MiniMax-M3、GLM-5.4、GLM-5.3、GLM-5.3-Flash、GLM-5.2、Kimi K3.1 Pro、Kimi K2.8 Preview、Kimi K2.7 Code、Kimi K3、MiMo-V2.6-Flash、Step 5、DeepSeek-V4-Pro 正式版 原厂直供",
+        "models": "Auto、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1017 原厂直供、Hy4、MiniMax-M4-Highspeed、MiniMax-M4、MiniMax-M3.1-Flash、MiniMax-M3、GLM-5.4、GLM-5.3、GLM-5.3-Flash、GLM-5.2、Kimi K3.1 Pro、Kimi K2.7 Code、Kimi K3、MiMo-V2.6-Flash、Step 5、DeepSeek-V4-Pro 正式版 原厂直供",
         "note": "2026-08-31 起由 token 额度改为积分。DeepSeek 原厂直供有峰谷：高峰为北京时间 9:00–12:00 与 14:00–18:00，空闲为高峰的一半。只支持升级。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
       },
       "plan": "通用 Token Plan Lite"
@@ -387,27 +409,6 @@
         "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。"
       },
       "plan": "Token Plan 团队版（高级座席）"
-    },
-    {
-      "changeId": "change-ee5a0e631f299a6fb06b0b99",
-      "id": "plan-0176",
-      "kind": "plan",
-      "vendor": "腾讯云 TokenHub",
-      "name": "通用 Token Plan Pro",
-      "checkedAt": "2026-12-25",
-      "sourceUrls": [
-        "https://cloud.tencent.com/document/product/1823/130060"
-      ],
-      "fields": [
-        "note"
-      ],
-      "before": {
-        "note": "同 Lite 档规则"
-      },
-      "after": {
-        "note": "同 Lite 档规则。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
-      },
-      "plan": "通用 Token Plan Pro"
     },
     {
       "changeId": "change-ff9ff6f7ec153cb604117198",
