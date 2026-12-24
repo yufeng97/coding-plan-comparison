@@ -1,0 +1,575 @@
+{
+  "checkedAt": "2026-12-25",
+  "incremental": true,
+  "totals": {
+    "plans": 285,
+    "api": 55,
+    "payg": 10
+  },
+  "sources": [
+    {
+      "id": "official-tc-entitlements-20261225",
+      "url": "https://cloud.tencent.com/document/product/1823/130060",
+      "evidence": "腾讯云通用 Token Plan 个人版可用模型表明确 Lite、Standard、Pro、Max 共用模型列表。Hy4.1 flash 的调用 ID 是 hy4-flash，另列 Hy4。Kimi K2.7 Code 计划 2027 年 1 月 7 日下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
+    },
+    {
+      "id": "official-arkcp-entitlements-20261225",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-deprecation",
+      "evidence": "Coding Plan 个人版 2026 年 12 月 23 日公告的下线计划跨两行适用。北京时间当天 10 时起，未用过相应模型的购买者停止开用 Kimi K2.8 Preview、DeepSeek V4 Flash，原用户须在 2027 年 1 月 6 日 14 时前迁移。"
+    },
+    {
+      "id": "official-arkap-entitlements-20261225",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement",
+      "evidence": "Agent Plan 个人版 2026 年 12 月 23 日公告确认 Kimi K2.8 Preview、DeepSeek V4 Flash 适用同一下线计划。北京时间当天 10 时起未使用过相应模型者不能开用，原用户须在 2027 年 1 月 6 日 14 时前迁移。"
+    },
+    {
+      "id": "official-qwl-entitlements-20261225",
+      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+      "evidence": "2026 年 12 月 23 日功能公告适用于个人版和团队版。支持多密钥，主密钥不可删除，副密钥可以删除。"
+    },
+    {
+      "id": "official-qwp-entitlements-20261225",
+      "url": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+      "evidence": "个人版四档的 API Key 管理说明确认每个账号 1 主、最多 4 副，合计共用当前订阅 Credits。"
+    },
+    {
+      "id": "official-qwt-entitlements-20261225",
+      "url": "https://platform.qianwenai.com/docs/token-plan/team/team-management",
+      "evidence": "团队管理页说明每席位最多 5 个 API Key，同一席位共用 Credits，限该成员本人使用。"
+    },
+    {
+      "id": "official-qws-entitlements-20261225",
+      "url": "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview",
+      "evidence": "团队版订阅与权益表列出标准席位、高级席位与尊享席位，密钥规则按席位适用。"
+    }
+  ],
+  "records": [
+    {
+      "kind": "plan",
+      "id": "plan-0174",
+      "vendor": "腾讯云 TokenHub",
+      "name": "通用 Token Plan Lite",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-tc-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对通用 Token Plan 四档共用模型表、Hy4.1 flash 的调用 ID、Kimi K2.7 Code 下线预告和原厂直供限制。",
+      "old": {
+        "models": "Auto、Hy4-preview、GLM-5.3-Flash、GLM-5.2、Kimi K3、Kimi-K2.6、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、MiniMax-M3、MiMo-V2.6-Flash",
+        "modelIncludes": null,
+        "note": "2026-08-31 起由 token 额度改为积分。DeepSeek 原厂直供有峰谷：高峰为北京时间 9:00–12:00 与 14:00–18:00，空闲为高峰的一半。只支持升级"
+      },
+      "patch": {
+        "models": "Auto、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1017 原厂直供、Hy4、MiniMax-M4-Highspeed、MiniMax-M4、MiniMax-M3.1-Flash、MiniMax-M3、GLM-5.4、GLM-5.3、GLM-5.3-Flash、GLM-5.2、Kimi K3.1 Pro、Kimi K2.7 Code、Kimi K3、MiMo-V2.6-Flash、Step 5、DeepSeek-V4-Pro 正式版 原厂直供",
+        "modelIncludes": [
+          "Hy4.1 flash",
+          "DeepSeek-V4-Pro 0813",
+          "Kimi K2.8 Preview"
+        ],
+        "note": "2026-08-31 起由 token 额度改为积分。DeepSeek 原厂直供有峰谷：高峰为北京时间 9:00–12:00 与 14:00–18:00，空闲为高峰的一半。只支持升级。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
+      },
+      "current": {
+        "vendor": "腾讯云 TokenHub",
+        "plan": "通用 Token Plan Lite",
+        "priceM": 39,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0175",
+      "vendor": "腾讯云 TokenHub",
+      "name": "通用 Token Plan Standard",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-tc-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对通用 Token Plan 四档共用模型表、Hy4.1 flash 的调用 ID、Kimi K2.7 Code 下线预告和原厂直供限制。",
+      "old": {
+        "note": "额度用尽不扣其他资源包或余额，等下个订阅月恢复"
+      },
+      "patch": {
+        "note": "额度用尽不扣其他资源包或余额，等下个订阅月恢复。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
+      },
+      "current": {
+        "vendor": "腾讯云 TokenHub",
+        "plan": "通用 Token Plan Standard",
+        "priceM": 99,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0176",
+      "vendor": "腾讯云 TokenHub",
+      "name": "通用 Token Plan Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-tc-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对通用 Token Plan 四档共用模型表、Hy4.1 flash 的调用 ID、Kimi K2.7 Code 下线预告和原厂直供限制。",
+      "old": {
+        "note": "同 Lite 档规则"
+      },
+      "patch": {
+        "note": "适用 Lite 档的使用规则。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
+      },
+      "current": {
+        "vendor": "腾讯云 TokenHub",
+        "plan": "通用 Token Plan Pro",
+        "priceM": 299,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0177",
+      "vendor": "腾讯云 TokenHub",
+      "name": "通用 Token Plan Max",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-tc-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对通用 Token Plan 四档共用模型表、Hy4.1 flash 的调用 ID、Kimi K2.7 Code 下线预告和原厂直供限制。",
+      "old": {
+        "note": "同 Lite 档规则"
+      },
+      "patch": {
+        "note": "适用 Lite 档的使用规则。Hy4.1 flash 的调用 ID 为 hy4-flash。Kimi K2.7 Code 将于 2027-01-07 下线。DeepSeek 原厂直供服务不享受 TokenHub 的 SLA 保障。"
+      },
+      "current": {
+        "vendor": "腾讯云 TokenHub",
+        "plan": "通用 Token Plan Max",
+        "priceM": 599,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0204",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Lite",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-qwl-entitlements-20261225",
+        "official-qwp-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对 12 月 23 日多密钥公告和对应管理说明，保留原计费与额度字段。",
+      "old": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。"
+      },
+      "patch": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "current": {
+        "vendor": "阿里云百炼",
+        "plan": "Token Plan 个人版 Lite",
+        "priceM": 39,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0205",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Essential",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-qwl-entitlements-20261225",
+        "official-qwp-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对 12 月 23 日多密钥公告和对应管理说明，保留原计费与额度字段。",
+      "old": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。"
+      },
+      "patch": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "current": {
+        "vendor": "阿里云百炼",
+        "plan": "Token Plan 个人版 Essential",
+        "priceM": 79,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0206",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Standard",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-qwl-entitlements-20261225",
+        "official-qwp-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对 12 月 23 日多密钥公告和对应管理说明，保留原计费与额度字段。",
+      "old": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。"
+      },
+      "patch": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "current": {
+        "vendor": "阿里云百炼",
+        "plan": "Token Plan 个人版 Standard",
+        "priceM": 139,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0207",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-qwl-entitlements-20261225",
+        "official-qwp-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对 12 月 23 日多密钥公告和对应管理说明，保留原计费与额度字段。",
+      "old": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。"
+      },
+      "patch": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "current": {
+        "vendor": "阿里云百炼",
+        "plan": "Token Plan 个人版 Pro",
+        "priceM": 312,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0208",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（标准座席）",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-qwl-entitlements-20261225",
+        "official-qwt-entitlements-20261225",
+        "official-qws-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对 12 月 23 日多密钥公告和对应管理说明，保留原计费与额度字段。",
+      "old": {
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。2026-12-15 起团队版也可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。"
+      },
+      "patch": {
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。2026-12-15 起团队版也可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。"
+      },
+      "current": {
+        "vendor": "阿里云百炼",
+        "plan": "Token Plan 团队版（标准座席）",
+        "priceM": 150,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0274",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（高级座席）",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-qwl-entitlements-20261225",
+        "official-qwt-entitlements-20261225",
+        "official-qws-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对 12 月 23 日多密钥公告和对应管理说明，保留原计费与额度字段。",
+      "old": {
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。"
+      },
+      "patch": {
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。"
+      },
+      "current": {
+        "vendor": "阿里云百炼",
+        "plan": "Token Plan 团队版（高级座席）",
+        "priceM": 550,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0275",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（尊享座席）",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-qwl-entitlements-20261225",
+        "official-qwt-entitlements-20261225",
+        "official-qws-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "核对 12 月 23 日多密钥公告和对应管理说明，保留原计费与额度字段。",
+      "old": {
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。"
+      },
+      "patch": {
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。"
+      },
+      "current": {
+        "vendor": "阿里云百炼",
+        "plan": "Token Plan 团队版（尊享座席）",
+        "priceM": 1298,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": true
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0210",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Lite",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-arkcp-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "两款仅限原使用者的模型移至迁移说明，保留 DeepSeek V4.1 Flash 各版本。",
+      "old": {
+        "models": "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1 Flash 1214（概览写 deepseek-v4.1-flash 已更新至此版本）、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Flash、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Doubao-Embedding-Vision。不同区域以控制台为准。",
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-16 概览列出 deepseek-v4.1-flash-1214，并写 deepseek-v4.1-flash 已更新至该版本；仍不列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则。活动表：glm-5.4 自 2026-11-23 00:00:00 至 2027-01-31 23:59:59，抵扣系数 3.6（8 折）；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起系数 0.75（在 5 折基础上再 6 折），此前系数 0.875（在 5 折基础上再 7 折），另有长期行系数 1.25（5 折）；deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）；deepseek-v4.1-flash-economy 长期系数 1（5 折）；kimi-k2.8-preview 长期系数 4.8（6 折）；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31 为 5 折，可用量为原用量的 200%。概览的进行中活动未列 minimax-m4。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。"
+      },
+      "patch": {
+        "models": "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1 Flash 1214（概览写 deepseek-v4.1-flash 已更新至此版本）、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Doubao-Embedding-Vision。不同区域以控制台为准。",
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-16 概览列出 deepseek-v4.1-flash-1214，并写 deepseek-v4.1-flash 已更新至该版本；仍不列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则。活动表：glm-5.4 自 2026-11-23 00:00:00 至 2027-01-31 23:59:59，抵扣系数 3.6（8 折）；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起系数 0.75（在 5 折基础上再 6 折），此前系数 0.875（在 5 折基础上再 7 折），另有长期行系数 1.25（5 折）；deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）；deepseek-v4.1-flash-economy 长期系数 1（5 折）；kimi-k2.8-preview 长期系数 4.8（6 折）；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31 为 5 折，可用量为原用量的 200%。概览的进行中活动未列 minimax-m4。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Coding Plan Lite",
+        "priceM": 40,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0211",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Pro",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-arkcp-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "两款仅限原使用者的模型移至迁移说明，保留 DeepSeek V4.1 Flash 各版本。",
+      "old": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-16 的模型表、新增工具和指定模型抵扣系数见 Lite 备注。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。"
+      },
+      "patch": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-16 的模型表、新增工具和指定模型抵扣系数见 Lite 备注。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Coding Plan Pro",
+        "priceM": 200,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0212",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-arkap-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "两款仅限原使用者的模型移至迁移说明，保留 DeepSeek V4.1 Flash 各版本。",
+      "old": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "Kimi K2.8 Preview",
+          "GLM-5.4",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash-1214",
+          "DeepSeek-V4-Pro",
+          "Doubao-Seed-2.0-Mini",
+          "Doubao-Seed-2.1-Lite",
+          "DeepSeek-V4-Flash",
+          "DeepSeek-V4.1-Flash-Economy",
+          "Doubao-Seedream-5-0-Pro",
+          "Doubao-Seedream-5.0-Flash",
+          "Doubao-Seedream-5.5",
+          "Doubao-Embedding-Vision",
+          "Doubao-Seed-TTS-2.0",
+          "Doubao-Seed-ASR-2.0"
+        ],
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。"
+      },
+      "patch": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "GLM-5.4",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash-1214",
+          "DeepSeek-V4-Pro",
+          "Doubao-Seed-2.0-Mini",
+          "Doubao-Seed-2.1-Lite",
+          "DeepSeek-V4.1-Flash-Economy",
+          "Doubao-Seedream-5-0-Pro",
+          "Doubao-Seedream-5.0-Flash",
+          "Doubao-Seedream-5.5",
+          "Doubao-Embedding-Vision",
+          "Doubao-Seed-TTS-2.0",
+          "Doubao-Seed-ASR-2.0"
+        ],
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Agent Plan（Small）",
+        "priceM": 40,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0255",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-arkap-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "两款仅限原使用者的模型移至迁移说明，保留 DeepSeek V4.1 Flash 各版本。",
+      "old": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。"
+      },
+      "patch": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Agent Plan（Medium）",
+        "priceM": 200,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0256",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-arkap-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "两款仅限原使用者的模型移至迁移说明，保留 DeepSeek V4.1 Flash 各版本。",
+      "old": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。"
+      },
+      "patch": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Agent Plan（Large）",
+        "priceM": 500,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    },
+    {
+      "kind": "plan",
+      "id": "plan-0257",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "status": "changed",
+      "checkedAt": "2026-12-25",
+      "sourceIds": [
+        "official-arkap-entitlements-20261225"
+      ],
+      "entitlementsOnly": true,
+      "reason": "两款仅限原使用者的模型移至迁移说明，保留 DeepSeek V4.1 Flash 各版本。",
+      "old": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、Kimi K2.8 Preview、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4-Flash、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。"
+      },
+      "patch": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "current": {
+        "vendor": "火山引擎方舟（字节）",
+        "plan": "方舟 Agent Plan（Max）",
+        "priceM": 1000,
+        "priceY": null,
+        "cur": "CNY",
+        "seat": false
+      }
+    }
+  ]
+}
