@@ -254,5 +254,5 @@ The root `tsconfig.json` lets editors pick the right type configuration for appl
 ## Disclaimer
 
 <!-- readme-stats:rates -->
-Quota units differ between vendors (prompts per 5 hours, tokens per week, requests per day, credits), so they cannot be compared directly; the tables keep the official wording. US dollar prices are converted at 1 USD ≈ 6.71 CNY and Indian rupee prices at 1 INR ≈ 0.072268 CNY (both from the 2026-12-22 European Central Bank reference rates), for chart comparison only. Exports keep both rates with their values, dates and source. Prices follow the vendors' changes; check the official site before buying.
+Quota units differ between vendors (prompts per 5 hours, tokens per week, requests per day, credits), so they cannot be compared directly; the tables keep the official wording. US dollar prices are converted at 1 USD ≈ 6.7 CNY and Indian rupee prices at 1 INR ≈ 0.072192 CNY (both from the 2026-12-23 European Central Bank reference rates), for chart comparison only. Exports keep both rates with their values, dates and source. Prices follow the vendors' changes; check the official site before buying.
 <!-- /readme-stats:rates -->
