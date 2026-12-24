@@ -2,6 +2,127 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-24-tencent-hy41-flash",
+      "date": "2026-12-24",
+      "title": "腾讯混元发布 Hy4.1 flash，WorkBuddy 上线电脑操作能力",
+      "summary": "Hy4.1 flash 改进了从提示词生成前端、SVG 和动画的能力。腾讯开放了 Hy4.1 flash 和 INT4 量化版的指令模型权重。腾讯云通用 Token Plan 的 Lite、Standard、Pro、Max 四档均列出新版本，调用时沿用模型 ID hy4-flash。",
+      "category": "model-release",
+      "vendor": "腾讯混元",
+      "source": "腾讯混元更新日志、官方仓库与腾讯云 TokenHub",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
+      "evidenceUrls": [
+        "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+        "https://cloud.tencent.com/document/product/1823/130060"
+      ],
+      "checkedAt": "2026-12-25",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-24-qwen-code-0311",
+      "date": "2026-12-24",
+      "title": "Qwen Code 0.31.1 支持在本地托管模式选择通道",
+      "summary": "本地托管模式可用 --channel 指定通道。通过 ACP 接入的编辑器能在会话里收到 MCP 事件。命令行界面还增加了韩语显示选项。",
+      "category": "tool-update",
+      "vendor": "Qwen Code",
+      "source": "Qwen Code 官方发行记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "2026-12-24-claude-code-21358-windows",
+      "date": "2026-12-24",
+      "title": "Claude Code 2.1.358 调整 Windows 下的文件删除检查",
+      "summary": "Windows 用户在 Git Bash 中使用自动模式时，如果删除命令没有直接写出目标路径，Claude Code 会先检查操作。此前这类操作可能直接要求确认或被拒绝。此项更新仅针对该场景。",
+      "category": "tool-update",
+      "vendor": "Anthropic",
+      "source": "Claude Code 官方发行记录",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "2026-12-24-phimint-0180-headless",
+      "date": "2026-12-24",
+      "title": "phimint 0.18.0 可在脚本里执行单轮任务并输出 JSON",
+      "summary": "终端编程助手新增 --headless 模式，可在没有交互界面的环境中运行一次任务，返回 JSON 后退出。该模式不接受需要现场确认的审批设置，也不恢复旧会话。用户可让主模型自动选择三种系统提示风格之一，或手动指定。",
+      "category": "tool-update",
+      "vendor": "phimint",
+      "source": "hibuka-labs 官方发行记录与版本日志",
+      "url": "https://github.com/hibuka-labs/phimint/releases/tag/v0.18.0",
+      "evidenceUrls": [
+        "https://github.com/hibuka-labs/phimint/blob/v0.18.0/CHANGELOG.md"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "2026-12-24-pikachu-101-ssh",
+      "date": "2026-12-24",
+      "title": "Pikachu 1.0.1 支持通过 SSH 排查 Linux 服务器问题",
+      "summary": "这款编程助手能把临时运行程序复制到远程 Linux 主机，在更改前请求确认，退出时移除临时程序。模型请求通过 SSH 回到本机，API 密钥留在本机，远端无需访问公网。",
+      "category": "tool-update",
+      "vendor": "Pikachu",
+      "source": "Pikachu 官方发行记录",
+      "url": "https://github.com/govijr/Pikachu/releases/tag/v1.0.1",
+      "evidenceUrls": [
+        "https://www.pikachu.sh/"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "2026-12-23-ark-personal-kimi-k28-deepseek-v4-flash-retirement",
+      "date": "2026-12-23",
+      "title": "方舟个人版两类套餐将下线 Kimi K2.8 Preview 和 DeepSeek V4 Flash",
+      "summary": "北京时间 12 月 23 日 10 时起，已购 Agent Plan 或 Coding Plan 个人版但从未使用过相应模型的用户无法再开用。两款模型将于 2027 年 1 月 6 日 14 时停止服务。官方建议分别迁至 kimi-k3.1-pro 和 deepseek-v4.1-flash，已有项目需提前切换并测试。",
+      "category": "deprecation",
+      "vendor": "火山方舟",
+      "source": "火山方舟 Agent Plan 与 Coding Plan 个人版下线公告",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement",
+      "evidenceUrls": [
+        "https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-deprecation"
+      ],
+      "checkedAt": "2026-12-25",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-23-openai-gpt56-retirement-codex",
+      "date": "2026-12-23",
+      "title": "OpenAI 确认 GPT-5.6 Sol 和 Terra 退役范围及 Codex 切换方式",
+      "summary": "符合条件的付费用户在 Chat 中不再使用 GPT-5.6 Sol，Work 中则移除 Sol 和 Terra。使用 ChatGPT 登录且有替代模型权限的 Codex 用户，下次在受影响会话发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Work 和 Codex 保留 GPT-5.6 Luna。Daybreak Blue 保留原访问权限，推理驻留在阿联酋的工作区暂保留 Terra。此次调整不影响 OpenAI API。",
+      "category": "deprecation",
+      "vendor": "OpenAI",
+      "source": "OpenAI 模型发行说明与 Codex 模型文档",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "evidenceUrls": [
+        "https://learn.chatgpt.com/docs/models"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "2026-12-23-qianwen-token-plan-multiple-api-keys",
+      "date": "2026-12-23",
+      "title": "千问 Token Plan 支持多密钥，个人账号或团队席位最多 5 把",
+      "summary": "每个个人版账号、每个团队版席位可保留 1 把主密钥并创建最多 4 把副密钥。同一账号或席位的密钥共用原有 Credits，团队密钥仅限对应成员使用。主密钥可重置但不可删除，副密钥可删除。",
+      "category": "tool-update",
+      "vendor": "千问AI平台",
+      "source": "千问 Token Plan 更新日志、个人版权益与团队管理",
+      "url": "https://platform.qianwenai.com/docs/token-plan/team/team-management",
+      "evidenceUrls": [
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
+      ],
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "2026-12-23-codex-work-sound-generation",
+      "date": "2026-12-23",
+      "title": "Codex 和 ChatGPT Work 可通过文字提示生成项目音效",
+      "summary": "OpenAI 开始向付费 ChatGPT 套餐的网页端和桌面端用户逐步开放声音生成，可为项目创建和叠加音效、环境声等素材。在 ChatGPT 中使用时需要较高的推理设置，当前尚未通过 API 开放。",
+      "category": "tool-update",
+      "vendor": "OpenAI",
+      "source": "ChatGPT 官方发行说明",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "checkedAt": "2026-12-25"
+    },
+    {
       "id": "2026-12-23-kimi-code-cli-211-desktop-18",
       "date": "2026-12-23",
       "title": "Kimi Code CLI 2.11.0 与桌面版 1.8.0 支持为子智能体选择模型",
@@ -1019,6 +1140,21 @@
       "needsPricingFollowUp": false
     },
     {
+      "id": "2026-12-11-codex-gpt63-astra-persistent-reasoning",
+      "date": "2026-12-11",
+      "title": "GPT-6.3 Astra 支持持续推理，Responses API 提供测试版",
+      "summary": "在 ChatGPT 桌面应用中使用 Codex 时，选择 GPT-6.3 Astra 后，可通过推理滑块旁的无穷大按钮启用 Persistent 模式。Responses API 的持续推理仍为测试版，单个请求最长可工作 24 小时。该模式可能显著增加 Token 用量，长上下文费用需另行核算。",
+      "category": "tool-update",
+      "vendor": "OpenAI",
+      "source": "OpenAI GPT-6.3 Astra 功能公告",
+      "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra",
+      "evidenceUrls": [
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+      ],
+      "checkedAt": "2026-12-25",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "2026-12-11-copilot-usage-reporting",
       "date": "2026-12-11",
       "title": "Copilot 修正代码审查与云端代理用量报表",
@@ -1125,6 +1261,17 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "id": "2026-12-09-qwen-code-0298-web-shell-pr",
+      "date": "2026-12-09",
+      "title": "Qwen Code 0.29.8 在 Web Shell 显示未解决的审查讨论数",
+      "summary": "拉取请求标记和会话详情可显示未解决讨论数、草稿状态及是否已满足合并条件。不同工作区也可分别安装并运行同一扩展的不同版本。",
+      "category": "tool-update",
+      "vendor": "Qwen Code",
+      "source": "Qwen Code 官方发行记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8",
+      "checkedAt": "2026-12-25"
+    },
+    {
       "id": "2026-12-09-copilot-app-office-preview",
       "date": "2026-12-09",
       "title": "Copilot 应用公开预览 Office 文件画布",
@@ -1216,167 +1363,6 @@
       ],
       "needsPricingFollowUp": false,
       "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "gemini-api-gemini4-durable-implicit-cache-20261204",
-      "date": "2026-12-04",
-      "title": "Gemini API 为 Gemini 4 增加持久隐式缓存",
-      "summary": "Gemini API 12 月 4 日发行记录确认 Gemini 4 可将被逐出的隐式缓存前缀放入加密 SSD，最长 12 小时，不收取额外存储费用。项目间仍隔离，获批零数据留存（ZDR）的项目继续使用内存缓存。命中没有固定保证；2027-01-12 缓存写入计费另有公告。",
-      "category": "tool-update",
-      "vendor": "Google",
-      "source": "Google Gemini API 发行记录及缓存指南",
-      "url": "https://aistudio.google.com/docs/changelog",
-      "evidenceUrls": [
-        "https://aistudio.google.com/docs/caching",
-        "https://aistudio.google.com/docs/zdr"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-20"
-    },
-    {
-      "id": "2026-11-23-glm-5-4-autoclaw-quota",
-      "date": "2026-12-03",
-      "title": "GLM-5.4 的 AutoClaw 说明改为周额度 1.5 倍",
-      "summary": "12 月 3 日正文写明 GLM-5.4 在 AutoClaw 可处理图像、视频、文件和文本，上下文 100 万 token，输出上限 12.8 万 token。有周额度的套餐使用 GLM-5.4 时，额度为 GLM-5.3 的 1.5 倍。11 月 23 日固定链接仍写 V2、V3 与 Team 获得 1.5 倍用量。两处口径不同，月费是否变化交巡检。",
-      "category": "pricing-change",
-      "vendor": "Z.ai",
-      "source": "AutoClaw 官方模型博客",
-      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
-      "checkedAt": "2026-12-16",
-      "needsPricingFollowUp": true,
-      "evidenceUrls": [
-        "https://autoclaw.z.ai/en/blog/model/fdbcf670-a0a2-4aed-8e9b-7f1ccca63027/"
-      ]
-    },
-    {
-      "id": "2026-12-03-copilot-connectors-preview",
-      "date": "2026-12-03",
-      "title": "Copilot 公开预览 17 个新连接器",
-      "summary": "12 月 3 日 GitHub 以公开预览新增 17 个连接器，包括 Azure DevOps、Trello、Cypress、Semgrep 和 PlanetScale。所有 Copilot 套餐可用。Business 和 Enterprise 需要管理员开启 Editor preview features；若企业 MCP 允许名单逐个列出而非通配，还要加入新连接器。部分服务另有自家前提。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-03-copilot-s2s-auth-ga",
-      "date": "2026-12-03",
-      "title": "Copilot SDK 服务到服务认证正式可用",
-      "summary": "12 月 3 日 GitHub 宣布该能力正式可用。服务可用 GitHub App 的短期安装令牌代表组织调用，无需登录用户的凭据。用量归属并计费到安装应用的组织，组织的模型策略、预算和支出控制仍然生效。已在用公开预览的配置无需修改。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-02-subq-savant-14-public-preview",
-      "date": "2026-12-02",
-      "title": "SubQ Savant 1.4 开放 API 公共预览",
-      "summary": "Subquadratic 官方发行记录显示 12 月 2 日将 SubQ Savant 1.4 从先前的受限访问推进至公共预览，API ID 为 subq-savant-1.4，组织可持 API key 调用，无需单独申请。该模型提供最高 400 万 token 上下文，支持代码库分析。Vercel AI Gateway 同日提供 subquadratic/subq-savant-1.4 入口。订阅权益与实际使用费用另行核验。",
-      "category": "model-release",
-      "vendor": "Subquadratic",
-      "source": "Subquadratic 官方发布及发行记录、Vercel AI Gateway",
-      "needsPricingFollowUp": true,
-      "url": "https://subq.ai/introducing-subq-savant",
-      "evidenceUrls": [
-        "https://docs.subq.ai/using-the-api/release-notes/",
-        "https://vercel.com/changelog/subq-savant-1-4-now-available-on-ai-gateway"
-      ],
-      "checkedAt": "2026-12-21"
-    },
-    {
-      "id": "2026-12-01-stepfun-step-5-ga",
-      "date": "2026-12-01",
-      "title": "阶跃星辰正式发布旗舰模型 Step 5",
-      "summary": "厂商 12 月 1 日宣布 Step 5 正式开放。该模型此前以 HungerG 代号与 Qoder、OpenCode 合作进行匿名测试。现可通过阶跃国内与海外 API，并在 OpenCode、Qoder、TRAE、WorkBuddy 等官方点名入口体验。各订阅档的权益及 API 报价需分别核对。",
-      "category": "model-release",
-      "vendor": "阶跃星辰 StepFun",
-      "source": "阶跃星辰官方发布公告",
-      "url": "https://www.stepfun.com/news/step-5",
-      "evidenceUrls": [
-        "https://www.stepfun.com/step-5/",
-        "https://platform.stepfun.ai/docs/en/guides/models/step-5"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-19"
-    },
-    {
-      "id": "2026-12-01-amazon-ergo-1-0",
-      "date": "2026-12-01",
-      "title": "Amazon 发布面向软件工程的 Ergo‑1.0 开放权重",
-      "summary": "Amazon 12 月 1 日发布 Ergo‑1.0。Bedrock 提供托管 Responses API，仅支持美国地理范围与全球跨区域推理。AWS 公告说明中国区域未开放。Hugging Face 提供自托管权重。模型有 1.1 万亿参数，每 Token 激活 550 亿，最长上下文 100 万 Token。",
-      "category": "model-release",
-      "vendor": "Amazon",
-      "source": "Amazon Bedrock 官方模型卡",
-      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
-      "evidenceUrls": [
-        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-01-copilot-org-model-rules",
-      "date": "2026-12-01",
-      "title": "GitHub 将关闭 Copilot 组织定向模型规则预览",
-      "summary": "自 2026-12-01 起，尚未使用组织定向模型规则的 Copilot Business 与 Enterprise 不能新开该预览。2027-01-12 GitHub 会迁移剩余规则到组织模型设置并移除功能。已使用企业团队模式预览的组织定向规则目前不生效；如需提前迁移，可核对企业及组织模型策略。各档月费未改。",
-      "category": "deprecation",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
-      "checkedAt": "2026-12-20",
-      "needsPricingFollowUp": false,
-      "evidenceUrls": [
-        "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
-      ]
-    },
-    {
-      "id": "2026-12-01-google-gemini4-argon-api-deprecation",
-      "date": "2026-12-01",
-      "title": "Gemini 4 Argon 退役，已有 API 请求转至 Carbon",
-      "summary": "Google 12 月 1 日公告，12 月 15 日起 Gemini 4 Argon 在 AI Studio 中不再可选。现行模型与退役文档确认，新项目不能调用 gemini-4-argon，已有项目请求自动转至 gemini-4-carbon 并以 Carbon 费率结算。接口和标准费率相同，复杂任务可能用更多思考 tokens；Gemini Developer API 之外的渠道需要单独核对。",
-      "category": "deprecation",
-      "vendor": "Google",
-      "source": "Google Gemini API 发行记录、模型及退役文档",
-      "url": "https://aistudio.google.com/docs/models/gemini-4-argon",
-      "evidenceUrls": [
-        "https://aistudio.google.com/docs/changelog",
-        "https://aistudio.google.com/docs/deprecations"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-20"
-    },
-    {
-      "id": "2026-11-30-grok-build-2-0-5",
-      "date": "2026-11-30",
-      "title": "Grok Build 2.0.5 合并终端与代理框架",
-      "summary": "11 月 30 日发布的 2.0.5 将终端界面与代理框架合成同一 CLI，可用 grok update --channel unified 或 cursor-agent update --channel grok 切换，并保留设置、MCP、技能、钩子和会话。/model 可使用第三方和开放权重模型，Anthropic、Google 与 OpenAI 是否可用取决于套餐，公告未列各档名单。12 月 1、2、3、5 日分别发布了 2.0.6、2.0.7、2.0.9、2.0.13。",
-      "category": "tool-update",
-      "vendor": "Grok",
-      "source": "Grok Build 官方更新日志",
-      "url": "https://grok.com/product/build/changelog",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-11-25-jetbrains-mellum21-instruct",
-      "date": "2026-11-25",
-      "title": "JetBrains 公告 Mellum2.1 Instruct 开放权重模型",
-      "summary": "JetBrains 官方博客的发布时间为 11 月 25 日，宣布 Mellum2.1-12B-A2.5B-Instruct（12B MoE、每 token 激活 2.5B），针对直接回答、日常修改及子 Agent。官方模型库 11 月 17 日已有权重提交；公告确认 Apache 2.0 权重、GGUF 与 MTP 配套可用。自托管需自备算力，JetBrains AI 各订阅档托管权益未公布。",
-      "category": "model-release",
-      "vendor": "JetBrains",
-      "source": "JetBrains 官方博客与模型库",
-      "url": "https://blog.jetbrains.com/ai/2026/11/mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents/",
-      "evidenceUrls": [
-        "https://blog.jetbrains.com/wp-json/wp/v2/posts?_fields=date%2Cdate_gmt%2Clink&slug=mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents",
-        "https://huggingface.co/api/models/JetBrains/Mellum2.1-12B-A2.5B-Instruct/commits/main"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-22"
     }
   ]
 }

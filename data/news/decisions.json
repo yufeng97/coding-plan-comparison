@@ -2,6 +2,216 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "baf6485ed3ba4f6806831569674bf2dc4d8433a7fb091e5238a7267b6eed5a89",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
+      "contentHash": "aa44b17d169c5d0f8cb99523623adc16bf93fcc119f023ee641871b3eeb16184",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "腾讯混元 12 月 24 日更新日志确认 Hy4.1 flash 和 WorkBuddy 电脑操作入口，官方仓库开放指令版与 INT4。通用 Token Plan 四档由独立模型表确认，模型 ID 为 hy4-flash，不据此改变计费。",
+      "curatedId": "2026-12-24-tencent-hy41-flash",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "62a4908f84b5b652329634456b4679d691fa79630d9f87dbaf1438224b0c758f",
+      "url": "https://www.oschina.net/news/504513/hunyuan-hy-4-1-flash",
+      "contentHash": "358e62d7d43e71f06d4fcc35ae1b4273a588fc40d50d81231fe0ccb9349a22eb",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "腾讯混元 12 月 24 日更新日志确认 Hy4.1 flash 和 WorkBuddy 电脑操作入口，官方仓库开放指令版与 INT4。通用 Token Plan 四档由独立模型表确认，模型 ID 为 hy4-flash，不据此改变计费。",
+      "curatedId": "2026-12-24-tencent-hy41-flash",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "276883495fb8ac466af4f9671f77f024b700631979061b1e280243660f173fe2",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1",
+      "contentHash": "42b23b2fb8535b8024511c2b8dfd3fbb01effe2c1f6c965b172946c2ae6a9cf9",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "Qwen Code 文档关联 QwenLM 官方仓库，v0.31.1 于 12 月 24 日正式发布。核对本地托管通道和 ACP 中的 MCP 事件，不推断订阅档位。",
+      "curatedId": "2026-12-24-qwen-code-0311"
+    },
+    {
+      "id": "cf480c31f40ebb2847beaf1b285ce3882c60f49ae3e3921ed78708ca00fb1a71",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "contentHash": "82335f9c264626fb8fbe1ef8cb7e7403e8224105b40a8c7d0cf143062d197651",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "Anthropic 的 Claude Code v2.1.358 为 12 月 24 日正式发行。仅调整 Windows Git Bash 自动模式下对未直接写出目标的删除操作的判断。",
+      "curatedId": "2026-12-24-claude-code-21358-windows"
+    },
+    {
+      "id": "a08c1a84e612370ec3c46a0628d66b65f76e9ed37d880263c767cf5a2ca476d3",
+      "url": "https://github.com/hibuka-labs/phimint/releases/tag/v0.18.0",
+      "contentHash": "6a8c66fa35487c8ce9242bb597100feb0f7a626baba418aac0e9c6a988678418",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "项目官网与 hibuka-labs/phimint 仓库相互链接。v0.18.0 的正式发行时间和同标签版本日志均为 12 月 24 日。无界面模式只跑一轮，不提供交互确认或恢复。",
+      "curatedId": "2026-12-24-phimint-0180-headless"
+    },
+    {
+      "id": "b3dbbcafeb82abdc81ac067f8f94f917f47ca87dea654fd28c95fcd7c07ddd85",
+      "url": "https://www.oschina.net/news/504527",
+      "contentHash": "7eae2b8de10e8cdd213413058088b901b124e107beaa5180540a1dae6328369b",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "项目官网与 hibuka-labs/phimint 仓库相互链接。v0.18.0 的正式发行时间和同标签版本日志均为 12 月 24 日。无界面模式只跑一轮，不提供交互确认或恢复。",
+      "curatedId": "2026-12-24-phimint-0180-headless"
+    },
+    {
+      "id": "004a6db78207b2c2374098e1477dbf0ed9a4b5f719a222566c1e2f4073e54c64",
+      "url": "https://github.com/govijr/Pikachu/releases/tag/v1.0.1",
+      "contentHash": "1c919dd638c41a88aa6a1ab532934e493a3ea7b3f70a1598963e75b99173d8da",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "核对 pikachu.sh 项目入口与 govijr/Pikachu 发行者。v1.0.1 正式发布时间为 12 月 24 日，内容为远程 Linux 临时会话。未沿用前一天的论坛时间或推断产品首发。",
+      "curatedId": "2026-12-24-pikachu-101-ssh"
+    },
+    {
+      "id": "3df54476682947443f8135e885b7230a9867ed0ce3fab8d942c8b630fa12ed50",
+      "url": "https://www.pikachu.sh/",
+      "contentHash": "19d7aa1d4f62b513256c833ac87d39484c52cb7f0739d4f0f519d16591bb2c81",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "核对 pikachu.sh 项目入口与 govijr/Pikachu 发行者。v1.0.1 正式发布时间为 12 月 24 日，内容为远程 Linux 临时会话。未沿用前一天的论坛时间或推断产品首发。",
+      "curatedId": "2026-12-24-pikachu-101-ssh"
+    },
+    {
+      "id": "badf939bc215b9e6e49274ad474a39fd1b2e50dfde2ef1ee052a2589807b3be4",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "contentHash": "9751e290678005f0439e4607dc1602b0197ed2aabd667941f310a476782930d4",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "12 月 23 日的正式退役说明已取代 11 月目标通知。Chat 移除 Sol，Work 移除 Sol、Terra，Codex 根据替代模型权限在旧会话发消息时切换。保留例外与 API 范围。",
+      "curatedId": "2026-12-23-openai-gpt56-retirement-codex"
+    },
+    {
+      "id": "cbb475468980c7658caf38d4153df87eda9e01fef1d78c6ea8627aabe75b7a17",
+      "url": "https://sspai.com/post/121384",
+      "contentHash": "9f5b22550abd2da956b0fbab1056748603250d6714fe1cf09c853b5e1e91ec81",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "12 月 23 日的正式退役说明已取代 11 月目标通知。Chat 移除 Sol，Work 移除 Sol、Terra，Codex 根据替代模型权限在旧会话发消息时切换。保留例外与 API 范围。",
+      "curatedId": "2026-12-23-openai-gpt56-retirement-codex"
+    },
+    {
+      "id": "d361fb6b71d8ca04a3a8221875f6544767c44fb2aac493cbc57f9950c15fbdff",
+      "url": "https://platform.qianwenai.com/docs/token-plan/team/team-management",
+      "contentHash": "aa0499a4616f78d3968500776a5728afb772ea5d4345f83f45c223bd71242f1f",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "千问更新日志明确 12 月 23 日两种 Token Plan 开放多密钥。个人账号或每个团队席位最多 1 主 4 副，共用对应 Credits。核对团队管理页与个人版说明。",
+      "curatedId": "2026-12-23-qianwen-token-plan-multiple-api-keys"
+    },
+    {
+      "id": "c530ccf1893932c2fbedac9b46a0d4f901a4378a2b857fe3e29a786adbda1aa3",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "contentHash": "dcc8637b308c206e539cf7579273b5fb89b9e14b4ebaf0bf3e349ecc87303c01",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "补入 12 月 11 日 GPT-6.3 Astra 独立功能公告中的持续推理入口与 Responses API 测试版，保留原始模型首发条目。未调整价格，费率另查。",
+      "curatedId": "2026-12-11-codex-gpt63-astra-persistent-reasoning",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "1e31bdf8b34f9bbd881608011b03434e7f4a7db279cb174b5b4c485377a94f2e",
+      "url": "https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/qwen-code",
+      "contentHash": "0d2f5402d987ca0ffeb1069266982650c275cca71b5beda11db7546c37830303",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "补核 12 月 9 日 Qwen Code CLI v0.29.8 正式发行记录，Web Shell 展示未解决讨论、草稿及合并状态，工作区可分别安装扩展版本。保留原始日期。",
+      "curatedId": "2026-12-09-qwen-code-0298-web-shell-pr"
+    },
+    {
+      "id": "0c05626481e0a11f5d846255b8ae626c81b5f657cbd30abe42a50a1c430530da",
+      "url": "https://news.ycombinator.com/item?id=51031247",
+      "contentHash": "c2e8da9f9f4a7d2024f2a10a1fc762795432a35f9f60d85e5cf2280be498a00c",
+      "status": "rejected",
+      "reviewedAt": "2026-12-25",
+      "reason": "讨论的是 Cedar 授权策略的设计方法，不是编程模型或编程助手版本发布。"
+    },
+    {
+      "id": "659af1779a992cd17c0e5748a56098c07b0113f09cf885d2dd08ce70d2657a02",
+      "url": "https://perf.voidzero.dev/",
+      "contentHash": "c066fccf465c26352025c47645cd6f528010d6412e9b401833dcb385b5849e9d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-25",
+      "reason": "JavaScript 工具升级提示词与操作示例，没有新编程产品发布。"
+    },
+    {
+      "id": "bf77c379c9cb8bc54264fdc24e4a039e9227d922b2f300a717e5066cef876a43",
+      "url": "https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb",
+      "contentHash": "01f8bafc912592053f1ad79610e447c504467d6b16b5e8d425449676687ee3f7",
+      "status": "rejected",
+      "reviewedAt": "2026-12-25",
+      "reason": "预算治理报道面向云端智能体的费用控制。未从报道推导 Kiro 或其他编程订阅有新限额。"
+    },
+    {
+      "id": "ce2bbf5018d9b595c1e95d2d1441c8dd0113eb5e25b4d8a8d815beeb1861fb0b",
+      "url": "https://quesma.com/blog/gguf-backdoor/",
+      "contentHash": "6cab4cb4a247ef9caac5f1c1634bd262db03bec02dd7968799f97ff4501dc090",
+      "status": "rejected",
+      "reviewedAt": "2026-12-25",
+      "reason": "本地推理的安全研究案例，未发布可选用的新编程模型或订阅。"
+    },
+    {
+      "id": "e5ac59218121b3cd2e8d69c1b20bb7f774233b149186d7eae5b42d11e396c45d",
+      "url": "https://www.oschina.net/doc/855",
+      "contentHash": "e8239dce0acec3596133e47e5f6c4a3f418f5d6a144ac579a6ead8b375656354",
+      "status": "rejected",
+      "reviewedAt": "2026-12-25",
+      "reason": "代码维护观点文章，未披露可核实的工具发行版本或权益变化。"
+    },
+    {
+      "id": "eda06f09dacaf840fd18b5eb97b290cdb23da4a356301083ede434abbd1427d3",
+      "url": "https://github.com/y-times-y/ytimesy",
+      "contentHash": "16eb4248081bcff5c95479f4c80e67cb526ed85776046c733f83d34e5ac7773f",
+      "status": "deferred",
+      "reviewedAt": "2026-12-25",
+      "reason": "已核对 y-times-y 维护的官方项目仓库，近期发布列表为部署标签。论坛展示日不能证明特定功能版或首发时间。"
+    },
+    {
+      "id": "5ecd4295d8b78aa9b430c9f9faa135dc51928fd40c0f4164e2489d5eafbd500b",
+      "url": "https://freebuff.com/plans",
+      "contentHash": "55ea698c57daed6ac1d9b5b7ee1baa9037b462fa9e4d4abc85de295b95e2f63e",
+      "status": "rejected",
+      "reviewedAt": "2026-12-25",
+      "reason": "Freebuff 的免费入口与付费档位仍分列。核对月度、全年和模型访问限制，页面未给出新的生效公告。"
+    },
+    {
+      "id": "ae7c41eff2d2785c7de49a82816f0acab7e397f0ef8deb89e365bc72e679e1ff",
+      "url": "https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp",
+      "contentHash": "c4d1d3fce5ed1ce133a5a2464542658723323905a35b4c12a972f12bca88dc9e",
+      "status": "rejected",
+      "reviewedAt": "2026-12-25",
+      "reason": "策略生成与验证工具的报道，没有可独立核实的编程模型发布或编程订阅权益变更。"
+    },
+    {
+      "id": "96e61c147873570476a138f97ad91ef74361a1a66b0e9825d538901168d54685",
+      "url": "https://registry.npmjs.org/@minimax-ai%2Fcode/0.8.8",
+      "contentHash": "cd4325e44c89f5b701db50e0fe6b424320c373600c70c0778386e8ee1019b154",
+      "status": "deferred",
+      "reviewedAt": "2026-12-25",
+      "reason": "官方 npm 记录证明 12 月 10 日有 CLI 与 ACP 0.8.8，现已到 0.9.2。缺少可归入 0.8.8 的独立功能变更说明，继续保留。"
+    },
+    {
+      "id": "31a854f537f36fc74eadd6cce58fb4c2a9dfc0736e4dc507beee10c674a7165f",
+      "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "contentHash": "fba1f64fe352761fa8726d892d40e7dbad47139a8d9c4ccd7411aee4840d7c20",
+      "status": "deferred",
+      "reviewedAt": "2026-12-25",
+      "reason": "双十二活动已过 12 月 21 日截止时间，当前个人版页面不能证明原活动仍能购买。存量权益和续费金额仍须分开核价。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "8caccbb0e606d3cb5b7e9eb39cd6663037018ef5f02987496dde11427cdeb173",
+      "url": "https://platform.minimax.io/docs/token-plan/intro.md",
+      "contentHash": "a55778d3fdb53990dfaff7a79d1cf059e71df6fc85e846f885082ba727bb2f36",
+      "status": "published",
+      "reviewedAt": "2026-12-25",
+      "reason": "重核 12 月 13 日原厂公告及国内外订阅文档。M Plan 接入 DeepSeek V4.1 Flash 已有精选，按既有事件登记，不能确定具体后端小版本。",
+      "curatedId": "2026-12-13-minimax-m-plan-deepseek-flash"
+    },
+    {
       "id": "66f598ada20c71a266de8847f680790ba291216093abb0c9f30a7b52c78887d0",
       "url": "https://www.kimi.com/code/docs/kimi-code-cli/changelog.html",
       "contentHash": "cdcc22d5e5b5756acba1288b6ade469ebe192b83c387dec55412f0c43fbd87f4",
@@ -667,7 +877,6 @@
       "status": "published",
       "reviewedAt": "2026-12-22",
       "reason": "官方博客 WordPress API date_gmt 2026-11-25T11:00:00，官方 HF 权重提交 11-17；公告宣布 Mellum2.1-12B-A2.5B-Instruct、Apache2、GGUF 与 MTP，明确区分早期权重提交、正式博客公告及 Thinking 变体，未推断订阅托管资格。",
-      "curatedId": "2026-11-25-jetbrains-mellum21-instruct",
       "needsPricingFollowUp": true
     },
     {
@@ -744,31 +953,30 @@
     {
       "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-      "contentHash": "61a6dcbe0b06c06b6279066f8c45ccbac1e14d073d342762f23e61ea8ef4a64f",
+      "contentHash": "44d2d596739f877f7e79cd57b41daa672524922ed1c446758b06c8dd68e81ceb",
       "status": "published",
-      "reviewedAt": "2026-12-24",
-      "reason": "方舟个人版概览仍标记 glm-5.3 即将下线，公告区分 12 月 22 日新用户停用和 1 月 5 日下线。沿用原退役动态，未扩大至 Flash。",
-      "curatedId": "2026-12-22-ark-personal-glm53-migration",
+      "reviewedAt": "2026-12-25",
+      "reason": "两份方舟个人版下线公告的 12 月 23 日表格均跨两行给出同一时限。Kimi K2.8 Preview 和 DeepSeek V4 Flash 新用户停止开用，2027 年 1 月 6 日 14 时停服。与 1 月 5 日 GLM-5.3 事件分开。 同页旧事件保留原精选。",
+      "curatedId": "2026-12-23-ark-personal-kimi-k28-deepseek-v4-flash-retirement",
       "needsPricingFollowUp": true
     },
     {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "542393200de7b2f9db4cdafe0d7214de707eb4a93fb0f8ce96f19a2bb576c939",
+      "contentHash": "b24c93d8d8bd590b7f99853261e11a3fdcc3dea3511ddd8417bbfcfe90bb28a6",
       "status": "deferred",
-      "reviewedAt": "2026-12-24",
-      "reason": "Step Plan 现售 Plus、Pro、Max 三档，季年付按月发放额度，Mini 和旧 Max 有存量规则。峰谷及历史例外须分开核对，未改价。",
+      "reviewedAt": "2026-12-25",
+      "reason": "阶跃现售 Plus、Pro、Max，季付年付一次支付、额度按月发。旧 Mini 与 Max 有存量例外，DeepSeek 月上限及高峰规则另列。未用页面变化作调整日期。",
       "needsPricingFollowUp": true
     },
     {
       "id": "b3ad20d0c3eec8b28172a9ef90dcf111be5e61a144bad707985ec5ee2d70dbad",
       "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
-      "contentHash": "ed84178403f1ca212d0e512fb5477157e4006e22d4e1cf47dd8a649a907f8941",
+      "contentHash": "99dcd7f17648594dc485add7e6ed6c59719768433d007b57fd7893acc3b0bd1d",
       "status": "published",
-      "reviewedAt": "2026-12-24",
-      "reason": "更新日志最新条目仍为 12 月 17 日 qwen4-35b-a3b 进入 Token Plan。与已收录事件一致，未将目录修订当作首发。",
-      "curatedId": "2026-12-17-qianwen-token-plan-qwen4-35b-a3b",
-      "needsPricingFollowUp": true
+      "reviewedAt": "2026-12-25",
+      "reason": "千问更新日志明确 12 月 23 日两种 Token Plan 开放多密钥。个人账号或每个团队席位最多 1 主 4 副，共用对应 Credits。核对团队管理页与个人版说明。 同页旧事件保留原精选。",
+      "curatedId": "2026-12-23-qianwen-token-plan-multiple-api-keys"
     },
     {
       "id": "327d78a30021d242749db3f7ba8d86fca7e6809a9c828aa74179236619480a50",
@@ -782,10 +990,10 @@
     {
       "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
       "url": "https://openai.com/index/retell-ai",
-      "contentHash": "c4eaeb4820908dcbe91fc73a70697ce2be48e5a827f3a6f2110b5b87ea241ebb",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
       "status": "rejected",
-      "reviewedAt": "2026-12-24",
-      "reason": "Retell AI 官方正文为 2026 年 10 月 27 日客户案例，RSS 标题和日期不同。两者均不支持模型首发。"
+      "reviewedAt": "2026-12-25",
+      "reason": "重新核实 OpenAI 官网仍为 10 月 27 日的 Retell 呼叫案例。页面回退与再抓取不构成模型首发。"
     },
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
@@ -902,7 +1110,6 @@
       "status": "published",
       "reviewedAt": "2026-12-20",
       "reason": "Google 官方 12-04-2026 发行记录确认持久隐式缓存能力；InfoQ 后续转述同一事件，媒体页面日期显示存在差异，按官方公告日收录。区分免费存储与翌年新的写入计费。",
-      "curatedId": "gemini-api-gemini4-durable-implicit-cache-20261204",
       "needsPricingFollowUp": true
     },
     {
@@ -912,7 +1119,6 @@
       "status": "published",
       "reviewedAt": "2026-12-20",
       "reason": "Google 官方 12-04-2026 发行记录确认持久隐式缓存能力；InfoQ 后续转述同一事件，媒体页面日期显示存在差异，按官方公告日收录。区分免费存储与翌年新的写入计费。",
-      "curatedId": "gemini-api-gemini4-durable-implicit-cache-20261204",
       "needsPricingFollowUp": true
     },
     {
@@ -922,7 +1128,6 @@
       "status": "published",
       "reviewedAt": "2026-12-20",
       "reason": "12-01-2026 官方发行记录给出公告日及 12-15 迁移日；今读模型卡与官方退役表，新项目不能调用、旧项目路由 Carbon。区分 Gemini Developer API 和其他独立渠道，不据此改任何套餐。",
-      "curatedId": "2026-12-01-google-gemini4-argon-api-deprecation",
       "needsPricingFollowUp": true
     },
     {
@@ -1042,8 +1247,7 @@
       "contentHash": "1a2c20471dcd3cd11f4aeecd26464048d9eab611dc203b0fa8525360bf7583f2",
       "status": "published",
       "reviewedAt": "2026-12-20",
-      "reason": "重读 12 月 1 日官网原始公告，企业团队模式预览下定向模型规则已失效是实际约束；补入原事件，保持 2027-01-12 迁移日与原公告日期。",
-      "curatedId": "2026-12-01-copilot-org-model-rules"
+      "reason": "重读 12 月 1 日官网原始公告，企业团队模式预览下定向模型规则已失效是实际约束；补入原事件，保持 2027-01-12 迁移日与原公告日期。"
     },
     {
       "id": "facdb5cbef6fd24cc0fb273e23e0fe279c21c38185c671aeefb3a2fc52f99df6",
@@ -1360,19 +1564,19 @@
     {
       "id": "6a814e8212e2637904abe7f959967d16697ce09fdbb80fea955d3671946cd669",
       "url": "https://antigravity.google/docs/plans/",
-      "contentHash": "12d49ae1465740f1cfe9e2b072d20986657f13005cebf9efced1e57c6921dd77",
+      "contentHash": "1db1f0c003f61d9461a1229bc771f9adcbb5fca847ab954b62b3f41803fa6916",
       "status": "deferred",
-      "reviewedAt": "2026-12-24",
-      "reason": "个人 Antigravity 的高档额度按五小时刷新并有周上限，另有可选 AI credits。Workspace 权益须独立核验，页面变化缺少独立公告日。",
+      "reviewedAt": "2026-12-25",
+      "reason": "Antigravity 个人版说明区分五小时刷新、周上限和附加 AI credits。组织方案另有条款。无新的独立公告日期，重留待查。",
       "needsPricingFollowUp": true
     },
     {
       "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
       "url": "https://opencode.ai/docs/console/go/",
-      "contentHash": "46bc3968af8b2e917500ddb1ab765f2fdd8c12d89fa0b1d8dd8f2f368f1daac5",
+      "contentHash": "2c81a6dd22ff4b2b5a7f85f3231dcac46cc85a491994a11fed4b352017f0c5c7",
       "status": "deferred",
-      "reviewedAt": "2026-12-23",
-      "reason": "官方隐私表已列 Kimi K3.2 Flash。核对 Go 模型目录的三个档位，Jev 1.16 模型折扣仍截至 12 月 31 日，不把隐私表本身用作额度证明。",
+      "reviewedAt": "2026-12-25",
+      "reason": "Go 目录列 hy4-flash，隐私表列 Hy4.1 flash。Console 另有 hy4-flash-free，不能据此确认每个付费档位。首用起五小时窗口、周一 UTC 重置与账月分开。",
       "needsPricingFollowUp": true
     },
     {
@@ -1577,7 +1781,6 @@
       "reviewedAt": "2026-12-19",
       "reason": "官方 12 月 1 日新闻明确 Step 5 正式发布及首次正式开放，HungerG 是此前匿名测试代号，国内和海外 API 链接分别列出。补齐已 accepted 的历史待发布条目，不按今日日期开稿。",
       "contentHash": "59afb405e257dd6b72a927c00568ef29f6f33ccd355e4bca71e4d6e78c2cbff0",
-      "curatedId": "2026-12-01-stepfun-step-5-ga",
       "needsPricingFollowUp": true
     },
     {
@@ -1771,7 +1974,6 @@
       "reviewedAt": "2026-12-17",
       "reason": "AWS 模型卡与 What's New 同日证实 12 月 1 日首发。模型卡列美国地理范围与全球跨区域，What's New 明确中国区域未开放。12 月 16 日媒体报道仅为发现线索，各托管路由价继续核对。",
       "contentHash": "3bf7adfa46643233f228b90b14ef1ececc76005c2a2d69551c95593fc8fa8603",
-      "curatedId": "2026-12-01-amazon-ergo-1-0",
       "needsPricingFollowUp": true
     },
     {
@@ -1960,7 +2162,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
-      "curatedId": "2026-12-03-copilot-s2s-auth-ga",
       "needsPricingFollowUp": true
     },
     {
@@ -1978,7 +2179,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
-      "curatedId": "2026-12-03-copilot-connectors-preview",
       "needsPricingFollowUp": true
     },
     {
@@ -2028,7 +2228,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "11 月 23 日固定链接仍写 GLM Coding Plan 的 V2、V3 与 Team 在 AutoClaw 使用 GLM-5.4 获得 1.5 倍用量。同日事件的规范链接已于 12 月 3 日改写，两处口径一并留给巡检。",
-      "curatedId": "2026-11-23-glm-5-4-autoclaw-quota",
       "needsPricingFollowUp": true
     },
     {
@@ -2811,7 +3010,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "同一链接正文已改为 12 月 3 日。周额度套餐相对 GLM-5.3 为 1.5 倍，与 11 月 23 日 V2、V3、Team 的写法不同，交巡检复核。",
-      "curatedId": "2026-11-23-glm-5-4-autoclaw-quota",
       "needsPricingFollowUp": true
     },
     {
@@ -3992,11 +4190,11 @@
     {
       "id": "3930e8dede7666d8dfd2401ec911be592af0768e8e3e347c71feb4d2048e3041",
       "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-      "contentHash": "6025212b58517808258724b67c922898c5d2dc3f9cc01ad2042a1cc39df56c75",
+      "contentHash": "ec2f8415a26c957fdc0bf17485780a5ee1f15ab55af5a7a6864c835e54ba9325",
       "status": "published",
-      "reviewedAt": "2026-12-21",
-      "reason": "12 月 18 日 ChatGPT 官方发行记录明确未来支持截止 2027-01-15，专项官方支持页验证 Intel Mac 上 ChatGPT desktop、Codex CLI/exec、IDE extension 均在范围，现有安装不会禁用。持续更新帮助页旧 11 月 Sol 事件保留原历史审核。",
-      "curatedId": "2026-12-18-openai-intel-mac-end-support"
+      "reviewedAt": "2026-12-25",
+      "reason": "12 月 23 日 ChatGPT 官方发行说明明确 Codex 和 Work 开始提供声音生成，网页与桌面逐步开放。API 暂不提供，不推断各档具体用量。 同页旧事件保留原精选。",
+      "curatedId": "2026-12-23-codex-work-sound-generation"
     },
     {
       "id": "f89f49091010dcd844f4c3e1150d5efe6b2597a090122df23aeeadaddb6d86a8",
@@ -4025,7 +4223,6 @@
       "status": "published",
       "reviewedAt": "2026-12-21",
       "reason": "官方 12 月 2 日发布及发行记录明确 SubQ Savant 1.4 公共预览（此前 11 月 11 日为更早的受限阶段），API ID 可直接调用，Vercel 官方同日发布网关入口。400 万上下文，有编程使用指引。",
-      "curatedId": "2026-12-02-subq-savant-14-public-preview",
       "needsPricingFollowUp": true
     },
     {
