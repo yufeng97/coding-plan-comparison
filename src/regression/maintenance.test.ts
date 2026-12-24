@@ -178,10 +178,22 @@ test("用途只列同类协议，HLE 与 OSWorld 默认当前配置", async () =
 
 test("评测套餐映射保留精确版本，不把 Flash 或按量入口当作包含模型订阅", async () => {
   const page = await openPage(), app = page.runtime;
-  assert.equal(app.publicModelPlans("glm-5.3").some((p: Plan) => ["plan-0174", "plan-0175", "plan-0176", "plan-0177", "plan-0039"].includes(p.id)), false);
-  assert.equal(app.publicModelPlans("glm-5.3-flash").some((p: Plan) => p.id === "plan-0174"), true);
-  app.PLANS.find((p: Plan) => p.id === "plan-0174")!.models = "GLM-5.3 Flash";
-  assert.equal(app.publicModelPlans("glm-5.3").some((p: Plan) => p.id === "plan-0174"), false);
+  const tiers = ["plan-0174", "plan-0175", "plan-0176", "plan-0177"];
+  const lite = app.PLANS.find((p: Plan) => p.id === tiers[0])!;
+  const metered = app.PLANS.find((p: Plan) => p.id === "plan-0039")!;
+  const matches = (model: string) => app.publicModelPlans(model)
+    .map((p: Plan) => p.id).filter((id: string) => tiers.includes(id) || id === metered.id).sort();
+  // 固定模型清单，沿用四档继承关系及按量入口的实际资格。
+  metered.models = "GLM-5.3、GLM-5.3-Flash";
+  lite.modelIncludes = [];
+  for (const flash of ["GLM-5.3-Flash", "GLM-5.3 Flash"]) {
+    lite.models = flash;
+    assert.deepEqual(matches("glm-5.3"), []);
+    assert.deepEqual(matches("glm-5.3-flash"), tiers);
+  }
+  lite.models = "GLM-5.3、GLM-5.3-Flash";
+  assert.deepEqual(matches("glm-5.3"), tiers);
+  assert.deepEqual(matches("glm-5.3-flash"), tiers);
   assert.equal(app.publicCostText(0.004), "小于 $0.01");
   assert.equal(app.publicCostText(0), "$0");
   page.healthy();
