@@ -554,6 +554,46 @@
       "reviewOn": "2026-12-25",
       "source": "https://docs.z.ai/devpack/notice/usage-revision.md",
       "note": "历史套餐规则仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，V2 老用户是否延期仍待确认。"
+    },
+    {
+      "id": "ark-coding-kimi28-deepseek-v4-flash-20270106",
+      "title": "复核方舟 Coding Plan 个人版 Kimi K2.8 Preview 与 DeepSeek V4 Flash 下线",
+      "vendor": "火山引擎方舟（字节）",
+      "planIds": [
+        "plan-0210",
+        "plan-0211"
+      ],
+      "reviewOn": "2027-01-07",
+      "source": "https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-deprecation",
+      "note": "按公告，kimi-k2.8-preview 和 deepseek-v4-flash 于北京时间 1 月 6 日 14 时停止服务。复查实际入口和原有调用，建议分别迁至 kimi-k3.1-pro 和 deepseek-v4.1-flash。"
+    },
+    {
+      "id": "ark-agent-kimi28-deepseek-v4-flash-20270106",
+      "title": "复核方舟 Agent Plan 个人版 Kimi K2.8 Preview 与 DeepSeek V4 Flash 下线",
+      "vendor": "火山引擎方舟（字节）",
+      "planIds": [
+        "plan-0212",
+        "plan-0255",
+        "plan-0256",
+        "plan-0257"
+      ],
+      "reviewOn": "2027-01-07",
+      "source": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement",
+      "note": "按公告，kimi-k2.8-preview 和 deepseek-v4-flash 于北京时间 1 月 6 日 14 时停止服务。复查实际入口和原有调用，建议分别迁至 kimi-k3.1-pro 和 deepseek-v4.1-flash。"
+    },
+    {
+      "id": "tokenhub-kimi-k27-code-20270107",
+      "title": "复核腾讯云通用 Token Plan 的 Kimi K2.7 Code 下线",
+      "vendor": "腾讯云 TokenHub",
+      "planIds": [
+        "plan-0174",
+        "plan-0175",
+        "plan-0176",
+        "plan-0177"
+      ],
+      "reviewOn": "2027-01-08",
+      "source": "https://cloud.tencent.com/document/product/1823/130060",
+      "note": "通用 Token Plan 的模型表标明 kimi-k2.7-code 将于 1 月 7 日下线，未公布具体时刻。复查四档实际可用模型及原有调用。"
     }
   ]
 }
