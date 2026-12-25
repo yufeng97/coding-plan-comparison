@@ -615,7 +615,7 @@
       "id": "2026-12-17-gitlab-19-7-review",
       "date": "2026-12-17",
       "title": "GitLab 19.7 开放 Standard 代码审查测试，支持限制每人每日用量",
-      "summary": "Standard 代码审查进入 Beta，测试期间按用量计费，默认仍为 Lite。GitLab.com、Self-Managed 和 Dedicated 的 Premium 与 Ultimate 用户，以及拥有 GitLab Credits 的 GitLab.com 免费用户，可启用测试功能后使用 Standard。自托管版和 Dedicated 需 19.7 或更高版本。检查智能体技能风险的 Skill Analyzer 仅向 GitLab.com 和 Self-Managed 的 Ultimate 用户开放早期体验。GitLab.com 的 Premium 和 Ultimate 用户还可设置每人每日点数上限。",
+      "summary": "Standard 代码审查进入 Beta，测试期间按用量计费，默认仍为 Lite。GitLab.com、Self-Managed 和 Dedicated 的 Premium 与 Ultimate 用户，以及拥有 GitLab Credits 的 GitLab.com 免费用户，可启用测试功能后使用 Standard。自托管版和 Dedicated 需 19.7 或更高版本。GitLab.com 的 Premium 和 Ultimate 用户还可设置每人每日点数上限。",
       "category": "tool-update",
       "vendor": "GitLab",
       "source": "GitLab 19.7 发布公告",
