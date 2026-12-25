@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.68;
 const RATE_INR_CNY = 6.6791 / 92.89;
 
 const META = {
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-24",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=CNY,INR",
@@ -608,21 +608,21 @@ const PLANS = [
     quota: "2,000 credits/5 小时，10,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 72–146 百万 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "Claude Code、Cline、OpenCode、Goose（Anthropic 兼容端点）；Pi（使用订阅 Key）",
-    note: "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
+    note: "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://z.ai/subscribe" },
   { id: "plan-0032", vendor: "Z.ai", plan: "GLM Coding V3 Pro", cat: "official", region: "intl", priceM: 80, priceY: 56, annualTotal: 672, cur: "USD", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "12,000 credits/5 小时，60,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 440–870 百万 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "Claude Code、Cline、OpenCode、Goose；Pi（使用订阅 Key）",
-    note: "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
+    note: "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://z.ai/subscribe" },
   { id: "plan-0033", vendor: "Z.ai", plan: "GLM Coding V3 Max", cat: "official", region: "intl", priceM: 168, priceY: 117.6, annualTotal: 1411.2, cur: "USD", seat: false,
     windowPeriod: "5h", quotaSharing: "shared",
     quota: "28,000 credits/5 小时，140,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 1,014–2,028 百万 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "Claude Code、Cline、OpenCode、Goose；Pi（使用订阅 Key）",
-    note: "当前月付 $168，季付 $403.2，年付 $1411.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
+    note: "当前月付 $168，季付 $403.2，年付 $1411.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。",
     url: "https://z.ai/subscribe" },
 
   /* ---- Z.ai V1/V2（历史版本） ---- */
@@ -930,34 +930,34 @@ const PLANS = [
     url: "https://kiro.dev/pricing" },
   { id: "plan-0075", vendor: "AWS Kiro", plan: "Pro", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
     quota: "1,000 credits/月",
-    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.6（实验性，仅美国区）、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
     tools: "Kiro IDE、CLI、Web、iOS 与 Android、Crew，以及 ACP IDE 和软件开发自动化。经 OpenClaw 等第三方 harness 把请求转到 Kiro 原生界面之外不被允许。Kiro Web 使用同一套 credits，不另收费。",
-    note: "首次从 Free 升级到 Pro 时，当月剩余时间免费，并赠送 500 个有效期 12 个月的试用 credits。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
+    note: "首次从 Free 升级到 Pro 时，当月剩余时间免费，并赠送 500 个有效期 12 个月的试用 credits。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。",
     url: "https://kiro.dev/pricing" },
   { id: "plan-0076", fieldRefs: {"models":"plan-0075","tools":"plan-0075"}, vendor: "AWS Kiro", plan: "Pro+", cat: "tool", region: "intl", priceM: 40, priceY: null, cur: "USD", seat: false,
     quota: "2,000 credits/月",
-    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.6（实验性，仅美国区）、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
     tools: "同 Pro 档",
-    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
+    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。",
     url: "https://kiro.dev/pricing" },
   { id: "plan-0077", fieldRefs: {"models":"plan-0075","tools":"plan-0075"}, vendor: "AWS Kiro", plan: "Pro Max", cat: "tool", region: "intl", priceM: 100, priceY: null, cur: "USD", seat: false,
     quota: "5,000 credits/月",
-    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.6（实验性，仅美国区）、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
     tools: "同 Pro 档",
-    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
+    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。",
     url: "https://kiro.dev/pricing" },
   { id: "plan-0078", fieldRefs: {"models":"plan-0075","tools":"plan-0075"}, vendor: "AWS Kiro", plan: "Power", cat: "tool", region: "intl", priceM: 200, priceY: null, cur: "USD", seat: false,
     quota: "10,000 credits/月",
-    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.6（实验性，仅美国区）、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
     tools: "同 Pro 档",
-    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
+    note: "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。",
     url: "https://kiro.dev/pricing" },
   { id: "plan-0241", vendor: "AWS Kiro", plan: "Teams（Credit pooling）", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
     codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included", windowPeriod: "month", quotaSharing: "shared",
     quota: "至少 2 席；每席每月 500 credits 汇入团队共享池，加购 $0.04/credit。",
-    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+    models: "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.6（实验性，仅美国区企业配置）、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
     tools: "Kiro IDE、CLI、Web、移动应用与 Crew；管理员分配共享池席位。经 OpenClaw 等第三方 harness 把请求转到 Kiro 原生界面之外不被允许。",
-    note: "每个共享池至少有两个席位。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。",
+    note: "每个共享池至少有两个席位。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 AWS GovCloud（US）不支持共享池。Kiro Enterprise 使用美国东部（弗吉尼亚北部）配置时，可在 IDE、CLI、Crew 和 Web 中试用 Claude Sonnet 5.6。欧盟区配置不可用，推理仅在美国区进行。已启用模型访问管理的组织需由管理员将其加入允许列表。",
     url: "https://kiro.dev/pricing/" },
   { id: "plan-0079", vendor: "Factory (Droid)", plan: "Droid Pro", cat: "tool", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: false,
     windowPeriod: "5h",
@@ -1578,7 +1578,7 @@ const PLANS = [
     quota: "2,000 credits/5 小时，10,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 0.72～1.46 亿 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "Claude Code、Codex、ZCode、Kilo Code、OpenCode、Roo Code、Cline、TRAE、Cursor 等 20+ 工具；Pi（使用订阅 Key）",
-    note: "连续包月/包季 8 折约 ¥94.4/月；连续包年 7 折 ¥82.6/月（2026-10-01 购买页在售）；工作日 14:00–18:00 高峰，非高峰积分 5 折；双节活动与夜间畅用已于 10-07 结束；老用户可按旧价 ¥49/月续费 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+    note: "连续包月/包季 8 折约 ¥94.4/月；连续包年 7 折 ¥82.6/月（2026-10-01 购买页在售）；工作日 14:00–18:00 高峰，非高峰积分 5 折；双节活动与夜间畅用已于 10-07 结束；老用户可按旧价 ¥49/月续费。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。",
     url: "https://docs.bigmodel.cn/cn/coding-plan/overview.md" },
   { id: "plan-0158", fieldRefs: {"tools":"plan-0157"}, vendor: "智谱 BigModel", plan: "GLM Coding V3 Pro", cat: "official", region: "cn", priceM: 538, priceY: 376.6, cur: "CNY", seat: false,
     autoRenewMonthly: 430.4,
@@ -1586,7 +1586,7 @@ const PLANS = [
     quota: "12,000 credits/5 小时，60,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 4.4～8.70 亿 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "同 Lite 档",
-    note: "连续包月/包季 8 折约 ¥430.4/月；连续包年 7 折 ¥376.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 V2 价 ¥149/月续费 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+    note: "连续包月/包季 8 折约 ¥430.4/月；连续包年 7 折 ¥376.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 V2 价 ¥149/月续费。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。",
     url: "https://docs.bigmodel.cn/cn/coding-plan/overview.md" },
   { id: "plan-0159", fieldRefs: {"tools":"plan-0157"}, vendor: "智谱 BigModel", plan: "GLM Coding V3 Max", cat: "official", region: "cn", priceM: 1078, priceY: 754.6, cur: "CNY", seat: false,
     autoRenewMonthly: 862.4,
@@ -1594,7 +1594,7 @@ const PLANS = [
     quota: "28,000 credits/5 小时，140,000 credits/周。95% 缓存命中时，GLM-5.4 官方估算每周 10.14～20.28 亿 tokens。",
     models: "GLM-5.4、GLM-5.3、GLM-5.3-Flash。",
     tools: "同 Lite 档",
-    note: "连续包月/包季 8 折约 ¥862.4/月；连续包年 7 折 ¥754.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 ¥469/月续费；官方称较按量 API 最高省 92% 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。",
+    note: "连续包月/包季 8 折约 ¥862.4/月；连续包年 7 折 ¥754.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 ¥469/月续费；官方称较按量 API 最高省 92%。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。",
     url: "https://docs.bigmodel.cn/cn/coding-plan/overview.md" },
   { id: "plan-0160", vendor: "智谱 BigModel", plan: "GLM Coding Plan 团队标准版", cat: "team", region: "cn", priceM: 598, priceY: 538.2, cur: "CNY", seat: true,
     windowPeriod: "5h", quotaSharing: "shared",
@@ -6079,6 +6079,41 @@ const PRICE_CHECKS = {
       "url": "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview",
       "evidence": "团队版订阅与权益表列出标准席位、高级席位与尊享席位，密钥规则按席位适用。",
       "checkedAt": "2026-12-25"
+    },
+    "kiro-model-access-20261226": {
+      "url": "https://kiro.dev/docs/models/",
+      "evidence": "模型对照表的 Claude Sonnet 5.6 行在 Pro、Pro+、Pro Max 和 Power 四列打勾，Free 留空。区域为 US，状态为 Experimental，EU 未开放。",
+      "checkedAt": "2026-12-26"
+    },
+    "kiro-sonnet-56-20261224": {
+      "url": "https://kiro.dev/changelog/models/sonnet-5-6/",
+      "evidence": "Kiro 12 月 24 日在 IDE、CLI、Crew、Web 提供 Claude Sonnet 5.6 实验性支持。个人档列出 Pro、Pro+、Pro Max、Power。Enterprise 另有区域限制。",
+      "checkedAt": "2026-12-26"
+    },
+    "kiro-enterprise-model-profiles-20261226": {
+      "url": "https://kiro.dev/docs/models/available-models/",
+      "evidence": "Claude Sonnet 5.6 在 Kiro Enterprise 的美国区配置中处于实验阶段。欧盟区配置不可用，推理仅在美国境内进行。启用模型访问管理时须由管理员将其加入允许列表。",
+      "checkedAt": "2026-12-26"
+    },
+    "kiro-enterprise-pool-20261226": {
+      "url": "https://kiro.dev/pricing/",
+      "evidence": "Kiro 定价说明将团队和企业共享点数的方案列为 Credit pooling，明确新企业客户只提供此方案。",
+      "checkedAt": "2026-12-26"
+    },
+    "glm-v3-cn-end-20261226": {
+      "url": "https://docs.bigmodel.cn/cn/coding-plan/overview.md",
+      "evidence": "智谱个人版套餐概览中的 Lite、Pro、Max 用量说明列明，GLM-5.3-Flash 限时优惠持续至 2027 年 1 月 31 日。",
+      "checkedAt": "2026-12-26"
+    },
+    "glm-v3-global-end-20261226": {
+      "url": "https://docs.z.ai/devpack/overview.md",
+      "evidence": "Z.ai 个人版套餐概览中的 Lite、Pro、Max 用量说明列明，GLM-5.3-Flash 限时优惠持续至 2027 年 1 月 31 日。",
+      "checkedAt": "2026-12-26"
+    },
+    "kiro-pool-restriction-20261226": {
+      "url": "https://kiro.dev/docs/enterprise/credit-pooling/",
+      "evidence": "共享池由组织成员共用，管理员可设置限额。AWS GovCloud（US）的 Kiro 配置不支持共享池。",
+      "checkedAt": "2026-12-26"
     }
   },
   "rows": {
