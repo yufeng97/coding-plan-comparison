@@ -2,6 +2,136 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "7a40b525240bcaf7b4c9aeaf3b6563cb2c892d7151e9cfe199c6ffdbfe3fc3af",
+      "url": "https://kiro.dev/changelog/models/sonnet-5-6/",
+      "contentHash": "57c04d24629440d3b4e6670b4371090a9fb5ba257b643d1b545769abfe5768ff",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "官方 12 月 24 日在 Kiro 实验性接入 Claude Sonnet 5.6。按模型对照表限定美国区四档，Enterprise 另有区域要求。区别于 12 月 21 日首发。",
+      "curatedId": "2026-12-24-kiro-claude-sonnet-5-6",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "b0a7e3e41e9b89bdb680f2453b75539d2a64aef98081673f2986dc663039d114",
+      "url": "https://kiro.dev/changelog/crew/0-17/",
+      "contentHash": "4055e3ba00d45a9496ac11f71cc8b9c3d57234518e5ff49c8b5313da5ae186c8",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "12 月 24 日 Crew 0.17.0 的独立登录与审批默认项关系到定时任务是否执行，关联用于入口核查，未推断套餐权益。",
+      "curatedId": "2026-12-24-kiro-crew-0-17-0"
+    },
+    {
+      "id": "9e2b77cc67b95ab3652b718c20e1c96b4d6294ae1dc1a475e83f3b328809a1bb",
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "contentHash": "5732dbbec18ca65b4147bfb850c88c28fd2209ff6bb8999c2291a1478e4d5687",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "GitHub 12 月 24 日公告明确 JetBrains 插件 cron 和停止任务仍为预览，辅助审批已正式可用。关联仅供核查，不表示全档开放。",
+      "curatedId": "2026-12-24-github-copilot-jetbrains-cron"
+    },
+    {
+      "id": "a6a1abfafd3cccdfbf8574ca875a748e7cbb8b23a251ab01711cc3efffcf713a",
+      "url": "https://kiro.dev/changelog/ide/1-7-76/",
+      "contentHash": "a0cba8196826bf557b393005d793e1137271fadc142d3e8605d1d9ca2166b3a4",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "12 月 22 日 IDE 1.7.76 发布，压缩阈值在新建、重新打开会话时生效，不改变现有套餐证据。",
+      "curatedId": "2026-12-22-kiro-ide-1-7-76"
+    },
+    {
+      "id": "9fd3653cce6708404b3b4ac4d4057898e209df2cf5a7815b570553e59268a8f1",
+      "url": "https://kiro.dev/changelog/cli/3-13/",
+      "contentHash": "a6bea923a3545eee7a2c83690cb49e8fa55930ae85f7880111d9cab62c390c60",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "12 月 18 日 CLI 3.13.0 修改 Approve for me 触发规则，另有远程终端改进，无新模型或套餐推断。",
+      "curatedId": "2026-12-18-kiro-cli-3-13-0"
+    },
+    {
+      "id": "5f80e0e0f061445659c8e6577b5f810dc29ef96d04b97928b0e3d48780f68cb4",
+      "url": "https://about.gitlab.com/press/releases/2026-12-17-gitlab-19-helps-teams-reduce-risk-as-agents-work-across-every-step-of-software-delivery/",
+      "contentHash": "51940c3da8104f426bf1da3b08463ef4ab493d92e641851676d86845194ba4a9",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "GitLab 官方 12 月 17 日发布 19.7，Standard 代码审查为 Beta，GitLab.com 的 Premium 和 Ultimate 可设每日上限。与 19.6 分离，未匹配本地套餐。",
+      "curatedId": "2026-12-17-gitlab-19-7-review",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2459a7e3bdb83b1e841ff53bfc99b24dd27dd9d1b07e11e663dd1e3f38463d1a",
+      "url": "https://github.com/vivekrajanna/talktrace",
+      "contentHash": "b1f47da0c6466ee7a4d7d1dc05f78e4a1b7cdde290021a06ad974fe0371d87ed",
+      "status": "rejected",
+      "reviewedAt": "2026-12-26",
+      "reason": "已核对项目维护者 vivekrajanna 的 12 月 25 日 v0.1.0 正式发布。自托管语音和 DOM 反馈 SDK 可复制修复提示词，未改变主流编程智能体、模型或套餐可用性。"
+    },
+    {
+      "id": "a053a75b4d8b68c0e0d3c00f069649def443fe3170337c7c353dd6d10b4446dc",
+      "url": "https://github.com/ohmywired/omw",
+      "contentHash": "785bcda4ce23ee703748a271017515a73b6517dcc95e8a4240187f42a411d046",
+      "status": "deferred",
+      "reviewedAt": "2026-12-26",
+      "reason": "项目官网与 ohmywired/omw 仓库相互指向。可在本机传递智能体消息，尚未查到有明确日期和版本的发行说明。保留线索，不采用社区帖日期。"
+    },
+    {
+      "id": "32dc50744ac883fd75cba4273952357f135b598ce748a45f87fa7da4add56e17",
+      "url": "https://www.oschina.net/news/504553",
+      "contentHash": "b0752940e3b1451ac890afc5006df3480c23338b79bbbbfeab0be5f1ab5b8438",
+      "status": "rejected",
+      "reviewedAt": "2026-12-26",
+      "reason": "Go 语言文档翻译，未涉及编程模型、智能体发布或订阅。"
+    },
+    {
+      "id": "7589ba9e62d6410b64aeb3eb73930a73984683b18678f11fff9851443d598180",
+      "url": "https://www.oschina.net/news/504547",
+      "contentHash": "a883ea73bf84ffa50914dcb979353460c1bfc6e9d902d120abd492f52bc18879",
+      "status": "rejected",
+      "reviewedAt": "2026-12-26",
+      "reason": "ApiGo 5.6.3 为 API 发布平台更新，未提供编程模型或主流编程智能体可用性变更证据。"
+    },
+    {
+      "id": "99fd0de3b8465f43507ac49a26a38fc4be7b817bd79a4b9f8a4b66f0673e9a1c",
+      "url": "https://www.infoq.cn/article/wJWQwf2hpa4oftfEF7Pd",
+      "contentHash": "0d89fa4d1b29aa465f5aabd055bc8955b5c263eec69b21fafdb6e5098e4f1098",
+      "status": "rejected",
+      "reviewedAt": "2026-12-26",
+      "reason": "Azure Repos 接入 Copilot 桌面客户端预览见微软 11 月 17 日公告。本次为复述与来宾反馈，未证实 12 月新增开放。"
+    },
+    {
+      "id": "9a59519ca3f4a4f1ff1e1e78b8616b62eef70e791ef9f998acfaf0558f7bad56",
+      "url": "https://www.infoq.cn/article/titrNZLFJDES6FWC4VKj",
+      "contentHash": "6384ff26011007967d9df8b6b370dbef6f1caef805fc0a6c4c48437b200cee8c",
+      "status": "rejected",
+      "reviewedAt": "2026-12-26",
+      "reason": "GitLab 19.6 已于 11 月 19 日发布，12 月报道没有引入新版本。12 月 17 日发布的 19.7 使用独立官方来源。"
+    },
+    {
+      "id": "592f923e56cdc7be795a5f1be09903b4d5cc2130da873005e9e85e958b128f0b",
+      "url": "https://sspai.com/post/121513",
+      "contentHash": "a93b9d5c966eda3a3f03b6052c72a2d5e78330c930cbfbed186c8fc4b9dedfc3",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "腾讯官方更新日志及模型仓库已证实 12 月 24 日 Hy4.1 flash。关联已有精选，媒体日期不作首发日。",
+      "curatedId": "2026-12-24-tencent-hy41-flash",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "f51ee529c6a31b969e45a3979c62cacc501445664eb6813298262254887dd4f0",
+      "url": "https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO",
+      "contentHash": "f145c4f2f5b8ce48c1f3a35782e1c6c62a002eb86917ab369e9f989a4f1d5767",
+      "status": "rejected",
+      "reviewedAt": "2026-12-26",
+      "reason": "开发工作流访谈，不含独立的 Claude Code 版本发布或定价公告。"
+    },
+    {
+      "id": "f77fbd81b1c683950b8836978efd3faed179aaed006fc1306500e42cc450ff20",
+      "url": "https://www.oschina.net/news/504555",
+      "contentHash": "3ca07510b82a37a3fd23cbc1e19d9353751e010daa8b5657b14091d2e2342225",
+      "status": "rejected",
+      "reviewedAt": "2026-12-26",
+      "reason": "安全案例报道，未给出相关编程工具新版本、模型或订阅调整。"
+    },
+    {
       "id": "baf6485ed3ba4f6806831569674bf2dc4d8433a7fb091e5238a7267b6eed5a89",
       "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
       "contentHash": "aa44b17d169c5d0f8cb99523623adc16bf93fcc119f023ee641871b3eeb16184",
@@ -857,7 +987,6 @@
       "status": "published",
       "reviewedAt": "2026-12-22",
       "reason": "停运通知注明 12-04 生效并停止付费订阅与托管接口，官网现确认已关闭及年底删除数据。选择官方实际停运日，独立保留 Apache2 自托管；三个旧套餐须退役，企业合同及退款另核。",
-      "curatedId": "2026-12-04-humanlayer-hosted-shutdown",
       "needsPricingFollowUp": true
     },
     {
@@ -867,7 +996,6 @@
       "status": "published",
       "reviewedAt": "2026-12-22",
       "reason": "停运通知注明 12-04 生效并停止付费订阅与托管接口，官网现确认已关闭及年底删除数据。选择官方实际停运日，独立保留 Apache2 自托管；三个旧套餐须退役，企业合同及退款另核。",
-      "curatedId": "2026-12-04-humanlayer-hosted-shutdown",
       "needsPricingFollowUp": true
     },
     {
@@ -953,38 +1081,38 @@
     {
       "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-      "contentHash": "44d2d596739f877f7e79cd57b41daa672524922ed1c446758b06c8dd68e81ceb",
+      "contentHash": "cca8d2c7672a0f87bf2135886a8ac97b3f643e576d31a6f47bfa9973abfa35aa",
       "status": "published",
-      "reviewedAt": "2026-12-25",
-      "reason": "两份方舟个人版下线公告的 12 月 23 日表格均跨两行给出同一时限。Kimi K2.8 Preview 和 DeepSeek V4 Flash 新用户停止开用，2027 年 1 月 6 日 14 时停服。与 1 月 5 日 GLM-5.3 事件分开。 同页旧事件保留原精选。",
+      "reviewedAt": "2026-12-26",
+      "reason": "两份个人版下线公告仍列明 Kimi K2.8 Preview 和 DeepSeek V4 Flash 于 2026 年 12 月 23 日停止对新用户开放，2027 年 1 月 6 日 14 时停服。关联原精选，保留 GLM-5.3 的独立提醒。",
       "curatedId": "2026-12-23-ark-personal-kimi-k28-deepseek-v4-flash-retirement",
       "needsPricingFollowUp": true
     },
     {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "b24c93d8d8bd590b7f99853261e11a3fdcc3dea3511ddd8417bbfcfe90bb28a6",
+      "contentHash": "421a7ccc212e5bc5dc17bc881de1c22d0f418112cdf566a25c0a8c2409968b31",
       "status": "deferred",
-      "reviewedAt": "2026-12-25",
-      "reason": "阶跃现售 Plus、Pro、Max，季付年付一次支付、额度按月发。旧 Mini 与 Max 有存量例外，DeepSeek 月上限及高峰规则另列。未用页面变化作调整日期。",
+      "reviewedAt": "2026-12-26",
+      "reason": "现售 Plus、Pro、Max 按月发放 Credit，季付和年付一次预付。自动续费页说明以开通时弹窗价格为准，约提前 24 小时扣款。旧档另核，不凭页面变化更新价格或公告日。",
       "needsPricingFollowUp": true
     },
     {
       "id": "b3ad20d0c3eec8b28172a9ef90dcf111be5e61a144bad707985ec5ee2d70dbad",
       "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
-      "contentHash": "99dcd7f17648594dc485add7e6ed6c59719768433d007b57fd7893acc3b0bd1d",
+      "contentHash": "1e87dc99089ebf80635d8beec248a09be60484bbe95cb89d9e9132980ddfd3cf",
       "status": "published",
-      "reviewedAt": "2026-12-25",
-      "reason": "千问更新日志明确 12 月 23 日两种 Token Plan 开放多密钥。个人账号或每个团队席位最多 1 主 4 副，共用对应 Credits。核对团队管理页与个人版说明。 同页旧事件保留原精选。",
+      "reviewedAt": "2026-12-26",
+      "reason": "更新日志最近一次为 12 月 23 日。个人账号或每个团队席位可用一主四副密钥，共用相应额度。复核后关联原精选。",
       "curatedId": "2026-12-23-qianwen-token-plan-multiple-api-keys"
     },
     {
       "id": "327d78a30021d242749db3f7ba8d86fca7e6809a9c828aa74179236619480a50",
       "url": "https://ampcode.com/docs/model-selector",
-      "contentHash": "60bc47b4f8818608c4b24de420499f042b07259dd43915fed64052c3872f2b48",
+      "contentHash": "ee2b22de8de643d498126961c2cb5a9bfd9eae354d45f24b65870e144bf0cf58",
       "status": "deferred",
-      "reviewedAt": "2026-12-24",
-      "reason": "Amp 选择器的 Staff Pick 仍写 Claude Opus 5.5，外部 Claude 订阅按自身五小时与每周额度计。无 5.6 默认切换证据。",
+      "reviewedAt": "2026-12-26",
+      "reason": "选择器的 Staff Pick 仍为 Claude Opus 5.5，外接订阅消耗相关额度。未见更新到 5.6 的确切公告，保留核对。",
       "needsPricingFollowUp": true
     },
     {
@@ -998,10 +1126,10 @@
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
       "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "fbba1ddbc745b0ad4f47d614f6ebb5d9f7ac530f3b93405558f2118627c4743c",
+      "contentHash": "cb6eb93e5a80da6347c444a3cd44c2534bc92579147c3297cb482a057132f391",
       "status": "deferred",
-      "reviewedAt": "2026-12-24",
-      "reason": "Kimchi 文档写明 deepseek-v4-flash-0731 在 2027 年 1 月 11 日停止服务。提醒按精确后缀保留，未对其他版本推断。",
+      "reviewedAt": "2026-12-26",
+      "reason": "复核 Kimchi 的 deepseek-v4-flash-0731 将于 2027 年 1 月 11 日停止服务，仅涉及该 ID。保留日历提醒，不推定公告日期或改价。",
       "needsPricingFollowUp": true
     },
     {
@@ -1564,10 +1692,10 @@
     {
       "id": "6a814e8212e2637904abe7f959967d16697ce09fdbb80fea955d3671946cd669",
       "url": "https://antigravity.google/docs/plans/",
-      "contentHash": "1db1f0c003f61d9461a1229bc771f9adcbb5fca847ab954b62b3f41803fa6916",
+      "contentHash": "b51511273a42f16c95bba8169a90d8d070b1fa496dd4e0bad069ae8f412d8e69",
       "status": "deferred",
-      "reviewedAt": "2026-12-25",
-      "reason": "Antigravity 个人版说明区分五小时刷新、周上限和附加 AI credits。组织方案另有条款。无新的独立公告日期，重留待查。",
+      "reviewedAt": "2026-12-26",
+      "reason": "复核官方限制页。五小时刷新受周上限约束，附加 AI credits 及组织条款分开。无独立新公告日期，保留原档位复核。",
       "needsPricingFollowUp": true
     },
     {
@@ -1983,7 +2111,6 @@
       "reviewedAt": "2026-12-17",
       "reason": "Meta 一手博文明确 12 月 7 日首发，模型规格页确认 Standard Model API 与全部 Muse Code 订阅。各平台限免细节和具体账单另按独立证据核查。",
       "contentHash": "43b50df2d8159ea24716cd81f8606b9792f7ad391715829d9e393e1eccc3b982",
-      "curatedId": "2026-12-07-meta-muse-ember-1-1",
       "needsPricingFollowUp": true
     },
     {
@@ -2044,8 +2171,7 @@
       "contentHash": "c4b988b57dbd0336a1862a2c906fc606cfac845c3749de810596ff9358b94161",
       "status": "published",
       "reviewedAt": "2026-12-21",
-      "reason": "官方 12 月 9 日 GA 公告确认仓库管理员可过滤 Copilot 审查评论严重度，支持已有审查资格的 Pro、Pro+、Max、Business、Enterprise；该团队审查工作流有独立使用价值，保留真实公告日期。",
-      "curatedId": "2026-12-09-copilot-review-severity-filters"
+      "reason": "官方 12 月 9 日 GA 公告确认仓库管理员可过滤 Copilot 审查评论严重度，支持已有审查资格的 Pro、Pro+、Max、Business、Enterprise；该团队审查工作流有独立使用价值，保留真实公告日期。"
     },
     {
       "id": "9aaa3714ce73d7126d38cbb6fd0357227840ca3e19df23203b05498194216ec6",
@@ -2102,7 +2228,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
-      "curatedId": "2026-12-07-copilot-visual-studio-november",
       "needsPricingFollowUp": true
     },
     {
@@ -2136,7 +2261,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "已核对官方原文和发布日期。属于编程工具更新，公告没有改写价格或额度。",
-      "curatedId": "2026-12-04-copilot-vscode-november",
       "needsPricingFollowUp": false
     },
     {
@@ -3181,7 +3305,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "官方仓库明确 12 月 4 日发布 35B-A3B 权重，模型卡确认许可。12 月 7 日 MTP 模块更新不构成该型号首次发布。",
-      "curatedId": "2026-12-04-qwen4-35b-a3b-open-weights",
       "needsPricingFollowUp": false
     },
     {
@@ -3191,7 +3314,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "官方仓库明确 12 月 4 日发布 35B-A3B 权重，模型卡确认许可。12 月 7 日 MTP 模块更新不构成该型号首次发布。",
-      "curatedId": "2026-12-04-qwen4-35b-a3b-open-weights",
       "needsPricingFollowUp": false
     },
     {
