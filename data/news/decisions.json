@@ -53,7 +53,7 @@
       "contentHash": "51940c3da8104f426bf1da3b08463ef4ab493d92e641851676d86845194ba4a9",
       "status": "published",
       "reviewedAt": "2026-12-26",
-      "reason": "GitLab 官方 12 月 17 日发布 19.7，Standard 代码审查为 Beta，GitLab.com 的 Premium 和 Ultimate 可设每日上限。与 19.6 分离，未匹配本地套餐。",
+      "reason": "核对 12 月 17 日 GitLab 19.7 公告。Skill Analyzer 早期体验限 GitLab.com 与 Self-Managed 的 Ultimate。Standard 测试资格与 GitLab.com 每人每日上限分别说明。未匹配本地套餐。",
       "curatedId": "2026-12-17-gitlab-19-7-review",
       "needsPricingFollowUp": true
     },
