@@ -94,7 +94,9 @@ async function resolveHost(hostname, options = {}) {
 async function inspectSourceURL(raw, resolver = resolveHost) {
   const url = publicURL(raw, true), hostname = url.hostname.replace(/^\[|\]$/g, "");
   const addresses = net.isIP(hostname) ? [{ address: hostname }] : await resolver(hostname);
-  if (!addresses.length || addresses.some((entry) => !entry || !publicAddress(entry.address))) throw new Error("来源 DNS 预检指向私有或非公开地址");
+  if (!addresses.length || addresses.some((entry) => !entry || !publicAddress(entry.address))) {
+    throw Object.assign(new Error("来源 DNS 预检指向私有或非公开地址"), { code: "ERR_SOURCE_NON_PUBLIC_DNS" });
+  }
   return { url, addresses };
 }
 

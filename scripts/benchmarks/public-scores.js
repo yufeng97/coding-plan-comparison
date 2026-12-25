@@ -8,6 +8,7 @@ const { withFileLock, withFileLockSync } = require("../lib/file-lock");
 const googleReports = require("./sources/google-model-reports");
 const publisherReports = require("./sources/publisher-model-reports");
 const arena = require("./sources/arena");
+const osworldHle = require("./sources/osworld-hle");
 const root = path.resolve(__dirname, "../..");
 const digest = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 function canonical(value) {
@@ -18,6 +19,7 @@ function canonical(value) {
 const hosts = new Set(["deepswe.datacurve.ai", "cursor.com", "www.cursor.com", "osworld-v1.xlang.ai", "osworld-v2.xlang.ai", "lastexam.ai", "www.lastexam.ai", "labs.scale.com", "www.swebench.com", "swebench.com", "github.com", "api.github.com"]);
 function officialURL(value) {
   const url = publicURL(value, true);
+  if (url.href === osworldHle.GUIDE_RAW) return url.href;
   if (arena.registered(url.href)) return url.href;
   if (googleReports.sources.has(url.href) || publisherReports.sources.has(url.href) || publisherReports.evidenceSources.has(url.href)) return url.href;
   if (!hosts.has(url.hostname) || url.port) throw new Error("未登记的评测官方来源：" + url.hostname);
@@ -199,7 +201,7 @@ async function collect(workspace = root, options = {}) {
   };
   const adapters = options.adapters || (reportsOnly ? [{ id: "google-model-reports", collect: googleReports.collect }, ...publisherReports.adapters] : [
     { id: "deepswe-cursor", collect: require("./sources/deepswe-cursor").collect },
-    { id: "osworld-hle", collect: require("./sources/osworld-hle").collect },
+    { id: "osworld-hle", collect: osworldHle.collect },
     { id: "swebench", collect: require("./sources/swebench").collect },
     { id: "arena", collect: arena.collect },
   ]);

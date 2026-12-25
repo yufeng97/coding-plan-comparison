@@ -183,6 +183,11 @@ async function main() {
   await test("只读登记的官方 HTTPS 来源与固定官方仓库文档", () => {
     for (const value of ["http://cursor.com/evals", "https://localhost/x", "https://cursor.com.evil.example/x", "https://github.com/attacker/data", "https://u:p@cursor.com/evals"]) assert.throws(() => officialURL(value));
     assert.equal(officialURL("https://github.com/centerforaisafety/hle/blob/main/docs/evaluation-with-tools.md"), "https://github.com/centerforaisafety/hle/blob/main/docs/evaluation-with-tools.md");
+    const raw = "https://raw.githubusercontent.com/centerforaisafety/hle/main/docs/evaluation-with-tools.md";
+    assert.equal(officialURL(raw), raw);
+    for (const other of [raw + "?ref=main", raw.replace("/main/", "/dev/"), raw.replace("/hle/", "/other/"), raw.replace("/docs/", "/tmp/")]) {
+      assert.throws(() => officialURL(other));
+    }
   });
   await test("日期变化不冒充成绩变化，分数/费用/新增/撤回分开报告", () => {
     const previous = snapshot(), next = snapshot(); next.scores[0].checkedAt = "later";
