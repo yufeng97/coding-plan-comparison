@@ -2,6 +2,43 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-24-kiro-claude-sonnet-5-6",
+      "date": "2026-12-24",
+      "title": "Kiro 在美国区实验性开放 Claude Sonnet 5.6",
+      "summary": "Kiro 的 Pro、Pro+、Pro Max 和 Power 用户可以在 IDE、CLI、Crew 和 Web 中试用 Claude Sonnet 5.6。Enterprise 组织需要使用美国东部（弗吉尼亚北部）区域。模型支持 100 万 token 上下文，消耗倍率为 1.3 倍。看不到模型时，可重启相应客户端或刷新网页。",
+      "category": "tool-update",
+      "vendor": "AWS Kiro",
+      "source": "Kiro 模型更新日志与可用性对照表",
+      "url": "https://kiro.dev/changelog/models/sonnet-5-6/",
+      "evidenceUrls": [
+        "https://kiro.dev/docs/models/"
+      ],
+      "checkedAt": "2026-12-26",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-24-kiro-crew-0-17-0",
+      "date": "2026-12-24",
+      "title": "Kiro Crew 0.17.0 更改登录方式和命令审批，升级后需检查定时任务",
+      "summary": "此前只登录过 Kiro CLI 的用户需要在 Crew 单独登录一次，否则聊天和定时任务无法运行。升级会关闭内置的命令拒绝规则，用户自定义和组织固定的规则仍然有效。无人值守前请在安全设置中检查这些规则和信任时长。新版还可在一张卡片中查看完整命令，并集中跟踪后台任务。",
+      "category": "tool-update",
+      "vendor": "AWS Kiro",
+      "source": "Kiro Crew 更新日志",
+      "url": "https://kiro.dev/changelog/crew/0-17/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "2026-12-24-github-copilot-jetbrains-cron",
+      "date": "2026-12-24",
+      "title": "JetBrains 版 GitHub Copilot 预览 cron 定时任务，支持在聊天窗口接续行内对话",
+      "summary": "开发者可以用 cron 表达式安排自动化任务，在运行详情中停止执行中的任务。把行内对话转入 Copilot Chat 时，尚未接受的改动会一同带过去。此次更新还支持 MCP 工具向用户补充提问，智能体会话的辅助审批功能也已正式可用。",
+      "category": "tool-update",
+      "vendor": "GitHub",
+      "source": "GitHub 更新日志",
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "checkedAt": "2026-12-26"
+    },
+    {
       "id": "2026-12-24-tencent-hy41-flash",
       "date": "2026-12-24",
       "title": "腾讯混元发布 Hy4.1 flash，WorkBuddy 上线电脑操作能力",
@@ -161,6 +198,17 @@
         "https://github.com/ClayGendron/codeosx"
       ],
       "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "2026-12-22-kiro-ide-1-7-76",
+      "date": "2026-12-22",
+      "title": "Kiro IDE 1.7.76 允许设置长对话自动压缩阈值",
+      "summary": "开发者可以通过 kiroAgent.compaction.autoCompactionThreshold 指定触发压缩的上下文使用百分比。新设置在新建或重新打开会话时生效，留空则沿用模型默认值。IDE 还会在不受信任的工作区保持用户自己的 MCP 服务器处于停止状态。",
+      "category": "tool-update",
+      "vendor": "AWS Kiro",
+      "source": "Kiro IDE 更新日志",
+      "url": "https://kiro.dev/changelog/ide/1-7-76/",
+      "checkedAt": "2026-12-26"
     },
     {
       "id": "2026-12-22-mateone-020",
@@ -384,6 +432,17 @@
       "checkedAt": "2026-12-20"
     },
     {
+      "id": "2026-12-18-kiro-cli-3-13-0",
+      "date": "2026-12-18",
+      "title": "Kiro CLI 3.13.0 调整自动审批的人工接管时机",
+      "summary": "在 Approve for me 模式下，默认连续拦截一次就会请用户判断，旧版会等到连续三次。用户可以调整这个阈值。新版还减少了全屏界面在 SSH 和 tmux 中传输的终端输出。",
+      "category": "tool-update",
+      "vendor": "AWS Kiro",
+      "source": "Kiro CLI 更新日志",
+      "url": "https://kiro.dev/changelog/cli/3-13/",
+      "checkedAt": "2026-12-26"
+    },
+    {
       "id": "2026-12-18-copilot-gemini-helium",
       "date": "2026-12-18",
       "title": "GitHub Copilot 正式开放 Gemini Helium",
@@ -551,6 +610,18 @@
         "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
       ],
       "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "2026-12-17-gitlab-19-7-review",
+      "date": "2026-12-17",
+      "title": "GitLab 19.7 开放 Standard 代码审查测试，支持限制每人每日用量",
+      "summary": "Standard 审查进入 Beta，重点在合并前发现会破坏其他代码的改动。处于早期体验阶段的 Skill Analyzer 可检查仓库中智能体技能的风险。GitLab.com 的 Premium 和 Ultimate 客户还可以在月度额度上限之外，为每位用户设置每日点数上限。",
+      "category": "tool-update",
+      "vendor": "GitLab",
+      "source": "GitLab 19.7 发布公告",
+      "url": "https://about.gitlab.com/press/releases/2026-12-17-gitlab-19-helps-teams-reduce-risk-as-agents-work-across-every-step-of-software-delivery/",
+      "checkedAt": "2026-12-26",
+      "needsPricingFollowUp": true
     },
     {
       "id": "2026-12-17-qianwen-token-plan-qwen4-35b-a3b",
@@ -1281,87 +1352,6 @@
       "source": "GitHub 官方更新日志",
       "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
       "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-09-copilot-review-severity-filters",
-      "date": "2026-12-09",
-      "title": "GitHub Copilot 代码审查严重度筛选正式可用",
-      "summary": "12 月 9 日 GitHub 宣布仓库级 Copilot 代码审查严重度筛选在 github.com 正式可用。具有仓库管理权限的用户可保留全部、中高或仅高严重度评论，默认发布全部。公告列明适用支持代码审查的 Pro、Pro+、Max、Business 和 Enterprise 仓库。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
-      "checkedAt": "2026-12-21"
-    },
-    {
-      "id": "2026-12-07-meta-muse-ember-1-1",
-      "date": "2026-12-07",
-      "title": "Meta 发布用于编程子任务的 Muse Ember 1.1",
-      "summary": "Meta 12 月 7 日发布 Muse Ember 1.1，面向高频编程子任务、工具调用和多模态输入。Model API 的 muse-ember-1.1 使用 Standard 模式。Muse Code 按量入口及所有订阅档均可选。1.1 的按量价格不随上下文长度分档。",
-      "category": "model-release",
-      "vendor": "Meta",
-      "source": "Meta 官方发布公告",
-      "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
-      "evidenceUrls": [
-        "https://dev.meta.ai/docs/muse-ember"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-07-copilot-visual-studio-november",
-      "date": "2026-12-07",
-      "title": "Visual Studio 11 月更新默认启用新 Copilot 对话",
-      "summary": "12 月 7 日更新写明，Visual Studio 2026 的新 Copilot 对话已成为符合条件账号的默认体验，并可管理指令、技能和 MCP。还能用 Copilot 分析崩溃转储、自动解决 Git 冲突，以及按变更组审查 PR。公告列出 Free、Student、Pro、Pro+、Max、Business 和 Enterprise。下载 Visual Studio 2026 即可使用这些更新，Insiders 渠道可体验更新的版本。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-07-github-copilot-in-visual-studio-november-update-2/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-04-humanlayer-hosted-shutdown",
-      "date": "2026-12-04",
-      "title": "HumanLayer 托管服务于 12 月 4 日关闭，开源自托管保留",
-      "summary": "HumanLayer 官方停运通知明确，因加入 Factory，托管 Web、API 与桌面同步于 12 月 4 日停止，新注册和付费订阅已结束。官网当前确认托管已关闭，客户数据和备份将在年底前删除。Apache 2.0 开源自托管仍可使用，现存企业合同与迁移安排需单独确认。",
-      "category": "deprecation",
-      "vendor": "HumanLayer",
-      "source": "HumanLayer 官方停运通知及当前官网",
-      "url": "https://www.humanlayer.com/shutdown",
-      "evidenceUrls": [
-        "https://www.humanlayer.dev/",
-        "https://factory.com/news/humanlayer"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-22"
-    },
-    {
-      "id": "2026-12-04-copilot-vscode-november",
-      "date": "2026-12-04",
-      "title": "VS Code 11 月代理更新含多项预览能力",
-      "summary": "12 月 4 日日志汇总 VS Code 1.145 至 1.148。Browser Use 仍在预览，代理可操作设为默认浏览器的 Chrome 或 Edge，并沿用已登录的会话。远程 HTML 预览、聊天独立窗口和为代理创建 Dev Container 均处于预览或实验阶段，需分别开启设置。Inbox 模式也是实验功能。公告没有调整套餐价格或额度。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
-      "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-04-qwen4-35b-a3b-open-weights",
-      "date": "2026-12-04",
-      "title": "Qwen4-35B-A3B 发布可自托管权重",
-      "summary": "Qwen 官方仓库记录，Qwen4-35B-A3B 的权重于 12 月 4 日在 Hugging Face 和 ModelScope 上架，模型卡标注 Apache 2.0。可用于自托管编程工具。Qwen4-35B-A3B 与 Qwen4-Max 是不同模型，云端订阅的可用版本以各档说明为准。",
-      "category": "model-release",
-      "vendor": "Qwen",
-      "source": "Qwen 官方发布仓库",
-      "url": "https://github.com/QwenLM/Qwen4",
-      "evidenceUrls": [
-        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
-      ],
-      "needsPricingFollowUp": false,
       "checkedAt": "2026-12-16"
     }
   ]
