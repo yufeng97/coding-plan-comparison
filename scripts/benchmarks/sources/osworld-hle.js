@@ -11,6 +11,10 @@ const V2 = "https://osworld-v2.xlang.ai/";
 const HLE = "https://lastexam.ai/";
 const WWW = "https://www.lastexam.ai/";
 const GUIDE = "https://api.github.com/repos/centerforaisafety/hle/contents/docs/evaluation-with-tools.md";
+const GUIDE_RAW = "https://raw.githubusercontent.com/centerforaisafety/hle/main/docs/evaluation-with-tools.md";
+// Verified against the Contents API and Git blob 78ad17375fe3ec2239615cf05f577d6196af2992.
+// Recheck the harness table against the API before accepting a new raw file.
+const GUIDE_SHA256 = "3852a7f7008ceb27e9aec97f223436acbecdc9a4bc22cd63de54e5f0d49d9cab";
 const fail = message => { throw new Error("OSWorld / HLE 官方格式校验失败：" + message); };
 const hash = value => createHash("sha256").update(value).digest("hex").slice(0, 16);
 
@@ -280,13 +284,28 @@ function flightTables(html) {
   return found;
 }
 function percent(value) { if (typeof value !== "string" || !/^\d+(?:\.\d+)?%$/.test(value)) fail("Diamond 百分比"); return number(Number(value.slice(0, -1)), "Diamond 百分比", 100); }
-function harnesses(source) {
+/** @param {Getter} get */
+async function guideBytes(get) {
+  let source;
+  try {
+    source = await get(GUIDE);
+  } catch (error) {
+    if (error.code !== "ERR_SOURCE_NON_PUBLIC_DNS" || error.sourceURL !== GUIDE) throw error;
+    // The failed route stays blocked. The raw host goes through the same DNS and TLS checks.
+    const raw = await get(GUIDE_RAW);
+    if (raw.url !== GUIDE_RAW) fail("HLE 原文地址");
+    if (!raw.bytes || createHash("sha256").update(raw.bytes).digest("hex") !== GUIDE_SHA256) fail("HLE 原文摘要改变，需对照官方 API 复核");
+    return raw.bytes;
+  }
   const document = JSON.parse(source.text);
   if (document.path !== "docs/evaluation-with-tools.md" || document.encoding !== "base64" || typeof document.content !== "string" || !/^[\da-f]{40}$/.test(document.sha)) fail("HLE 官方工具文档 API");
   const encoded = document.content.replace(/\s/g, "");
   if (!/^[A-Za-z\d+/]+={0,2}$/.test(encoded)) fail("HLE 文档 base64");
   const bytes = Buffer.from(encoded, "base64");
   if (bytes.length !== document.size || bytes.toString("base64") !== encoded || bytes.length > 65536 || createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex") !== document.sha) fail("HLE 文档 Git blob 哈希");
+  return bytes;
+}
+function harnesses(bytes) {
   const lines = bytes.toString("utf8").split(/\r?\n/), start = lines.findIndex(line => /^\|\s*Model\s*\|\s*Harness\s*\|\s*Version\s*\|\s*$/.test(line));
   if (start < 0 || !/^\|[\s|:-]+\|$/.test(lines[start + 1] || "")) fail("HLE 官方工具 Harness 版本表");
   const rows = [];
@@ -312,7 +331,7 @@ async function diamond(get, source) {
   const maxTables = tables.filter(table => JSON.stringify(table.headers) === JSON.stringify(["Model", "Accuracy"]));
   const toolTables = tables.filter(table => JSON.stringify(table.headers) === JSON.stringify(["Model", "Without tools", "With tools"]));
   if (maxTables.length !== 1 || toolTables.length !== 1 || !maxTables[0].rows.length || !toolTables[0].rows.length) fail("Diamond 原始成绩表");
-  const toolHarnesses = harnesses(await get(GUIDE));
+  const toolHarnesses = harnesses(await guideBytes(get));
   if (!toolTables[0].rows.some(row => Array.isArray(row) && toolHarnesses.has(row[0]))) fail("Diamond 模型工具 Harness 缺失");
   const boards = new Map(), scores = [];
   const add = (model, effort, tools, value) => {
@@ -366,4 +385,4 @@ async function collect(get) {
   }
   return { benchmarks, scores };
 }
-module.exports = { collect };
+module.exports = { collect, GUIDE_RAW };

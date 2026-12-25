@@ -178,7 +178,7 @@ async function tests() {
   await test("HTTPS/DNS/私有IPv4与IPv6 guard，注入resolver不能绕过fake/private IP", async () => {
     for (const url of ["http://news.example.com/rss", "https://localhost/rss", "https://127.1/rss", "https://[::1]/rss", "https://[::ffff:127.0.0.1]/rss", "https://10.0.0.1/rss"]) await assert.rejects(validateSourceURL(url, resolver));
     for (const address of ["192.168.1.1", "198.18.0.1", "100.64.0.1", "169.254.169.254", "2001:db8::1", "fc00::1", "fe80::1"]) { assert.equal(publicAddress(address), false); await assert.rejects(validateSourceURL(source().url, async () => [{ address }])); }
-    await assert.rejects(validateSourceURL(source().url, async () => [{ address: "8.8.8.8" }, { address: "10.0.0.1" }]));
+    await assert.rejects(validateSourceURL(source().url, async () => [{ address: "8.8.8.8" }, { address: "10.0.0.1" }]), { code: "ERR_SOURCE_NON_PUBLIC_DNS" });
     assert.equal(publicAddress("2606:4700:4700::1111"), true); assert.equal(publicAddress("::ffff:8.8.8.8"), true); assert.doesNotThrow(() => publicURL(source().url, true));
   });
   await test("默认连接只使用已校验地址，重定向逐跳重钉，压缩正文按明文解码", async () => {

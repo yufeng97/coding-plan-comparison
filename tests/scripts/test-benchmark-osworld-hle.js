@@ -63,6 +63,26 @@ async function rejects(change, pattern) { const map = fixtures(); change(map); a
 function v2Change(map, change) { const url = v2 + "static/data/leaderboard/official-results.json?v=leaderboard-sai-v4", data = JSON.parse(map.get(url)); change(data); map.set(url, JSON.stringify(data)); }
 async function main() {
   const data = await collect(getter(fixtures()));
+  await test("HLE 工具文档 API 的 DNS 预检拒绝时，单独核对固定的原厂文件和摘要", async () => {
+    const raw = "https://raw.githubusercontent.com/centerforaisafety/hle/main/docs/evaluation-with-tools.md";
+    const blocked = Object.assign(Error("来源 DNS 预检指向私有或非公开地址"), { sourceURL: guide, code: "ERR_SOURCE_NON_PUBLIC_DNS" });
+    const read = getter(fixtures()), calls = [];
+    const run = (err, replacement) => collect(async url => {
+      if (url === guide) throw err;
+      if (url !== raw) return read(url);
+      calls.push(url);
+      const api = JSON.parse(guideData()), bytes = Buffer.from(api.content, "base64");
+      return { url, text: bytes.toString("utf8"), bytes, hash: createHash("sha256").update(bytes).digest("hex"), checkedAt: time, ...replacement };
+    });
+    await assert.rejects(run(blocked, {}), /HLE.*摘要/);
+    await assert.rejects(run(blocked, { url: raw + "?other" }), /HLE.*地址/);
+    for (const err of [Object.assign(Error("拒绝访问"), { status: 403, sourceURL: guide }),
+      Object.assign(Error("证书错误"), { code: "CERT_HAS_EXPIRED", sourceURL: guide }),
+      Object.assign(Error("其他来源"), { code: blocked.code, sourceURL: hle })]) {
+      await assert.rejects(run(err, {}), error => error === err);
+    }
+    assert.deepEqual(calls, [raw, raw]);
+  });
   await test("HLE 连接中断后重新读取官方 www 站点整组页面，保留真实 URL 和成绩，拒绝访问不重试", async () => {
     const mirror = "https://www.lastexam.ai/", map = fixtures();
     for (const [key, value] of [...map]) if (key.startsWith(hle)) map.set(key.replace(hle, mirror), value);
