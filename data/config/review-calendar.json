@@ -513,9 +513,9 @@
         "plan-0160",
         "plan-0283"
       ],
-      "reviewOn": "2026-12-25",
+      "reviewOn": "2027-02-01",
       "source": "https://docs.bigmodel.cn/cn/coding-plan/team.md",
-      "note": "团队版权益页仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，团队版是否延期仍待确认。"
+      "note": "团队版权益页列明，2026 年 11 月 24 日至 2027 年 1 月 31 日，GLM-5.3-Flash 按原抵扣系数的 50% 结算。到期后复核团队版的实际抵扣规则。"
     },
     {
       "id": "zai-glm53-flash-team-20261224",
@@ -525,9 +525,9 @@
         "plan-0284",
         "plan-0285"
       ],
-      "reviewOn": "2026-12-25",
+      "reviewOn": "2027-02-01",
       "source": "https://docs.z.ai/devpack/teamplan.md",
-      "note": "团队版权益页仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，团队版是否延期仍待确认。"
+      "note": "团队版权益页列明，2026 年 11 月 24 日至 2027 年 1 月 31 日，GLM-5.3-Flash 按原抵扣系数的 50% 结算。到期后复核团队版的实际抵扣规则。"
     },
     {
       "id": "bigmodel-glm53-flash-v2-20261224",
@@ -538,9 +538,9 @@
         "plan-0155",
         "plan-0156"
       ],
-      "reviewOn": "2026-12-25",
+      "reviewOn": "2027-02-01",
       "source": "https://docs.bigmodel.cn/cn/coding-plan/notice/usage-revision.md",
-      "note": "历史套餐规则仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，V2 老用户是否延期仍待确认。"
+      "note": "历史套餐用量说明列明，2026 年 11 月 24 日至 2027 年 1 月 31 日，GLM-5.3-Flash 按原抵扣系数的 50% 结算。到期后复核 V2 老用户的实际抵扣规则。"
     },
     {
       "id": "zai-glm53-flash-v2-20261224",
@@ -551,9 +551,9 @@
         "plan-0037",
         "plan-0038"
       ],
-      "reviewOn": "2026-12-25",
+      "reviewOn": "2027-02-01",
       "source": "https://docs.z.ai/devpack/notice/usage-revision.md",
-      "note": "历史套餐规则仍将 GLM-5.3-Flash 抵扣系数减半的截止日列为 12 月 24 日。新版个人套餐概览写至 1 月 31 日，V2 老用户是否延期仍待确认。"
+      "note": "历史套餐用量说明列明，2026 年 11 月 24 日至 2027 年 1 月 31 日，GLM-5.3-Flash 按原抵扣系数的 50% 结算。到期后复核 V2 老用户的实际抵扣规则。"
     },
     {
       "id": "ark-coding-kimi28-deepseek-v4-flash-20270106",
