@@ -5,8 +5,8 @@
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "500b880d34f33c5da1d2dfbbd7110adb050150b7bb19f656bf9acb09a70e0e90",
-    "history": "860cba0bc7f1d0306a1071b08ced0a525d815ce3c511cc04163808d86a937ff5",
+    "data": "5d5325d4009aaec29ac2b6498d9c4dfbd98027f40178a19376ab2aeb542ef299",
+    "history": "a4422cbc2d2a625812b6ceff45389c0fc5bd6469206d8e5f1d39ce132364326e",
     "calendar": "3936c61707b720119a6cb200d02fa567ac1e987c2529d14deb3e720f1dee852f"
   },
   "summary": {
@@ -5509,6 +5509,48 @@
       "plan": "Pro"
     },
     {
+      "changeId": "change-407191955bfc76128452494b",
+      "id": "plan-0033",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Max",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/overview.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "当前月付 $168，季付 $403.2，年付 $1411.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。"
+      },
+      "after": {
+        "note": "当前月付 $168，季付 $403.2，年付 $1411.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。"
+      },
+      "plan": "GLM Coding V3 Max"
+    },
+    {
+      "changeId": "change-5059b8679b7d4e08f3522b28",
+      "id": "plan-0032",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Pro",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/overview.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。"
+      },
+      "after": {
+        "note": "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。"
+      },
+      "plan": "GLM Coding V3 Pro"
+    },
+    {
       "changeId": "change-5bb4033c11eaebfbbdf5039c",
       "id": "plan-0078",
       "kind": "plan",
@@ -5532,6 +5574,27 @@
         "note": "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。"
       },
       "plan": "Power"
+    },
+    {
+      "changeId": "change-6a98f7366f16259eeb70bd18",
+      "id": "plan-0159",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Max",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "连续包月/包季 8 折约 ¥862.4/月；连续包年 7 折 ¥754.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 ¥469/月续费；官方称较按量 API 最高省 92% 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。"
+      },
+      "after": {
+        "note": "连续包月/包季 8 折约 ¥862.4/月；连续包年 7 折 ¥754.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 ¥469/月续费；官方称较按量 API 最高省 92%。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。"
+      },
+      "plan": "GLM Coding V3 Max"
     },
     {
       "changeId": "change-872730a6edaf16f5489e18ca",
@@ -5559,6 +5622,32 @@
       "plan": "Pro Max"
     },
     {
+      "changeId": "change-9cbf66da6a9f219e24451316",
+      "id": "plan-0241",
+      "kind": "plan",
+      "vendor": "AWS Kiro",
+      "name": "Teams（Credit pooling）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://kiro.dev/docs/enterprise/credit-pooling/",
+        "https://kiro.dev/docs/models/available-models/",
+        "https://kiro.dev/pricing/"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+        "note": "每个共享池至少有两个席位。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。"
+      },
+      "after": {
+        "models": "Auto、GPT-5.6 Sol/Terra/Luna、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.6（实验性，仅美国区企业配置）、Claude Sonnet 5.5、Claude Haiku 5.5、Grok 4.7、Kimi K3、DeepSeek 3.2、MiniMax M2.5、GLM-5、Qwen3 Coder Next。",
+        "note": "每个共享池至少有两个席位。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 AWS GovCloud（US）不支持共享池。Kiro Enterprise 使用美国东部（弗吉尼亚北部）配置时，可在 IDE、CLI、Crew 和 Web 中试用 Claude Sonnet 5.6。欧盟区配置不可用，推理仅在美国区进行。已启用模型访问管理的组织需由管理员将其加入允许列表。"
+      },
+      "plan": "Teams（Credit pooling）"
+    },
+    {
       "changeId": "change-dbc2879075c22f10ec077b52",
       "id": "plan-0076",
       "kind": "plan",
@@ -5582,6 +5671,69 @@
         "note": "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。"
       },
       "plan": "Pro+"
+    },
+    {
+      "changeId": "change-eb074492ec65f2fa000bbfb5",
+      "id": "plan-0157",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Lite",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "连续包月/包季 8 折约 ¥94.4/月；连续包年 7 折 ¥82.6/月（2026-10-01 购买页在售）；工作日 14:00–18:00 高峰，非高峰积分 5 折；双节活动与夜间畅用已于 10-07 结束；老用户可按旧价 ¥49/月续费 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。"
+      },
+      "after": {
+        "note": "连续包月/包季 8 折约 ¥94.4/月；连续包年 7 折 ¥82.6/月（2026-10-01 购买页在售）；工作日 14:00–18:00 高峰，非高峰积分 5 折；双节活动与夜间畅用已于 10-07 结束；老用户可按旧价 ¥49/月续费。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。"
+      },
+      "plan": "GLM Coding V3 Lite"
+    },
+    {
+      "changeId": "change-ebecc4f7b03647a26c667b55",
+      "id": "plan-0158",
+      "kind": "plan",
+      "vendor": "智谱 BigModel",
+      "name": "GLM Coding V3 Pro",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.bigmodel.cn/cn/coding-plan/overview.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "连续包月/包季 8 折约 ¥430.4/月；连续包年 7 折 ¥376.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 V2 价 ¥149/月续费 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。"
+      },
+      "after": {
+        "note": "连续包月/包季 8 折约 ¥430.4/月；连续包年 7 折 ¥376.6/月（2026-10-01 购买页在售）；双节活动与夜间畅用已于 10-07 结束；老用户可按 V2 价 ¥149/月续费。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。"
+      },
+      "plan": "GLM Coding V3 Pro"
+    },
+    {
+      "changeId": "change-ed999c76f83d05ebefca5f90",
+      "id": "plan-0031",
+      "kind": "plan",
+      "vendor": "Z.ai",
+      "name": "GLM Coding V3 Lite",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.z.ai/devpack/overview.md"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行 2026-11-24 至 12-24，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。"
+      },
+      "after": {
+        "note": "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。"
+      },
+      "plan": "GLM Coding V3 Lite"
     },
     {
       "changeId": "change-132ec8edec0a2bd94a1c2dad",
@@ -24003,7 +24155,7 @@
     {
       "vendor": "AWS Kiro",
       "path": "feeds/aws-kiro-0ecde887.xml",
-      "changes": 17
+      "changes": 18
     },
     {
       "vendor": "Anthropic",
@@ -24188,7 +24340,7 @@
     {
       "vendor": "Z.ai",
       "path": "feeds/z-ai-39e22747.xml",
-      "changes": 17
+      "changes": 20
     },
     {
       "vendor": "Zed",
@@ -24233,7 +24385,7 @@
     {
       "vendor": "智谱 BigModel",
       "path": "feeds/bigmodel-506d1ac0.xml",
-      "changes": 11
+      "changes": 14
     },
     {
       "vendor": "月之暗面 Kimi",
