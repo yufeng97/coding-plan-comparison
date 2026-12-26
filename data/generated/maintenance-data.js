@@ -9,7 +9,7 @@ var MAINTENANCE = {
   "inputHashes": {
     "data": "5e7411036ffd6c07475eeaaf7bc3dacb5f17eee214888dc403e3c337cfeae7c6",
     "history": "207ab0c0e2d75135c875bc0a5b0c5b29d81a1db4d65347c5fe01a57778eccdc9",
-    "calendar": "dc6d6cb59131f1e077e6b4f965a003b4e65e187c1855dfb76d7abf8b6f64ed7f"
+    "calendar": "3554327df132fe4859c1229b47d7ef1c9cf2563b14564a0b81cee5b99b43531c"
   },
   "summary": {
     "total": 350,
@@ -4937,22 +4937,6 @@ var MAINTENANCE = {
       "reviewOn": "2027-01-01",
       "source": "https://www.humanlayer.com/shutdown",
       "note": "官方明确12-04关闭托管、取消付费订阅，年底删除客户数据及备份；复核官网公告与迁移状态。",
-      "daysUntil": 5,
-      "overdue": false,
-      "due": false
-    },
-    {
-      "id": "opencode-jev-116-discount-20261231",
-      "title": "复核 OpenCode Jev 1.16 五折结束",
-      "vendor": "OpenCode (Anomaly/SST)",
-      "planIds": [
-        "plan-0040",
-        "plan-0089",
-        "plan-0240"
-      ],
-      "reviewOn": "2027-01-01",
-      "source": "https://opencode.ai/docs/console/go/",
-      "note": "文档写 Jev 1.16 五折至 2026-12-31。届时核对该型号标价与月度上限，不按日期自动改价。",
       "daysUntil": 5,
       "overdue": false,
       "due": false

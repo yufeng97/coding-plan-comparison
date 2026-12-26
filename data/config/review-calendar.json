@@ -558,19 +558,6 @@
       "note": "通用 Token Plan 的模型表标明 kimi-k2.7-code 将于 1 月 7 日下线，未公布具体时刻。复查四档实际可用模型及原有调用。"
     },
     {
-      "id": "opencode-jev-116-discount-20261231",
-      "title": "复核 OpenCode Jev 1.16 五折结束",
-      "vendor": "OpenCode (Anomaly/SST)",
-      "planIds": [
-        "plan-0040",
-        "plan-0089",
-        "plan-0240"
-      ],
-      "reviewOn": "2027-01-01",
-      "source": "https://opencode.ai/docs/console/go/",
-      "note": "文档写 Jev 1.16 五折至 2026-12-31。届时核对该型号标价与月度上限，不按日期自动改价。"
-    },
-    {
       "id": "kimi-api-k2-series-december-2026",
       "title": "复核 Kimi API 的 K2 系列迁移进度",
       "vendor": "月之暗面 Kimi",
