@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-26T06:03:46.393Z",
+  "reportCheckedAt": "2026-12-26T06:03:16.875Z",
+  "reportStatus": "ok",
+  "window": {
+    "days": 14,
+    "start": "2026-12-12T06:03:16.875Z",
+    "end": "2026-12-26T06:03:16.875Z"
+  },
+  "stats": {
+    "totalCandidates": 219,
+    "alreadyDecided": 151,
+    "alreadyPublished": 31,
+    "pendingCount": 7,
+    "deferredCount": 30,
+    "truncatedPending": 0,
+    "truncatedDeferred": 0,
+    "sourcesSucceeded": 45,
+    "sourcesFailed": 0
+  },
+  "failedSources": [],
+  "pending": [
+    {
+      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
+      "url": "https://openai.com/index/retell-ai",
+      "title": "Customizable, no-code voice agent automation with GPT-4o",
+      "summary": "Retell AI is transforming the call center with AI voice automation powered by GPT-4o and GPT-4.1. Its no-code platform enables businesses to launch natural, real-time voice agents that cut call costs, boost CSAT, and automate customer conversations—without scripts or hold times.",
+      "kind": "feed",
+      "authority": "official",
+      "publishedAt": "2025-06-26T10:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "c4eaeb4820908dcbe91fc73a70697ce2be48e5a827f3a6f2110b5b87ea241ebb",
+      "sources": [
+        {
+          "id": "openai-news",
+          "name": "OpenAI 官方发布博客",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "content-changed",
+      "previousDecision": {
+        "status": "rejected",
+        "reviewedAt": "2026-12-25",
+        "reason": "重新核实 OpenAI 官网仍为 10 月 27 日的 Retell 呼叫案例。页面回退与再抓取不构成模型首发。"
+      }
+    },
+    {
+      "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "title": "方舟 Agent Plan 个人版模型与价格 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-25T06:16:20.022Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "44d2d596739f877f7e79cd57b41daa672524922ed1c446758b06c8dd68e81ceb",
+      "sources": [
+        {
+          "id": "ark-agent-plan",
+          "name": "方舟 Agent Plan 个人版模型与价格",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "火山引擎方舟（字节）",
+          "match": "domain"
+        },
+        {
+          "vendor": "火山引擎（豆包/方舟）",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "content-changed",
+      "previousDecision": {
+        "status": "published",
+        "reviewedAt": "2026-12-26",
+        "reason": "两份个人版下线公告仍列明 Kimi K2.8 Preview 和 DeepSeek V4 Flash 于 2026 年 12 月 23 日停止对新用户开放，2027 年 1 月 6 日 14 时停服。关联原精选，保留 GLM-5.3 的独立提醒。",
+        "curatedId": "2026-12-23-ark-personal-kimi-k28-deepseek-v4-flash-retirement"
+      }
+    },
+    {
+      "id": "b3ad20d0c3eec8b28172a9ef90dcf111be5e61a144bad707985ec5ee2d70dbad",
+      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+      "title": "千问 Token Plan 更新日志 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-25T06:16:20.022Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "99dcd7f17648594dc485add7e6ed6c59719768433d007b57fd7893acc3b0bd1d",
+      "sources": [
+        {
+          "id": "qianwen-token-updates",
+          "name": "千问 Token Plan 更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "content-changed",
+      "previousDecision": {
+        "status": "published",
+        "reviewedAt": "2026-12-26",
+        "reason": "更新日志最近一次为 12 月 23 日。个人账号或每个团队席位可用一主四副密钥，共用相应额度。复核后关联原精选。",
+        "curatedId": "2026-12-23-qianwen-token-plan-multiple-api-keys"
+      }
+    },
+    {
+      "id": "02c949b5806b7a38512a8ff241252818b8ac5f219f406dab41461e21cc402fe5",
+      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
+      "title": "Kimi Code 官方更新日志 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-24T06:16:08.315Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "15596e3eda28a5883507b3d384c46e8bd6518193f246265ec8033e64d299d09d",
+      "sources": [
+        {
+          "id": "kimi-code",
+          "name": "Kimi Code 官方更新日志",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "月之暗面 Kimi",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "content-changed",
+      "previousDecision": {
+        "status": "published",
+        "reviewedAt": "2026-12-24",
+        "reason": "按正文分节核对 12 月 23 日 CLI 2.11.0 与桌面版 1.8.0。保留 12 月 10 日旧工具动态和 12 月 21 日 K3.2 Flash 接入记录。 同页旧事件保留原精选。",
+        "curatedId": "2026-12-23-kimi-code-cli-211-desktop-18"
+      }
+    },
+    {
+      "id": "581a940e6abd641077ca99abb53c86421134c66746284ed3ec168ce4d2a6c713",
+      "url": "https://ytimesy.com/blog/bash-only",
+      "title": "Bash is the only tool a coding agent needs",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-26T00:25:10.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "df72e72e41d744d10d63f1e26f21791de6b972e60622e8653add20a866213b3d",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "4f28525cabac4d26b02831625ecfb56f4be4aea10f7a384f68baa94c4efa1685",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-25T17:38:08.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "dbdc036451091822a98a9489347f9f18a4f1060756027cf64953c27c37c0a71e",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    },
+    {
+      "id": "238dd7872711f1af864c7132e14ea9a8aa9d2778da10cf3e8230a87459c37738",
+      "url": "https://www.infoq.cn/article/VKOJjW5JKtmx4RptZkeV",
+      "title": "智能体时代企业如何培养“超级员工”？极客时间解码AI人才培养的底层逻辑",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-23T18:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "f20bacaafc9aabce105a5824db2afafbbfb49eb4b31bb377a04416312c25f406",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "new"
+    }
+  ],
+  "deferred": [
+    {
+      "id": "6a814e8212e2637904abe7f959967d16697ce09fdbb80fea955d3671946cd669",
+      "url": "https://antigravity.google/docs/plans/",
+      "title": "Google Antigravity 订阅限制 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-26T06:03:16.875Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "8abe6084f576748127430232d76a833391ef0efea8f0e460faa4c4c2eaa5a86c",
+      "sources": [
+        {
+          "id": "antigravity-plans",
+          "name": "Google Antigravity 订阅限制",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Google",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-26",
+        "reason": "复核官方限制页。五小时刷新受周上限约束，附加 AI credits 及组织条款分开。无独立新公告日期，保留原档位复核。"
+      }
+    },
+    {
+      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "title": "Kimchi 官方模型计费文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-26T06:03:16.875Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "2f68bec398ae45b4dc4094b549ec996b42fd3826649e11cde55256342393a5f4",
+      "sources": [
+        {
+          "id": "kimchi-model-pricing",
+          "name": "Kimchi 官方模型计费文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Kimchi",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-26",
+        "reason": "复核 Kimchi 的 deepseek-v4-flash-0731 将于 2027 年 1 月 11 日停止服务，仅涉及该 ID。保留日历提醒，不推定公告日期或改价。"
+      }
+    },
+    {
+      "id": "1abd9fb9f121682698280bac8ea2ee213278b0d8e2ffa2338804971e3e274647",
+      "url": "https://kiro.dev/pricing/",
+      "title": "Kiro 官方定价页 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-19T05:22:23.527Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "4345b062a26abef5845b10400f9a282832cc5005a4c8624e527c21a1fa76d77b",
+      "sources": [
+        {
+          "id": "kiro-pricing",
+          "name": "Kiro 官方定价页",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "AWS Kiro",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-02",
+        "reason": "只监测到官方页面文本哈希变化。打开后没有可单独引用的发布日期和新的变更说明，暂不写入精选。"
+      }
+    },
+    {
+      "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
+      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+      "title": "阶跃 Step Plan 现售档位 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-26T06:03:16.875Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "9c5e21ac42be6143543f948c548dd51a582f78f68bbbe998177f6015628c32ee",
+      "sources": [
+        {
+          "id": "step-plan-prices",
+          "name": "阶跃 Step Plan 现售档位",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "阶跃星辰 StepFun",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred-content-changed",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-26",
+        "reason": "现售 Plus、Pro、Max 按月发放 Credit，季付和年付一次预付。自动续费页说明以开通时弹窗价格为准，约提前 24 小时扣款。旧档另核，不凭页面变化更新价格或公告日。"
+      }
+    },
+    {
+      "id": "81c069aa56b54b7dadb4ffc917ec3c14a040326cbfd55843bdc88ee2ae902f9d",
+      "url": "https://freebuff.com/",
+      "title": "Freebuff 官方免费编程入口 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": "2026-10-02T00:56:34.000Z",
+      "observedAt": "2026-12-15T19:36:39.535Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "6f8d59ba3112229bfba4ed0112947635b0738225ca15f74daf2184b91e4f831b",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        },
+        {
+          "id": "freebuff-pricing",
+          "name": "Freebuff 官方免费编程入口",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Freebuff",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-16",
+        "reason": "2026-12-16 复核首页，仍只有文本哈希变化。候选日期来自旧观测，不是新的发布说明。价格与免费入口交巡检。"
+      }
+    },
+    {
+      "id": "327d78a30021d242749db3f7ba8d86fca7e6809a9c828aa74179236619480a50",
+      "url": "https://ampcode.com/docs/model-selector",
+      "title": "Amp 官方模式与模型资格 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-25T06:16:20.022Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "ee2b22de8de643d498126961c2cb5a9bfd9eae354d45f24b65870e144bf0cf58",
+      "sources": [
+        {
+          "id": "amp-dial",
+          "name": "Amp 官方模式与模型资格",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Sourcegraph Amp",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-26",
+        "reason": "选择器的 Staff Pick 仍为 Claude Opus 5.5，外接订阅消耗相关额度。未见更新到 5.6 的确切公告，保留核对。"
+      }
+    },
+    {
+      "id": "d808f54e6d8f78467a8a8d21564b7cfe558de8db9ba0910e3241510fea13b65c",
+      "url": "https://dev.meta.ai/docs/muse-code/subscriptions",
+      "title": "Meta Muse Code 订阅页 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-23T06:09:34.326Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "d3b59700336b681582c60dcfebc0ddbfa230f5d841ea9e9998aad00c2b2bc459",
+      "sources": [
+        {
+          "id": "meta-muse-code",
+          "name": "Meta Muse Code 订阅页",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Meta",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-23",
+        "reason": "Meta 官方文档仍说明 Contributor 可关闭及逐设备和无头模式差异，本地浏览器返回区域限制；无法据目录更动确认套餐变更，保留此前复核。"
+      }
+    },
+    {
+      "id": "a5efe0e45e17764d8a9b89e69df1532f8a4b8802686eb99e89eec1ae028038aa",
+      "url": "https://docs.grok.com/x-subscription/pricing",
+      "title": "xAI The X Subscription 定价文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-17T05:59:56.541Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "52e1ed95279d2c3398a55ba3c8eab156ffda2abf58fe821522b59664e71e1597",
+      "sources": [
+        {
+          "id": "xai-x-subscription-pricing",
+          "name": "xAI The X Subscription 定价文档",
+          "authority": "official"
+        },
+        {
+          "id": "xai-x-subscription-pricing",
+          "name": "xAI The X Subscription 定价文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "xAI",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-18",
+        "reason": "官方 X Subscription 价格表与 Grok Build 权益页分别复核。现售档周额度共用，Premium 以上可用预付余额支付第三方模型，Plus 不含 Cloud Agents。旧订阅与原购买渠道续费需单查。页面没有这次变动的单独公告日。"
+      }
+    },
+    {
+      "id": "b5af30060a74c89db44aa5766e9ee163bf381ef8d661e7647e7c57c587a0b8d6",
+      "url": "https://docs.z.ai/devpack/overview.md",
+      "title": "Z.ai GLM Coding Plan 官方文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-24T06:16:08.315Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "901274e54fee482ed2446f9c59d7625ac071371596deb4bf21a7a38d178693bf",
+      "sources": [
+        {
+          "id": "zai-coding-plan",
+          "name": "Z.ai GLM Coding Plan 官方文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Z.ai",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-24",
+        "reason": "国际 Z.ai 页面重核 GLM-5.4、GLM-5.3、GLM-5.3-Flash 的个人档支持范围，团队条款另列。未将国内条款跨区套用。"
+      }
+    },
+    {
+      "id": "425d99d13e69bc3faff84a6361179ba1aedb39f7299e0c79c2e5feac714373cb",
+      "url": "https://grok.com/pricing",
+      "title": "Grok Build（原 Cursor）定价页 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-22T06:48:32.825Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "5995032ac927758ccba0ce9242b59c88ba314224c0e2e57b0b3e3e0f4196bee3",
+      "sources": [
+        {
+          "id": "cursor-pricing",
+          "name": "Cursor 定价页",
+          "authority": "official"
+        },
+        {
+          "id": "cursor-pricing",
+          "name": "Grok Build（原 Cursor）定价页",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "xAI",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "Cursor",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-22",
+        "reason": "重新核对官方五档月价 $0/8/30/100/200，年价 $0/80/300/1000/2000，4x/15x/50x Plus 同一周池，第三方模型独立条款及旧档自选切换；无新的明确变价或首发日期，实际下单资格待核。"
+      }
+    },
+    {
+      "id": "44ec1a92172772305c35da5b198ef3f77d369dcc17c96607cf160ce194c35bf1",
+      "url": "https://kimchi.dev/pricing",
+      "title": "Kimchi 官方定价 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-24T06:16:08.315Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "da064598ece018cdad7932141434efce14b054d6d5db1094e9457265bd6e25f8",
+      "sources": [
+        {
+          "id": "kimchi-pricing",
+          "name": "Kimchi 官方定价",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Kimchi",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-24",
+        "reason": "Kimchi 公开页列 Coder 个人额度和人数限制，Teams 按席位，企业需询价。未见单独生效日，未据当前页面更新核价日期。"
+      }
+    },
+    {
+      "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
+      "url": "https://opencode.ai/docs/console/go/",
+      "title": "OpenCode Go 官方权益 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-25T06:16:20.022Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "2c81a6dd22ff4b2b5a7f85f3231dcac46cc85a491994a11fed4b352017f0c5c7",
+      "sources": [
+        {
+          "id": "opencode-go-pricing",
+          "name": "OpenCode Go 官方权益",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "OpenCode (Anomaly/SST)",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-25",
+        "reason": "Go 目录列 hy4-flash，隐私表列 Hy4.1 flash。Console 另有 hy4-flash-free，不能据此确认每个付费档位。首用起五小时窗口、周一 UTC 重置与账月分开。"
+      }
+    },
+    {
+      "id": "3172abaa2318745b67d29b0d53ebc8d271827c3e94f86c0e09d403947f27d1b4",
+      "url": "https://platform.minimax.cn/docs/m-plan/intro.md",
+      "title": "MiniMax Token Plan 官方文档 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-13T13:32:53.120Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "7ef0c6c278ffa1ae5bfda533bdb9e7e6b419afc4cc9b94041bffdb19b6cd6169",
+      "sources": [
+        {
+          "id": "minimax-token-plan",
+          "name": "MiniMax Token Plan 官方文档",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "MiniMax",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-16",
+        "reason": "2026-12-16 打开 M Plan 概览，四档语言模型列出 M4、M3.1 Flash 和 DeepSeek V4.1 Flash，未列出 M4-Highspeed。页面没有修订日期。DeepSeek 接入已有 12 月 13 日精选，额度交巡检。"
+      }
+    },
+    {
+      "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
+      "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
+      "title": "Freebuff 官方仓库模型与额度规则 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-14T14:21:10.212Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "c3a5f23b94aa42a22c48cfb06c0382fb6a9e822719a95154688fa87bcccc04db",
+      "sources": [
+        {
+          "id": "freebuff-model-policy",
+          "name": "Freebuff 官方仓库模型与额度规则",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Freebuff",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-16",
+        "reason": "2026-12-16 复核仓库说明，只有文本哈希变化，没有可单独引用的发布日期。模型与额度规则交巡检。"
+      }
+    },
+    {
+      "id": "031e4c863d280c7704f4c3e39e31ab96c666455e0d4eb5324541ca8022e99f7e",
+      "url": "https://www.kimi.com/help/membership/membership-pricing",
+      "title": "Kimi 国内订阅价格 页面内容变化",
+      "summary": "监测到可见文本变化；需人工检查是否涉及编程服务、价格或额度。",
+      "kind": "page-change",
+      "authority": "official",
+      "publishedAt": null,
+      "observedAt": "2026-12-24T06:16:08.315Z",
+      "dateStatus": "not-applicable",
+      "dateMeaning": "observation-only",
+      "contentHash": "dd020148186f0f1c67f6b726fce654b4bc3ebcee3ebfaa010f4d9b356e767220",
+      "sources": [
+        {
+          "id": "kimi-membership-prices",
+          "name": "Kimi 国内订阅价格",
+          "authority": "official"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "月之暗面 Kimi",
+          "match": "domain"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-24",
+        "reason": "会员页区分连续包月、年付总价和折月价，编程资格另看 Kimi Code 权益表。本次修订没有足够证据统一新老套餐的核价与续费口径。"
+      }
+    },
+    {
+      "id": "a053a75b4d8b68c0e0d3c00f069649def443fe3170337c7c353dd6d10b4446dc",
+      "url": "https://github.com/ohmywired/omw",
+      "title": "Show HN: Ohmywired helps coding agents talk to each other",
+      "summary": "Who said that? I work with several AI assistants at once, using herdr and other tools to help them work together. One of the challenges I kept running into is the fact that agents couldn't easily identify, talk to each other, and most importantly be able to separate messages from me and from other agents. This caused my agents (mostly Claude) to spend valuab",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-25T03:48:09.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "785bcda4ce23ee703748a271017515a73b6517dcc95e8a4240187f42a411d046",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "model-alias"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-26",
+        "reason": "项目官网与 ohmywired/omw 仓库相互指向。可在本机传递智能体消息，尚未查到有明确日期和版本的发行说明。保留线索，不采用社区帖日期。"
+      }
+    },
+    {
+      "id": "eda06f09dacaf840fd18b5eb97b290cdb23da4a356301083ede434abbd1427d3",
+      "url": "https://github.com/y-times-y/ytimesy",
+      "title": "Show HN: YtimesY - Stop Forking T3 Code",
+      "summary": "Hi HN, some of the things that I've been noticing recently are devs trying to fork T3 Code to change the way they want the app to be and wanting to run the agents in the cloud. I've good news. Y times Y is a malleable coding agent app - it allows you to change the app by asking the agent directly. Y-squared is a super agent that manages all your threads of a",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-23T19:14:53.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "16eb4248081bcff5c95479f4c80e67cb526ed85776046c733f83d34e5ac7773f",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-25",
+        "reason": "已核对 y-times-y 维护的官方项目仓库，近期发布列表为部署标签。论坛展示日不能证明特定功能版或首发时间。"
+      }
+    },
+    {
+      "id": "bf3b3958553a7693fcefbb8cec4caa506344d1b62b609ebb6cdfa36c7e1fa96f",
+      "url": "https://fal.ai/blog/omp-and-the-age-of-creative-coding",
+      "title": "Fal.ai acquires Stencil Labs, the creators behind omp coding agent",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-22T15:47:36.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "f7ef9a3df3af644ed8352374407de103553d94053d2d09824470ba193e5fd564",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-23",
+        "reason": "已从 fal 官方公告核到 omp pass 订阅入口，未找到可证实具体公告日的发行说明，不采用社区转发日。"
+      }
+    },
+    {
+      "id": "f0d50c1dd28f07b44cdaef285c4919271d1af5cfc0117ecd228ef33e85232214",
+      "url": "https://github.com/kamalmosadegh/quota-extractor",
+      "title": "Show HN: Count what your coding agent sends while it waits",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-22T13:51:38.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "ace9d6f5b324e5fbc843f82e710976bfe289c3e272a961c1c6bbd5fa256db329",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-23",
+        "reason": "用量统计工具暂无 GitHub 发行记录，不按社区发帖日认定发布。"
+      }
+    },
+    {
+      "id": "67501d390b7d557be433ef62972c446d9d05cf59856c31466f91640180cd2c8a",
+      "url": "https://davidhinton-xcpc.github.io/pi-rust-article/?lang=en",
+      "title": "Rpi – a native Rust agent inspired by Pi (a coding agent)",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-22T12:22:44.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "33ea3a0bc9fe747dd38200bb2f310ee33eef603b21bf47cdcb9078b360a44436",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-23",
+        "reason": "Rust 代理项目介绍，待核项目发布者、对应发行标签和首发日期。"
+      }
+    },
+    {
+      "id": "fa280263b9333803dd900197f34aa4ae62ba4f5249b32df81e4a5dd69fd5c6b8",
+      "url": "https://playback.dev/",
+      "title": "Show HN: Playback – Shake your iOS app to send a bug your coding agent can fix",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-21T15:36:27.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "eb40b5dc597c1f18e6531720b15e20c2717243b5a9dd6361590da31db7a1f8ab",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-22",
+        "reason": "Playback 为 iOS 反馈到编程 Agent 的工具线索，未核实正式版本公告日与普遍入口，保留等待。"
+      }
+    },
+    {
+      "id": "501897ab2d11bdc6b12c243f8e8e9b4965037b05b1f5c6f402f194865d102f9b",
+      "url": "https://www.oschina.net/news/504440",
+      "title": "cc4g v0.4.0 发布，Web图形化AI工作台",
+      "summary": "cc4g v0.4.0 更新说明 cc4g是一个图形化工作台，本身不提供AI模型服务——AI能力来自Claude Code / Codex / OpenCode 这些AI编程引擎，需要你已有的账号或 第三方模型供应商。 支持在线安装Node.js、Claude Code、Codex、OpenCode，新手也能操作，简化AI引擎集成/部署。 ✨ 新功能 使用统计 设置菜单新增「使用统计」： ...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-21T14:16:34.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "601ccd4987899820159de17e4df07d6e942dff6681929934e4a42b416a6eaa81",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "Anthropic",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "OpenAI",
+          "match": "model-alias"
+        },
+        {
+          "vendor": "OpenCode (Anomaly/SST)",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-22",
+        "reason": "媒体报道 cc4g v0.4.0 Web AI 工作台，原始发行记录及官方项目归属未独立确认，保留候选。"
+      }
+    },
+    {
+      "id": "ef0835c08141e72160e63fadd036cde9eb70210eb4f37d61858046269dad25a8",
+      "url": "https://harnessindex.dev/",
+      "title": "Show HN: Harness Index (264 Docker runs across 8 coding agent harnesses)",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-21T13:47:53.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "f745adba1f9f08272eff5e55853580f254b9021b75f49e7fa351c24591b7c5e9",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-22",
+        "reason": "Harness Index 为编程 Agent harness 测评线索，264 次运行属评测文章，需要核对完整协议和可重现样本，保留评测观察，未核实独立新产品或新模型公告。"
+      }
+    },
+    {
+      "id": "e35275e26783328f24042a01bcb668232b75ccb00139d0e39bf2005aeb4b5731",
+      "url": "https://github.com/tchekov/bonsai-mac",
+      "title": "Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks",
+      "summary": "I've been wanting to utilize my 16 GB of unified memory for a while, but my last try in summer was underwhelming. This time, what started as \"just trying out that new Bonsai model\" resulted in a task loop system with evaluation on real programming tasks. Content warning: heavy AI usage. You can read about the development process and the results here: https:/",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-20T22:30:27.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "d054fe2712a5f6cf5c4295ebdbe6c72cd3b7501e6d49c20a5ee373f8c7b16dde",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-22",
+        "reason": "Bonsai-Mac 本地 Agent 线索，待核官方稳定版本、模型完整标识及实际适用硬件，HN 日期仅为分享时间。"
+      }
+    },
+    {
+      "id": "38a1e32fbedbed4ec81d6cd7c403dc05d4af34afd7865033e75e9f281fc84586",
+      "url": "https://github.com/localixai/localix-cli",
+      "title": "I built llx to be the fastest, most efficient coding agent on the market",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-20T22:20:54.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "86d806555d021e40e22074b053f4e132840553a5c4d7beab0c4b4f53284193cb",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-22",
+        "reason": "个人作者 LLX 编程 CLI 线索，保留官方仓库，需进一步核实稳定发行版本、首次公开日期和模型支持；社区帖日期不能替代发布日。"
+      }
+    },
+    {
+      "id": "947c7019f85a8f0fd81bf54aa30484f23a63be31ceb13291ce6d7d8758be752b",
+      "url": "https://github.com/xibe-ai/xibe",
+      "title": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+      "summary": "Hi HN! Xibe is an open-source coding agent written in C++. It focuses on speed and minimal resource usage: 47ms startup, 21MB idle RAM and a 23MB disk footprint in our benchmarks. It supports multiple model providers, tools, subagents, planning, code editing, persistent memory, MCP and sandboxing. Website: https://xibe.ai GitHub: https://github.com/xibe-ai/x",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-20T06:11:45.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "54ebbc36e31ed76057c37bee7efb8a1ff507854427ac64aab16a5b6d405f6e31",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-21",
+        "reason": "Xibe 官网与官方 GitHub 互链，仓库创建于 2026-04-17。v0.9.82 实际发布于 12 月 20 日 12:58 UTC，主要为终端界面、思考动画及缓存等迭代；HN 发帖性能未独立复测，也不等于初次发布。保留产品发现线索。"
+      }
+    },
+    {
+      "id": "6815d5c7d88b7514617548b0718587ac03fc89609cbdfe8347d536f1453efd3b",
+      "url": "https://paperplan.ai/",
+      "title": "Paperplan, approve your coding agent's plan before it writes code",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-18T14:41:28.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "74031911c5d09b7a0a8e33420da5fdf2c9d636978d3b1a5085ce7ec2321c9db6",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-21",
+        "reason": "官网主体及价格界面直接获取成功：Free 单人、Team 按人月付 $12（仅邮件审批者免费）。属于编码代理计划审批工具，独立正式发布日期、完整计费及资格仍无证据。保留新厂商线索，无正式核价。"
+      }
+    },
+    {
+      "id": "235930080b886110795d63b89f892925226d303fcbcee9e9f1ce22bf252d2cac",
+      "url": "https://www.oschina.net/news/504361",
+      "title": "Herebase AI原生应用后端BaaS平台上线",
+      "summary": "Herebase 是 AI 编程时代的应用后端服务基础设施，可直连十多种数据库方言，涵盖达梦、金仓、GaussDB、GBase、OceanBase 等信创生态，构建业务接口，统一管理身份认证、Functions函数、网关服务、审批流程、存储和 AI Agent 治理。让 Web、App、小程序和 AI Agent共享后端基础服务。 并通过标准 MCP 协议入口，让主流 AI...",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-17T03:21:06.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "6c4a256032a8d1918ba88000576f174ab390159c11ae9aca98abca85021fc8c8",
+      "sources": [
+        {
+          "id": "oschina-discovery",
+          "name": "开源中国：中文开发工具发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-23",
+        "reason": "Herebase 后端平台线索，需厂商独立版本说明及开发者资格。"
+      }
+    },
+    {
+      "id": "1ee5c813ed93374c253e6beca0d6106e006e9b83c9b1a97e9be52691a6e1aa9b",
+      "url": "https://hypersetai.com/",
+      "title": "Hyperset, a coding agent with runtime vision and automatic verification",
+      "summary": "",
+      "kind": "hn-story",
+      "authority": "discovery",
+      "publishedAt": "2026-12-16T11:24:04.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "hn-post-created",
+      "contentHash": "ebacd697c1938daa526a15f1b37f19a2eae84564948e8e783589af0e2c8dde98",
+      "sources": [
+        {
+          "id": "hn-coding-agent",
+          "name": "Hacker News：Coding Agent 开放发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [],
+      "needsVendorReview": true,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-21",
+        "reason": "原厂现行首发博文标明 2026-10-26，12 月 2 日补充验证上线；直接获取当前首页和博文确认 Windows/Linux 延至 2027-01-12、macOS 已可测试，七天试用、定价页 404。保留订阅资格和未来支持复核。"
+      }
+    },
+    {
+      "id": "0805868349d608d9c46dff0d5f2190d50dc5b80165312aa06b9b848fcb5a92f0",
+      "url": "https://www.infoq.cn/article/SwNNoNWJYP9vhbD8xSyW",
+      "title": "AWS 重新推出 Amplify：集成 Postgres、支持智能体部署的全栈平台",
+      "summary": "点击查看原文>",
+      "kind": "feed",
+      "authority": "discovery",
+      "publishedAt": "2026-12-15T13:00:00.000Z",
+      "dateStatus": "known",
+      "dateMeaning": "feed-publication",
+      "contentHash": "a96197459db4e14b8e246a484e0c734e5fd26abeb307fd2a5ce7ae017898c656",
+      "sources": [
+        {
+          "id": "infoq-cn-discovery",
+          "name": "InfoQ 中文：开发与智能体发现",
+          "authority": "discovery"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendor": "AWS",
+          "match": "name"
+        }
+      ],
+      "needsVendorReview": false,
+      "reviewHint": "deferred",
+      "previousDecision": {
+        "status": "deferred",
+        "reviewedAt": "2026-12-21",
+        "reason": "AWS 官方 What’s New 日期为 2026-11-30，Amplify Gen 3 将托管、PostgreSQL、认证与 Data API 整合，并支持通过编程代理部署；InfoQ 为后续转述，保留旧开发工具线索，AWS 部署费用独立于编码订阅。"
+      }
+    }
+  ]
+}
