@@ -2,6 +2,20 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-27 套餐模型与使用条件复核
+
+- 方舟两类个人套餐在 12 月 23 日接入 Kimi K3.2 Flash、Doubao Seed 2.2 Turbo 和 Coze 2.2 Turbo。[Coding Plan 上线表](https://docs.volcengine.com/docs/ark/coding-plan-personal-model-release?lang=zh) · [Agent Plan 上线表](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh)
+- 方舟个人版 Kimi K3.2 Flash 限时优惠至 2027 年 1 月 5 日，两个入口按各自活动说明复核。[Coding Plan](https://docs.volcengine.com/docs/ark/coding-plan-personal-model-discount?lang=zh) · [Agent Plan](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh)
+- Kimi API 开放平台计划 12 月底下线 K2 系列，尚无具体停服时刻。已安排迁移复核。[官方说明](https://platform.kimi.com/docs/pricing/chat)
+- Command Code Go 将 DeepSeek V4.1 Flash 标为 1214。百炼个人版和团队版分别列出无后缀型号、1017 和 1214。[Go](https://commandcode.ai/pricing) · [百炼个人版](https://help.aliyun.com/zh/model-studio/token-plan-personal-overview) · [百炼团队版](https://help.aliyun.com/zh/model-studio/token-plan-team-overview)
+- Step Plan 的 DeepSeek V4.1 Flash 与 Step 系列共用余额，每月最多使用套餐月度 Credit 的 10%。高峰按 2 倍扣减，中国法定节假日除外。[套餐计费](https://platform.stepfun.com/docs/zh/step-plan/pricing) · [模型 ID](https://platform.stepfun.com/docs/zh/guides/models/deepseek-v4-1-flash)
+- OpenCode Go 按调用 ID 统一 Hy4.1 flash 名称，补充 SubQ Savant 1.5 和 Jev 1.16 分档上限及地区限制。Jev 1.16 五折至 12 月 31 日。[Go 文档](https://opencode.ai/docs/console/go/) · [模型目录](https://opencode.ai/inference/go/v1/models)
+- Antigravity 个人档均可使用 Android 和 iOS 应用，共享账户额度。[个人套餐](https://antigravity.google/docs/plans/)
+- Devin 美区商店内购未注明周期，保留官网价格和原核价日，移动端订阅资格待核实。[官网](https://devin.ai/pricing) · [美国商店](https://apps.apple.com/us/app/devin/id6803634474)
+- 已为 Copilot Business 和 Enterprise 的代码审查默认付费方加入 12 月 30 日复核提醒。[GitHub 公告](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/)
+- Claude 节日手动重置已于北京时间 12 月 25 日 15:59 截止，符合资格的用量减半计入持续到 2027 年 1 月 4 日 08:00。[活动规则](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)
+- Freebuff 12 月 26 日生效的隐私政策说明了部分模型对提示和项目数据的训练用途及地区限制。[隐私政策](https://freebuff.com/privacy-policy)
+
 ## 2026-12-21 每日巡检
 
 - Google AI Ultra 试点指南现列 Gemini Helium，七个合格客户端与五个模型共享独立月池，额度仍未公布。Amp 的模型选择器确认 Helium，Hobby 及各 Individual 档支持外部订阅；个人 Ultra 试点截至 2027-01-09，继续保留账户资格、独立 Google 限额及另计工具限制。[Google 指南](https://aistudio.google.com/docs/google-ai-plan-in-other-apps) [Amp 模型选择器](https://ampcode.com/docs/model-selector) [Amp 档位](https://ampcode.com/pricing)

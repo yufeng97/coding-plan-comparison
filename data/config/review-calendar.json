@@ -2,17 +2,6 @@
   "schemaVersion": 1,
   "events": [
     {
-      "id": "freebuff-privacy-20261112",
-      "title": "复核 Freebuff 预告隐私政策生效状态",
-      "vendor": "Freebuff",
-      "planIds": [
-        "plan-0225"
-      ],
-      "reviewOn": "2026-11-12",
-      "source": "https://freebuff.com/privacy-policy",
-      "note": "10-13 更新页注明 11-12 生效，目前仅作未来政策预告；届时核对有效版本、广告与训练条件。"
-    },
-    {
       "id": "volc-promotion-20261108",
       "title": "复核方舟 Coding Plan 两个月优惠活动",
       "planIds": [
@@ -342,17 +331,6 @@
       "note": "官方明确12-04关闭托管、取消付费订阅，年底删除客户数据及备份；复核官网公告与迁移状态。"
     },
     {
-      "id": "freebuff-privacy-policy-effective-20261226",
-      "title": "复核 Freebuff 当前预告隐私政策生效",
-      "vendor": "Freebuff",
-      "planIds": [
-        "plan-0225"
-      ],
-      "reviewOn": "2026-12-27",
-      "source": "https://freebuff.com/privacy-policy",
-      "note": "官网写明2026-11-25更新、2026-12-26生效；复核有效版政策、广告/训练与地区限制。"
-    },
-    {
       "id": "command-code-crux-alpha-free-20261222",
       "title": "复核 Command Code Crux Alpha 免费期结束",
       "vendor": "Command Code",
@@ -366,22 +344,6 @@
       "reviewOn": "2026-12-23",
       "source": "https://commandcode.ai/pricing",
       "note": "12 月 22 日 00:00 UTC 为上一期公布的截止时间。12 月 23 日免费名单一度未列出该型号，后续条款又列出 1 月 5 日的截止时间。新旧窗口是否连续尚未核实。"
-    },
-    {
-      "id": "claude-holiday-manual-reset-20261225",
-      "title": "复核 Claude 节日手动重置资格到期",
-      "vendor": "Anthropic",
-      "planIds": [
-        "plan-0002",
-        "plan-0003",
-        "plan-0004",
-        "plan-0005",
-        "plan-0006",
-        "plan-0007"
-      ],
-      "reviewOn": "2026-12-26",
-      "source": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
-      "note": "截至北京时间 2026-12-25 15:59，符合条件且于 12-22 02:00 前开始的订阅或新增的席位可手动重置一次，降档后不可用。用量优惠另有截止时间。"
     },
     {
       "id": "claude-holiday-usage-20270104",
@@ -594,6 +556,43 @@
       "reviewOn": "2027-01-08",
       "source": "https://cloud.tencent.com/document/product/1823/130060",
       "note": "通用 Token Plan 的模型表标明 kimi-k2.7-code 将于 1 月 7 日下线，未公布具体时刻。复查四档实际可用模型及原有调用。"
+    },
+    {
+      "id": "kimi-api-k2-series-december-2026",
+      "title": "复核 Kimi API 的 K2 系列迁移进度",
+      "vendor": "月之暗面 Kimi",
+      "planIds": [],
+      "reviewOn": "2026-12-30",
+      "source": "https://platform.kimi.com/docs/pricing/chat",
+      "note": "Kimi API 开放平台已于 2026-10-31 停止向新注册用户开放 K2 系列，计划在 12 月底下线。12 月 30 日是迁移复核日，具体停服时间待公告。其他云平台、Kimi Code 与会员另核。"
+    },
+    {
+      "id": "ark-kimi-k32-flash-discount-20270105",
+      "title": "复核方舟个人版 Kimi K3.2 Flash 限时优惠",
+      "vendor": "火山引擎方舟（字节）",
+      "planIds": [
+        "plan-0210",
+        "plan-0211",
+        "plan-0212",
+        "plan-0255",
+        "plan-0256",
+        "plan-0257"
+      ],
+      "reviewOn": "2027-01-06",
+      "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
+      "note": "Agent Plan 个人版列出 kimi-k3.2-flash 的活动抵扣系数 0.75。Coding Plan 个人版另列等效可用量。活动从 2026-12-23 00:00:00 到 2027-01-05 23:59:59。届时分别复核两个入口，保留套餐原价。"
+    },
+    {
+      "id": "github-copilot-org-code-review-billing-default-20261230",
+      "title": "复核 Copilot 代码审查的默认付费方",
+      "vendor": "GitHub Copilot",
+      "planIds": [
+        "plan-0094",
+        "plan-0095"
+      ],
+      "reviewOn": "2026-12-30",
+      "source": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
+      "note": "12 月 30 日起，Business 和 Enterprise 未选付费方时，付费成员的代码审查默认记入仓库所属组织。未启用 AI Credits 付费使用、存在计费锁或无可计费客户时转为 Member。保留已有选择，无许可证成员另计。"
     }
   ]
 }
