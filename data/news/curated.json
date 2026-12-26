@@ -2,6 +2,35 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-26-qwen-code-0320",
+      "date": "2026-12-26",
+      "title": "Qwen Code v0.32.0 改用安装目录运行 Skills",
+      "summary": "Qwen Code CLI 和桌面版均发布 v0.32.0。Serve 现在直接从安装目录运行 Skills，保留相对导入、权限和钩子，不再每轮复制文件。托管智能体可以在 SSH_LOCAL 存储上为会话创建独立工作树。",
+      "category": "tool-update",
+      "vendor": "Qwen Code",
+      "source": "Qwen Code 官方发行记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+      "evidenceUrls": [
+        "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.32.0"
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "2026-12-24-step-code-desktop-111",
+      "date": "2026-12-24",
+      "title": "Step Code 桌面版 v1.1.1 支持选择 DeepSeek V4.1 Flash",
+      "summary": "使用 Step Plan 时，可在输入框切换到 DeepSeek V4.1 Flash，并在用量页查看剩余额度。该模型与 Step 系列共用套餐余额，每月最多使用套餐月度 Credit 的 10%。12 月 25 日发布的 v1.1.2 还修复了海外登录和额度弹窗问题。",
+      "category": "tool-update",
+      "vendor": "阶跃星辰 StepFun",
+      "source": "Step Code 桌面端版本记录",
+      "url": "https://platform.stepfun.com/docs/zh/step-code/desktop/release-notes",
+      "evidenceUrls": [
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "checkedAt": "2026-12-27",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "2026-12-24-kiro-claude-sonnet-5-6",
       "date": "2026-12-24",
       "title": "Kiro 在美国区实验性开放 Claude Sonnet 5.6",
@@ -103,6 +132,21 @@
         "https://www.pikachu.sh/"
       ],
       "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "2026-12-23-ark-personal-kimi-seed-coze",
+      "date": "2026-12-23",
+      "title": "方舟两类个人套餐接入 Kimi K3.2 Flash、Doubao Seed 2.2 Turbo 和 Coze 2.2 Turbo",
+      "summary": "火山方舟将三款模型加入 Agent Plan 和 Coding Plan 个人版。配置编程工具时，对应的模型 ID 为 kimi-k3.2-flash、doubao-seed-2.2-turbo 和 coze-2.2-turbo。两份上线公告均将这次套餐接入列在 12 月 23 日。",
+      "category": "tool-update",
+      "vendor": "火山方舟",
+      "source": "方舟 Agent Plan 与 Coding Plan 个人版模型上线公告",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh",
+      "evidenceUrls": [
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-release?lang=zh"
+      ],
+      "checkedAt": "2026-12-27",
+      "needsPricingFollowUp": true
     },
     {
       "id": "2026-12-23-ark-personal-kimi-k28-deepseek-v4-flash-retirement",
@@ -257,6 +301,22 @@
       "source": "OpenCode 官方更新日志",
       "url": "https://opencode.ai/changelog/v2.6.7",
       "checkedAt": "2026-12-23"
+    },
+    {
+      "id": "2026-12-21-devin-ios-ipad-app",
+      "date": "2026-12-21",
+      "title": "Devin 上架 iPhone 与 iPad，可在移动端继续云端会话",
+      "summary": "美国 App Store 已上架 Cognition 的 Devin 应用，首发日期为 12 月 21 日，当前版本 1.0.1，需 iOS 26 或 iPadOS 26。开发者可在 iPhone 和 iPad 启动云端会话、接收通知并审查合并拉取请求。官网定价页仍列 Pro 每月 20 美元、Max 每月 200 美元。商店内购价格和可用套餐需另行核价。",
+      "category": "tool-update",
+      "vendor": "Cognition",
+      "source": "Devin 官方移动页与美国 App Store",
+      "url": "https://devin.ai/mobile",
+      "evidenceUrls": [
+        "https://apps.apple.com/us/app/devin/id6803634474",
+        "https://devin.ai/pricing"
+      ],
+      "checkedAt": "2026-12-26",
+      "needsPricingFollowUp": true
     },
     {
       "id": "2026-12-21-anthropic-claude-opus-sonnet-56",
@@ -1302,56 +1362,6 @@
       "source": "Kimi Code 官方更新日志",
       "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
       "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-10-proton-lumo-code",
-      "date": "2026-12-10",
-      "title": "Proton 公开发布 Lumo Code 与 Lumo API",
-      "summary": "开源编程工具 Lumo Code 可在终端使用，也可通过 Agent Client Protocol 接入 Zed 等编辑器。它可接 Proton API、其他服务商或本地模型。Proton 说明，保存到 Lumo 账号的会话采用零访问加密，第三方模型遵循各自政策。Lumo API 的资格和积分须按所选套餐核对。",
-      "category": "tool-update",
-      "vendor": "Proton",
-      "source": "Proton 官方博客",
-      "url": "https://proton.me/blog/lumo-code-api",
-      "evidenceUrls": [
-        "https://proton.me/lumo/code"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-10-qwen-hosted-ling-32-air",
-      "date": "2026-12-10",
-      "title": "千问 AI 平台接入蚂蚁直供 Ling-3.2-air",
-      "summary": "千问模型日志列明 12 月 10 日上架 antdigital/ling-3.2-air。该多模态托管模型默认开启思考，支持文本和图像输入，上下文上限为 100 万 token。此前公开权重与这次 API 上架是两个时间点。Token Plan 的模型名单需另查。",
-      "category": "model-release",
-      "vendor": "千问 AI 平台",
-      "source": "千问 AI 平台官方模型日志",
-      "url": "https://platform.qianwenai.com/docs/changelog/models",
-      "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-09-qwen-code-0298-web-shell-pr",
-      "date": "2026-12-09",
-      "title": "Qwen Code 0.29.8 在 Web Shell 显示未解决的审查讨论数",
-      "summary": "拉取请求标记和会话详情可显示未解决讨论数、草稿状态及是否已满足合并条件。不同工作区也可分别安装并运行同一扩展的不同版本。",
-      "category": "tool-update",
-      "vendor": "Qwen Code",
-      "source": "Qwen Code 官方发行记录",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8",
-      "checkedAt": "2026-12-25"
-    },
-    {
-      "id": "2026-12-09-copilot-app-office-preview",
-      "date": "2026-12-09",
-      "title": "Copilot 应用公开预览 Office 文件画布",
-      "summary": "12 月 9 日 GitHub 宣布 Copilot 应用公开预览 Word、Excel 和 PowerPoint。个人套餐默认开启，Business 与 Enterprise 默认关闭，由 Copilot 策略控制。在画布中新建或修改文件需要 Microsoft 365 Copilot 许可，权限遵循 Microsoft 365，新文件保存到 OneDrive。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
-      "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
     }
   ]

@@ -2,6 +2,53 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "35a75cd4d3158323c0fd726588c7c8ef3cbc363c13ca85f302c9ced3b7dce75c",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+      "contentHash": "edaa0436bc7e12bb9c72b3e562c7b7f0a30025d97caa90236049adb1b93e39a6",
+      "status": "published",
+      "reviewedAt": "2026-12-27",
+      "reason": "发行记录确认 CLI 和桌面版 v0.32.0 同日正式发布。Serve 的 Skills 调用路径和托管工作树有明确变化。不推断千问订阅权益。",
+      "curatedId": "2026-12-26-qwen-code-0320"
+    },
+    {
+      "id": "627b970bc1bdd4b14bf0706b1e9e30bc4b558264d0e5ee4153140ecea9ebab9f",
+      "url": "https://platform.stepfun.com/docs/zh/step-code/desktop/release-notes",
+      "contentHash": "c00166406c422ca99387002a4334e1b0acf5a7ad520f7d4c756166b06ba71258",
+      "status": "published",
+      "reviewedAt": "2026-12-27",
+      "reason": "桌面版分节给出 v1.1.1 和 v1.1.2 日期，套餐计费文档另证共用余额及月度上限。只记客户端更新。",
+      "curatedId": "2026-12-24-step-code-desktop-111",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "72225a3e9f7d2feb9cd0f61c903cef3395cc3076fe0728efb8c69e8ea743649e",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh",
+      "contentHash": "2216c996700a06c187acca21a50cdbc12d952c1f9cde82960ddda84f8ec77ece",
+      "status": "published",
+      "reviewedAt": "2026-12-27",
+      "reason": "个人版两份模型上线公告的 202612 表均列 12.23。限定在方舟个人版入口，未用概览修改日或推断原厂首发。",
+      "curatedId": "2026-12-23-ark-personal-kimi-seed-coze",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "581a940e6abd641077ca99abb53c86421134c66746284ed3ec168ce4d2a6c713",
+      "url": "https://ytimesy.com/blog/bash-only",
+      "contentHash": "df72e72e41d744d10d63f1e26f21791de6b972e60622e8653add20a866213b3d",
+      "status": "deferred",
+      "reviewedAt": "2026-12-27",
+      "reason": "12 月 25 日文章讲解编程智能体如何使用 Bash。官网条款为免费测试，仓库有 v0.0.17 和桌面预发布版 desktop-v0.2.0-beta.11。文章未将改动对应到某一发行版，未见收费订阅公告，保留复核。"
+    },
+    {
+      "id": "4f28525cabac4d26b02831625ecfb56f4be4aea10f7a384f68baa94c4efa1685",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "contentHash": "dbdc036451091822a98a9489347f9f18a4f1060756027cf64953c27c37c0a71e",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "TechCrunch 为发现源。官方移动页与美国 App Store 显示 Devin 已上架，首发 12 月 21 日，当前 1.0.1，需 iOS 26。官网月费未改，商店内购价与套餐资格转巡检。",
+      "curatedId": "2026-12-21-devin-ios-ipad-app",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "7a40b525240bcaf7b4c9aeaf3b6563cb2c892d7151e9cfe199c6ffdbfe3fc3af",
       "url": "https://kiro.dev/changelog/models/sonnet-5-6/",
       "contentHash": "57c04d24629440d3b4e6670b4371090a9fb5ba257b643d1b545769abfe5768ff",
@@ -248,8 +295,7 @@
       "contentHash": "0d2f5402d987ca0ffeb1069266982650c275cca71b5beda11db7546c37830303",
       "status": "published",
       "reviewedAt": "2026-12-25",
-      "reason": "补核 12 月 9 日 Qwen Code CLI v0.29.8 正式发行记录，Web Shell 展示未解决讨论、草稿及合并状态，工作区可分别安装扩展版本。保留原始日期。",
-      "curatedId": "2026-12-09-qwen-code-0298-web-shell-pr"
+      "reason": "补核 12 月 9 日 Qwen Code CLI v0.29.8 正式发行记录，Web Shell 展示未解决讨论、草稿及合并状态，工作区可分别安装扩展版本。保留原始日期。"
     },
     {
       "id": "0c05626481e0a11f5d846255b8ae626c81b5f657cbd30abe42a50a1c430530da",
@@ -2162,7 +2208,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
-      "curatedId": "2026-12-09-copilot-app-office-preview",
       "needsPricingFollowUp": true
     },
     {
@@ -3285,7 +3330,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "千问官网明确 12 月 10 日上架和供应商、完整 API ID、输入形式及上下文。保留蚂蚁 11 月开放权重的不同日期。",
-      "curatedId": "2026-12-10-qwen-hosted-ling-32-air",
       "needsPricingFollowUp": false
     },
     {
@@ -3295,7 +3339,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "人工核对 Proton 官网与工具产品页，原文 12 月 10 日已正式公开。HN 重发时间较晚。新产品的具体套餐权益另审。",
-      "curatedId": "2026-12-10-proton-lumo-code",
       "needsPricingFollowUp": true
     },
     {
