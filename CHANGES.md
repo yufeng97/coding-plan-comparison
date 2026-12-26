@@ -7,6 +7,7 @@
 - 方舟两类个人套餐在 12 月 23 日接入 Kimi K3.2 Flash、Doubao Seed 2.2 Turbo 和 Coze 2.2 Turbo。[Coding Plan 上线表](https://docs.volcengine.com/docs/ark/coding-plan-personal-model-release?lang=zh) · [Agent Plan 上线表](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh)
 - 方舟个人版 Kimi K3.2 Flash 限时优惠至 2027 年 1 月 5 日，两个入口按各自活动说明复核。[Coding Plan](https://docs.volcengine.com/docs/ark/coding-plan-personal-model-discount?lang=zh) · [Agent Plan](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh)
 - Kimi API 开放平台计划 12 月底下线 K2 系列，尚无具体停服时刻。已安排迁移复核。[官方说明](https://platform.kimi.com/docs/pricing/chat)
+- Command Code Go 将 DeepSeek V4.1 Flash 标为 1214。百炼个人版和团队版分别列出无后缀型号、1017 和 1214。[Go](https://commandcode.ai/pricing) · [百炼个人版](https://help.aliyun.com/zh/model-studio/token-plan-personal-overview) · [百炼团队版](https://help.aliyun.com/zh/model-studio/token-plan-team-overview)
 - Step Plan 的 DeepSeek V4.1 Flash 与 Step 系列共用余额，每月最多使用套餐月度 Credit 的 10%。高峰按 2 倍扣减，中国法定节假日除外。[套餐计费](https://platform.stepfun.com/docs/zh/step-plan/pricing) · [模型 ID](https://platform.stepfun.com/docs/zh/guides/models/deepseek-v4-1-flash)
 - OpenCode Go 按调用 ID 统一 Hy4.1 flash 名称，补充 SubQ Savant 1.5 和 Jev 1.16 分档上限及地区限制。Jev 1.16 五折至 12 月 31 日。[Go 文档](https://opencode.ai/docs/console/go/) · [模型目录](https://opencode.ai/inference/go/v1/models)
 - Antigravity 个人档均可使用 Android 和 iOS 应用，共享账户额度。[个人套餐](https://antigravity.google/docs/plans/)
