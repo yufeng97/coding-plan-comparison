@@ -36,7 +36,11 @@ export function publicModelExactPattern(name: string) {
     let re = publicPatternCache.get(name);
     if (!re) {
         const pattern = name.split(/[\s-]+/).map(escRe).join("[\\s-]*");
-        re = new RegExp("(^|[^a-z0-9])" + pattern + "(?![a-z0-9.-]|\\s+(?:pro|flash|lite|mini|nano|preview|exp|plus|ultra|max|fast|turbo|thinking)\\b)", "i");
+        // Flash 后的独立数字可标识具体快照（如 1214 或 20261017），次数和年份仍是说明文字。
+        const snapshot = /(?:^|[\s-])flash$/i.test(name)
+            ? String.raw`(?!\s+(?:\d{4}|\d{8})(?!\s*(?:次|条|年|tokens?\b))(?=$|[\s/、，。；（）(),;]))`
+            : "";
+        re = new RegExp("(^|[^a-z0-9])" + pattern + snapshot + "(?![a-z0-9.-]|\\s+(?:pro|flash|lite|mini|nano|preview|exp|plus|ultra|max|fast|turbo|thinking)\\b)", "i");
         publicPatternCache.set(name, re);
     }
     return re;
