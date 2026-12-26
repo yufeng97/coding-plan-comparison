@@ -43,6 +43,34 @@ test("共用模型名的版本枚举和区间参与可用套餐及能力匹配",
   expect(legacy.publicModelPlans("claude-sonnet-5").map((plan) => plan.id)).toContain(pro.id);
 });
 
+test("Flash 独立版本号不能作为无版本入口的权益证据", () => {
+  const base = legacy.findPlanReference("plan-0092")!;
+  const includes = (models: string, name: string) => legacy.publicModelIncluded({
+    ...base, models, modelBaseRef: undefined, modelIncludes: undefined, modelExcludes: undefined, fieldRefs: undefined,
+  }, name);
+  const flash = "DeepSeek V4.1 Flash";
+  for (const snapshot of ["1214", "1214 Fast", "1017（已标记弃用）", "20261017", "1214/latest"]) {
+    expect(includes(flash + " " + snapshot, flash), snapshot).toBe(false);
+  }
+  expect(includes("DeepSeek-V4.1 Flash 1214", flash + " 1214")).toBe(true);
+  expect(includes("deepseek-v4.1-flash", flash + " 1214")).toBe(false);
+  expect(includes("deepseek-v4.1-flash", flash)).toBe(true);
+  expect(includes(flash + " 1214、" + flash, flash)).toBe(true);
+  expect(includes("Step 3.5 Flash 2603", "Step 3.5 Flash")).toBe(false);
+  const codingPlan = "DeepSeek-V4.1 Flash 1214（概览写 deepseek-v4.1-flash 已更新至此版本）、DeepSeek-V4.1 Flash Economy";
+  expect(includes(codingPlan, flash)).toBe(false);
+  expect(includes(codingPlan, flash + " Economy")).toBe(true);
+  expect(includes(codingPlan, flash + " 1214")).toBe(true);
+  for (const snapshot of ["（1214）", "(1214)", " 2026-12-14", " Economy"]) {
+    expect(includes(flash + snapshot, flash), snapshot).toBe(false);
+  }
+  expect(includes(flash + "、" + codingPlan, flash)).toBe(true);
+  expect(includes(flash + " 2026-12-14 起可用", flash)).toBe(true);
+  expect(includes(flash + "（限时免费）", flash)).toBe(true);
+  expect(includes(flash + " 1000 次", flash)).toBe(true);
+  expect(includes(flash + " 2026 年起可用", flash)).toBe(true);
+});
+
 test("版本简写保留系列后缀、否定和额外收费限制，不扩展未声明型号", () => {
   const base = legacy.findPlanReference("plan-0092")!;
   const fixture = (models: string, modelExcludes: string[] = []): Plan => ({ ...base, models, modelExcludes,

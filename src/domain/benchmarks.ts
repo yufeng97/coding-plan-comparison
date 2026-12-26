@@ -36,7 +36,15 @@ export function publicModelExactPattern(name: string) {
     let re = publicPatternCache.get(name);
     if (!re) {
         const pattern = name.split(/[\s-]+/).map(escRe).join("[\\s-]*");
-        re = new RegExp("(^|[^a-z0-9])" + pattern + "(?![a-z0-9.-]|\\s+(?:pro|flash|lite|mini|nano|preview|exp|plus|ultra|max|fast|turbo|thinking)\\b)", "i");
+        // Flash 的快照、Economy 变体及已改指向的旧 ID 不能证明另有无后缀入口。
+        let snapshot = "";
+        if (/(?:^|[\s-])flash$/i.test(name)) {
+            const revision = String.raw`\d{4}(?:\d{4}|-\d{2}-\d{2})?`;
+            // 数字后的用量单位和开通时间仍是说明文字。
+            const boundary = String.raw`(?!\s*(?:次|条|年|起|tokens?\b))(?=$|[\s/、，。；（）(),;])`;
+            snapshot = String.raw`(?!\s+${revision}${boundary}|\s*[（(]\s*${revision}\s*[)）]|\s+economy\b|\s*已更新至)`;
+        }
+        re = new RegExp("(^|[^a-z0-9])" + pattern + snapshot + "(?![a-z0-9.-]|\\s+(?:pro|flash|lite|mini|nano|preview|exp|plus|ultra|max|fast|turbo|thinking)\\b)", "i");
         publicPatternCache.set(name, re);
     }
     return re;
