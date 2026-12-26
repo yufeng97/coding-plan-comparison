@@ -259,6 +259,22 @@
       "checkedAt": "2026-12-23"
     },
     {
+      "id": "2026-12-21-devin-ios-ipad-app",
+      "date": "2026-12-21",
+      "title": "Devin 上架 iPhone 与 iPad，可在移动端继续云端会话",
+      "summary": "美国 App Store 已上架 Cognition 的 Devin 应用，首发日期为 12 月 21 日，当前版本 1.0.1，需 iOS 26 或 iPadOS 26。开发者可在 iPhone 和 iPad 启动云端会话、接收通知并审查合并拉取请求。官网定价页仍列 Pro 每月 20 美元、Max 每月 200 美元。商店内购价格和可用套餐需另行核价。",
+      "category": "tool-update",
+      "vendor": "Cognition",
+      "source": "Devin 官方移动页与美国 App Store",
+      "url": "https://devin.ai/mobile",
+      "evidenceUrls": [
+        "https://apps.apple.com/us/app/devin/id6803634474",
+        "https://devin.ai/pricing"
+      ],
+      "checkedAt": "2026-12-26",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "2026-12-21-anthropic-claude-opus-sonnet-56",
       "date": "2026-12-21",
       "title": "Claude Opus 5.6 与 Sonnet 5.6 正式发布，Claude Code 需升级至 v2.1.354",
@@ -1341,18 +1357,6 @@
       "source": "Qwen Code 官方发行记录",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8",
       "checkedAt": "2026-12-25"
-    },
-    {
-      "id": "2026-12-09-copilot-app-office-preview",
-      "date": "2026-12-09",
-      "title": "Copilot 应用公开预览 Office 文件画布",
-      "summary": "12 月 9 日 GitHub 宣布 Copilot 应用公开预览 Word、Excel 和 PowerPoint。个人套餐默认开启，Business 与 Enterprise 默认关闭，由 Copilot 策略控制。在画布中新建或修改文件需要 Microsoft 365 Copilot 许可，权限遵循 Microsoft 365，新文件保存到 OneDrive。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
     }
   ]
 }

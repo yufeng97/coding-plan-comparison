@@ -2,6 +2,24 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "4f28525cabac4d26b02831625ecfb56f4be4aea10f7a384f68baa94c4efa1685",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "contentHash": "dbdc036451091822a98a9489347f9f18a4f1060756027cf64953c27c37c0a71e",
+      "status": "published",
+      "reviewedAt": "2026-12-26",
+      "reason": "TechCrunch 为发现源。官方移动页与美国 App Store 显示 Devin 已上架，首发 12 月 21 日，当前 1.0.1，需 iOS 26。官网月费未改，商店内购价与套餐资格转巡检。",
+      "curatedId": "2026-12-21-devin-ios-ipad-app",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "581a940e6abd641077ca99abb53c86421134c66746284ed3ec168ce4d2a6c713",
+      "url": "https://ytimesy.com/blog/bash-only",
+      "contentHash": "df72e72e41d744d10d63f1e26f21791de6b972e60622e8653add20a866213b3d",
+      "status": "deferred",
+      "reviewedAt": "2026-12-26",
+      "reason": "官方博客日期为 12 月 25 日，仓库仍只有部署标签，没有完整版本号。条款写免费测试，尚未核实为新的 Coding Plan 厂商。未命中已知厂商，保留待复审。"
+    },
+    {
       "id": "7a40b525240bcaf7b4c9aeaf3b6563cb2c892d7151e9cfe199c6ffdbfe3fc3af",
       "url": "https://kiro.dev/changelog/models/sonnet-5-6/",
       "contentHash": "57c04d24629440d3b4e6670b4371090a9fb5ba257b643d1b545769abfe5768ff",
@@ -2162,7 +2180,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "已核对官方原文和发布日期。涉及套餐资格、计费归属或额度折扣，交巡检核价，本条不改套餐数据。",
-      "curatedId": "2026-12-09-copilot-app-office-preview",
       "needsPricingFollowUp": true
     },
     {
