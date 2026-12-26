@@ -7,9 +7,9 @@ var MAINTENANCE = {
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "5d5325d4009aaec29ac2b6498d9c4dfbd98027f40178a19376ab2aeb542ef299",
-    "history": "a4422cbc2d2a625812b6ceff45389c0fc5bd6469206d8e5f1d39ce132364326e",
-    "calendar": "3936c61707b720119a6cb200d02fa567ac1e987c2529d14deb3e720f1dee852f"
+    "data": "ef4038985ad2374699f0fe34cd5ec79ef2189fd3464fe974fae2d0ef7afdf7e2",
+    "history": "3a41a61f75b78828f2c8b33f361b4cd311579e765caea4fc304720a4d6595d33",
+    "calendar": "372782c4ed3da0a899dd3d11ac412b68101bec57d599e2e884febc7f655f4c29"
   },
   "summary": {
     "total": 350,
@@ -4867,7 +4867,7 @@ var MAINTENANCE = {
       ],
       "reviewOn": "2026-12-26",
       "source": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
-      "note": "截至北京时间 2026-12-25 15:59，符合条件且于 12-22 02:00 前开始的订阅或新增的席位可手动重置一次，降档后不可用。用量优惠另有截止时间。",
+      "note": "2026-12-26 复核：官方帮助页仍写手动重置须在太平洋时间 12 月 24 日 11:59pm 前使用，对应北京时间 12 月 25 日 15:59。该窗口已结束。用量减半计入另有截止时间。",
       "daysUntil": 0,
       "overdue": false,
       "due": true
@@ -4957,6 +4957,22 @@ var MAINTENANCE = {
       "reviewOn": "2027-01-01",
       "source": "https://www.humanlayer.com/shutdown",
       "note": "官方明确12-04关闭托管、取消付费订阅，年底删除客户数据及备份；复核官网公告与迁移状态。",
+      "daysUntil": 6,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "opencode-jev-116-discount-20261231",
+      "title": "复核 OpenCode Jev 1.16 五折结束",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2027-01-01",
+      "source": "https://opencode.ai/docs/console/go/",
+      "note": "文档写 Jev 1.16 五折至 2026-12-31。届时核对该型号标价与月度上限，不按日期自动改价。",
       "daysUntil": 6,
       "overdue": false,
       "due": false
@@ -5486,6 +5502,160 @@ var MAINTENANCE = {
   ],
   "changes": [
     {
+      "changeId": "change-0529f173a3a138cc17cc9979",
+      "id": "plan-0258",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Max",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "季付 ¥1,129，年付 ¥4,266。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。"
+      },
+      "after": {
+        "note": "季付 ¥1,129，年付 ¥4,266。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。 定价页写 DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 10%，并与 Step 5 一样在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减。"
+      },
+      "plan": "Step Plan Max"
+    },
+    {
+      "changeId": "change-06c629a517c27f849d1ae98b",
+      "id": "plan-0240",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Teams",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加席金额与额度待单独核价（官网现写按剩余周期折算）；不含服务账号。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。"
+      },
+      "after": {
+        "note": "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加席金额与额度待单独核价（官网现写按剩余周期折算）；不含服务账号。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 2026-12-26 文档写 Jev 1.16 五折至 2026-12-31。公开目录新增 SubQ Savant 1.5，本档月度上限 $35。"
+      },
+      "plan": "OpenCode Go Teams"
+    },
+    {
+      "changeId": "change-078ff232d778f1cca440012d",
+      "id": "plan-0086",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Flash Pro",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "季付 ¥539、年付 ¥1,860。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。"
+      },
+      "after": {
+        "note": "季付 ¥539、年付 ¥1,860。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。 定价页写 DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 10%，并与 Step 5 一样在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减。"
+      },
+      "plan": "Step Plan Flash Pro"
+    },
+    {
+      "changeId": "change-145ad68bc357af3dc84b0041",
+      "id": "plan-0211",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Pro",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-16 的模型表、新增工具和指定模型抵扣系数见 Lite 备注。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "after": {
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥49.9，公告列明第三个月起恢复原价。 模型与工具同 Lite。2026-12-16 的模型表、新增工具和指定模型抵扣系数见 Lite 备注。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-24 概览新增 kimi-k3.2-flash、doubao-seed-2.2-turbo 与 coze-2.2-turbo。月价未改。"
+      },
+      "plan": "方舟 Coding Plan Pro"
+    },
+    {
+      "changeId": "change-1b34d7c55af78173fd1aea87",
+      "id": "plan-0210",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Coding Plan Lite",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1 Flash 1214（概览写 deepseek-v4.1-flash 已更新至此版本）、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Doubao-Embedding-Vision。不同区域以控制台为准。",
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-16 概览列出 deepseek-v4.1-flash-1214，并写 deepseek-v4.1-flash 已更新至该版本；仍不列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则。活动表：glm-5.4 自 2026-11-23 00:00:00 至 2027-01-31 23:59:59，抵扣系数 3.6（8 折）；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起系数 0.75（在 5 折基础上再 6 折），此前系数 0.875（在 5 折基础上再 7 折），另有长期行系数 1.25（5 折）；deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）；deepseek-v4.1-flash-economy 长期系数 1（5 折）；kimi-k2.8-preview 长期系数 4.8（6 折）；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31 为 5 折，可用量为原用量的 200%。概览的进行中活动未列 minimax-m4。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "after": {
+        "models": "ark-code-latest（Auto）、Doubao-Seed-Evolving、Doubao-Seed-2.1 Pro、Doubao-Seed-2.1 Lite、Doubao-Seed-2.0 Mini、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1 Flash 1214（概览写 deepseek-v4.1-flash 已更新至此版本）、DeepSeek-V4.1 Flash Economy、DeepSeek-V4 Pro、Kimi-K3.1-Pro、Doubao-Embedding-Vision。不同区域以控制台为准、Kimi-K3.2-Flash、Doubao-Seed-2.2-turbo、coze-2.2-turbo。",
+        "note": "2026 年 6 月 8 日至 11 月 8 日活动的前两个月优惠为 ¥9.9，公告列明第三个月起恢复原价。 2026-12-16 概览列出 deepseek-v4.1-flash-1214，并写 deepseek-v4.1-flash 已更新至该版本；仍不列出 Doubao-Seed-Code 与 MiniMax。额度窗口仍是每 5 小时、每周一 00:00:00、每订阅月第 1 日 00:00:00。指定模型活动只改抵扣、不改刷新规则。活动表：glm-5.4 自 2026-11-23 00:00:00 至 2027-01-31 23:59:59，抵扣系数 3.6（8 折）；deepseek-v4.1-flash 自 2026-11-07 至 2027-01-31，11 月 25 日起系数 0.75（在 5 折基础上再 6 折），此前系数 0.875（在 5 折基础上再 7 折），另有长期行系数 1.25（5 折）；deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）；deepseek-v4.1-flash-economy 长期系数 1（5 折）；kimi-k2.8-preview 长期系数 4.8（6 折）；kimi-k3.1-pro 自 2026-10-24 至 2027-01-31 为 5 折，可用量为原用量的 200%。概览的进行中活动未列 minimax-m4。月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-24 概览新增 kimi-k3.2-flash、doubao-seed-2.2-turbo 与 coze-2.2-turbo。月价未改。"
+      },
+      "plan": "方舟 Coding Plan Lite"
+    },
+    {
+      "changeId": "change-22aaa6262a4787854b783123",
+      "id": "plan-0255",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "after": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0、Kimi K3.2 Flash、Doubao-Seed-2.2-turbo、coze-2.2-turbo",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-24 概览新增 kimi-k3.2-flash、doubao-seed-2.2-turbo 与 coze-2.2-turbo，四档或 Lite/Pro 均列出。月价未改。"
+      },
+      "plan": "方舟 Agent Plan（Medium）"
+    },
+    {
+      "changeId": "change-236ce6f1d17ff6d376f9ba4f",
+      "id": "plan-0003",
+      "kind": "plan",
+      "vendor": "Anthropic",
+      "name": "Claude Max（原 Max 5x）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "仅月付；高峰期优先访问。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。个人账号须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前已生效的订阅可在 12-25 15:59 前手动重置一次，降档后不可用。API、额外积分及第三方云入口除外。"
+      },
+      "after": {
+        "note": "仅月付；高峰期优先访问。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。个人账号须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前已生效的订阅曾可在 12-25 15:59 前手动重置一次，该窗口已于北京时间 2026-12-25 15:59 结束，降档后不可用。API、额外积分及第三方云入口除外。"
+      },
+      "plan": "Claude Max（原 Max 5x）"
+    },
+    {
       "changeId": "change-2d700b94793bb2272428d93f",
       "id": "plan-0075",
       "kind": "plan",
@@ -5509,6 +5679,51 @@ var MAINTENANCE = {
         "note": "首次从 Free 升级到 Pro 时，当月剩余时间免费，并赠送 500 个有效期 12 个月的试用 credits。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。"
       },
       "plan": "Pro"
+    },
+    {
+      "changeId": "change-39526b728c8e3d369fa80422",
+      "id": "plan-0256",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Large）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "after": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0、Kimi K3.2 Flash、Doubao-Seed-2.2-turbo、coze-2.2-turbo",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-24 概览新增 kimi-k3.2-flash、doubao-seed-2.2-turbo 与 coze-2.2-turbo，四档或 Lite/Pro 均列出。月价未改。"
+      },
+      "plan": "方舟 Agent Plan（Large）"
+    },
+    {
+      "changeId": "change-3cf316311039c0a30dfcfe76",
+      "id": "plan-0005",
+      "kind": "plan",
+      "vendor": "Anthropic",
+      "name": "Claude Team（标准席位）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "年付 $20/席/月；标准+Premium 席位可混搭。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。组织须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前新增的席位可在 12-25 15:59 前手动重置一次，降档后不可用。Fable 使用额外积分，不参加。API、额外积分及第三方云入口除外。"
+      },
+      "after": {
+        "note": "年付 $20/席/月；标准+Premium 席位可混搭。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。组织须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前新增的席位曾可在 12-25 15:59 前手动重置一次，该窗口已于北京时间 2026-12-25 15:59 结束，降档后不可用。Fable 使用额外积分，不参加。API、额外积分及第三方云入口除外。"
+      },
+      "plan": "Claude Team（标准席位）"
     },
     {
       "changeId": "change-407191955bfc76128452494b",
@@ -5551,6 +5766,125 @@ var MAINTENANCE = {
         "note": "当前月付 $80，季付 $192，年付 $672；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。"
       },
       "plan": "GLM Coding V3 Pro"
+    },
+    {
+      "changeId": "change-545d1d5f466a7d24c39d010f",
+      "id": "plan-0002",
+      "kind": "plan",
+      "vendor": "Anthropic",
+      "name": "Claude Pro",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "年付 $200/年（官方标 $17/月）。用完订阅额度后可等待恢复，也可启用 usage credits 按实际用量另付。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。个人账号须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前已生效的订阅可在 12-25 15:59 前手动重置一次，降档后不可用。Fable 使用额外积分，不参加。API、额外积分及第三方云入口除外。"
+      },
+      "after": {
+        "note": "年付 $200/年（官方标 $17/月）。用完订阅额度后可等待恢复，也可启用 usage credits 按实际用量另付。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。个人账号须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前已生效的订阅曾可在 12-25 15:59 前手动重置一次，该窗口已于北京时间 2026-12-25 15:59 结束，降档后不可用。Fable 使用额外积分，不参加。API、额外积分及第三方云入口除外。"
+      },
+      "plan": "Claude Pro"
+    },
+    {
+      "changeId": "change-59a1b3ffc93c8c5e04630d97",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": [
+          "GPT-6 Luna",
+          "GPT-5.6 Luna",
+          "Claude Haiku 5.5",
+          "GLM-5.4",
+          "GLM-5.3",
+          "GLM-5.3 Flash",
+          "Kimi K3",
+          "Kimi K3.1 Pro",
+          "DeepSeek V4.1 Flash 1214",
+          "DeepSeek V4.1 Flash 1214 Fast",
+          "DeepSeek V4 Pro",
+          "Grok 4.7",
+          "Gemini 4 Argon",
+          "Qwen3.8 Max",
+          "Qwen3.8 Flash",
+          "Qwen3.7 Plus",
+          "Qwen4 Max",
+          "MiniMax M4",
+          "MiniMax M3",
+          "MiniMax M3.1 Flash",
+          "Hy4",
+          "Hy4 Flash",
+          "MiMo V2.6 Flash",
+          "MiMo V2.6 Pro",
+          "Step 5",
+          "LongCat 2.5",
+          "Muse Ember 1.1",
+          "Beam Contributor",
+          "Iceman Contributor Free",
+          "SubQ Savant 1.4 Free",
+          "GLM-5.3 Fast",
+          "Kimi K3.1 Pro Fast",
+          "Kimi K3.2 Flash"
+        ],
+        "models": "Muse Ember 1.1（Meta 地区限制，保留数据 30 天，不用于训练）；Beam Contributor 免费（需允许训练，中国大陆、港澳等地区不可用）；Iceman Contributor Free 限时免费（需允许训练）；SubQ Savant 1.4 Free 限时免费（地区限制，可能保留请求用于滥用核查）。模型受工作区隐私与地区设置限制。",
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。"
+      },
+      "after": {
+        "modelIncludes": [
+          "GPT-6 Luna",
+          "GPT-5.6 Luna",
+          "Claude Haiku 5.5",
+          "GLM-5.4",
+          "GLM-5.3",
+          "GLM-5.3 Flash",
+          "Kimi K3",
+          "Kimi K3.1 Pro",
+          "DeepSeek V4.1 Flash 1214",
+          "DeepSeek V4.1 Flash 1214 Fast",
+          "DeepSeek V4 Pro",
+          "Grok 4.7",
+          "Gemini 4 Argon",
+          "Qwen3.8 Max",
+          "Qwen3.8 Flash",
+          "Qwen3.7 Plus",
+          "Qwen4 Max",
+          "MiniMax M4",
+          "MiniMax M3",
+          "MiniMax M3.1 Flash",
+          "Hy4",
+          "Hy4 Flash",
+          "MiMo V2.6 Flash",
+          "MiMo V2.6 Pro",
+          "Step 5",
+          "LongCat 2.5",
+          "Muse Ember 1.1",
+          "Beam Contributor",
+          "Iceman Contributor Free",
+          "SubQ Savant 1.4 Free",
+          "GLM-5.3 Fast",
+          "Kimi K3.1 Pro Fast",
+          "Kimi K3.2 Flash",
+          "SubQ Savant 1.5",
+          "Hy4.1 flash"
+        ],
+        "models": "Muse Ember 1.1（Meta 地区限制，保留数据 30 天，不用于训练）；Beam Contributor 免费（需允许训练，中国大陆、港澳等地区不可用）；Iceman Contributor Free 限时免费（需允许训练）；SubQ Savant 1.4 Free 限时免费（地区限制，可能保留请求用于滥用核查）；SubQ Savant 1.5。模型受工作区隐私与地区设置限制。",
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 2026-12-26 文档写 Jev 1.16 五折至 2026-12-31。公开目录新增 SubQ Savant 1.5，本档月度上限 $30。"
+      },
+      "plan": "OpenCode Go"
     },
     {
       "changeId": "change-5bb4033c11eaebfbbdf5039c",
@@ -5599,6 +5933,138 @@ var MAINTENANCE = {
       "plan": "GLM Coding V3 Max"
     },
     {
+      "changeId": "change-781055d6d6b8d193e01b26d1",
+      "id": "plan-0085",
+      "kind": "plan",
+      "vendor": "阶跃星辰 StepFun",
+      "name": "Step Plan Flash Plus",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "季付 ¥269、年付 ¥936。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。"
+      },
+      "after": {
+        "note": "季付 ¥269、年付 ¥936。Step 5 与 Step 5 Preview 在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减，部分历史订阅例外。 定价页写 DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 10%，并与 Step 5 一样在北京时间周一至周五 09:00–12:00、14:00–18:00 按低谷的两倍扣减。"
+      },
+      "plan": "Step Plan Flash Plus"
+    },
+    {
+      "changeId": "change-78d9870a9ca4a52431428074",
+      "id": "plan-0257",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Max）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "models",
+        "note"
+      ],
+      "before": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "after": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Seedance-2.0、Doubao-Seedance-2.0-Fast、Doubao-Seedance-2.0-Mini、Doubao-Seedance-2.5、Doubao-Seedance-2.5-Flash、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0、Kimi K3.2 Flash、Doubao-Seed-2.2-turbo、coze-2.2-turbo",
+        "note": "支持视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-24 概览新增 kimi-k3.2-flash、doubao-seed-2.2-turbo 与 coze-2.2-turbo，四档或 Lite/Pro 均列出。月价未改。"
+      },
+      "plan": "方舟 Agent Plan（Max）"
+    },
+    {
+      "changeId": "change-8033ea6fcc059502c8f81343",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "GLM-5.4",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash-1214",
+          "DeepSeek-V4-Pro",
+          "Doubao-Seed-2.0-Mini",
+          "Doubao-Seed-2.1-Lite",
+          "DeepSeek-V4.1-Flash-Economy",
+          "Doubao-Seedream-5-0-Pro",
+          "Doubao-Seedream-5.0-Flash",
+          "Doubao-Seedream-5.5",
+          "Doubao-Embedding-Vision",
+          "Doubao-Seed-TTS-2.0",
+          "Doubao-Seed-ASR-2.0"
+        ],
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+      },
+      "after": {
+        "modelIncludes": [
+          "Doubao-Seed-2.1 Pro",
+          "Doubao-Seed-Evolving",
+          "MiniMax M4",
+          "Kimi K3.1 Pro",
+          "GLM-5.4",
+          "GLM-5.3-Flash",
+          "DeepSeek-V4.1-Flash-1214",
+          "DeepSeek-V4-Pro",
+          "Doubao-Seed-2.0-Mini",
+          "Doubao-Seed-2.1-Lite",
+          "DeepSeek-V4.1-Flash-Economy",
+          "Doubao-Seedream-5-0-Pro",
+          "Doubao-Seedream-5.0-Flash",
+          "Doubao-Seedream-5.5",
+          "Doubao-Embedding-Vision",
+          "Doubao-Seed-TTS-2.0",
+          "Doubao-Seed-ASR-2.0",
+          "Kimi K3.2 Flash",
+          "Doubao-Seed-2.2-turbo",
+          "coze-2.2-turbo"
+        ],
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0、Kimi K3.2 Flash、Doubao-Seed-2.2-turbo、coze-2.2-turbo",
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-24 概览新增 kimi-k3.2-flash、doubao-seed-2.2-turbo 与 coze-2.2-turbo，四档或 Lite/Pro 均列出。月价未改。"
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
+      "changeId": "change-860bcd85fec2eca4d6e8e2ec",
+      "id": "plan-0006",
+      "kind": "plan",
+      "vendor": "Anthropic",
+      "name": "Claude Team（Premium 席位）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "可与标准席位混搭。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。组织须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前新增的席位可在 12-25 15:59 前手动重置一次，降档后不可用。API、额外积分及第三方云入口除外。"
+      },
+      "after": {
+        "note": "可与标准席位混搭。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。组织须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前新增的席位曾可在 12-25 15:59 前手动重置一次，该窗口已于北京时间 2026-12-25 15:59 结束，降档后不可用。API、额外积分及第三方云入口除外。"
+      },
+      "plan": "Claude Team（Premium 席位）"
+    },
+    {
       "changeId": "change-872730a6edaf16f5489e18ca",
       "id": "plan-0077",
       "kind": "plan",
@@ -5622,6 +6088,53 @@ var MAINTENANCE = {
         "note": "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。"
       },
       "plan": "Pro Max"
+    },
+    {
+      "changeId": "change-8ab2e7ce9ce3d05949ee0316",
+      "id": "plan-0004",
+      "kind": "plan",
+      "vendor": "Anthropic",
+      "name": "Claude Ultra（原 Max 20x）",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "官方帮助文档确认 $200/月（网页订阅），仅月付；移动端及税费可能不同。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。个人账号须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，已验证账户仅周用量减半计入。仅在 12-22 02:00 前已生效的订阅可在 12-25 15:59 前手动重置一次，降档后不可用。API、额外积分及第三方云入口除外。"
+      },
+      "after": {
+        "note": "官方帮助文档确认 $200/月（网页订阅），仅月付；移动端及税费可能不同。Claude Code v2.1.354 起可选 Opus 5.6 和 Sonnet 5.6。节日活动按北京时间计算。个人账号须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，已验证账户仅周用量减半计入。仅在 12-22 02:00 前已生效的订阅曾可在 12-25 15:59 前手动重置一次，该窗口已于北京时间 2026-12-25 15:59 结束，降档后不可用。API、额外积分及第三方云入口除外。"
+      },
+      "plan": "Claude Ultra（原 Max 20x）"
+    },
+    {
+      "changeId": "change-8f29a68c7547a5c4d6bcb2f2",
+      "id": "plan-0106",
+      "kind": "plan",
+      "vendor": "Cognition Devin Desktop（原 Windsurf）",
+      "name": "Max",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://apps.apple.com/us/app/devin/id6803634474",
+        "https://devin.ai/mobile",
+        "https://devin.ai/pricing"
+      ],
+      "fields": [
+        "note",
+        "tools"
+      ],
+      "before": {
+        "note": "个人档；Desktop 与云 agent 共用这一订阅",
+        "tools": "Devin Desktop、Devin 云 agent / CLI（同一订阅）"
+      },
+      "after": {
+        "note": "个人档；Desktop 与云 agent 共用这一订阅 官网月费仍为 $200。美国 App Store 列出内购 Max $259.99，未标明周期，目录月价仍按官网。",
+        "tools": "Devin Desktop、Devin 云 agent / CLI（同一订阅）、Devin iPhone 与 iPad 应用"
+      },
+      "plan": "Max"
     },
     {
       "changeId": "change-9cbf66da6a9f219e24451316",
@@ -5650,6 +6163,101 @@ var MAINTENANCE = {
       "plan": "Teams（Credit pooling）"
     },
     {
+      "changeId": "change-acbe174c1fc6a130e239397d",
+      "id": "plan-0007",
+      "kind": "plan",
+      "vendor": "Anthropic",
+      "name": "Claude Enterprise",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "官方年付席位费 $20/席/月，API 用量另计；合同及组织需求联系销售。Claude Code v2.1.354 起支持两款 5.6，企业默认关闭，需管理员启用。节日活动按北京时间计算。限按席位计费的企业，按用量计费、启用 HIPAA、政府机构和公立学校及大学不参加。组织须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前新增的席位可在 12-25 15:59 前手动重置一次，降档后不可用。Fable 仅 Premium 席位参加。API、额外积分及第三方云入口除外。"
+      },
+      "after": {
+        "note": "官方年付席位费 $20/席/月，API 用量另计；合同及组织需求联系销售。Claude Code v2.1.354 起支持两款 5.6，企业默认关闭，需管理员启用。节日活动按北京时间计算。限按席位计费的企业，按用量计费、启用 HIPAA、政府机构和公立学校及大学不参加。组织须在 2026-12-22 02:00 前创建。12-22 03:00 至 2027-01-04 08:00，适用的五小时及每周用量减半计入。仅在 12-22 02:00 前新增的席位曾可在 12-25 15:59 前手动重置一次，该窗口已于北京时间 2026-12-25 15:59 结束，降档后不可用。Fable 仅 Premium 席位参加。API、额外积分及第三方云入口除外。"
+      },
+      "plan": "Claude Enterprise"
+    },
+    {
+      "changeId": "change-b7f61fa146c34a9e8c2947cf",
+      "id": "plan-0089",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。"
+      },
+      "after": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 2026-12-26 文档写 Jev 1.16 五折至 2026-12-31。公开目录新增 SubQ Savant 1.5，本档月度上限 $120。"
+      },
+      "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-cbdc9e9eefa2746c7a0b7c2d",
+      "id": "plan-0110",
+      "kind": "plan",
+      "vendor": "Cognition Devin（云 agent）",
+      "name": "Max",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://apps.apple.com/us/app/devin/id6803634474",
+        "https://devin.ai/mobile",
+        "https://devin.ai/pricing"
+      ],
+      "fields": [
+        "note",
+        "tools"
+      ],
+      "before": {
+        "note": "面向持续超 Pro 配额用户",
+        "tools": "Devin"
+      },
+      "after": {
+        "note": "面向持续超 Pro 配额用户 官网月费仍为 $200。美国 App Store 列出内购 Max $259.99，未标明周期，目录月价仍按官网。",
+        "tools": "Devin、Devin iPhone 与 iPad 应用"
+      },
+      "plan": "Max"
+    },
+    {
+      "changeId": "change-d00794535c1249885999c1d3",
+      "id": "plan-0105",
+      "kind": "plan",
+      "vendor": "Cognition Devin Desktop（原 Windsurf）",
+      "name": "Pro",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://apps.apple.com/us/app/devin/id6803634474",
+        "https://devin.ai/mobile",
+        "https://devin.ai/pricing"
+      ],
+      "fields": [
+        "note",
+        "tools"
+      ],
+      "before": {
+        "note": "旧 Windsurf Pro $15/月用户永久保价；Desktop 与云 agent 共用这一订阅",
+        "tools": "Devin Desktop、Devin 云 agent / CLI（同一订阅）"
+      },
+      "after": {
+        "note": "旧 Windsurf Pro $15/月用户永久保价；Desktop 与云 agent 共用这一订阅 官网月费仍为 $20。美国 App Store 列出内购 Pro $25.99，未标明周期，目录月价仍按官网。",
+        "tools": "Devin Desktop、Devin 云 agent / CLI（同一订阅）、Devin iPhone 与 iPad 应用"
+      },
+      "plan": "Pro"
+    },
+    {
       "changeId": "change-dbc2879075c22f10ec077b52",
       "id": "plan-0076",
       "kind": "plan",
@@ -5673,6 +6281,30 @@ var MAINTENANCE = {
         "note": "个人用户可通过 social login / AWS Builder ID 自行购买；官方计价原文为每用户每月，税另计，团队使用每位开发者须独立订阅。加购 $0.04/credit。首次升级 $20 账单抵扣属于一次性优惠，不能抵减正常续费价；官网现行页未列年付价。 2026-12-02 定价页：AWS GovCloud（US）价格约比商业区高 20%，且没有免费档。社交登录或 AWS Builder ID 的可购买账单地址包含 China；模型是否可用仍取决于各模型供应商的地区政策。加购包为 $5（125 credits）至 $100，未用完的加购 credits 自购买日起 12 个月有效。 Kiro 从 2026-12-24 起在美国区实验性开放 Claude Sonnet 5.6，可在 IDE、CLI、Crew 和 Web 中使用。"
       },
       "plan": "Pro+"
+    },
+    {
+      "changeId": "change-e436cb415bb600ec9a9caebc",
+      "id": "plan-0017",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Google AI Pro",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://antigravity.google/docs/plans/"
+      ],
+      "fields": [
+        "note",
+        "tools"
+      ],
+      "before": {
+        "note": "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits。2026-12-15 Antigravity 文档：付费 Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可在共享 Gemini 额度内使用 Gemini 4 Neon、Carbon、Hydrogen。Pro 的 Claude Sonnet 5.5 和 Opus 5.5 仅限非试用订阅，设备捆绑试用也不包含。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。 2026-12-18 Helium 进入所有 Antigravity 档位，普通 Pro 试用默认 Helium，仍可用 Hydrogen；Helium 未单列套餐限额。",
+        "tools": "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules"
+      },
+      "after": {
+        "note": "美国月付 $19.99、年付 $199.99（折月约 $16.67）；含 $10/月 GCP credits。2026-12-15 Antigravity 文档：付费 Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可在共享 Gemini 额度内使用 Gemini 4 Neon、Carbon、Hydrogen。Pro 的 Claude Sonnet 5.5 和 Opus 5.5 仅限非试用订阅，设备捆绑试用也不包含。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。2026-12-09 至 2027-01-09 的第三方编程代理试点不含本档，只面向个人 Google AI Ultra。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。 2026-12-18 Helium 进入所有 Antigravity 档位，普通 Pro 试用默认 Helium，仍可用 Hydrogen；Helium 未单列套餐限额。 2026-12-26 套餐页写明全部个人档可使用 Antigravity Mobile。",
+        "tools": "Gemini 应用、AI Studio、Antigravity（agentic IDE）、Jules、Antigravity Android 与 iOS 应用"
+      },
+      "plan": "Google AI Pro"
     },
     {
       "changeId": "change-eb074492ec65f2fa000bbfb5",
@@ -5736,6 +6368,53 @@ var MAINTENANCE = {
         "note": "当前月付 $18，季付 $43.2，年付 $151.2；旧公告金额已过时。非高峰减半及限时活动按官方使用文档执行。2026-11-24 至 2027-01-31，GLM-5.3-Flash 按原积分消耗的 50% 计。使用 AutoClaw 时，有周额度的套餐可用 GLM-5.4 额度为 GLM-5.3 的 1.5 倍。"
       },
       "plan": "GLM Coding V3 Lite"
+    },
+    {
+      "changeId": "change-fba02c83f000ea91eaef7351",
+      "id": "plan-0109",
+      "kind": "plan",
+      "vendor": "Cognition Devin（云 agent）",
+      "name": "Pro",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://apps.apple.com/us/app/devin/id6803634474",
+        "https://devin.ai/mobile",
+        "https://devin.ai/pricing"
+      ],
+      "fields": [
+        "note",
+        "tools"
+      ],
+      "before": {
+        "note": "单用户",
+        "tools": "Devin、Slack/Linear/MCP 集成"
+      },
+      "after": {
+        "note": "单用户 官网月费仍为 $20。美国 App Store 列出内购 Pro $25.99，未标明周期，目录月价仍按官网。",
+        "tools": "Devin、Slack/Linear/MCP 集成、Devin iPhone 与 iPad 应用"
+      },
+      "plan": "Pro"
+    },
+    {
+      "changeId": "change-fcf3b4be91b440ee5d9661c7",
+      "id": "plan-0243",
+      "kind": "plan",
+      "vendor": "Google",
+      "name": "Antigravity Free",
+      "checkedAt": "2026-12-26",
+      "sourceUrls": [
+        "https://antigravity.google/docs/plans/"
+      ],
+      "fields": [
+        "tools"
+      ],
+      "before": {
+        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和编辑器补全"
+      },
+      "after": {
+        "tools": "Antigravity 桌面应用、CLI、IDE 扩展和编辑器补全、Antigravity Android 与 iOS 应用"
+      },
+      "plan": "Antigravity Free"
     },
     {
       "changeId": "change-132ec8edec0a2bd94a1c2dad",
@@ -24162,7 +24841,7 @@ var MAINTENANCE = {
     {
       "vendor": "Anthropic",
       "path": "feeds/anthropic-744205e4.xml",
-      "changes": 15
+      "changes": 21
     },
     {
       "vendor": "Augment Code",
@@ -24192,12 +24871,12 @@ var MAINTENANCE = {
     {
       "vendor": "Cognition Devin Desktop（原 Windsurf）",
       "path": "feeds/cognition-devin-desktop-51cb2f99.xml",
-      "changes": 1
+      "changes": 3
     },
     {
       "vendor": "Cognition Devin（云 agent）",
       "path": "feeds/cognition-devin-agent-b620dea1.xml",
-      "changes": 1
+      "changes": 3
     },
     {
       "vendor": "Command Code",
@@ -24242,7 +24921,7 @@ var MAINTENANCE = {
     {
       "vendor": "Google",
       "path": "feeds/google-ce770667.xml",
-      "changes": 56
+      "changes": 58
     },
     {
       "vendor": "HumanLayer",
@@ -24292,7 +24971,7 @@ var MAINTENANCE = {
     {
       "vendor": "OpenCode (Anomaly/SST)",
       "path": "feeds/opencode-anomaly-sst-b37c3c66.xml",
-      "changes": 31
+      "changes": 34
     },
     {
       "vendor": "OpenRouter",
@@ -24397,7 +25076,7 @@ var MAINTENANCE = {
     {
       "vendor": "火山引擎方舟（字节）",
       "path": "feeds/vendor-61a9ad49.xml",
-      "changes": 49
+      "changes": 55
     },
     {
       "vendor": "火山引擎（豆包/方舟）",
@@ -24447,7 +25126,7 @@ var MAINTENANCE = {
     {
       "vendor": "阶跃星辰 StepFun",
       "path": "feeds/stepfun-52b7adcd.xml",
-      "changes": 5
+      "changes": 8
     },
     {
       "vendor": "阿里云 Qoder CN（原通义灵码）",

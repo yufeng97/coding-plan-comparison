@@ -2,6 +2,16 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-26 每日巡检
+
+- 方舟 Coding Plan 与 Agent Plan 个人版概览新增 `kimi-k3.2-flash`、`doubao-seed-2.2-turbo` 和 `coze-2.2-turbo`。Agent Plan 四档均列出。两类套餐目录月价未改。[Coding Plan 概览](https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh) [Agent Plan 概览](https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh)
+- Devin 官网 Pro 与 Max 仍为每月 $20 与 $200。美国 App Store 列出内购 $25.99 与 $259.99，未标明周期，目录月价仍按官网。[定价页](https://devin.ai/pricing) [美国商店](https://apps.apple.com/us/app/devin/id6803634474)
+- Claude 节日手动重置窗口已于北京时间 2026-12-25 15:59 结束。用量减半计入仍持续到 2027-01-04 08:00。月费未改。[帮助页](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)
+- OpenCode Go 月费未改。Jev 1.16 五折至 2026-12-31。公开目录新增 SubQ Savant 1.5。[Go 文档](https://opencode.ai/docs/console/go/)
+- 阶跃 Step Plan 现售档月费未改。DeepSeek V4.1 Flash 月度上限为套餐总额度的 10%。[定价页](https://platform.stepfun.com/docs/zh/step-plan/pricing)
+- Antigravity 个人套餐页写明 Android 与 iOS 应用可用于全部个人档。额度窗口未改。[套餐说明](https://antigravity.google/docs/plans/)
+- 上述记录均为权益核实，原核价日与价格证据保留。
+
 ## 2026-12-21 每日巡检
 
 - Google AI Ultra 试点指南现列 Gemini Helium，七个合格客户端与五个模型共享独立月池，额度仍未公布。Amp 的模型选择器确认 Helium，Hobby 及各 Individual 档支持外部订阅；个人 Ultra 试点截至 2027-01-09，继续保留账户资格、独立 Google 限额及另计工具限制。[Google 指南](https://aistudio.google.com/docs/google-ai-plan-in-other-apps) [Amp 模型选择器](https://ampcode.com/docs/model-selector) [Amp 档位](https://ampcode.com/pricing)

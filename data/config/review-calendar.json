@@ -381,7 +381,20 @@
       ],
       "reviewOn": "2026-12-26",
       "source": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
-      "note": "截至北京时间 2026-12-25 15:59，符合条件且于 12-22 02:00 前开始的订阅或新增的席位可手动重置一次，降档后不可用。用量优惠另有截止时间。"
+      "note": "2026-12-26 复核：官方帮助页仍写手动重置须在太平洋时间 12 月 24 日 11:59pm 前使用，对应北京时间 12 月 25 日 15:59。该窗口已结束。用量减半计入另有截止时间。"
+    },
+    {
+      "id": "opencode-jev-116-discount-20261231",
+      "title": "复核 OpenCode Jev 1.16 五折结束",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2027-01-01",
+      "source": "https://opencode.ai/docs/console/go/",
+      "note": "文档写 Jev 1.16 五折至 2026-12-31。届时核对该型号标价与月度上限，不按日期自动改价。"
     },
     {
       "id": "claude-holiday-usage-20270104",
