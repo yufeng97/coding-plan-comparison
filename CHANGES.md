@@ -2,15 +2,18 @@
 
 > 按数据核查和代码修复批次记录。
 
-## 2026-12-26 每日巡检
+## 2026-12-27 套餐模型与使用条件复核
 
-- 方舟 Coding Plan 与 Agent Plan 个人版概览新增 `kimi-k3.2-flash`、`doubao-seed-2.2-turbo` 和 `coze-2.2-turbo`。Agent Plan 四档均列出。两类套餐目录月价未改。[Coding Plan 概览](https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh) [Agent Plan 概览](https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh)
-- Devin 官网 Pro 与 Max 仍为每月 $20 与 $200。美国 App Store 列出内购 $25.99 与 $259.99，未标明周期，目录月价仍按官网。[定价页](https://devin.ai/pricing) [美国商店](https://apps.apple.com/us/app/devin/id6803634474)
-- Claude 节日手动重置窗口已于北京时间 2026-12-25 15:59 结束。用量减半计入仍持续到 2027-01-04 08:00。月费未改。[帮助页](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)
-- OpenCode Go 月费未改。Jev 1.16 五折至 2026-12-31。公开目录新增 SubQ Savant 1.5。[Go 文档](https://opencode.ai/docs/console/go/)
-- 阶跃 Step Plan 现售档月费未改。DeepSeek V4.1 Flash 月度上限为套餐总额度的 10%。[定价页](https://platform.stepfun.com/docs/zh/step-plan/pricing)
-- Antigravity 个人套餐页写明 Android 与 iOS 应用可用于全部个人档。额度窗口未改。[套餐说明](https://antigravity.google/docs/plans/)
-- 上述记录均为权益核实，原核价日与价格证据保留。
+- 方舟两类个人套餐在 12 月 23 日接入 Kimi K3.2 Flash、Doubao Seed 2.2 Turbo 和 Coze 2.2 Turbo。[Coding Plan 上线表](https://docs.volcengine.com/docs/ark/coding-plan-personal-model-release?lang=zh) · [Agent Plan 上线表](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh)
+- 方舟个人版 Kimi K3.2 Flash 限时优惠至 2027 年 1 月 5 日，两个入口按各自活动说明复核。[Coding Plan](https://docs.volcengine.com/docs/ark/coding-plan-personal-model-discount?lang=zh) · [Agent Plan](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh)
+- Kimi API 开放平台计划 12 月底下线 K2 系列，尚无具体停服时刻。已安排迁移复核。[官方说明](https://platform.kimi.com/docs/pricing/chat)
+- Step Plan 的 DeepSeek V4.1 Flash 与 Step 系列共用余额，每月最多使用套餐月度 Credit 的 10%。高峰按 2 倍扣减，中国法定节假日除外。[套餐计费](https://platform.stepfun.com/docs/zh/step-plan/pricing) · [模型 ID](https://platform.stepfun.com/docs/zh/guides/models/deepseek-v4-1-flash)
+- OpenCode Go 按调用 ID 统一 Hy4.1 flash 名称，补充 SubQ Savant 1.5 和 Jev 1.16 分档上限及地区限制。Jev 1.16 五折至 12 月 31 日。[Go 文档](https://opencode.ai/docs/console/go/) · [模型目录](https://opencode.ai/inference/go/v1/models)
+- Antigravity 个人档均可使用 Android 和 iOS 应用，共享账户额度。[个人套餐](https://antigravity.google/docs/plans/)
+- Devin 美区商店内购未注明周期，保留官网价格和原核价日，移动端订阅资格待核实。[官网](https://devin.ai/pricing) · [美国商店](https://apps.apple.com/us/app/devin/id6803634474)
+- 已为 Copilot Business 和 Enterprise 的代码审查默认付费方加入 12 月 30 日复核提醒。[GitHub 公告](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/)
+- Claude 节日手动重置已于北京时间 12 月 25 日 15:59 截止，符合资格的用量减半计入持续到 2027 年 1 月 4 日 08:00。[活动规则](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)
+- Freebuff 12 月 26 日生效的隐私政策说明了部分模型对提示和项目数据的训练用途及地区限制。[隐私政策](https://freebuff.com/privacy-policy)
 
 ## 2026-12-21 每日巡检
 
