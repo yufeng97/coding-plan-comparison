@@ -15,6 +15,8 @@
 - 已为 Copilot Business 和 Enterprise 的代码审查默认付费方加入 12 月 30 日复核提醒。[GitHub 公告](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/)
 - Claude 节日手动重置已于北京时间 12 月 25 日 15:59 截止，符合资格的用量减半计入持续到 2027 年 1 月 4 日 08:00。[活动规则](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)
 - Freebuff 12 月 26 日生效的隐私政策说明了部分模型对提示和项目数据的训练用途及地区限制。[隐私政策](https://freebuff.com/privacy-policy)
+- 千问 Token Plan 个人版和团队版权益页现已写出空闲时段五折窗口；个人版另写夜间四折。更新日志 12 月 15 日条目现写空闲时段五折。月费未改。[个人版](https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview) · [团队版](https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview) · [更新日志](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates)
+- 方舟 Agent Plan Small 展示模型栏补齐已核实的 Kimi K3.2 Flash、Doubao Seed 2.2 Turbo 和 Coze 2.2 Turbo。月价未改。[Agent Plan 概览](https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh)
 
 ## 2026-12-21 每日巡检
 
