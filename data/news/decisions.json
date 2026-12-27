@@ -2,6 +2,32 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "9da9f15d3d55f23d65a7786870906d68a52ba5caf3b8c1f8effea6baf36d0323",
+      "url": "https://startscreen.gg/",
+      "contentHash": "02b7f7744016693cc3296defeec5b7a43a165a11919b7dac1bae3e2b5fdf2ace",
+      "status": "rejected",
+      "reviewedAt": "2026-12-27",
+      "reason": "官网是浏览器游戏托管与玩家时长订阅，plans.js 列出 Free、Plus 每月 4.99 美元和 Unlimited 每月 9.99 美元。发布文档面向游戏构建，不是编程套餐、编程模型或编程 Agent 发行。"
+    },
+    {
+      "id": "6ffc3978c0f6f8573a57466f0f87fb0ab1e54d2c90f26fcbba19d94f4743cc9b",
+      "url": "https://github.com/nitin33singh/shippanda",
+      "contentHash": "2f9fbad051c4478701238a4917f3d7d96eac39cdc12822810f544c86aa441635",
+      "status": "deferred",
+      "reviewedAt": "2026-12-27",
+      "reason": "npm 与标签提交显示 0.7.0 于 12 月 14 日发布，GitHub Release 说明到 12 月 26 日才补上。社区帖日期不能当作首发。Codex 入口仍标实验性，token 节省未见独立复测。保留新工具线索。"
+    },
+    {
+      "id": "9e5e9c5a5f1f3925f1f4fe4ef3d2ae2fa6046735fdd0d40ef75aae1d0636a5e8",
+      "url": "https://github.com/gi-dellav/zerostack/releases/tag/v1.8.8",
+      "contentHash": "ffce4ecfecd927f6bb01e01651f388b3f9edb47034f40f3ddf3dbf8247ba640a",
+      "status": "published",
+      "reviewedAt": "2026-12-27",
+      "reason": "官方发行记录确认 v1.8.8 于 12 月 26 日正式发布，crates.io 同日上架。文档写 ChatGPT Plus 与 Pro 登录，走 Codex 后端。不把第三方客户端说明写成 OpenAI 新权益，转巡检核资格。",
+      "curatedId": "2026-12-26-zerostack-188-chatgpt",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "35a75cd4d3158323c0fd726588c7c8ef3cbc363c13ca85f302c9ced3b7dce75c",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
       "contentHash": "edaa0436bc7e12bb9c72b3e562c7b7f0a30025d97caa90236049adb1b93e39a6",
@@ -324,10 +350,10 @@
     {
       "id": "ce2bbf5018d9b595c1e95d2d1441c8dd0113eb5e25b4d8a8d815beeb1861fb0b",
       "url": "https://quesma.com/blog/gguf-backdoor/",
-      "contentHash": "6cab4cb4a247ef9caac5f1c1634bd262db03bec02dd7968799f97ff4501dc090",
+      "contentHash": "2cc7e8bf1d198e7b5f1b011a601713bb334f55c2d085a7918f37c251d3b5b56d",
       "status": "rejected",
-      "reviewedAt": "2026-12-25",
-      "reason": "本地推理的安全研究案例，未发布可选用的新编程模型或订阅。"
+      "reviewedAt": "2026-12-27",
+      "reason": "Quesma 官方博文日期仍为 2026 年 12 月 23 日。内容仍是本地 GGUF 聊天模板后门研究，未发布可选用的新编程模型或订阅。"
     },
     {
       "id": "e5ac59218121b3cd2e8d69c1b20bb7f774233b149186d7eae5b42d11e396c45d",
