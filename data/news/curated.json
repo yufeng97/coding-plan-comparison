@@ -2,6 +2,22 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-28-termexo-0310-beta2",
+      "date": "2026-12-28",
+      "title": "Termexo v0.31.0-beta.2 将图片粘贴扩展到八款编程助手",
+      "summary": "Windows、macOS 和 Linux 桌面端现在都能把截图粘贴到 Claude Code、Codex CLI、OpenCode、Pi Agent、Grok Build、Antigravity、Kimi Code CLI 和 Amp CLI。此版还修复了多终端启动时工作中心意外关闭的问题。试用需在应用更新设置里切换到测试版渠道，默认下载仍是稳定版 v0.30.0。",
+      "category": "tool-update",
+      "vendor": "Termexo",
+      "source": "Termexo 官方发行说明与下载页",
+      "url": "https://github.com/gemron/Termexo/releases/tag/v0.31.0-beta.2",
+      "evidenceUrls": [
+        "https://www.termexo.com/",
+        "https://github.com/gemron/Termexo/releases/tag/v0.30.0"
+      ],
+      "checkedAt": "2026-12-28",
+      "needsPricingFollowUp": false
+    },
+    {
       "id": "2026-12-27-zerostack-188-chatgpt",
       "date": "2026-12-27",
       "title": "Zerostack v1.8.8 增加 ChatGPT 登录与 macOS 沙箱",
@@ -1355,18 +1371,6 @@
       "source": "GitHub 官方更新日志",
       "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
       "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-10-github-desktop-4-copilot-commits",
-      "date": "2026-12-10",
-      "title": "GitHub Desktop 4.0 按账号提交并拆分 Copilot 提交",
-      "summary": "12 月 10 日 GitHub Desktop 4.0 为每个登录账号单独设置提交姓名和邮箱，仓库按所属账号提交，不再沿用全局 Git 身份；与外部 Git 程序共享身份默认关闭。Copilot 可把选中改动拆成多次提交并生成说明，官方写明所有 Copilot 套餐可用。Desktop 本身可免费下载。",
-      "category": "tool-update",
-      "vendor": "GitHub",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
-      "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
     }
   ]
