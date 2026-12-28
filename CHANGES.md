@@ -2,6 +2,11 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-28 套餐权益复核
+
+- 按[千问个人版](https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview)和[团队版](https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview)核对七档的模型版本、空闲五折时段和适用范围。个人版另有两款 Qwen3.8 的夜间四折。按[现行更新日志](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates)更正 12 月 15 日的说明。
+- [方舟 Agent Plan](https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh) Small 的模型栏补齐 Kimi K3.2 Flash、Doubao Seed 2.2 Turbo 和 Coze 2.2 Turbo。月费、续费及核价日期均保留。
+
 ## 2026-12-27 套餐模型与使用条件复核
 
 - 方舟两类个人套餐在 12 月 23 日接入 Kimi K3.2 Flash、Doubao Seed 2.2 Turbo 和 Coze 2.2 Turbo。[Coding Plan 上线表](https://docs.volcengine.com/docs/ark/coding-plan-personal-model-release?lang=zh) · [Agent Plan 上线表](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh)
@@ -25,7 +30,7 @@
 ## 2026-12-16 每日巡检
 
 - 方舟活动表写出抵扣系数。deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 为 0.75，长期系数为 1.25。minimax-m4 自 2026-12-08 至 2026-12-21 为 1.6。glm-5.4 自 2026-11-23 起为 3.6。Coding Plan 概览写 flash 已更新至 1214，并增加 WorkBuddy、ZCode、Hermes Agent。Agent Plan 目录月价仍为 ¥40 / ¥200 / ¥500 / ¥1,000。勾选自动续费后每次续 1 个月。[Agent Plan 模型表](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md)已将 Flash 更新为 1214，四档均可使用。Small 仍不含 Kimi K3。[抵扣活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md)
-- 千问 Token Plan 个人版和团队版上线 deepseek-v4.1-flash-1214。更新日志写限时夜间五折，没有写出折扣时段。月费未改。[更新日志](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates)
+- 千问 Token Plan 个人版和团队版上线 deepseek-v4.1-flash-1214。空闲时段优惠的具体说明见 12 月 28 日复核记录。[更新日志](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates)
 - GitHub Copilot 在太平洋时间 2026-12-31 23:59 前，对 Adaptive 自动代码审查给予七折。手动审查以及其他力度不含。2027-01-14 起，无其他设置时的默认力度改为 Adaptive。月费未改。[更新日志](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/)
 - MiniMax-M4-Highspeed 仅按量付费。国际价为每百万 tokens 输入 $1.60、缓存读取 $0.10、输出 $6.20。M Plan 四档未列入该型号。[价目](https://platform.minimax.io/docs/pricing/overview)
 - 新增 Proton Lumo。Free $0。Basic、Plus、Ultra 月付 $12.99 / $24.99 / $49.99，年付折月 $9.99 / $19.99 / $39.99。Ultra 含每月 $50 API credits。Professional 每用户月付 $14.99。用量条数未公布。Free、Basic 和 Plus 使用 Lumo Code 需自备第三方 API 密钥。[定价页](https://proton.me/lumo/pricing)

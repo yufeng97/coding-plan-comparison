@@ -2,6 +2,260 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "changeId": "change-0da3ca11b4db1ce35efc151d",
+      "id": "plan-0206",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Standard",
+      "checkedAt": "2026-12-28",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "after": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "plan": "Token Plan 个人版 Standard"
+    },
+    {
+      "changeId": "change-7a312950678070a4d199c1ee",
+      "id": "plan-0212",
+      "kind": "plan",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Small）",
+      "checkedAt": "2026-12-28",
+      "sourceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+      ],
+      "fields": [
+        "models"
+      ],
+      "before": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0"
+      },
+      "after": {
+        "models": "Auto、Doubao-Seed-2.1 Pro、Doubao-Seed-Evolving、MiniMax M4、Kimi K3.1 Pro、GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、Doubao-Seed-2.0-Mini、Doubao-Seed-2.1-Lite、DeepSeek-V4.1-Flash-Economy、Doubao-Seedream-5-0-Pro、Doubao-Seedream-5.0-Flash、Doubao-Seedream-5.5、Doubao-Embedding-Vision、Doubao-Seed-TTS-2.0、Doubao-Seed-ASR-2.0、Kimi K3.2 Flash、Doubao Seed 2.2 Turbo、Coze 2.2 Turbo"
+      },
+      "plan": "方舟 Agent Plan（Small）"
+    },
+    {
+      "changeId": "change-9c2cc23b6e7b1770120d9229",
+      "id": "plan-0275",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（尊享座席）",
+      "checkedAt": "2026-12-28",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/model-studio/token-plan-team-overview",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": null,
+        "models": "Auto、Qwen4-Max、Qwen4-35B-A3B、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214 等，具体范围以团队版列表为准。",
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。"
+      },
+      "after": {
+        "modelIncludes": [
+          "Qwen4-Max",
+          "Qwen4-35B-A3B",
+          "Qwen3.8-Max",
+          "Qwen3.8-Flash",
+          "DeepSeek-V4-Pro-0813",
+          "DeepSeek-V4-Flash-0731",
+          "DeepSeek-V4.1-Flash",
+          "DeepSeek-V4.1-Flash-1017",
+          "DeepSeek-V4.1-Flash-1214",
+          "GLM-5.4",
+          "Kimi K3.1 Pro"
+        ],
+        "models": "Auto、Qwen4-Max、Qwen4-35B-A3B、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4-Pro-0813、DeepSeek-V4-Flash-0731、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214、GLM-5.4、Kimi K3.1 Pro 等，文本、图像、视频、语音统一抵扣 Credits。",
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。 限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。"
+      },
+      "plan": "Token Plan 团队版（尊享座席）"
+    },
+    {
+      "changeId": "change-9da5ca187268faa03a17d506",
+      "id": "plan-0207",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Pro",
+      "checkedAt": "2026-12-28",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "after": {
+        "note": "附赠 Harness 权益。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "plan": "Token Plan 个人版 Pro"
+    },
+    {
+      "changeId": "change-c3b3eb58ab355b2ef1e941c5",
+      "id": "plan-0204",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Lite",
+      "checkedAt": "2026-12-28",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": null,
+        "models": "Auto、Qwen4-Max、Qwen4-35B-A3B、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、GLM-5.4、GLM-5.3 等，另含图像、语音和视频模型。",
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "after": {
+        "modelIncludes": [
+          "Qwen4-Max",
+          "Qwen4-35B-A3B",
+          "DeepSeek-V4-Pro-0813",
+          "DeepSeek-V4-Flash-0731",
+          "Qwen3.8-Max",
+          "Qwen3.8-Flash",
+          "DeepSeek-V4.1-Flash",
+          "DeepSeek-V4.1-Flash-1017",
+          "DeepSeek-V4.1-Flash-1214",
+          "DeepSeek-V4-Pro",
+          "GLM-5.4",
+          "GLM-5.3"
+        ],
+        "models": "Auto、Qwen4-Max、Qwen4-35B-A3B、DeepSeek-V4-Pro-0813、DeepSeek-V4-Flash-0731、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro、GLM-5.4、GLM-5.3 等，另含图像、语音和视频模型。",
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "plan": "Token Plan 个人版 Lite"
+    },
+    {
+      "changeId": "change-dc58673aeae8274151b6e091",
+      "id": "plan-0205",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Essential",
+      "checkedAt": "2026-12-28",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "after": {
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。"
+      },
+      "plan": "Token Plan 个人版 Essential"
+    },
+    {
+      "changeId": "change-ddc76c8514f2d357abaf763c",
+      "id": "plan-0274",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（高级座席）",
+      "checkedAt": "2026-12-28",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/model-studio/token-plan-team-overview",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": null,
+        "models": "Auto、Qwen4-Max、Qwen4-35B-A3B、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214 等，具体范围以团队版列表为准。",
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。"
+      },
+      "after": {
+        "modelIncludes": [
+          "Qwen4-Max",
+          "Qwen4-35B-A3B",
+          "Qwen3.8-Max",
+          "Qwen3.8-Flash",
+          "DeepSeek-V4-Pro-0813",
+          "DeepSeek-V4-Flash-0731",
+          "DeepSeek-V4.1-Flash",
+          "DeepSeek-V4.1-Flash-1017",
+          "DeepSeek-V4.1-Flash-1214",
+          "GLM-5.4",
+          "Kimi K3.1 Pro"
+        ],
+        "models": "Auto、Qwen4-Max、Qwen4-35B-A3B、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4-Pro-0813、DeepSeek-V4-Flash-0731、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214、GLM-5.4、Kimi K3.1 Pro 等，文本、图像、视频、语音统一抵扣 Credits。",
+        "note": "按成员分配和回收席位，个人版与团队版支持的模型不同。加油包另购，跨席位共享，有效期 1 个月。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。 限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。"
+      },
+      "plan": "Token Plan 团队版（高级座席）"
+    },
+    {
+      "changeId": "change-e0cd111f7b5a4a2a0b6038b0",
+      "id": "plan-0208",
+      "kind": "plan",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 团队版（标准座席）",
+      "checkedAt": "2026-12-28",
+      "sourceUrls": [
+        "https://help.aliyun.com/zh/model-studio/token-plan-team-overview",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview",
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates"
+      ],
+      "fields": [
+        "modelIncludes",
+        "models",
+        "note"
+      ],
+      "before": {
+        "modelIncludes": null,
+        "models": "Auto、Qwen4-Max、Qwen4-35B-A3B、GLM-5.4、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214、Kimi K3.1 Pro 等，文本、图像、视频、语音统一抵扣 Credits。",
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。2026-12-15 起团队版也可使用 deepseek-v4.1-flash-1214。官网写限时空闲时段五折，具体时段见权益页。月费未改。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。"
+      },
+      "after": {
+        "modelIncludes": [
+          "Qwen4-Max",
+          "Qwen4-35B-A3B",
+          "Qwen3.8-Max",
+          "Qwen3.8-Flash",
+          "DeepSeek-V4-Pro-0813",
+          "DeepSeek-V4-Flash-0731",
+          "DeepSeek-V4.1-Flash",
+          "DeepSeek-V4.1-Flash-1017",
+          "DeepSeek-V4.1-Flash-1214",
+          "GLM-5.4",
+          "Kimi K3.1 Pro"
+        ],
+        "models": "Auto、Qwen4-Max、Qwen4-35B-A3B、Qwen3.8-Max、Qwen3.8-Flash、DeepSeek-V4-Pro-0813、DeepSeek-V4-Flash-0731、DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214、GLM-5.4、Kimi K3.1 Pro 等，文本、图像、视频、语音统一抵扣 Credits。",
+        "note": "按席位按月计费，支持团队分配与回收席位。个人版和团队版的可选模型不同。2026-12-15 起团队版也可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个席位可用 1 个主 API Key 和最多 4 个副 API Key，仅供该成员本人使用，共用席位 Credits。仅副密钥可删除。"
+      },
+      "plan": "Token Plan 团队版（标准座席）"
+    },
+    {
       "changeId": "change-002dd79bcca30b4195c3fa05",
       "id": "plan-0204",
       "kind": "plan",
