@@ -2,6 +2,21 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-28-qwen-code-0331",
+      "date": "2026-12-28",
+      "title": "Qwen Code v0.33.1 支持直接修改模型 ID 并同步更新引用",
+      "summary": "在 Web Shell 的提供商设置中更改上游模型 ID 后，Qwen Code 会一并更新默认模型、备用列表和子会话策略等引用，无需先删除再添加。托管智能体的会话列表也能显示等待审批和待回答的问题。",
+      "category": "tool-update",
+      "vendor": "千问 Qwen",
+      "source": "Qwen Code 官方发行说明与功能记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+      "evidenceUrls": [
+        "https://github.com/QwenLM/qwen-code/pull/22473",
+        "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.33.1"
+      ],
+      "checkedAt": "2026-12-29"
+    },
+    {
       "id": "2026-12-28-termexo-0310-beta2",
       "date": "2026-12-28",
       "title": "Termexo v0.31.0-beta.2 将图片粘贴扩展到八款编程助手",
@@ -16,6 +31,31 @@
       ],
       "checkedAt": "2026-12-28",
       "needsPricingFollowUp": false
+    },
+    {
+      "id": "2026-12-27-mateone-031",
+      "date": "2026-12-27",
+      "title": "MateOne v0.3.1 让直连模型调用本地 MCP 工具",
+      "summary": "使用云端模型、本地模型或自带密钥的服务时，工作台可直接处理工具调用，并在对话中显示执行进度。此前 v0.3.0 已加入项目专属目录和本地 Git 保护。两版发行说明分别标注 12 月 27 日和 25 日。",
+      "category": "tool-update",
+      "vendor": "MateOne",
+      "source": "MateOne 官方发行说明",
+      "url": "https://github.com/mateaix/mateone/releases/tag/v0.3.1",
+      "evidenceUrls": [
+        "https://github.com/mateaix/mateone/releases/tag/v0.3.0"
+      ],
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "id": "2026-12-27-ankacloud-121",
+      "date": "2026-12-27",
+      "title": "AnkaCloud v1.2.1 支持向新沙箱中正在运行的任务追加指令",
+      "summary": "自托管的 AnkaCloud 将新建沙箱的 ankaloop 最低版本提高到 0.20.0，解决旧依赖使追加指令接口返回 501 的问题。此版也修复了网页端重复提交和心跳会话隔离问题。",
+      "category": "tool-update",
+      "vendor": "AnkaCloud",
+      "source": "AnkaCloud 官方发行说明",
+      "url": "https://github.com/tao12345666333/ankacloud/releases/tag/v1.2.1",
+      "checkedAt": "2026-12-29"
     },
     {
       "id": "2026-12-27-zerostack-188-chatgpt",
@@ -277,6 +317,20 @@
       "checkedAt": "2026-12-24"
     },
     {
+      "id": "2026-12-22-embiody-1000",
+      "date": "2026-12-22",
+      "title": "Embiody 浏览器 1.0 正式版新增 Mac 支持，可连接 Codex 和 Claude Code",
+      "summary": "Embiody 1.0（1.0.0.0）支持 Apple 芯片的 Mac，要求 macOS 13 或以上，也支持 64 位 Windows 10 和 11。编程助手通过 BrowserDo 的 MCP 服务操作浏览器，用户可在仪表盘查看代理标签页及连接它们的程序。",
+      "category": "tool-update",
+      "vendor": "Embiody",
+      "source": "Embiody 与 BrowserDo 官方发行说明",
+      "url": "https://embiody.com/zh-cn/releases/",
+      "evidenceUrls": [
+        "https://embiody.com/zh-cn/browserdo/releases/"
+      ],
+      "checkedAt": "2026-12-29"
+    },
+    {
       "id": "2026-12-22-kiro-ide-1-7-76",
       "date": "2026-12-22",
       "title": "Kiro IDE 1.7.76 允许设置长对话自动压缩阈值",
@@ -371,16 +425,19 @@
       "id": "2026-12-21-kimi-code-k32-flash",
       "date": "2026-12-21",
       "title": "Kimi Code 上线 Kimi K3.2 Flash，Plus 档即可用 1M 上下文",
-      "summary": "Kimi Code 中的模型 ID 为 k3.2-flash，支持图片和视频输入。新套餐 Plus、老套餐 Andante 及以上可用，Go 不含编程额度。官方更新日志标注 12 月 21 日上线，12 月 22 日的技术博客另列 Kimi Work、网页和 App 入口。月之暗面公开 API 与权重仍待开放。",
+      "summary": "12 月 21 日接入 Kimi Code 的模型 ID 为 k3.2-flash，支持 100 万 token 上下文和图片、视频输入。新套餐须 Plus 及以上，老套餐须 Andante 及以上。Kimi 开放平台的 12 月发行记录另确认按量 API 已上线，调用 ID 为 kimi-k3.2-flash，未列具体上线日。API 费用与会员订阅分开计算。",
       "category": "model-release",
       "vendor": "月之暗面 Kimi",
-      "source": "Kimi Code 发行日志、会员权益和 Kimi 技术博客",
+      "source": "Kimi Code 发行日志、会员权益与 Kimi 开放平台",
       "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
       "evidenceUrls": [
         "https://www.kimi.ai/blog/kimi-k3-2-flash",
-        "https://www.kimi.com/code/docs/kimi-code/membership.html"
+        "https://www.kimi.com/code/docs/kimi-code/membership.html",
+        "https://platform.kimi.com/docs/changelog/index",
+        "https://platform.kimi.com/docs/models",
+        "https://platform.kimi.com/docs/pricing/chat"
       ],
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-29",
       "needsPricingFollowUp": true
     },
     {
@@ -1317,61 +1374,6 @@
       ],
       "checkedAt": "2026-12-25",
       "needsPricingFollowUp": true
-    },
-    {
-      "id": "2026-12-11-copilot-usage-reporting",
-      "date": "2026-12-11",
-      "title": "Copilot 修正代码审查与云端代理用量报表",
-      "summary": "从 12 月 10 日的报表起，代码审查不再计入云端代理活动，每次审查只计一次会话。历史报表不会回填，比较前后趋势时需留意 28 天滚动窗口。请求数、Token 总数、AI credits 和账单不受影响。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
-      "checkedAt": "2026-12-15",
-      "needsPricingFollowUp": false
-    },
-    {
-      "id": "2026-12-11-google-gemini4-cache-write-pricing-notice",
-      "date": "2026-12-11",
-      "title": "Google 预告 Gemini 4 API 缓存写入计价变更",
-      "summary": "Gemini API 12 月 11 日公告，2027-01-12 起，Gemini 4 缓存写入按对应服务层基础输入价的 1.25 倍计费，默认缓存窗口至少 5 分钟，读取仍减免 95%。可逐请求关闭写入，已缓存前缀仍可读取；Batch 暂不适用新规，Gemini 3 及更早版本不变。此为未来 API 计费安排，订阅和第三方入口另核。",
-      "category": "pricing-change",
-      "vendor": "Google",
-      "source": "Google Gemini API 发行记录及缓存指南",
-      "url": "https://aistudio.google.com/docs/caching",
-      "evidenceUrls": [
-        "https://aistudio.google.com/docs/changelog",
-        "https://aistudio.google.com/docs/pricing"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-20"
-    },
-    {
-      "id": "2026-12-10-unreal-engine-5-9-coding-agents",
-      "date": "2026-12-10",
-      "title": "Unreal Engine 5.9 在编辑器中接入四款编程助手",
-      "summary": "12 月 10 日 Unreal Engine 5.9 发布，Unreal Assistant 新增外部 Agent 实验性集成（默认关闭），可连接 Claude Code、Codex、Cursor 和 OpenCode。实验版 Unreal MCP 可随编辑器启动、跨重启保持会话并提供编辑器工具与场景上下文。外部 Agent 使用开发者自己的账户、模型与订阅。",
-      "category": "tool-update",
-      "vendor": "Epic Games",
-      "source": "Unreal Engine 官方发布公告",
-      "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
-      "checkedAt": "2026-12-20",
-      "evidenceUrls": [
-        "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9",
-        "https://dev.epicgames.com/documentation/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine"
-      ]
-    },
-    {
-      "id": "2026-12-10-copilot-programmatic-tool-calling",
-      "date": "2026-12-10",
-      "title": "Copilot 预览程序化工具调用",
-      "summary": "Copilot CLI、Copilot 应用、VS Code 和 Copilot SDK 可在公共预览中通过代码组合和调用工具。所有 Copilot 套餐均可自行启用，默认关闭。Business 和 Enterprise 仍受组织现有 Copilot 策略约束。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
-      "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
     }
   ]
 }
