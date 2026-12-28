@@ -2,6 +2,32 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "9da9f15d3d55f23d65a7786870906d68a52ba5caf3b8c1f8effea6baf36d0323",
+      "url": "https://startscreen.gg/",
+      "contentHash": "02b7f7744016693cc3296defeec5b7a43a165a11919b7dac1bae3e2b5fdf2ace",
+      "status": "rejected",
+      "reviewedAt": "2026-12-28",
+      "reason": "官网提供浏览器游戏托管和玩家时长订阅，与编程套餐、模型及编程工具无关。"
+    },
+    {
+      "id": "6ffc3978c0f6f8573a57466f0f87fb0ab1e54d2c90f26fcbba19d94f4743cc9b",
+      "url": "https://github.com/nitin33singh/shippanda",
+      "contentHash": "2f9fbad051c4478701238a4917f3d7d96eac39cdc12822810f544c86aa441635",
+      "status": "deferred",
+      "reviewedAt": "2026-12-28",
+      "reason": "ShipPanda 0.7.0 的 npm 包在 12 月 14 日可用，GitHub 发行说明后来补发。社区帖日期不代表首发，暂留工具适用范围与用量节省证据待核。"
+    },
+    {
+      "id": "9e5e9c5a5f1f3925f1f4fe4ef3d2ae2fa6046735fdd0d40ef75aae1d0636a5e8",
+      "url": "https://github.com/gi-dellav/zerostack/releases/tag/v1.8.8",
+      "contentHash": "ffce4ecfecd927f6bb01e01651f388b3f9edb47034f40f3ddf3dbf8247ba640a",
+      "status": "published",
+      "reviewedAt": "2026-12-28",
+      "reason": "正式发布于 2026-12-26T16:43:03Z，按北京时间归档到 12 月 27 日。项目手册列明 Plus 和 Pro 登录及用量路径，OpenAI 对该客户端的资格待核。",
+      "curatedId": "2026-12-27-zerostack-188-chatgpt",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "35a75cd4d3158323c0fd726588c7c8ef3cbc363c13ca85f302c9ced3b7dce75c",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
       "contentHash": "edaa0436bc7e12bb9c72b3e562c7b7f0a30025d97caa90236049adb1b93e39a6",
@@ -324,10 +350,10 @@
     {
       "id": "ce2bbf5018d9b595c1e95d2d1441c8dd0113eb5e25b4d8a8d815beeb1861fb0b",
       "url": "https://quesma.com/blog/gguf-backdoor/",
-      "contentHash": "6cab4cb4a247ef9caac5f1c1634bd262db03bec02dd7968799f97ff4501dc090",
+      "contentHash": "2cc7e8bf1d198e7b5f1b011a601713bb334f55c2d085a7918f37c251d3b5b56d",
       "status": "rejected",
-      "reviewedAt": "2026-12-25",
-      "reason": "本地推理的安全研究案例，未发布可选用的新编程模型或订阅。"
+      "reviewedAt": "2026-12-28",
+      "reason": "复读 Quesma 12 月 23 日原文，仍为本地 GGUF 聊天模板安全研究，未发布编程模型或订阅。"
     },
     {
       "id": "e5ac59218121b3cd2e8d69c1b20bb7f774233b149186d7eae5b42d11e396c45d",
