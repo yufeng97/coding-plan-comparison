@@ -2,6 +2,23 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-27-zerostack-188-chatgpt",
+      "date": "2026-12-27",
+      "title": "Zerostack v1.8.8 增加 ChatGPT 登录与 macOS 沙箱",
+      "summary": "Zerostack 于北京时间 12 月 27 日 00:43 发布正式版 v1.8.8。项目文档称，Plus 和 Pro 用户可按 Codex CLI 的方式登录，向 Codex 后端发送请求。OpenAI 将登录和使用套餐额度分开授权，其公开名单未列出 Zerostack。连接前请核对授权范围。新版还增加了 macOS 沙箱，并放宽了默认 Bash 权限。",
+      "category": "tool-update",
+      "vendor": "Zerostack",
+      "source": "Zerostack 官方发行记录与提供商文档",
+      "url": "https://github.com/gi-dellav/zerostack/releases/tag/v1.8.8",
+      "evidenceUrls": [
+        "https://github.com/gi-dellav/zerostack/blob/v1.8.8/docs/PROVIDERS.md",
+        "https://gi-dellav.github.io/zerostack/",
+        "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+      ],
+      "checkedAt": "2026-12-28",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "2026-12-26-qwen-code-0320",
       "date": "2026-12-26",
       "title": "Qwen Code v0.32.0 改用安装目录运行 Skills",
@@ -1350,18 +1367,6 @@
       "source": "GitHub 官方更新日志",
       "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
       "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-10-kimi-code-v17-v210",
-      "date": "2026-12-10",
-      "title": "Kimi Code 12 月 10 日更新会话导航与实验性 Tower",
-      "summary": "官方更新日志在 12 月 10 日记录 v1.7.0 与 v2.10.0。v1.7.0 可按浏览顺序在会话间前进和后退，并在工具行查看图片。v2.10.0 在开启文件监听时，保存 Hooks 后对运行中的会话立即生效。实验性 Tower 用 /tower on 开启，由 TowerExec 脚本批量调度子 Agent。日志未改会员价格或额度。",
-      "category": "tool-update",
-      "vendor": "月之暗面 Kimi",
-      "source": "Kimi Code 官方更新日志",
-      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
-      "needsPricingFollowUp": false,
       "checkedAt": "2026-12-16"
     }
   ]
