@@ -2,6 +2,39 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-28-termexo-0310-beta2",
+      "date": "2026-12-28",
+      "title": "Termexo v0.31.0-beta.2 将图片粘贴扩展到八款编程助手",
+      "summary": "Windows、macOS 和 Linux 桌面端现在都能把截图粘贴到 Claude Code、Codex CLI、OpenCode、Pi Agent、Grok Build、Antigravity、Kimi Code CLI 和 Amp CLI。此版还修复了多终端启动时工作中心意外关闭的问题。试用需在应用更新设置里切换到测试版渠道，默认下载仍是稳定版 v0.30.0。",
+      "category": "tool-update",
+      "vendor": "Termexo",
+      "source": "Termexo 官方发行说明与下载页",
+      "url": "https://github.com/gemron/Termexo/releases/tag/v0.31.0-beta.2",
+      "evidenceUrls": [
+        "https://www.termexo.com/",
+        "https://github.com/gemron/Termexo/releases/tag/v0.30.0"
+      ],
+      "checkedAt": "2026-12-28",
+      "needsPricingFollowUp": false
+    },
+    {
+      "id": "2026-12-27-zerostack-188-chatgpt",
+      "date": "2026-12-27",
+      "title": "Zerostack v1.8.8 增加 ChatGPT 登录与 macOS 沙箱",
+      "summary": "Zerostack 于北京时间 12 月 27 日 00:43 发布正式版 v1.8.8。项目文档称，Plus 和 Pro 用户可按 Codex CLI 的方式登录，向 Codex 后端发送请求。OpenAI 将登录和使用套餐额度分开授权，其公开名单未列出 Zerostack。连接前请核对授权范围。新版还增加了 macOS 沙箱，并放宽了默认 Bash 权限。",
+      "category": "tool-update",
+      "vendor": "Zerostack",
+      "source": "Zerostack 官方发行记录与提供商文档",
+      "url": "https://github.com/gi-dellav/zerostack/releases/tag/v1.8.8",
+      "evidenceUrls": [
+        "https://github.com/gi-dellav/zerostack/blob/v1.8.8/docs/PROVIDERS.md",
+        "https://gi-dellav.github.io/zerostack/",
+        "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+      ],
+      "checkedAt": "2026-12-28",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "2026-12-26-qwen-code-0320",
       "date": "2026-12-26",
       "title": "Qwen Code v0.32.0 改用安装目录运行 Skills",
@@ -1337,30 +1370,6 @@
       "vendor": "GitHub Copilot",
       "source": "GitHub 官方更新日志",
       "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
-      "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-10-github-desktop-4-copilot-commits",
-      "date": "2026-12-10",
-      "title": "GitHub Desktop 4.0 按账号提交并拆分 Copilot 提交",
-      "summary": "12 月 10 日 GitHub Desktop 4.0 为每个登录账号单独设置提交姓名和邮箱，仓库按所属账号提交，不再沿用全局 Git 身份；与外部 Git 程序共享身份默认关闭。Copilot 可把选中改动拆成多次提交并生成说明，官方写明所有 Copilot 套餐可用。Desktop 本身可免费下载。",
-      "category": "tool-update",
-      "vendor": "GitHub",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-10-kimi-code-v17-v210",
-      "date": "2026-12-10",
-      "title": "Kimi Code 12 月 10 日更新会话导航与实验性 Tower",
-      "summary": "官方更新日志在 12 月 10 日记录 v1.7.0 与 v2.10.0。v1.7.0 可按浏览顺序在会话间前进和后退，并在工具行查看图片。v2.10.0 在开启文件监听时，保存 Hooks 后对运行中的会话立即生效。实验性 Tower 用 /tower on 开启，由 TowerExec 脚本批量调度子 Agent。日志未改会员价格或额度。",
-      "category": "tool-update",
-      "vendor": "月之暗面 Kimi",
-      "source": "Kimi Code 官方更新日志",
-      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
       "needsPricingFollowUp": false,
       "checkedAt": "2026-12-16"
     }
