@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "items": [
     {
-      "id": "2026-12-26-zerostack-188-chatgpt",
-      "date": "2026-12-26",
-      "title": "Zerostack v1.8.8 可用 ChatGPT 账号登录",
-      "summary": "正式发行记录和 crates.io 均提供 v1.8.8。新版可用 ChatGPT 账号登录，项目文档写面向 Plus 和 Pro，用量计入对应套餐，请求走 Codex 后端而不是 OpenAI API。登录方式与 Codex CLI 相同。文档没有改写 OpenAI 套餐月费或官方客户端名单，资格留给巡检复核。同版还放宽了默认 Bash 权限，并加入 macOS 沙箱。",
+      "id": "2026-12-27-zerostack-188-chatgpt",
+      "date": "2026-12-27",
+      "title": "Zerostack v1.8.8 增加 ChatGPT 登录与 macOS 沙箱",
+      "summary": "Zerostack 于北京时间 12 月 27 日 00:43 正式发布 v1.8.8。项目文档称，Plus 和 Pro 用户可以按 Codex CLI 的方式登录 ChatGPT，请求发往 Codex 后端，消耗套餐用量。OpenAI 尚未单独确认该客户端的资格。这个版本还新增 macOS 沙箱，并放宽了默认 Bash 权限。",
       "category": "tool-update",
       "vendor": "Zerostack",
       "source": "Zerostack 官方发行记录与提供商文档",
@@ -14,7 +14,7 @@
         "https://github.com/gi-dellav/zerostack/blob/v1.8.8/docs/PROVIDERS.md",
         "https://gi-dellav.github.io/zerostack/"
       ],
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-28",
       "needsPricingFollowUp": true
     },
     {
