@@ -5,14 +5,15 @@
       "id": "2026-12-27-zerostack-188-chatgpt",
       "date": "2026-12-27",
       "title": "Zerostack v1.8.8 增加 ChatGPT 登录与 macOS 沙箱",
-      "summary": "Zerostack 于北京时间 12 月 27 日 00:43 正式发布 v1.8.8。项目文档称，Plus 和 Pro 用户可以按 Codex CLI 的方式登录 ChatGPT，请求发往 Codex 后端，消耗套餐用量。OpenAI 尚未单独确认该客户端的资格。这个版本还新增 macOS 沙箱，并放宽了默认 Bash 权限。",
+      "summary": "Zerostack 于北京时间 12 月 27 日 00:43 发布正式版 v1.8.8。项目文档称，Plus 和 Pro 用户可按 Codex CLI 的方式登录，向 Codex 后端发送请求。OpenAI 将登录和使用套餐额度分开授权，其公开名单未列出 Zerostack。连接前请核对授权范围。新版还增加了 macOS 沙箱，并放宽了默认 Bash 权限。",
       "category": "tool-update",
       "vendor": "Zerostack",
       "source": "Zerostack 官方发行记录与提供商文档",
       "url": "https://github.com/gi-dellav/zerostack/releases/tag/v1.8.8",
       "evidenceUrls": [
         "https://github.com/gi-dellav/zerostack/blob/v1.8.8/docs/PROVIDERS.md",
-        "https://gi-dellav.github.io/zerostack/"
+        "https://gi-dellav.github.io/zerostack/",
+        "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
       ],
       "checkedAt": "2026-12-28",
       "needsPricingFollowUp": true
