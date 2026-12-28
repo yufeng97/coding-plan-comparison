@@ -2,6 +2,13 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-28 每日巡检
+
+- 方舟两类个人套餐活动表现写 `deepseek-v4.1-flash-economy` 长期按 3 折抵扣：Agent Plan 系数为 0.6，Coding Plan 可用量与 Agent Plan 3 折活动期间相当。目录月价未改，权益记录保留原核价日。[Agent Plan 活动表](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md) · [Coding Plan 活动表](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-discount.md)
+- 活动表仍列 `kimi-k3.2-flash` 自 2026-12-23 00:00:00 至 2027-01-05 23:59:59，Agent Plan 系数为 0.75，Coding Plan 可用量与 75 折相当。两类概览的进行中名单未列该型号，页面写具体规则以活动表为准。
+- Agent Plan 概览进行中名单现含 `minimax-m4`，活动表仍把该型号列在进行中但截止日为 2026-12-21 23:59:59。两处口径冲突，实际账户抵扣待核，未写成优惠恢复。[Agent Plan 概览](https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh)
+- OpenCode Go Teams 文档现写中途加入按剩余周期天数折算 $20，最低 $1，并获得对应比例的月度额度，其后按 $20 续费并获得完整额度。常规席位月费仍为每成员 $20。[Go 文档](https://opencode.ai/docs/console/go/)
+
 ## 2026-12-28 套餐权益复核
 
 - 按[千问个人版](https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview)和[团队版](https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview)核对七档的模型版本、空闲五折时段和适用范围。个人版另有两款 Qwen3.8 的夜间四折。按[现行更新日志](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates)更正 12 月 15 日的说明。
