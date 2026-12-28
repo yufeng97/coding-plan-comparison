@@ -2,6 +2,136 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "29b9075b81092581906e9312117a0ee8334d12843ee73c0ccda4f69c65a8d326",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+      "contentHash": "97fd3a53567ee5234421e69b9550ff655e4e81e577591f60fee051a62ba9e953",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "QwenLM 正式发行说明与模型设置变更记录一致。独立的 Bun 预览包未计入正式渠道。",
+      "curatedId": "2026-12-28-qwen-code-0331"
+    },
+    {
+      "id": "ab9fcb1af68f9357424725fb566c1fc0d5d3c60957d6d640c1ad090c2df7f3fb",
+      "url": "https://github.com/mateaix/mateone/releases/tag/v0.3.1",
+      "contentHash": "2c9d446e09432f6f81931eb04ef5d3a083573649a993ffa4d6934b4fb2db89b5",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "作者在 v0.3.1 发行说明中明确标注 12 月 27 日，直连模型新增本地 MCP 工具调用。",
+      "curatedId": "2026-12-27-mateone-031"
+    },
+    {
+      "id": "59843c9f072f04440102589b5d1e23b7bd1a2949264630be9c32866813c0956e",
+      "url": "https://github.com/mateaix/mateone/releases/tag/v0.3.0",
+      "contentHash": "e53d5df62822aa80a838289810b16cd5080143881c93c597293f716f6cc2c0b8",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "v0.3.0 原文日期为 12 月 25 日，项目目录与 Git 保护并入后续版本说明。",
+      "curatedId": "2026-12-27-mateone-031"
+    },
+    {
+      "id": "015851182abb4e12b9b9fde3ea5d29901d4c17f56118ad4f3ae13af383f9a4ae",
+      "url": "https://www.oschina.net/news/504562/mateone-0-3-0-released",
+      "contentHash": "4dbeb7d14786858253217b256ed8123d1e539b20621a6617cfe89a10f15974ee",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "媒体介绍对应 12 月 25 日的 v0.3.0，归入后续版本。30 款 CLI 在 0.2.0 已收录。",
+      "curatedId": "2026-12-27-mateone-031"
+    },
+    {
+      "id": "f050f43286b96b21a313bf2a1c03f69c10364f28fa3ac14145e151e00dffeb82",
+      "url": "https://github.com/tao12345666333/ankacloud/releases/tag/v1.2.1",
+      "contentHash": "72cd72d286398c9a67ac46d4758dc8d58d49ebfcb871366627d59eef72e45b8a",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "项目仓库 v1.2.1 于 12 月 27 日发布，明确修正新沙箱的运行中追加指令接口。",
+      "curatedId": "2026-12-27-ankacloud-121"
+    },
+    {
+      "id": "4f7b95344cca105c00e0ec2e9c0e2d92940aabe1dbb8135cd91b78bab474b285",
+      "url": "https://ankacloud.moelove.info/",
+      "contentHash": "e59bf36ff1602e4744e25fc77da10a1c239d68908cec16799f209c425dbec303",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "项目网站与官方仓库互链，按实际版本归档，社区发帖日不作发布日期。",
+      "curatedId": "2026-12-27-ankacloud-121"
+    },
+    {
+      "id": "2c8e935af6a71ffb9e98b63b8abd924b81e67cfb8a8ea231978dcb5ab9143a8e",
+      "url": "https://embiody.com/zh-cn/releases/",
+      "contentHash": "7cdbef34aa5fe3f02026971795497bb83a50e3895a789f8b3fc03629256aa479",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "浏览器发行说明署 12 月 22 日。Mac 版要求 Apple 芯片与 macOS 13 以上。",
+      "curatedId": "2026-12-22-embiody-1000"
+    },
+    {
+      "id": "1bf7c8457246cd2ffb953247bb875febe042b5d3c311d250d1acfa3b8b6e60b0",
+      "url": "https://www.oschina.net/news/504568",
+      "contentHash": "814f66b2e89669936137f3bf0776fff48031d4dcff8eef850836ef93f480b3c6",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "媒体报道与浏览器、MCP 工具的官方发行日志合并，不采用 12 月 28 日报道日期。",
+      "curatedId": "2026-12-22-embiody-1000"
+    },
+    {
+      "id": "544c2b90a34decd9fd4ea0749b1e4e7f2cda6e01c690e2a96e428d1d6070975b",
+      "url": "https://platform.kimi.com/docs/changelog/index",
+      "contentHash": "ccccde411d227c92ea93a0e9c784489758cb346cc072d793383698a02ed530b4",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "Kimi 开放平台 12 月记录明确标注模型上线，未列具体日。修订已有精选，保留 12 月 21 日作为 Kimi Code 接入日。API 单独计费，仍需人工核价。",
+      "curatedId": "2026-12-21-kimi-code-k32-flash",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2cc760495cc5130a929f0e548e38f10362825fda703ba246d763828b582fedba",
+      "url": "https://www.infoq.cn/article/AcjeeGFf7UrwpTMXjd8p",
+      "contentHash": "7909bb332f01be283ea0ce8965ce59bbb1e45ae6e388689178ee3bbc7b57b7e4",
+      "status": "rejected",
+      "reviewedAt": "2026-12-29",
+      "reason": "AWS Assurance 是跨账户合规监控及审计服务。生成审计证据不涉及编程模型发布或编程套餐。"
+    },
+    {
+      "id": "4c08495e411b2711ade3e72ddc0407ab9a1c7fec3dae7ab50a338ee885eab4cd",
+      "url": "https://www.oschina.net/news/504584",
+      "contentHash": "dea6f65e8b37e20abc06e79c40a719319f7e4913862a6a6db9ff82915c563112",
+      "status": "rejected",
+      "reviewedAt": "2026-12-29",
+      "reason": "使用 Codex 复刻手机界面的个人开发案例，没有编程工具或模型发布。"
+    },
+    {
+      "id": "4f4c0572f13dd1b4fa431892628d5500f27fc26c4bc2031f4de98790436fdde7",
+      "url": "https://github.com/gonnafaraway/pi-go",
+      "contentHash": "74d1d33b50579b8899fdf4f648732e70ea78633a390d1756efb673d6a12ac2ea",
+      "status": "rejected",
+      "reviewedAt": "2026-12-29",
+      "reason": "Pi-go v0.6.3 上游注明只改文档与打包，程序与 v0.6.2 一致。社区移植介绍无新版本变化。"
+    },
+    {
+      "id": "61e6d8fc4be033437f0f59903c04c73be46c136a898b1ed1570d64cf3e4b49f0",
+      "url": "https://www.infoq.cn/article/0Kmu6KXktcZZIVoP1p9E",
+      "contentHash": "4e3b127c039463e905394ff021f42ec95b0c520d762aa4db9a2a8261b45ed8c9",
+      "status": "rejected",
+      "reviewedAt": "2026-12-29",
+      "reason": "系统现代化改造的方法文章，未公告编程产品、版本或订阅调整。"
+    },
+    {
+      "id": "df365c2ef1f2cc1e0ad499bb45d410044abfa07de049476567f77ab2d13de724",
+      "url": "https://www.oschina.net/doc/867",
+      "contentHash": "7b5109f60a262b272d891ddf92cbf19b009276282643d429236afd60e3bfbbd6",
+      "status": "rejected",
+      "reviewedAt": "2026-12-29",
+      "reason": "3DGameAgentBench 是评测协议，不能据此推断编程模型发布或写入成绩。"
+    },
+    {
+      "id": "40042c8b6d1583a9696b46b866903e5db875fc93e7a090fea47cf13c273e2966",
+      "url": "https://burnguard.app.workbuddy.host/?sharecode=CNLQQWJQRL",
+      "contentHash": "32e72025d3e6261230970f0030c1517ea1f71c1377007d2a5106b83c18662163",
+      "status": "deferred",
+      "reviewedAt": "2026-12-29",
+      "reason": "BurnGuard v0.1.0 演示使用合成数据估算成本。分享页没有可核实的发行日期，也未确认正式项目主体和发布仓库，不作为套餐真实扣费依据。"
+    },
+    {
       "id": "dca2b5877b2809ef4f2918b7cbf452fd2b6cf426cdec0e09cb7663cf49450e0d",
       "url": "https://www.infoq.cn/article/vclI0CLu3xz0Odf67aaq",
       "contentHash": "b434045f1233935edafc10101df37601e69e839572ce3f3e7df975122f13c07d",
@@ -752,8 +882,8 @@
       "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
       "contentHash": "5cd17acb3a0b0809ccd82c7b560d8c612153e3844068eac0dd03982164f4dfd9",
       "status": "published",
-      "reviewedAt": "2026-12-23",
-      "reason": "Kimi Code 中的模型 ID 为 k3.2-flash，支持图片和视频输入。新套餐 Plus、老套餐 Andante 及以上可用，Go 不含编程额度。官方更新日志标注 12 月 21 日上线，12 月 22 日的技术博客另列 Kimi Work、网页和 App 入口。月之暗面公开 API 与权重仍待开放。",
+      "reviewedAt": "2026-12-29",
+      "reason": "12 月 21 日是 Kimi Code 接入日。开放平台 12 月发行记录已确认独立 API 入口，未公布确切日期。",
       "curatedId": "2026-12-21-kimi-code-k32-flash",
       "needsPricingFollowUp": true
     },
@@ -829,8 +959,8 @@
       "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
       "contentHash": "b0ebe1ac4ddf19a8cc5089ac967a1134db13fc0ce08039160a88ee9ff393ba86",
       "status": "published",
-      "reviewedAt": "2026-12-23",
-      "reason": "技术博客标注 12 月 22 日，Kimi Code 中英文日志均标注 12 月 21 日。以首个明确的编程入口日期入选一次，保留其他入口的分别披露，API 和权重待开放。",
+      "reviewedAt": "2026-12-29",
+      "reason": "技术博客预告了 API 计划。现以开放平台发行记录与模型列表为准，不推断权重已发布。",
       "curatedId": "2026-12-21-kimi-code-k32-flash",
       "needsPricingFollowUp": true
     },
@@ -1291,10 +1421,10 @@
     {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "932e7a32b5432d3f83dd2004f30bd0dc9930dc5ee9af7b82b7a48cc93b49792f",
+      "contentHash": "aae7fddf83d0d9433832b427504ee2f4daf5eb3c9d611219f001c4eaa6440ae3",
       "status": "deferred",
-      "reviewedAt": "2026-12-28",
-      "reason": "现售 Plus、Pro、Max 月付仍为 99、199、399 元，Credit 按月发放。页面无独立公告日期，不凭哈希变化更新价格。",
+      "reviewedAt": "2026-12-29",
+      "reason": "Step Plan 页面仍列 99、199、399 元三档。季年付预付、按月发放，DeepSeek V4.1 Flash 占同一月度余额且上限为 10%。自动续费首次扣款在到期前。没有新增发布日期或子版本证据。",
       "needsPricingFollowUp": true
     },
     {
@@ -1319,10 +1449,10 @@
     {
       "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
       "url": "https://openai.com/index/retell-ai",
-      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
+      "contentHash": "c4eaeb4820908dcbe91fc73a70697ce2be48e5a827f3a6f2110b5b87ea241ebb",
       "status": "rejected",
-      "reviewedAt": "2026-12-28",
-      "reason": "复核本轮 RSS 修订，原文为 10 月 27 日 Retell 联络中心案例，未发布编程模型。"
+      "reviewedAt": "2026-12-29",
+      "reason": "同一 Retell 客户案例地址在两种 RSS 文案之间切换。正文为联络中心应用，均无新的编程模型、工具或套餐公告。"
     },
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
@@ -1429,7 +1559,6 @@
       "status": "published",
       "reviewedAt": "2026-12-20",
       "reason": "12-11-2026 官方发行记录明确公告日，缓存指南明确 Jan12 生效日、1.25 倍写入、0.05 倍读取、逐请求关闭及 Batch 排除。尚未生效，API 计费和订阅额度分别待审。",
-      "curatedId": "2026-12-11-google-gemini4-cache-write-pricing-notice",
       "needsPricingFollowUp": true
     },
     {
@@ -1584,8 +1713,7 @@
       "contentHash": "a3d273af14e9039b05d5713d0a715035cd5d7ff84933207448209b9085094c81",
       "status": "published",
       "reviewedAt": "2026-12-20",
-      "reason": "重读 Epic 12 月 10 日首发与 5.9 官方发行说明，明确外部 Agent 本身为实验性、默认关闭，实际通过自有账号和模型。这些资格说明此前摘要漏列，修订原条目。",
-      "curatedId": "2026-12-10-unreal-engine-5-9-coding-agents"
+      "reason": "重读 Epic 12 月 10 日首发与 5.9 官方发行说明，明确外部 Agent 本身为实验性、默认关闭，实际通过自有账号和模型。这些资格说明此前摘要漏列，修订原条目。"
     },
     {
       "id": "75074d94d5926bb829512407f602805aaf019ab35809a779b5530bdd9a2b6303",
@@ -1893,10 +2021,10 @@
     {
       "id": "6a814e8212e2637904abe7f959967d16697ce09fdbb80fea955d3671946cd669",
       "url": "https://antigravity.google/docs/plans/",
-      "contentHash": "aa3a759d464866d19f29bdbe40e76350063f6f317271961d818fc7a5e52c39e6",
+      "contentHash": "12b0d11b90d364cec9bebd80e1c02372e45176d6645cf36ea6e2ccfad38c474e",
       "status": "deferred",
-      "reviewedAt": "2026-12-28",
-      "reason": "个人档限制页列出 Helium、Hydrogen 等模型与 5 小时刷新。无独立新公告日期，档位资格与 AI credits 转巡检。",
+      "reviewedAt": "2026-12-29",
+      "reason": "复查限制表，Free 与 Plus 的 Helium 和 Hydrogen 仍按周限额。已付费 Pro 和 Ultra 有五小时和周上限，试用及 AI credits 分列。未见带日期的新模型或权益公告。",
       "needsPricingFollowUp": true
     },
     {
@@ -3474,7 +3602,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "核对 12 月 10 日公开预览的四个入口、默认开关和组织策略。与 12 月 12 日的 decisions.ask 决策模型是不同功能。",
-      "curatedId": "2026-12-10-copilot-programmatic-tool-calling",
       "needsPricingFollowUp": false
     },
     {
@@ -3634,7 +3761,6 @@
       "status": "published",
       "reviewedAt": "2026-12-15",
       "reason": "核对 GitHub 12 月 11 日公告，记录报表口径切换日与发布日期，不改计费规则。",
-      "curatedId": "2026-12-11-copilot-usage-reporting",
       "needsPricingFollowUp": false
     },
     {
