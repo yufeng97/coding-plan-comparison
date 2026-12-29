@@ -218,8 +218,19 @@ function osworld2(source) {
   for (const row of data.results) {
     const release = row.releaseVersion ?? data.defaultResultReleaseVersion ?? data.taskVersion;
     const scope = row.datasetScope ?? data.defaultResultDatasetScope;
-    const steps = number(row.stepBudget, "2.0 步数"), modelType = row.modelType;
-    if (!data.releaseVersions.includes(release) || !["full", "offline"].includes(scope) || !["e2e", "agent"].includes(modelType) || !Number.isInteger(steps)) fail("2.0 版本 / 子集 / 类型");
+    const modelType = row.modelType;
+    if (!data.releaseVersions.includes(release) || !["full", "offline"].includes(scope) || !["e2e", "agent"].includes(modelType)) fail("2.0 版本 / 子集 / 类型");
+    // A self-reported run can target the full split but score fewer tasks. Its
+    // denominator is incompatible with the full board, even when steps are given.
+    if (scope === "full" && row.taskCount !== undefined && row.taskCount !== datasetSize) {
+      if (modelType !== "agent" || row.official !== false || !Number.isInteger(row.taskCount) ||
+          row.taskCount <= 0 || row.taskCount > datasetSize) fail("2.0 全集样本数");
+      string(row.model, "2.0 Agent");
+      console.warn("OSWorld 2.0 未计入全量榜单的投稿（" + row.taskCount + "/" + datasetSize + " 项）");
+      continue;
+    }
+    const steps = number(row.stepBudget, "2.0 步数");
+    if (!Number.isInteger(steps)) fail("2.0 步数");
     // The publisher lists submitted e2e runs alongside its own runs. Keep only explicitly official e2e scores.
     if (modelType === "e2e" && row.official !== true) {
       if (row.official !== undefined && row.official !== false) fail("2.0 官方记录标志");

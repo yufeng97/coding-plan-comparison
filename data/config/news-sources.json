@@ -126,7 +126,7 @@
       "id": "zai-model-news",
       "name": "Z.ai 官方模型博客",
       "kind": "blog",
-      "url": "https://autoclaw.z.ai/en/blog/model/",
+      "url": "https://autoclaw.z.ai/blog/model/",
       "authority": "official",
       "articlePaths": [
         "^/(?:en/)?blog/model/[^/]+/?$"
