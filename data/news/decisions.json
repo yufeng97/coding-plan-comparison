@@ -2,12 +2,61 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "d0608265079d9d84e9ba75a2d225f8a1123d5708adef15f713e26c831ba169a5",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+      "contentHash": "ff8fa73954b5b3cbdcf95c52ea7317622aca6b3270c859bc1b8abc4d3de3b9ba",
+      "status": "published",
+      "reviewedAt": "2026-12-30",
+      "reason": "QwenLM 标注正式版 v0.34.0 于 12 月 29 日发布，功能与合入的三项变更一致。同日的 v0.34.1-preview.0 仍是预览版。",
+      "curatedId": "2026-12-29-qwen-code-0340"
+    },
+    {
+      "id": "681698e9d000ec743a4dde1677ff1e68a8ddfe1a4ab27ed3a9a8906227b3de3c",
+      "url": "https://my.oschina.net/u/9771256/blog/19854851",
+      "contentHash": "34ed2c112014bb13cd253b21336e81775eb698979399bded64953d3af0c166ad",
+      "status": "rejected",
+      "reviewedAt": "2026-12-30",
+      "reason": "代码生成视频的案例与趋势展望，没有新的编程模型、编程代理版本或套餐公告。"
+    },
+    {
+      "id": "964ed125bf477ddd37f524b71367cde9c07c6b292d667ea8296edce9b2593a83",
+      "url": "https://www.oschina.net/news/504634/windows11-photos-app-front-end-rebuilt-with-ai-agents",
+      "contentHash": "a9e5f6f18bfa0ee8fb75c253fd249b231e79118e3df86af019ee2ec79d5bc2a6",
+      "status": "rejected",
+      "reviewedAt": "2026-12-30",
+      "reason": "Windows 图库应用的开发案例，提及 Claude Code 与 Copilot，没有公布新工具版本或新权益。"
+    },
+    {
+      "id": "f3507023a0dada317ddff802fcd3c6afe35d57ab392dbe07fe712762b779fb89",
+      "url": "https://www.oschina.net/news/504616",
+      "contentHash": "a22bfe870183a2853d4191682a1415fd1fbf385d0f54f714d7727cef9f2cfa5a",
+      "status": "rejected",
+      "reviewedAt": "2026-12-30",
+      "reason": "训练规模及进度的转述。未在厂商新闻或开放平台确认 Grok 4.8 正式发布或预览入口。"
+    },
+    {
+      "id": "ae0ed35e600f3254a5822eeb694561b0525e20b006586f00a6b74349523972ed",
+      "url": "https://www.oschina.net/news/504601",
+      "contentHash": "2d1ac1e43252441aab52459a2310bd914004c441dafbb57ae800e5fe3006696d",
+      "status": "rejected",
+      "reviewedAt": "2026-12-30",
+      "reason": "JeeSite 发行页确认 12 月 29 日框架更新。项目开发规则与应用内对话改进没有独立的编程助手或订阅版本。"
+    },
+    {
+      "id": "ad175ccea5ef47251f06144835d40e234beb78f6bb8543d98b737a2f6f76e0e9",
+      "url": "https://www.oschina.net/news/504600",
+      "contentHash": "7a00beea75568cdfde6b9073517c3b3fa156c0cd820d99333d3dcca5751f1acb",
+      "status": "rejected",
+      "reviewedAt": "2026-12-30",
+      "reason": "项目仓库和官网介绍面向业务应用的元数据协议与运行时，媒体文章未提供独立的编程代理、模型或订阅发布。"
+    },
+    {
       "id": "f0b6847314d0e2e0b55d6a3953f335ca1fdcdc40ce48a754d682a1640b1e60a9",
       "url": "https://github.com/frostime/pi-vscode-ui",
       "contentHash": "588191772e82698b9714f062bf9cc8f19e6c766333139f99ea3a402bbec7c15c",
       "status": "published",
-      "reviewedAt": "2026-12-29",
-      "reason": "HN 线索对应官方仓库。GitHub 发行记录与更新日志确认 12 月 25 日发布 v0.19.1，扩展版本同为 0.19.1。独立客户端，Windows 桌面端仍为实验功能。",
+      "reviewedAt": "2026-12-30",
+      "reason": "发行日志与扩展发布者仓库确认 12 月 25 日的版本变化。FrostPi 是独立客户端，Windows 桌面端仍是实验功能。",
       "curatedId": "2026-12-25-frostpi-0191"
     },
     {
@@ -15,16 +64,16 @@
       "url": "https://github.com/Dmytroportianka/local-ai-toolkit",
       "contentHash": "9b918a1229cb8d2eedc1f8e7a273c02b99d1d972fe33d6733fb61b341dae44b6",
       "status": "rejected",
-      "reviewedAt": "2026-12-29",
-      "reason": "仓库是本地 llama.cpp 学习与笔记工具，ailearn 用于课程测验。没有编程订阅、编程模型或编程 Agent 的正式版本发布。"
+      "reviewedAt": "2026-12-30",
+      "reason": "该仓库能让编程代理配置本地模型，也提供 opencode-local 和 Ailearn 学习工具。没有带日期的正式版本公告，不能把社区演示当作新编程助手发布。"
     },
     {
       "id": "6e08836d3f471ac33bc0c5eedd1a53b9fef261584b7b1a42e0f275f206b46143",
       "url": "https://github.com/satmihir/re-agent",
       "contentHash": "d8ec7964de17ee0a672dddab7bf87c7ae1f65d0839283c20227bc5121177c593",
       "status": "deferred",
-      "reviewedAt": "2026-12-29",
-      "reason": "未命中已知厂商。仓库是编程 Agent，但没有 GitHub Release 或标签，crate 版本仍为 0.1.0。文档写可用 ChatGPT 套餐登录，资格与额度转巡检，不写成 OpenAI 新权益。",
+      "reviewedAt": "2026-12-30",
+      "reason": "开发者仓库确认 Rust 编程代理，未见带日期的 Release 或正式版本标签。项目文档中的 ChatGPT 登录不能证明 OpenAI 各档资格与额度。",
       "needsPricingFollowUp": true
     },
     {
@@ -693,8 +742,7 @@
       "contentHash": "a55778d3fdb53990dfaff7a79d1cf059e71df6fc85e846f885082ba727bb2f36",
       "status": "published",
       "reviewedAt": "2026-12-25",
-      "reason": "重核 12 月 13 日原厂公告及国内外订阅文档。M Plan 接入 DeepSeek V4.1 Flash 已有精选，按既有事件登记，不能确定具体后端小版本。",
-      "curatedId": "2026-12-13-minimax-m-plan-deepseek-flash"
+      "reason": "重核 12 月 13 日原厂公告及国内外订阅文档。M Plan 接入 DeepSeek V4.1 Flash 已有精选，按既有事件登记，不能确定具体后端小版本。"
     },
     {
       "id": "66f598ada20c71a266de8847f680790ba291216093abb0c9f30a7b52c78887d0",
@@ -1428,10 +1476,11 @@
     {
       "id": "bdf75a42684be4bb6e71cbd28df925a562e614372b5cf0a59374b626703bc7c5",
       "url": "https://grok.com/product/build/changelog",
-      "contentHash": "eb533951fa9b32fd2cd9193585e1db84c0aab9473ff5bd697bef351dd80e050d",
-      "status": "rejected",
-      "reviewedAt": "2026-12-22",
-      "reason": "重新核对官方日志，12-20 Grok Bot、12-16 Desktop 3.35 与 Android 0.4.0 beta 及更早终端更新，相关 Grok Build 云端能力 12-16 至 17 已有精选；本轮无新增编程模型首发。"
+      "contentHash": "4e671b270a2150ed6077742a91fafb59d042151812ca9fe6fd0b959acd99dbdf",
+      "status": "published",
+      "reviewedAt": "2026-12-30",
+      "reason": "同一日志的新内容与先前 12 月 20 日的 Grok Bot 报道不同。Grok 官方终端更新明确标出 2026 年 12 月 28 日和 Grok Build 2.0.30，新增嵌套子代理实时显示及推理强度和模式组合设置。没有独立新模型发布。",
+      "curatedId": "2026-12-28-grok-build-2030"
     },
     {
       "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
@@ -1448,8 +1497,8 @@
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
       "contentHash": "c7746100742fbe51805d61a0d14bdd2ac3fe917f2872026773b4e9f0632ebe8e",
       "status": "deferred",
-      "reviewedAt": "2026-12-29",
-      "reason": "套餐页仍列 Plus、Pro、Max 月付 99、199、399 元。DeepSeek V4.1 Flash 仍占同一月度余额且上限 10%。页面无独立发布日期，价格与续费转巡检。",
+      "reviewedAt": "2026-12-30",
+      "reason": "官方表仍列 Plus、Pro、Max 月付 99、199、399 元。按月发放并共用余额，DeepSeek V4.1 Flash 最多占 10%。到期前首次扣款。无新公告日期。",
       "needsPricingFollowUp": true
     },
     {
@@ -1465,10 +1514,10 @@
     {
       "id": "327d78a30021d242749db3f7ba8d86fca7e6809a9c828aa74179236619480a50",
       "url": "https://ampcode.com/docs/model-selector",
-      "contentHash": "ccf6539fc51050242eb82bd711c77568c364787b3e9abedf21842ae233a6c7de",
+      "contentHash": "8eed227aec925ee0d49461d4b2ccd6a463b915e23b69c483848104e1f78d1c53",
       "status": "deferred",
-      "reviewedAt": "2026-12-28",
-      "reason": "Staff Pick 仍为 Claude Opus 5.5。Google AI Ultra 现列出 Gemini Helium 等型号，页面无独立公告日期。资格与额度转巡检，不写入精选。",
+      "reviewedAt": "2026-12-30",
+      "reason": "Amp 选择器仍将 Claude Opus 5.5 列为 Staff Pick。外接模型的付费方与 Amp 自有订阅分列，未见独立新版本公告。",
       "needsPricingFollowUp": true
     },
     {
@@ -1476,16 +1525,16 @@
       "url": "https://openai.com/index/retell-ai",
       "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
       "status": "rejected",
-      "reviewedAt": "2026-12-29",
-      "reason": "内容哈希变化后复核，正文仍是 2026-10-27 的 Retell 联络中心客户案例。Codex 仅作为内部研发工具出现，没有新的编程模型、工具或套餐公告。"
+      "reviewedAt": "2026-12-30",
+      "reason": "复查两次采集的不同 RSS 文案，正文始终是 10 月 27 日的 Retell 联络中心客户案例。研发团队使用 Codex，无新版本或订阅公告。"
     },
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
       "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "98984d1b4ff6d1d9c8bf694b628098b32edba28792124757fde5b1c7e7f4eb38",
+      "contentHash": "0349b238f27108818dfbf63b8d8e56a2dd0b9f649c3a2a91ced58331b2a03546",
       "status": "deferred",
-      "reviewedAt": "2026-12-29",
-      "reason": "官方表仍列 deepseek-v4.1-flash-1214，deepseek-v4-flash-0731 计划 2027-01-11 停服。页面只有相对更新时间，不能据此写成新的发布日。价格与停服口径转巡检。",
+      "reviewedAt": "2026-12-30",
+      "reason": "官方模型表仍列 deepseek-v4.1-flash-1214。deepseek-v4-flash-0731 将于 2027 年 1 月 11 日停服，文档仅有相对更新时间。停服继续跟踪，未调整报价。",
       "needsPricingFollowUp": true
     },
     {
@@ -2037,19 +2086,19 @@
     {
       "id": "031e4c863d280c7704f4c3e39e31ab96c666455e0d4eb5324541ca8022e99f7e",
       "url": "https://www.kimi.com/help/membership/membership-pricing",
-      "contentHash": "dd020148186f0f1c67f6b726fce654b4bc3ebcee3ebfaa010f4d9b356e767220",
+      "contentHash": "df2e97e1f0f4923f211b9a1ee2ea8f43f076d3dc0789b4b2683d1b6aa7648437",
       "status": "deferred",
-      "reviewedAt": "2026-12-24",
-      "reason": "会员页区分连续包月、年付总价和折月价，编程资格另看 Kimi Code 权益表。本次修订没有足够证据统一新老套餐的核价与续费口径。",
+      "reviewedAt": "2026-12-30",
+      "reason": "帮助中心区分连续包月、年付实付与折月，购买页截图为 10 月 19 日。新旧会员资格按 Kimi Code 权益表复核，缺当前人民币实付与续费证据。",
       "needsPricingFollowUp": true
     },
     {
       "id": "6a814e8212e2637904abe7f959967d16697ce09fdbb80fea955d3671946cd669",
       "url": "https://antigravity.google/docs/plans/",
-      "contentHash": "12b0d11b90d364cec9bebd80e1c02372e45176d6645cf36ea6e2ccfad38c474e",
+      "contentHash": "9d1e05813a5472f436fb1f7c74264045d4ad2ad873d27cef6f5f6afd8b446b9f",
       "status": "deferred",
-      "reviewedAt": "2026-12-29",
-      "reason": "复查限制表，Free 与 Plus 的 Helium 和 Hydrogen 仍按周限额。已付费 Pro 和 Ultra 有五小时和周上限，试用及 AI credits 分列。未见带日期的新模型或权益公告。",
+      "reviewedAt": "2026-12-30",
+      "reason": "Free 与 Plus 的 Helium 和 Hydrogen 仍按周限制，付费 Pro 有五小时窗口和周上限。试用和额外积分按条件区分，未见有日期的新发布。",
       "needsPricingFollowUp": true
     },
     {
@@ -3518,10 +3567,10 @@
     {
       "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
       "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
-      "contentHash": "1552258732cacce27872d058893d49e53d09ff6b88e0ca87ae5e94a40ca375e4",
+      "contentHash": "240b626c3950da573e950a6498b3b95dd41efba30899351fcf2628cd559979e0",
       "status": "deferred",
-      "reviewedAt": "2026-12-28",
-      "reason": "仓库说明仍写免费无限使用，并列出 DeepSeek V4.1 Flash 等型号。没有独立发布日期，与定价页口径一并交巡检。",
+      "reviewedAt": "2026-12-30",
+      "reason": "官方仓库仍区分 DeepSeek V4.1 Flash Fast 与常规版本，计划页分档补充小时数。无明确子版本或首发日，不能将免费介绍写为所有档位无限高速额度。",
       "needsPricingFollowUp": true
     },
     {
@@ -3617,7 +3666,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "稀宇科技 12 月 13 日原文确认正式接入。中国站和国际站四档均核对为只计周额度，未公布具体后端小版本。",
-      "curatedId": "2026-12-13-minimax-m-plan-deepseek-flash",
       "needsPricingFollowUp": false
     },
     {
@@ -3776,7 +3824,6 @@
       "status": "published",
       "reviewedAt": "2026-12-15",
       "reason": "核对 GitHub 12 月 12 日公告，区分程序调用与交互式模型选择，不推断额外免费额度。",
-      "curatedId": "2026-12-12-copilot-decision-models",
       "needsPricingFollowUp": false
     },
     {
