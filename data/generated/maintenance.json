@@ -7,7 +7,7 @@
   "inputHashes": {
     "data": "ee5840cae1812c495abc379b9e4779063e0d8c491614e22873305678e8247f7d",
     "history": "726574b34718419b4e169e8c8d5877e77e6fb990b17c1626772646671f36d194",
-    "calendar": "7205acd8e68f9ef5992aa97be3f9f5c2dc9321827adf8dcdb7605487ae0bdaff"
+    "calendar": "b9f94bd04ca42cafa1c20aab7859277ad62a05e1a17d2d14206455ba587a5cbf"
   },
   "summary": {
     "total": 350,
@@ -4803,23 +4803,6 @@
       "due": true
     },
     {
-      "id": "qianfan-dec-promo",
-      "title": "复核千帆双十二优惠及 Standard 常规月价",
-      "vendor": "百度千帆",
-      "planIds": [
-        "plan-0179",
-        "plan-0180",
-        "plan-0181",
-        "plan-0272"
-      ],
-      "reviewOn": "2026-12-22",
-      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
-      "note": "2026-12-29 复核：产品页仍展示 Lite ¥19.9、Standard ¥49.9、Pro ¥99.9、Max ¥299.9。文档活动二写至 2027-01-14 23:59。目录月价仍为 ¥39 / ¥100 / ¥200 / ¥600。",
-      "daysUntil": -7,
-      "overdue": true,
-      "due": true
-    },
-    {
       "id": "command-code-crux-alpha-free-20261222",
       "title": "复核 Command Code Crux Alpha 免费期结束",
       "vendor": "Command Code",
@@ -5254,6 +5237,23 @@
       "source": "https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version",
       "note": "按官方计划，2027 年 1 月 14 日起，低于 3.24 的客户端将无法继续运行。升级提示已提前显示，具体切换时刻未公布。届时复查最低版本要求。",
       "daysUntil": 16,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "qianfan-dec-promo",
+      "title": "复核千帆双十二优惠及 Standard 常规月价",
+      "vendor": "百度千帆",
+      "planIds": [
+        "plan-0179",
+        "plan-0180",
+        "plan-0181",
+        "plan-0272"
+      ],
+      "reviewOn": "2027-01-15",
+      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "note": "2026-12-29 已复核：产品页仍展示 Lite ¥19.9、Standard ¥49.9、Pro ¥99.9、Max ¥299.9，目录月价仍为 ¥39 / ¥100 / ¥200 / ¥600。双十二截止日已过。文档活动二写至 2027-01-14 23:59，于截止后的次日再核。",
+      "daysUntil": 17,
       "overdue": false,
       "due": false
     },

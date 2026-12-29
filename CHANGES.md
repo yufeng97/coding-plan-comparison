@@ -5,7 +5,7 @@
 ## 2026-12-29 套餐权益复核
 
 - [OpenCode Go 模型接口](https://opencode.ai/inference/go/v1/models)将 SubQ Savant 1.4 与 1.5 的月上限写成 Go $60、Go Plus $240、Go Teams $65。文档不再把 1.4 写成免费。三档月费未改，原核价日保留。[Go 文档](https://opencode.ai/docs/console/go/)
-- [千帆 Token Plan 个人版](https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html)产品页仍展示积分制首月价。文档活动二写至 2027-01-14 23:59，老客续费资格改为套餐失效日期在 2028-12-31 23:59 之前。目录月价未改。[官方文档](https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6)
+- [千帆 Token Plan 个人版](https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html)产品页仍展示积分制首月价。文档活动二写至 2027-01-14 23:59，老客续费资格改为套餐失效日期在 2028-12-31 23:59 之前。目录月价未改。双十二复查改到活动二截止后的次日。[官方文档](https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6)
 
 ## 2026-12-28 套餐权益复核
 
