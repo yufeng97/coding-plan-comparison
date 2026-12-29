@@ -2,6 +2,33 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-29-qwen-code-0340",
+      "date": "2026-12-29",
+      "title": "Qwen Code v0.34.0 可在新子会话中执行已批准的计划",
+      "summary": "Web Shell 可将已批准的计划交给新的子会话执行，减少规划阶段的长对话对执行上下文的占用。AUTO 模式可仅为当前会话授权访问另一个受信任的工作区，审批菜单会显示所覆盖的路径。服务端创建子会话时也可以指定推理强度。",
+      "category": "tool-update",
+      "vendor": "通义千问",
+      "source": "QwenLM 官方发行说明与功能变更记录",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+      "evidenceUrls": [
+        "https://github.com/QwenLM/qwen-code/pull/22386",
+        "https://github.com/QwenLM/qwen-code/pull/22417",
+        "https://github.com/QwenLM/qwen-code/pull/22558"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "2026-12-28-grok-build-2030",
+      "date": "2026-12-28",
+      "title": "Grok Build 2.0.30 可实时查看嵌套子代理的操作",
+      "summary": "终端界面可分别显示嵌套子代理的消息和工具调用，审批提示也会出现在相应的视图。对同时支持推理强度和运行模式的模型，可以一次设置两项。聊天中的拉取请求链接会标出草稿、待合并、已合并或已关闭状态。",
+      "category": "tool-update",
+      "vendor": "xAI",
+      "source": "Grok Build 官方更新日志",
+      "url": "https://grok.com/product/build/changelog",
+      "checkedAt": "2026-12-30"
+    },
+    {
       "id": "2026-12-28-qwen-code-0331",
       "date": "2026-12-28",
       "title": "Qwen Code v0.33.1 支持直接修改模型 ID 并同步更新引用",
@@ -87,6 +114,22 @@
         "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.32.0"
       ],
       "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "2026-12-25-frostpi-0191",
+      "date": "2026-12-25",
+      "title": "FrostPi v0.19.1 可在 Pi 生成回复时查看会话上下文",
+      "summary": "FrostPi 是沿用已安装 Pi 的配置、模型和会话的独立客户端。12 月 25 日发布的 v0.19.1 支持在回复生成期间查看系统提示、工具和技能。同日推出的 v0.19.0 为桌面端增加了从项目行直接新建会话的入口。Windows 桌面应用仍是实验功能。",
+      "category": "tool-update",
+      "vendor": "FrostPi",
+      "source": "FrostPi 官方发行说明与更新日志",
+      "url": "https://github.com/frostime/pi-vscode-ui/releases/tag/v0.19.1",
+      "evidenceUrls": [
+        "https://github.com/frostime/pi-vscode-ui/blob/v0.19.1/CHANGELOG.md",
+        "https://marketplace.visualstudio.com/items?itemName=frostime.frostpi",
+        "https://open-vsx.org/extension/frostime/frostpi"
+      ],
+      "checkedAt": "2026-12-30"
     },
     {
       "id": "2026-12-24-step-code-desktop-111",
@@ -1331,49 +1374,6 @@
       ],
       "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-13-minimax-m-plan-deepseek-flash",
-      "date": "2026-12-13",
-      "title": "MiniMax M Plan 正式接入 DeepSeek V4.1 Flash",
-      "summary": "MiniMax 12 月 13 日宣布 MiniMax Code 和 M Plan 正式支持 DeepSeek V4.1 Flash。中国站和国际站的 Go、Explore、Build、Scale 均支持该模型。调用只占周额度，5 小时额度不扣减。官方套餐资料使用 DeepSeek V4.1 Flash 名称，具体后端小版本待核。",
-      "category": "tool-update",
-      "vendor": "MiniMax",
-      "source": "MiniMax 稀宇科技官方公告",
-      "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
-      "evidenceUrls": [
-        "https://platform.minimax.cn/docs/m-plan/intro.md",
-        "https://platform.minimax.io/docs/m-plan/intro.md"
-      ],
-      "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-12-copilot-decision-models",
-      "date": "2026-12-12",
-      "title": "Copilot 开放决策模型预览，可用于自动分类与路由",
-      "summary": "所有 Copilot 套餐均可通过 SDK 或无界面命令行试用决策模型。SDK 的 decisions.ask 一次可用同一份上下文提交最多 32 个结构化问题，适合分派工单或选择工具。交互式模型选择器里不会出现这些模型。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
-      "checkedAt": "2026-12-15",
-      "needsPricingFollowUp": false
-    },
-    {
-      "id": "2026-12-11-codex-gpt63-astra-persistent-reasoning",
-      "date": "2026-12-11",
-      "title": "GPT-6.3 Astra 支持持续推理，Responses API 提供测试版",
-      "summary": "在 ChatGPT 桌面应用中使用 Codex 时，选择 GPT-6.3 Astra 后，可通过推理滑块旁的无穷大按钮启用 Persistent 模式。Responses API 的持续推理仍为测试版，单个请求最长可工作 24 小时。该模式可能显著增加 Token 用量，长上下文费用需另行核算。",
-      "category": "tool-update",
-      "vendor": "OpenAI",
-      "source": "OpenAI GPT-6.3 Astra 功能公告",
-      "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra",
-      "evidenceUrls": [
-        "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
-      ],
-      "checkedAt": "2026-12-25",
-      "needsPricingFollowUp": true
     }
   ]
 }
