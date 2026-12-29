@@ -108,6 +108,37 @@ async function main() {
     assert.equal(row.agent, null);
     assert.match(row.uncertainty, /尚未列出/);
   });
+  await test("OSWorld 2.0 的未跑满全量投稿不污染完整榜单，完整投稿仍需核对配置", async () => {
+    const map = fixtures();
+    v2Change(map, source => {
+      const submitted = { ...source.results[1], modelType: "agent", datasetScope: "full", official: false };
+      source.results.push(
+        { ...submitted, model: "Incomplete", taskCount: source.datasetSize - 5, stepBudget: null, reasoning: null },
+        { ...submitted, model: "Partial with settings", taskCount: source.datasetSize - 1 },
+        { ...submitted, model: "Complete", taskCount: source.datasetSize }
+      );
+    });
+    const next = await collect(getter(map));
+    assert.equal(next.scores.length, data.scores.length + 2);
+    assert.equal(next.scores.filter(row => row.model === "Complete").length, 2);
+    assert.ok(!next.scores.some(row => ["Incomplete", "Partial with settings"].includes(row.model)));
+    for (const count of [0, -1, 1.5, "103", null, 109]) {
+      await rejects(m => v2Change(m, s => { s.results[0].taskCount = count; }), /样本数/);
+    }
+    for (const change of [
+      { taskCount: 103, official: true },
+      { taskCount: 103, modelType: "e2e" },
+      { taskCount: 103, official: undefined },
+      { taskCount: 103, releaseVersion: "future" },
+      { taskCount: 108, stepBudget: null },
+      { taskCount: 108, reasoning: null }
+    ]) {
+      await rejects(m => v2Change(m, s => s.results.push({
+        ...s.results[1], model: "Invalid", modelType: "agent", datasetScope: "full", official: false, ...change
+      })), /样本数|版本|步数|reasoning/);
+    }
+  });
+
   await test("重复实跑保留均值、总体SD与精确实体名", () => { const row = data.scores.find(row => row.model === "Fixture & exact-model"); assert.equal(row.score, 55); assert.match(row.uncertainty, /2 次实跑.*5.00/); assert.equal(row.steps, 100); });
   await test("指标、纯文本、多模态、工具、推理档位与agent不混合", () => {
     assert.equal(data.scores.filter(row => row.model === "Model A" && row.reasoning === "high").length, 2);
