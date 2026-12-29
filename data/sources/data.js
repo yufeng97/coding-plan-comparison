@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.68;
 const RATE_INR_CNY = 6.6791 / 92.89;
 
 const META = {
-  updated: "2026-12-28",
+  updated: "2026-12-29",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-24",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=CNY,INR",
@@ -1781,31 +1781,31 @@ const PLANS = [
     quota: "1,400 积分/月",
     models: "GLM、DeepSeek、Kimi 等主流国产模型（页面未列完整模型 ID）",
     tools: "Cursor、Windsurf、Cline 等；兼容 OpenAI 与 Anthropic 协议",
-    note: "截至 2026-12-31 23:59 特惠 ¥4.9，另赠 1,000 次百度 AI 搜索，套餐须在 2027-01-31 前失效。",
+    note: "目录月价仍为 ¥9.9。活动三截至 2026-12-31 23:59 下单特惠 ¥4.9，另赠 1,000 次百度 AI 搜索，套餐须在 2027-01-31 前失效。活动二积分制新客首购五折至 2027-01-14 23:59，Mini 首购价 ¥4.9。2026-12-29 产品页仍展示 ¥4.9。",
     url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
   { id: "plan-0179", fieldRefs: {"models":"plan-0178","tools":"plan-0178"}, vendor: "百度千帆", plan: "Token Plan Lite", cat: "cloud", region: "cn", priceM: 39, priceY: null, cur: "CNY", seat: false,
     quota: "11,500 积分/月，或 Token 制每月 4,200 万 Tokens。",
     models: "同 Mini 档",
     tools: "同 Mini 档",
-    note: "积分制双十二活动已届官方截止（2026-12-21 23:59），以下为历史优惠条件。新客首购 ¥19.9。符合条件的老客活动续费 ¥39，要求套餐失效时间早于 2027-12-31 23:59。 当前实际下单与活动续期需另核。",
+    note: "目录月价仍为 ¥39。2026-12-29 产品页仍展示首月 ¥19.9。官方文档活动二写积分制新客首购五折至 2027-01-14 23:59，Lite 首购 ¥19.9。符合条件的老客首次续费 ¥39，可续费套餐失效日期在 2028-12-31 23:59 之前。",
     url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
   { id: "plan-0180", fieldRefs: {"models":"plan-0178","tools":"plan-0178"}, vendor: "百度千帆", plan: "Token Plan Pro", cat: "cloud", region: "cn", priceM: 200, priceY: null, cur: "CNY", seat: false,
     quota: "45,000 积分/月",
     models: "同 Mini 档",
     tools: "同 Mini 档",
-    note: "积分制双十二活动已届官方截止（2026-12-21 23:59），以下为历史优惠条件。新客首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客活动续费 ¥139.9，要求套餐失效时间早于 2027-12-31 23:59。 当前实际下单与活动续期需另核。",
+    note: "目录月价仍为 ¥200。2026-12-29 产品页仍展示首月 ¥99.9。官方文档活动二写积分制新客首购五折至 2027-01-14 23:59，Pro 首购 ¥99.9，首月加赠 4,500 积分。符合条件的老客首次续费 ¥139.9，可续费套餐失效日期在 2028-12-31 23:59 之前。",
     url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
   { id: "plan-0181", fieldRefs: {"models":"plan-0178","tools":"plan-0178"}, vendor: "百度千帆", plan: "Token Plan Max", cat: "cloud", region: "cn", priceM: 600, priceY: null, cur: "CNY", seat: false,
     quota: "165,000 积分/月",
     models: "同 Mini 档",
     tools: "同 Mini 档",
-    note: "积分制双十二活动已届官方截止（2026-12-21 23:59），以下为历史优惠条件。新客首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客活动续费 ¥459.9，要求套餐失效时间早于 2027-12-31 23:59。 当前实际下单与活动续期需另核。",
+    note: "目录月价仍为 ¥600。2026-12-29 产品页仍展示首月 ¥299.9。官方文档活动二写积分制新客首购五折至 2027-01-14 23:59，Max 首购 ¥299.9，首月加赠 19,800 积分。符合条件的老客首次续费 ¥459.9，可续费套餐失效日期在 2028-12-31 23:59 之前。",
     url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
   { id: "plan-0272", vendor: "百度千帆", plan: "Token Plan Standard", cat: "cloud", region: "cn", priceM: 100, priceY: null, cur: "CNY", seat: false,
     quota: "每月 22,000 积分，仅提供积分制。",
     models: "GLM、DeepSeek、Kimi 等主流国产模型（页面未列完整模型 ID）",
     tools: "Cursor、Windsurf、Cline 等；兼容 OpenAI 与 Anthropic 协议",
-    note: "积分制双十二活动已届官方截止（2026-12-21 23:59），以下为历史优惠条件。新客首购 ¥49.9，首月加赠 1,760 积分。套餐失效时间早于 2027-12-31 23:59 的老客活动续费 ¥69.9。仅限交互式编程和智能体工具。 当前实际下单与活动续期需另核。",
+    note: "目录月价仍为 ¥100。2026-12-29 产品页仍展示首月 ¥49.9，并显示 23,760 积分。官方文档活动二写积分制新客首购五折至 2027-01-14 23:59，Standard 首购 ¥49.9，首月加赠 1,760 积分。符合条件的老客首次续费 ¥69.9，可续费套餐失效日期在 2028-12-31 23:59 之前。仅限交互式编程和智能体工具。",
     url: "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html" },
 
   /* ---- 七牛云企业 Token Plan（基准公式已公布，逐模型额外倍率在订阅页，不进额度深度表） ---- */
@@ -3116,6 +3116,7 @@ const ESTIMATES = [
 /* date 是来源写明的发生日。checked 表示这只是本站核对到该状态的日子，不是公告日。 */
 /** @type {DynamicItem[]} */
 const DYNAMICS = [
+  {"date":"2026-12-29","checked":true,"text":"复核千帆 Token Plan 个人版的活动期限。百度千帆 Token Plan 个人版常规定价仍为 Mini ¥9.9、Lite ¥39、Standard ¥100、Pro ¥200、Max ¥600。产品页积分制卡片仍展示 Mini ¥4.9、Lite ¥19.9、Standard ¥49.9、Pro ¥99.9、Max ¥299.9。文档活动二写积分制新客首购五折、老客首次续费六折，有效期至 2027-01-14 23:59；老客续费 Lite ¥39、Standard ¥69.9、Pro ¥139.9、Max ¥459.9，可续费套餐失效日期在 2028-12-31 23:59 之前。活动三 Mini 特惠至 2026-12-31 23:59，另赠 1,000 次搜索。","source":"百度千帆 Token Plan 个人版产品页与文档","url":"https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"},
   {"date":"2026-12-16","title":"Meta 停用两个模型 ID","summary":"12 月 16 日 08:00（太平洋时间）起，Model API 和 Muse Code 按量调用两个旧版 Contributor ID 将失败。Muse Code 订阅的 Contributor 模式不受影响。","text":"Meta 定价文档写明，太平洋时间 2026-12-16 08:00 起，muse-spark-1.3-contributor 与 muse-spark-1.2-contributor 从 Model API 和 Muse Code 按量计费中移除，其后请求会失败。应改用 muse-spark-1.3 或 muse-spark-1.2，按 Standard 价计费：每百万 tokens 输入 $1.25、缓存 $0.15、输出 $4.25。Contributor 单价在下线前仍为输入 $0.10、缓存 $0.002、输出 $0.20。Muse Code 订阅中的 Contributor 模式不受这次下线影响。","source":"Meta Model API 定价文档","url":"https://dev.meta.ai/docs/pricing-rate-limits"},
   {"date":"2026-12-16","text":"核对 MiniMax 国际价目，MiniMax-M4-Highspeed 仅按量付费，每百万 token 输入 $1.60、缓存读取 $0.10、输出 $6.20。M Plan 四档均未列入该型号。","source":"MiniMax 国际模型目录与价目","url":"https://platform.minimax.io/docs/pricing/overview","checked":true},
   {"date":"2026-12-15","checked":true,"text":"核对 Antigravity 套餐说明：付费 Google AI Pro，以及与符合条件的高端设备捆绑的试用，额度每 5 小时刷新直到周上限，可使用 Gemini 4 Neon、Carbon、Hydrogen。Pro 的 Claude Sonnet 5.5 和 Opus 5.5 仅限非试用订阅，设备捆绑试用也不包含。普通免费试用和促销试用的额度更低、模型更少，其中包含 Gemini 4 Hydrogen，并受可用容量限制。Pro 与 Ultra 用尽某模型基础额度后，可按 Gemini Enterprise 标准消耗价使用已购买的 AI credits，由设置开关控制，且先消耗套餐额度。个人账号在桌面版 v2.38.0+ 启用自备 Gemini API 密钥后，本地对话仅可用 Gemini，和提交说明生成均优先按 Gemini Developer API 计费，失败不自动回退。云端对话、语音和听写仍用套餐。","source":"Google Antigravity 套餐文档","url":"https://antigravity.google/docs/plans/"},
@@ -6249,6 +6250,16 @@ const PRICE_CHECKS = {
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh",
       "evidence": "方舟 Agent Plan 个人版 12 月 23 日的上线表列出三款型号，按套餐接入日期记录。",
       "checkedAt": "2026-12-28"
+    },
+    "qianfan-token-plan-page-20261229": {
+      "url": "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html",
+      "evidence": "产品页积分制卡片仍展示 Mini ¥4.9、Lite ¥19.9、Standard ¥49.9、Pro ¥99.9、Max ¥299.9。Lite、Pro、Max 卡片仍写双12·首月5折。Mini 写限时5折特惠。Standard 卡片显示 23,760 积分/月。",
+      "checkedAt": "2026-12-29"
+    },
+    "qianfan-token-plan-docs-20261229": {
+      "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "evidence": "文档更新时间 2026-12-22。常规定价表仍为 Mini 9.9、Lite 39、Standard 100、Pro 200、Max 600。活动二写积分制新客首购五折、老客首次续费六折，有效期 2026-11-23 23:59 至 2027-01-14 23:59；首购价 Mini 4.9、Lite 19.9、Standard 49.9、Pro 99.9、Max 299.9。老客续费 Lite 39、Standard 69.9、Pro 139.9、Max 459.9，可续费套餐失效日期在 2028-12-31 23:59 之前。活动三 Mini 特惠至 2026-12-31 23:59，另赠 1,000 次搜索，套餐失效须在 2027-01-31 之前。",
+      "checkedAt": "2026-12-29"
     }
   },
   "rows": {
