@@ -2,6 +2,32 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "f0b6847314d0e2e0b55d6a3953f335ca1fdcdc40ce48a754d682a1640b1e60a9",
+      "url": "https://github.com/frostime/pi-vscode-ui",
+      "contentHash": "588191772e82698b9714f062bf9cc8f19e6c766333139f99ea3a402bbec7c15c",
+      "status": "published",
+      "reviewedAt": "2026-12-29",
+      "reason": "HN 线索对应官方仓库。GitHub 发行记录与更新日志确认 12 月 25 日发布 v0.19.1，扩展版本同为 0.19.1。独立客户端，Windows 桌面端仍为实验功能。",
+      "curatedId": "2026-12-25-frostpi-0191"
+    },
+    {
+      "id": "a9c9bc15fc9b358c7c1186da255f9a59948e6fa2e54ce0db0e9e5898861bf322",
+      "url": "https://github.com/Dmytroportianka/local-ai-toolkit",
+      "contentHash": "9b918a1229cb8d2eedc1f8e7a273c02b99d1d972fe33d6733fb61b341dae44b6",
+      "status": "rejected",
+      "reviewedAt": "2026-12-29",
+      "reason": "仓库是本地 llama.cpp 学习与笔记工具，ailearn 用于课程测验。没有编程订阅、编程模型或编程 Agent 的正式版本发布。"
+    },
+    {
+      "id": "6e08836d3f471ac33bc0c5eedd1a53b9fef261584b7b1a42e0f275f206b46143",
+      "url": "https://github.com/satmihir/re-agent",
+      "contentHash": "d8ec7964de17ee0a672dddab7bf87c7ae1f65d0839283c20227bc5121177c593",
+      "status": "deferred",
+      "reviewedAt": "2026-12-29",
+      "reason": "未命中已知厂商。仓库是编程 Agent，但没有 GitHub Release 或标签，crate 版本仍为 0.1.0。文档写可用 ChatGPT 套餐登录，资格与额度转巡检，不写成 OpenAI 新权益。",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "29b9075b81092581906e9312117a0ee8334d12843ee73c0ccda4f69c65a8d326",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
       "contentHash": "97fd3a53567ee5234421e69b9550ff655e4e81e577591f60fee051a62ba9e953",
@@ -570,7 +596,6 @@
       "status": "published",
       "reviewedAt": "2026-12-25",
       "reason": "补入 12 月 11 日 GPT-6.3 Astra 独立功能公告中的持续推理入口与 Responses API 测试版，保留原始模型首发条目。未调整价格，费率另查。",
-      "curatedId": "2026-12-11-codex-gpt63-astra-persistent-reasoning",
       "needsPricingFollowUp": true
     },
     {
@@ -1421,10 +1446,10 @@
     {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "aae7fddf83d0d9433832b427504ee2f4daf5eb3c9d611219f001c4eaa6440ae3",
+      "contentHash": "c7746100742fbe51805d61a0d14bdd2ac3fe917f2872026773b4e9f0632ebe8e",
       "status": "deferred",
       "reviewedAt": "2026-12-29",
-      "reason": "Step Plan 页面仍列 99、199、399 元三档。季年付预付、按月发放，DeepSeek V4.1 Flash 占同一月度余额且上限为 10%。自动续费首次扣款在到期前。没有新增发布日期或子版本证据。",
+      "reason": "套餐页仍列 Plus、Pro、Max 月付 99、199、399 元。DeepSeek V4.1 Flash 仍占同一月度余额且上限 10%。页面无独立发布日期，价格与续费转巡检。",
       "needsPricingFollowUp": true
     },
     {
@@ -1449,18 +1474,18 @@
     {
       "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
       "url": "https://openai.com/index/retell-ai",
-      "contentHash": "c4eaeb4820908dcbe91fc73a70697ce2be48e5a827f3a6f2110b5b87ea241ebb",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
       "status": "rejected",
       "reviewedAt": "2026-12-29",
-      "reason": "同一 Retell 客户案例地址在两种 RSS 文案之间切换。正文为联络中心应用，均无新的编程模型、工具或套餐公告。"
+      "reason": "内容哈希变化后复核，正文仍是 2026-10-27 的 Retell 联络中心客户案例。Codex 仅作为内部研发工具出现，没有新的编程模型、工具或套餐公告。"
     },
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
       "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "374d4c1b2b4805272ac3c5a02294658de90b91a8f47d83a2d61e778edb2f7207",
+      "contentHash": "98984d1b4ff6d1d9c8bf694b628098b32edba28792124757fde5b1c7e7f4eb38",
       "status": "deferred",
-      "reviewedAt": "2026-12-28",
-      "reason": "官方表列出 deepseek-v4.1-flash-1214，deepseek-v4-flash-0731 计划 1 月 11 日停服。不能从相对更新时间推算新模型上线日期。",
+      "reviewedAt": "2026-12-29",
+      "reason": "官方表仍列 deepseek-v4.1-flash-1214，deepseek-v4-flash-0731 计划 2027-01-11 停服。页面只有相对更新时间，不能据此写成新的发布日。价格与停服口径转巡检。",
       "needsPricingFollowUp": true
     },
     {

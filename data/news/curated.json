@@ -89,6 +89,22 @@
       "checkedAt": "2026-12-27"
     },
     {
+      "id": "2026-12-25-frostpi-0191",
+      "date": "2026-12-25",
+      "title": "FrostPi v0.19.1 可在 Pi 生成回复时查看会话上下文",
+      "summary": "独立客户端 FrostPi 于 12 月 25 日发布 v0.19.0 与 v0.19.1。VS Code 扩展可查看当前 Pi 会话的系统提示、工具和技能，桌面端项目行可直接新建会话。它沿用已安装的 Pi 配置、模型和会话，不是官方 Pi 发行版。Windows 桌面应用仍为实验功能。",
+      "category": "tool-update",
+      "vendor": "FrostPi",
+      "source": "FrostPi 官方发行说明与更新日志",
+      "url": "https://github.com/frostime/pi-vscode-ui/releases/tag/v0.19.1",
+      "evidenceUrls": [
+        "https://github.com/frostime/pi-vscode-ui/blob/v0.19.1/CHANGELOG.md",
+        "https://marketplace.visualstudio.com/items?itemName=frostime.frostpi",
+        "https://open-vsx.org/extension/frostime/frostpi"
+      ],
+      "checkedAt": "2026-12-29"
+    },
+    {
       "id": "2026-12-24-step-code-desktop-111",
       "date": "2026-12-24",
       "title": "Step Code 桌面版 v1.1.1 支持选择 DeepSeek V4.1 Flash",
@@ -1359,21 +1375,6 @@
       "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
       "checkedAt": "2026-12-15",
       "needsPricingFollowUp": false
-    },
-    {
-      "id": "2026-12-11-codex-gpt63-astra-persistent-reasoning",
-      "date": "2026-12-11",
-      "title": "GPT-6.3 Astra 支持持续推理，Responses API 提供测试版",
-      "summary": "在 ChatGPT 桌面应用中使用 Codex 时，选择 GPT-6.3 Astra 后，可通过推理滑块旁的无穷大按钮启用 Persistent 模式。Responses API 的持续推理仍为测试版，单个请求最长可工作 24 小时。该模式可能显著增加 Token 用量，长上下文费用需另行核算。",
-      "category": "tool-update",
-      "vendor": "OpenAI",
-      "source": "OpenAI GPT-6.3 Astra 功能公告",
-      "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra",
-      "evidenceUrls": [
-        "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
-      ],
-      "checkedAt": "2026-12-25",
-      "needsPricingFollowUp": true
     }
   ]
 }
