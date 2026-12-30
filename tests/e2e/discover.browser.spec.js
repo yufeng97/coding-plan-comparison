@@ -122,3 +122,24 @@ test("模型专题保留年付和客户端资格，并标出证据冲突的档�
     await expect(page.locator('article[data-plan="plan-0091"], article[data-plan="plan-0092"]')).toHaveCount(0);
   }
 });
+
+test("Savant 1.4 更名后保留已分享的地址，搜索与 1.5 分开", async ({ page }) => {
+  const path = "/models/subq-savant-1-4-free/";
+  const title = "SubQ Savant 1.4 在哪里能用？";
+  const response = await page.goto(path);
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  await expect(page.locator('article[data-plan="plan-0040"]')).toBeVisible();
+
+  await page.goto("/discover/");
+  const search = page.getByRole("searchbox");
+  await search.fill("SubQ Savant");
+  await page.getByLabel("搜索类别").selectOption("模型");
+  await expect(page.getByRole("link", { name: /SubQ Savant 1\.5 在哪里能用/ })).toHaveAttribute("href", /\/models\/subq-savant-1-5\/$/);
+  await page.getByRole("link", { name: title, exact: true }).click();
+  await expect(page).toHaveURL(url => url.pathname === path);
+  await page.goBack();
+  await expect(search).toHaveValue("SubQ Savant");
+  await page.goForward();
+  await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+});
