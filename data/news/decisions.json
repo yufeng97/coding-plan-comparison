@@ -2,6 +2,40 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "af488b51cb5d02f569d1a4d55e3ebd08b83c9d29b741b1d1dff63a42c2b0bfe8",
+      "url": "https://github.com/bcmyguest/oncebitten",
+      "contentHash": "e6934d69231f0b33f6a884cf00f4013363bda67a9be6223fd560295b7b95c4f6",
+      "status": "published",
+      "reviewedAt": "2026-12-30",
+      "reason": "官方仓库于 2026-12-29T20:09:28Z 发布正式版 v0.14.0，不是预发布。可从命令文本起草拦截规则，Codex 跳过钩子时 doctor 会提示。站点写明 1.0 前格式仍可能变化。",
+      "curatedId": "2026-12-29-oncebitten-0140"
+    },
+    {
+      "id": "00341fbda0cf56494e839733faae79868eee3675efc3637ba810d78f98228e77",
+      "url": "https://pocketbot.gg/",
+      "contentHash": "1fe7d65ef2c9576ffa8d0c322f3320be3c5af59acc82540d9598313e7d8d1fb5",
+      "status": "deferred",
+      "reviewedAt": "2026-12-30",
+      "reason": "官网可打开，隐私政策更新于 12 月 28 日。首页未给出完整版本号，定价页 404，美国商店未找到对应应用。HN 日期不能当作首发日。免费与广告口径转巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "a8d19366e4d233ec6d31046d6c57dbb07d3bae68788103c8a429dda877976447",
+      "url": "https://autoclaw.z.ai/blog/model/GLM-Legal/",
+      "contentHash": "9cb5bc261d3158839e497b5316344b2b1ae5e60d8ef94b789821d9120c56726f",
+      "status": "rejected",
+      "reviewedAt": "2026-12-30",
+      "reason": "正式动态已记录 GLM-Legal 法律内测。当前页日期为 2026-11-13，面向法律工作流，不是编程模型或 Coding Plan 权益更新。"
+    },
+    {
+      "id": "3a38614c1e110685cf66ed1eefb56ad216642caeeec11b2c00a11005f25a9a9d",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "contentHash": "6e99e7a236d60efeef9ff8c7b3ffb9d4fc542d350e47a65da132833c851b4820",
+      "status": "rejected",
+      "reviewedAt": "2026-12-30",
+      "reason": "12 月 29 日官方月度回顾，复述已收录的 Gemini Helium 与 Gemini Titanium 等既有公告，没有新的独立编程套餐或模型首发页。"
+    },
+    {
       "id": "d0608265079d9d84e9ba75a2d225f8a1123d5708adef15f713e26c831ba169a5",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
       "contentHash": "ff8fa73954b5b3cbdcf95c52ea7317622aca6b3270c859bc1b8abc4d3de3b9ba",
@@ -1476,10 +1510,10 @@
     {
       "id": "bdf75a42684be4bb6e71cbd28df925a562e614372b5cf0a59374b626703bc7c5",
       "url": "https://grok.com/product/build/changelog",
-      "contentHash": "4e671b270a2150ed6077742a91fafb59d042151812ca9fe6fd0b959acd99dbdf",
+      "contentHash": "5025bbe222f1973c111349589d12fa77234bd47d81992a443d534fdb383d2e6b",
       "status": "published",
       "reviewedAt": "2026-12-30",
-      "reason": "同一日志的新内容与先前 12 月 20 日的 Grok Bot 报道不同。Grok 官方终端更新明确标出 2026 年 12 月 28 日和 Grok Build 2.0.30，新增嵌套子代理实时显示及推理强度和模式组合设置。没有独立新模型发布。",
+      "reason": "官方更新日志 12 月 29 日列出 Grok Build 2.0.31。临时模型容量错误会像限流一样等待重试；禁用或过滤的技能目录不再挡住其他技能路径。未见新的订阅调价。",
       "curatedId": "2026-12-28-grok-build-2030"
     },
     {
@@ -1495,10 +1529,10 @@
     {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "c7746100742fbe51805d61a0d14bdd2ac3fe917f2872026773b4e9f0632ebe8e",
+      "contentHash": "92e36ef157c0f48525c495ed27efc22ec28de455cb6d33a7d1e3b2d1e9da82fc",
       "status": "deferred",
       "reviewedAt": "2026-12-30",
-      "reason": "官方表仍列 Plus、Pro、Max 月付 99、199、399 元。按月发放并共用余额，DeepSeek V4.1 Flash 最多占 10%。到期前首次扣款。无新公告日期。",
+      "reason": "官方表仍列 Plus、Pro、Max 月付 99、199、399 元，DeepSeek V4.1 Flash 最多占月额度 10%。页面没有新的公告日期。价格与额度转巡检。",
       "needsPricingFollowUp": true
     },
     {
@@ -1523,18 +1557,18 @@
     {
       "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
       "url": "https://openai.com/index/retell-ai",
-      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
+      "contentHash": "c4eaeb4820908dcbe91fc73a70697ce2be48e5a827f3a6f2110b5b87ea241ebb",
       "status": "rejected",
       "reviewedAt": "2026-12-30",
-      "reason": "复查两次采集的不同 RSS 文案，正文始终是 10 月 27 日的 Retell 联络中心客户案例。研发团队使用 Codex，无新版本或订阅公告。"
+      "reason": "内容哈希变化后仍是联络中心客户案例。正文写工程师使用 Codex，没有新的编程模型版本或订阅公告。"
     },
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
       "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "0349b238f27108818dfbf63b8d8e56a2dd0b9f649c3a2a91ced58331b2a03546",
+      "contentHash": "0801959ba0b77906d198dde30ce8b505e996eb3917553175ead804d5e08491fc",
       "status": "deferred",
       "reviewedAt": "2026-12-30",
-      "reason": "官方模型表仍列 deepseek-v4.1-flash-1214。deepseek-v4-flash-0731 将于 2027 年 1 月 11 日停服，文档仅有相对更新时间。停服继续跟踪，未调整报价。",
+      "reason": "模型表仍列 deepseek-v4.1-flash-1214 与 deepseek-v4-flash-0731，后者写明 2027 年 1 月 11 日停服。页面只有相对更新时间，没有独立发布日。价格与停服转巡检。",
       "needsPricingFollowUp": true
     },
     {
@@ -3656,7 +3690,6 @@
       "status": "published",
       "reviewedAt": "2026-12-16",
       "reason": "MiniMax 官方帖与同源发布元数据确认 12 月 14 日 API 上线。两份 API 文档都注明高速版仅按量付费，各地区 M Plan 型号表未列 Highspeed。按量费率另核。",
-      "curatedId": "2026-12-14-minimax-m4-highspeed",
       "needsPricingFollowUp": true
     },
     {

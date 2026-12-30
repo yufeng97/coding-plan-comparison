@@ -19,13 +19,28 @@
     },
     {
       "id": "2026-12-28-grok-build-2030",
-      "date": "2026-12-28",
-      "title": "Grok Build 2.0.30 可实时查看嵌套子代理的操作",
-      "summary": "终端界面可分别显示嵌套子代理的消息和工具调用，审批提示也会出现在相应的视图。对同时支持推理强度和运行模式的模型，可以一次设置两项。聊天中的拉取请求链接会标出草稿、待合并、已合并或已关闭状态。",
+      "date": "2026-12-29",
+      "title": "Grok Build 2.0.31 会等待临时模型容量恢复",
+      "summary": "官方更新日志将 2.0.31 标在 12 月 29 日。遇到临时模型容量错误时，回合会像遇到限流一样自动等待，而不是提前失败。若禁用或过滤的技能目录同时链到其他技能路径，这些技能仍可继续使用。",
       "category": "tool-update",
       "vendor": "xAI",
       "source": "Grok Build 官方更新日志",
       "url": "https://grok.com/product/build/changelog",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "2026-12-29-oncebitten-0140",
+      "date": "2026-12-29",
+      "title": "oncebitten v0.14.0 可从命令原文起草拦截规则",
+      "summary": "官方仓库发布正式版 v0.14.0，不是预发布。用户确认后，它可从命令原文或管道内容起草拦截规则，并在重命名导入下查找 Python 调用。doctor 会提示 Codex 跳过了 oncebitten 钩子。官网写明 1.0 之前命令和文件格式仍可能变化。",
+      "category": "tool-update",
+      "vendor": "oncebitten",
+      "source": "oncebitten 官方发行说明与项目站点",
+      "url": "https://github.com/bcmyguest/oncebitten/releases/tag/v0.14.0",
+      "evidenceUrls": [
+        "https://oncebitten.dev/",
+        "https://oncebitten.dev/docs/install/"
+      ],
       "checkedAt": "2026-12-30"
     },
     {
@@ -1357,22 +1372,6 @@
         "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       ],
       "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-14-minimax-m4-highspeed",
-      "date": "2026-12-14",
-      "title": "MiniMax 正式开放 MiniMax-M4-Highspeed API",
-      "summary": "MiniMax 官方确认高速版开放 API，模型 ID 为 MiniMax-M4-Highspeed。厂商称输出可达每秒 200 个以上 token，约为标准版 M4 的 2 至 3 倍。官方模型目录和兼容接口都注明该型号仅按量付费，M Plan 四档的语言模型名单均未列 Highspeed。",
-      "category": "model-release",
-      "vendor": "MiniMax",
-      "source": "MiniMax 官方发布公告",
-      "url": "https://x.com/MiniMax_AI/status/2132492682094133596",
-      "evidenceUrls": [
-        "https://platform.minimax.io/docs/guides/models-intro",
-        "https://platform.minimax.io/docs/api-reference/text-openai-api"
-      ],
-      "needsPricingFollowUp": true,
       "checkedAt": "2026-12-16"
     }
   ]
