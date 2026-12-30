@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-31 图像和音频模型权益复核
+
+- [千问 Token Plan](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates) 12 月 30 日接入 Qwen-Image-3.5。核对[个人版四档](https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview)和[团队版三档席位](https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview)，补充图像生成、编辑和用量说明。
+- [方舟 Agent Plan 个人版](https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh) 12 月 29 日接入 SeedAudio 1.5，仅 Large 和 Max 标注支持。补充[专属调用入口](https://docs.volcengine.com/docs/ark/agent-plan-personal-voice-model?lang=zh)与误用费用提示。
+- 九条记录仅更新权益，保留原报价、核价日期与价格来源。
+
 ## 2026-12-29 OpenCode Go 额度复核
 
 - [OpenCode Go 模型接口](https://opencode.ai/inference/go/v1/models)将 SubQ Savant 1.4 与 1.5 的月上限写成 Go $60、Go Plus $240、Go Teams $65。文档不再把 1.4 写成免费。三档月费未改，原核价日保留。[Go 文档](https://opencode.ai/docs/console/go/)

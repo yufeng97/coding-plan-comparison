@@ -45,7 +45,7 @@ The recommendation rules are under 「推荐依据与口径说明」 (rules and 
 - **Pay-as-you-go API**: input and output prices of mainstream coding models, in the original USD or CNY and converted for comparison
 
 <!-- readme-stats:coverage -->
-Data version: **2026-12-29**. The catalog covers 62 vendors and 285 subscription plans, including 36 free tiers (after removing discontinued tiers and duplicate listings of the same subscription, 24 are usable free coding tools or free model entry points), 85 rows of in-depth plan quota comparison (official figures plus estimates labeled with a confidence level), 55 API price rows (54 models) and 10 pay-as-you-go API reference rows. Free entry points can be filtered by domestic or international availability and by whether free inference is included; BYOK and metered inference costs are called out separately. The update date on the page and in exports is the version date of the whole dataset; every price also records its own official-site check date and result.
+Data version: **2026-12-31**. The catalog covers 62 vendors and 285 subscription plans, including 36 free tiers (after removing discontinued tiers and duplicate listings of the same subscription, 24 are usable free coding tools or free model entry points), 85 rows of in-depth plan quota comparison (official figures plus estimates labeled with a confidence level), 55 API price rows (54 models) and 10 pay-as-you-go API reference rows. Free entry points can be filtered by domestic or international availability and by whether free inference is included; BYOK and metered inference costs are called out separately. The update date on the page and in exports is the version date of the whole dataset; every price also records its own official-site check date and result.
 <!-- /readme-stats:coverage -->
 
 <!-- readme-stats:benchmarks -->
@@ -254,5 +254,5 @@ The root `tsconfig.json` lets editors pick the right type configuration for appl
 ## Disclaimer
 
 <!-- readme-stats:rates -->
-Quota units differ between vendors (prompts per 5 hours, tokens per week, requests per day, credits), so they cannot be compared directly; the tables keep the official wording. US dollar prices are converted at 1 USD ≈ 6.68 CNY and Indian rupee prices at 1 INR ≈ 0.071903 CNY (both from the 2026-12-24 European Central Bank reference rates), for chart comparison only. Exports keep both rates with their values, dates and source. Prices follow the vendors' changes; check the official site before buying.
+Quota units differ between vendors (prompts per 5 hours, tokens per week, requests per day, credits), so they cannot be compared directly; the tables keep the official wording. US dollar prices are converted at 1 USD ≈ 6.67 CNY and Indian rupee prices at 1 INR ≈ 0.071304 CNY (both from the 2026-12-29 European Central Bank reference rates), for chart comparison only. Exports keep both rates with their values, dates and source. Prices follow the vendors' changes; check the official site before buying.
 <!-- /readme-stats:rates -->
