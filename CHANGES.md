@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2026-12-31 图像和音频模型权益复核
+
+- [千问 Token Plan](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates) 12 月 30 日接入 Qwen-Image-3.5。核对[个人版四档](https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview)和[团队版三档席位](https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview)，补充图像生成、编辑和用量说明。
+- [方舟 Agent Plan 个人版](https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh) 12 月 29 日接入 SeedAudio 1.5，仅 Large 和 Max 标注支持。补充[专属调用入口](https://docs.volcengine.com/docs/ark/agent-plan-personal-voice-model?lang=zh)与误用费用提示。
+- 九条记录仅更新权益，保留原报价、核价日期与价格来源。
+
 ## 2026-12-29 千帆 Token Plan 个人版权益复核
 
 - [千帆 Token Plan 个人版](https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html)产品页仍展示积分制首月价。文档活动二写至 2027-01-14 23:59，文档列出的老客续费资格为套餐失效日期在 2028-12-31 23:59 之前。目录月价未改。双十二复查改到活动二截止后的次日。[官方文档](https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6)
