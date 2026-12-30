@@ -2,6 +2,137 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-30-kimi-code-cli-212-desktop-19",
+      "date": "2026-12-30",
+      "title": "Kimi Code CLI 2.12.0 支持中文界面，桌面版 1.9.0 可逐行评论改动",
+      "summary": "CLI 新会话改用 Read 读取图片和视频，原先匹配 ReadMediaFile 的权限与 Hook 规则需要同步修改。桌面版可在改动面板查看跨文件差异、选行评论，并在扩展页管理插件、技能与 MCP。两端默认开启提示词预测，建议仍需用户发送。",
+      "category": "tool-update",
+      "vendor": "Kimi",
+      "source": "Kimi Code 更新日志与两端发行说明",
+      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
+      "evidenceUrls": [
+        "https://www.kimi.com/code/docs/kimi-code-cli/changelog.html",
+        "https://www.kimi.com/code/docs/kimi-code-desktop/changelog.html"
+      ],
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-30-qwen-image-35-token-plan",
+      "date": "2026-12-30",
+      "title": "千问发布 Qwen-Image-3.5，Token Plan 个人版与团队版同步接入",
+      "summary": "两版订阅都可通过套餐专属 API Key 调用 qwen-image-3.5，用文字生成图像或基于参考图编辑。该模型支持输出带透明通道的图像，可用于图标和精灵图。用量按实际输出的图片数量计算。",
+      "category": "model-release",
+      "vendor": "千问",
+      "source": "Qwen 官方博客、模型上架记录及 Token Plan 文档",
+      "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+      "evidenceUrls": [
+        "https://platform.qianwenai.com/docs/changelog/models",
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview",
+        "https://platform.qianwenai.com/docs/token-plan/best-practices/image-generation"
+      ],
+      "checkedAt": "2026-12-31",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-30-qwen-code-0350",
+      "date": "2026-12-30",
+      "title": "Qwen Code v0.35.0 可在生成途中插入排队消息",
+      "summary": "Managed Agent 会话可立即发送一条或全部排队消息，打断当前模型输出并交付新指令。Web Shell 会标出上下文压缩、模型切换和推理强度调整。多会话 Swarm 属于默认关闭的实验功能。",
+      "category": "tool-update",
+      "vendor": "Qwen",
+      "source": "QwenLM 官方发行说明",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-30-mateone-033",
+      "date": "2026-12-30",
+      "title": "MateOne v0.3.3 增加本地知识库和 MCP 工具结果摘要",
+      "summary": "工作台新增兼容 Obsidian 的知识库，用户可浏览知识图谱并检索记录。桌面自动化 MCP 工具还可返回结构化摘要，供编程代理读取执行结果。",
+      "category": "tool-update",
+      "vendor": "MateOne",
+      "source": "MateOne 官方发行说明",
+      "url": "https://github.com/mateaix/mateone/releases/tag/v0.3.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-30-oncebitten-0140",
+      "date": "2026-12-30",
+      "title": "oncebitten v0.14.0 可从命令文本或管道内容起草拦截规则",
+      "summary": "工具先生成草稿，用户接受后规则才生效。新版还可识别使用别名导入的 Python 调用，doctor 会提示 Codex 跳过了哪些钩子。项目仍处于 1.0 之前，命令和文件格式可能变化。",
+      "category": "tool-update",
+      "vendor": "oncebitten",
+      "source": "oncebitten 发行说明、项目主页及安装文档",
+      "url": "https://github.com/bcmyguest/oncebitten/releases/tag/v0.14.0",
+      "evidenceUrls": [
+        "https://oncebitten.dev/",
+        "https://oncebitten.dev/docs/install/"
+      ],
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-30-glanceagent-021-beta",
+      "date": "2026-12-30",
+      "title": "GlanceAgent 0.2.1 预发布版支持直接调整 GNOME 状态提示",
+      "summary": "可从终端或设置窗口调整代理状态提示的外观，无需为修改外观退出桌面。该测试版面向使用 Wayland 的 GNOME 环境，支持 Claude Code 与 OpenCode 2，仍须在终端回复。Codex 支持尚在计划中。",
+      "category": "tool-update",
+      "vendor": "GlanceAgent",
+      "source": "GlanceAgent 官方预发布说明",
+      "url": "https://github.com/tsvlgd/glanceagent/releases/tag/v0.2.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-30-blooddesign-068",
+      "date": "2026-12-30",
+      "title": "blooddesign 0.6.8 让编程代理检查画布上的对比度和文字溢出",
+      "summary": "新增检查面板会标出文字对比度不足、内容放不下以及间距偏离设计尺度的位置。代理可用 check 获取相同的结果，便于生成界面后自行复查。",
+      "category": "tool-update",
+      "vendor": "blooddesign",
+      "source": "blooddesign 官方发行说明",
+      "url": "https://github.com/anything-that-has-blood/blooddesign/releases/tag/v0.6.8",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-28-grok-build-2030",
+      "date": "2026-12-29",
+      "title": "Grok Build 2.0.31 遇到临时模型容量不足时会自动等待",
+      "summary": "终端会像遇到限流一样等待容量恢复，减少任务提前失败。多个目录链接到同一技能时，禁用或过滤其中一个目录不再影响其他有效路径。前一版 2.0.30 已支持实时查看嵌套子代理的消息与工具调用。",
+      "category": "tool-update",
+      "vendor": "xAI",
+      "source": "Grok Build 终端更新日志",
+      "url": "https://grok.com/product/build/changelog",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-29-ark-agent-seedaudio-15",
+      "date": "2026-12-29",
+      "title": "方舟 Agent Plan 个人版 Large 和 Max 接入 SeedAudio 1.5",
+      "summary": "个人版上线公告将 doubao-seed-audio-1.5 的接入日期列为 12 月 29 日。档位表仅在 Large 和 Max 标注支持。调用音频生成时要使用 Agent Plan 专属 API Key 和接口地址，误用其他入口可能失败或产生额外费用。",
+      "category": "tool-update",
+      "vendor": "火山方舟",
+      "source": "方舟 Agent Plan 个人版上线公告、套餐表与语音接入文档",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-release.md",
+      "evidenceUrls": [
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-voice-model?lang=zh"
+      ],
+      "checkedAt": "2026-12-31",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-29-mateone-032",
+      "date": "2026-12-29",
+      "title": "MateOne v0.3.2 增加 Git 差异审查与多种代理操作模式",
+      "summary": "工作台可用并排或统一视图检查提交差异，支持在文件列表中选择要保留或丢弃的改动。输入区增加规划、自动审核等模式，覆盖 CLI、ACP 和 MCP 场景。",
+      "category": "tool-update",
+      "vendor": "MateOne",
+      "source": "MateOne 官方发行说明",
+      "url": "https://github.com/mateaix/mateone/releases/tag/v0.3.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
       "id": "2026-12-29-qwen-code-0340",
       "date": "2026-12-29",
       "title": "Qwen Code v0.34.0 可在新子会话中执行已批准的计划",
@@ -14,32 +145,6 @@
         "https://github.com/QwenLM/qwen-code/pull/22386",
         "https://github.com/QwenLM/qwen-code/pull/22417",
         "https://github.com/QwenLM/qwen-code/pull/22558"
-      ],
-      "checkedAt": "2026-12-30"
-    },
-    {
-      "id": "2026-12-28-grok-build-2030",
-      "date": "2026-12-29",
-      "title": "Grok Build 2.0.31 会等待临时模型容量恢复",
-      "summary": "官方更新日志将 2.0.31 标在 12 月 29 日。遇到临时模型容量错误时，回合会像遇到限流一样自动等待，而不是提前失败。若禁用或过滤的技能目录同时链到其他技能路径，这些技能仍可继续使用。",
-      "category": "tool-update",
-      "vendor": "xAI",
-      "source": "Grok Build 官方更新日志",
-      "url": "https://grok.com/product/build/changelog",
-      "checkedAt": "2026-12-30"
-    },
-    {
-      "id": "2026-12-29-oncebitten-0140",
-      "date": "2026-12-29",
-      "title": "oncebitten v0.14.0 可从命令原文起草拦截规则",
-      "summary": "官方仓库发布正式版 v0.14.0，不是预发布。用户确认后，它可从命令原文或管道内容起草拦截规则，并在重命名导入下查找 Python 调用。doctor 会提示 Codex 跳过了 oncebitten 钩子。官网写明 1.0 之前命令和文件格式仍可能变化。",
-      "category": "tool-update",
-      "vendor": "oncebitten",
-      "source": "oncebitten 官方发行说明与项目站点",
-      "url": "https://github.com/bcmyguest/oncebitten/releases/tag/v0.14.0",
-      "evidenceUrls": [
-        "https://oncebitten.dev/",
-        "https://oncebitten.dev/docs/install/"
       ],
       "checkedAt": "2026-12-30"
     },
@@ -1259,119 +1364,6 @@
       "source": "GitHub 官方更新日志",
       "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
       "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-15-copilot-automations-sharing",
-      "date": "2026-12-15",
-      "title": "Copilot Automations 支持复制分享与切换分支",
-      "summary": "12 月 15 日 GitHub 写明，自动化可复制到有写权限的其他仓库，或用链接分享创建当时的触发器、工具和提示词快照。自动化可读写议题与 PR 附件，并可用 Change branch 工具切换分支。仅私有和内部仓库、所有付费套餐可用，可在 github.com、Copilot 应用和 VS Code 中管理。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-15-copilot-cloud-testing",
-      "date": "2026-12-15",
-      "title": "Copilot 云端会话开放终端、文件与桌面操作",
-      "summary": "Copilot 云端沙盒可浏览和传输文件、打开终端，并让代理操作云端桌面和浏览器验证改动。桌面操作可返回截图或视频。端口转发的链接仅登录后的本人可见，GitHub 正在 12 月分批开放给各 Copilot 套餐。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/",
-      "evidenceUrls": [
-        "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
-      ],
-      "needsPricingFollowUp": false,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-15-copilot-code-review-adaptive",
-      "date": "2026-12-15",
-      "title": "Copilot 代码审查 Adaptive 和 Max 正式可用",
-      "summary": "Adaptive 按 PR 复杂度在 Lite、Balanced 和 Max 中选择审查力度，受企业、组织或仓库设置的上限限制。太平洋时间 12 月 31 日 23:59 前，符合条件的 Adaptive 自动审查享七折。手动审查和其他力度无此优惠。无明确设置时，内置默认力度将于 2027 年 1 月 14 日从 Balanced 改为 Adaptive。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-15-qianwen-token-plan-flash-1214",
-      "date": "2026-12-15",
-      "title": "千问 Token Plan 接入 Flash 1214 并限时空闲时段五折",
-      "summary": "12 月 15 日更新日志确认 deepseek-v4.1-flash-1214 进入个人版和团队版，支持推理、视觉理解和文本生成。两版现行权益文档规定北京时间周一至周五 9:00–12:00、14:00–18:00 为高峰，其他时段为限时五折的空闲时段，周末及中国法定节假日全天空闲（含调休补班的周末）。同页另记 12 月 8 日 Kimi K3.1 Pro 进入团队版和 happywan 进入两版、12 月 4 日 GLM-5.4、12 月 2 日 decision-model 进入两版。",
-      "category": "pricing-change",
-      "vendor": "千问 AI 平台",
-      "source": "千问 Token Plan 官方更新日志",
-      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-19",
-      "evidenceUrls": [
-        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
-        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview"
-      ]
-    },
-    {
-      "id": "2026-12-15-volc-agent-plan-deepseek-flash-1214",
-      "date": "2026-12-15",
-      "title": "方舟公布 DeepSeek V4.1 Flash 1214 限时抵扣",
-      "summary": "方舟当前模型表在 Small、Medium、Large 和 Max 四档均列出 deepseek-v4.1-flash-1214 的文本入口。以系数 2.5 为基准，12 月 15 日起限时按 0.75 抵扣 AFP，至 2027 年 1 月 31 日 23:59:59。活动表另列系数 1.25 的长期档。",
-      "category": "pricing-change",
-      "vendor": "火山方舟",
-      "source": "火山方舟官方活动表（Markdown）",
-      "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
-      "evidenceUrls": [
-        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
-    },
-    {
-      "id": "2026-12-15-copilot-secret-scanning-vscode-preview",
-      "date": "2026-12-15",
-      "title": "Copilot 按需密钥扫描扩展至 VS Code Chat 预览版",
-      "summary": "VS Code 1.149 公开预览的 Copilot harness 会话可在启用相应设置且组织允许预览后，使用 /security-review 进行按需密钥检测。官方计划 2027-01-29 起在 CLI、Copilot app、VS Code Chat 和符合认证要求的 SDK 中正式可用并默认扫描本次审查的改动。扫描单独消耗 Secret Protection AI Credits，官方估计通常每次 2–10 credits，实际总审查费用取决于内容和其他计费项。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/",
-      "evidenceUrls": [
-        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-20"
-    },
-    {
-      "id": "2026-12-14-kilo-solar-mini-45-free",
-      "date": "2026-12-14",
-      "title": "Kilo Gateway 限时开放 Solar Mini 4.5 免费版本",
-      "summary": "Kilo 12 月 14 日公告写明免费期至 12 月 21 日，可在 Kilo Desktop、VS Code、JetBrains 和 CLI 的网关模型选择器使用 upstage/solar-mini-4-5 的免费版本。公告另列免费期后的按量单价，届时复核。",
-      "category": "pricing-change",
-      "vendor": "Kilo Code",
-      "source": "Kilo 官方公告",
-      "url": "https://blog.kilo.ai/p/solar-mini-45-is-free-in-kilo-for",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-19"
-    },
-    {
-      "id": "2026-12-14-deepseek-v41-flash-1214",
-      "date": "2026-12-14",
-      "title": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214",
-      "summary": "新版已上线 DeepSeek 网页、App 和 API。API 继续使用 deepseek-flash，官方更新日志确认调用方式及价格沿用原规则。团队同时在 Hugging Face 和 ModelScope 发布权重。新版本支持并行工具调用，可减少长程编程任务的工具往返。",
-      "category": "model-release",
-      "vendor": "DeepSeek",
-      "source": "DeepSeek 官方发布说明",
-      "url": "https://api-docs.deepseek.com/news/news261214/",
-      "evidenceUrls": [
-        "https://api-docs.deepseek.com/updates/",
-        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
-      ],
-      "needsPricingFollowUp": false,
       "checkedAt": "2026-12-16"
     }
   ]
