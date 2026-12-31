@@ -419,14 +419,18 @@ for (const [label, mutation, expected] of invalidFixtures) {
 }
 
 test("校验器提示已结束的限时活动与复制周额度，Vue 首页日期直接读取版本", async () => {
+  // 无年份区间按数据版本当年解释，固定在该年年末复核，避免元旦回到活动开始前。
+  const year = Number(/updated: "(\d{4})-/.exec(dataSource)?.[1]);
   const result = validateFixture([
-    "PLANS.find(p=>p.id==='plan-0157').note+='；双节活动（09-25~10-07）全天按非高峰消耗';",
-    "PLANS.find(p=>p.id==='plan-0066').note+='；截至 2026-10-04 的用量说明';",
+    'META.updated = META.updated.slice(0, 4) + "-12-31";',
+    // 校验器仅展示前六个活动。将两个夹具放到最前，避免真套餐的过期活动挤掉断言目标。
+    "const promoFixtures = ['plan-0157', 'plan-0066'];",
+    "PLANS.sort((a, b) => Number(promoFixtures.includes(b.id)) - Number(promoFixtures.includes(a.id)));",
+    "PLANS.find(p=>p.id==='plan-0157').note='双节活动（09-25~10-07）全天按非高峰消耗';",
+    "PLANS.find(p=>p.id==='plan-0066').note='截至 2026-10-04 的用量说明';",
     "METRICS_RAW.find(m=>m.ref==='plan-0032'&&m.model==='GLM-5.3').wkLowM=METRICS_RAW.find(m=>m.ref==='plan-0031'&&m.model==='GLM-5.3').wkLowM;",
     "METRICS_RAW.find(m=>m.ref==='plan-0032'&&m.model==='GLM-5.3').wkHighM=METRICS_RAW.find(m=>m.ref==='plan-0031'&&m.model==='GLM-5.3').wkHighM;",
-  ].join("\n"));
-  /* 数据版本已晚于 10-07，双节活动的结束日期在当前版本下即属已结束，不必再改版本日期。 */
-  assert.ok(String(/updated: "(\d{4}-\d{2}-\d{2})"/.exec(dataSource)?.[1]) > "2026-10-07");
+  ].join("\n"), { now: Date.UTC(year, 11, 31) });
   assert.equal(result.exitCode, 0, result.output);
   assert.match(result.output, /已结束的限时活动日期.*plan-0157（09-25~10-07）/);
   assert.doesNotMatch(result.output, /plan-0066（至/, "「截至」是时点说明，不是活动截止");
