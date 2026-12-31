@@ -2,6 +2,67 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "22f38ac45113ebf9f7407bf2f5cdac454f0b2a058c28de3bc9ca237d303f7074",
+      "url": "https://github.com/kodareef5/ry",
+      "contentHash": "037041ec7684d3bfb1180e1a94382bed8e4120fda6245d63cfcd55c995b57141",
+      "status": "deferred",
+      "reviewedAt": "2026-12-31",
+      "reason": "官方仓库源码与启动横幅写明 Ry v0.4.0，提交在北京时间 12 月 31 日。尚无 Release 或版本标签，Blood 移植仍标实验。Codex 登录说明不写成订阅新权益，转巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2564e4b55068d3f938c248de39d42aacd2697f1b648fc7cc6aed9d3b48f341ae",
+      "url": "https://news.ycombinator.com/item?id=51124342",
+      "contentHash": "c49964ec67a8734f84917bcb9fa1c147ecff1372c1aa185b96ddd2f2c6ee551f",
+      "status": "rejected",
+      "reviewedAt": "2026-12-31",
+      "reason": "官网与 npm 包 trywhodis 0.3.3 用于识别网站访客是否为 AI 代理，并生成修复提示。不是编程模型、编程 Agent 或订阅套餐更新。"
+    },
+    {
+      "id": "bb3acaf6689454eb8022f9f2fe299a0bc3f2fc12e5ebfb5c04161df0e5ffb99c",
+      "url": "https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka",
+      "contentHash": "86b82aa0330924d6f799c396c312e56c80cf8db72a93a37b15e66f171dad8fa2",
+      "status": "rejected",
+      "reviewedAt": "2026-12-31",
+      "reason": "InfoQ 报道 360 就支付行业 AI 攻击的说明会发言，讨论安全防御转向。未见编程模型、编程 Agent 或 Coding Plan 套餐变化。"
+    },
+    {
+      "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "contentHash": "319b69112133767f808962a366575804537f526a9a4f327520412b8989ca4354",
+      "status": "published",
+      "reviewedAt": "2026-12-31",
+      "reason": "概览最近更新仍为 2026.12.30 10:32:59。上线公告最新仍是 12.29 的 doubao-seed-audio-1.5，Large 与 Max 支持。月价仍为 40/200/500/1000 元。同一事件已收录，价格与档位转巡检。",
+      "curatedId": "2026-12-29-ark-agent-seedaudio-15",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "02c949b5806b7a38512a8ff241252818b8ac5f219f406dab41461e21cc402fe5",
+      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
+      "contentHash": "6e3776bf7efbe8d8ab5b512c84703d5b2b3bc6ca271216d2a8cadd4ab9012645",
+      "status": "published",
+      "reviewedAt": "2026-12-31",
+      "reason": "更新日志与两端发行说明最新仍是 12 月 30 日 CLI 2.12.0 与 Desktop 1.9.0。页面哈希变化后未见更新版本或订阅档位公告。同一事件已收录。",
+      "curatedId": "2026-12-30-kimi-code-cli-212-desktop-19"
+    },
+    {
+      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
+      "url": "https://openai.com/index/retell-ai",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
+      "status": "rejected",
+      "reviewedAt": "2026-12-31",
+      "reason": "官网客户案例日期仍为 2026 年 10 月 27 日。内容哈希在两个 RSS 变体间切换，仍是 Codex 使用案例，不是新的产品发布。"
+    },
+    {
+      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "contentHash": "8b4d730cc72d964ddced4c062f24d5756e65cea6adc07ec8deb5f35f9e50949a",
+      "status": "deferred",
+      "reviewedAt": "2026-12-31",
+      "reason": "模型表仍列 deepseek-v4.1-flash-1214 与 deepseek-v4-flash-0731，后者写明 2027 年 1 月 11 日停服。页面只显示 Updated 13 days ago，没有独立发布日。价格与停服转巡检。",
+      "needsPricingFollowUp": true
+    },
+    {
       "id": "7254016557c126e8026e7224e5202553ddb73d5a6c291be3fa1ddadc6b958546",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
       "contentHash": "33ae6e5a4b18a70c88290d11ab68b57e7ad3285e03e2549e359f8015cf735d6f",
@@ -204,16 +265,6 @@
       "curatedId": "2026-12-28-grok-build-2030"
     },
     {
-      "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
-      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-      "contentHash": "ff0b4653707712b1c9019a54a43e9b2f22d5b552f807d372cbd5e5ad929be813",
-      "status": "published",
-      "reviewedAt": "2026-12-31",
-      "reason": "方舟 Agent Plan 个人版发行表 202612 章节的 12.29 行明确接入 doubao-seed-audio-1.5。权益表仅 Large、Max 支持。12 月 30 日是文档修改日。须用套餐专属 Key 及地址。",
-      "curatedId": "2026-12-29-ark-agent-seedaudio-15",
-      "needsPricingFollowUp": true
-    },
-    {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
       "contentHash": "991e2e6c596f014221404c782e698545b43d77cdcceaa30c9b02b49535cf16f7",
@@ -233,23 +284,6 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "02c949b5806b7a38512a8ff241252818b8ac5f219f406dab41461e21cc402fe5",
-      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
-      "contentHash": "a7a8c23692a30f0ecfc1c0291727018c3960eb039db6e875d2e50cf5134a8145",
-      "status": "published",
-      "reviewedAt": "2026-12-31",
-      "reason": "Kimi Code 12 月 30 日更新日志及两端独立发行说明确认 CLI 2.12.0 与 Desktop 1.9.0，旧 ReadMediaFile 权限和 Hook 需迁移。未推断订阅档位发生变化。",
-      "curatedId": "2026-12-30-kimi-code-cli-212-desktop-19"
-    },
-    {
-      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
-      "url": "https://openai.com/index/retell-ai",
-      "contentHash": "c4eaeb4820908dcbe91fc73a70697ce2be48e5a827f3a6f2110b5b87ea241ebb",
-      "status": "rejected",
-      "reviewedAt": "2026-12-31",
-      "reason": "两个 RSS 变体指向同一 Retell 客户案例，官网可见 2026 年 10 月 27 日。Codex 使用案例不是新的产品发布。"
-    },
-    {
       "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
       "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
       "contentHash": "dd67a197b62ab48bc311dd855af5b2b0b147dfb6891709eb405ae9d7310fdc1d",
@@ -265,15 +299,6 @@
       "status": "rejected",
       "reviewedAt": "2026-12-31",
       "reason": "智谱中文页和英文页日期不同，均为同一个法律模型的内测材料。未发现新编程模型、版本或套餐变化。"
-    },
-    {
-      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
-      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "0801959ba0b77906d198dde30ce8b505e996eb3917553175ead804d5e08491fc",
-      "status": "deferred",
-      "reviewedAt": "2026-12-31",
-      "reason": "模型表仍列 deepseek-v4.1-flash-1214 与 deepseek-v4-flash-0731，后者写明 2027 年 1 月 11 日停服。页面只有相对更新时间，没有独立发布日。价格与停服转巡检。",
-      "needsPricingFollowUp": true
     },
     {
       "id": "d0608265079d9d84e9ba75a2d225f8a1123d5708adef15f713e26c831ba169a5",
