@@ -2,6 +2,13 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2027-01-01 个人订阅活动到期复核
+
+- [华为云码道每日签到](https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html)延至 2 月 28 日。五档每天分别可领 50、50、100、100、150 积分，当日有效。[新用户注册](https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html)可领 300 积分，有效期 30 天。两项均与基础额度分开。
+- [千问个人版新客优惠](https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview)于北京时间 1 月 1 日零点截止。[方舟邀请首单优惠](https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh)截至 12 月 31 日。
+- [千帆 Mini](https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6)尝鲜赠送搜索的下单期已结束，积分制新客首购活动另列至 1 月 14 日。
+- 仅更新十档的权益说明及复核日历，保留原报价、核价日期和价格来源。
+
 ## 2026-12-31 图像和音频模型权益复核
 
 - [千问 Token Plan](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates) 12 月 30 日接入 Qwen-Image-3.5。核对[个人版四档](https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview)和[团队版三档席位](https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview)，补充图像生成、编辑和用量说明。

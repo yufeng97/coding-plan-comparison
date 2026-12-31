@@ -94,9 +94,9 @@
         "plan-0280",
         "plan-0281"
       ],
-      "reviewOn": "2027-01-01",
+      "reviewOn": "2027-03-01",
       "source": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
-      "note": "核对签到活动是否续期，活动赠额与每月基础积分分开。"
+      "note": "签到和注册赠分写至北京时间 2027-02-28 23:59:59。复核是否续期，签到当日有效，注册赠分自发放起 30 天内有效，两项均独立于基础积分。"
     },
     {
       "id": "qianfan-dec-promo",
@@ -158,7 +158,7 @@
         "plan-0255"
       ],
       "reviewOn": "2027-01-01",
-      "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
       "note": "邀请活动写至 2026-12-31，只作用于符合条件的首单应付金额，不是目录月价。"
     },
     {
