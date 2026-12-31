@@ -9,6 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const { loadData } = require("../lib/load-data");
+const { renderHomeTitle } = require("./home-title");
 const { dataRegressionChecks } = require("./data-regression");
 
 function isISODate(value) {
@@ -35,7 +36,7 @@ const PLAN_MARKERS = [
 ];
 
 /** 校验内存中的候选源码；调用者可在所有输出落盘前使用同一套规则。
- * @param {{workspace?:string, source?:string, now?:string|number|Date}} options  now 仅供测试注入「今天」 */
+ * @param {{workspace?:string, source?:string, indexHtml?:string, now?:string|number|Date}} options  now 仅供测试注入「今天」 */
 function validateData(options = {}) {
   const root = path.resolve(options.workspace || path.join(__dirname, "..", ".."));
 
@@ -466,7 +467,8 @@ function validateData(options = {}) {
   }
 
   /* ---- Vue/TypeScript 入口及公共资源引用 ---- */
-  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const template = options.indexHtml ?? fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const html = renderHomeTitle(template, META.updated);
   /* Audited input and explicit application modules must be present. */
   for (const f of ["data/sources/data.js", "src/main.ts", "src/App.vue", "src/generated/catalog.ts", "src/generated/sources.ts", "src/generated/dynamics.ts", "src/generated/history.ts", "src/generated/follow-summary.ts", "src/application/startup.ts"]) {
     check(fs.existsSync(path.join(root, f)), `文件不存在: ${f}`);
@@ -478,7 +480,6 @@ function validateData(options = {}) {
     check(fs.existsSync(path.join(root, f)), `文件不存在: ${f}`);
   }
   check(html.includes('id="app"') && html.includes('src="src/main.ts"'), 'index.html 缺少 Vue 挂载点或 TypeScript 入口');
-  /* 静态日期占位在无脚本或抓取预览时可见；核价同步推进版本后需同步更新（只警告，不阻断同步）。 */
   /* 分享卡片图随站发布（img/ 由 build:site 附带），绝对地址的路径部分须对应仓库里的文件。 */
   const ogImage = html.match(/<meta property="og:image" content="([^"]+)">/);
   if (ogImage) {
@@ -488,9 +489,9 @@ function validateData(options = {}) {
     /* 只警告：核价同步在不含 img/ 的临时工作区校验候选数据，分享图缺失不应阻断数据同步；发布前的回归测试会检查文件。 */
     warn(!!rel && /^img\//.test(rel) && fs.existsSync(path.join(root, "public", rel)), `og:image 指向的文件不存在或不在 public/img/ 目录：${ogImage[1]}`);
   }
-  /* 标题里的年月同样是静态文字，搜索结果与分享卡片会直接显示。 */
+  /* 校验与 Vite 一致的首页标题，避免静态抓取结果与版本月份错位。 */
   const titleMonth = html.match(/<title>[^<]*?(\d{4})年(\d{1,2})月[^<]*<\/title>/);
-  warn(!titleMonth || `${titleMonth[1]}-${titleMonth[2].padStart(2, "0")}` === String(META.updated).slice(0, 7), `index.html <title> 的年月 ${titleMonth && titleMonth[1] + "年" + titleMonth[2] + "月"} 与 META.updated ${META.updated} 不一致`);
+  warn(!!titleMonth && `${titleMonth[1]}-${titleMonth[2].padStart(2, "0")}` === String(META.updated).slice(0, 7), `index.html <title> 的年月 ${titleMonth && titleMonth[1] + "年" + titleMonth[2] + "月"} 与 META.updated ${META.updated} 不一致`);
 
   return { errors, warns, notes,
     summary: `规模：PLANS ${PLANS.length} · 指标 ${allMetrics.length} · API ${API_PRICES.length} · 按量对照 ${PAYG_REFERENCES.length} · 免费档 ${PLANS.filter((p) => p.priceM === 0).length} · 可用 Coding 入口 ${freeCoding.length} · 动态 ${DYNAMICS.length} · 来源组 ${SOURCES.length}` };

@@ -7,9 +7,9 @@ var MAINTENANCE = {
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "1ce8c3c93056e4bdcf36c4035fad8319235946d22967c6ab0d5b9a21b604cf7e",
-    "history": "6ac686c79158293aa33cbf4406efc834b6906836f6fbf0ad8e4d975d8644647e",
-    "calendar": "79a5b456ae40ca6beaff00e7313e4b8b40e8ed1a14bdeb7ac84cfaa3771bfb7d"
+    "data": "e231e9d447e00db896220608e07e84f0cb6f935e6a73f596ffeb734934f7f829",
+    "history": "efae148d8cb2dceb50c0006c8fd134ecde2e88b417628b505a662de94230c760",
+    "calendar": "0c091a3246e2b2c466cb814f7ca638db2011f0f23b1f2da19c14b9602cfc54a4"
   },
   "summary": {
     "total": 350,
@@ -4850,21 +4850,6 @@ var MAINTENANCE = {
       "due": true
     },
     {
-      "id": "ark-invite-20261231",
-      "title": "复核方舟 Small 与 Medium 邀请首单 9.5 折",
-      "vendor": "火山引擎方舟（字节）",
-      "planIds": [
-        "plan-0212",
-        "plan-0255"
-      ],
-      "reviewOn": "2027-01-01",
-      "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
-      "note": "邀请活动写至 2026-12-31，只作用于符合条件的首单应付金额，不是目录月价。",
-      "daysUntil": 0,
-      "overdue": false,
-      "due": true
-    },
-    {
       "id": "gemini-intro-20261231",
       "title": "复核 Gemini Flash 介绍价与生效时间",
       "vendor": "Google",
@@ -4907,33 +4892,19 @@ var MAINTENANCE = {
       "due": true
     },
     {
-      "id": "qianfan-mini-promo",
-      "title": "核对千帆 Mini 活动到期",
-      "vendor": "百度千帆",
+      "id": "ark-invite-20261231",
+      "title": "复核方舟邀请活动是否续期",
+      "vendor": "火山引擎方舟（字节）",
       "planIds": [
-        "plan-0178"
+        "plan-0212",
+        "plan-0255"
       ],
-      "reviewOn": "2027-01-01",
-      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
-      "note": "2026-12-29 产品页仍展示 Mini ¥4.9。文档活动三写至 2026-12-31 23:59，另赠 1,000 次搜索；活动二首购五折另写至 2027-01-14 23:59。到期后分别复核。",
-      "daysUntil": 0,
+      "reviewOn": "2027-01-02",
+      "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
+      "note": "1 月 1 日复核时，条款写至 2026-12-31，产品页仍展示额外 9.5 折。继续核实延期公告和实际首单资格。",
+      "daysUntil": 1,
       "overdue": false,
-      "due": true
-    },
-    {
-      "id": "qianwen-new-user",
-      "title": "复核千问个人版新客价到期",
-      "vendor": "阿里云百炼",
-      "planIds": [
-        "plan-0204",
-        "plan-0205"
-      ],
-      "reviewOn": "2027-01-01",
-      "source": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
-      "note": "核实 Lite 和 Essential 折扣是否结束。",
-      "daysUntil": 0,
-      "overdue": false,
-      "due": true
+      "due": false
     },
     {
       "id": "copilot-adaptive-discount-20261231",
@@ -4965,6 +4936,21 @@ var MAINTENANCE = {
       "reviewOn": "2027-01-02",
       "source": "https://opencode.ai/docs/console/go/",
       "note": "TypeSafe 官方发布与 Go 现行文档均列五折至 2026 年末；截止时区未列。到期后分别核对模型接口单价及额度，保持原订阅月费。",
+      "daysUntil": 1,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "qianwen-new-user",
+      "title": "复核千问个人版新客价是否续期",
+      "vendor": "阿里云百炼",
+      "planIds": [
+        "plan-0204",
+        "plan-0205"
+      ],
+      "reviewOn": "2027-01-02",
+      "source": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+      "note": "1 月 1 日复核时，Lite 和 Essential 仍显示原限时价，有效期写至北京时间 1 月 1 日零点。待核实新的活动期限和下单价。",
       "daysUntil": 1,
       "overdue": false,
       "due": false
@@ -5242,6 +5228,20 @@ var MAINTENANCE = {
       "due": false
     },
     {
+      "id": "qianfan-mini-promo",
+      "title": "复核千帆 Mini 积分制首购优惠",
+      "vendor": "百度千帆",
+      "planIds": [
+        "plan-0178"
+      ],
+      "reviewOn": "2027-01-15",
+      "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "note": "1 月 1 日已核对。活动三尝鲜赠搜索的下单期限为 2026-12-31 23:59。活动二积分制新客首购至 2027-01-14 23:59，届时复查实际在售价。",
+      "daysUntil": 14,
+      "overdue": false,
+      "due": false
+    },
+    {
       "id": "qianfan-token-plan-promo-20270114",
       "title": "复核千帆积分制首购赠分与首次续费优惠",
       "vendor": "百度千帆",
@@ -5485,25 +5485,25 @@ var MAINTENANCE = {
   ],
   "changes": [
     {
-      "changeId": "change-069c4a0b7e1026ed8b501fde",
-      "id": "plan-0255",
+      "changeId": "change-00d2f5cdcba66987dcc9f8c8",
+      "id": "plan-0205",
       "kind": "plan",
-      "vendor": "火山引擎方舟（字节）",
-      "name": "方舟 Agent Plan（Medium）",
+      "vendor": "阿里云百炼",
+      "name": "Token Plan 个人版 Essential",
       "checkedAt": "2027-01-01",
       "sourceUrls": [
-        "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
       ],
       "fields": [
         "note"
       ],
       "before": {
-        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-23 起可配置 kimi-k3.2-flash、doubao-seed-2.2-turbo 和 coze-2.2-turbo。 DeepSeek V4.1 Flash Economy 保留独立调用 ID，概览注明已更新至 1214 版本。"
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。 12 月 30 日起，可用套餐专属 API Key 调用 qwen-image-3.5 文生图或图生图。按实际输出图片数量计量，用量以控制台为准。"
       },
       "after": {
-        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。邀请活动已于 2026-12-31 截止。原活动仅限从未购买过 Small 或 Medium、未创建邀请码的受邀用户，首单应付金额可再享一次 9.5 折。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-23 起可配置 kimi-k3.2-flash、doubao-seed-2.2-turbo 和 coze-2.2-turbo。 DeepSeek V4.1 Flash Economy 保留独立调用 ID，概览注明已更新至 1214 版本。"
+        "note": "原 39.5 元新客价仅限同一用户全部账号均未购买过个人版。官方列明的有效期截至北京时间 2027-01-01 零点，未确认续期。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。 12 月 30 日起，可用套餐专属 API Key 调用 qwen-image-3.5 文生图或图生图。按实际输出图片数量计量，用量以控制台为准。"
       },
-      "plan": "方舟 Agent Plan（Medium）"
+      "plan": "Token Plan 个人版 Essential"
     },
     {
       "changeId": "change-1f8c7f609a6f00c944b3eeb8",
@@ -5550,25 +5550,48 @@ var MAINTENANCE = {
       "plan": "CodeArts 个人优享版"
     },
     {
-      "changeId": "change-66fc63900738a30693a269e3",
-      "id": "plan-0204",
+      "changeId": "change-657c47d190dec326fd5f23f7",
+      "id": "plan-0255",
       "kind": "plan",
-      "vendor": "阿里云百炼",
-      "name": "Token Plan 个人版 Lite",
+      "vendor": "火山引擎方舟（字节）",
+      "name": "方舟 Agent Plan（Medium）",
       "checkedAt": "2027-01-01",
       "sourceUrls": [
-        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
+        "https://www.volcengine.com/activity/agentplan"
       ],
       "fields": [
         "note"
       ],
       "before": {
-        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。 12 月 30 日起，可用套餐专属 API Key 调用 qwen-image-3.5 文生图或图生图。按实际输出图片数量计量，用量以控制台为准。"
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-23 起可配置 kimi-k3.2-flash、doubao-seed-2.2-turbo 和 coze-2.2-turbo。 DeepSeek V4.1 Flash Economy 保留独立调用 ID，概览注明已更新至 1214 版本。"
       },
       "after": {
-        "note": "原 19.5 元新客价已于北京时间 2027-01-01 零点截止，仅适用于同一用户全部账号均未购买过个人版的情形。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。 12 月 30 日起，可用套餐专属 API Key 调用 qwen-image-3.5 文生图或图生图。按实际输出图片数量计量，用量以控制台为准。"
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥200；每个账号最多两个月可享 2.5 折，折扣价 ¥49.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。邀请活动条款写至 2026-12-31，产品页仍展示邀请入口，未确认延期。原活动仅限从未购买过 Small 或 Medium、未创建邀请码的受邀用户，首单应付金额可再享一次 9.5 折。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。 Kimi K3 旧版于北京时间 2026-11-25 14:00 下线，现行概览已移除，K3.1 Pro 仍在列。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-23 起可配置 kimi-k3.2-flash、doubao-seed-2.2-turbo 和 coze-2.2-turbo。 DeepSeek V4.1 Flash Economy 保留独立调用 ID，概览注明已更新至 1214 版本。"
       },
-      "plan": "Token Plan 个人版 Lite"
+      "plan": "方舟 Agent Plan（Medium）"
+    },
+    {
+      "changeId": "change-79b8f0d85648fe79658c987a",
+      "id": "plan-0178",
+      "kind": "plan",
+      "vendor": "百度千帆",
+      "name": "Token Plan Mini",
+      "checkedAt": "2027-01-01",
+      "sourceUrls": [
+        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+        "https://cloud.baidu.com/product/qianfan_home/token_plan_personal.html"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "目录月价仍为 ¥9.9。活动三截至 2026-12-31 23:59 下单特惠 ¥4.9，另赠 1,000 次百度 AI 搜索，套餐须在 2027-01-31 前失效。活动二积分制新客首购五折至 2027-01-14 23:59，Mini 首购价 ¥4.9。2026-12-29 产品页仍展示 ¥4.9。"
+      },
+      "after": {
+        "note": "目录月价仍为 ¥9.9。活动二的积分制新客首购五折至 2027-01-14 23:59，Mini 首购价 ¥4.9。活动三的 ¥4.9 尝鲜及额外 1,000 次百度 AI 搜索限 2026-12-31 23:59 前下单，套餐须在 2027-01-31 前失效。产品页仍展示尝鲜优惠，未确认赠送搜索延期。"
+      },
+      "plan": "Token Plan Mini"
     },
     {
       "changeId": "change-7c32f1ffd9bc587024c80370",
@@ -5593,11 +5616,11 @@ var MAINTENANCE = {
       "plan": "CodeArts 个人尊享版"
     },
     {
-      "changeId": "change-c9e2b871a0a8fcf56d74f9c2",
-      "id": "plan-0205",
+      "changeId": "change-87a81ad61d5a8256c32c17cd",
+      "id": "plan-0204",
       "kind": "plan",
       "vendor": "阿里云百炼",
-      "name": "Token Plan 个人版 Essential",
+      "name": "Token Plan 个人版 Lite",
       "checkedAt": "2027-01-01",
       "sourceUrls": [
         "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview"
@@ -5606,22 +5629,23 @@ var MAINTENANCE = {
         "note"
       ],
       "before": {
-        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 39.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。 12 月 30 日起，可用套餐专属 API Key 调用 qwen-image-3.5 文生图或图生图。按实际输出图片数量计量，用量以控制台为准。"
+        "note": "截至北京时间 2027-01-01 零点，同一用户全部账号从未购买个人版可享 19.5 元新客价。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。 12 月 30 日起，可用套餐专属 API Key 调用 qwen-image-3.5 文生图或图生图。按实际输出图片数量计量，用量以控制台为准。"
       },
       "after": {
-        "note": "原 39.5 元新客价已于北京时间 2027-01-01 零点截止，仅适用于同一用户全部账号均未购买过个人版的情形。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。 12 月 30 日起，可用套餐专属 API Key 调用 qwen-image-3.5 文生图或图生图。按实际输出图片数量计量，用量以控制台为准。"
+        "note": "原 19.5 元新客价仅限同一用户全部账号均未购买过个人版。官方列明的有效期截至北京时间 2027-01-01 零点，未确认续期。个人版加油包每个 100 元含 20,000 Credits，有效期一个月，最多同时持有 5 个。2026-12-15 起可使用 deepseek-v4.1-flash-1214。限时用量优惠按 Credits 抵扣。周一至周五 9:00–12:00、14:00–18:00（UTC+8）为高峰，其余时间为空闲时段。周末（含调休补班）和中国法定节假日全天空闲。空闲时段调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 享五折。每晚 22:00 至次日 08:00 调用 qwen3.8-max、qwen3.8-flash 另享限时四折，原文未单列夜间时区。2026-12-17 起可选 Qwen4-35B-A3B，支持推理、视觉理解和文本生成。每个账号可用 1 个主 API Key 和最多 4 个副 API Key，共用订阅 Credits。仅副密钥可删除。 12 月 30 日起，可用套餐专属 API Key 调用 qwen-image-3.5 文生图或图生图。按实际输出图片数量计量，用量以控制台为准。"
       },
-      "plan": "Token Plan 个人版 Essential"
+      "plan": "Token Plan 个人版 Lite"
     },
     {
-      "changeId": "change-f2f72e30b19de852124e00a5",
+      "changeId": "change-d938021a2beacae0f61b69b3",
       "id": "plan-0212",
       "kind": "plan",
       "vendor": "火山引擎方舟（字节）",
       "name": "方舟 Agent Plan（Small）",
       "checkedAt": "2027-01-01",
       "sourceUrls": [
-        "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
+        "https://www.volcengine.com/activity/agentplan"
       ],
       "fields": [
         "note"
@@ -5630,7 +5654,7 @@ var MAINTENANCE = {
         "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。另有邀请活动至 2026-12-31：从未购买过 Small 或 Medium 的受邀用户，首单应付金额再享 9.5 折，且只享受一次；创建邀请码后不能再作为受邀用户。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-23 起可配置 kimi-k3.2-flash、doubao-seed-2.2-turbo 和 coze-2.2-turbo。 DeepSeek V4.1 Flash Economy 保留独立调用 ID，概览注明已更新至 1214 版本。"
       },
       "after": {
-        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。邀请活动已于 2026-12-31 截止。原活动仅限从未购买过 Small 或 Medium、未创建邀请码的受邀用户，首单应付金额可再享一次 9.5 折。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-23 起可配置 kimi-k3.2-flash、doubao-seed-2.2-turbo 和 coze-2.2-turbo。 DeepSeek V4.1 Flash Economy 保留独立调用 ID，概览注明已更新至 1214 版本。"
+        "note": "不含视频生成。文本与向量模型限在支持的 AI 工具内使用。开启超额后付费后，触达上限会自动产生额外账单。2026-06-08 至 2027-03-31，目录月价仍为 ¥40；每个账号最多两个月可享 2.5 折，折扣价 ¥9.9，第三个月起恢复原价。名额有限，新购、续费与升配共享这一资格，用过后不因换档重新获得。邀请活动条款写至 2026-12-31，产品页仍展示邀请入口，未确认延期。原活动仅限从未购买过 Small 或 Medium、未创建邀请码的受邀用户，首单应付金额可再享一次 9.5 折。2026-12-16 概览表将 deepseek-v4.1-flash-1214 标为本档可用，并写 deepseek-v4.1-flash 已更新至该版本。2026-12-16 活动表：deepseek-v4.1-flash-1214 自 2026-12-15 00:00:00 至 2027-01-31 23:59:59 抵扣系数 0.75（原系数 2.5 的 3 折），长期行系数 1.25（5 折）。minimax-m4 的 1.6 抵扣优惠已届官方截止（2026-12-21 23:59:59）；活动说明写到期恢复原系数 2，实际账户抵扣待核。勾选自动续费后每次默认续 1 个月。目录月价未改。北京时间 2026-12-22 10:00 起，即使已购买，未用过 GLM-5.3 也无法开用。原使用者请在 2027-01-05 14:00 下线前测试并迁移至 GLM-5.4。此次下线不涉及 GLM-5.3-Flash。北京时间 2026-12-23 10:00 起，未用过 Kimi K2.8 Preview 或 DeepSeek V4 Flash 的用户不能再开用相应模型。两款模型将于 2027-01-06 14:00 停服，原用户请分别迁至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。 2026-12-23 起可配置 kimi-k3.2-flash、doubao-seed-2.2-turbo 和 coze-2.2-turbo。 DeepSeek V4.1 Flash Economy 保留独立调用 ID，概览注明已更新至 1214 版本。"
       },
       "plan": "方舟 Agent Plan（Small）"
     },
@@ -5677,27 +5701,6 @@ var MAINTENANCE = {
         "note": "个人积分包另购。北京时间 2027-02-28 23:59:59 前，积分制个人用户每天签到可领 50 积分，当日有效。同一截止时间前，新用户注册可领 300 积分，发放后 30 天内有效。两项赠分均不计入每月基础额度。"
       },
       "plan": "CodeArts 个人轻享版"
-    },
-    {
-      "changeId": "change-fefa32850b93d52aa803bed2",
-      "id": "plan-0178",
-      "kind": "plan",
-      "vendor": "百度千帆",
-      "name": "Token Plan Mini",
-      "checkedAt": "2027-01-01",
-      "sourceUrls": [
-        "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
-      ],
-      "fields": [
-        "note"
-      ],
-      "before": {
-        "note": "目录月价仍为 ¥9.9。活动三截至 2026-12-31 23:59 下单特惠 ¥4.9，另赠 1,000 次百度 AI 搜索，套餐须在 2027-01-31 前失效。活动二积分制新客首购五折至 2027-01-14 23:59，Mini 首购价 ¥4.9。2026-12-29 产品页仍展示 ¥4.9。"
-      },
-      "after": {
-        "note": "目录月价仍为 ¥9.9。活动二的积分制新客首购五折至 2027-01-14 23:59，Mini 首购价 ¥4.9。活动三的 ¥4.9 尝鲜及额外 1,000 次百度 AI 搜索已于 2026-12-31 23:59 截止下单，原活动要求套餐在 2027-01-31 前失效。"
-      },
-      "plan": "Token Plan Mini"
     },
     {
       "changeId": "change-003834511a01b650084b68bf",
