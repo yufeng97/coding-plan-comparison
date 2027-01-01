@@ -2,6 +2,210 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "24c9bbc5155b30e4b95103e0c7f30efd8c49346cca8439fcc29c9a102480e2fe",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+      "contentHash": "fe306efab4745a40e56613c3a31feb98a1df151b4a33bf8c1572db55bab9fedb",
+      "status": "published",
+      "reviewedAt": "2027-01-01",
+      "reason": "QwenLM 官方文档和仓库互链。Qwen Code v0.35.1 于 12 月 31 日正式发布，可将单轮任务委派给其他工作区的会话。可信本地 Daemon 工作区可查看、打开和停止执行中的任务。",
+      "curatedId": "2026-12-31-qwen-code-0351"
+    },
+    {
+      "id": "052fab546958b42b3fa0e3e87ad7e011d5d9580da0ea43334b36ae2e33a7b96d",
+      "url": "https://news.ycombinator.com/item?id=51128503",
+      "contentHash": "d5e16e6c43169488c8160e0567076b71773ddee2258958c6f964ad34cdf25bcf",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "社区提问征集个人使用编程代理制作的工具，未发布具体产品或编程模型。"
+    },
+    {
+      "id": "0b7c8f13d4a4f0ebf4e74970acfad8bcca1b2ef77af5b7d936ce833b2e1308a5",
+      "url": "https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4",
+      "contentHash": "d9e40d94a4215e7cd8c05ae6e063f3604dc96606d706fd153640a5e734f51c99",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "媒体标题涉及安全事件，未能打开全文。Google 官方 Gemini API 发行记录没有对应的新编程模型或套餐公告。"
+    },
+    {
+      "id": "22f38ac45113ebf9f7407bf2f5cdac454f0b2a058c28de3bc9ca237d303f7074",
+      "url": "https://github.com/kodareef5/ry",
+      "contentHash": "037041ec7684d3bfb1180e1a94382bed8e4120fda6245d63cfcd55c995b57141",
+      "status": "deferred",
+      "reviewedAt": "2027-01-01",
+      "reason": "原仓库启动横幅写 Ry v0.4.0，12 月 30 日的提交与实验性 Blood 版本可见，发行页和标签仍为空。登录方式不能证明订阅资格，等待独立发行说明。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2564e4b55068d3f938c248de39d42aacd2697f1b648fc7cc6aed9d3b48f341ae",
+      "url": "https://news.ycombinator.com/item?id=51124342",
+      "contentHash": "c49964ec67a8734f84917bcb9fa1c147ecff1372c1aa185b96ddd2f2c6ee551f",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "项目文档与 trywhodis 软件包说明用途是区分网站访客和代理请求，未发布编程代理或服务档位。"
+    },
+    {
+      "id": "442edf32f544d49fd24e85291819f5992e46094ebc492bda316ca2edf72124b2",
+      "url": "https://www.oschina.net/doc/887",
+      "contentHash": "145ef74e7bb51e94c8726529f3f6355ae655f6f6f2c0e58d5640e1274071d6ae",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "VisionCoder 研究以三维仿真重建测试物体理解，未确认开发者可用的新编程模型或独立调用入口。"
+    },
+    {
+      "id": "692a67b87904cefbab1a8ebaa534e6276911e44d810745a283269b0b47043baa",
+      "url": "https://www.alexghr.me/blog/coding-agent-identity/",
+      "contentHash": "e542239c5a827499d10708c145be42307eaff277a8cddf5fa21118464ba3002d",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "个人文章讨论给编程代理配置独立身份的实践，未发布新工具版本或模型。"
+    },
+    {
+      "id": "7cad7be91fa6896a564ec02fb8ced8282eafff0598bb87a5fe4fff7211642b78",
+      "url": "https://my.oschina.net/IDP/blog/19873395",
+      "contentHash": "a443aa92d5c221423256f7ec2570d08c39b47073118d8fec03907ec030c10b7d",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "行业趋势预测，缺少具体可用版本与厂商发行公告。"
+    },
+    {
+      "id": "abed5a1e51595d4b4eee60c428b9ff21b5376ed84c4127f90a1e552599ea5a0e",
+      "url": "https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m",
+      "contentHash": "ebbb0ba19ff4331bf3cec6613d50ef46cf6af439d2874a20916e7590ade3ecc7",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Storybook 11 官网公告和 v11.0.0 发行记录均在 12 月 1 日。媒体月底重复报道，Factory API 与 Droid 套餐无关。"
+    },
+    {
+      "id": "da731b7041351292b12ddf9b50d9d33877ca129d303bc7e22963bffb9b73fe4b",
+      "url": "https://clayengine.com/",
+      "contentHash": "2f221cfbf50adabf02a45d348fa0c7157a4b7d1adfce0062ec8d22329cbdc9f3",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Clay 官网提供游戏引擎和启动器，支持配合现有编程代理工作，未见独立编程代理、模型或订阅权益发布。"
+    },
+    {
+      "id": "fad01b0feed4791dff2722e06c076ecab166f16b72714754f69fab45c1d91141",
+      "url": "https://www.oschina.net/doc/888",
+      "contentHash": "a82f1ebd181bc75cd2ee455a788fd3ce4dd72402906b0edb4b2dd5d3dc38cc54",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Impossible Requests 对已有模型的 Python 接口幻觉做研究评测，未发布新模型。"
+    },
+    {
+      "id": "031e4c863d280c7704f4c3e39e31ab96c666455e0d4eb5324541ca8022e99f7e",
+      "url": "https://www.kimi.com/help/membership/membership-pricing",
+      "contentHash": "f501f421b73c44f9c690591dfae18000683702a042f4d4962ac7aa42455fab5b",
+      "status": "deferred",
+      "reviewedAt": "2027-01-01",
+      "reason": "帮助中心示例为 10 月 19 日的购买截图，年付折月与全年实付须分开。权益页仍将 K3.2 Flash 门槛列为新套餐 Plus、旧套餐 Andante，当前人民币续费与实付凭证待核。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+      "contentHash": "319b69112133767f808962a366575804537f526a9a4f327520412b8989ca4354",
+      "status": "published",
+      "reviewedAt": "2027-01-01",
+      "reason": "方舟 202612 上线表的 12.29 行明确接入 doubao-seed-audio-1.5。档位表仍仅 Large、Max 标明支持。须用 Agent Plan 专属密钥与端点，和已收录的 12 月 29 日公告为同一事件。",
+      "curatedId": "2026-12-29-ark-agent-seedaudio-15",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
+      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+      "contentHash": "84307a9e1c2054698dce1022268c786f105fa52bc0c3db0db5ecbd7b58cadb8e",
+      "status": "deferred",
+      "reviewedAt": "2027-01-01",
+      "reason": "核实 Plus、Pro、Max 与历史 Mini 规则。DeepSeek V4.1 Flash 与 Step 系列共用余额，限当月总额度的 10%，高峰期按低谷两倍扣减。未见独立发布日，不改核价记录。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
+      "url": "https://openai.com/index/retell-ai",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Retell 同一链接出现两个 RSS 标题，OpenAI 客户案例原文标注 2026 年 10 月 27 日，未发布新的编程模型或套餐。"
+    },
+    {
+      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "contentHash": "8b4d730cc72d964ddced4c062f24d5756e65cea6adc07ec8deb5f35f9e50949a",
+      "status": "deferred",
+      "reviewedAt": "2027-01-01",
+      "reason": "Kimchi 计费表列出 deepseek-v4.1-flash-1214 的文本和图片输入。停服对象为不同版本 deepseek-v4-flash-0731，日期为 2027 年 1 月 11 日。无独立新发布日，保留退役复核。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "235930080b886110795d63b89f892925226d303fcbcee9e9f1ce22bf252d2cac",
+      "url": "https://www.oschina.net/news/504361",
+      "contentHash": "6c4a256032a8d1918ba88000576f174ab390159c11ae9aca98abca85021fc8c8",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Herebase 官网和文档明确产品为后端服务，MCP 供现有代理调用数据库和接口。未见独立编程代理、模型发布或编程订阅计划。"
+    },
+    {
+      "id": "a5efe0e45e17764d8a9b89e69df1532f8a4b8802686eb99e89eec1ae028038aa",
+      "url": "https://docs.grok.com/x-subscription/pricing",
+      "contentHash": "52e1ed95279d2c3398a55ba3c8eab156ffda2abf58fe821522b59664e71e1597",
+      "status": "deferred",
+      "reviewedAt": "2027-01-01",
+      "reason": "X Subscription 与 Grok Build 文档区分周用量池和额外用量。第三方模型从首次使用计入额外用量，旧版订阅仍独立。未核实各购买渠道的续费条件或变更生效日。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "17e97e8d0d1628fe356f7f47ecad8cb16728173729e17c2110d9a589126b05e9",
+      "url": "https://github.com/half144/cutaway",
+      "contentHash": "25920802c8af2a416c209ce496c79e150030f326fba063c68e3fd5571079a937",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "旧链接现已转到 devhalf2/cutaway，项目说明确认为本地按计划录制程序演示视频的辅助工具，未发布独立编程代理或订阅。"
+    },
+    {
+      "id": "1a6e65e3e7381e62afec14d7493b5705573ae815859db9128e383d4c9504cdab",
+      "url": "https://github.com/laughingmandev/loa",
+      "contentHash": "ade444560203fb6b8812e4c7c0782227eb902e0152ec0f139e8c71aa77961459",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Loa 最新 v0.8.5-beta 的发行说明主要更新 Linux 安装包、依赖与沙箱文档。该 beta 版本没有新增可选编程模型、订阅或主要工作流。"
+    },
+    {
+      "id": "cb29da281252f6280f7c814acee63d88c0a9ef470629e6940151ee3e93bd818b",
+      "url": "https://github.com/tribgames/mixdog",
+      "contentHash": "cb4df1aab20cb2e4705837e93dcfacc83943b96ca571bff88760a478b6095a16",
+      "status": "published",
+      "reviewedAt": "2027-01-01",
+      "reason": "原仓库与 Mixdog 官网互链。桌面版 v1.5.10 正式版于 12 月 28 日 16:32 UTC 发布，北京时间 12 月 29 日。新增模型、订阅和扩展的自选统计，另有独立窗口模式。",
+      "curatedId": "2026-12-29-mixdog-1510"
+    },
+    {
+      "id": "02c949b5806b7a38512a8ff241252818b8ac5f219f406dab41461e21cc402fe5",
+      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
+      "contentHash": "a7a8c23692a30f0ecfc1c0291727018c3960eb039db6e875d2e50cf5134a8145",
+      "status": "published",
+      "reviewedAt": "2027-01-01",
+      "reason": "Kimi 变更记录与两端发行说明一致，最新仍为 12 月 30 日 CLI 2.12.0 和 Desktop 1.9.0。远端摘要变动未增加新版本。",
+      "curatedId": "2026-12-30-kimi-code-cli-212-desktop-19"
+    },
+    {
+      "id": "b3ad20d0c3eec8b28172a9ef90dcf111be5e61a144bad707985ec5ee2d70dbad",
+      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
+      "contentHash": "763187f4baec988ef9ad93fc59dda4709fa3573e27101301202653b5208447ad",
+      "status": "published",
+      "reviewedAt": "2027-01-01",
+      "reason": "千问 Token Plan 产品动态仍列 12 月 30 日接入 Qwen-Image-3.5，个人版和团队版分别核过。两份来源快照仅对应同一事件。",
+      "curatedId": "2026-12-30-qwen-image-35-token-plan",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "bb3acaf6689454eb8022f9f2fe299a0bc3f2fc12e5ebfb5c04161df0e5ffb99c",
+      "url": "https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka",
+      "contentHash": "86b82aa0330924d6f799c396c312e56c80cf8db72a93a37b15e66f171dad8fa2",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "远端标题涉及支付行业安全防御，未见可核实的编程产品发布。媒体正文在本次访问地区不可用。"
+    },
+    {
       "id": "7254016557c126e8026e7224e5202553ddb73d5a6c291be3fa1ddadc6b958546",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
       "contentHash": "33ae6e5a4b18a70c88290d11ab68b57e7ad3285e03e2549e359f8015cf735d6f",
@@ -204,52 +408,6 @@
       "curatedId": "2026-12-28-grok-build-2030"
     },
     {
-      "id": "77221e9801731d73a50a4fbf8e04093f1f6bff470aac40404a06abd7122a8988",
-      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-      "contentHash": "ff0b4653707712b1c9019a54a43e9b2f22d5b552f807d372cbd5e5ad929be813",
-      "status": "published",
-      "reviewedAt": "2026-12-31",
-      "reason": "方舟 Agent Plan 个人版发行表 202612 章节的 12.29 行明确接入 doubao-seed-audio-1.5。权益表仅 Large、Max 支持。12 月 30 日是文档修改日。须用套餐专属 Key 及地址。",
-      "curatedId": "2026-12-29-ark-agent-seedaudio-15",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
-      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "991e2e6c596f014221404c782e698545b43d77cdcceaa30c9b02b49535cf16f7",
-      "status": "deferred",
-      "reviewedAt": "2026-12-31",
-      "reason": "官方表仍列 Plus、Pro、Max 及历史 Mini 权益，DeepSeek V4.1 Flash 与 Step 共用余额，月上限为总额度的 10%。未见新公告，保留原价和原核价日。",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "b3ad20d0c3eec8b28172a9ef90dcf111be5e61a144bad707985ec5ee2d70dbad",
-      "url": "https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates",
-      "contentHash": "763187f4baec988ef9ad93fc59dda4709fa3573e27101301202653b5208447ad",
-      "status": "published",
-      "reviewedAt": "2026-12-31",
-      "reason": "千问 Token Plan 日志 12 月 30 日明确个人版、团队版接入 qwen-image-3.5。按两版模型清单及专属密钥用法逐项核实，图像按输出张数计，未更新单价。",
-      "curatedId": "2026-12-30-qwen-image-35-token-plan",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "02c949b5806b7a38512a8ff241252818b8ac5f219f406dab41461e21cc402fe5",
-      "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
-      "contentHash": "a7a8c23692a30f0ecfc1c0291727018c3960eb039db6e875d2e50cf5134a8145",
-      "status": "published",
-      "reviewedAt": "2026-12-31",
-      "reason": "Kimi Code 12 月 30 日更新日志及两端独立发行说明确认 CLI 2.12.0 与 Desktop 1.9.0，旧 ReadMediaFile 权限和 Hook 需迁移。未推断订阅档位发生变化。",
-      "curatedId": "2026-12-30-kimi-code-cli-212-desktop-19"
-    },
-    {
-      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
-      "url": "https://openai.com/index/retell-ai",
-      "contentHash": "c4eaeb4820908dcbe91fc73a70697ce2be48e5a827f3a6f2110b5b87ea241ebb",
-      "status": "rejected",
-      "reviewedAt": "2026-12-31",
-      "reason": "两个 RSS 变体指向同一 Retell 客户案例，官网可见 2026 年 10 月 27 日。Codex 使用案例不是新的产品发布。"
-    },
-    {
       "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
       "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
       "contentHash": "dd67a197b62ab48bc311dd855af5b2b0b147dfb6891709eb405ae9d7310fdc1d",
@@ -265,15 +423,6 @@
       "status": "rejected",
       "reviewedAt": "2026-12-31",
       "reason": "智谱中文页和英文页日期不同，均为同一个法律模型的内测材料。未发现新编程模型、版本或套餐变化。"
-    },
-    {
-      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
-      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "0801959ba0b77906d198dde30ce8b505e996eb3917553175ead804d5e08491fc",
-      "status": "deferred",
-      "reviewedAt": "2026-12-31",
-      "reason": "模型表仍列 deepseek-v4.1-flash-1214 与 deepseek-v4-flash-0731，后者写明 2027 年 1 月 11 日停服。页面只有相对更新时间，没有独立发布日。价格与停服转巡检。",
-      "needsPricingFollowUp": true
     },
     {
       "id": "d0608265079d9d84e9ba75a2d225f8a1123d5708adef15f713e26c831ba169a5",
@@ -1520,14 +1669,6 @@
       "reason": "本体论工程实践文章，不是编程模型或工具的发行公告。"
     },
     {
-      "id": "235930080b886110795d63b89f892925226d303fcbcee9e9f1ce22bf252d2cac",
-      "url": "https://www.oschina.net/news/504361",
-      "contentHash": "6c4a256032a8d1918ba88000576f174ab390159c11ae9aca98abca85021fc8c8",
-      "status": "deferred",
-      "reviewedAt": "2026-12-23",
-      "reason": "Herebase 后端平台线索，需厂商独立版本说明及开发者资格。"
-    },
-    {
       "id": "67501d390b7d557be433ef62972c446d9d05cf59856c31466f91640180cd2c8a",
       "url": "https://davidhinton-xcpc.github.io/pi-rust-article/?lang=en",
       "contentHash": "33ea3a0bc9fe747dd38200bb2f310ee33eef603b21bf47cdcb9078b360a44436",
@@ -1978,7 +2119,6 @@
       "status": "published",
       "reviewedAt": "2026-12-20",
       "reason": "已重读 12 月 15 日 GitHub 官方公告，Agent Merge 云端自动审查修复与逐步推广已按同一来源、真实日期写入现行精选；登记本候选稳定 ID 与哈希，不重复发稿。",
-      "curatedId": "2026-12-15-copilot-agent-merge-cloud",
       "needsPricingFollowUp": true
     },
     {
@@ -2301,15 +2441,6 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "031e4c863d280c7704f4c3e39e31ab96c666455e0d4eb5324541ca8022e99f7e",
-      "url": "https://www.kimi.com/help/membership/membership-pricing",
-      "contentHash": "df2e97e1f0f4923f211b9a1ee2ea8f43f076d3dc0789b4b2683d1b6aa7648437",
-      "status": "deferred",
-      "reviewedAt": "2026-12-30",
-      "reason": "帮助中心区分连续包月、年付实付与折月，购买页截图为 10 月 19 日。新旧会员资格按 Kimi Code 权益表复核，缺当前人民币实付与续费证据。",
-      "needsPricingFollowUp": true
-    },
-    {
       "id": "6a814e8212e2637904abe7f959967d16697ce09fdbb80fea955d3671946cd669",
       "url": "https://antigravity.google/docs/plans/",
       "contentHash": "9d1e05813a5472f436fb1f7c74264045d4ad2ad873d27cef6f5f6afd8b446b9f",
@@ -2539,15 +2670,6 @@
       "contentHash": "3d3f617a05151d8d6be88a2282979a5770ea1400cc6fa4a99bb04524419f6b5b"
     },
     {
-      "id": "a5efe0e45e17764d8a9b89e69df1532f8a4b8802686eb99e89eec1ae028038aa",
-      "url": "https://docs.grok.com/x-subscription/pricing",
-      "status": "deferred",
-      "reviewedAt": "2026-12-18",
-      "reason": "官方 X Subscription 价格表与 Grok Build 权益页分别复核。现售档周额度共用，Premium 以上可用预付余额支付第三方模型，Plus 不含 Cloud Agents。旧订阅与原购买渠道续费需单查。页面没有这次变动的单独公告日。",
-      "contentHash": "52e1ed95279d2c3398a55ba3c8eab156ffda2abf58fe821522b59664e71e1597",
-      "needsPricingFollowUp": true
-    },
-    {
       "id": "b861aab3bf10a6de75499671061f4e10426794ae1b8b9aec53b58a4719f19883",
       "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
       "status": "published",
@@ -2711,8 +2833,7 @@
       "status": "published",
       "reviewedAt": "2026-12-17",
       "reason": "QwenLM 正式标签给出实际发布时刻，区分 PR 会话操作、对重复工具调用的重试条件和 ACP 消息显示变化。",
-      "contentHash": "1fb1355cac74a515424c550d91bd355892aba8fe6514cf43c414e5eb3d61f17c",
-      "curatedId": "2026-12-15-qwen-code-0-30-3"
+      "contentHash": "1fb1355cac74a515424c550d91bd355892aba8fe6514cf43c414e5eb3d61f17c"
     },
     {
       "id": "95d22fca26ddd24b384381ed04cce8e885c5d9775ceaf455acdbce877aa0e920",
