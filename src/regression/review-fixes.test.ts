@@ -12,7 +12,7 @@ const root = path.resolve(".");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const dataSource = fs.readFileSync(path.join(root, "data/sources/data.js"), "utf8");
 const requireTool = createRequire(import.meta.url);
-const { validateData } = requireTool("../../scripts/build/validate-data.js") as { validateData(options: { workspace: string; source: string }): { errors: string[]; warns: string[] } };
+const { validateData } = requireTool("../../scripts/build/validate-data.js") as { validateData(options: { workspace: string; source: string; indexHtml?: string }): { errors: string[]; warns: string[] } };
 const validate = (source: string) => validateData({ workspace: root, source });
 const badges = (page: Page, id: string) => page.runtime.planBadges(page.runtime.findPlanReference(id)!).map((b: { t: string }) => b.t);
 const query = <T extends HTMLElement = HTMLElement>(selector: string) => {
@@ -95,8 +95,13 @@ test("旧计算链接的费用模型按固定身份解析，校验器拒绝失�
   const broken = dataSource.replace('const CALC_DEFAULT_API = { vendor: "Anthropic", model: "Claude Sonnet 5.5" };', 'const CALC_DEFAULT_API = { vendor: "Anthropic", model: "Claude Sonnet 4" };');
   assert.notEqual(broken, dataSource);
   assert.ok(validate(broken).errors.some((e) => /CALC_DEFAULT_API/.test(e)));
-  const shifted = dataSource.replace(/updated: "\d{4}-\d{2}-\d{2}"/, 'updated: "2026-09-30"');
-  assert.ok(validate(shifted).warns.some((w) => /<title> 的年月/.test(w)));
+  const { renderHomeTitle } = requireTool("../../scripts/build/home-title.js");
+  const december = renderHomeTitle(html, "2026-12-31");
+  assert.match(december, /<title>Coding Plan 全球比价中心 · 2026年12月<\/title>/);
+  assert.match(renderHomeTitle(html, "2027-01-01"), /<title>Coding Plan 全球比价中心 · 2027年1月<\/title>/);
+  const shifted = dataSource.replace(/updated: "\d{4}-\d{2}-\d{2}"/, 'updated: "2027-01-01"');
+  const stale = validateData({ workspace: root, source: shifted, indexHtml: december });
+  assert.ok(stale.warns.some((w) => /<title> 的年月/.test(w)));
   assert.equal(validate(dataSource).warns.some((w) => /<title> 的年月/.test(w)), false);
   page.healthy();
 });

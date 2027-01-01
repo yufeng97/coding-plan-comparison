@@ -5,6 +5,8 @@ const {catalog, waitForApp} = require("./helpers");
 test("从首页搜索版本，返回仍保留查询，可按工具和厂商反查套餐", async ({page}) => {
   await page.goto("/");
   await waitForApp(page);
+  const [year, month] = catalog.META.updated.split("-");
+  await expect(page).toHaveTitle("Coding Plan 全球比价中心 · " + year + "年" + Number(month) + "月");
   await page.getByRole("link", {name:"全站搜索与选购专题"}).click();
   const search = page.getByRole("searchbox");
   await search.fill("GLM 5.3");

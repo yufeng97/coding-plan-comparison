@@ -10,6 +10,7 @@ import officialIndex from "./data/news/official.json" with { type: "json" };
 import curatedIndex from "./data/news/curated.json" with { type: "json" };
 import newsDecisions from "./data/news/decisions.json" with { type: "json" };
 import newsUrls from "./scripts/news/urls.js";
+import homeTitle from "./scripts/build/home-title.js";
 import repoData from "./scripts/lib/load-data.js";
 import { timeline, newsPreviews, publishedOfficial } from "./src/domain/news.mts";
 
@@ -42,6 +43,13 @@ export default defineConfig({
   resolve: { alias: { "@domain": path.join(root, "src/domain"), "@app": path.join(root, "src/application"), "@state": path.join(root, "src/state"), "@browser": path.join(root, "src/browser"), "@generated": path.join(root, "src/generated") } },
   plugins: [
     publicSourcesOnly({ root }),
+    {
+      name: "home-title",
+      transformIndexHtml(html) {
+        const { META } = repoData.loadRepoData(root, ["META"]);
+        return homeTitle.renderHomeTitle(html, META.updated);
+      },
+    },
     guideDevServer(),
     publicAssets({ root }),
     watchCatalog({ root }),
