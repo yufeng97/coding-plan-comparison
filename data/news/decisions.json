@@ -2,6 +2,185 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "90b25c64326acb7fa4fcdb46bda47c9ab434cd89e1ec607a53c30d04bd7f89d0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+      "contentHash": "fda2514efc1a442a6afb641e84b52040c0384635f6f785af7e01bc836117e38e",
+      "status": "published",
+      "reviewedAt": "2027-01-02",
+      "reason": "QwenLM 文档与仓库互相指向。Qwen Code v0.36.0 正式版发布于 2027-01-01 07:03 UTC，托管会话可调推理强度，Web Shell 可向既有 ACP 会话重载工作区设置，只读命令的审批范围也有变化。",
+      "curatedId": "2027-01-01-qwen-code-0360"
+    },
+    {
+      "id": "a9bb8718d103af4c394370db3d35a47fc8bc4beb0cf85b82825eeea6a10feba5",
+      "url": "https://spacexsi.com/news/grok-5",
+      "contentHash": "bd79f9879c2c8524adc4352ec637e1f5e2ed1b7945f6deca22af54013e143c3b",
+      "status": "published",
+      "reviewedAt": "2027-01-02",
+      "reason": "SpaceXSI 于 2026-12-31 公告 Grok 5 Beta。仅获测试资格的账户可在 Grok Build 选择，获准账户按周池或旧版月池扣用量。API 限受邀企业团队。不能推及任一普通订阅档。",
+      "curatedId": "2026-12-31-grok-5-beta",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "e25b7c1d29702a0e8498df9456854073c70c41f7fe161a0c6a89f0f02ce1a318",
+      "url": "https://github.com/SOCRAMbt/AI-OFFICE",
+      "contentHash": "36cc015a8c4dad3b822a1fc4501d1a65b2364d91111aa8ce02863caaec1ed5c7",
+      "status": "published",
+      "reviewedAt": "2027-01-02",
+      "reason": "官方发行记录标明 v5.6.1 为正式版，北京时间 12 月 31 日发布。按版本固定的兼容性文档区分真实宿主与模拟测试结果。",
+      "curatedId": "2026-12-31-ai-office-561"
+    },
+    {
+      "id": "48eadc9a4c33f0359412fc7c921251b550b2979fab103cf8c59ed8604a72d8bd",
+      "url": "https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d",
+      "contentHash": "0105d55a7e1c2e10b01900a7146401bcad026cf58b526474110a9eb2bb50db57",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "媒体正文返回地区限制。标题指向 Strands Evals 治理框架的成本与成功率评测，未核得独立编程模型或助手版本的首发公告。"
+    },
+    {
+      "id": "688745e0f6bb7a7d51a481e2595334c21d5374b38d236d2da73dd0689b9b0f9d",
+      "url": "https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg",
+      "contentHash": "a59002db4800b231de91daff7c9528129edd2928cdb06b04af903fc30f4a217e",
+      "status": "deferred",
+      "reviewedAt": "2027-01-02",
+      "reason": "Tiiny 官方模型卡和训练仓库已核实 OpenFrogNano-4B 的三轮权重。论文、提交和报道日期均不能确定首次公开时间，继续查找有日期的官方公告。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "afd87d4ef0966e7ebb6c7e47c8d6fc6e639a49cac18803d28f1ef46151969e3d",
+      "url": "https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3",
+      "contentHash": "f764769fa8854100e461fe2d16ea02abc99f0f79065aaf25fc5b82580e584c72",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "媒体正文访问受限。报道题目是灵巧手转笔实验，未能定位独立新发布的编程模型或产品。"
+    },
+    {
+      "id": "d7a53cdbe3a1c8a8fee123a685d9062ca8dc0de17d6d6303cf0672a45bf36893",
+      "url": "https://cozec.github.io/silentdiff/",
+      "contentHash": "48acf9de20ee471ddd2cfa4228ce25c86cfef1c4b09d2153622a4829ec5c30ce",
+      "status": "deferred",
+      "reviewedAt": "2027-01-02",
+      "reason": "站点和 cozec/silentdiff 仓库互链，提供本地变更审计 CLI，付费功能仍有等候名单。发行列表为空，未找到正式版公告和生效日。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2564e4b55068d3f938c248de39d42aacd2697f1b648fc7cc6aed9d3b48f341ae",
+      "url": "https://news.ycombinator.com/item?id=51124342",
+      "contentHash": "58c1f8343c1a1787fc1c6196387b996735778b14a467af5a731ab7984cf3b3ec",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "重新核对社区原帖。Whodis 用于分析网站是否有 AI 代理访问，标题修订没有发布新的编程模型或助手。"
+    },
+    {
+      "id": "692a67b87904cefbab1a8ebaa534e6276911e44d810745a283269b0b47043baa",
+      "url": "https://www.alexghr.me/blog/coding-agent-identity/",
+      "contentHash": "74ef3b4a8e6ddd027ead01ad4c480e8932579727aaff59bf2eece797644a62bd",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "作者原文写于 2026-12-29，分享如何给代理设置独立提交身份。标题改动没有带来编程产品发布。"
+    },
+    {
+      "id": "425d99d13e69bc3faff84a6361179ba1aedb39f7299e0c79c2e5feac714373cb",
+      "url": "https://grok.com/pricing",
+      "contentHash": "f328392e3234b830d60a704d45e1a7764019325ea8e5ee9917f233f717b0de4d",
+      "status": "deferred",
+      "reviewedAt": "2027-01-02",
+      "reason": "公开定价的个人月费仍列 $0、$8、$30、$100、$200。Grok 5 Beta 仅对获测试资格的账户开放，无法从定价表推断每档权限或续费规则。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "bdf75a42684be4bb6e71cbd28df925a562e614372b5cf0a59374b626703bc7c5",
+      "url": "https://grok.com/product/build/changelog",
+      "contentHash": "f864cba9267a6abe4d203308f8a6d79c74cbc04819eb5ec81a1cd877fdc9ed36",
+      "status": "published",
+      "reviewedAt": "2027-01-02",
+      "reason": "官方更新日志的最新日期仍为 12 月 29 日，Grok Build 2.0.31 的容量等待和技能目录修复已有精选。没有新的独立版本。",
+      "curatedId": "2026-12-28-grok-build-2030"
+    },
+    {
+      "id": "5ecd4295d8b78aa9b430c9f9faa135dc51928fd40c0f4164e2489d5eafbd500b",
+      "url": "https://freebuff.com/plans",
+      "contentHash": "aa1c69a98e79a6b480e911c8e05794d0142caf9692bacbda55c6d5277bb5c9d2",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "复核 Freebuff 方案表，免费版由广告支持，付费版提供额外并行能力。未见独立的型号发布或带生效日的调整。"
+    },
+    {
+      "id": "81c069aa56b54b7dadb4ffc917ec3c14a040326cbfd55843bdc88ee2ae902f9d",
+      "url": "https://freebuff.com/",
+      "contentHash": "55a11e18c71c5521d677ff65923d67d44e8656a4a9223b6f35ce8ced993aa1fc",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "Freebuff 首页仍说明可免费使用，官方套餐页另有广告和滥用检查条款。旧观测日期不能用于新发稿。"
+    },
+    {
+      "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
+      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+      "contentHash": "04c7840f4cddc2d73591a69ec2ce4397a55851d1d9ec4772c9960af1f8d2fcd3",
+      "status": "deferred",
+      "reviewedAt": "2027-01-02",
+      "reason": "Step Plan Plus、Pro、Max 分别列 ¥99、¥199、¥399 月付，Mini 已停新购。DeepSeek V4.1 Flash 与 Step 共用余额，月上限为总额的 10%，高峰消耗为低谷两倍。没有新的独立发布日期。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
+      "url": "https://opencode.ai/docs/console/go/",
+      "contentHash": "c3ac397fb169fd93e52ac56f9cf1a660c85180e0f316d9b0e73b9f5b98d6884b",
+      "status": "deferred",
+      "reviewedAt": "2027-01-02",
+      "reason": "OpenCode Go 已将 DeepSeek 零保留协议写至 2027-01-31，按月续签。Jev 1.16 决策表列每百万输入 $0.042，模型配置为底价 $0.021 和自 1 月 1 日起两倍系数，未说明时区。非套餐改价证据。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
+      "url": "https://openai.com/index/retell-ai",
+      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "相同 URL 在两次采集间切换 RSS 标题，OpenAI 正文为 2026 年 10 月 27 日 Retell 语音代理案例。没有新的编程型号。"
+    },
+    {
+      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
+      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "contentHash": "af818d85c6da410eb91aa0aef94fbeeb6cda567f0061f6b59bc9dc6d4274c96e",
+      "status": "deferred",
+      "reviewedAt": "2027-01-02",
+      "reason": "Kimchi 再次确认 deepseek-v4-flash-0731 于 2027-01-11 停服，deepseek-v4.1-flash-1214 属于另一版本。保留退役跟踪，无新模型首发日。",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "be3b1d34107991259e7d370e12ed725a8e8a7079558e52210eb20ccbf6e7f4af",
+      "url": "https://github.blog/changelog/2026-10-02-copilot-code-review-api-support-and-new-default-effort-level",
+      "contentHash": "a08f5cbc35f5ff5fb9fd6e297f7b9ab9c69df3211da4723f704882af8ecfdcc6",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "2026 年 10 月 2 日的 REST 和 GraphQL 代码审查公告已复核。Balanced 是当时的默认值，12 月另有 Adaptive 公告。不把历史默认值作为本轮更新。"
+    },
+    {
+      "id": "ec899f104655cd5da0d36efc8154462ccde8b2c16658b211d0df027b1cedccc8",
+      "url": "https://github.blog/changelog/2026-10-09-github-copilot-weekly-releases-october-5",
+      "contentHash": "d24201471f32c5667cbe852f9565ba025d2e2dcd985142c6a20b84338dc0bd80",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "GitHub 10 月 9 日周报汇总 Claude Haiku 5.5 与本地模型选择等多项既有能力。周报日期不能当作 Haiku 新版本发布日期，不重复发稿。"
+    },
+    {
+      "id": "b0f0dcb70a416e9f392094eed07857d3a6a58ea7a87331644a62f00cf9d494ee",
+      "url": "https://docs.z.ai/devpack/notice/event-glm-5.3-flash",
+      "contentHash": "f3754afbfd95b8ad39825514df0a6fe67548463f73e0c8c090bf91058a21ca7b",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "国际站官方活动页写明延期至 2026 年 10 月 7 日。截止后未核得再延期，历史最后一夜的结算不推算，不按当前权益发布。"
+    },
+    {
+      "id": "ed755016a0841405bce2a679275035a681c5f9d8c29c4ebb3a5ef67b3f3efd96",
+      "url": "https://docs.bigmodel.cn/cn/coding-plan/notice/event-glm-5.3-flash.md",
+      "contentHash": "7de1df9d0086156f38050668d08f82133b8db43d42feb4de55e365e4aa63ea21",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "国内站独立活动页仍以 2026 年 10 月 7 日为截止。双节优惠已过期，常规非高峰权益另核，不推断末夜扣费。"
+    },
+    {
       "id": "24c9bbc5155b30e4b95103e0c7f30efd8c49346cca8439fcc29c9a102480e2fe",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
       "contentHash": "fe306efab4745a40e56613c3a31feb98a1df151b4a33bf8c1572db55bab9fedb",
@@ -36,28 +215,12 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "2564e4b55068d3f938c248de39d42aacd2697f1b648fc7cc6aed9d3b48f341ae",
-      "url": "https://news.ycombinator.com/item?id=51124342",
-      "contentHash": "c49964ec67a8734f84917bcb9fa1c147ecff1372c1aa185b96ddd2f2c6ee551f",
-      "status": "rejected",
-      "reviewedAt": "2027-01-01",
-      "reason": "项目文档与 trywhodis 软件包说明用途是区分网站访客和代理请求，未发布编程代理或服务档位。"
-    },
-    {
       "id": "442edf32f544d49fd24e85291819f5992e46094ebc492bda316ca2edf72124b2",
       "url": "https://www.oschina.net/doc/887",
       "contentHash": "145ef74e7bb51e94c8726529f3f6355ae655f6f6f2c0e58d5640e1274071d6ae",
       "status": "rejected",
       "reviewedAt": "2027-01-01",
       "reason": "VisionCoder 研究以三维仿真重建测试物体理解，未确认开发者可用的新编程模型或独立调用入口。"
-    },
-    {
-      "id": "692a67b87904cefbab1a8ebaa534e6276911e44d810745a283269b0b47043baa",
-      "url": "https://www.alexghr.me/blog/coding-agent-identity/",
-      "contentHash": "e542239c5a827499d10708c145be42307eaff277a8cddf5fa21118464ba3002d",
-      "status": "rejected",
-      "reviewedAt": "2027-01-01",
-      "reason": "个人文章讨论给编程代理配置独立身份的实践，未发布新工具版本或模型。"
     },
     {
       "id": "7cad7be91fa6896a564ec02fb8ced8282eafff0598bb87a5fe4fff7211642b78",
@@ -108,32 +271,6 @@
       "reviewedAt": "2027-01-01",
       "reason": "方舟 202612 上线表的 12.29 行明确接入 doubao-seed-audio-1.5。档位表仍仅 Large、Max 标明支持。须用 Agent Plan 专属密钥与端点，和已收录的 12 月 29 日公告为同一事件。",
       "curatedId": "2026-12-29-ark-agent-seedaudio-15",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
-      "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "84307a9e1c2054698dce1022268c786f105fa52bc0c3db0db5ecbd7b58cadb8e",
-      "status": "deferred",
-      "reviewedAt": "2027-01-01",
-      "reason": "核实 Plus、Pro、Max 与历史 Mini 规则。DeepSeek V4.1 Flash 与 Step 系列共用余额，限当月总额度的 10%，高峰期按低谷两倍扣减。未见独立发布日，不改核价记录。",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "1e3ebf94e41ebe19793bfa16d9a1ceac171abfb39683d16886169781f84081b8",
-      "url": "https://openai.com/index/retell-ai",
-      "contentHash": "e6a3f0613262bc6c23fed76d9843f0fa69421923783d4e9228fc1ea62e4c0d44",
-      "status": "rejected",
-      "reviewedAt": "2027-01-01",
-      "reason": "Retell 同一链接出现两个 RSS 标题，OpenAI 客户案例原文标注 2026 年 10 月 27 日，未发布新的编程模型或套餐。"
-    },
-    {
-      "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
-      "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "8b4d730cc72d964ddced4c062f24d5756e65cea6adc07ec8deb5f35f9e50949a",
-      "status": "deferred",
-      "reviewedAt": "2027-01-01",
-      "reason": "Kimchi 计费表列出 deepseek-v4.1-flash-1214 的文本和图片输入。停服对象为不同版本 deepseek-v4-flash-0731，日期为 2027 年 1 月 11 日。无独立新发布日，保留退役复核。",
       "needsPricingFollowUp": true
     },
     {
@@ -397,15 +534,6 @@
       "reviewedAt": "2026-12-31",
       "reason": "项目文档站与 anything-that-has-blood/blooddesign 仓库互链。12 月 30 日 v0.6.8 正式版为编程代理提供 check 工具，能检查对比度、文本溢出与间距。",
       "curatedId": "2026-12-30-blooddesign-068"
-    },
-    {
-      "id": "bdf75a42684be4bb6e71cbd28df925a562e614372b5cf0a59374b626703bc7c5",
-      "url": "https://grok.com/product/build/changelog",
-      "contentHash": "5025bbe222f1973c111349589d12fa77234bd47d81992a443d534fdb383d2e6b",
-      "status": "published",
-      "reviewedAt": "2026-12-31",
-      "reason": "终端更新日志注明 12 月 29 日 Grok Build 2.0.31 遇到模型容量临时不足会等待，修复技能路径过滤。与 12 月 28 日 2.0.30 分别核实，未推断任何套餐变动。",
-      "curatedId": "2026-12-28-grok-build-2030"
     },
     {
       "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
@@ -1125,14 +1253,6 @@
       "status": "deferred",
       "reviewedAt": "2026-12-25",
       "reason": "已核对 y-times-y 维护的官方项目仓库，近期发布列表为部署标签。论坛展示日不能证明特定功能版或首发时间。"
-    },
-    {
-      "id": "5ecd4295d8b78aa9b430c9f9faa135dc51928fd40c0f4164e2489d5eafbd500b",
-      "url": "https://freebuff.com/plans",
-      "contentHash": "55ea698c57daed6ac1d9b5b7ee1baa9037b462fa9e4d4abc85de295b95e2f63e",
-      "status": "rejected",
-      "reviewedAt": "2026-12-25",
-      "reason": "Freebuff 的免费入口与付费档位仍分列。核对月度、全年和模型访问限制，页面未给出新的生效公告。"
     },
     {
       "id": "ae7c41eff2d2785c7de49a82816f0acab7e397f0ef8deb89e365bc72e679e1ff",
@@ -1880,15 +2000,6 @@
       "needsPricingFollowUp": true
     },
     {
-      "id": "425d99d13e69bc3faff84a6361179ba1aedb39f7299e0c79c2e5feac714373cb",
-      "url": "https://grok.com/pricing",
-      "contentHash": "5995032ac927758ccba0ce9242b59c88ba314224c0e2e57b0b3e3e0f4196bee3",
-      "status": "deferred",
-      "reviewedAt": "2026-12-22",
-      "reason": "重新核对官方五档月价 $0/8/30/100/200，年价 $0/80/300/1000/2000，4x/15x/50x Plus 同一周池，第三方模型独立条款及旧档自选切换；无新的明确变价或首发日期，实际下单资格待核。",
-      "needsPricingFollowUp": true
-    },
-    {
       "id": "327d78a30021d242749db3f7ba8d86fca7e6809a9c828aa74179236619480a50",
       "url": "https://ampcode.com/docs/model-selector",
       "contentHash": "8eed227aec925ee0d49461d4b2ccd6a463b915e23b69c483848104e1f78d1c53",
@@ -2095,14 +2206,6 @@
       "status": "rejected",
       "reviewedAt": "2026-12-20",
       "reason": "官方开发者文章说明如何调整 Agent 领域评测指标，属于方法教程，原文没有新模型或编程套餐发布；缺发布日期不使用采集日。"
-    },
-    {
-      "id": "be3b1d34107991259e7d370e12ed725a8e8a7079558e52210eb20ccbf6e7f4af",
-      "url": "https://github.blog/changelog/2026-10-02-copilot-code-review-api-support-and-new-default-effort-level",
-      "contentHash": "a08f5cbc35f5ff5fb9fd6e297f7b9ab9c69df3211da4723f704882af8ecfdcc6",
-      "status": "deferred",
-      "reviewedAt": "2026-12-20",
-      "reason": "2026-10-02 官方确曾宣布 REST/GraphQL 发起 Copilot 代码审查和 Balanced 默认值。Balanced 已有 12 月后续策略公告，API 入口历史可用性需结合现行文档核对；保留历史候选，不重发旧默认值。"
     },
     {
       "id": "f833eccb65deeb7db0bf568ae25e756452dcce15d5436c2ff8cef6b6e1a9b1b3",
@@ -2447,15 +2550,6 @@
       "status": "deferred",
       "reviewedAt": "2026-12-30",
       "reason": "Free 与 Plus 的 Helium 和 Hydrogen 仍按周限制，付费 Pro 有五小时窗口和周上限。试用和额外积分按条件区分，未见有日期的新发布。",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
-      "url": "https://opencode.ai/docs/console/go/",
-      "contentHash": "2c81a6dd22ff4b2b5a7f85f3231dcac46cc85a491994a11fed4b352017f0c5c7",
-      "status": "deferred",
-      "reviewedAt": "2026-12-25",
-      "reason": "Go 目录列 hy4-flash，隐私表列 Hy4.1 flash。Console 另有 hy4-flash-free，不能据此确认每个付费档位。首用起五小时窗口、周一 UTC 重置与账月分开。",
       "needsPricingFollowUp": true
     },
     {
@@ -2806,7 +2900,6 @@
       "reviewedAt": "2026-12-17",
       "reason": "Google 原文确认 12 月 15 日发布及 AI Studio 开放，Google Cloud 模型页单列 gemini-decision-2 与公开预览。它为预设问题返回概率，官方举例为代理选工具与路由。按量价格与公开免费入口留待单独核对。",
       "contentHash": "f0e798587f04538efd0c894625bef311b1c4d1fe0457fe2752940e666e6ce386",
-      "curatedId": "2026-12-15-google-gemini-decision-2",
       "needsPricingFollowUp": true
     },
     {
@@ -2815,8 +2908,7 @@
       "status": "published",
       "reviewedAt": "2026-12-17",
       "reason": "NVIDIA 第一方模型卡明确 12 月 15 日正式发布 BF16/NVFP4 权重，FP8 托管版为预览。核对两种权重版与实际 API ID。",
-      "contentHash": "26a611442e864469f6e16990c0e98a86df296a3cecddd114711a48280d47559b",
-      "curatedId": "2026-12-15-nvidia-nemotron-35-decision-8b"
+      "contentHash": "26a611442e864469f6e16990c0e98a86df296a3cecddd114711a48280d47559b"
     },
     {
       "id": "41881323f9c1307816eed37841312eb558b00511fbc796873724e8dfba7999d4",
@@ -2824,8 +2916,7 @@
       "status": "published",
       "reviewedAt": "2026-12-17",
       "reason": "比对 Anthropic 2.1.348 发布记录和 changelog，分开核对 2.1.347 回归及此次新增的附件元数据。",
-      "contentHash": "9d362f2506a9aee4a175af71608755765e5f1a966f5596ff8e284426a36fd85a",
-      "curatedId": "2026-12-15-claude-code-2-1-348"
+      "contentHash": "9d362f2506a9aee4a175af71608755765e5f1a966f5596ff8e284426a36fd85a"
     },
     {
       "id": "6c0f367fb688a5f64c4e2fc3976494eb40da6cbf04afb56edc3310375448152a",
@@ -3872,15 +3963,6 @@
       "status": "deferred",
       "reviewedAt": "2026-12-24",
       "reason": "国际 Z.ai 页面重核 GLM-5.4、GLM-5.3、GLM-5.3-Flash 的个人档支持范围，团队条款另列。未将国内条款跨区套用。",
-      "needsPricingFollowUp": true
-    },
-    {
-      "id": "81c069aa56b54b7dadb4ffc917ec3c14a040326cbfd55843bdc88ee2ae902f9d",
-      "url": "https://freebuff.com/",
-      "contentHash": "6f8d59ba3112229bfba4ed0112947635b0738225ca15f74daf2184b91e4f831b",
-      "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 复核首页，仍只有文本哈希变化。候选日期来自旧观测，不是新的发布说明。价格与免费入口交巡检。",
       "needsPricingFollowUp": true
     },
     {
