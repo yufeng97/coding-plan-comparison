@@ -2,6 +2,11 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2027-01-02 OpenCode Go 决策模型与数据保留期限
+
+- [TypeSafe](https://docs.typesafe.ai/models) 的 Jev 1.16 五折活动已结束。[OpenCode 模型接口](https://opencode.ai/inference/go/v1/models)仍列底价与时限系数，乘数日期未标时区，实际结算待核。
+- [OpenCode Go](https://opencode.ai/docs/console/go/) 将 DeepSeek V4.1 Flash 1214 和 V4 Pro 的零保留协议列至 1 月 31 日。三档更新说明并登记复查日，保留订阅报价、计费规则及原核价日。
+
 ## 2027-01-01 个人订阅活动到期复核
 
 - [华为云码道每日签到](https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html)延至 2 月 28 日。五档每天分别可领 50、50、100、100、150 积分，当日有效。[新用户注册](https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html)可领 300 积分，有效期 30 天。两项均与基础额度分开。

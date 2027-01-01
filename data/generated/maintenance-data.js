@@ -7,9 +7,9 @@ var MAINTENANCE = {
   "staleAfterDays": 14,
   "rssSite": "https://coding-plan-comparison-tau.vercel.app/",
   "inputHashes": {
-    "data": "e231e9d447e00db896220608e07e84f0cb6f935e6a73f596ffeb734934f7f829",
-    "history": "efae148d8cb2dceb50c0006c8fd134ecde2e88b417628b505a662de94230c760",
-    "calendar": "bde64c7928afde8ac49cf9021460210d0b8e3a5a58455d7780e59bb8844ba116"
+    "data": "e215793c5e4442a0412264d20df779ec86a041e9fac241ca6f71a418c9efecea",
+    "history": "24c6c32ce4aa2e23b50897bf4aec186f46a17cb7204d53c1d2080e9be6ce926d",
+    "calendar": "8ab930cbe88f40d9df9281e025f65165f9cb3673f9078aca870e6d5eff2a848e"
   },
   "summary": {
     "total": 350,
@@ -4910,22 +4910,6 @@ var MAINTENANCE = {
       "due": true
     },
     {
-      "id": "opencode-go-jev-1-16-promo-20261231",
-      "title": "复核 Jev 1.16 决策接口五折活动",
-      "vendor": "OpenCode (Anomaly/SST)",
-      "planIds": [
-        "plan-0040",
-        "plan-0089",
-        "plan-0240"
-      ],
-      "reviewOn": "2027-01-02",
-      "source": "https://opencode.ai/docs/console/go/",
-      "note": "TypeSafe 官方发布与 Go 现行文档均列五折至 2026 年末；截止时区未列。到期后分别核对模型接口单价及额度，保持原订阅月费。",
-      "daysUntil": 0,
-      "overdue": false,
-      "due": true
-    },
-    {
       "id": "ark-invite-20261231",
       "title": "复核方舟邀请活动是否续期",
       "vendor": "火山引擎方舟（字节）",
@@ -4936,6 +4920,22 @@ var MAINTENANCE = {
       "reviewOn": "2027-01-03",
       "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
       "note": "1 月 2 日核对时，活动期写至 2026-12-31，产品页仍展示额外 9.5 折。2027-03-31 是代金券到期日。继续核实首单优惠是否延期。",
+      "daysUntil": 1,
+      "overdue": false,
+      "due": false
+    },
+    {
+      "id": "opencode-go-jev-1-16-promo-20261231",
+      "title": "复核 Jev 1.16 接口系数的生效时区",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2027-01-03",
+      "source": "https://opencode.ai/docs/console/go/",
+      "note": "1 月 2 日已核对 TypeSafe 的标准费率自 1 月 1 日 00:00 UTC 起适用。OpenCode 的底价乘两倍与文档标价一致，乘数日期的时区及实际结算尚未核实。",
       "daysUntil": 1,
       "overdue": false,
       "due": false
@@ -5386,6 +5386,22 @@ var MAINTENANCE = {
       "due": false
     },
     {
+      "id": "opencode-go-deepseek-zdr-20270131",
+      "title": "复核 OpenCode Go 的 DeepSeek 零保留协议",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2027-02-01",
+      "source": "https://opencode.ai/docs/console/go/",
+      "note": "隐私表列 DeepSeek V4.1 Flash 1214、DeepSeek V4 Pro 为零保留。协议按月续签，当前写至 1 月 31 日，届时需复核是否延长。",
+      "daysUntil": 30,
+      "overdue": false,
+      "due": false
+    },
+    {
       "id": "zai-glm53-flash-team-20261224",
       "title": "复核 Z.ai 团队版的 GLM-5.3-Flash 用量优惠",
       "vendor": "Z.ai",
@@ -5484,6 +5500,81 @@ var MAINTENANCE = {
     }
   ],
   "changes": [
+    {
+      "changeId": "change-a7196a9a50ac758d43ad2feb",
+      "id": "plan-0240",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Teams",
+      "checkedAt": "2027-01-02",
+      "sourceUrls": [
+        "https://docs.typesafe.ai/models",
+        "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models",
+        "https://typesafe.ai/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加席金额与额度待单独核价（官网现写按剩余周期折算）；不含服务账号。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $35 和 $15。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折至 2026-12-31。"
+      },
+      "after": {
+        "note": "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加席金额与额度待单独核价（官网现写按剩余周期折算）；不含服务账号。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $35 和 $15。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折活动已结束。TypeSafe 自 2027-01-01 00:00 UTC 起恢复标准费率。Go 文档列 Jev 1.16 和 1.14 每百万输入 $0.042，输出免费。1.16 接口仍列 $0.021 底价及 1 月 1 日起的两倍系数，未标时区。两款决策模型都有地区限制，单独使用任一款时本档月上限为 $15，共用套餐额度。DeepSeek V4.1 Flash 1214 和 V4 Pro 的零保留协议按月续签，本期至 2027-01-31。"
+      },
+      "plan": "OpenCode Go Teams"
+    },
+    {
+      "changeId": "change-c5a7138de6fa8a8082cb7f99",
+      "id": "plan-0089",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go Plus",
+      "checkedAt": "2027-01-02",
+      "sourceUrls": [
+        "https://docs.typesafe.ai/models",
+        "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models",
+        "https://typesafe.ai/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $120 和 $40。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折至 2026-12-31。"
+      },
+      "after": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $120 和 $40。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折活动已结束。TypeSafe 自 2027-01-01 00:00 UTC 起恢复标准费率。Go 文档列 Jev 1.16 和 1.14 每百万输入 $0.042，输出免费。1.16 接口仍列 $0.021 底价及 1 月 1 日起的两倍系数，未标时区。两款决策模型都有地区限制，单独使用任一款时本档月上限为 $40，共用套餐额度。DeepSeek V4.1 Flash 1214 和 V4 Pro 的零保留协议按月续签，本期至 2027-01-31。"
+      },
+      "plan": "OpenCode Go Plus"
+    },
+    {
+      "changeId": "change-ca46f420f8f08fdb258701c2",
+      "id": "plan-0040",
+      "kind": "plan",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "name": "OpenCode Go",
+      "checkedAt": "2027-01-02",
+      "sourceUrls": [
+        "https://docs.typesafe.ai/models",
+        "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+        "https://opencode.ai/docs/console/go/",
+        "https://opencode.ai/inference/go/v1/models",
+        "https://typesafe.ai/pricing"
+      ],
+      "fields": [
+        "note"
+      ],
+      "before": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $30 和 $10。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折至 2026-12-31。"
+      },
+      "after": {
+        "note": "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $30 和 $10。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折活动已结束。TypeSafe 自 2027-01-01 00:00 UTC 起恢复标准费率。Go 文档列 Jev 1.16 和 1.14 每百万输入 $0.042，输出免费。1.16 接口仍列 $0.021 底价及 1 月 1 日起的两倍系数，未标时区。两款决策模型都有地区限制，单独使用任一款时本档月上限为 $10，共用套餐额度。DeepSeek V4.1 Flash 1214 和 V4 Pro 的零保留协议按月续签，本期至 2027-01-31。"
+      },
+      "plan": "OpenCode Go"
+    },
     {
       "changeId": "change-00d2f5cdcba66987dcc9f8c8",
       "id": "plan-0205",
@@ -26175,7 +26266,7 @@ var MAINTENANCE = {
     {
       "vendor": "OpenCode (Anomaly/SST)",
       "path": "feeds/opencode-anomaly-sst-b37c3c66.xml",
-      "changes": 34
+      "changes": 37
     },
     {
       "vendor": "OpenRouter",

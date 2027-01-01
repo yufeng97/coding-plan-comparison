@@ -11,7 +11,7 @@ const RATE_USD_CNY = 6.67;
 const RATE_INR_CNY = 6.6665 / 93.53;
 
 const META = {
-  updated: "2027-01-01",
+  updated: "2027-01-02",
   rate: RATE_USD_CNY,
   rateAsOf: "2026-12-31",
   rateSource: "https://api.frankfurter.dev/v1/2026-12-31?base=USD&symbols=CNY,INR",
@@ -688,7 +688,7 @@ const PLANS = [
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $200、GLM-5.3 Flash $60、DeepSeek V4.1 Flash $100、Kimi K3 $15。各模型不可相加。",
     models: "Muse Ember 1.1（Meta 地区限制，保留数据 30 天，不用于训练）；Beam Contributor 免费（需允许训练，中国大陆、港澳等地区不可用）；Iceman Contributor Free 限时免费（需允许训练）；SubQ Savant 1.4 Free 限时免费（地区限制，可能保留请求用于滥用核查）。模型受工作区隐私与地区设置限制。",
     tools: "OpenCode 及经验证兼容客户端（Claude Code、Codex、Pi、jcode、OpenClaw、Kilo Code CLI、Hermes、MiMo Code 等，须保留稳定会话标识，部分客户端需更新）；端点 opencode.ai/inference/go/v1",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $30 和 $10。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折至 2026-12-31。",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 28.50 美元（折合每月 9.50 美元）、6 个月 55.50 美元（折合每月 9.25 美元）、12 个月 108 美元（折合每月 9 美元）。额度仍按月重置，较长周期不增加额度。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 15。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-12 文档新增 Gift Go：可一次性赠送 1、3、6 或 12 个月 Go，价格与同长度周期相同，为 $10 / $28.50 / $55.50 / $108，另计税，赠送方不自动续费。正在小范围开放，可选时长视账户与付款记录而定。领取方不能处于 Go Plus、Go Teams 或发票账单。月费未改。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $30 和 $10。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折活动已结束。TypeSafe 自 2027-01-01 00:00 UTC 起恢复标准费率。Go 文档列 Jev 1.16 和 1.14 每百万输入 $0.042，输出免费。1.16 接口仍列 $0.021 底价及 1 月 1 日起的两倍系数，未标时区。两款决策模型都有地区限制，单独使用任一款时本档月上限为 $10，共用套餐额度。DeepSeek V4.1 Flash 1214 和 V4 Pro 的零保留协议按月续签，本期至 2027-01-31。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared", annualTotal: 108, modelIncludes: ["GPT-6 Luna","GPT-5.6 Luna","Claude Haiku 5.5","GLM-5.4","GLM-5.3","GLM-5.3 Flash","Kimi K3","Kimi K3.1 Pro","DeepSeek V4.1 Flash 1214","DeepSeek V4.1 Flash 1214 Fast","DeepSeek V4 Pro","Grok 4.7","Gemini 4 Argon","Qwen3.8 Max","Qwen3.8 Flash","Qwen3.7 Plus","Qwen4 Max","MiniMax M4","MiniMax M3","MiniMax M3.1 Flash","Hy4","MiMo V2.6 Flash","MiMo V2.6 Pro","Step 5","LongCat 2.5","Muse Ember 1.1","Beam Contributor","Iceman Contributor Free","SubQ Savant 1.4 Free","GLM-5.3 Fast","Kimi K3.1 Pro Fast","Kimi K3.2 Flash","SubQ Savant 1.5","Hy4.1 flash"] },
   { id: "plan-0041", vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Enterprise", cat: "team", region: "intl", priceM: null, priceY: null, cur: "USD", seat: true,
     quota: "私有化/自有 LLM 网关场景不按 token 收费",
@@ -1039,14 +1039,14 @@ const PLANS = [
     quota: "付费模型共享月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $400、GLM-5.3 Flash $180、DeepSeek V4.1 Flash $200、Kimi K3 $60。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $120 和 $40。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折至 2026-12-31。",
+    note: "购买者或管理员可从工作区余额支付订阅或续费。续费余额不足时，周期结束后第 1、3、7 天重试，补足后也会重试。额外用量另计。2026-12-10 文档另列 3 个月 114 美元（折合每月 38 美元）、6 个月 222 美元（折合每月 37 美元）、12 个月 432 美元（折合每月 36 美元）。额度仍按月重置。在印度，6 个月或 12 个月的 Go Plus 含税超过 UPI AutoPay 15000 印度卢比上限时，需一次付清且不会自动续费。在巴西，Pix 按所选周期续费。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 60。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。GLM-5.3、GLM-5.3 Flash、DeepSeek V4.1 Flash、Kimi K3 的示例上限未改。逐型号数据保留与隐私规则见官方表。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $120 和 $40。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折活动已结束。TypeSafe 自 2027-01-01 00:00 UTC 起恢复标准费率。Go 文档列 Jev 1.16 和 1.14 每百万输入 $0.042，输出免费。1.16 接口仍列 $0.021 底价及 1 月 1 日起的两倍系数，未标时区。两款决策模型都有地区限制，单独使用任一款时本档月上限为 $40，共用套餐额度。DeepSeek V4.1 Flash 1214 和 V4 Pro 的零保留协议按月续签，本期至 2027-01-31。",
     url: "https://opencode.ai/docs/console/go/", quotaSharing: "shared", annualTotal: 432 },
   { id: "plan-0240", fieldRefs: {"models":"plan-0040","tools":"plan-0040"}, vendor: "OpenCode (Anomaly/SST)", plan: "OpenCode Go Teams", cat: "team", region: "intl", priceM: 20, priceY: null, cur: "USD", seat: true,
     windowPeriod: "5h", quotaSharing: "separate", codingSurface: true, ownClient: true, includedModelQuota: true, modelAccess: "included",
     quota: "从 1 名成员起售，每名成员的付费模型共享该成员的月度额度。5 小时为月额度的 20%，每周为 50%。整月只用一种模型时的美元上限示例：GLM-5.3 $205、GLM-5.3 Flash $65、DeepSeek V4.1 Flash $105、Kimi K3 $20。各模型不可相加。",
     models: "同 Go",
     tools: "同 Go",
-    note: "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加席金额与额度待单独核价（官网现写按剩余周期折算）；不含服务账号。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $35 和 $15。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折至 2026-12-31。",
+    note: "Go Teams 仅按月计费，从 1 名成员起，每人每月 $20。中途加席金额与额度待单独核价（官网现写按剩余周期折算）；不含服务账号。购买者可在工作区管理额外用量。2026-12-04 模型接口：本档 Gemini 4 Argon、GLM-5.4 与 MiniMax M4 的月度美元上限均为 20。Argon 标价仍为每百万 tokens 输入 $4、输出 $20、缓存 $0.20；GLM-5.4 为输入 $1.40、缓存 $0.26、输出 $4.40；MiniMax M4 为输入 $0.80、缓存 $0.05、输出 $3.10。 2026-12-20 目录另列 Gemini Decision 1 / 2、GPT-6 Luna Decision、Jev 1.14 / 1.16 决策接口和 embedding 模型。订阅目录列有 Kimi K3.2 Flash、Kimi K3.1 Pro Fast 和 GLM-5.3 Fast，具体消耗随模型而异。 SubQ Savant 1.5 和 Jev 1.16 均有地区限制，本档每月用量上限分别为 $35 和 $15。SubQ Savant 1.5 的数据保留 30 天。Jev 1.16 五折活动已结束。TypeSafe 自 2027-01-01 00:00 UTC 起恢复标准费率。Go 文档列 Jev 1.16 和 1.14 每百万输入 $0.042，输出免费。1.16 接口仍列 $0.021 底价及 1 月 1 日起的两倍系数，未标时区。两款决策模型都有地区限制，单独使用任一款时本档月上限为 $15，共用套餐额度。DeepSeek V4.1 Flash 1214 和 V4 Pro 的零保留协议按月续签，本期至 2027-01-31。",
     url: "https://opencode.ai/docs/console/go/" },
 
   /* ---------- 第三方工具订阅 · 国际 ---------- */
@@ -6330,6 +6330,31 @@ const PRICE_CHECKS = {
       "url": "https://www.volcengine.com/activity/agentplan",
       "evidence": "产品页仍展示邀请入口和好友首次订阅额外 9.5 折，未核实过期后订单能否叠加。",
       "checkedAt": "2027-01-01"
+    },
+    "typesafe-jev-help-20270102": {
+      "url": "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+      "evidence": "帮助中心写 Jev 标准价为每百万输入 tokens $0.042，输出免费。Jev 1.16（jev-1.16.0）五折至 2026-12-31（UTC），介绍价 $0.021。标准价自 2027-01-01 00:00 UTC 起自动适用。",
+      "checkedAt": "2027-01-02"
+    },
+    "typesafe-jev-models-20270102": {
+      "url": "https://docs.typesafe.ai/models",
+      "evidence": "模型文档写 Jev 1.16 五折至 2026-12-31（UTC），介绍价每百万输入 tokens $0.021。标准价 $0.042 自 2027-01-01 00:00 UTC 起自动适用。输出仍免费。",
+      "checkedAt": "2027-01-02"
+    },
+    "typesafe-jev-pricing-20270102": {
+      "url": "https://typesafe.ai/pricing",
+      "evidence": "定价页现列每百万输入 tokens $0.042，输出免费。页面仍写 Jev 1.16 Launch Celebration：仅 jev-1.16.0，五折至 2026-12-31（UTC）。",
+      "checkedAt": "2027-01-02"
+    },
+    "opencode-go-jev-docs-20270102": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "evidence": "OpenCode Go 的 Jev 1.16 与 1.14 均属决策模型。每百万输入标价 $0.042，输出免费。两款各按所在档位共用额度。隐私表中 DeepSeek V4.1 Flash 1214 和 V4 Pro 的零保留协议按月续签，本期写至 2027 年 1 月 31 日。",
+      "checkedAt": "2027-01-02"
+    },
+    "opencode-go-jev-models-20270102": {
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "evidence": "模型接口 jev-1.16 输入底价仍为 $0.021，输出 0，并带 date gte 2027-01-01 的 2 倍乘数，乘数日期未标时区。jev-1.14 输入为 $0.042。两型号月上限均为 Go 10、Go Plus 40、Go Teams 15。 两款均标有限制地区。",
+      "checkedAt": "2027-01-02"
     }
   },
   "rows": {

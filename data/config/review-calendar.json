@@ -220,16 +220,16 @@
     },
     {
       "id": "opencode-go-jev-1-16-promo-20261231",
-      "title": "复核 Jev 1.16 决策接口五折活动",
+      "title": "复核 Jev 1.16 接口系数的生效时区",
       "vendor": "OpenCode (Anomaly/SST)",
       "planIds": [
         "plan-0040",
         "plan-0089",
         "plan-0240"
       ],
-      "reviewOn": "2027-01-02",
+      "reviewOn": "2027-01-03",
       "source": "https://opencode.ai/docs/console/go/",
-      "note": "TypeSafe 官方发布与 Go 现行文档均列五折至 2026 年末；截止时区未列。到期后分别核对模型接口单价及额度，保持原订阅月费。"
+      "note": "1 月 2 日已核对 TypeSafe 的标准费率自 1 月 1 日 00:00 UTC 起适用。OpenCode 的底价乘两倍与文档标价一致，乘数日期的时区及实际结算尚未核实。"
     },
     {
       "id": "anthropic-bedrock-opus-4-1-20270108",
@@ -593,6 +593,19 @@
       "reviewOn": "2026-12-30",
       "source": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
       "note": "12 月 30 日起，Business 和 Enterprise 未选付费方时，付费成员的代码审查默认记入仓库所属组织。未启用 AI Credits 付费使用、存在计费锁或无可计费客户时转为 Member。保留已有选择，无许可证成员另计。"
+    },
+    {
+      "id": "opencode-go-deepseek-zdr-20270131",
+      "title": "复核 OpenCode Go 的 DeepSeek 零保留协议",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2027-02-01",
+      "source": "https://opencode.ai/docs/console/go/",
+      "note": "隐私表列 DeepSeek V4.1 Flash 1214、DeepSeek V4 Pro 为零保留。协议按月续签，当前写至 1 月 31 日，届时需复核是否延长。"
     }
   ]
 }
