@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-31-qwen-code-0351",
+      "date": "2026-12-31",
+      "title": "Qwen Code v0.35.1 可跨工作区委派任务",
+      "summary": "可以把一轮任务交给另一个工作区的会话，查看返回结果，也能中途停止。在可信的本地 Daemon 工作区，会话概览新增运行中任务列表，可搜索任务、打开所属会话或确认后停止任务。",
+      "category": "tool-update",
+      "vendor": "Qwen",
+      "source": "QwenLM 官方发行说明",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+      "checkedAt": "2027-01-01"
+    },
+    {
       "id": "2026-12-30-kimi-code-cli-212-desktop-19",
       "date": "2026-12-30",
       "title": "Kimi Code CLI 2.12.0 支持中文界面，桌面版 1.9.0 可逐行评论改动",
@@ -93,6 +104,17 @@
       "source": "blooddesign 官方发行说明",
       "url": "https://github.com/anything-that-has-blood/blooddesign/releases/tag/v0.6.8",
       "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-29-mixdog-1510",
+      "date": "2026-12-29",
+      "title": "Mixdog v1.5.10 新增模型与订阅用量统计",
+      "summary": "桌面端可将会话和工具拆到独立窗口。选择加入统计后，可以按天或跨时段比较模型表现，并查看订阅和扩展的使用情况。加入时会纳入过去 30 天的用量数据，可在设置中退出。连接次数和应用版本仍会统计。",
+      "category": "tool-update",
+      "vendor": "Mixdog",
+      "source": "Mixdog 官方发行说明",
+      "url": "https://github.com/tribgames/mixdog/releases/tag/v1.5.10",
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "2026-12-28-grok-build-2030",
@@ -1342,29 +1364,6 @@
       "source": "Anthropic Claude Code 发布记录",
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
       "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-qwen-code-0-30-3",
-      "date": "2026-12-15",
-      "title": "Qwen Code 0.30.3 新增会话内 PR 操作",
-      "summary": "正式版支持在会话的 PR 卡片更新分支、解除要求更改状态及按单个 PR 刷新。部分提供方因重复工具调用拒绝请求时，会压缩一次上下文并重试。ACP 将 hook 的系统消息单独发送。",
-      "category": "tool-update",
-      "vendor": "Qwen",
-      "source": "Qwen Code 官方发布记录",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3",
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-copilot-agent-merge-cloud",
-      "date": "2026-12-15",
-      "title": "云端 Agent Merge 可自动处理审查意见",
-      "summary": "12 月 15 日 GitHub 写明，云端 Agent Merge 除失败的 Actions 和合并冲突外，还可自动处理 Copilot 审查、人工审查和 Advanced Security 代码扫描告警。仓库管理员和组织所有者可用拉取请求策略批量开启。用量记在打开该 PR 的用户名下，没有 Copilot 许可的用户和机器人不会自动加入。公告称所有付费套餐可用。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
     }
   ]
 }
