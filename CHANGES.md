@@ -2,6 +2,12 @@
 
 > 按数据核查和代码修复批次记录。
 
+## 2027-01-01 每日巡检
+
+- [TypeSafe 帮助中心](https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost)与[模型文档](https://docs.typesafe.ai/models)写 Jev 1.16 五折活动截止日为 2026-12-31（UTC），标准价自 2027-01-01 00:00 UTC 起为每百万输入 tokens $0.042，输出免费。[定价页](https://typesafe.ai/pricing)现列 $0.042，并仍展示五折至该 UTC 日期。
+- [OpenCode Go 文档](https://opencode.ai/docs/console/go/)决策表现列 Jev 1.16 与 1.14 输入均为 $0.042。[模型接口](https://opencode.ai/inference/go/v1/models)仍写 Jev 1.16 底价 $0.021，并自 2027-01-01 起乘 2，乘数日期未标时区。三档月上限仍为 Go $10、Go Plus $40、Go Teams $15。订阅月费仍为 $10 / $40 / 每成员 $20。
+- `plan-0040`、`plan-0089`、`plan-0240` 仅更新备注，保留原报价、核价日期与价格来源。
+
 ## 2026-12-31 图像和音频模型权益复核
 
 - [千问 Token Plan](https://platform.qianwenai.com/docs/token-plan/token-plan-product-updates) 12 月 30 日接入 Qwen-Image-3.5。核对[个人版四档](https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview)和[团队版三档席位](https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview)，补充图像生成、编辑和用量说明。
