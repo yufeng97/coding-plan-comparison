@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "items": [
     {
+      "title": "Introducing Grok 5",
+      "url": "https://spacexsi.com/news/grok-5",
+      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "source": "xAI 官方发布博客"
+    },
+    {
       "title": "Introducing Kimi-Dev: A Strong and Open-source Coding LLM for Issue Resolution",
       "url": "https://www.kimi.ai/blog/kimi-dev",
       "publishedAt": "2026-12-30T08:50:17.667Z",

@@ -94,9 +94,9 @@
         "plan-0280",
         "plan-0281"
       ],
-      "reviewOn": "2027-01-01",
+      "reviewOn": "2027-03-01",
       "source": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
-      "note": "核对签到活动是否续期，活动赠额与每月基础积分分开。"
+      "note": "签到和注册赠分写至北京时间 2027-02-28 23:59:59。复核是否续期，签到当日有效，注册赠分自发放起 30 天内有效，两项均独立于基础积分。"
     },
     {
       "id": "qianfan-dec-promo",
@@ -114,26 +114,26 @@
     },
     {
       "id": "qianfan-mini-promo",
-      "title": "核对千帆 Mini 活动到期",
+      "title": "复核千帆 Mini 积分制首购优惠",
       "vendor": "百度千帆",
       "planIds": [
         "plan-0178"
       ],
-      "reviewOn": "2027-01-01",
+      "reviewOn": "2027-01-15",
       "source": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
-      "note": "2026-12-29 产品页仍展示 Mini ¥4.9。文档活动三写至 2026-12-31 23:59，另赠 1,000 次搜索；活动二首购五折另写至 2027-01-14 23:59。到期后分别复核。"
+      "note": "1 月 1 日已核对。活动三尝鲜赠搜索的下单期限为 2026-12-31 23:59。活动二积分制新客首购至 2027-01-14 23:59，届时复查实际在售价。"
     },
     {
       "id": "qianwen-new-user",
-      "title": "复核千问个人版新客价到期",
+      "title": "复核千问个人版新客价是否续期",
       "vendor": "阿里云百炼",
       "planIds": [
         "plan-0204",
         "plan-0205"
       ],
-      "reviewOn": "2027-01-01",
+      "reviewOn": "2027-01-03",
       "source": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
-      "note": "核实 Lite 和 Essential 折扣是否结束。"
+      "note": "1 月 2 日复核时，Lite 和 Essential 仍显示原限时价，有效期写至北京时间 1 月 1 日零点。待核实新的活动期限和下单价。"
     },
     {
       "id": "ark-minimax-m4-coeff-20261221",
@@ -151,15 +151,15 @@
     },
     {
       "id": "ark-invite-20261231",
-      "title": "复核方舟 Small 与 Medium 邀请首单 9.5 折",
+      "title": "复核方舟邀请活动是否续期",
       "vendor": "火山引擎方舟（字节）",
       "planIds": [
         "plan-0212",
         "plan-0255"
       ],
-      "reviewOn": "2027-01-01",
-      "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
-      "note": "邀请活动写至 2026-12-31，只作用于符合条件的首单应付金额，不是目录月价。"
+      "reviewOn": "2027-01-03",
+      "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
+      "note": "1 月 2 日核对时，活动期写至 2026-12-31，产品页仍展示额外 9.5 折。2027-03-31 是代金券到期日。继续核实首单优惠是否延期。"
     },
     {
       "id": "copilot-adaptive-discount-20261231",
@@ -220,16 +220,16 @@
     },
     {
       "id": "opencode-go-jev-1-16-promo-20261231",
-      "title": "复核 Jev 1.16 决策接口五折活动",
+      "title": "复核 Jev 1.16 接口系数的生效时区",
       "vendor": "OpenCode (Anomaly/SST)",
       "planIds": [
         "plan-0040",
         "plan-0089",
         "plan-0240"
       ],
-      "reviewOn": "2027-01-02",
+      "reviewOn": "2027-01-03",
       "source": "https://opencode.ai/docs/console/go/",
-      "note": "2027-01-01 核对：TypeSafe 帮助中心与模型文档写五折活动截止日为 2026-12-31（UTC），标准价自 2027-01-01 00:00 UTC 起为每百万输入 tokens $0.042。Go 文档决策表现列 Jev 1.16 与 1.14 输入均为 $0.042。模型接口仍写底价 $0.021，并自 2027-01-01 起乘 2，乘数日期未标时区。月上限仍为 Go $10 / Plus $40 / Teams $15。订阅月费未改。接口底价与乘数待再核。"
+      "note": "1 月 2 日已核对 TypeSafe 的标准费率自 1 月 1 日 00:00 UTC 起适用。OpenCode 的底价乘两倍与文档标价一致，乘数日期的时区及实际结算尚未核实。"
     },
     {
       "id": "anthropic-bedrock-opus-4-1-20270108",
@@ -593,6 +593,19 @@
       "reviewOn": "2026-12-30",
       "source": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
       "note": "12 月 30 日起，Business 和 Enterprise 未选付费方时，付费成员的代码审查默认记入仓库所属组织。未启用 AI Credits 付费使用、存在计费锁或无可计费客户时转为 Member。保留已有选择，无许可证成员另计。"
+    },
+    {
+      "id": "opencode-go-deepseek-zdr-20270131",
+      "title": "复核 OpenCode Go 的 DeepSeek 零保留协议",
+      "vendor": "OpenCode (Anomaly/SST)",
+      "planIds": [
+        "plan-0040",
+        "plan-0089",
+        "plan-0240"
+      ],
+      "reviewOn": "2027-02-01",
+      "source": "https://opencode.ai/docs/console/go/",
+      "note": "隐私表列 DeepSeek V4.1 Flash 1214、DeepSeek V4 Pro 为零保留。协议按月续签，当前写至 1 月 31 日，届时需复核是否延长。"
     }
   ]
 }
