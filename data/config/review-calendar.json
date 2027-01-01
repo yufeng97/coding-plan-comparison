@@ -131,9 +131,9 @@
         "plan-0204",
         "plan-0205"
       ],
-      "reviewOn": "2027-01-02",
+      "reviewOn": "2027-01-03",
       "source": "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
-      "note": "1 月 1 日复核时，Lite 和 Essential 仍显示原限时价，有效期写至北京时间 1 月 1 日零点。待核实新的活动期限和下单价。"
+      "note": "1 月 2 日复核时，Lite 和 Essential 仍显示原限时价，有效期写至北京时间 1 月 1 日零点。待核实新的活动期限和下单价。"
     },
     {
       "id": "ark-minimax-m4-coeff-20261221",
@@ -157,9 +157,9 @@
         "plan-0212",
         "plan-0255"
       ],
-      "reviewOn": "2027-01-02",
+      "reviewOn": "2027-01-03",
       "source": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
-      "note": "1 月 1 日复核时，条款写至 2026-12-31，产品页仍展示额外 9.5 折。继续核实延期公告和实际首单资格。"
+      "note": "1 月 2 日核对时，活动期写至 2026-12-31，产品页仍展示额外 9.5 折。2027-03-31 是代金券到期日。继续核实首单优惠是否延期。"
     },
     {
       "id": "copilot-adaptive-discount-20261231",
