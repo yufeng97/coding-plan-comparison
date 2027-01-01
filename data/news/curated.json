@@ -2,35 +2,57 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2027-01-01-qwen-code-0360",
+      "date": "2027-01-01",
+      "title": "Qwen Code v0.36.0 支持在托管会话中调整推理强度",
+      "summary": "可在输入框中切换推理强度或开关思考模式。Web Shell 重新加载运行环境后，已有 ACP 会话也会应用工作区的权限、工具和技能设置。只读命令使用无法识别的选项，或读取工作区和产品目录以外的路径时，也需要批准。",
+      "category": "tool-update",
+      "vendor": "Qwen",
+      "source": "QwenLM 官方发行说明",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+      "checkedAt": "2027-01-02"
+    },
+    {
       "id": "2026-12-31-grok-5-beta",
       "date": "2026-12-31",
-      "title": "SpaceXSI 发布 Grok 5 Beta，仅限获准账户使用",
-      "summary": "12 月 31 日官方公告推出面向编程与工程的 Grok 5 Beta。Grok Build 文档写明只有获得测试资格的账户能在模型选择器中选用，公开 API 测试期仅向部分企业团队开放。文档列出测试期折扣价，订阅是否纳入及正式刊例转巡检。",
+      "title": "SpaceXSI 发布 Grok 5 Beta，编程入口限获准账户",
+      "summary": "Grok Build 中，获得测试资格的账户可在模型选择器里使用 Grok 5 Beta。用量从已有的共享周额度扣除，旧版套餐使用共享月额度。API 测试仅向部分企业团队开放，模型标识为 grok-5-beta。购买订阅不保证获得测试资格。",
       "category": "model-release",
       "vendor": "xAI",
-      "source": "SpaceXSI 官方发布博客与 Grok Build 文档",
+      "source": "SpaceXSI 发布公告、Grok Build 和 API 文档",
       "url": "https://spacexsi.com/news/grok-5",
       "evidenceUrls": [
         "https://docs.grok.com/build/agents-window/models/grok-5-beta",
         "https://docs.grok.com/build/agents-window/models-and-pricing",
-        "https://docs.grok.com/developers/pricing"
+        "https://docs.grok.com/developers/grok-5-beta"
       ],
-      "checkedAt": "2027-01-01",
+      "checkedAt": "2027-01-02",
       "needsPricingFollowUp": true
     },
     {
       "id": "2026-12-31-ai-office-561",
       "date": "2026-12-31",
-      "title": "AI-OFFICE v5.6.1 修复 Claude Code 钩子，并扩展到四个宿主",
-      "summary": "正式版修复 Claude Code 上办公工具因钩子未运行而全部失败的问题。兼容说明写明 Codex 与 Antigravity 尚未在真实宿主验证。Claude Code 2.1.358 实测可并行两个工人，但无头模式未能批准 shell，任务卡仍保持打开。",
+      "title": "AI-OFFICE v5.6.1 修复 Claude Code 中工具无法运行的问题",
+      "summary": "新版修复了钩子未启动导致办公工具全部失败的问题。维护者在 Claude Code 2.1.358 上验证了两个代理并行执行，但无头模式下未能批准 Shell 命令，任务卡仍未关闭。Codex 与 Antigravity 的测试版支持只在模拟环境中验证过。",
       "category": "tool-update",
       "vendor": "AI-OFFICE",
       "source": "AI-OFFICE 官方发行说明与兼容文档",
       "url": "https://github.com/SOCRAMbt/AI-OFFICE/releases/tag/v5.6.1",
       "evidenceUrls": [
         "https://github.com/SOCRAMbt/AI-OFFICE",
-        "https://raw.githubusercontent.com/SOCRAMbt/AI-OFFICE/main/docs/COMPATIBILITY.md"
+        "https://raw.githubusercontent.com/SOCRAMbt/AI-OFFICE/v5.6.1/docs/COMPATIBILITY.md"
       ],
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "id": "2026-12-31-qwen-code-0351",
+      "date": "2026-12-31",
+      "title": "Qwen Code v0.35.1 可跨工作区委派任务",
+      "summary": "可以把一轮任务交给另一个工作区的会话，查看返回结果，也能中途停止。在可信的本地 Daemon 工作区，会话概览新增运行中任务列表，可搜索任务、打开所属会话或确认后停止任务。",
+      "category": "tool-update",
+      "vendor": "Qwen",
+      "source": "QwenLM 官方发行说明",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
       "checkedAt": "2027-01-01"
     },
     {
@@ -125,6 +147,17 @@
       "source": "blooddesign 官方发行说明",
       "url": "https://github.com/anything-that-has-blood/blooddesign/releases/tag/v0.6.8",
       "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "2026-12-29-mixdog-1510",
+      "date": "2026-12-29",
+      "title": "Mixdog v1.5.10 新增模型与订阅用量统计",
+      "summary": "桌面端可将会话和工具拆到独立窗口。选择加入统计后，可以按天或跨时段比较模型表现，并查看订阅和扩展的使用情况。加入时会纳入过去 30 天的用量数据，可在设置中退出。连接次数和应用版本仍会统计。",
+      "category": "tool-update",
+      "vendor": "Mixdog",
+      "source": "Mixdog 官方发行说明",
+      "url": "https://github.com/tribgames/mixdog/releases/tag/v1.5.10",
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "2026-12-28-grok-build-2030",
@@ -1336,43 +1369,6 @@
         "https://docs.github.com/en/copilot/get-started/plans"
       ],
       "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-google-gemini-decision-2",
-      "date": "2026-12-15",
-      "title": "Google 发布面向分类与路由的 Gemini Decision 2",
-      "summary": "模型 ID 为 gemini-decision-2。Google AI Studio 已开放经 Decisions API 调用，Google Cloud 的 Gemini for business 提供公开预览。模型根据文本、图像、音频、视频和 PDF，对预设问题返回概率，可用于代理的工具选择和请求路由。",
-      "category": "model-release",
-      "vendor": "Google",
-      "source": "Google 官方发布公告",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-      "evidenceUrls": [
-        "https://docs.cloud.google.com/gemini/platform/models/gemini/decision"
-      ],
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-nvidia-nemotron-35-decision-8b",
-      "date": "2026-12-15",
-      "title": "NVIDIA 开放 Nemotron 3.5 Decision 8B 权重",
-      "summary": "NVIDIA 公布 1.0 版 BF16 与 NVFP4 检查点，可下载自托管。NVIDIA API Catalog 同日开放 1.0 Preview，以 FP8 提供 nvidia/nemotron-3.5-decision-8b。它返回结构化分类与评分，可用于编程代理的工具选择和任务分流。",
-      "category": "model-release",
-      "vendor": "NVIDIA",
-      "source": "NVIDIA 官方模型卡",
-      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-claude-code-2-1-348",
-      "date": "2026-12-15",
-      "title": "Claude Code 2.1.348 修复 MCP 断线和代理网关回归",
-      "summary": "正式版修复 2.1.347 的两处回归。HTTP MCP 短暂断线后不会丢失工具，较新模型经网关或云代理调用时，也修复了代理返回点名新 beta 请求头的 403 所导致的逐条消息失败。UserPromptSubmit hooks 新增图片与文档的附件信息。",
-      "category": "tool-update",
-      "vendor": "Anthropic",
-      "source": "Anthropic Claude Code 发布记录",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
       "checkedAt": "2026-12-17"
     }
   ]
