@@ -2,6 +2,105 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "a9bb8718d103af4c394370db3d35a47fc8bc4beb0cf85b82825eeea6a10feba5",
+      "url": "https://spacexsi.com/news/grok-5",
+      "contentHash": "bd79f9879c2c8524adc4352ec637e1f5e2ed1b7945f6deca22af54013e143c3b",
+      "status": "published",
+      "reviewedAt": "2027-01-01",
+      "reason": "官方博客 2026-12-31 发布 Grok 5 Beta。Grok Build 文档写明仅获测试资格账户可选，公开 API 测试期仅向部分企业团队开放。价格与订阅资格转巡检。",
+      "curatedId": "2026-12-31-grok-5-beta",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "afd87d4ef0966e7ebb6c7e47c8d6fc6e639a49cac18803d28f1ef46151969e3d",
+      "url": "https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3",
+      "contentHash": "f764769fa8854100e461fe2d16ea02abc99f0f79065aaf25fc5b82580e584c72",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "InfoQ 报道研究者用 Coding Agent 写仿真控制代码完成灵巧手转笔实验。不是编程模型发布、编程 Agent 产品更新或订阅套餐变化。"
+    },
+    {
+      "id": "e25b7c1d29702a0e8498df9456854073c70c41f7fe161a0c6a89f0f02ce1a318",
+      "url": "https://github.com/SOCRAMbt/AI-OFFICE",
+      "contentHash": "36cc015a8c4dad3b822a1fc4501d1a65b2364d91111aa8ce02863caaec1ed5c7",
+      "status": "published",
+      "reviewedAt": "2027-01-01",
+      "reason": "官方仓库 2026-12-30T16:22:31Z 发布正式版 v5.6.1，北京时间 12 月 31 日。修复 Claude Code 钩子；Codex 与 Antigravity 尚未在真实宿主验证。未命中已知厂商，仍按官方发行收录。",
+      "curatedId": "2026-12-31-ai-office-561"
+    },
+    {
+      "id": "688745e0f6bb7a7d51a481e2595334c21d5374b38d236d2da73dd0689b9b0f9d",
+      "url": "https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg",
+      "contentHash": "a59002db4800b231de91daff7c9528129edd2928cdb06b04af903fc30f4a217e",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "InfoQ 中文 12 月 31 日转述 OpenFrogNano-4B。官方 Hugging Face 仓库创建于 2026-12-03，最后修改 2026-12-07，属于更早的开源权重发布，不是当日新模型或套餐变化。"
+    },
+    {
+      "id": "692a67b87904cefbab1a8ebaa534e6276911e44d810745a283269b0b47043baa",
+      "url": "https://www.alexghr.me/blog/coding-agent-identity/",
+      "contentHash": "e542239c5a827499d10708c145be42307eaff277a8cddf5fa21118464ba3002d",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "个人博客 2026-12-29 介绍给编程代理单独 Git 身份的做法。不是厂商产品发布、模型更新或订阅套餐变化。"
+    },
+    {
+      "id": "da731b7041351292b12ddf9b50d9d33877ca129d303bc7e22963bffb9b73fe4b",
+      "url": "https://clayengine.com/",
+      "contentHash": "2f221cfbf50adabf02a45d348fa0c7157a4b7d1adfce0062ec8d22329cbdc9f3",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Clay Engine 是面向编程代理的游戏引擎，官网写免费使用并自备现有代理订阅。不是编程模型、编程订阅或主流编程 Agent 产品更新。"
+    },
+    {
+      "id": "abed5a1e51595d4b4eee60c428b9ff21b5376ed84c4127f90a1e552599ea5a0e",
+      "url": "https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m",
+      "contentHash": "ebbb0ba19ff4331bf3cec6613d50ef46cf6af439d2874a20916e7590ade3ecc7",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "InfoQ 12 月 31 日转述 Storybook 11。官方博客与 GitHub 发行记录为 2026-12-01，当前正式版已是 12 月 28 日的 v11.1.2。属于过期转述，不是当日新发布。"
+    },
+    {
+      "id": "0b7c8f13d4a4f0ebf4e74970acfad8bcca1b2ef77af5b7d936ce833b2e1308a5",
+      "url": "https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4",
+      "contentHash": "d9e40d94a4215e7cd8c05ae6e063f3604dc96606d706fd153640a5e734f51c99",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Google 官方安全博客 12 月 29 日确认测试环境代码外传，并写明产品与运营正常。未见编程模型下线、订阅资格或价格变化。"
+    },
+    {
+      "id": "fad01b0feed4791dff2722e06c076ecab166f16b72714754f69fab45c1d91141",
+      "url": "https://www.oschina.net/doc/888",
+      "contentHash": "a82f1ebd181bc75cd2ee455a788fd3ce4dd72402906b0edb4b2dd5d3dc38cc54",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "开源中国智库页是悉尼大学与 CSIRO 的 Python 库幻觉评测摘要，页面无发布日期，也无官方产品原文。不是编程模型或套餐更新。"
+    },
+    {
+      "id": "442edf32f544d49fd24e85291819f5992e46094ebc492bda316ca2edf72124b2",
+      "url": "https://www.oschina.net/doc/887",
+      "contentHash": "145ef74e7bb51e94c8726529f3f6355ae655f6f6f2c0e58d5640e1274071d6ae",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "开源中国智库页是 VisionCoder 仿真研究摘要，页面无发布日期和官方产品原文。不是编程模型发布或订阅套餐变化。"
+    },
+    {
+      "id": "7cad7be91fa6896a564ec02fb8ced8282eafff0598bb87a5fe4fff7211642b78",
+      "url": "https://my.oschina.net/IDP/blog/19873395",
+      "contentHash": "a443aa92d5c221423256f7ec2570d08c39b47073118d8fec03907ec030c10b7d",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "开源中国博客 2026-12-30 编译 Elad Gil 的 2027 年行业预测。没有新的编程模型、编程 Agent 或 Coding Plan 套餐公告。"
+    },
+    {
+      "id": "052fab546958b42b3fa0e3e87ad7e011d5d9580da0ea43334b36ae2e33a7b96d",
+      "url": "https://news.ycombinator.com/item?id=51128503",
+      "contentHash": "d5e16e6c43169488c8160e0567076b71773ddee2258958c6f964ad34cdf25bcf",
+      "status": "rejected",
+      "reviewedAt": "2027-01-01",
+      "reason": "Hacker News 讨论帖收集个人用编程代理做过的小工具。不是官方产品发布或订阅套餐变化。"
+    },
+    {
       "id": "7254016557c126e8026e7224e5202553ddb73d5a6c291be3fa1ddadc6b958546",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
       "contentHash": "33ae6e5a4b18a70c88290d11ab68b57e7ad3285e03e2549e359f8015cf735d6f",
@@ -197,10 +296,10 @@
     {
       "id": "bdf75a42684be4bb6e71cbd28df925a562e614372b5cf0a59374b626703bc7c5",
       "url": "https://grok.com/product/build/changelog",
-      "contentHash": "5025bbe222f1973c111349589d12fa77234bd47d81992a443d534fdb383d2e6b",
+      "contentHash": "f864cba9267a6abe4d203308f8a6d79c74cbc04819eb5ec81a1cd877fdc9ed36",
       "status": "published",
-      "reviewedAt": "2026-12-31",
-      "reason": "终端更新日志注明 12 月 29 日 Grok Build 2.0.31 遇到模型容量临时不足会等待，修复技能路径过滤。与 12 月 28 日 2.0.30 分别核实，未推断任何套餐变动。",
+      "reviewedAt": "2027-01-01",
+      "reason": "更新日志最新仍是 12 月 29 日 Grok Build 2.0.31。页面哈希变化后未见更新版本。同一事件已收录，未推断套餐变动。",
       "curatedId": "2026-12-28-grok-build-2030"
     },
     {
@@ -216,10 +315,10 @@
     {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "991e2e6c596f014221404c782e698545b43d77cdcceaa30c9b02b49535cf16f7",
+      "contentHash": "04c7840f4cddc2d73591a69ec2ce4397a55851d1d9ec4772c9960af1f8d2fcd3",
       "status": "deferred",
-      "reviewedAt": "2026-12-31",
-      "reason": "官方表仍列 Plus、Pro、Max 及历史 Mini 权益，DeepSeek V4.1 Flash 与 Step 共用余额，月上限为总额度的 10%。未见新公告，保留原价和原核价日。",
+      "reviewedAt": "2027-01-01",
+      "reason": "官方表仍列 Plus ¥99、Pro ¥199、Max ¥399 及对应 Credit。DeepSeek V4.1 Flash 月上限仍为总额度 10%。未见新公告，保留原价和原核价日。",
       "needsPricingFollowUp": true
     },
     {
@@ -269,10 +368,10 @@
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
       "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "0801959ba0b77906d198dde30ce8b505e996eb3917553175ead804d5e08491fc",
+      "contentHash": "af818d85c6da410eb91aa0aef94fbeeb6cda567f0061f6b59bc9dc6d4274c96e",
       "status": "deferred",
-      "reviewedAt": "2026-12-31",
-      "reason": "模型表仍列 deepseek-v4.1-flash-1214 与 deepseek-v4-flash-0731，后者写明 2027 年 1 月 11 日停服。页面只有相对更新时间，没有独立发布日。价格与停服转巡检。",
+      "reviewedAt": "2027-01-01",
+      "reason": "模型表仍列 deepseek-v4.1-flash-1214 与 deepseek-v4-flash-0731，后者写明 2027 年 1 月 11 日停服。页面只显示 Updated 14 days ago，没有独立发布日。价格与停服转巡检。",
       "needsPricingFollowUp": true
     },
     {
@@ -980,10 +1079,11 @@
     {
       "id": "5ecd4295d8b78aa9b430c9f9faa135dc51928fd40c0f4164e2489d5eafbd500b",
       "url": "https://freebuff.com/plans",
-      "contentHash": "55ea698c57daed6ac1d9b5b7ee1baa9037b462fa9e4d4abc85de295b95e2f63e",
+      "contentHash": "aa1c69a98e79a6b480e911c8e05794d0142caf9692bacbda55c6d5277bb5c9d2",
       "status": "rejected",
-      "reviewedAt": "2026-12-25",
-      "reason": "Freebuff 的免费入口与付费档位仍分列。核对月度、全年和模型访问限制，页面未给出新的生效公告。"
+      "reviewedAt": "2027-01-01",
+      "reason": "定价页仍列免费 $0、Starter $8、Plus $25、Pro $60，年付 $75/$235/$560。未见新的生效公告或独立发布日。价格与额度维持巡检，不把哈希变化写成新发布。",
+      "needsPricingFollowUp": true
     },
     {
       "id": "ae7c41eff2d2785c7de49a82816f0acab7e397f0ef8deb89e365bc72e679e1ff",
@@ -1741,10 +1841,10 @@
     {
       "id": "425d99d13e69bc3faff84a6361179ba1aedb39f7299e0c79c2e5feac714373cb",
       "url": "https://grok.com/pricing",
-      "contentHash": "5995032ac927758ccba0ce9242b59c88ba314224c0e2e57b0b3e3e0f4196bee3",
+      "contentHash": "f328392e3234b830d60a704d45e1a7764019325ea8e5ee9917f233f717b0de4d",
       "status": "deferred",
-      "reviewedAt": "2026-12-22",
-      "reason": "重新核对官方五档月价 $0/8/30/100/200，年价 $0/80/300/1000/2000，4x/15x/50x Plus 同一周池，第三方模型独立条款及旧档自选切换；无新的明确变价或首发日期，实际下单资格待核。",
+      "reviewedAt": "2027-01-01",
+      "reason": "公开定价页仍列 Free/Plus/Premium/Super/Ultra 月价 $0/$8/$30/$100/$200，未列出 Grok 5。无新的明确变价或首发日期，实际资格待核。",
       "needsPricingFollowUp": true
     },
     {
@@ -1978,7 +2078,6 @@
       "status": "published",
       "reviewedAt": "2026-12-20",
       "reason": "已重读 12 月 15 日 GitHub 官方公告，Agent Merge 云端自动审查修复与逐步推广已按同一来源、真实日期写入现行精选；登记本候选稳定 ID 与哈希，不重复发稿。",
-      "curatedId": "2026-12-15-copilot-agent-merge-cloud",
       "needsPricingFollowUp": true
     },
     {
@@ -2303,10 +2402,10 @@
     {
       "id": "031e4c863d280c7704f4c3e39e31ab96c666455e0d4eb5324541ca8022e99f7e",
       "url": "https://www.kimi.com/help/membership/membership-pricing",
-      "contentHash": "df2e97e1f0f4923f211b9a1ee2ea8f43f076d3dc0789b4b2683d1b6aa7648437",
+      "contentHash": "f501f421b73c44f9c690591dfae18000683702a042f4d4962ac7aa42455fab5b",
       "status": "deferred",
-      "reviewedAt": "2026-12-30",
-      "reason": "帮助中心区分连续包月、年付实付与折月，购买页截图为 10 月 19 日。新旧会员资格按 Kimi Code 权益表复核，缺当前人民币实付与续费证据。",
+      "reviewedAt": "2027-01-01",
+      "reason": "帮助中心仍列 Go 至 Ultra 连续包月与年付折合月价，购买页截图仍为 10 月 19 日。缺当前人民币实付与续费证据，价格转巡检。",
       "needsPricingFollowUp": true
     },
     {
@@ -2321,10 +2420,10 @@
     {
       "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
       "url": "https://opencode.ai/docs/console/go/",
-      "contentHash": "2c81a6dd22ff4b2b5a7f85f3231dcac46cc85a491994a11fed4b352017f0c5c7",
+      "contentHash": "a14a8c1d0b26d78fbfc4af8b273ebbc55fba6e0e43f3d4b0c796c9f8c60ad2aa",
       "status": "deferred",
-      "reviewedAt": "2026-12-25",
-      "reason": "Go 目录列 hy4-flash，隐私表列 Hy4.1 flash。Console 另有 hy4-flash-free，不能据此确认每个付费档位。首用起五小时窗口、周一 UTC 重置与账月分开。",
+      "reviewedAt": "2027-01-01",
+      "reason": "Go 文档仍列 $10/$40/每成员 $20。DeepSeek 零保留协议写有效期至 2026 年 12 月 31 日，今日已过该日，页面未见续期或新公告。价格与资格转巡检。",
       "needsPricingFollowUp": true
     },
     {
@@ -2711,8 +2810,7 @@
       "status": "published",
       "reviewedAt": "2026-12-17",
       "reason": "QwenLM 正式标签给出实际发布时刻，区分 PR 会话操作、对重复工具调用的重试条件和 ACP 消息显示变化。",
-      "contentHash": "1fb1355cac74a515424c550d91bd355892aba8fe6514cf43c414e5eb3d61f17c",
-      "curatedId": "2026-12-15-qwen-code-0-30-3"
+      "contentHash": "1fb1355cac74a515424c550d91bd355892aba8fe6514cf43c414e5eb3d61f17c"
     },
     {
       "id": "95d22fca26ddd24b384381ed04cce8e885c5d9775ceaf455acdbce877aa0e920",
@@ -3756,10 +3854,10 @@
     {
       "id": "81c069aa56b54b7dadb4ffc917ec3c14a040326cbfd55843bdc88ee2ae902f9d",
       "url": "https://freebuff.com/",
-      "contentHash": "6f8d59ba3112229bfba4ed0112947635b0738225ca15f74daf2184b91e4f831b",
+      "contentHash": "55a11e18c71c5521d677ff65923d67d44e8656a4a9223b6f35ce8ced993aa1fc",
       "status": "deferred",
-      "reviewedAt": "2026-12-16",
-      "reason": "2026-12-16 复核首页，仍只有文本哈希变化。候选日期来自旧观测，不是新的发布说明。价格与免费入口交巡检。",
+      "reviewedAt": "2027-01-01",
+      "reason": "首页仍写免费编程代理与无限使用，没有独立发布日。候选日期来自旧观测。价格与免费入口交巡检。",
       "needsPricingFollowUp": true
     },
     {

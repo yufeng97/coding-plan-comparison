@@ -2,6 +2,38 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-31-grok-5-beta",
+      "date": "2026-12-31",
+      "title": "SpaceXSI 发布 Grok 5 Beta，仅限获准账户使用",
+      "summary": "12 月 31 日官方公告推出面向编程与工程的 Grok 5 Beta。Grok Build 文档写明只有获得测试资格的账户能在模型选择器中选用，公开 API 测试期仅向部分企业团队开放。文档列出测试期折扣价，订阅是否纳入及正式刊例转巡检。",
+      "category": "model-release",
+      "vendor": "xAI",
+      "source": "SpaceXSI 官方发布博客与 Grok Build 文档",
+      "url": "https://spacexsi.com/news/grok-5",
+      "evidenceUrls": [
+        "https://docs.grok.com/build/agents-window/models/grok-5-beta",
+        "https://docs.grok.com/build/agents-window/models-and-pricing",
+        "https://docs.grok.com/developers/pricing"
+      ],
+      "checkedAt": "2027-01-01",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "2026-12-31-ai-office-561",
+      "date": "2026-12-31",
+      "title": "AI-OFFICE v5.6.1 修复 Claude Code 钩子，并扩展到四个宿主",
+      "summary": "正式版修复 Claude Code 上办公工具因钩子未运行而全部失败的问题。兼容说明写明 Codex 与 Antigravity 尚未在真实宿主验证。Claude Code 2.1.358 实测可并行两个工人，但无头模式未能批准 shell，任务卡仍保持打开。",
+      "category": "tool-update",
+      "vendor": "AI-OFFICE",
+      "source": "AI-OFFICE 官方发行说明与兼容文档",
+      "url": "https://github.com/SOCRAMbt/AI-OFFICE/releases/tag/v5.6.1",
+      "evidenceUrls": [
+        "https://github.com/SOCRAMbt/AI-OFFICE",
+        "https://raw.githubusercontent.com/SOCRAMbt/AI-OFFICE/main/docs/COMPATIBILITY.md"
+      ],
+      "checkedAt": "2027-01-01"
+    },
+    {
       "id": "2026-12-30-kimi-code-cli-212-desktop-19",
       "date": "2026-12-30",
       "title": "Kimi Code CLI 2.12.0 支持中文界面，桌面版 1.9.0 可逐行评论改动",
@@ -1342,29 +1374,6 @@
       "source": "Anthropic Claude Code 发布记录",
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
       "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-qwen-code-0-30-3",
-      "date": "2026-12-15",
-      "title": "Qwen Code 0.30.3 新增会话内 PR 操作",
-      "summary": "正式版支持在会话的 PR 卡片更新分支、解除要求更改状态及按单个 PR 刷新。部分提供方因重复工具调用拒绝请求时，会压缩一次上下文并重试。ACP 将 hook 的系统消息单独发送。",
-      "category": "tool-update",
-      "vendor": "Qwen",
-      "source": "Qwen Code 官方发布记录",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3",
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-copilot-agent-merge-cloud",
-      "date": "2026-12-15",
-      "title": "云端 Agent Merge 可自动处理审查意见",
-      "summary": "12 月 15 日 GitHub 写明，云端 Agent Merge 除失败的 Actions 和合并冲突外，还可自动处理 Copilot 审查、人工审查和 Advanced Security 代码扫描告警。仓库管理员和组织所有者可用拉取请求策略批量开启。用量记在打开该 PR 的用户名下，没有 Copilot 许可的用户和机器人不会自动加入。公告称所有付费套餐可用。",
-      "category": "tool-update",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-16"
     }
   ]
 }
