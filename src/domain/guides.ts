@@ -196,7 +196,10 @@ export function makeDirectory(benchmarks: BenchmarkSnapshot, changes: Maintenanc
     const hasAccess = plans.length || model.apis.length || model.restrictions.length;
     if (!hasAccess && !model.reports.length && !model.scores.length) continue;
     const api = model.apis.find(a => isPriceConfirmed(a, "api"));
-    pages.push({ path: "models/" + slug + "/", group: "模型", title: name + (hasAccess ? " 在哪里能用？" : " 的评测记录"), model, plans,
+    // OpenCode 改名后保留已分享的地址。路径兼容只影响链接，模型资格仍按原始版本匹配。
+    const pageSlug = slug === "subq-savant-1-4" && !names.some(label => modelSlug(label) === "subq-savant-1-4-free")
+      ? "subq-savant-1-4-free" : slug;
+    pages.push({ path: "models/" + pageSlug + "/", group: "模型", title: name + (hasAccess ? " 在哪里能用？" : " 的评测记录"), model, plans,
       keywords: [raw, ...model.apis.map(a => a.model)].join(" "), featured: ["glm-5-3", "mimo-v2-6-pro", "kimi-k3"].includes(slug),
       description: `${name} 有 ${plans.length} 档可匹配具体版本，${model.apis.length} 条 API 报价。模型的公开能力、套餐实际开放范围和客户端支持分别列出。`,
       action: api ? "?cmodel=" + encodeURIComponent(api.vendor + "|" + api.model) + "#calculator" : "#benchmarks" });
