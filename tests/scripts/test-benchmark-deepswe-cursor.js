@@ -212,6 +212,24 @@ async function main() {
     await assert.rejects(collect(changeDeep(row => { row.mean_cache_tokens = 1000001; })), /cache tokens exceed/);
     await assert.rejects(collect(changeDeep(row => { row.ci_lo = 0.95; })), /confidence interval/);
   });
+  await test('CodeBench 改名沿用 CursorBench 身份，版本与历史节选仍分开', async () => {
+    const remap = text => text.replaceAll('CursorBench ', 'CodeBench ').replace('CodeBench 4.0', 'CodeBench 4.1');
+    const read = change => collect(getter((url, text) => url === cursorPage ? change(remap(text)) : text).get);
+    const data = await read(text => '<script>"<h1>CursorBench 8.0</h1>"</script>' + text);
+    const live = data.benchmarks.find(board => board.id === 'cursorbench-4-1');
+    assert.equal(live.family, 'cursorbench');
+    assert.equal(live.name, 'CodeBench 4.1');
+    assert.equal(live.version, '4.1');
+    assert.equal(data.scores.filter(row => row.benchmarkId === live.id).length, 3);
+    assert.equal(data.scores.filter(row => row.benchmarkId === 'cursorbench-3-0-release').length, 3);
+    for (const title of ['CodeBench', 'OtherCodeBench 4.1', 'CodeBench 4.1 beta']) {
+      await assert.rejects(read(text => text.replace('CodeBench 4.1', title)), /Missing CursorBench version/);
+    }
+    await assert.rejects(read(text => text + '<h1>CursorBench 4.0</h1>'), /ambiguous/i);
+    await assert.rejects(read(text => text.replace('CodeBench 3.1', 'CodeBench 3.10')), /protocol evidence/);
+    await assert.rejects(read(text => text.replace('CodeBench 3.0', 'Unknown 3.0')), /protocol evidence/);
+  });
+
   await test('Cursor 重复推理配置、缺模型键和非百分比分数被拒绝', async () => {
     await assert.rejects(collect(getter((url,text) => url === cursorModule ? text.replace('"effort":"high"','"effort":"max"') : text).get), /Duplicate CursorBench/);
     await assert.rejects(collect(getter((url,text) => url === cursorModule ? text.replace('"key":"opus55",','') : text).get), /model key/);
