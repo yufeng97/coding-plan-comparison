@@ -2,6 +2,21 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2027-01-02-yaca-10",
+      "date": "2027-01-02",
+      "title": "Yaca 1.0 发布面向旧版 Windows 的便携编程助手",
+      "summary": "官方发行记录标明 v1.0 为正式版，北京时间 1 月 2 日发布。单个约 7.2 MB 的 32 位程序可在 Windows 2000 至 Windows 11 运行，需自备支持流式输出和工具调用的 OpenAI 兼容或 Anthropic Messages 接口。程序不附带模型或密钥，也没有沙箱。",
+      "category": "tool-update",
+      "vendor": "Yaca",
+      "source": "Yaca 官方发行说明与版本文档",
+      "url": "https://github.com/Water-Run/yaca/releases/tag/v1.0",
+      "evidenceUrls": [
+        "https://raw.githubusercontent.com/Water-Run/yaca/v1.0/README.rst",
+        "https://raw.githubusercontent.com/Water-Run/yaca/v1.0/README-zh.rst"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    {
       "id": "2027-01-01-qwen-code-0360",
       "date": "2027-01-01",
       "title": "Qwen Code v0.36.0 支持在托管会话中调整推理强度",
@@ -11,6 +26,22 @@
       "source": "QwenLM 官方发行说明",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
       "checkedAt": "2027-01-02"
+    },
+    {
+      "id": "2027-01-01-rig-0480",
+      "date": "2027-01-01",
+      "title": "Rig 发布编程助手 0.48.0，多项会话与工具行为不兼容",
+      "summary": "crates.io 与官方发行记录均标明 0.48.0 为 1 月 1 日正式版。未完成的工具调用可转入后台，多智能体可并排运行，会话也可选写入数据库。文档写明可用 ChatGPT 套餐登录，并可用 Claude Code、Codex 等已有登录作为模型入口。这是 Rig 自身接入说明，不能推及任一订阅档的新权益。仅支持 Linux 与 macOS。",
+      "category": "tool-update",
+      "vendor": "Rig",
+      "source": "Rig 官方发行说明与编程助手文档",
+      "url": "https://github.com/0xPlaygrounds/rig/releases/tag/v0.48.0",
+      "evidenceUrls": [
+        "https://raw.githubusercontent.com/0xPlaygrounds/rig/v0.48.0/docs/agent.md",
+        "https://raw.githubusercontent.com/0xPlaygrounds/rig/v0.48.0/docs/agent/models.md"
+      ],
+      "checkedAt": "2027-01-02",
+      "needsPricingFollowUp": true
     },
     {
       "id": "2026-12-31-grok-5-beta",
@@ -1341,34 +1372,6 @@
       "vendor": "OpenAI",
       "source": "OpenAI Codex CLI 发布记录",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-copilot-kimi-k31-pro",
-      "date": "2026-12-15",
-      "title": "GitHub Copilot 正式开放 Kimi K3.1 Pro",
-      "summary": "GitHub 通过 Fireworks AI 托管 Kimi K3.1 Pro，向用量计费制的 Pro、Pro+、Max、Business 和 Enterprise 分批开放。沿用高级请求的年付订阅不包含该模型。Business 和 Enterprise 管理员须先启用，调用按 Moonshot 的每 Token 刊例价扣除 GitHub AI Credits。",
-      "category": "model-release",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
-      "needsPricingFollowUp": true,
-      "checkedAt": "2026-12-17"
-    },
-    {
-      "id": "2026-12-15-copilot-five-model-retirements",
-      "date": "2026-12-15",
-      "title": "Copilot 确认五款模型退役，Kimi K3 改至 12 月 18 日",
-      "summary": "GitHub 确认多数 Copilot 入口从 12 月 14 日起退役 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon 和 Grok 4.6。Claude Haiku 4.5 仅保留给个人年付 Pro、Pro+ 订阅者。Kimi K3 的退役改为 12 月 18 日。",
-      "category": "deprecation",
-      "vendor": "GitHub Copilot",
-      "source": "GitHub 官方退役更新日志",
-      "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
-      "evidenceUrls": [
-        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
-        "https://docs.github.com/en/copilot/get-started/plans"
-      ],
-      "needsPricingFollowUp": true,
       "checkedAt": "2026-12-17"
     }
   ]

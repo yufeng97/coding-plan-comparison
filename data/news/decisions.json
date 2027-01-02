@@ -2,6 +2,41 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "f892aa303bf2e0b7fa3387d84e109a8efd1bf84ec836064b9624cc48414a4cb3",
+      "url": "https://github.com/Water-Run/yaca",
+      "contentHash": "894bedfbde187cec53392f2b8dfc7ba17afd5c122ad343a1b6d6cc185196452b",
+      "status": "published",
+      "reviewedAt": "2027-01-02",
+      "reason": "官方发行记录标明 v1.0 为正式版，发布时间 2027-01-01T23:43:01Z，北京时间 1 月 2 日。面向 Windows 2000 至 11 的便携编程助手，需自备兼容接口，不附带模型或密钥。",
+      "curatedId": "2027-01-02-yaca-10"
+    },
+    {
+      "id": "ce90fabcc03fdc264a29677606dfd3b2cd5278d098bac04ed81fe3afc93ff4f4",
+      "url": "https://github.com/0xPlaygrounds/rig",
+      "contentHash": "c972ed8be7f430557f466b52a4b437f6ef20a4553e2ceb6cee8ef632a7736f10",
+      "status": "published",
+      "reviewedAt": "2027-01-02",
+      "reason": "官方发行与 crates.io 均标明 0.48.0 为 2027-01-01 正式版。编程助手有多项不兼容变更。文档写 ChatGPT 套餐登录及桥接其他助手，不把第三方说明写成 OpenAI 或其他厂商新权益。",
+      "curatedId": "2027-01-01-rig-0480",
+      "needsPricingFollowUp": true
+    },
+    {
+      "id": "04bee3b985570c21c15651a7c780e1f8c0fd9f8fede535358cf081c023191619",
+      "url": "https://usebobi.com/blog/support-emails-for-coding-agents/",
+      "contentHash": "5d734d193734797bc9113f743fac2bff381da29f9171c2b80cbf9af76cd603af",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "官方博文日期为 2026-12-23，用虚构订单演示 Codex 协助处理客服邮件。Bobi 是客服收件箱，不是编程套餐、模型或编程助手版本更新。"
+    },
+    {
+      "id": "d3281f831120fc33dda63cf59e43142e18da15654ab096ee3488f5d515dd0804",
+      "url": "https://github.com/agentlas-ai/Agentlas-OS",
+      "contentHash": "17140f01a82afea30bf6afe7807ee45a87a36517fe3ac03ee1fdff6d1b9c499f",
+      "status": "rejected",
+      "reviewedAt": "2027-01-02",
+      "reason": "Hacker News 转发仓库首页。官方最新发行仍是 2026-12-04 的 OS 1.2.102，仓库最近推送为 12 月 7 日。没有新的正式版本或编程套餐公告。"
+    },
+    {
       "id": "90b25c64326acb7fa4fcdb46bda47c9ab434cd89e1ec607a53c30d04bd7f89d0",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
       "contentHash": "fda2514efc1a442a6afb641e84b52040c0384635f6f785af7e01bc836117e38e",
@@ -116,10 +151,10 @@
     {
       "id": "3e9daf59facab28f91d34d093bdf3e0f659b5cdd2926d59ebe583720397cc86e",
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
-      "contentHash": "04c7840f4cddc2d73591a69ec2ce4397a55851d1d9ec4772c9960af1f8d2fcd3",
+      "contentHash": "f58633409df7ab228aa39121cfecddac3d8d3c229fc6336a513efaa316a18040",
       "status": "deferred",
       "reviewedAt": "2027-01-02",
-      "reason": "Step Plan Plus、Pro、Max 分别列 ¥99、¥199、¥399 月付，Mini 已停新购。DeepSeek V4.1 Flash 与 Step 共用余额，月上限为总额的 10%，高峰消耗为低谷两倍。没有新的独立发布日期。",
+      "reason": "Step Plan 套餐页仍列 Plus、Pro、Max 月付 ¥99、¥199、¥399，Mini 已停新购。DeepSeek 月上限为总额 10%，高峰消耗为低谷两倍。没有新的独立发布日期。",
       "needsPricingFollowUp": true
     },
     {
@@ -142,10 +177,10 @@
     {
       "id": "ba5cf36b2a094c7a0134d6c79ca4f1ff92d4a00f02b595d5a38da24abacf9a1e",
       "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
-      "contentHash": "af818d85c6da410eb91aa0aef94fbeeb6cda567f0061f6b59bc9dc6d4274c96e",
+      "contentHash": "3e65676454a605ac34905fe56efb5c127e418e60d2e1c2070de97f667538aca4",
       "status": "deferred",
       "reviewedAt": "2027-01-02",
-      "reason": "Kimchi 再次确认 deepseek-v4-flash-0731 于 2027-01-11 停服，deepseek-v4.1-flash-1214 属于另一版本。保留退役跟踪，无新模型首发日。",
+      "reason": "Kimchi 计费文档仍只显示相对更新时间。deepseek-v4-flash-0731 仍写 2027-01-11 停服，价目未见新的独立发布日期。继续暂缓并转巡检。",
       "needsPricingFollowUp": true
     },
     {
@@ -318,10 +353,10 @@
     {
       "id": "02c949b5806b7a38512a8ff241252818b8ac5f219f406dab41461e21cc402fe5",
       "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
-      "contentHash": "a7a8c23692a30f0ecfc1c0291727018c3960eb039db6e875d2e50cf5134a8145",
+      "contentHash": "6e3776bf7efbe8d8ab5b512c84703d5b2b3bc6ca271216d2a8cadd4ab9012645",
       "status": "published",
-      "reviewedAt": "2027-01-01",
-      "reason": "Kimi 变更记录与两端发行说明一致，最新仍为 12 月 30 日 CLI 2.12.0 和 Desktop 1.9.0。远端摘要变动未增加新版本。",
+      "reviewedAt": "2027-01-02",
+      "reason": "Kimi 变更记录与两端发行说明一致，最新仍为 12 月 30 日 CLI 2.12.0 和 Desktop 1.9.0。页面哈希变化未增加新版本，复用原精选。",
       "curatedId": "2026-12-30-kimi-code-cli-212-desktop-19"
     },
     {
@@ -2880,7 +2915,6 @@
       "reviewedAt": "2026-12-17",
       "reason": "官方更新日志确认 12 月 15 日宣布一般可用、采用用量计费的五档分批开放、旧高级请求年付例外、企业策略及 Fireworks AI 托管。",
       "contentHash": "7f0dbab94b54e7b41939ae31be6b5e019c059f9677c67963868e51690b19512a",
-      "curatedId": "2026-12-15-copilot-kimi-k31-pro",
       "needsPricingFollowUp": true
     },
     {
@@ -2890,7 +2924,6 @@
       "reviewedAt": "2026-12-17",
       "reason": "12 月 15 日正式确认五款于前一日退役，Kimi K3 改至 12 月 18 日。计划文档脚注明确 Haiku 4.5 只保留给个人年付 Pro 和 Pro+，月付不含。",
       "contentHash": "4ee993f055f150dec86f46d640162a0e35afec0f43d0d16896cac24a87b25ed6",
-      "curatedId": "2026-12-15-copilot-five-model-retirements",
       "needsPricingFollowUp": true
     },
     {
