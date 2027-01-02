@@ -219,8 +219,14 @@ function cursorModulePaths(html) {
 async function collectCursorBench(get) {
   const pageUrl = 'https://cursor.com/evals';
   const page = await get(pageUrl);
-  const version = page.text.match(/<h1\b[^>]*>CursorBench\s+(\d+(?:\.\d+)+)<\/h1>/)?.[1];
-  if (!version) throw new Error('Missing CursorBench version');
+  // Cursor's own leaderboard now says CodeBench. Keep the protocol family and ID
+  // stable, but require an unambiguous visible heading and the original module.
+  const visible = stripElements(page.text, ['script', 'style', 'template']);
+  const headings = [...elements(visible, ['h1'])].map(h => plainText(h.inner));
+  if (headings.length > 1) throw new Error('Ambiguous CursorBench version');
+  const title = headings[0]?.match(/^(CursorBench|CodeBench)\s+(\d+(?:\.\d+)+)$/u);
+  if (!title) throw new Error('Missing CursorBench version');
+  const [, name, version] = title;
   const scripts = await Promise.all(cursorModulePaths(page.text).map(get));
   /** @type {unknown[]} */
   const matches = [];
@@ -258,7 +264,7 @@ async function collectCursorBench(get) {
   const newest = page.text.match(/<time\b[^>]*dateTime="(\d{4}-\d{2}-\d{2})"/i)?.[1] || null;
   const history = await cursorBenchHistory(get, page);
   return {benchmarks:[{
-    id:`cursorbench-${version.replace(/\./g, '-')}`, family:'cursorbench', name:`CursorBench ${version}`, version, category:'coding', metric:'Solution correctness', unit:'%',
+    id:`cursorbench-${version.replace(/\./g, '-')}`, family:'cursorbench', name:`${name} ${version}`, version, category:'coding', metric:'Solution correctness', unit:'%',
     description:'Cursor 发布的真实 Cursor 会话、多文件且可能含歧义的软件工程任务正确性评测；任务集随版本更换，同一版本内比较。',
     configuration:'官方内部评测；当前榜单未公开 harness 版本、system prompt、grader 配置及任务数，agent 保留未知。推理档位按官方原文保留。',
     scope:`${scores.length} 个模型/推理配置；tokens 为平均输出 token，steps 为平均 agent 步数；完整公开数组包含页面默认隐藏的模型。`,
@@ -278,7 +284,10 @@ async function cursorBenchHistory(get, current) {
   const changelog = [...elements(stripElements(current.text, ['script', 'style', 'template']), ['section'])];
   /** @param {string} version */
   function protocolDate(version) {
-    const entries = changelog.filter(section => plainText(section.inner).includes(`CursorBench ${version}`));
+    const entries = changelog.filter(section => {
+      const labels = plainText(section.inner).matchAll(/\b(?:CursorBench|CodeBench)\s+(\d+(?:\.\d+)+)\b/gu);
+      return [...labels].some(label => label[1] === version);
+    });
     const dates = new Set(entries.map(section => section.attrs.match(/aria-labelledby="cursorbench-changelog-(\d{4}-\d{2}-\d{2})"/u)?.[1]).filter(Boolean));
     return dates.size === 1 ? [...dates][0] : null;
   }
