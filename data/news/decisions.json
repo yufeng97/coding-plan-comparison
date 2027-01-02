@@ -2,21 +2,57 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "6b58782839541dda5b9f79487333238aed20efd46e4c569fad30de72759b8f27",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.1",
+      "contentHash": "7e298d962cb4b7e73e980ae8984fee82a4b053dc1d15fff9093ef5501462773e",
+      "status": "published",
+      "reviewedAt": "2027-01-03",
+      "reason": "已核对 Qwen 官方仓库 v0.36.1 的正式记录，发布时间 2027-01-02T04:35:10Z，按北京时间收录。托管会话的草稿会保留首次提交时的审批、计划模式和附件选项。离开自定义目录前需要确认。工作节点失联后，网关会阻止通过已失效的连接发起新请求或打开终端。",
+      "curatedId": "2027-01-02-qwen-code-0361"
+    },
+    {
       "id": "f892aa303bf2e0b7fa3387d84e109a8efd1bf84ec836064b9624cc48414a4cb3",
       "url": "https://github.com/Water-Run/yaca",
       "contentHash": "894bedfbde187cec53392f2b8dfc7ba17afd5c122ad343a1b6d6cc185196452b",
       "status": "published",
-      "reviewedAt": "2027-01-02",
-      "reason": "官方发行记录标明 v1.0 为正式版，发布时间 2027-01-01T23:43:01Z，北京时间 1 月 2 日。面向 Windows 2000 至 11 的便携编程助手，需自备兼容接口，不附带模型或密钥。",
+      "reviewedAt": "2027-01-03",
+      "reason": "已核对 Yaca 官方仓库 v1.0 的正式记录，发布时间 2027-01-01T23:43:01Z，按北京时间收录。北京时间 1 月 2 日发布的正式版为单个约 7.2 MB 的 32 位程序，支持 Windows 2000 至 Windows 11，Windows Me 除外。需要自备支持流式输出和工具调用的 OpenAI 兼容服务或 Anthropic Messages 接口及密钥。程",
       "curatedId": "2027-01-02-yaca-10"
+    },
+    {
+      "id": "8ad6abd03fcd15476ac48f839fe3a66d91ce3a05d59128c73896542e60003bb9",
+      "url": "https://minusxai.github.io/aslan/",
+      "contentHash": "955128c64e6c5ce49493dab571bb7d5b285a03e93bafecbc79e2fad8e10d0080",
+      "status": "published",
+      "reviewedAt": "2027-01-03",
+      "reason": "已核对 Aslan 官方仓库 v0.1.9 的正式记录，发布时间 2027-01-02T13:08:58Z，按北京时间收录。可在本机控制台管理共享聊天以及编程助手的访问权限，查看、批准或删除已保存的脚本。新会话可使用独立目录。开发者提醒，能在这台电脑上本地操作的用户都可以管理 Aslan，共用设备需留意这一点。",
+      "curatedId": "2027-01-02-aslan-019"
+    },
+    {
+      "id": "3a743d3845c6a6d4506b4cc27aca8ecc43436a76233ead5aaef19b2ef88e5828",
+      "url": "https://github.com/Xelron161/cuperal-code",
+      "contentHash": "0af9956822e2df6e7f4824bef9e571116ad76e7dc2dc9ba0917478ae707d13c8",
+      "status": "published",
+      "reviewedAt": "2027-01-03",
+      "reason": "已核对 Cuperal Code 官方仓库 v1.3-stable 的正式记录，发布时间 2027-01-01T21:28:16Z，按北京时间收录。这款基于 Ollama 的终端编程助手在 1.3 中加入 run_command，用户审阅并同意后才执行本机命令。北京时间 1 月 2 日稍后发布的 v1.3-stable 修复了部分问题。",
+      "curatedId": "2027-01-02-cuperal-code-13"
+    },
+    {
+      "id": "1013d9ccf712faae89e6cf5572571a8e2e37c94fe5546832e2fb7ce8ca2c4b68",
+      "url": "https://github.com/mrdulasolutions/VisionX",
+      "contentHash": "7d54aadcdc1accb76db6470ea9c1493ea9f206876eb94d231a3b050e83d3da78",
+      "status": "published",
+      "reviewedAt": "2027-01-03",
+      "reason": "已核对 VisionX 官方仓库 v2.0.0-beta.1 的预发布记录，发布时间 2027-01-02T01:47:20Z，按北京时间收录。该签名测试版要求 Android 10 或更高版本，支持实时流式回复及智能眼镜。项目文档列出 Claude Code、Codex 和 OpenCode 等连接方式。手机端提供图像与语音输入，模型调用权限取决于所连接的服务。",
+      "curatedId": "2027-01-02-visionx-200-beta1"
     },
     {
       "id": "ce90fabcc03fdc264a29677606dfd3b2cd5278d098bac04ed81fe3afc93ff4f4",
       "url": "https://github.com/0xPlaygrounds/rig",
       "contentHash": "c972ed8be7f430557f466b52a4b437f6ef20a4553e2ceb6cee8ef632a7736f10",
       "status": "published",
-      "reviewedAt": "2027-01-02",
-      "reason": "官方发行与 crates.io 均标明 0.48.0 为 2027-01-01 正式版。编程助手有多项不兼容变更。文档写 ChatGPT 套餐登录及桥接其他助手，不把第三方说明写成 OpenAI 或其他厂商新权益。",
+      "reviewedAt": "2027-01-03",
+      "reason": "已核对 Rig 官方仓库 v0.48.0 的正式记录，发布时间 2027-01-01T04:54:50Z，按北京时间收录。已补证据说明可选桥接插件默认关闭，未推断套餐权益。",
       "curatedId": "2027-01-01-rig-0480",
       "needsPricingFollowUp": true
     },
@@ -25,7 +61,7 @@
       "url": "https://usebobi.com/blog/support-emails-for-coding-agents/",
       "contentHash": "5d734d193734797bc9113f743fac2bff381da29f9171c2b80cbf9af76cd603af",
       "status": "rejected",
-      "reviewedAt": "2027-01-02",
+      "reviewedAt": "2027-01-03",
       "reason": "官方博文日期为 2026-12-23，用虚构订单演示 Codex 协助处理客服邮件。Bobi 是客服收件箱，不是编程套餐、模型或编程助手版本更新。"
     },
     {
@@ -33,8 +69,8 @@
       "url": "https://github.com/agentlas-ai/Agentlas-OS",
       "contentHash": "17140f01a82afea30bf6afe7807ee45a87a36517fe3ac03ee1fdff6d1b9c499f",
       "status": "rejected",
-      "reviewedAt": "2027-01-02",
-      "reason": "Hacker News 转发仓库首页。官方最新发行仍是 2026-12-04 的 OS 1.2.102，仓库最近推送为 12 月 7 日。没有新的正式版本或编程套餐公告。"
+      "reviewedAt": "2027-01-03",
+      "reason": "核对官方发行记录，最新正式版为 2026-12-04 的 os-v1.2.102。社区转发未提供新版本、模型或计费公告。"
     },
     {
       "id": "90b25c64326acb7fa4fcdb46bda47c9ab434cd89e1ec607a53c30d04bd7f89d0",
@@ -153,17 +189,17 @@
       "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
       "contentHash": "f58633409df7ab228aa39121cfecddac3d8d3c229fc6336a513efaa316a18040",
       "status": "deferred",
-      "reviewedAt": "2027-01-02",
+      "reviewedAt": "2027-01-03",
       "reason": "Step Plan 套餐页仍列 Plus、Pro、Max 月付 ¥99、¥199、¥399，Mini 已停新购。DeepSeek 月上限为总额 10%，高峰消耗为低谷两倍。没有新的独立发布日期。",
       "needsPricingFollowUp": true
     },
     {
       "id": "632a330d1d655435e7a225d6e3617d273c0f082c8313d98449cfcfb03664353e",
       "url": "https://opencode.ai/docs/console/go/",
-      "contentHash": "c3ac397fb169fd93e52ac56f9cf1a660c85180e0f316d9b0e73b9f5b98d6884b",
+      "contentHash": "b41fd0105906b8479b84f4a29f5b40f0cdbed8e91311862cfe8be0e01dd91a6f",
       "status": "deferred",
-      "reviewedAt": "2027-01-02",
-      "reason": "OpenCode Go 已将 DeepSeek 零保留协议写至 2027-01-31，按月续签。Jev 1.16 决策表列每百万输入 $0.042，模型配置为底价 $0.021 和自 1 月 1 日起两倍系数，未说明时区。非套餐改价证据。",
+      "reviewedAt": "2027-01-03",
+      "reason": "已确认 Jev 1.16 优惠结束、DeepSeek 零保留协议到 1 月 31 日，两项已入库。团队席位与 Savant 的计费边界由 #106 单独复核。",
       "needsPricingFollowUp": true
     },
     {
@@ -179,7 +215,7 @@
       "url": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "contentHash": "3e65676454a605ac34905fe56efb5c127e418e60d2e1c2070de97f667538aca4",
       "status": "deferred",
-      "reviewedAt": "2027-01-02",
+      "reviewedAt": "2027-01-03",
       "reason": "Kimchi 计费文档仍只显示相对更新时间。deepseek-v4-flash-0731 仍写 2027-01-11 停服，价目未见新的独立发布日期。继续暂缓并转巡检。",
       "needsPricingFollowUp": true
     },
@@ -355,7 +391,7 @@
       "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
       "contentHash": "6e3776bf7efbe8d8ab5b512c84703d5b2b3bc6ca271216d2a8cadd4ab9012645",
       "status": "published",
-      "reviewedAt": "2027-01-02",
+      "reviewedAt": "2027-01-03",
       "reason": "Kimi 变更记录与两端发行说明一致，最新仍为 12 月 30 日 CLI 2.12.0 和 Desktop 1.9.0。页面哈希变化未增加新版本，复用原精选。",
       "curatedId": "2026-12-30-kimi-code-cli-212-desktop-19"
     },
@@ -573,10 +609,10 @@
     {
       "id": "60d4ed20c67a75cc6c8205d638509eb04f71d428be1417c4e6be51aef370b365",
       "url": "https://raw.githubusercontent.com/CodebuffAI/freebuff/main/README.md",
-      "contentHash": "dd67a197b62ab48bc311dd855af5b2b0b147dfb6891709eb405ae9d7310fdc1d",
+      "contentHash": "f7520eb30c88fed71d27127b06f259322f524728a82b18cc0938d94b334ee412",
       "status": "deferred",
-      "reviewedAt": "2026-12-31",
-      "reason": "核对 Freebuff 官方 README 及计划页，DeepSeek V4.1 Flash Fast 和常规版继续分列。未见可确认的新版本日或订阅变更。",
+      "reviewedAt": "2027-01-03",
+      "reason": "Freebuff 文档和档位页仍分别列出 DeepSeek V4.1 Flash 与 Fast 的用量。未发现带日期的新模型或提价公告。",
       "needsPricingFollowUp": true
     },
     {
@@ -2878,8 +2914,7 @@
       "status": "published",
       "reviewedAt": "2026-12-18",
       "reason": "Replit 12 月 16 日原文确认 Enterprise 上架仓库级 GitHub PR 审查，并说明安装、启用、行级评论与只读限制。",
-      "contentHash": "5a57b3a25aa4a17fbc21d8a30a64d8dbac3466550a9f0f04e10a1b13ce7fe8f8",
-      "curatedId": "2026-12-16-replit-cloud-agents-code-review"
+      "contentHash": "5a57b3a25aa4a17fbc21d8a30a64d8dbac3466550a9f0f04e10a1b13ce7fe8f8"
     },
     {
       "id": "7e782466285d6271740bed345481f23445e942be37bf04f59905eeb0661294ff",
@@ -2887,8 +2922,7 @@
       "status": "published",
       "reviewedAt": "2026-12-18",
       "reason": "GitHub 12 月 16 日官方日志确认 Copilot app 的 MCP Apps 公开预览，支持交互展示。",
-      "contentHash": "23754c677a7ae8618fbfbb14e106bf6c5e6da166eef64665bef9bc83a8e860b9",
-      "curatedId": "2026-12-16-copilot-app-mcp-apps-preview"
+      "contentHash": "23754c677a7ae8618fbfbb14e106bf6c5e6da166eef64665bef9bc83a8e860b9"
     },
     {
       "id": "b9b4762bd47b1ac48832d1375180f7c1937b27c311d440012771332f7792ef50",
@@ -2896,8 +2930,7 @@
       "status": "published",
       "reviewedAt": "2026-12-17",
       "reason": "发布记录确认 12 月 16 日正式版、Agent Plugins 1.1、远程策略和退役/禁用模型回退。Astra 音频支持限于该模型。",
-      "contentHash": "e90499371388954352dcbd968c6956bc6aecaad705a3b3f430804b929438fafb",
-      "curatedId": "2026-12-16-copilot-cli-1-0-128"
+      "contentHash": "e90499371388954352dcbd968c6956bc6aecaad705a3b3f430804b929438fafb"
     },
     {
       "id": "5b7bf61dc2b7f0333d92603dfaa303f1b7d7f9914b5081dc3f89222e0f865ac0",
@@ -2905,8 +2938,7 @@
       "status": "published",
       "reviewedAt": "2026-12-17",
       "reason": "OpenAI 正式标签给出 UTC 发布日期及新会话默认条件、Windows 云会话实验状态和支出显示范围。",
-      "contentHash": "448e01375dfea39fbd5b3e0b07465b7878015151e27cd5593623b30919d5ea73",
-      "curatedId": "2026-12-15-codex-cli-0-178-0"
+      "contentHash": "448e01375dfea39fbd5b3e0b07465b7878015151e27cd5593623b30919d5ea73"
     },
     {
       "id": "628fd5e50f67be4d60f19c35e7ac70aeefef10aaf81adf4b47d4e2800a9e56d4",
